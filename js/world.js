@@ -1,4 +1,5 @@
 import { combatLocked, tacticalPursuit } from './difficulty.js';
+import { updateMobIdentity } from './mob-identity.js';
 import { packSnapshot, cooperate } from './pack-tactics.js';
 import { drakePhaseLabel, drakePriority, weaponElements } from './boss.js';
 // The world scene: terrain, props, people, slimes, light, and the action button.
@@ -730,7 +731,6 @@ export class WorldScene extends Phaser.Scene {
   }
   updateSlimes(dt, time, delta) {
     const S = G.S, intel=G.intelligenceOn();
-    if (this.adLabels?.size) for (const lb of this.adLabels) if (lb.owner.hp <= 0 || !this.slimes.includes(lb.owner)) { lb.destroy(); this.adLabels.delete(lb); }   // v0.36.3
     const packPeers = intel ? packSnapshot(this.slimes,S.pos.x,S.pos.y,time,G.nowMin()) : null;
     this.spawnAcc += delta;
     if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); this.spawnBaseGuards(); }
@@ -753,7 +753,7 @@ export class WorldScene extends Phaser.Scene {
       }
       if (sl.turnedUntil) { if (time < sl.turnedUntil) { this.turnedTick(sl, time, dt, d); continue; } sl.turnedUntil = 0; sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }   // v0.20.2: Hollow Command wears off
       const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0) || (cfg.neutral && !sl.provoked) || (cfg.keyHunt && !(G.S.inv.coral_key > 0 || G.S.inv.scarlet_key > 0) && !sl.provoked) || (cfg.jungle && cfg.tier === 'common' && G.songBuff('calmJungle') > 0) || (!sl.provoked && !cfg.dboss && G.hasPerk('calm') && (G.RP().calm.tiers || []).includes(cfg.tier)), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
-      if (sl.ad || sl.label) this.adaptTick(sl, time, dt, d);   // v0.36.3
+      if (sl.ad) this.adaptTick(sl, time, dt, d);   // v0.36.3
       if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
       if (sl.shock && time >= sl.shock.next) { sl.shock.next = time + sl.shock.every; sl.shock.n--; this.float(sl.x, sl.y - 36, '⚡', '#ffe46a'); this.hurtSlime(sl, sl.shock.dmg,0,0,'magic',['lightning']); if (sl.shock.n <= 0) sl.shock = null; if (sl.hp <= 0) continue; }
       if (cfg.regen && sl.hp < cfg.hp && time - (sl.hurtAt || 0) > cfg.regen.idleMs && time > (sl.regenAt || 0)) { sl.regenAt = time + cfg.regen.every; sl.hp = Math.min(cfg.hp, sl.hp + cfg.regen.amount); this.float(sl.x, sl.y - 70, `+${cfg.regen.amount}`, '#8fe05a'); }
@@ -813,6 +813,8 @@ export class WorldScene extends Phaser.Scene {
       if (stunned) sl.s.setTint(0x8fb4ff); else if (time < (sl.windUntil || 0)) sl.s.setTint(0xffe9a0); else if (time < (sl.spookUntil || 0)) sl.s.setTint(0xfff0a0); else if (sl.s.isTinted) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }
       if (!stunned && !sl.leaving && !calm && time >= (sl.spookUntil || 0) && d < (cfg.big ? 40 : sl.kind === 'troll' ? 30 : 22) && time - sl.hitAt > (cfg.hitMs || 1300)) { sl.hitAt = time; this.hitPlayer(sl, cfg); }
     }
+    const visualSchema = G.adaptConfig()?.visual_layers;
+    if (visualSchema) for (const sl of this.slimes) if (sl.ad) updateMobIdentity(this, sl, time, visualSchema, !!(S.prefs.batterySaver || S.prefs.reducedMotion));
     this.updateDrop(time);
   }
   turnedTick(sl, time, dt, d) {   // v0.20.2: a hollowed foe hunts its own kind for you, or keeps close
@@ -837,7 +839,7 @@ export class WorldScene extends Phaser.Scene {
     if (cfg.sea) dmgIn *= 1 - Math.min(0.8, G.gearStat('waterResist') / 100);   // v0.14.2: the Brine-Soaked Cloak eases water damage
     dmgIn = Math.max(1, Math.round(dmgIn));
     S.hp = Math.max(0, S.hp - dmgIn);
-    if (sl.ad?.unique === 'vampiric' && sl.hp > 0) { sl.hp = Math.min(sl.maxHp, sl.hp + dmgIn * G.adaptConfig().unique.vampiric.heal); this.float(sl.x, sl.y - 60, 'drains', '#c83a4a'); }   // v0.36.5
+    if (sl.ad?.unique === 'vampiric' && sl.hp > 0) { sl.hp = Math.min(sl.maxHp, sl.hp + dmgIn * G.adaptConfig().unique.vampiric.heal); sl.visualDrainUntil = this.time.now + 350; this.float(sl.x, sl.y - 60, 'drains', '#c83a4a'); }   // v0.36.5
     this.cameras.main.shake(120, 0.004);
     this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
     this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
@@ -867,13 +869,10 @@ export class WorldScene extends Phaser.Scene {
     const A = G.adaptConfig(); sl.ad = ad;
     if (ad.mutations.includes('fortified')) { sl.hp = sl.maxHp = Math.round(sl.hp * A.mutations.fortified.hp); sl.dmgMul = A.mutations.fortified.damage; }
     if (ad.mutations.includes('shielded')) sl.shield = sl.maxShield = Math.round(sl.maxHp * A.mutations.shielded.shield);
-    const col = parseInt(G.adaptColor(ad).slice(1), 16); sl.tint = col; sl.s.setTint(col);
-    const lb = this.add.text(sl.x, sl.y - 50, G.adaptLabel(ad), { fontFamily: 'Inter, sans-serif', fontSize: '10px', fontStyle: 'bold', color: G.adaptColor(ad), stroke: '#000', strokeThickness: 3 }).setOrigin(0.5, 1).setDepth(7000); lb.owner = sl; sl.label = lb;
-    (this.adLabels ||= new Set()).add(lb);
+    // Identity is composited around the original sprite; no permanent labels or full-body tint.
   }
   adaptTick(sl, time, dt, d) {
     const ad = sl.ad, A = G.adaptConfig(), S = G.S; if (!ad || !A) return;
-    if (sl.label) { sl.label.setPosition(sl.x, sl.y - (sl.cfg.big ? 78 : 46)); sl.label.setAlpha(d < 420 ? 1 : 0.5); }
     if (!sl.adNoted && d < 260) {
       sl.adNoted = true; G.noteAdapt(ad);                                         // v0.36.5: the Bestiary notes it. Lumen knows nothing about adaptations and guesses, for fun (data: adaptations.lumen)
       const L = A.lumen, seen = typeof S.tips.adaptSeen === 'object' && S.tips.adaptSeen ? S.tips.adaptSeen : (S.tips.adaptSeen = {})   /* v0.36.3 saves stored 1 here */, say = [];
@@ -912,14 +911,15 @@ export class WorldScene extends Phaser.Scene {
     dmg = Math.max(1, Math.round(dmg * r.mult));
     if (ad.mutations.includes('evasive') && Math.random() < A.mutations.evasive.dodge) { this.float(sl.x, sl.y - 54, 'dodged', '#b07ae8'); return 0; }
     if (ad.mutations.includes('reflective') && src === 'ranged' && Math.random() < A.mutations.reflective.chance) {
+      sl.visualReflectUntil = this.time.now + 350;
       const back = Math.max(1, Math.round(dmg * A.mutations.reflective.back * G.enemyDamageMultiplier())); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'reflected', '#e8f0ff'); refreshHud(); return 0;
     }
     if (ad.unique === 'stalwart') { const cap = Math.max(1, Math.ceil(sl.maxHp * A.unique.stalwart.cap)); if (dmg > cap) { dmg = cap; this.float(sl.x, sl.y - 54, 'holds firm', '#c8a858'); } }
     if (ad.unique === 'thorned' && src === 'melee') { const back = Math.max(1, Math.round(dmg * A.unique.thorned.back * G.enemyDamageMultiplier())); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'thorns', '#7ab84a'); refreshHud(); }
     if (sl.shield > 0) {
       const k = src === 'magic' ? A.mutations.shielded.spellBreak : 1, amt = dmg * k;
-      if (amt <= sl.shield) { sl.shield -= amt; sl.hurtAt = this.time.now; this.float(sl.x, sl.y - 54, 'shield', '#6ab8ff'); return 0; }
-      dmg = Math.max(1, Math.round((amt - sl.shield) / k)); sl.shield = 0; this.float(sl.x, sl.y - 54, 'shield broken', '#6ab8ff');
+      if (amt <= sl.shield) { sl.shield -= amt; if(!sl.shield) sl.visualShieldBreakUntil = this.time.now + 350; sl.hurtAt = this.time.now; this.float(sl.x, sl.y - 54, 'shield', '#6ab8ff'); return 0; }
+      dmg = Math.max(1, Math.round((amt - sl.shield) / k)); sl.shield = 0; sl.visualShieldBreakUntil = this.time.now + 350; this.float(sl.x, sl.y - 54, 'shield broken', '#6ab8ff');
     }
     return dmg;
   }
@@ -1339,6 +1339,7 @@ export class WorldScene extends Phaser.Scene {
     sl.s.setTintFill(0xffffff); this.time.delayedCall(90, () => { if (sl.s.active) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); } });
     if (sl.hp <= 0) {
       const i = this.slimes.indexOf(sl); if (i >= 0) this.slimes.splice(i, 1);
+      if (sl.identityVisual) { sl.identityVisual.ground.setVisible(false); sl.identityVisual.front.setVisible(false); }
       this.tweens.killTweensOf(sl.s);
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
       if (sl.covenant && this.time.now < sl.covenant) { const cv = G.covenantBind(sl.kind, sl.cfg); if (cv.ok) { toast(G.OR().covenant.bound.replace('{name}', cv.name), 'gold big'); } }   // v0.20.2: the Black Covenant

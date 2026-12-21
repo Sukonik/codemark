@@ -7315,6 +7315,177 @@
   ]
  },
  "adaptations": {
+  "visual_layers": {
+    "layer_order": [
+      "ground",
+      "element_tint",
+      "body_wrap",
+      "outer_shell",
+      "motion"
+    ],
+    "rules": {
+      "max_primary_shapes": 2,
+      "hide_floating_labels": true
+    },
+    "mutations": {
+      "armored": {
+        "zone": "body_wrap",
+        "type": "edge_caps",
+        "color": "#6e7a85",
+        "priority": 5
+      },
+      "shielded": {
+        "zone": "outer_shell",
+        "type": "hex_bubble",
+        "color": "#5ad2ff",
+        "priority": 1
+      },
+      "evasive": {
+        "zone": "motion",
+        "type": "afterimage",
+        "color": "#d8f3ff",
+        "priority": 7
+      },
+      "regenerative": {
+        "zone": "ground",
+        "type": "pulse_ring",
+        "color": "#38d97c",
+        "priority": 6
+      },
+      "fortified": {
+        "zone": "ground",
+        "type": "double_shadow",
+        "color": "#1a1d24",
+        "priority": 8
+      },
+      "summoning": {
+        "zone": "outer_shell",
+        "type": "orbit_sigil",
+        "color": "#b48eff",
+        "priority": 4
+      },
+      "reflective": {
+        "zone": "body_wrap",
+        "type": "specular_glint",
+        "color": "#e6f7ff",
+        "priority": 3
+      }
+    },
+    "unique_mutations": {
+      "vampiric": {
+        "zone": "body_wrap",
+        "type": "eye_dot_and_tether",
+        "color": "#e62e4d",
+        "priority": 2
+      },
+      "enraged": {
+        "zone": "body_wrap",
+        "type": "fissure_glow",
+        "color": "#ff4422",
+        "priority": 2
+      },
+      "thorned": {
+        "zone": "outer_shell",
+        "type": "spike_ring",
+        "color": "#8b9d5e",
+        "priority": 0
+      },
+      "splitting": {
+        "zone": "body_wrap",
+        "type": "seam_fracture",
+        "color": "#a855f7",
+        "priority": 2
+      },
+      "stalwart": {
+        "zone": "outer_shell",
+        "type": "corner_brackets",
+        "color": "#d4af37",
+        "priority": 0
+      }
+    },
+    "elements": {
+      "fire": {
+        "rim": "#ff6a2b",
+        "sheen": "warm_pulse",
+        "particle": "ember_rise",
+        "combat_bias": {
+          "bias": "area_denial",
+          "tell": "ember_pulse",
+          "telegraph_ms": 500
+        }
+      },
+      "water": {
+        "rim": "#2ec4e6",
+        "sheen": "wet_ripple",
+        "particle": "droplet_fall",
+        "combat_bias": {
+          "bias": "ranged_disrupt",
+          "tell": "spray_volley",
+          "telegraph_ms": 450
+        }
+      },
+      "ice": {
+        "rim": "#9be7ff",
+        "sheen": "frost_holo",
+        "particle": "shard_static",
+        "combat_bias": {
+          "bias": "melee_punish",
+          "tell": "frost_nova_sm",
+          "telegraph_ms": 450
+        }
+      },
+      "lightning": {
+        "rim": "#ffe042",
+        "sheen": "arc_flash",
+        "particle": "spark_snap",
+        "combat_bias": {
+          "bias": "ranged_pressure",
+          "tell": "zap_arc",
+          "telegraph_ms": 350
+        }
+      },
+      "nature": {
+        "rim": "#5ec962",
+        "sheen": "matte_organic",
+        "particle": "leaf_drift",
+        "combat_bias": {
+          "bias": "melee_attrition",
+          "tell": "thorn_lash",
+          "telegraph_ms": 400
+        }
+      },
+      "earth": {
+        "rim": "#c28e52",
+        "sheen": "matte_dust",
+        "particle": "pebble_hover",
+        "combat_bias": {
+          "bias": "melee_heavy",
+          "tell": "quake_ring",
+          "telegraph_ms": 600
+        }
+      },
+      "light": {
+        "rim": "#fff1a8",
+        "sheen": "prism_gold",
+        "particle": "halo_mote",
+        "combat_bias": {
+          "bias": "ranged_lane",
+          "tell": "beam_sightline",
+          "telegraph_ms": 550
+        }
+      },
+      "dark": {
+        "rim": "#8e44ad",
+        "sheen": "oil_slick_holo",
+        "particle": "wisp_rise",
+        "combat_bias": {
+          "bias": "flank_lock",
+          "tell": "shadow_step",
+          "telegraph_ms": 400
+        }
+      }
+    }
+  },
   "_doc": "v0.36.3 Adaptations. chance is the share of eligible spawns that roll one (rolled once, at spawn). classes: adapted = 1 mutation, advanced = 1 mutation + element, dual = 2 mutations, exceptional = 2 mutations + element (and sometimes Absolute Physical Resistance). physical.elemental is the share of damage a physical weapon does to an elemental enemy; absolute enemies take none. Elemental hits follow the chart: weak 2x, resist 0.5x, immune 0x.",
   "chance": 0.3,
   "classes": {
