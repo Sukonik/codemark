@@ -132,7 +132,7 @@ export function bossTick(sc, sl, time, dt, d) {
   if (r.vx || r.vy) { const sp = def.speed * r.mult * dt; sc.moveBody(sl, r.vx * sp, r.vy * sp); if(def.drake){const a=arenaOf(sc.dun.bossDungeon);sl.x=Math.max(a[0]+16,Math.min(a[2]-16,sl.x));sl.y=Math.max(a[1]+16,Math.min(a[3]-16,sl.y));} sl.s.setFlipX(r.vx < 0); }
   for (const a of r.acts) bossAct(sc, sl, def, a, time, ux, uy);
   const open = exposed(def, st, time), ph = st.phase;
-  if(!def.drake)bossTell(sc,sl,def,st,G.intelligenceOn());
+  if(!def.drake){const intelligent=G.intelligenceOn();if(intelligent&&ph==='inhale'&&st.breathAim)sl.s.setFlipX(st.breathAim[0]<0);bossTell(sc,sl,def,st,intelligent);}
   sl.s.setPosition(sl.x, sl.y + (ph === 'knee' ? 12 : 0) - (sl.lift || 0)).setDepth(sl.y).setDisplaySize(sl.w, sl.h * (ph === 'knee' ? 0.86 : 1));
   if (sc.time.now - (sl.hurtAt || 0) > 120) {
     if (ph === 'windup' || ph === 'slamWarn' || ph === 'inhale' || ph === 'rear') sl.s.setTint(Math.floor(time / 110) % 2 ? 0xffe9a0 : 0xffffff);
