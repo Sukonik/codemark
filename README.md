@@ -23,17 +23,20 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40 · Real Battles III: The Art of War ⚔️<!--/latest-->
+<!--latest-->v0.40.1.2 · Mob Identity: The Silent Bestiary<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-- Optional Enemy Intelligence AddOn 04 now gives land enemies six individual tactical personalities.
-- Ranged enemies pace themselves around their actual weapon range; wounded bandits retreat and wolves flank.
-- The Bestiary records tactical guidance for encountered enemies. Existing saves, difficulty settings, boss rules and rewards are preserved.
+Adapted mobs display readable physical and elemental visual cues instead of permanent floating names. Original sprites and combat mechanics remain unchanged.
+
+- Seven regular and five unique mutations use layered identity marks
+- Eight elements use distinct rings and micro-effects
+- Two primary shapes plus accents keep complex rolls readable
+- Identity visuals work independently of optional Enemy Intelligence
 
 | Desktop | Phone |
 |---|---|
-| ![Real Battles III in-game Bestiary](docs/screenshots/v0.40/bestiary-desktop.jpg) | <img src="docs/screenshots/v0.40/bestiary-phone.jpg" alt="Real Battles III Bestiary on a phone" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.1.2/desktop.jpg) | <img src="docs/screenshots/v0.40.1.2/phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 

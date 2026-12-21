@@ -4,6 +4,31 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.1.2 · Mob Identity: The Silent Bestiary
+
+Adapted mobs display readable physical and elemental visual cues instead of permanent floating names. Original sprites and combat mechanics remain unchanged.
+
+- Seven regular and five unique mutations use layered identity marks
+- Eight elements use distinct rings and micro-effects
+- Two primary shapes plus accents keep complex rolls readable
+- Identity visuals work independently of optional Enemy Intelligence
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.1.2/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.1.2/m/)
+
+![Gameplay](screenshots/v0.40.1.2/desktop.jpg)
+
+## v0.40.1 · Real Battles IV: Enemy Cooperation
+
+Optional local pack cooperation adds spaced approach lanes, protective positioning and closer ranged support without changing enemy statistics or spawn counts.
+
+- Coordinated approach and separation for eligible allied land mobs
+- Protective units position near ranged allies in the same encounter
+- Solo enemies and AddOn-off combat retain existing behavior
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.1/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.1/m/)
+
+![Gameplay](screenshots/v0.40.1/desktop.jpg)
+
 ## v0.40 · Real Battles III: The Art of War ⚔️
 
 - Optional AddOn 04 enables six land enemy personalities: aggressive, defensive, cowardly, protective, territorial and tactical.

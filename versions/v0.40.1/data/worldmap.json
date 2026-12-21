@@ -1,0 +1,788 @@
+{
+ "_doc": "v0.35 World Map (DRAFT). Marker icons are small stroke paths in a 24x24 box, drawn in the style of Lucide (own paths; swap in Lucide, Icons8 or Noun Project art later under the same ids). Places show once discovered. Fog cells are 8 tiles wide; walking reveals radius tiles.",
+ "cell": 8,
+ "reveal": 14,
+ "scale": 2,
+ "kinds": {
+  "kingdom": "Kingdom seat",
+  "town": "Town",
+  "port": "Port",
+  "island": "Island",
+  "wild": "Wilderness",
+  "camp": "Camp",
+  "dungeon": "Dark place",
+  "region": "Region",
+  "reef": "Reef",
+  "goblin": "Blue goblin village",
+  "dive": "Dive spot",
+  "rumor": "Rumor"
+ },
+ "icons": {
+  "flame": "M12 2c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z",
+  "apple": "M12 7c-2-1-6-1-6 5 0 4 3 8 6 8s6-4 6-8c0-6-4-6-6-5zM12 7c0-2 1-4 3-4",
+  "castle": "M4 21V9h3V6h3v3h4V6h3v3h3v12zM10 21v-4h4v4",
+  "crown": "M3 18 2 7l6 5 4-7 4 7 6-5-1 11zM4 21h16",
+  "anchor": "M12 7v14M7 12H4a8 8 0 0 0 16 0h-3M9 4a3 3 0 1 0 6 0 3 3 0 0 0-6 0",
+  "anvil": "M4 8h16v3h-5l-1 4h3v3H7v-3h3l-1-4H4z",
+  "bolt": "M13 2 5 14h6l-1 8 8-12h-6z",
+  "book": "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17h14",
+  "teacup": "M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3",
+  "sun": "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2",
+  "tree": "M12 22v-6M12 3l6 8h-3l4 6H5l4-6H6z",
+  "skull": "M12 3a8 8 0 0 0-5 14v3h10v-3a8 8 0 0 0-5-14zM9 12h.01M15 12h.01M10 20v-2M14 20v-2",
+  "shell": "M12 21C6 21 3 16 3 11c0-4 4-7 9-7s9 3 9 7c0 5-3 10-9 10zM12 4v17M7 6l2 15M17 6l-2 15",
+  "tent": "M3 20 12 4l9 16zM12 20v-6",
+  "palm": "M12 21V10M12 10c-3-4-7-3-8-1 3-1 5 0 8 1zM12 10c3-4 7-3 8-1-3-1-5 0-8 1zM12 10c-1-4 0-6 1-7-1 3 0 5-1 7M3 21h18",
+  "arch": "M5 21V10a7 7 0 0 1 14 0v11M5 21h14M9 21v-6a3 3 0 0 1 6 0v6",
+  "ship": "M3 16l2 4h14l2-4zM12 3v10M12 4l6 8h-6",
+  "mountain": "M3 20l6-12 4 7 3-4 5 9z",
+  "wave": "M2 14c3-3 5 3 8 0s5 3 8 0 3 0 4-1M2 19c3-3 5 3 8 0s5 3 8 0",
+  "cairn": "M8 20h8M7 20l2-5h6l2 5M9.5 15l1-4h3l1 4M11 11l.5-3h1l.5 3",
+  "tower": "M8 21V8L6 5h12l-2 3v13zM10 12h4M10 16h4",
+  "house": "M3 12 12 4l9 8M5 10v10h14V10",
+  "lotus": "M12 20c-4 0-8-3-9-8 4 0 7 2 9 5 2-3 5-5 9-5-1 5-5 8-9 8zM12 17c-2-3-2-7 0-10 2 3 2 7 0 10z",
+  "fish": "M3 12c4-6 12-6 15 0-3 6-11 6-15 0zM18 12l4-4v8zM8 11h.01",
+  "compass": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z",
+  "pin": "M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+  "goblin": "M12 5c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7zM5 9 1.5 6M19 9l3.5-3M9 11h.01M15 11h.01M9 15c1.5 1 4.5 1 6 0",
+  "pearl": "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.5 10a3.5 3.5 0 0 1 3-2.5",
+  "question": "M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.5v.1",
+  "star": "M12 2.5l2.9 6.2 6.8.8-5 4.6 1.4 6.7-6.1-3.4-6.1 3.4 1.4-6.7-5-4.6 6.8-.8z"
+ },
+ "markers": [
+  {
+   "id": "emberwell",
+   "icon": "flame",
+   "kind": "town",
+   "major": true
+  },
+  {
+   "id": "saltby",
+   "icon": "anchor",
+   "kind": "port",
+   "major": true
+  },
+  {
+   "id": "cairn",
+   "icon": "cairn",
+   "kind": "town",
+   "major": true
+  },
+  {
+   "id": "arsenale",
+   "icon": "anvil",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "camp",
+   "icon": "tent",
+   "kind": "camp",
+   "major": false
+  },
+  {
+   "id": "teahaven",
+   "icon": "goblin",
+   "kind": "goblin",
+   "major": true
+  },
+  {
+   "id": "bamboo_forest",
+   "icon": "tree",
+   "kind": "wild",
+   "major": false
+  },
+  {
+   "id": "snagwood",
+   "icon": "tree",
+   "kind": "wild",
+   "major": false
+  },
+  {
+   "id": "gloomwilds",
+   "icon": "skull",
+   "kind": "dungeon",
+   "major": true
+  },
+  {
+   "id": "isla_brisa",
+   "icon": "palm",
+   "kind": "island",
+   "major": false
+  },
+  {
+   "id": "cayo_coral",
+   "icon": "shell",
+   "kind": "island",
+   "major": false
+  },
+  {
+   "id": "port_marisol",
+   "icon": "ship",
+   "kind": "port",
+   "major": true
+  },
+  {
+   "id": "isla_tortuga",
+   "icon": "palm",
+   "kind": "island",
+   "major": false
+  },
+  {
+   "id": "cayo_hueso",
+   "icon": "skull",
+   "kind": "island",
+   "major": false
+  },
+  {
+   "id": "isla_calavera",
+   "icon": "skull",
+   "kind": "island",
+   "major": false
+  },
+  {
+   "id": "cayo_perla",
+   "icon": "shell",
+   "kind": "island",
+   "major": false
+  },
+  {
+   "id": "isla_ron",
+   "icon": "palm",
+   "kind": "island",
+   "major": false
+  },
+  {
+   "id": "roca_negra",
+   "icon": "mountain",
+   "kind": "island",
+   "major": false
+  },
+  {
+   "id": "gateway",
+   "icon": "arch",
+   "kind": "town",
+   "major": true
+  },
+  {
+   "id": "alder_archive",
+   "icon": "book",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "fort_dunmore",
+   "icon": "castle",
+   "kind": "town",
+   "major": true
+  },
+  {
+   "id": "hartfield_ranch",
+   "icon": "house",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "kingsreach",
+   "icon": "crown",
+   "kind": "kingdom",
+   "major": true
+  },
+  {
+   "id": "applewick",
+   "icon": "apple",
+   "kind": "town",
+   "major": true
+  },
+  {
+   "id": "hawkfall",
+   "icon": "tower",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "foxhollow",
+   "icon": "house",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "lyceria",
+   "icon": "book",
+   "kind": "kingdom",
+   "major": true
+  },
+  {
+   "id": "voltgard",
+   "icon": "bolt",
+   "kind": "kingdom",
+   "major": true
+  },
+  {
+   "id": "barren_reach",
+   "icon": "sun",
+   "kind": "wild",
+   "major": false
+  },
+  {
+   "id": "yuhold",
+   "icon": "anvil",
+   "kind": "kingdom",
+   "major": true
+  },
+  {
+   "id": "hammerdeep",
+   "icon": "mountain",
+   "kind": "town",
+   "major": true
+  },
+  {
+   "id": "maravel",
+   "icon": "ship",
+   "kind": "port",
+   "major": true
+  },
+  {
+   "id": "ti_bodu",
+   "icon": "palm",
+   "kind": "island",
+   "major": false
+  },
+  {
+   "id": "lienhoa",
+   "icon": "lotus",
+   "kind": "town",
+   "major": true
+  },
+  {
+   "id": "tidegate",
+   "icon": "arch",
+   "kind": "kingdom",
+   "major": true
+  },
+  {
+   "id": "tirtana",
+   "icon": "palm",
+   "kind": "town",
+   "major": true
+  },
+  {
+   "id": "coral_gate",
+   "icon": "arch",
+   "kind": "reef",
+   "major": false
+  },
+  {
+   "id": "coral_wilds",
+   "icon": "shell",
+   "kind": "reef",
+   "major": false
+  },
+  {
+   "id": "coral_square",
+   "icon": "fish",
+   "kind": "reef",
+   "major": true
+  },
+  {
+   "id": "kawayan",
+   "icon": "palm",
+   "kind": "kingdom",
+   "major": true
+  },
+  {
+   "id": "shademere_shore",
+   "icon": "tree",
+   "kind": "wild",
+   "major": false
+  },
+  {
+   "id": "lumot",
+   "icon": "house",
+   "kind": "town",
+   "major": true
+  },
+  {
+   "id": "shademere_swamp",
+   "icon": "tree",
+   "kind": "wild",
+   "major": false
+  },
+  {
+   "id": "merienda",
+   "icon": "house",
+   "kind": "town",
+   "major": true
+  },
+  {
+   "id": "tirtana_dive",
+   "icon": "pearl",
+   "kind": "dive",
+   "major": true,
+   "name": "Dive pier: Coral Wilds and the underwater city",
+   "showIf": "tirtana"
+  },
+  {
+   "id": "coral_rumor",
+   "place": "coral_wilds",
+   "x": 862,
+   "y": 600,
+   "icon": "question",
+   "kind": "rumor",
+   "major": true,
+   "name": "Rumor: a city beneath the sea",
+   "always": true,
+   "hideIf": "coral_square"
+  }
+ ],
+ "kingdoms": [
+  {
+   "text": "Kingdom 1",
+   "seat": "kingsreach",
+   "x": 109,
+   "y": 232
+  },
+  {
+   "text": "Kingdom 2",
+   "seat": "lyceria",
+   "x": 104,
+   "y": 372
+  },
+  {
+   "text": "Kingdom 3",
+   "seat": "voltgard",
+   "x": 105,
+   "y": 457
+  },
+  {
+   "text": "Kingdom 4",
+   "seat": "yuhold",
+   "x": 200,
+   "y": 524
+  },
+  {
+   "text": "Kingdom 5",
+   "seat": "tidegate",
+   "x": 640,
+   "y": 574
+  },
+  {
+   "text": "Kingdom 6",
+   "seat": "kawayan",
+   "x": 815,
+   "y": 380
+  },
+  {
+   "text": "Kingdom 7",
+   "seat": null,
+   "x": 810,
+   "y": 150,
+   "unknown": true
+  },
+  {
+   "text": "Uncharted waters",
+   "seat": null,
+   "x": 480,
+   "y": 410,
+   "unknown": true,
+   "sea": true
+  }
+ ],
+ "kingdomNames": {
+  "kingsreach": "Aldermark",
+  "lyceria": "Lyceria",
+  "voltgard": "Voltgard",
+  "yuhold": "Yuhold",
+  "tidegate": "The Tidegate",
+  "kawayan": "Shademere"
+ },
+ "regions": [
+  {
+   "place": "marches",
+   "x": 104,
+   "y": 224
+  },
+  {
+   "place": "eastern_downs",
+   "x": 174,
+   "y": 262
+  },
+  {
+   "place": "western_fells",
+   "x": 32,
+   "y": 262
+  },
+  {
+   "place": "eastern_heath",
+   "x": 171,
+   "y": 336
+  },
+  {
+   "place": "western_steppe",
+   "x": 32,
+   "y": 336
+  },
+  {
+   "place": "sunscar_ridge",
+   "x": 171,
+   "y": 424
+  },
+  {
+   "place": "dustwind_plain",
+   "x": 32,
+   "y": 436
+  },
+  {
+   "place": "orchard_road",
+   "x": 104,
+   "y": 313
+  },
+  {
+   "place": "ashcombe_fields",
+   "x": 126,
+   "y": 188
+  },
+  {
+   "place": "wardwood_west",
+   "x": 66,
+   "y": 214
+  },
+  {
+   "place": "wardwood_east",
+   "x": 138,
+   "y": 214
+  },
+  {
+   "place": "cairn_lane",
+   "x": 52,
+   "y": 61
+  },
+  {
+   "place": "gloomwilds",
+   "x": 97,
+   "y": 111
+  },
+  {
+   "place": "coral_wilds",
+   "x": 838,
+   "y": 600
+  }
+ ],
+ "atlas": [
+  {
+   "id": "north_reach",
+   "name": "Chart of the Northern Reach",
+   "rect": [
+    0,
+    -45,
+    260,
+    150
+   ],
+   "price": 40,
+   "sold": [
+    "store"
+   ],
+   "blurb": "Emberwell, Saltby, Cairn, Teahaven, the Gloomwilds and the northern isles."
+  },
+  {
+   "id": "aldermark",
+   "name": "Chart of Aldermark",
+   "rect": [
+    0,
+    150,
+    215,
+    310
+   ],
+   "price": 80,
+   "sold": [
+    "kingsreach_market"
+   ],
+   "blurb": "The Gateway, Fort Dunmore, the Marches and Kingsreach."
+  },
+  {
+   "id": "lyceria",
+   "name": "Chart of Lyceria",
+   "rect": [
+    0,
+    300,
+    215,
+    450
+   ],
+   "price": 100,
+   "sold": [
+    "applewick_market"
+   ],
+   "blurb": "Applewick, the Orchard Road and Lyceria."
+  },
+  {
+   "id": "voltgard",
+   "name": "Chart of Voltgard and the Barren Reach",
+   "rect": [
+    0,
+    440,
+    320,
+    540
+   ],
+   "price": 120,
+   "sold": [
+    "lantern_market"
+   ],
+   "blurb": "The city of light and the dry land beside it."
+  },
+  {
+   "id": "yuhold",
+   "name": "Chart of Yuhold and Hammerdeep",
+   "rect": [
+    0,
+    535,
+    320,
+    676
+   ],
+   "price": 140,
+   "sold": [
+    "hd_market"
+   ],
+   "blurb": "The forge city and the mountain halls beneath it."
+  },
+  {
+   "id": "tidegate",
+   "name": "Chart of the Tidegate and the Tide Isles",
+   "rect": [
+    283,
+    540,
+    720,
+    676
+   ],
+   "price": 160,
+   "sold": [
+    "mv_spice_market",
+    "lh_market_hall"
+   ],
+   "blurb": "Maravel, the Tide Isles, Lienhoa and the Tidegate."
+  },
+  {
+   "id": "tirtana",
+   "name": "Chart of Tirtana and the Coral Reef",
+   "rect": [
+    720,
+    540,
+    920,
+    676
+   ],
+   "price": 180,
+   "sold": [
+    "tir_spice_exchange",
+    "cs_pasar_terapung"
+   ],
+   "blurb": "The spice harbor, the Coral Wilds and Coral Square."
+  },
+  {
+   "id": "shademere",
+   "name": "Chart of Shademere",
+   "rect": [
+    700,
+    252,
+    920,
+    540
+   ],
+   "price": 200,
+   "sold": [
+    "kw_palengke",
+    "lm_post"
+   ],
+   "blurb": "The sea lane north, the gulf, Kawayan, the swamp boardwalk, Lumot and Merienda Green on the outer border."
+  }
+ ],
+ "plan": {
+  "_doc": "Space held on the chart for the kingdoms still to be built (v0.35.3). Tile rects in map space (y can be negative). The L grows into a U: the south band turns north up the east side. Kingdom 6 sits above Coral Square and Kingdom 7 above it. The big square between the arms is open water with land for the endgame; it stays unnamed and unreachable until Kingdom 7 is beaten. The builders fill these rects later; nothing here changes the playable map.",
+  "zones": [
+   {
+    "id": "k6",
+    "rect": [
+     700,
+     252,
+     919,
+     540
+    ],
+    "kind": "land"
+   },
+   {
+    "id": "k7",
+    "rect": [
+     700,
+     -40,
+     919,
+     248
+    ],
+    "kind": "land"
+   },
+   {
+    "id": "deep",
+    "rect": [
+     250,
+     -40,
+     690,
+     540
+    ],
+    "kind": "sea"
+   },
+   {
+    "id": "k8",
+    "rect": [
+     340,
+     310,
+     640,
+     500
+    ],
+    "kind": "far"
+   }
+  ],
+  "isles": [
+   [
+    665,
+    200
+   ],
+   [
+    610,
+    270
+   ],
+   [
+    300,
+    330
+   ],
+   [
+    330,
+    470
+   ],
+   [
+    560,
+    500
+   ],
+   [
+    660,
+    380
+   ],
+   [
+    690,
+    470
+   ],
+   [
+    280,
+    200
+   ],
+   [
+    300,
+    90
+   ],
+   [
+    675,
+    40
+   ],
+   [
+    675,
+    130
+   ]
+  ],
+  "route": [
+   [
+    748,
+    566
+   ],
+   [
+    758,
+    500
+   ],
+   [
+    815,
+    452
+   ],
+   [
+    815,
+    340
+   ],
+   [
+    815,
+    270
+   ],
+   [
+    880,
+    215
+   ],
+   [
+    860,
+    150
+   ],
+   [
+    860,
+    -10
+   ]
+  ]
+ },
+ "inset": {
+  "x": 258,
+  "y": -28,
+  "w": 300
+ },
+ "rumors": [
+  {
+   "id": "coral_rumor",
+   "x": 835,
+   "y": 600,
+   "r": 70,
+   "flag": "coralRumorHeard",
+   "needsFlag": "kingdom5Linked",
+   "skipIfFlag": "coralSquareOpen",
+   "quest": "reef_welcome",
+   "title": "Down to the Reef",
+   "lines": [
+    "Hold still. Do you feel that hum? Something under this water is humming back.",
+    "Rumor says there is a whole city beneath the sea out here, with lamps and streets. The divers on the Tirtana shore would know the way down.",
+    "I put it on your map. Pak Dimas by the shore can set you up with a diver's set."
+   ]
+  },
+  {
+   "id": "eighth_signal_wattle",
+   "x": 759,
+   "y": -6,
+   "flag": "eighthSignalHeard",
+   "needsFlag": "k7RoadOpen",
+   "start": "eighth_signal",
+   "quest": "eighth_signal",
+   "title": "The Eighth Signal",
+   "r": 22,
+   "lines": [
+    "Hold on. There is a signal in the rock, and the folk here all talk about a sea behind the Western Wall.",
+    "I do not think it is a coincidence. I marked the gate on your compass, and the quest list: follow the gold marker."
+   ]
+  },
+  {
+   "id": "eighth_signal_ironbark",
+   "x": 718,
+   "y": -6,
+   "flag": "eighthSignalHeard",
+   "needsFlag": "k7RoadOpen",
+   "start": "eighth_signal",
+   "quest": "eighth_signal",
+   "title": "The Eighth Signal",
+   "r": 22,
+   "lines": [
+    "Hold on. There is a signal in the rock, and the folk here all talk about a sea behind the Western Wall.",
+    "I do not think it is a coincidence. I marked the gate on your compass, and the quest list: follow the gold marker."
+   ]
+  },
+  {
+   "id": "eighth_gate_sight",
+   "x": 708,
+   "y": 41,
+   "r": 12,
+   "flag": "k8GateFound"
+  },
+  {
+   "id": "eighth_landing_sight",
+   "x": 687,
+   "y": 41,
+   "r": 6,
+   "flag": "k8LandingSeen"
+  }
+ ]
+}
