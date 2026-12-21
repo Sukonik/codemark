@@ -1,3 +1,4 @@
+import {FOLLOWER_PATTERNS, followerPattern, followerAuto, hostileTarget, selectFollowerTarget, meleeGoal} from './follower-tactics.js';
 import {navalProfile, navalState, navalSteering, navalTick, waterLine, cancelNaval, updateNavalEffects} from './naval-intelligence.js';
 import { combatLocked, tacticalPursuit } from './difficulty.js';
 import { updateMobIdentity } from './mob-identity.js';
@@ -2235,7 +2236,7 @@ export class WorldScene extends Phaser.Scene {
       if (!this.sailing && sp.scoutUntil > this.time.now) { const a = sp.scoutDir || 0; tx = S.pos.x + Math.cos(a) * (sp.fishing ? 0 : 240); ty = S.pos.y + Math.sin(a) * (sp.fishing ? 0 : 240); mode = 'scout'; if (sp.fishing) { tx = S.pos.x + 30; ty = S.pos.y; } } else {
         sp.fishing = false;
         if (sp.engage) {
-          for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y); if (d < bd) { bd = d; tgt = sl; } }
+          for (const sl of this.slimes) { if (!this.allyHostile(sl)) continue; const d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y); if (d < bd) { bd = d; tgt = sl; } }
           if (tgt) mode = 'slime'; else if (!this.sailing && (k === 'eagle' || tr?.game)) { for (const a of this.fauna) { if (a.def.tend || a.hp <= 0) continue; const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); if (d < bd) { bd = d; tgt = a; } } if (tgt) mode = 'game'; }
         }
         if (tgt && this.sailing && Math.hypot(tgt.x - S.pos.x, tgt.y - S.pos.y) > 170) { tgt = null; mode = 'follow'; }   // v0.39.4.1: at sea the eagle only takes foes close to the boat, so it never chases off across the water
@@ -2332,10 +2333,12 @@ export class WorldScene extends Phaser.Scene {
     }
     return tr[0] || { x: G.S.pos.x, y: G.S.pos.y };
   }
+  allyContext() { return {now:G.nowMin(),hour:G.hourNow(),mode:this.sailing?'boat':G.underwater()?'dive':'land'}; }
+  allyHostile(m,ctx=this.allyContext()) { return hostileTarget(m,ctx) && !(m.cfg.keyHunt&&!m.provoked&&!(G.S.inv.coral_key>0||G.S.inv.scarlet_key>0)); }
   updateFollowers(time) {
     const S = G.S, tr = this.trail, last = tr[tr.length - 1], dt = Math.min(0.05, (time - (this.lastFt || time)) / 1000); this.lastFt = time;
     if (!last || Math.hypot(S.pos.x - last.x, S.pos.y - last.y) >= 5) { tr.push({ x: S.pos.x, y: S.pos.y }); if (tr.length > 160) tr.shift(); }
-    const party = G.partyIds();
+    const party = G.partyIds(), ctx=this.allyContext(), settings=S.followers.settings;
     for (const n of this.npcs) {
       const def = G.followerDef(n.id); if (!def) continue;
       const idx = party.indexOf(n.id);
@@ -2345,16 +2348,19 @@ export class WorldScene extends Phaser.Scene {
           n.fx = S.pos.x + (idx - 1) * 12; n.fy = S.pos.y + 2 + (idx % 2) * 3; n.walking = 0;
           n.s.setPosition(n.fx, n.fy - 10 + Math.sin(time / 420 + idx) * 1.5).setDepth(S.pos.y + 1 + idx).setVisible(true);
           if (n.wpn) n.wpn.setPosition(n.s.x + 15, n.s.y - 6).setDepth(n.s.y + 1).setVisible(true);
-          if (def.role === 'combat') this.followerFight(n, def, time);
+          if (def.role === 'combat') this.followerFight(n, def, time,ctx);
           continue;
         }
         if (n.fx === undefined || n.fstate0 !== 'party') { n.fx = n.s.x; n.fy = n.s.y; }
         n.fstate0 = 'party';
-        const p = this.trailAt((idx + 1) * G.followerGap(n.id)), dx = p.x - n.fx, dy = p.y + 4 - n.fy, d = Math.hypot(dx, dy);
+        const rank = this.trailAt((idx + 1) * G.followerGap(n.id));
+        const goal=def.role==='combat'&&!n.downUntil&&G.compShown(n.id)&&followerPattern(settings)!=='hold'?meleeGoal(this.slimes,{x:n.fx,y:n.fy},S.pos,settings,G.followerWeapon(n.id),ctx):null;
+        const chase=goal&&this.allyHostile(goal.target,ctx)&&Math.hypot(n.fx-S.pos.x,n.fy-S.pos.y)<300;
+        const p=chase?{x:goal.x,y:goal.y-4}:rank, dx=p.x-n.fx,dy=p.y+4-n.fy,d=Math.hypot(dx,dy);
         if (d > 300) { n.fx = p.x; n.fy = p.y + 4; }                            // far behind (a load or a long sleep): rejoin at once
         else if (d > 5) {                                                       // a deadband and a speed cap, so they glide instead of jittering
           const m = Math.min(d, Math.min(SPEED * 1.15, d * 7) * dt);
-          n.fx += dx / d * m; n.fy += dy / d * m; n.walking = time;
+          if(chase){const body={x:n.fx,y:n.fy};this.moveBody(body,dx/d*m,dy/d*m);n.fx=body.x;n.fy=body.y;}else{n.fx += dx / d * m; n.fy += dy / d * m;} n.walking = time;
           if (Math.abs(dx) > 2) n.s.setFlipX(dx < 0);
         }
         const bob = n.walking && time - n.walking < 120 ? Math.abs(Math.sin(time / 90)) * 2 : 0;
@@ -2400,7 +2406,7 @@ export class WorldScene extends Phaser.Scene {
     const sp = this.fishSp, d = G.petDef(id), bob = Math.sin(time / 380) * 4, tx = S.pos.x - 26 + Math.cos(time / 1100) * 10, ty = S.pos.y - 22 + bob;
     sp.setVisible(true).setPosition(sp.x + (tx - sp.x) * 0.08, sp.y + (ty - sp.y) * 0.08).setDepth(S.pos.y + 2).setFlipX(S.pos.x < sp.x);
     if (d?.traits && time > (this.fishHitAt || 0)) {
-      let best = null, bd = 130; for (const m of this.slimes) { if (m.hp <= 0 || (m.cfg.neutral && !m.provoked) || !m.cfg.reef) continue; const q = Math.hypot(m.x - sp.x, m.y - sp.y); if (q < bd) { bd = q; best = m; } }
+      let best = null, bd = 130; for (const m of this.slimes) { if (!this.allyHostile(m)||!m.cfg.reef) continue; const q = Math.hypot(m.x - sp.x, m.y - sp.y); if (q < bd) { bd = q; best = m; } }
       if (best) { this.fishHitAt = time + d.traits.everyMs; this.hitSrc = 'pet'; this.hurtSlime(best, d.traits.hit); this.float(sp.x, sp.y - 20, G.petName(id) + '!', '#8ad8ff'); }
     } else if (d?.finds && time > (this.fishFindAt ||= time + 60000)) {
       this.fishFindAt = time + 90000; const f = G.fishFind(id); if (f) { this.float(sp.x, sp.y - 24, `${G.petName(id)} found ${G.item(f)?.name || f}`, '#9fe8c8'); refreshHud(); }
@@ -2410,7 +2416,7 @@ export class WorldScene extends Phaser.Scene {
   followerPower(n, def, time) {
     const rk = G.ketakRank(), p0 = def.power, p = rk ? { ...p0, everyMs: Math.round(p0.everyMs * (1 - 0.12 * rk)), amount: Math.round((p0.amount || 0) * (1 + 0.25 * rk)), stunMs: Math.round((p0.stunMs || 0) * (1 + 0.25 * rk)), breakMs: Math.round((p0.breakMs || 0) * (1 + 0.25 * rk)) } : p0;   // v0.33.4: Ketak ranks
     if (n.downUntil || time < (n.powerAt || 0)) return;
-    const S = G.S, foes = r => this.slimes.filter(m => m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < r && !(m.cfg.neutral && !m.provoked) && !m.cfg.sea === !this.sailing);
+    const S = G.S, ctx=this.allyContext(), foes = r => followerAuto(S.followers.settings)?this.slimes.filter(m => this.allyHostile(m,ctx) && Math.hypot(m.x-S.pos.x,m.y-S.pos.y)<r):[];
     const ring = (x, y, col) => { const c = this.add.circle(x, y, 12).setStrokeStyle(3, col).setDepth(9000); this.tweens.add({ targets: c, scale: 7, alpha: 0, duration: 700, onComplete: () => c.destroy() }); };
     if (p.kind === 'pulse') {                                            // Crystal Pulse: heals, clears poison; between fights it lights up the nearest unfound purple box
       if (S.hp < S.maxHp * 0.75 || S.status?.poison > 0) {
@@ -2457,17 +2463,19 @@ export class WorldScene extends Phaser.Scene {
     if (S.status?.poison > 0) { G.curePoison(); this.float(n.s.x, n.s.y - 50, 'cured', '#9be39b'); }
     if (S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + def.heal.amount); this.float(n.s.x, n.s.y - 50, `+${def.heal.amount} hp`, '#9be39b'); refreshHud(); }
   }
-  followerFight(n, def, time) {
-    if (n.downUntil || time < (n.hitAt || 0)) return;
-    const fw = G.followerWeapon(n.id); let best = null, bd = fw?.ranged ? Math.min(190, fw.reach) : 90;   // v0.16.2: an archer reaches farther
-    for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - n.s.x, sl.y - n.s.y); if (d < bd) { bd = d; best = sl; } }
-    if (!best) return;
+  followerFight(n, def, time,ctx=this.allyContext()) {
+    const S=G.S,settings=S.followers.settings;
+    if (!followerAuto(settings)||n.downUntil||!G.compShown(n.id)||time<(n.hitAt||0))return;
+    const fw=G.followerWeapon(n.id),pattern=followerPattern(settings),range=fw?.ranged?Math.min(190,fw.reach):pattern==='hold'||this.sailing?90:Math.max(36,Math.min(60,fw?.reach||44));
+    const best=selectFollowerTarget(this.slimes,n.s,S.pos,range,ctx);if(!best||!this.allyHostile(best,ctx))return;
+    if(!fw?.ranged&&pattern!=='hold'&&!this.sailing&&!this.free(best.x,best.y,2,2))return;
+    n.s.setFlipX(best.x<n.s.x);
     n.hitAt = time + def.everyMs * (fw?.ranged ? 1.2 : 1);
     if (fw?.ranged) { const c = this.add.circle(n.s.x, n.s.y - 14, 3.5, Phaser.Display.Color.HexStringToColor(fw.color || '#ffffff').color).setDepth(7000); this.tweens.add({ targets: c, x: best.x, y: best.y - 10, duration: 120, onComplete: () => c.destroy() }); }
     best.by = null;                                                // a follower's kill is not yours
     const h = G.followerDamage(n.id); this.hurtSlime(best, h.dmg,0,0,fw?.ranged?'ranged':'melee',weaponElements(fw)); if(best.cfg.dboss?.drake && fw?.fx?.burn && best.hp>0) this.hurtSlime(best,fw.fx.burn.dmg,0,0,'other',['fire']);
     if (h.crit) this.float(n.s.x, n.s.y - 50, 'crit!', '#ffd36a');
-    if (def.twin && best.hp > 0) this.time.delayedCall(120, () => { if (best.hp > 0) this.hurtSlime(best, G.followerDamage(n.id).dmg,0,0,fw?.ranged?'ranged':'melee',weaponElements(fw)); });
+    if (def.twin && best.hp > 0) this.time.delayedCall(120, () => { if (followerAuto(G.S.followers.settings)&&G.partyIds().includes(n.id)&&!n.downUntil&&this.allyHostile(best)) this.hurtSlime(best, G.followerDamage(n.id).dmg,0,0,fw?.ranged?'ranged':'melee',weaponElements(fw)); });
     this.tweens.add({ targets: n.s, y: n.s.y - 4, duration: 80, yoyo: true });
     this.tweens.add({ targets: n.s, angle: n.s.flipX ? -9 : 9, duration: 90, yoyo: true });   // a quick lunge instead of a floating blade
   }
