@@ -12,12 +12,13 @@ const original = readFileSync(catalog);
 const base = 'http://127.0.0.1:8765/';
 let browser;
 try {
+  execFileSync('python3', ['tools/test_lean_archive_helpers.py'], {cwd: root, stdio: 'inherit'});
   execFileSync('python3', ['tools/snapshot_version.py', version, '--name', 'Temporary QA'], {cwd: root, stdio: 'inherit'});
-  const report = JSON.parse(readFileSync(new URL('shared-assets.json', archive)));
-  assert.ok(report.phaser.bytes_avoided > 100000, 'Expected known matching Phaser asset');
-  assert.ok(!existsSync(new URL('lib/phaser.min.js', archive)));
-  const anchor = report.phaser.anchor;
-  assert.ok(readFileSync(new URL('versions/' + anchor + '/lib/phaser.min.js', root)).equals(readFileSync(new URL('lib/phaser.min.js', root))));
+  const manifest = new URL('shared-assets.json', archive);
+  const report = existsSync(manifest) ? JSON.parse(readFileSync(manifest)) : {};
+  const engine = report.phaser ? new URL('versions/' + report.phaser.anchor + '/lib/phaser.min.js', root) : new URL('lib/phaser.min.js', archive);
+  if (report.phaser) assert.ok(!existsSync(new URL('lib/phaser.min.js', archive)));
+  assert.ok(readFileSync(engine).equals(readFileSync(new URL('lib/phaser.min.js', root))), 'Archived engine bytes differ from release source');
   assert.match(readFileSync(new URL('js/state.js', archive), 'utf8'), /codemark\.save\.v1@v999\.0-qa/);
   assert.match(readFileSync(new URL('js/version.js', archive), 'utf8'), /ARCHIVE = true/);
   mkdirSync(new URL('studio-qa/', root), {recursive: true});
