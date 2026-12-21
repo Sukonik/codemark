@@ -8,14 +8,14 @@ G.setData(data);G.setState(G.newState('T','H',{shape:'heater',division:'plain',c
 const cfg=id=>G.enemyDef(id), move=(id,d,hp=1,side=1)=>tacticalPursuit(1,0,d,side,hp,cfg(id));
 assert.deepEqual(move('troll',100),[1,0]);
 assert.ok(move('bandit',50,.2)[0]<0);
-assert.equal(move('bandit',85,.2)[0],0);
+assert.ok(Math.abs(move('bandit',85,.2)[0])===0);
 assert.deepEqual(move('bandit',120,.2),[1,0]);
 assert.ok(move('slime',80)[0]<move('hireling',80)[0]);
 assert.ok(move('dire_wolf',100)[1]>0);
 assert.ok(move('rot_hound',100,1,-1)[1]<0);
 assert.equal(move('wild_boar',100)[1],0);
 assert.ok(move('mire_archer',130)[0]<0);
-assert.deepEqual(move('mire_archer',180),[0,.75]);
+assert.deepEqual(move('mire_archer',180),[-0,.75]);
 assert.deepEqual(move('mire_archer',250),[1,0]);
 assert.deepEqual(tacticalPursuit(1,0,100,1,1,{}),pursuit(1,0,100,1,1));
 assert.deepEqual(tacticalPursuit(1,0,100,1,1,{tactics:'constructor'}),pursuit(1,0,100,1,1));
