@@ -23,20 +23,18 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.1.3 · Elemental Combat: Read the Threat<!--/latest-->
+<!--latest-->v0.40.1.4 · Elemental Combat IV: Clarity and Counterplay<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Optional elemental attacks turn adapted creature visuals into readable, dodgeable threats. Each attack locks its shape before resolving.
+Refined non-text mob identity and readable elemental attack impacts.
 
-- Eight element profiles with distinct radial, lane and targeted attacks
-- 300–600 ms visible telegraphs and bounded cooldowns
-- Only one active elemental windup at a time; no overlapping beams
-- AddOn-off and boss combat unchanged; ice briefly chills on hit
+- Fixed warning lanes and distinct impact patterns
+- Shape-based identity accents, quiet motion and safe effect cleanup
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.1.3/fire-desktop.jpg) | <img src="docs/screenshots/v0.40.1.3/fire-phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.1.4/fire-desktop.jpg) | <img src="docs/screenshots/v0.40.1.4/fire-phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 

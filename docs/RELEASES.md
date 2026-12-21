@@ -4,6 +4,17 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.1.4 · Elemental Combat IV: Clarity and Counterplay
+
+Refined non-text mob identity and readable elemental attack impacts.
+
+- Fixed warning lanes and distinct impact patterns
+- Shape-based identity accents, quiet motion and safe effect cleanup
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.1.4/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.1.4/m/)
+
+![Gameplay](screenshots/v0.40.1.4/fire-desktop.jpg)
+
 ## v0.40.1.3 · Elemental Combat: Read the Threat
 
 Optional elemental attacks turn adapted creature visuals into readable, dodgeable threats. Each attack locks its shape before resolving.
