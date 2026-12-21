@@ -1,0 +1,69 @@
+# CodeMark Sprite Studio V10 | The Sovereign Foundry & Royal Collection
+
+Design handoff for Ari and Cole | 2026-12-21 | Documentation only
+
+## Approved direction
+V10 is a studio-wide modernization, not just a Sovereign generator. Preserve V9 roster, historical version, presets, audit and filters. Add a dedicated Sovereign Beasts tab, split into Hidden Seven and Sovereign Five. Apply Ark's Papercraft and Royal Anime styles across humanoid collections, and Arkamor's Beast style across all mobs, wildlife, livestock, aquatic creatures, elites and bosses. Ordinary animals do not automatically gain armor or aggression.
+
+## Master reference assets
+User supplied three original WebP files in chat: Ark Papercraft.webp (world follower, layered cardstock), Ark Royal Anime.webp (full-body character art, dialogue/MarkBook), Arkamor.webp (ivory ram, gold horns, jade armor). Preserve original files, face, proportions, golden ponytail, bronze skin, burgundy/gold outfit, hammer and ram heraldry. These files are not attached to this documentation PR; import exact originals before implementation, verify alpha, hash, edges and licensing/provenance. Never replace approved art silently. Existing Urulok and Wardok art remain unchanged.
+
+## THE COLLECTION
+Tabs: NPC Collection; Male Adventurers; Female Adventurers; Royal Bestiary; Sovereign Beasts; Hidden Realms (draft); Saved Collection.
+Retain Export roster presets, Export audit, search and existing V9 collection/family, release, tier, region/faction, species, life stage and presentation filters, including all existing values. Add generation (V9/V10), artwork style, artwork status, creature behavior/class, sovereign type, pose, transparency and source filters. Preserve existing roster IDs and saved presets.
+
+## Sovereign Beasts
+Hidden Seven: each has three bases (Royal Papercraft Beast, Royal Papercraft humanoid sprite, Royal Anime full-body character art).
+| Kingdom | Beast | Follower |
+|---|---|---|
+| K1 | Arkamor | Arka Morven (Ark) |
+| K2 | Fenrath | Fenna Rathwyn (Fen) |
+| K2 | Ravash | Ravan Toshin (Rav) |
+| K3 | Tauragon | Taura Gant (Tau) |
+| K4 | Serynth | Seraya Nyth (Sery) |
+| K4 | Skarvok | Skara Nyth (Skar) |
+| K5 | Lunareth | Lunara Ethiel (Luna) |
+
+Sovereign Five: one Beast base each: Urulok (K6), Veyron and Sunvar (K8), Grand Wardok and Borugath (K9). Total 26 primary bases, excluding poses. Ark's three supplied; Fen/Tau/Sery/Luna earlier filenames referenced but contents not yet verified. Rav/Skar artwork pending verification. Existing Urulok and Wardok references preserved. See [original roster](twelve-sovereign-beasts.md). No recruitment or story changes in studio.
+
+## Universal style profiles
+- Royal Papercraft V10: layered cut cardstock, tactile edges, expressive faces, dimensional clothing, readable weapons and silhouettes. NPC, male/female adventurer, follower and hidden realm humanoids.
+- Royal Anime V10: consistent identity, natural anatomy, individual hair, expressive faces, refined fantasy costumes. Same humanoid collections; portraits may be cropped from full-body source.
+- Royal Beast V10: species-specific layered fur/scales/feathers, organic anatomy and distinctive silhouette; Royal Bestiary and creature entries across all tabs. Distinguish peaceful wildlife, domestic, aggressive, magical, elite and boss classes.
+- Legacy V9 remains selectable. Saved Collection accepts all styles.
+
+## Identity and technical contract
+Stable character ID links bases, style, provenance, approval, source hash, pose, facing, dimensions, bottom-center anchor, weapon/effect origins and runtime export. Lock face, eyes, hair/fur, complexion and proportions across styles; configurable costumes/armor and weapons; variable poses and expressions. Keep full-resolution transparent masters separate from optimized runtime WebP. Preview on dark/light/world backgrounds, inspect alpha edges, mirror with anchor correction, compare NPC 80px, mob 130px, boss 230px, Sovereign 350px (illustrative configurable heights). VFX separate from artwork. Pose packs: idle, walk/run, windup, attack, guard, summon, stagger, rest, victory; Ark hammer and Arkamor horn/quake effects as first pilot. Transformation preview is optional, not gameplay.
+
+Reference-driven, backend-independent design: Canvas/JS can resize, mirror, composite and preview; genuine new art/complex poses require an image-generation backend or imported originals. Do not label procedural placeholders as generated approved art. No mandatory paid service or API key in browser; explicit backend capability/error states. No external transfer of references without user authorization.
+
+## Proposed studio release sequence
+| Version | Scope |
+|---|---|
+| V10.0 Royal Collection | V9 migration, Sovereign tab and split, Ark masters, three profiles |
+| V10.1 Identity Foundry | Reference generation and identity lock |
+| V10.2 Beasts of CodeMark | Bestiary and universal creature style |
+| V10.3 Royal Motion | Poses, anchors, VFX and animation |
+| V10.4 Sovereign Collection | Roster registry and batch export |
+| V10.5 World Integration | Runtime manifests and optimized exports |
+
+Proposed URL: https://sukonik.github.io/codemark/sprite-studio/versions/v10/ (not deployed). Studio versions independent of game versions.
+
+## Gameplay dependencies and current PR roadmap
+Merged: #357 v0.40 Art of War; #359 v0.40.1 Enemy Cooperation; #358 v0.40.1.2 Mob Identity; #360 v0.40.1.3 Read the Threat; #362 v0.40.1.4 Clarity and Counterplay; #363 v0.40.2 Intelligent Bosses; #364 v0.40.3 Terrors of the Seas; #365 v0.40.3.2 Follower Combat Orders; #366 v0.40.4 Legendary Adversaries.
+Open #367 v0.40.5 Summoning Foundation: shared engine only, no production boss opts in. First playable Arkamor/Ark encounter follows in a separate approved gameplay PR; no new game version assigned here. Preserve follower defaults, peaceful mob protection, Urulok/Veyron non-summoning, and existing saves.
+Related #340, #341, #342, #343, #346, #347, #348, #349. Keep late-game Legacies separate.
+
+## Acceptance checklist
+- [ ] V9 historical URL, roster counts, filters, presets and audit remain functional.
+- [ ] Sovereign tab lists exactly seven triple-base and five single-base entries.
+- [ ] Import and verify Ark originals; preserve existing approved assets and provenance.
+- [ ] All applicable collections expose V10 profiles and legacy fallback.
+- [ ] Test identity consistency, alpha, facing, anchor and scale on desktop/mobile.
+- [ ] Export manifest and WebP round trip; missing assets clearly marked.
+- [ ] Generation backend capability and failure states truthful; no fake renders.
+- [ ] Regression tests, desktop/phone screenshots, README and gallery update.
+- [ ] Keep archive size bounded; avoid duplicating unchanged heavy assets.
+- [ ] Separate implementation PR and verified Pages deployment.
+
+This PR documents the design only. No runtime changes, version bump, generated artwork, tests or deployment claimed.
