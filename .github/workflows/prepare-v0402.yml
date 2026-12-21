@@ -1,0 +1,32 @@
+name: Prepare v0.40.2 release
+on:
+  push:
+    branches: [ari/v0402-intelligent-bosses]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/test_intelligent_bosses.mjs && node tools/test_elemental_mob_combat.mjs
+      - run: |
+          python3 -m http.server 8765 >/tmp/codemark-http.log 2>&1 &
+          node tools/capture_intelligent_bosses.mjs
+      - run: |
+          python3 tools/prepare_combat_release.py v0.40.2 'Real Battles IV: Intelligent Bosses' 'Enemy Intelligence gives established bosses individual movement and attack priorities, with readable windups and preserved weak points.' 'Distinct approaches for duelists, giants and breath bosses' 'Locked breath sectors, slam boundaries and dash direction markers' 'Cerberus lunge priority and Zevi ranged counterplay; Urulok unchanged'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add js/version.js versions/v0.40.2 versions/versions.json docs/screenshots/v0.40.2 README.md docs/RELEASES.md
+          git commit -m 'Freeze v0.40.2 release and gameplay screenshots'
+          git push origin HEAD:ari/v0402-intelligent-bosses
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v0.40.2-screenshots
+          path: docs/screenshots/v0.40.2/
