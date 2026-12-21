@@ -2785,6 +2785,7 @@ export function followerWeapon(id) {
   return weaponDef(list.includes(cur) ? cur : list[0]) || null;
 }
 export const followerWeapons = id => (followerDef(id)?.weapons || []).map(weaponDef).filter(Boolean);
+export function chooseFollowerWeapon(id,weapon) { const list=followerDef(id)?.weapons||[];if(!list.includes(weapon)||!weaponDef(weapon))return null;(S.followers.wield ||= {})[id]=weapon;emit('followers');autosave();return weaponDef(weapon); }
 export function switchFollowerWeapon(id) {
   const l = followerDef(id)?.weapons; if (!l || l.length < 2) return null;
   const cur = followerWeapon(id)?.id, next = l[(l.indexOf(cur) + 1) % l.length]; (S.followers.wield ||= {})[id] = next; emit('followers'); autosave(); return weaponDef(next);
@@ -2823,6 +2824,7 @@ export function setCompanion(id, k, v) {
   dirty(); emit('followers'); autosave(); return true;
 }
 export function setFollowerSetting(k, v) {
+  if(k==='autoAttack'||k==='pattern'){if(k==='autoAttack'&&typeof v!=='boolean'||k==='pattern'&&!['hold','guard','charge'].includes(v))return false;(S.followers.settings ||= {distance:'snug',talk:'often'})[k]=v;dirty();emit('followers');autosave();return true;}
   const list = k === 'distance' ? FD().distances : k === 'talk' ? FD().talkModes : null;
   if (!list || !list.some(x => x.id === v)) return false;
   (S.followers.settings ||= { distance: 'snug', talk: 'often' })[k] = v; dirty(); emit('followers'); autosave(); return true;
