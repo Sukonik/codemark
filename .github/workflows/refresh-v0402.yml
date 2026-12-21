@@ -1,0 +1,30 @@
+name: Refresh v0.40.2 visual QA
+on:
+  push:
+    branches: [ari/v0402-intelligent-bosses]
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 >/tmp/codemark-http.log 2>&1 &
+          node tools/capture_intelligent_bosses.mjs
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/screenshots/v0.40.2
+          git diff --cached --quiet || git commit -m 'Refresh boss facing gameplay screenshots'
+          git push origin HEAD:ari/v0402-intelligent-bosses
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v0.40.2-final-screenshots
+          path: docs/screenshots/v0.40.2/
