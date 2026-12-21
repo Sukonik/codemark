@@ -1,0 +1,41 @@
+name: Prepare v0.40.1.2 release
+on:
+  push:
+    branches: [ari/v0401-mob-identity]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin ari/v0401-enemy-cooperation
+          git merge --no-ff -X ours FETCH_HEAD -m 'Integrate v0.40.1 cooperation baseline'
+          grep -q 'updateMobIdentity' js/world.js
+          grep -q 'packSnapshot' js/world.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/test_mob_identity.mjs && node tools/test_pack_tactics.mjs
+      - run: |
+          python3 -m http.server 8765 >/tmp/codemark-http.log 2>&1 &
+          node tools/capture_mob_identity.mjs
+          mkdir -p docs/screenshots/v0.40.1.2
+          cp qa-mob-identity/*.jpg docs/screenshots/v0.40.1.2/
+      - run: |
+          python3 tools/prepare_combat_release.py v0.40.1.2 'Mob Identity: The Silent Bestiary' 'Adapted mobs display readable physical and elemental visual cues instead of permanent floating names. Original sprites and combat mechanics remain unchanged.' 'Seven regular and five unique mutations use layered identity marks' 'Eight elements use distinct rings and micro-effects' 'Two primary shapes plus accents keep complex rolls readable' 'Identity visuals work independently of optional Enemy Intelligence'
+          git add js/version.js versions/v0.40.1.2 versions/versions.json docs/screenshots/v0.40.1.2 README.md docs/RELEASES.md
+          git commit -m 'Freeze v0.40.1.2 release and gameplay screenshots'
+          git push origin HEAD:ari/v0401-mob-identity
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v0.40.1.2-screenshots
+          path: docs/screenshots/v0.40.1.2/
