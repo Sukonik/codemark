@@ -1,4 +1,5 @@
 import { combatLocked, tacticalPursuit } from './difficulty.js';
+import { packSnapshot, cooperate } from './pack-tactics.js';
 import { drakePhaseLabel, drakePriority, weaponElements } from './boss.js';
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import { calmCamera } from './calm.js';
@@ -730,6 +731,7 @@ export class WorldScene extends Phaser.Scene {
   updateSlimes(dt, time, delta) {
     const S = G.S, intel=G.intelligenceOn();
     if (this.adLabels?.size) for (const lb of this.adLabels) if (lb.owner.hp <= 0 || !this.slimes.includes(lb.owner)) { lb.destroy(); this.adLabels.delete(lb); }   // v0.36.3
+    const packPeers = intel ? packSnapshot(this.slimes,S.pos.x,S.pos.y,time,G.nowMin()) : null;
     this.spawnAcc += delta;
     if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); this.spawnBaseGuards(); }
     for (let i = this.slimes.length - 1; i >= 0; i--) {
@@ -792,6 +794,10 @@ export class WorldScene extends Phaser.Scene {
           if (sl.turn <= 0) { sl.dir = Math.random() * 6.28; sl.turn = 1500 + Math.random() * 2000; if (roam && Math.random() < 0.18) sl.turn *= 3; }   // now and then a long walk
           vx = Math.cos(sl.dir) * 0.4; vy = Math.sin(sl.dir) * 0.4;
         }
+      }
+      if (packPeers && !stunned && !calm && !sl.leaving && !sl.hidden && !sl.windUntil && !(time < (sl.lungeUntil||0)) && !(time < (sl.spookUntil||0)) && d < (cfg.aggro||140) && d > 24 && (vx||vy)) {
+        const [x0,y0,x1,y1]=sp.rect, roam=sp.roam||0;
+        if (sl.x >= (x0-roam)*T && sl.x <= (x1+roam+1)*T && sl.y >= (y0-roam)*T && sl.y <= (y1+roam+1)*T && (sl.kind!=='slime'||S.pos.x>37*T)) [vx,vy]=cooperate(vx,vy,sl,packPeers,S.pos.x,S.pos.y);
       }
       if (d > 18 && (vx || vy)) {
         const nx = sl.x + vx * spd * slow * dt, ny = sl.y + vy * spd * slow * dt;
