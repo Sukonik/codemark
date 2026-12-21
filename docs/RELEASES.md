@@ -4,6 +4,19 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.4 · Legendary Adversaries
+
+Enemy Intelligence Phase V introduces three rare named elites with readable two-stage attacks and Bestiary lore.
+
+- Ashen Fang, Rootcrown and Glassveil appear as rare natural elite variants.
+- Two-stage telegraphs and recovery windows reward movement and counterplay.
+- Ground-only identity markers; lore and defeat records in Bestiary.
+- Optional Enemy Intelligence; existing enemy stats and rewards preserved.
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4/m/)
+
+![Gameplay](screenshots/v0.40.4/dire_wolf-desktop.jpg)
+
 ## v0.40.3.2 · Follower Combat Orders
 
 Peaceful mobs are protected, with optional melee pursuit and explicit weapon choices for followers.
