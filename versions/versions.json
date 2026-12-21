@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.40",
+   "name": "Real Battles III: The Art of War",
+   "date": "2026-12-21",
+   "commit": "ad1133b",
+   "summary": "Optional Enemy Intelligence brings six land enemy personalities, species-specific ranged spacing and Bestiary field guidance. Existing save progression and difficulty balance are preserved.",
+   "highlights": [
+    "Six tactical personalities across selected land mobs",
+    "Ranged spacing reflects actual weapon range",
+    "Wounded bandits retreat; wolves flank; trolls press forward",
+    "Bestiary guidance for encountered enemies",
+    "AddOn 04 remains optional and independent of difficulty",
+    "Existing boss rules and save compatibility preserved"
+   ],
+   "screenshots": [
+    "combat-desktop.jpg",
+    "bestiary-desktop.jpg",
+    "addons-desktop.jpg",
+    "combat-phone.jpg",
+    "bestiary-phone.jpg",
+    "addons-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.39.8.2",
    "name": "Living Estates II and open wilds",
    "date": "2026-12-18",
