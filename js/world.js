@@ -734,7 +734,8 @@ export class WorldScene extends Phaser.Scene {
   updateSlimes(dt, time, delta) {
     const S = G.S, intel=G.intelligenceOn();
     updateElementalEffects(this,time,intel);
-    updateNavalEffects(this,intel,intel?(this.sailing?'boat':G.underwater()?'dive':null):null,time);
+    const navalMode=intel?(this.sailing?'boat':G.underwater()?'dive':null):null;
+    updateNavalEffects(this,intel,navalMode,time);
     const packPeers = intel ? packSnapshot(this.slimes,S.pos.x,S.pos.y,time,G.nowMin()) : null;
     this.spawnAcc += delta;
     if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); this.spawnBaseGuards(); }
@@ -758,7 +759,7 @@ export class WorldScene extends Phaser.Scene {
       if (sl.turnedUntil) { if (time < sl.turnedUntil) { this.turnedTick(sl, time, dt, d); continue; } sl.turnedUntil = 0; sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }   // v0.20.2: Hollow Command wears off
       const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0) || (cfg.neutral && !sl.provoked) || (cfg.keyHunt && !(G.S.inv.coral_key > 0 || G.S.inv.scarlet_key > 0) && !sl.provoked) || (cfg.jungle && cfg.tier === 'common' && G.songBuff('calmJungle') > 0) || (!sl.provoked && !cfg.dboss && G.hasPerk('calm') && (G.RP().calm.tiers || []).includes(cfg.tier)), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
       if (sl.ad) this.adaptTick(sl, time, dt, d);   // v0.36.3
-      if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
+      if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm,intel,navalMode)) continue; else continue; }
       if (sl.shock && time >= sl.shock.next) { sl.shock.next = time + sl.shock.every; sl.shock.n--; this.float(sl.x, sl.y - 36, '⚡', '#ffe46a'); this.hurtSlime(sl, sl.shock.dmg,0,0,'magic',['lightning']); if (sl.shock.n <= 0) sl.shock = null; if (sl.hp <= 0) continue; }
       if (cfg.regen && sl.hp < cfg.hp && time - (sl.hurtAt || 0) > cfg.regen.idleMs && time > (sl.regenAt || 0)) { sl.regenAt = time + cfg.regen.every; sl.hp = Math.min(cfg.hp, sl.hp + cfg.regen.amount); this.float(sl.x, sl.y - 70, `+${cfg.regen.amount}`, '#8fe05a'); }
       if (d < 280 && !sl.noted) { sl.noted = true; G.noteMob(sl.kind, 'seen'); }
@@ -960,7 +961,7 @@ export class WorldScene extends Phaser.Scene {
     }
   }
   // Returns true when handled. Sea monsters stay on water, and each keeps to its own hours and temper.
-  seaMob(sl, i, dt, time, delta, d, stunned, calm) {
+  seaMob(sl, i, dt, time, delta, d, stunned, calm,intel=false,mode=null) {
     const S = G.S, cfg = sl.cfg, sp = sl.sp, h = G.hourNow();
     if (cfg.hours && !G.inHours(h, cfg.hours) && !sl.provoked) { this.removeMob(sl, i); return true; }
     if (d > (cfg.big ? 1400 : 1000)) { this.removeMob(sl, i); return true; }
@@ -971,17 +972,15 @@ export class WorldScene extends Phaser.Scene {
     const hostile = !stunned && !calm && !kraken && (cfg.neutral ? sl.provoked : true);
     let vx = 0, vy = 0, k = 1;
     const aggro = Math.max(cfg.aggro || 0, sl.provoked ? 260 : 0);
-    const intel=G.intelligenceOn(), reach=cfg.reach||(cfg.sprite==='serpent'?38:26);
-    const mode=intel?(this.sailing?'boat':G.underwater()?'dive':null):null;
+    const reach=cfg.reach||(cfg.sprite==='serpent'?38:26);
     const active=!!mode&&(mode==='dive'||this.freeWater(S.pos.x,S.pos.y));
     const tactic=intel?navalState(sl,S.pos,active,hostile,aggro):null;
     const eligible=intel&&tactic.engage&&d<aggro;
     const clearPath=(x,y,px,py)=>mode==='dive'||waterLine((a,b)=>this.freeWater(a,b,2,2),x,y,px,py);
     const winding=intel&&navalTick(this,sl,time,S.pos,reach,eligible,mode,clearPath,()=>this.seaStrike(sl,cfg));
     if (winding || stunned) { /* committed warning or frozen */ }
-    else if (intel&&tactic.returning) { [vx,vy]=navalSteering(sl,S.pos,reach,tactic); }
+    else if (intel&&tactic.returning) { [vx,vy]=navalSteering(sl,S.pos,reach,tactic); if(kraken||calm)k=.35; }
     else if (eligible&&d>14) { [vx,vy]=navalSteering(sl,S.pos,reach,tactic); }
-    else if (stunned) { /* frozen */ }
     else if (!intel && hostile && d < aggro && d > 14) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; }
     else {
       const [x0, y0, x1, y1] = sp.rect, out = sl.x < x0 * T || sl.x > (x1 + 1) * T || sl.y < y0 * T || sl.y > (y1 + 1) * T;
