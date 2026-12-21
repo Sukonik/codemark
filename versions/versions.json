@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.40.3.2",
+   "name": "Follower Combat Orders",
+   "date": "2026-12-21",
+   "commit": "1fc1684",
+   "summary": "Peaceful mobs are protected, with optional melee pursuit and explicit weapon choices for followers.",
+   "highlights": [
+    "Mermaid and Harmony Dugong remain peaceful unless provoked.",
+    "Hold formation and automatic hostile combat stay the default.",
+    "Guard and Charge allow melee fighters to intercept or pursue enemies, then return.",
+    "Choose supported ranged or melee weapons in the Followers menu."
+   ],
+   "screenshots": [
+    "combat-orders-desktop.jpg",
+    "combat-orders-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.40.3",
    "name": "Real Battles V: Terrors of the Seas",
    "date": "2026-12-21",
