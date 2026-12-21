@@ -23,19 +23,20 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.1 · Real Battles IV: Enemy Cooperation<!--/latest-->
+<!--latest-->v0.40.1.2 · Mob Identity: The Silent Bestiary<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Optional local pack cooperation adds spaced approach lanes, protective positioning and closer ranged support without changing enemy statistics or spawn counts.
+Adapted mobs display readable physical and elemental visual cues instead of permanent floating names. Original sprites and combat mechanics remain unchanged.
 
-- Coordinated approach and separation for eligible allied land mobs
-- Protective units position near ranged allies in the same encounter
-- Solo enemies and AddOn-off combat retain existing behavior
+- Seven regular and five unique mutations use layered identity marks
+- Eight elements use distinct rings and micro-effects
+- Two primary shapes plus accents keep complex rolls readable
+- Identity visuals work independently of optional Enemy Intelligence
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.1/desktop.jpg) | <img src="docs/screenshots/v0.40.1/phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.1.2/desktop.jpg) | <img src="docs/screenshots/v0.40.1.2/phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 
