@@ -767,7 +767,7 @@ export class WorldScene extends Phaser.Scene {
         const eligible=inBounds && !stunned && !calm && !sl.hidden && !sl.leaving && !sl.minion && !cfg.boss && !cfg.neutral && !sl.windUntil && !(time<(sl.lungeUntil||0)) && !(time<(sl.spookUntil||0)) && (sl.kind!=='slime'||S.pos.x>37*T) && d<(cfg.aggro||140);
         if (elementalTick(this,sl,time,S.pos,G.adaptConfig()?.visual_layers,eligible,!!(S.prefs.batterySaver||S.prefs.reducedMotion))) { sl.s.setPosition(sl.x,sl.y).setDepth(sl.y); continue; }
       }
-      if (!stunned && !sl.leaving && !calm && (cfg.jungle || cfg.desert)) this.mobSkills(sl, cfg, d, time);
+      if (!stunned && !sl.leaving && !calm && (cfg.jungle || cfg.desert || (intel&&sl.kind==='zevi_duelist'&&d<(cfg.aggro||320)))) this.mobSkills(sl, cfg, d, time);
       let spd = cfg.speed * (sl.ad?.mutations.includes('evasive') ? G.adaptConfig().mutations.evasive.speed : 1) * (sl.enraged ? G.adaptConfig().unique.enraged.speed : 1);
       if (stunned) { /* frozen */ }
       else if (sl.leaving) {
@@ -1505,7 +1505,8 @@ export class WorldScene extends Phaser.Scene {
       if (sl.hidden) return;
     }
     if (cfg.root && d < 36 && time > (sl.rootAt || 0) && time >= this.webUntil) { sl.rootAt = time + cfg.root.cd; this.webUntil = time + cfg.root.secs * 1000; this.float(S.pos.x, S.pos.y - 52, 'rooted! tug free', '#9fe86a'); }
-    if (cfg.spit && d < cfg.spit.range && time > (sl.spitAt || 0) && (this.globs ||= []).length < 6) {  // a slow glob you can step out of; at most six fly at once
+    const cerberusCharge=G.intelligenceOn()&&sl.kind==='cerberus'&&(sl.windUntil||time<(sl.lungeUntil||0)||(cfg.lunge&&d>30&&d<cfg.lunge.range&&time>(sl.lungeAt||0)));
+    if (cfg.spit && !cerberusCharge && d < cfg.spit.range && time > (sl.spitAt || 0) && (this.globs ||= []).length < 6) {  // a slow glob you can step out of; at most six fly at once
       sl.spitAt = time + cfg.spit.every; const a = Math.atan2(S.pos.y - 14 - sl.y, S.pos.x - sl.x);
       const g = this.add.circle(sl.x, sl.y - 22, 5, 0x9be04a).setStrokeStyle(2, 0x3a5a1a).setDepth(7000);
       this.globs.push({ g, vx: Math.cos(a) * cfg.spit.speed, vy: Math.sin(a) * cfg.spit.speed, until: time + cfg.spit.ttl, cfg, sl });
