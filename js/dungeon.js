@@ -5,7 +5,7 @@ import { UI, toast, dialog, lumen, refreshHud, banner } from './ui.js';
 import { makeBossArt, loadPoseArt } from './bossart.js';
 import { jonDown, jonAfterBoss } from './jon.js';
 import { mirageSpawn, popClone, mirageTick, realShadow, poseKey, poseData, clawFan, tailSweep, victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
-import { newBoss, bossHurt, bossStep, exposed } from './boss.js';
+import { newBoss, bossHurt, bossStep, exposed, breathSector } from './boss.js';
 import { k7Enter } from './k7story.js';
 
 const T = 32;
@@ -132,6 +132,7 @@ export function bossTick(sc, sl, time, dt, d) {
   if (r.vx || r.vy) { const sp = def.speed * r.mult * dt; sc.moveBody(sl, r.vx * sp, r.vy * sp); if(def.drake){const a=arenaOf(sc.dun.bossDungeon);sl.x=Math.max(a[0]+16,Math.min(a[2]-16,sl.x));sl.y=Math.max(a[1]+16,Math.min(a[3]-16,sl.y));} sl.s.setFlipX(r.vx < 0); }
   for (const a of r.acts) bossAct(sc, sl, def, a, time, ux, uy);
   const open = exposed(def, st, time), ph = st.phase;
+  if(!def.drake)bossTell(sc,sl,def,st,G.intelligenceOn());
   sl.s.setPosition(sl.x, sl.y + (ph === 'knee' ? 12 : 0) - (sl.lift || 0)).setDepth(sl.y).setDisplaySize(sl.w, sl.h * (ph === 'knee' ? 0.86 : 1));
   if (sc.time.now - (sl.hurtAt || 0) > 120) {
     if (ph === 'windup' || ph === 'slamWarn' || ph === 'inhale' || ph === 'rear') sl.s.setTint(Math.floor(time / 110) % 2 ? 0xffe9a0 : 0xffffff);
@@ -164,6 +165,15 @@ export function bossTick(sc, sl, time, dt, d) {
   }
 }
 function ring(sc, x, y, r, col, ms) { const c = sc.add.circle(x, y, 8, col, 0.3).setStrokeStyle(2, 0xffffff).setDepth(7000); sc.tweens.add({ targets: c, radius: r, alpha: 0.05, duration: ms, onComplete: () => c.destroy() }); }
+function bossTell(sc,sl,def,st,enabled){
+ const type=enabled&&(st.phase==='inhale'&&st.breathAim?'cone':st.phase==='slamWarn'?'slam':st.phase==='windup'?'dash':null);
+ if(!type){if(sl.bossTell?.scene)sl.bossTell.destroy();sl.bossTell=null;return;}
+ if(!sl.bossTell){sl.bossTell=sc.add.graphics().setDepth(sl.y-1);if(!sl.bossTellCleanup){sl.bossTellCleanup=true;sl.s.once('destroy',()=>{if(sl.bossTell?.scene)sl.bossTell.destroy();});}}
+ const g=sl.bossTell;g.clear();g.setDepth(sl.y-1);g.lineStyle(2,0xffd27a,.95);g.fillStyle(0xffa24c,.17);
+ if(type==='cone'){const points=breathSector(sl.x,sl.y,...st.breathAim,def.breath.coneRange);g.fillPoints(points,true);g.strokePoints(points,true);}
+ else if(type==='slam'){g.fillCircle(sl.x,sl.y,def.eye.slamRadius);g.strokeCircle(sl.x,sl.y,def.eye.slamRadius);}
+ else {const [x,y]=st.dashDir,r=def.speed*def.duel.dashMult*(st.enraged?1.25:1)*.45;const ex=sl.x+x*r,ey=sl.y+y*r;g.lineBetween(sl.x,sl.y,ex,ey);g.lineBetween(ex,ey,ex-x*14-y*9,ey-y*14+x*9);g.lineBetween(ex,ey,ex-x*14+y*9,ey-y*14-x*9);}
+}
 function bossAct(sc, sl, def, a, time, ux, uy) {
   const S = G.S, water = 1 - Math.min(0.8, G.gearStat('waterResist') / 100), ai = def.duel && def.duel.ai && def.duel.ai[a.t];
   if (ai) sc.float(sl.x, sl.y - sl.h - (a.t === 'enrage' ? 10 : 0), ai.name, ai.color);   // Jon's powers are named AIs (data/jon.json)
@@ -207,8 +217,9 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
     case 'inhale': sc.float(sl.x, sl.y - sl.h, 'inhaling... hit its jaws!', '#ffd36a'); break;
     case 'breath': {
       const o = def.drake && sl.pt ? sl.pt.mouth : [sl.x, sl.y - 20]; if (def.drake) { flameJet(sc, o, ux, uy, a.range, 1100); sc.cameras.main.shake(500, 0.004); }
-      const cone = sc.add.triangle(o[0], o[1], 0, 0, a.range * ux - a.range * uy * 0.5, a.range * uy + a.range * ux * 0.5, a.range * ux + a.range * uy * 0.5, a.range * uy - a.range * ux * 0.5, 0xff8a2a, 0.55).setOrigin(0, 0).setDepth(7000);
-      sc.tweens.add({ targets: cone, alpha: 0, duration: 1100, onComplete: () => cone.destroy() });
+      if(a.locked&&!def.drake){const g=sc.add.graphics().setDepth(sl.y-1),points=breathSector(sl.x,sl.y,a.ux,a.uy,a.range);g.fillStyle(0xff8a2a,.48);g.fillPoints(points,true);g.lineStyle(2,0xffd27a,.95);g.strokePoints(points,true);sc.tweens.add({targets:g,alpha:0,duration:650,onComplete:()=>g.destroy()});}
+      else {const cone = sc.add.triangle(o[0], o[1], 0, 0, a.range * ux - a.range * uy * 0.5, a.range * uy + a.range * ux * 0.5, a.range * ux + a.range * uy * 0.5, a.range * uy - a.range * ux * 0.5, 0xff8a2a, 0.55).setOrigin(0, 0).setDepth(7000);
+      sc.tweens.add({ targets: cone, alpha: 0, duration: 1100, onComplete: () => cone.destroy() }); }
       const dx = S.pos.x - sl.x, dy = S.pos.y - sl.y, dd = Math.hypot(dx, dy) || 1;
       if (dd < a.range && (dx * a.ux + dy * a.uy) / dd > 0.55) sc.hitPlayer(sl, { damage: Math.max(1, Math.round(a.dmg * water)), cause: 'boss' });
       break;
