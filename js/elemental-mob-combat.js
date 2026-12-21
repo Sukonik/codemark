@@ -14,10 +14,10 @@ export function attackProfile(element,schema){
  return p&&e?{...p,color:parseInt(e.rim.slice(1),16),duration:e.combat_bias.telegraph_ms,tell:e.combat_bias.tell,element}:null;
 }
 export function attackGeometry(p,x,y,px,py){
- const d=Math.hypot(px-x,py-y)||1;
+ const d=Math.hypot(px-x,py-y);
  if(p.shape==='self')return {shape:p.shape,x,y,r:p.radius};
  if(p.shape==='target')return {shape:p.shape,x:px,y:py,r:p.radius};
- return {shape:p.shape,x,y,ex:x+(px-x)/d*p.range,ey:y+(py-y)/d*p.range,w:p.width};
+ return {shape:p.shape,x,y,ex:x+(d?(px-x)/d:1)*p.range,ey:y+(d?(py-y)/d:0)*p.range,w:p.width};
 }
 export function attackContains(g,x,y){
  if(g.shape!=='lane')return Math.hypot(x-g.x,y-g.y)<=g.r;
@@ -28,22 +28,33 @@ export function attackContains(g,x,y){
 export function cancelElemental(scene){
  const a=scene.elementalCast;if(a){if(a.gfx.scene)a.gfx.destroy();scene.elementalCast=null;}
 }
-function draw(g,q,p,alpha){
- g.clear();g.fillStyle(p.color,.12+alpha*.12);g.lineStyle(2,p.color,.72+alpha*.25);
+export function clearElementalImpact(scene){
+ const a=scene.elementalImpact;if(a){if(a.gfx.scene)a.gfx.destroy();scene.elementalImpact=null;}
+}
+export function updateElementalEffects(scene,time,enabled){
+ const valid=a=>a&&scene.slimes.includes(a.owner)&&a.owner.hp>0&&!a.owner.turnedUntil&&!a.owner.leaving;
+ if(scene.elementalCast&&(!enabled||!valid(scene.elementalCast)))cancelElemental(scene);
+ const a=scene.elementalImpact;
+ if(a&&(!enabled||!valid(a)||time>=a.end))clearElementalImpact(scene);
+}
+function draw(g,q,p,alpha,impact=false,quiet=false){
+ g.clear();g.fillStyle(p.color,impact?.24:.10+alpha*.10);g.lineStyle(impact?3:2,p.color,.92);
  if(q.shape==='lane'){
   const dx=q.ex-q.x,dy=q.ey-q.y,l=Math.hypot(dx,dy)||1,nx=-dy/l*q.w,ny=dx/l*q.w;
   const points=[{x:q.x+nx,y:q.y+ny},{x:q.ex+nx,y:q.ey+ny},{x:q.ex-nx,y:q.ey-ny},{x:q.x-nx,y:q.y-ny}];
   g.fillPoints(points,true);g.strokePoints(points,true);g.lineStyle(1,p.color,.85).lineBetween(q.x,q.y,q.ex,q.ey);
- }else{g.fillCircle(q.x,q.y,q.r);g.strokeCircle(q.x,q.y,q.r);g.lineStyle(1,p.color,.65).strokeCircle(q.x,q.y,Math.max(2,q.r*alpha));}
+  for(let i=1;i<=3;i++){const t=i/4,x=q.x+dx*t,y=q.y+dy*t;g.lineBetween(x-nx*.7,y-ny*.7,x+nx*.7,y+ny*.7);}
+  if(impact&&!quiet)g.lineStyle(2,0xffffff,.8).lineBetween(q.x,q.y,q.ex,q.ey);
+ }else{g.fillCircle(q.x,q.y,q.r);g.strokeCircle(q.x,q.y,q.r);g.lineStyle(1,p.color,.65).strokeCircle(q.x,q.y,Math.max(2,q.r*(quiet?.65:alpha)));const n=q.shape==='self'?4:3;for(let i=0;i<n;i++){const t=i*Math.PI*2/n;g.lineBetween(q.x+Math.cos(t)*q.r*.7,q.y+Math.sin(t)*q.r*.7,q.x+Math.cos(t)*q.r,q.y+Math.sin(t)*q.r);}}
 }
-export function elementalTick(scene,sl,time,player,schema,eligible){
+export function elementalTick(scene,sl,time,player,schema,eligible,quiet=false){
  const a=scene.elementalCast;
  if(a?.owner===sl){
   if(!eligible||Math.hypot(player.x-sl.x,player.y-sl.y)>230){cancelElemental(scene);return false;}
-  const progress=Math.min(1,(time-a.start)/a.profile.duration);draw(a.gfx,a.geometry,a.profile,progress);
+  const progress=Math.min(1,(time-a.start)/a.profile.duration);draw(a.gfx,a.geometry,a.profile,progress,false,quiet);
   if(time<a.end)return true;
   const hit=attackContains(a.geometry,player.x,player.y),p=a.profile;
-  cancelElemental(scene);scene.elementalNext=time+400;sl.hitAt=time;sl.spitAt=Math.max(sl.spitAt||0,time+500);
+  const q=a.geometry;cancelElemental(scene);clearElementalImpact(scene);const gfx=scene.add.graphics().setDepth(sl.y-1);draw(gfx,q,p,1,true,quiet);scene.elementalImpact={owner:sl,profile:p,gfx,end:time+220};scene.elementalNext=time+400;sl.hitAt=time;sl.spitAt=Math.max(sl.spitAt||0,time+500);
   if(hit)scene.hitPlayer(sl,{damage:Math.max(1,Math.round(sl.cfg.damage*p.damage)),cause:sl.cfg.cause,chill:p.chill||0});
   return true;
  }
@@ -53,5 +64,5 @@ export function elementalTick(scene,sl,time,player,schema,eligible){
  if(time<sl.elementAt||Math.hypot(player.x-sl.x,player.y-sl.y)>p.range)return false;
  const geometry=attackGeometry(p,sl.x,sl.y,player.x,player.y);
  const gfx=scene.add.graphics().setDepth(sl.y-1);scene.elementalCast={owner:sl,profile:p,geometry,gfx,start:time,end:time+p.duration};
- sl.elementAt=time+p.cooldown;draw(gfx,geometry,p,0);return true;
+ sl.elementAt=time+p.cooldown;draw(gfx,geometry,p,0,false,quiet);return true;
 }
