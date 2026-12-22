@@ -68,3 +68,9 @@ assert.equal(G.petsOwned('dog'),8);assert.equal(G.dogBuy(dogs[8].id,true).ok,fal
 assert.ok(G.petRelease(dogs[0].id));assert.ok(G.dogBuy(dogs[8].id,true).ok);
 for(let i=0;i<10;i++)assert.ok(G.horseBuy(G.horseCoats()[0].id).ok);
 assert.equal(G.horseBuy(G.horseCoats()[0].id).ok,false);assert.ok(G.horseRelease(0));assert.equal(G.stableHorses().length,9);
+
+// regional adoption and gifting lifecycle
+G.setState(G.newState('T','H',crest));G.S.gold=99999;
+for(const c of G.regionalPets()){assert.ok(G.petDef(c.breed),c.breed);assert.ok(G.npcInfo(c.owner));const rows=c.y<0?G.D.world.north.rows:G.D.world.rows;assert.ok('.P:,'.includes(rows[c.y<0?rows.length+c.y:c.y][c.x]),c.id);}
+const regional=G.regionalPets()[0];G.S.pos={x:regional.x*32+16,y:regional.y*32+24};assert.equal(G.regionalAdopt(regional.id).ok,false);for(let i=0;i<3;i++)G.catPet(regional);assert.ok(G.regionalAdopt(regional.id).ok);assert.equal(G.petName(regional.breed),regional.name);assert.equal(G.regionalAdopt(regional.id).ok,false);
+G.meet('cass_tidelove');G.S.followers.party.push('cass_tidelove');assert.ok(G.giftCompanion('dog',regional.breed,'cass_tidelove').ok);const gifted=G.giftedCompanions()[0];assert.equal(gifted.custom_name,regional.name);assert.ok(!G.petHas(regional.breed));const home=G.companionHome(gifted);G.S.pos={x:home.x*32+16,y:home.y*32+16};assert.ok(G.reclaimCompanion(gifted.id).ok);assert.equal(G.petName(regional.breed),regional.name);

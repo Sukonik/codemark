@@ -33,8 +33,8 @@ for (const z of W.fauna.filter(z => /^orchard_/.test(z.zone))) { assert.ok(D.spr
 const coats = D.animals.horse.coats.filter(c => !c.region); assert.equal(coats.length, 10); for (const c of coats) { assert.ok(c.price >= 150 && c.primary && c.accent); const sid = c.id === 'bay' ? 'horse' : 'horse_' + c.id; assert.equal(D.sprites.animals[sid].recipe.variant, sid); }
 assert.equal(new Set(coats.map(c => c.primary)).size, 10, 'every coat looks different');
 S.mounts.horse = { name: 'Old', bond: 0, fed: { day: 0, n: 0 } }; assert.equal(G.horseCoat(G.horse()), 'bay'); assert.equal(G.horseSpriteId(G.horse()), 'horse');
-S.gold = 99999; for (const c of ['chestnut', 'black', 'grey', 'palomino', 'pinto']) assert.ok(G.horseBuy(c).ok, c); assert.equal(G.stableHorses().length, 6); assert.ok(!G.horseBuy('white').ok && /6 horses/.test(G.horseBuy('white').msg), 'the cap is 6');
-assert.equal(S.castle.horses[0].coat, 'chestnut'); assert.equal(new Set(G.stableHorses().map(h => h.name)).size, 6, 'names are unique'); assert.ok(G.renameHorseAt(2, 'Storm') && G.stableHorses()[2].name === 'Storm');
+S.gold = 99999; for (const c of ['chestnut', 'black', 'grey', 'palomino', 'pinto', 'white', 'black', 'grey', 'pinto']) assert.ok(G.horseBuy(c).ok, c); assert.equal(G.stableHorses().length, 10); assert.ok(!G.horseBuy('white').ok && /10 horses/.test(G.horseBuy('white').msg), 'the cap is 10');
+assert.equal(S.castle.horses[0].coat, 'chestnut'); assert.equal(new Set(G.stableHorses().map(h => h.name)).size, 10, 'names are unique'); assert.ok(G.renameHorseAt(2, 'Storm') && G.stableHorses()[2].name === 'Storm');
 assert.ok(G.stableSwap(0) && G.horseCoat(G.horse()) === 'chestnut' && G.horseSpriteId(G.horse()) === 'horse_chestnut');
 // an old save that was standing inside a dungeon moves with it (rev 9 -> 10)
 const old = JSON.parse(JSON.stringify(G.S)); old.rev = 9; old.pos = { x: 15 * 32, y: 303 * 32 }; const m = G.migrate(old); assert.equal(m.pos.y, 531 * 32);

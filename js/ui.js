@@ -802,14 +802,14 @@ const EMO = { lumen: '💡', horse: '🐎', dog: '🐕', cat: '🐈', eagle: '�
 function renderCompanions() {
   const S = G.S, jd = G.hasJumpDrive(), sel = compSel || (jd ? 'lumen' : 'horse'), cnt = { horse: `${G.stableHorses().length}/${G.HORSE_CAP()}`, dog: `${G.petList('dog').length}/${G.PET_CAP}`, cat: `${G.petList('cat').length}/${G.PET_CAP}`, eagle: `${G.petList('eagle').length}/${G.PET_CAP}`, fish: `${G.petList('fish').length}/${G.PET_CAP}` };
   const badge = (k, name, c) => `<button class="comp-badge ${sel === k ? 'on' : ''}" data-comp="${k}" aria-pressed="${sel === k}" aria-label="${name}"><span class="circ"><span class="emo" aria-hidden="true">${EMO[k]}</span></span><small>${name}${c ? ' ' + c + (c.split('/')[0] === c.split('/')[1] ? ' · Full' : '') : ''}</small></button>`;
-  const badges = `<div class="comp-badges">${jd ? badge('lumen', S.familiar.name || 'Lumen', '') : ''}${badge('horse', 'Horse', cnt.horse)}${badge('dog', 'Dog', cnt.dog)}${badge('cat', 'Cat', cnt.cat)}${badge('eagle', 'Eagle', cnt.eagle)}${G.fishOn() ? badge('fish', 'Fish', cnt.fish) : ''}</div><p class="note">You can keep ${G.PET_CAP} of each kind of pet (dogs, cats, eagles, fish) and ${G.HORSE_CAP()} horses. One of each kind travels with you at a time.</p>`;
+  const badges = `<div class="comp-badges">${jd ? badge('lumen', S.familiar.name || 'Lumen', '') : ''}${badge('horse', 'Horse', cnt.horse)}${badge('dog', 'Dog', cnt.dog)}${badge('cat', 'Cat', cnt.cat)}${badge('eagle', 'Eagle', cnt.eagle)}${G.fishOn() || G.petList('fish').length || G.giftedCompanions().some(g=>g.pet_type==='fish') ? badge('fish', 'Fish', cnt.fish) : ''}</div><p class="note">You can keep ${G.PET_CAP} of each kind of pet (dogs, cats, eagles, fish) and ${G.HORSE_CAP()} horses. One of each kind travels with you at a time.</p>`;
   const kind=sel==='lumen'?'dog':sel;
   return badges + (sel === 'lumen' && jd ? renderLumenCompanions() : (kind === 'horse' ? horseCard() : petCard(kind)) + companionOwnership(kind));
 }
 // Use the same rendered sprite as gameplay, rather than a generic emoji or coat swatch.
 const animalPreviewCache=new Map();
 function companionArt(id) {
-  const sc=globalThis.GAME?.()?.scene?.scenes?.find(x=>x.slimes);
+  const sc=globalThis.CODEMARK_GAME?.()?.scene?.scenes?.find(x=>x.slimes);
   if(!sc)return '';
   if(!animalPreviewCache.has(id)){
     try {

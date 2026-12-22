@@ -3288,7 +3288,16 @@ export function setPetButton(k, on) { S.pets.buttons[k] = !!on; emit('dogs'); au
 export const catAvailable = c => (!c.hours || inHours(hourNow(), c.hours)) && (!c.rare || S.time.day % c.rare === 0);   // v0.24.6: wild cats keep their own hours; the rarest only some days
 export const strays = () => [...(PETS().strays || []), ...(PETS().wildCats || [])].filter(c => !S.pets.adopted[c.id]);
 export const houseCats = () => (PETS().houseCats || []).filter(c => !S.pets.adopted[c.id]);
-export function catPet(c) { const n = S.pets.petted[c.id] = (S.pets.petted[c.id] || 0) + 1; const L = PETS().lines.pet; emit('dogs'); autosave(); return L[(n - 1) % L.length]; }
+export const regionalPets=()=> (PETS().regionalPets||[]).filter(c=>!S.pets.adopted[c.id]);
+export function regionalAdopt(id) {
+ const c=regionalPets().find(x=>x.id===id);if(!c)return {ok:false,msg:'This companion is no longer available.'};
+ if((S.pets.petted[id]||0)<(c.petNeed||PETS().petNeed||3))return {ok:false,msg:c.name+' is not used to you yet.'};
+ if(Math.hypot(S.pos.x-(c.x*32+16),S.pos.y-(c.y*32+24))>96)return {ok:false,msg:'Visit the companion and owner first.'};
+ const kind=petKind(c.breed);if(petHas(c.breed)||petsOwned(kind)>=PET_CAP)return {ok:false,msg:'No available slot for this breed.'};
+ petList(kind).push(c.breed);S.pets.names[c.breed]=c.name;S.pets.adopted[id]=true;if(!petOutId(kind)){setOut(kind,c.breed);markLast(kind,c.breed);}
+ logEvent(c.name+' was adopted from '+npcInfo(c.owner).name);emit('dogs');autosave();return {ok:true,msg:c.name+' has chosen you. Take good care of them.'};
+}
+export function catPet(c) { const n = S.pets.petted[c.id] = (S.pets.petted[c.id] || 0) + 1; const L = c.regional ? ['You greet '+c.name+' gently.',''+c.name+' is warming up to you.',''+c.name+' seems happy to see you.'] : PETS().lines.pet; emit('dogs'); autosave(); return L[(n - 1) % L.length]; }
 export function catAdopt(c, house) {
   const L = PETS().lines, f = t => t.replace(/\{name\}/g, c.name).replace('{cap}', PET_CAP).replace('{breed}', petDef(c.breed)?.name || 'cat');
   if (S.pets.adopted[c.id]) return { ok: false, msg: '' };

@@ -392,6 +392,118 @@
    "line": "A small sand cat watches the oasis water without blinking."
   }
  ],
+ "regionalPets": [
+   {
+     "id": "owned_hester_bloom",
+     "owner": "hester_bloom",
+     "breed": "collie",
+     "name": "Clover",
+     "x": 89,
+     "y": 305,
+     "regional": true,
+     "line": "Clover waits near their owner.",
+     "petNeed": 3
+   },
+   {
+     "id": "owned_juno_marsh",
+     "owner": "juno_marsh",
+     "breed": "cat_ragdoll",
+     "name": "Poppy",
+     "x": 96,
+     "y": 305,
+     "regional": true,
+     "line": "Poppy waits near their owner.",
+     "petNeed": 3
+   },
+   {
+     "id": "owned_falk_ardene",
+     "owner": "falk_ardene",
+     "breed": "eagle_golden",
+     "name": "Aster",
+     "x": 111,
+     "y": 305,
+     "regional": true,
+     "line": "Aster waits near their owner.",
+     "petNeed": 3
+   },
+   {
+     "id": "owned_maren",
+     "owner": "maren",
+     "breed": "eagle_bonelli",
+     "name": "Zephyr",
+     "x": 130,
+     "y": 263,
+     "regional": true,
+     "line": "Zephyr waits near their owner.",
+     "petNeed": 3
+   },
+   {
+     "id": "owned_priya_nadarajah",
+     "owner": "priya_nadarajah",
+     "breed": "cat_siamese",
+     "name": "Jasmine",
+     "x": 304,
+     "y": 614,
+     "regional": true,
+     "line": "Jasmine waits near their owner.",
+     "petNeed": 3
+   },
+   {
+     "id": "owned_thilak_ranasinghe",
+     "owner": "thilak_ranasinghe",
+     "breed": "labrador",
+     "name": "Kavi",
+     "x": 330,
+     "y": 591,
+     "regional": true,
+     "line": "Kavi waits near their owner.",
+     "petNeed": 3
+   },
+   {
+     "id": "owned_bagus_pratama",
+     "owner": "bagus_pratama",
+     "breed": "eagle_bald",
+     "name": "Bayu",
+     "x": 612,
+     "y": 613,
+     "regional": true,
+     "line": "Bayu waits near their owner.",
+     "petNeed": 3
+   },
+   {
+     "id": "owned_bayani_cruzado",
+     "owner": "bayani_cruzado",
+     "breed": "husky",
+     "name": "Bituin",
+     "x": 807,
+     "y": 438,
+     "regional": true,
+     "line": "Bituin waits near their owner.",
+     "petNeed": 3
+   },
+   {
+     "id": "owned_carding_bayabas",
+     "owner": "carding_bayabas",
+     "breed": "cat_bengal",
+     "name": "Mango",
+     "x": 822,
+     "y": 318,
+     "regional": true,
+     "line": "Mango waits near their owner.",
+     "petNeed": 3
+   },
+   {
+     "id": "owned_haru_teadrop",
+     "owner": "haru_teadrop",
+     "breed": "cat_russian_blue",
+     "name": "Sora",
+     "x": 41,
+     "y": -14,
+     "regional": true,
+     "line": "Sora waits near their owner.",
+     "petNeed": 3
+   }
+ ],
  "petNeed": 3,
  "lines": {
   "pet": [
