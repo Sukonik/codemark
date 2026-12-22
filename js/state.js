@@ -3289,11 +3289,24 @@ export const catAvailable = c => (!c.hours || inHours(hourNow(), c.hours)) && (!
 export const strays = () => [...(PETS().strays || []), ...(PETS().wildCats || [])].filter(c => !S.pets.adopted[c.id]);
 export const houseCats = () => (PETS().houseCats || []).filter(c => !S.pets.adopted[c.id]);
 export const regionalPets=()=> (PETS().regionalPets||[]).filter(c=>!S.pets.adopted[c.id]);
-export function regionalAdopt(id) {
- const c=regionalPets().find(x=>x.id===id);if(!c)return {ok:false,msg:'This companion is no longer available.'};
- if((S.pets.petted[id]||0)<(c.petNeed||PETS().petNeed||3))return {ok:false,msg:c.name+' is not used to you yet.'};
- if(Math.hypot(S.pos.x-(c.x*32+16),S.pos.y-(c.y*32+24))>96)return {ok:false,msg:'Visit the companion and owner first.'};
- const kind=petKind(c.breed);if(petHas(c.breed)||petsOwned(kind)>=PET_CAP)return {ok:false,msg:'No available slot for this breed.'};
+export const regionalPetsOf=owner=>regionalPets().filter(c=>c.owner===owner);
+export const regionalPetTrust=c=>({count:Math.min(S.pets.petted[c.id]||0,c.petNeed||PETS().petNeed||3),need:c.petNeed||PETS().petNeed||3});
+export function regionalAdoptionWhy(id,ownerId=null) {
+ const c=regionalPets().find(x=>x.id===id);if(!c)return 'This companion is no longer available.';
+ if(ownerId!==null&&ownerId!==c.owner)return 'Ask the companion\'s own caretaker.';
+ const trust=regionalPetTrust(c);if(trust.count<trust.need)return c.name+' is not used to you yet. Get acquainted nearby ('+trust.count+'/'+trust.need+').';
+ const owner=ownerId&&npcInfo(ownerId);
+ const nearPet=Math.hypot(S.pos.x-(c.x*32+16),S.pos.y-(c.y*32+24))<=96;
+ const nearOwner=owner&&Math.hypot(S.pos.x-(owner.x*32+16),S.pos.y-(owner.y*32+24))<=96;
+ if(!nearPet&&!nearOwner)return 'Visit the companion and owner first.';
+ const kind=petKind(c.breed);
+ if(petHas(c.breed))return 'You already own this breed.';
+ if(petsOwned(kind)>=PET_CAP)return 'Your '+kind+' collection is full ('+PET_CAP+'/'+PET_CAP+').';
+ return null;
+}
+export function regionalAdopt(id,ownerId=null) {
+ const why=regionalAdoptionWhy(id,ownerId);if(why)return {ok:false,msg:why};
+ const c=regionalPets().find(x=>x.id===id),kind=petKind(c.breed);
  petList(kind).push(c.breed);S.pets.names[c.breed]=c.name;S.pets.adopted[id]=true;if(!petOutId(kind)){setOut(kind,c.breed);markLast(kind,c.breed);}
  logEvent(c.name+' was adopted from '+npcInfo(c.owner).name);emit('dogs');autosave();return {ok:true,msg:c.name+' has chosen you. Take good care of them.'};
 }

@@ -502,7 +502,205 @@
      "regional": true,
      "line": "Sora waits near their owner.",
      "petNeed": 3
-   }
+   },
+  {
+   "id": "owned_mara",
+   "owner": "mara",
+   "breed": "beagle",
+   "name": "Maple",
+   "x": 24,
+   "y": 19,
+   "regional": true,
+   "line": "Maple sniffs the merchant's baskets, then looks up at you.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_edric",
+   "owner": "edric",
+   "breed": "shepherd",
+   "name": "Flint",
+   "x": 96,
+   "y": 69,
+   "regional": true,
+   "line": "Flint keeps a watchful eye on the mine road.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_odo",
+   "owner": "odo",
+   "breed": "dalmatian",
+   "name": "Pepper",
+   "x": 87,
+   "y": 208,
+   "regional": true,
+   "line": "Pepper rests near the inn, waiting for a friendly visitor.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_marit_tallis",
+   "owner": "marit_tallis",
+   "breed": "pointer",
+   "name": "Bramble",
+   "x": 89,
+   "y": 293,
+   "regional": true,
+   "line": "Bramble noses the orchard path and wags their tail.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_dorian_voss",
+   "owner": "dorian_voss",
+   "breed": "akita",
+   "name": "Kumo",
+   "x": 51,
+   "y": -21,
+   "regional": true,
+   "line": "Kumo sits calmly by the caravan guard.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hildra_deepstone",
+   "owner": "hildra_deepstone",
+   "breed": "husky",
+   "name": "Slate",
+   "x": 213,
+   "y": 596,
+   "regional": true,
+   "line": "Slate watches the tunnel entrance with bright eyes.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_vo_van_tam",
+   "owner": "vo_van_tam",
+   "breed": "brittany",
+   "name": "Lotus",
+   "x": 540,
+   "y": 613,
+   "regional": true,
+   "line": "Lotus wanders beside the market hall.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_ibu_siti_rahayu",
+   "owner": "ibu_siti_rahayu",
+   "breed": "collie",
+   "name": "Pandan",
+   "x": 726,
+   "y": 615,
+   "regional": true,
+   "line": "Pandan waits for the innkeeper outside.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_mh_golden_blossom_apiary_1",
+   "owner": "mh_golden_blossom_apiary_1",
+   "breed": "labrador",
+   "name": "Honey",
+   "x": 607,
+   "y": 501,
+   "regional": true,
+   "line": "Honey naps near the apiary, away from the busy hives.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_tamsin",
+   "owner": "tamsin",
+   "breed": "eagle_white_tailed",
+   "name": "Harbor",
+   "x": 87,
+   "y": 25,
+   "regional": true,
+   "line": "Harbor watches the harbor from a quiet spot.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_kiran_basu",
+   "owner": "kiran_basu",
+   "breed": "eagle_tawny",
+   "name": "Saffron",
+   "x": 118,
+   "y": 367,
+   "regional": true,
+   "line": "Saffron watches the tea stalls with patient eyes.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hawk_scout",
+   "owner": "hawk_scout",
+   "breed": "eagle_steppe",
+   "name": "Skylark",
+   "x": 175,
+   "y": 399,
+   "regional": true,
+   "line": "Skylark looks out over the open country.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_ravi_selvaraj",
+   "owner": "ravi_selvaraj",
+   "breed": "eagle_bald",
+   "name": "Pearl",
+   "x": 317,
+   "y": 614,
+   "regional": true,
+   "line": "Pearl follows the fishers' work from nearby.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hassan_didi",
+   "owner": "hassan_didi",
+   "breed": "eagle_bonelli",
+   "name": "Beacon",
+   "x": 442,
+   "y": 639,
+   "regional": true,
+   "line": "Beacon stretches their wings near the lighthouse.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_ketut_arimbawa",
+   "owner": "ketut_arimbawa",
+   "breed": "eagle_spanish_imperial",
+   "name": "Lantern",
+   "x": 626,
+   "y": 603,
+   "regional": true,
+   "line": "Lantern watches the shipping channel.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_arga_samudra",
+   "owner": "arga_samudra",
+   "breed": "eagle_golden",
+   "name": "Sol",
+   "x": 901,
+   "y": 606,
+   "regional": true,
+   "line": "Sol watches the strait in the afternoon light.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_tobias_merrin",
+   "owner": "tobias_merrin",
+   "breed": "eagle_eastern_imperial",
+   "name": "Boreal",
+   "x": 760,
+   "y": -6,
+   "regional": true,
+   "line": "Boreal waits in the cold air near the Hollow Inn.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_sun_ae_marrow",
+   "owner": "sun_ae_marrow",
+   "breed": "eagle_white_tailed",
+   "name": "Cloud",
+   "x": 513,
+   "y": 214,
+   "regional": true,
+   "line": "Cloud rests near the mountain temple.",
+   "petNeed": 3
+  }
  ],
  "petNeed": 3,
  "lines": {

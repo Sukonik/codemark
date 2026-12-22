@@ -1,0 +1,40 @@
+name: Prepare Companion Trails release
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'patch/v0.40.4.3-companion-trails'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Verify and freeze
+        run: |
+          if test -d versions/v0.40.4.3; then exit 0; fi
+          test -d versions/v0.40.4.2
+          node tools/test_pets.mjs
+          node tools/test_saves.mjs
+          python3 -m http.server 8765 >/tmp/codemark-http.log 2>&1 &
+          node tools/capture_companion_trails.mjs
+          mkdir -p docs/screenshots/v0.40.4.3
+          cp qa-companion-trails/*.jpg docs/screenshots/v0.40.4.3/
+          python3 tools/prepare_combat_release.py v0.40.4.3 "Companion Trails" "Meet more dogs and eagles across CodeMark and ask their existing NPC caretakers directly about adoption." "18 additional named animals, 28 regional companions in total" "Ask owners directly, with trust and capacity checks" "Ordinary NPC conversations and quests remain available" "Existing artwork and all eight eagle breeds"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/version.js versions/v0.40.4.3 versions/versions.json docs/screenshots/v0.40.4.3 README.md docs/RELEASES.md
+          git commit -m "Freeze v0.40.4.3 and register adoption gameplay screenshots"
+          git push origin HEAD:refs/heads/patch/v0.40.4.3-companion-trails
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: companion-trails-gameplay
+          path: qa-companion-trails/
