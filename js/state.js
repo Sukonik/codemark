@@ -3179,6 +3179,16 @@ export function horseBuy(coat) {
 }
 export const breedDef = id => (CS().dogs?.breeds || []).find(b => b.id === id);
 export const dogOut = () => S.castle?.dog ? breedDef(S.castle.dog) : null;
+// A breed may have exactly one modest specialty. No stacking, no new save schema.
+export function dogBehavior(id) {
+  const cfg=CS().dogs, b=breedDef(id)?.breedBonus;
+  const multiplier=(kind,min,max)=>b?.kind===kind&&Number.isFinite(b.value)?Math.max(min,Math.min(max,b.value)):1;
+  return {hit:cfg.hit,everyMs:Math.round(cfg.everyMs*multiplier('interval',.92,1)),
+    fetchRange:cfg.fetchRange*multiplier('fetchRange',1,1.3),huntRange:cfg.huntRange*multiplier('huntRange',1,1.2),
+    followSpeed:1.25*multiplier('followSpeed',1,1.15),chaseSpeed:1.7*multiplier('chaseSpeed',1,1.15),
+    fetchSpeed:1.7*multiplier('fetchSpeed',1,1.15),followGap:multiplier('followGap',.8,1),
+    homeGold:b?.kind==='homeGold'&&Number.isFinite(b.value)?Math.max(0,Math.min(3,Math.floor(b.value))):0};
+}
 // v0.18.0: companion pets: names, wait, camp, call, shared cap
 export const PET_CAP = 8, HORSE_CAP = () => CS().stable?.max || 10;
 export const PETS = () => D.pets || {};
@@ -3372,7 +3382,7 @@ export function dogSend(id, destId, inside = false) {
 export const dogsAtHome = () => { if (!Object.keys(S.castle?.homes || {}).length) return []; const ok = new Set(petPlaces().map(p => p.id)); return Object.entries(S.castle?.homes || {}).filter(([id, pid]) => petHas(id) && ok.has(pid)).map(([id, pid]) => ({ id, plot: pid })); };
 export function dogHomeGives() {
   const g = CS().dogs?.homeGold || 0, list = dogsAtHome().filter(d => S.land.plots[d.plot]?.done); if (!g || !list.length) return;
-  const t = g * list.length; S.gold += t; S.stats.earned += t; emit('gold'); logEvent(`Your guard dogs earned ${t} gold for your houses`);
+  const t = list.reduce((sum,d)=>sum+g+(petKind(d.id)==='dog'?dogBehavior(d.id).homeGold:0),0); S.gold += t; S.stats.earned += t; emit('gold'); logEvent(`Your guard dogs earned ${t} gold for your houses`);
 }
 export const spouse = () => S.wedding?.spouse || null;
 export const dukeTitle = () => S.anna?.title ? titleName(S.anna.title) : S.lyceria?.duke ? LY().duke.titles[S.look?.gender === 'female' ? 'female' : 'male'] : S.wedding?.spouse && S.flags?.duke ? (CS().wedding?.title?.[S.look?.gender === 'female' ? 'female' : 'male'] || 'Duke') : '';

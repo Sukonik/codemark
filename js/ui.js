@@ -818,12 +818,12 @@ function companionArt(id) {
       const tex=sc.textures.get(key),frame=spec?tex.get('idle_0'):tex.get();
       let c=document.createElement('canvas');c.width=frame.cutWidth;c.height=frame.cutHeight;
       c.getContext('2d').drawImage(frame.source.image,frame.cutX,frame.cutY,frame.cutWidth,frame.cutHeight,0,0,c.width,c.height);
-      if(id.startsWith('eagle_')){
+      if(id.startsWith('eagle_')||G.breedDef(id)?.breedBonus){
         // The gameplay frame includes transparent flight space. Crop only the shop thumbnail.
         const {data}=c.getContext('2d').getImageData(0,0,c.width,c.height);
         let x0=c.width,y0=c.height,x1=-1,y1=-1;
         for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(data[(y*c.width+x)*4+3]>20){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
-        if(x1<x0)return '<span class="note" role="img" aria-label="Artwork unavailable">🦅</span>';
+        if(x1<x0)return '<span class="note" role="img" aria-label="Artwork unavailable">'+(id.startsWith('eagle_')?'🦅':'🐕')+'</span>';
         const cropped=document.createElement('canvas');cropped.width=x1-x0+5;cropped.height=y1-y0+5;
         cropped.getContext('2d').drawImage(c,x0,y0,x1-x0+1,y1-y0+1,2,2,x1-x0+1,y1-y0+1);c=cropped;
       }
@@ -846,7 +846,7 @@ function petCard(kind) {
   const S = G.S, id = G.petActive(kind), d = id && G.petDef(id), st = id ? G.petState(id) : '', pf = S.pets.dungeon, cap = G.PET_CAP, P = G.PETS();
   const noun = kind[0].toUpperCase() + kind.slice(1), aggro = Math.round(((id && d?.traits?.aggro) ?? P.aggro?.[kind] ?? 1) * 100), on = S.pets.buttons?.[kind] !== false && (kind === 'dog' || S.pets.buttons?.[kind]);
   const tr = id && d?.traits, trl = tr ? ` ${esc(d.blurb)} Hits for ${tr.hit}${tr.nightHit ? ' (more at night)' : ''} every ${(tr.everyMs / 1000).toFixed(1)}s${tr.game ? ' and hunts game too' : ''}.` : '';
-  const extra = trl + (kind === 'fish' ? ' Reef fish only swim with you underwater and rest at camp on land. Bold fish help in fights and calm ones find reef goods. Turn them off any time in Settings.' : kind === 'eagle' ? ' Eagles catch fish for you when you are near water and scout the area, then come back.' : kind === 'cat' ? ' Cats are the quietest company. Strays and house cats around town can be adopted.' : ' Dogs fetch drops and hunt for you.');
+  const extra = trl + (kind === 'fish' ? ' Reef fish only swim with you underwater and rest at camp on land. Bold fish help in fights and calm ones find reef goods. Turn them off any time in Settings.' : kind === 'eagle' ? ' Eagles catch fish for you when you are near water and scout the area, then come back.' : kind === 'cat' ? ' Cats are the quietest company. Strays and house cats around town can be adopted.' : ' Dogs fetch drops and hunt for you.' + (d?.breedBonus ? ' ' + esc(d.breedBonus.label) : ''));
   return `<h3 class="section">${noun} <small>${G.petList(kind).length}/${cap} owned</small></h3>${id ? `<ul class="list"><li class="row"><span class="grow"><b>${esc(G.petName(id))}</b><small>${esc(d.name)} · ${st}</small></span></li></ul>
       <p><button class="${st === 'with you' ? 'primary' : 'ghost'}" data-pc="call" data-k="${kind}">Call</button> <button class="ghost" data-pc="wait" data-k="${kind}" ${st === 'with you' ? '' : 'disabled'}>Wait here</button> <button class="ghost" data-pc="camp" data-k="${kind}" ${st === 'at camp' ? 'disabled' : ''}>Send to camp</button>${kind === 'eagle' ? ` <button class="ghost" data-pc="fish">Catch a fish</button> <button class="ghost" data-pc="scout">Scout</button>` : ''}</p>
       <p><b>When you enter a dungeon</b><br><button class="${pf === 'wait' ? 'primary' : 'ghost'}" data-pc="dun" data-v="wait" aria-pressed="${pf === 'wait'}">Wait at the entrance</button> <button class="${pf === 'along' ? 'primary' : 'ghost'}" data-pc="dun" data-v="along" aria-pressed="${pf === 'along'}">Come along</button></p>
@@ -2373,10 +2373,11 @@ function dogsTab(forSale, atShop = false) {
       const own = S().castle.dogs.map(id => G.breedDef(id)).filter(Boolean), homes = G.homesOwned();
       const dot = b => `<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${esc(b.color)};margin-right:.4em"></span>`;
       const where = b => { const h = G.dogHome(b.id), cur = S().castle.dog === b.id ? 'me' : h || 'rest'; return `<select data-dw="${b.id}" aria-label="Where ${esc(b.name)} stays"><option value="me" ${cur === 'me' ? 'selected' : ''}>With you</option><option value="rest" ${cur === 'rest' ? 'selected' : ''}>Resting at the kennel</option>${homes.map(p => `<option value="${p.id}" ${cur === p.id ? 'selected' : ''}>At ${esc(p.name)}</option>`).join('')}</select>`; };
-      const mine = own.map(b => `<li class="row"><span class="grow"><b>${dot(b)}${esc(b.name)}</b><small>${esc(b.blurb)}</small>${where(b)}</span></li>`).join('') || '<li class="empty">No dogs yet.</li>';
-      const sale = (C().dogs?.breeds || []).filter(b => !own.includes(b) && forSale(b)).map(b => `<li class="row">${companionArt(b.id)}<span class="grow"><b>${dot(b)}${esc(b.name)}</b><small>${esc(b.blurb)}</small></span><button data-a="buy" data-id="${b.id}" ${S().gold >= b.price && G.petsOwned("dog") < G.PET_CAP ? '' : 'disabled'}>${b.price} gold</button></li>`).join('');
+      const bonus = b => b.breedBonus ? `<small><b>${esc(b.breedBonus.label)}</b></small>` : '';
+      const mine = own.map(b => `<li class="row">${companionArt(b.id)}<span class="grow"><b>${dot(b)}${esc(b.name)}</b><small>${esc(b.blurb)}</small>${bonus(b)}${where(b)}</span></li>`).join('') || '<li class="empty">No dogs yet.</li>';
+      const sale = (C().dogs?.breeds || []).filter(b => !own.includes(b) && forSale(b)).map(b => `<li class="row">${companionArt(b.id)}<span class="grow"><b>${dot(b)}${esc(b.name)}</b><small>${esc(b.blurb)}</small>${bonus(b)}</span><button data-a="buy" data-id="${b.id}" ${S().gold >= b.price && G.petsOwned("dog") < G.PET_CAP ? '' : 'disabled'}>${b.price} gold</button></li>`).join('');
       return `<p>${atShop ? esc(C().dogs.shop.keeper) + ': “' + esc(C().dogs.shop.greeting) + '”' : 'A companion dog follows you, goes for enemies, hunts wild game and fetches drops from the ground while you fight.'} One dog comes along at a time. ${esc(C().dogs.shop.home.replace('{gold}', C().dogs.homeGold))}</p>
-        <h3 class="section">Your dogs</h3><ul class="list">${mine}</ul>${sale ? `<h3 class="section">For sale</h3><ul class="list">${sale}</ul>` : ''}<p class="note" id="dgNote"></p>`;
+        <h3 class="section">Your dogs (${own.length}/${G.PET_CAP})</h3><ul class="list">${mine}</ul>${sale ? `<h3 class="section">For sale</h3><ul class="list">${sale}</ul>` : ''}<p class="note" id="dgNote"></p>`;
     },
     bind: body => {
       body.onchange = e => { const sel = e.target.closest('[data-dw]'); if (!sel) return; const id = sel.dataset.dw; if (sel.value === 'me') G.dogSet(id); else G.dogSend(id, sel.value === 'rest' ? null : sel.value); renderSheet(); refreshHud(); };

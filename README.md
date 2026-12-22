@@ -24,20 +24,20 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.4.4 · Wings of the Kingdoms<!--/latest-->
+<!--latest-->v0.40.4.5 · Canine Court<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Repair White-tailed Eagle art and introduce five distinctive new animated eagles.
+Fourteen distinctive papercraft dog breeds with subtle unique specialties.
 
-- Thirteen eagle species in both bird shops
-- Larger cropped shop previews and actual gameplay artwork
-- Five new NPC-owned adoptable eagles
-- Eight-eagle cap and existing abilities preserved
+- Twenty-three dog breeds in dog shops
+- Actual dog sprites in shop and companion menus
+- Seven new NPC-owned adoptable dogs across kingdoms 1–7
+- Eight-dog cap and existing abilities preserved
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.4.4/harpy-desktop.jpg) | <img src="docs/screenshots/v0.40.4.4/harpy-phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.4.5/airedale_terrier-desktop.jpg) | <img src="docs/screenshots/v0.40.4.5/airedale_terrier-phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 

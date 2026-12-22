@@ -77,8 +77,8 @@ G.meet('cass_tidelove');G.S.followers.party.push('cass_tidelove');assert.ok(G.gi
 
 // Companion Trails: data, availability, consent route, trust, caps and persistence.
 G.setState(G.newState('T','H',crest));G.S.gold=99999;
-const roster=G.regionalPets();assert.equal(roster.length,33);assert.equal(new Set(roster.map(c=>c.id)).size,33);assert.equal(new Set(roster.map(c=>c.x+','+c.y)).size,33);
-assert.equal(roster.filter(c=>G.petKind(c.breed)==='dog').length,12);assert.equal(roster.filter(c=>G.petKind(c.breed)==='eagle').length,17);
+const roster=G.regionalPets();assert.equal(roster.length,40);assert.equal(new Set(roster.map(c=>c.id)).size,40);assert.equal(new Set(roster.map(c=>c.x+','+c.y)).size,40);
+assert.equal(roster.filter(c=>G.petKind(c.breed)==='dog').length,19);assert.equal(roster.filter(c=>G.petKind(c.breed)==='eagle').length,17);
 assert.equal(new Set(roster.filter(c=>G.petKind(c.breed)==='eagle').map(c=>c.breed)).size,13);
 for(const c of roster){assert.ok(G.regionalPetsOf(c.owner).includes(c));assert.ok(G.D.sprites.animals[c.breed],c.breed);assert.ok(!G.D.world.buildings.some(b=>c.x>=b.x&&c.x<b.x+b.w&&c.y>=b.y&&c.y<b.y+b.h),c.id+' inside building');}
 const trail=roster.find(c=>c.owner==='mara'),owner=G.npcInfo(trail.owner);G.S.pos={x:owner.x*32+16,y:owner.y*32+24};assert.deepEqual(G.regionalPetTrust(trail),{count:0,need:3});assert.match(G.regionalAdoptionWhy(trail.id,owner.id),/0\/3/);
@@ -96,3 +96,24 @@ for (const id of ['philippine','harpy','stellers_sea','martial','wedge_tailed'])
  assert.ok(G.regionalAdopt(c.id,c.owner).ok,c.id);assert.equal(G.petName(c.breed),c.name);
  assert.equal(G.migrate(JSON.parse(JSON.stringify(G.S))).pets.names[c.breed],c.name);
 }
+
+// Canine Court: all 14 new breeds, single specialty, bounded mechanics and seven adoptions.
+const newBreeds=[["bloodhound","fetchRange",1.3],["great_pyrenees","homeGold",3],["saint_bernard","fetchRange",1.2],["irish_wolfhound","huntRange",1.15],["komondor","homeGold",2],["briard","followSpeed",1.12],["borzoi","chaseSpeed",1.15],["airedale_terrier","fetchSpeed",1.1],["australian_shepherd","fetchSpeed",1.15],["chow_chow","followGap",0.8],["belgian_tervuren","followSpeed",1.15],["giant_schnauzer","interval",0.92],["rhodesian_ridgeback","huntRange",1.2],["bernese_mountain_dog","homeGold",1]];
+assert.equal(G.petDefs('dog').length,23);
+const baseline=G.dogBehavior('shepherd');
+assert.deepEqual(baseline,{hit:4,everyMs:1100,fetchRange:260,huntRange:170,followSpeed:1.25,chaseSpeed:1.7,fetchSpeed:1.7,followGap:1,homeGold:0});
+for(const [id,kind,value] of newBreeds){
+ const b=G.breedDef(id),a=G.D.sprites.animals[id];
+ assert.ok(b.price>0&&b.breedBonus.label&&a.recipe.variant==='dog_'+id,id);
+ assert.equal(b.breedBonus.kind,kind);assert.equal(b.breedBonus.value,value);
+ const k=kind==='interval'?'everyMs':kind;
+ const cfg=G.dogBehavior(id);assert.equal(cfg.hit,baseline.hit);
+ for(const prop of Object.keys(baseline))assert.equal(cfg[prop],prop===k?(kind==='homeGold'?value:kind==='interval'?Math.round(baseline[prop]*value):baseline[prop]*value):baseline[prop],id+' '+prop);
+}
+const newOwned=roster.filter(c=>newBreeds.some(([id])=>id===c.breed));
+assert.equal(newOwned.length,7);
+for(const c of newOwned){G.setState(G.newState('T','H',crest));G.S.pos={x:c.x*32+16,y:c.y*32+24};assert.equal(G.regionalAdopt(c.id,c.owner).ok,false);
+ for(let i=0;i<3;i++)G.catPet(c);assert.ok(G.regionalAdopt(c.id,c.owner).ok,c.id);assert.equal(G.petName(c.breed),c.name);
+ assert.equal(G.migrate(JSON.parse(JSON.stringify(G.S))).pets.names[c.breed],c.name);}
+G.setState(G.newState('T','H',crest));G.S.gold=999999;G.S.land.plots.al_wardwood_cabin={bp:'wardwood_cabin',done:true};
+assert.ok(G.dogBuy('great_pyrenees',true).ok);assert.ok(G.dogSend('great_pyrenees','al_wardwood_cabin'));let before=G.S.gold;G.dogHomeGives();assert.equal(G.S.gold-before,9);

@@ -1,6 +1,52 @@
 {
  "versions": [
   {
+   "version": "v0.40.4.5",
+   "name": "Canine Court",
+   "date": "2026-12-22",
+   "commit": "769303c",
+   "summary": "Fourteen distinctive papercraft dog breeds with subtle unique specialties.",
+   "highlights": [
+    "Twenty-three dog breeds in dog shops",
+    "Actual dog sprites in shop and companion menus",
+    "Seven new NPC-owned adoptable dogs across kingdoms 1–7",
+    "Eight-dog cap and existing abilities preserved"
+   ],
+   "screenshots": [
+    "airedale_terrier-desktop.jpg",
+    "airedale_terrier-phone.jpg",
+    "australian_shepherd-desktop.jpg",
+    "australian_shepherd-phone.jpg",
+    "belgian_tervuren-desktop.jpg",
+    "belgian_tervuren-phone.jpg",
+    "bernese_mountain_dog-desktop.jpg",
+    "bernese_mountain_dog-phone.jpg",
+    "bloodhound-desktop.jpg",
+    "bloodhound-phone.jpg",
+    "borzoi-desktop.jpg",
+    "borzoi-phone.jpg",
+    "briard-desktop.jpg",
+    "briard-phone.jpg",
+    "chow_chow-desktop.jpg",
+    "chow_chow-phone.jpg",
+    "giant_schnauzer-desktop.jpg",
+    "giant_schnauzer-phone.jpg",
+    "great_pyrenees-desktop.jpg",
+    "great_pyrenees-phone.jpg",
+    "irish_wolfhound-desktop.jpg",
+    "irish_wolfhound-phone.jpg",
+    "komondor-desktop.jpg",
+    "komondor-phone.jpg",
+    "rhodesian_ridgeback-desktop.jpg",
+    "rhodesian_ridgeback-phone.jpg",
+    "saint-bernard-world-desktop.jpg",
+    "saint-bernard-world-phone.jpg",
+    "saint_bernard-desktop.jpg",
+    "saint_bernard-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.40.4.4",
    "name": "Wings of the Kingdoms",
    "date": "2026-12-22",
