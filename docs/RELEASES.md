@@ -4,6 +4,19 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.4.5 · Canine Court
+
+Fourteen distinctive papercraft dog breeds with subtle unique specialties.
+
+- Twenty-three dog breeds in dog shops
+- Actual dog sprites in shop and companion menus
+- Seven new NPC-owned adoptable dogs across kingdoms 1–7
+- Eight-dog cap and existing abilities preserved
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4.5/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4.5/m/)
+
+![Gameplay](screenshots/v0.40.4.5/airedale_terrier-desktop.jpg)
+
 ## v0.40.4.4 · Wings of the Kingdoms
 
 Repair White-tailed Eagle art and introduce five distinctive new animated eagles.
