@@ -4,6 +4,19 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.4.4 · Wings of the Kingdoms
+
+Repair White-tailed Eagle art and introduce five distinctive new animated eagles.
+
+- Thirteen eagle species in both bird shops
+- Larger cropped shop previews and actual gameplay artwork
+- Five new NPC-owned adoptable eagles
+- Eight-eagle cap and existing abilities preserved
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4.4/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4.4/m/)
+
+![Gameplay](screenshots/v0.40.4.4/harpy-desktop.jpg)
+
 ## v0.40.4.3 · Companion Trails
 
 Meet more dogs and eagles across CodeMark and ask their existing NPC caretakers directly about adoption.
