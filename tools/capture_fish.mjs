@@ -31,10 +31,10 @@ try{
   await p.locator('#sheet [data-buy="fish_pufferfish"]').click();
   assert.equal(await p.evaluate(()=>CODEMARK.petOutId('fish')),'fish_pufferfish');
   const visibility=await p.evaluate(()=>{
-   const G=CODEMARK,sc=CODEMARK_GAME().scene.getScene('world'),old={...G.S.pos},sailing=sc.sailing;
+   const G=CODEMARK,sc=CODEMARK_GAME().scene.getScene('world'),old={...G.S.pos},sailing=G.S.boat.using;
    sc.updateFish(10);const land=!sc.fishSp?.visible;
-   const h=G.fishSeaHomes().find(h=>h.id==='sea:sz_reef');G.S.pos={x:h.x*32+16,y:h.y*32+16};sc.sailing=true;sc.updateFish(100);const sea=!!sc.fishSp?.visible;
-   G.S.pos=old;sc.sailing=sailing;sc.updateFish(110);return {land,sea};
+   const h=G.fishSeaHomes().find(h=>h.id==='sea:sz_reef');G.S.pos={x:h.x*32+16,y:h.y*32+16};G.S.boat.using=true;sc.updateFish(100);const sea=!!sc.fishSp?.visible;
+   G.S.pos=old;G.S.boat.using=sailing;sc.updateFish(110);return {land,sea};
   });
   assert.deepEqual(visibility,{land:true,sea:true});
   assert.deepEqual(errors,[]);await context.close();

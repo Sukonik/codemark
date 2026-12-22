@@ -7,7 +7,7 @@ G.setData(Object.fromEntries(fs.readdirSync(new URL('../data/', import.meta.url)
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }));
 const D = G.D, W = D.world, S = G.S, tile = (x, y) => W.rows[y][x];
-const fishes = D.pets.fishes; assert.equal(fishes.length, 8);
+const fishes = D.pets.fishes; assert.equal(fishes.length, 25); assert.equal(new Set(fishes.map(f=>f.id)).size,25);
 for (const f of fishes) { assert.ok(f.id.startsWith('fish_') && f.price > 0 && f.color && f.fin && f.stripe && !/—/.test(f.blurb), f.id); assert.ok(f.temper === 'bold' ? f.traits?.hit > 0 && f.traits.everyMs > 0 : G.item(f.finds), f.id + ' temper'); }
 assert.ok(fishes.some(f => f.temper === 'bold') && fishes.some(f => f.temper === 'calm'), 'some bold, some calm');
 assert.equal(D.biz.shops.cs_fish_shop.pets, 'fish'); assert.ok(W.buildings.find(b => b.id === 'cs_fish_shop'));
