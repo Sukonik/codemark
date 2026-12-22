@@ -814,14 +814,23 @@ function companionArt(id) {
   if(!animalPreviewCache.has(id)){
     try {
       const spec=G.D.sprites?.animals?.[id],key=spec?registerAnimal(sc,id,spec):'fishpet_'+id;
-      if(!key||!sc.textures.exists(key))return '';
+      if(!key||!sc.textures.exists(key))return id.startsWith('eagle_')?'<span class="note" role="img" aria-label="Artwork unavailable">🦅</span>':'';
       const tex=sc.textures.get(key),frame=spec?tex.get('idle_0'):tex.get();
-      const c=document.createElement('canvas');c.width=frame.cutWidth;c.height=frame.cutHeight;
+      let c=document.createElement('canvas');c.width=frame.cutWidth;c.height=frame.cutHeight;
       c.getContext('2d').drawImage(frame.source.image,frame.cutX,frame.cutY,frame.cutWidth,frame.cutHeight,0,0,c.width,c.height);
+      if(id.startsWith('eagle_')){
+        // The gameplay frame includes transparent flight space. Crop only the shop thumbnail.
+        const {data}=c.getContext('2d').getImageData(0,0,c.width,c.height);
+        let x0=c.width,y0=c.height,x1=-1,y1=-1;
+        for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(data[(y*c.width+x)*4+3]>20){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+        if(x1<x0)return '<span class="note" role="img" aria-label="Artwork unavailable">🦅</span>';
+        const cropped=document.createElement('canvas');cropped.width=x1-x0+5;cropped.height=y1-y0+5;
+        cropped.getContext('2d').drawImage(c,x0,y0,x1-x0+1,y1-y0+1,2,2,x1-x0+1,y1-y0+1);c=cropped;
+      }
       animalPreviewCache.set(id,c.toDataURL());
-    }catch(e){return '';}
+    }catch(e){return id.startsWith("eagle_")?'<span class="note" role="img" aria-label="Artwork unavailable">🦅</span>':'';}
   }
-  return '<img src="'+animalPreviewCache.get(id)+'" alt="" width="58" height="58" style="object-fit:contain;image-rendering:pixelated;flex:none">';
+  return '<img src="'+animalPreviewCache.get(id)+'" alt="" width="58" height="58" style="object-fit:contain;image-rendering:auto;flex:none">';
 }
 function companionOwnership(kind) {
  const own=kind==='horse'?G.stableHorses().map((h,i)=>({key:i,name:h.name})):G.petList(kind).map(id=>({key:id,name:G.petName(id)}));
@@ -2439,7 +2448,7 @@ export function openPetShop(id, kind) {
     render: () => {
       const S = G.S, own = G.petList(kind), sale = G.petDefs(kind).filter(d => !d.wild && !own.includes(d.id));
       return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><p>${noun[0].toUpperCase() + noun.slice(1)}s kept: ${G.petsOwned(kind)}/${G.PET_CAP} (each kind has its own limit). One ${noun} travels with you at a time.</p>
-        <h3 class="section">Your ${noun}s</h3><ul class="list">${own.map(i => { const d = G.petDef(i); return `<li class="row"><span class="grow"><b>${esc(G.petName(i))}</b><small>${esc(d.name)} · ${G.petState(i)}</small></span></li>`; }).join('') || '<li class="empty">None yet.</li>'}</ul>
+        <h3 class="section">Your ${noun}s</h3><ul class="list">${own.map(i => { const d = G.petDef(i); return `<li class="row">${companionArt(i)}<span class="grow"><b>${esc(G.petName(i))}</b><small>${esc(d.name)} · ${G.petState(i)}</small></span></li>`; }).join('') || '<li class="empty">None yet.</li>'}</ul>
         <h3 class="section">For sale</h3><ul class="list">${sale.map(d => `<li class="row">${companionArt(d.id)}<span class="grow"><b>${esc(d.name)}</b><small>${esc(d.blurb)}</small></span><button data-buy="${d.id}" ${S.gold >= d.price && own.length < G.PET_CAP ? '' : 'disabled'}>${d.price} gold</button></li>`).join('') || '<li class="empty">You have them all.</li>'}</ul><p class="note" id="psNote"></p>`;
     },
     bind: body => { body.onclick = e => { const bt = e.target.closest('[data-buy]'); if (!bt) return; const r = G.petBuy(kind, bt.dataset.buy); renderSheet(); const n = $('psNote'); if (n) n.textContent = r.msg; refreshHud(); }; },

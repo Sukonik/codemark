@@ -77,12 +77,22 @@ G.meet('cass_tidelove');G.S.followers.party.push('cass_tidelove');assert.ok(G.gi
 
 // Companion Trails: data, availability, consent route, trust, caps and persistence.
 G.setState(G.newState('T','H',crest));G.S.gold=99999;
-const roster=G.regionalPets();assert.equal(roster.length,28);assert.equal(new Set(roster.map(c=>c.id)).size,28);assert.equal(new Set(roster.map(c=>c.x+','+c.y)).size,28);
-assert.equal(roster.filter(c=>G.petKind(c.breed)==='dog').length,12);assert.equal(roster.filter(c=>G.petKind(c.breed)==='eagle').length,12);
-assert.equal(new Set(roster.filter(c=>G.petKind(c.breed)==='eagle').map(c=>c.breed)).size,8);
+const roster=G.regionalPets();assert.equal(roster.length,33);assert.equal(new Set(roster.map(c=>c.id)).size,33);assert.equal(new Set(roster.map(c=>c.x+','+c.y)).size,33);
+assert.equal(roster.filter(c=>G.petKind(c.breed)==='dog').length,12);assert.equal(roster.filter(c=>G.petKind(c.breed)==='eagle').length,17);
+assert.equal(new Set(roster.filter(c=>G.petKind(c.breed)==='eagle').map(c=>c.breed)).size,13);
 for(const c of roster){assert.ok(G.regionalPetsOf(c.owner).includes(c));assert.ok(G.D.sprites.animals[c.breed],c.breed);assert.ok(!G.D.world.buildings.some(b=>c.x>=b.x&&c.x<b.x+b.w&&c.y>=b.y&&c.y<b.y+b.h),c.id+' inside building');}
 const trail=roster.find(c=>c.owner==='mara'),owner=G.npcInfo(trail.owner);G.S.pos={x:owner.x*32+16,y:owner.y*32+24};assert.deepEqual(G.regionalPetTrust(trail),{count:0,need:3});assert.match(G.regionalAdoptionWhy(trail.id,owner.id),/0\/3/);
 for(let i=0;i<3;i++)G.catPet(trail);assert.equal(G.regionalAdoptionWhy(trail.id,'edric').includes('caretaker'),true);
 assert.equal(G.regionalAdoptionWhy(trail.id,owner.id),null);assert.ok(G.regionalAdopt(trail.id,owner.id).ok);assert.equal(G.petName(trail.breed),'Maple');assert.equal(G.regionalPetsOf(owner.id).length,0);
 const trailSave=G.migrate(JSON.parse(JSON.stringify(G.S)));assert.equal(trailSave.pets.adopted[trail.id],true);assert.equal(trailSave.pets.names[trail.breed],'Maple');
-const bird=roster.find(c=>c.owner==='tamsin');for(let i=0;i<3;i++)G.catPet(bird);G.S.pos={x:0,y:0};assert.match(G.regionalAdoptionWhy(bird.id,bird.owner),/Visit/);G.S.pos={x:bird.x*32+16,y:bird.y*32+24};for(const d of G.petDefs('eagle'))assert.ok(G.petBuy('eagle',d.id).ok);assert.ok(G.regionalAdoptionWhy(bird.id,bird.owner));assert.ok(G.petRelease(bird.breed));assert.ok(G.regionalAdopt(bird.id,bird.owner).ok);assert.equal(G.petName(bird.breed),bird.name);
+const bird=roster.find(c=>c.owner==='tamsin');for(let i=0;i<3;i++)G.catPet(bird);G.S.pos={x:0,y:0};assert.match(G.regionalAdoptionWhy(bird.id,bird.owner),/Visit/);G.S.pos={x:bird.x*32+16,y:bird.y*32+24};for(const d of G.petDefs('eagle').slice(0,G.PET_CAP))assert.ok(G.petBuy('eagle',d.id).ok);assert.equal(G.petBuy('eagle','eagle_harpy').ok,false);assert.ok(G.regionalAdoptionWhy(bird.id,bird.owner));assert.ok(G.petRelease(bird.breed));assert.ok(G.regionalAdopt(bird.id,bird.owner).ok);assert.equal(G.petName(bird.breed),bird.name);
+
+// New eagle companions: adoption does not require purchasing, preserves name and uses the same cap.
+for (const id of ['philippine','harpy','stellers_sea','martial','wedge_tailed']) {
+ const c=roster.find(c=>c.breed==='eagle_'+id);assert.ok(c,id);
+ G.setState(G.newState('T','H',crest));G.S.pos={x:c.x*32+16,y:c.y*32+24};
+ assert.equal(G.regionalAdopt(c.id,c.owner).ok,false);
+ for(let i=0;i<3;i++)G.catPet(c);
+ assert.ok(G.regionalAdopt(c.id,c.owner).ok,c.id);assert.equal(G.petName(c.breed),c.name);
+ assert.equal(G.migrate(JSON.parse(JSON.stringify(G.S))).pets.names[c.breed],c.name);
+}

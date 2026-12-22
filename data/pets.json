@@ -2,7 +2,7 @@
  "cap": 8,
  "horseCap": 10,
  "aggro": {
-  "dog": 1.0,
+  "dog": 1,
   "eagle": 0.6,
   "cat": 0.2,
   "fish": 0.5
@@ -327,14 +327,44 @@
    "name": "Bald Eagle",
    "blurb": "White head and tail, brown body, yellow beak. Loves a good river.",
    "price": 950
-  }
-,
+  },
   {
-     "id": "eagle_white_tailed",
-     "name": "White-tailed Eagle",
-     "blurb": "A broad-winged coastal eagle with a pale head and white tail.",
-     "price": 1050
-  } ],
+   "id": "eagle_white_tailed",
+   "name": "White-tailed Eagle",
+   "blurb": "Broad brown wings, a pale brown head, golden-yellow beak and talons, and white tail tips.",
+   "price": 1050
+  },
+  {
+   "id": "eagle_philippine",
+   "name": "Philippine Eagle",
+   "blurb": "Grey layered feathers, a shaggy raised crest and a pale feathered chest.",
+   "price": 1450
+  },
+  {
+   "id": "eagle_harpy",
+   "name": "Harpy Eagle",
+   "blurb": "A larger, smooth-fluffed eagle with a light grey crest, black wings and white underparts.",
+   "price": 1500
+  },
+  {
+   "id": "eagle_stellers_sea",
+   "name": "Steller's Sea Eagle",
+   "blurb": "Dark grey wings, white lower body and a strong dark-yellow hooked beak and talons.",
+   "price": 1400
+  },
+  {
+   "id": "eagle_martial",
+   "name": "Martial Eagle",
+   "blurb": "Dark brown upper feathers over a white, lightly spotted underside.",
+   "price": 1250
+  },
+  {
+   "id": "eagle_wedge_tailed",
+   "name": "Wedge-tailed Eagle",
+   "blurb": "A long wedge-shaped tail and layered, speckled brown plumage.",
+   "price": 1200
+  }
+ ],
  "fish": "smoked_fish",
  "strays": [
   {
@@ -393,116 +423,116 @@
   }
  ],
  "regionalPets": [
-   {
-     "id": "owned_hester_bloom",
-     "owner": "hester_bloom",
-     "breed": "collie",
-     "name": "Clover",
-     "x": 89,
-     "y": 305,
-     "regional": true,
-     "line": "Clover waits near their owner.",
-     "petNeed": 3
-   },
-   {
-     "id": "owned_juno_marsh",
-     "owner": "juno_marsh",
-     "breed": "cat_ragdoll",
-     "name": "Poppy",
-     "x": 96,
-     "y": 305,
-     "regional": true,
-     "line": "Poppy waits near their owner.",
-     "petNeed": 3
-   },
-   {
-     "id": "owned_falk_ardene",
-     "owner": "falk_ardene",
-     "breed": "eagle_golden",
-     "name": "Aster",
-     "x": 111,
-     "y": 305,
-     "regional": true,
-     "line": "Aster waits near their owner.",
-     "petNeed": 3
-   },
-   {
-     "id": "owned_maren",
-     "owner": "maren",
-     "breed": "eagle_bonelli",
-     "name": "Zephyr",
-     "x": 130,
-     "y": 263,
-     "regional": true,
-     "line": "Zephyr waits near their owner.",
-     "petNeed": 3
-   },
-   {
-     "id": "owned_priya_nadarajah",
-     "owner": "priya_nadarajah",
-     "breed": "cat_siamese",
-     "name": "Jasmine",
-     "x": 304,
-     "y": 614,
-     "regional": true,
-     "line": "Jasmine waits near their owner.",
-     "petNeed": 3
-   },
-   {
-     "id": "owned_thilak_ranasinghe",
-     "owner": "thilak_ranasinghe",
-     "breed": "labrador",
-     "name": "Kavi",
-     "x": 330,
-     "y": 591,
-     "regional": true,
-     "line": "Kavi waits near their owner.",
-     "petNeed": 3
-   },
-   {
-     "id": "owned_bagus_pratama",
-     "owner": "bagus_pratama",
-     "breed": "eagle_bald",
-     "name": "Bayu",
-     "x": 612,
-     "y": 613,
-     "regional": true,
-     "line": "Bayu waits near their owner.",
-     "petNeed": 3
-   },
-   {
-     "id": "owned_bayani_cruzado",
-     "owner": "bayani_cruzado",
-     "breed": "husky",
-     "name": "Bituin",
-     "x": 807,
-     "y": 438,
-     "regional": true,
-     "line": "Bituin waits near their owner.",
-     "petNeed": 3
-   },
-   {
-     "id": "owned_carding_bayabas",
-     "owner": "carding_bayabas",
-     "breed": "cat_bengal",
-     "name": "Mango",
-     "x": 822,
-     "y": 318,
-     "regional": true,
-     "line": "Mango waits near their owner.",
-     "petNeed": 3
-   },
-   {
-     "id": "owned_haru_teadrop",
-     "owner": "haru_teadrop",
-     "breed": "cat_russian_blue",
-     "name": "Sora",
-     "x": 41,
-     "y": -14,
-     "regional": true,
-     "line": "Sora waits near their owner.",
-     "petNeed": 3
-   },
+  {
+   "id": "owned_hester_bloom",
+   "owner": "hester_bloom",
+   "breed": "collie",
+   "name": "Clover",
+   "x": 89,
+   "y": 305,
+   "regional": true,
+   "line": "Clover waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_juno_marsh",
+   "owner": "juno_marsh",
+   "breed": "cat_ragdoll",
+   "name": "Poppy",
+   "x": 96,
+   "y": 305,
+   "regional": true,
+   "line": "Poppy waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_falk_ardene",
+   "owner": "falk_ardene",
+   "breed": "eagle_golden",
+   "name": "Aster",
+   "x": 111,
+   "y": 305,
+   "regional": true,
+   "line": "Aster waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_maren",
+   "owner": "maren",
+   "breed": "eagle_bonelli",
+   "name": "Zephyr",
+   "x": 130,
+   "y": 263,
+   "regional": true,
+   "line": "Zephyr waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_priya_nadarajah",
+   "owner": "priya_nadarajah",
+   "breed": "cat_siamese",
+   "name": "Jasmine",
+   "x": 304,
+   "y": 614,
+   "regional": true,
+   "line": "Jasmine waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_thilak_ranasinghe",
+   "owner": "thilak_ranasinghe",
+   "breed": "labrador",
+   "name": "Kavi",
+   "x": 330,
+   "y": 591,
+   "regional": true,
+   "line": "Kavi waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_bagus_pratama",
+   "owner": "bagus_pratama",
+   "breed": "eagle_bald",
+   "name": "Bayu",
+   "x": 612,
+   "y": 613,
+   "regional": true,
+   "line": "Bayu waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_bayani_cruzado",
+   "owner": "bayani_cruzado",
+   "breed": "husky",
+   "name": "Bituin",
+   "x": 807,
+   "y": 438,
+   "regional": true,
+   "line": "Bituin waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_carding_bayabas",
+   "owner": "carding_bayabas",
+   "breed": "cat_bengal",
+   "name": "Mango",
+   "x": 822,
+   "y": 318,
+   "regional": true,
+   "line": "Mango waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_haru_teadrop",
+   "owner": "haru_teadrop",
+   "breed": "cat_russian_blue",
+   "name": "Sora",
+   "x": 41,
+   "y": -14,
+   "regional": true,
+   "line": "Sora waits near their owner.",
+   "petNeed": 3
+  },
   {
    "id": "owned_mara",
    "owner": "mara",
@@ -699,6 +729,61 @@
    "y": 214,
    "regional": true,
    "line": "Cloud rests near the mountain temple.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_misa_eagle",
+   "owner": "misa_lakandula",
+   "breed": "eagle_philippine",
+   "name": "Amihan",
+   "x": 827,
+   "y": 279,
+   "regional": true,
+   "line": "Amihan raises a crown of grey feathers as you approach.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_dalia_eagle",
+   "owner": "hawk_fletcher",
+   "breed": "eagle_harpy",
+   "name": "Ivory",
+   "x": 179,
+   "y": 398,
+   "regional": true,
+   "line": "Ivory sits calmly, her broad wings folded.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hamish_eagle",
+   "owner": "hamish",
+   "breed": "eagle_stellers_sea",
+   "name": "Storm",
+   "x": 117,
+   "y": 20,
+   "regional": true,
+   "line": "Storm watches the fishing boats with golden eyes.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_tarek_eagle",
+   "owner": "tarek_basma",
+   "breed": "eagle_martial",
+   "name": "Sable",
+   "x": 203,
+   "y": 470,
+   "regional": true,
+   "line": "Sable studies the caravan road from nearby.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_gede_eagle",
+   "owner": "gede_santika",
+   "breed": "eagle_wedge_tailed",
+   "name": "Copper",
+   "x": 723,
+   "y": 603,
+   "regional": true,
+   "line": "Copper spreads a speckled wing in the sea breeze.",
    "petNeed": 3
   }
  ],
