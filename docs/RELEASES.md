@@ -4,6 +4,19 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.4.6 · Jewels of the Sea
+
+Twenty-five distinctive aquatic companions, including sharks, eels and a dolphin.
+
+- Eight original aquatic companions redesigned; seventeen new species
+- Distinct papercraft sprites and bounded specialties
+- Sea travel, sea gifts and estate aquariums
+- Eight-companion cap and existing ownership preserved
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4.6/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4.6/m/)
+
+![Gameplay](screenshots/v0.40.4.6/fish_bignose_unicornfish-desktop.jpg)
+
 ## v0.40.4.5 · Canine Court
 
 Fourteen distinctive papercraft dog breeds with subtle unique specialties.
