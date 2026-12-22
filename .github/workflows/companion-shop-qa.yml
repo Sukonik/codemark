@@ -1,0 +1,24 @@
+name: Companion shop visual QA
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'patch/v0.40.4.2-companion-homes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 >/tmp/codemark-http.log 2>&1 &
+          node tools/capture_companions.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: companions-gameplay
+          path: qa-companions/
