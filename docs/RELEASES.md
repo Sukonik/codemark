@@ -4,6 +4,19 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.4.2 · Companions: Homes and Bonds
+
+Expand animal ownership, gift companions to followers and adopt named animals across the world.
+
+- Eight pets per kind and ten horses
+- Release, gift and reclaim named companions
+- Actual animal artwork in shops
+- Ten regional NPC-owned adoptable animals
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4.2/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4.2/m/)
+
+![Gameplay](screenshots/v0.40.4.2/cats-desktop.jpg)
+
 ## v0.40.4.1 · Clean Combat
 
 Clear enemy artwork and bounded defensive adaptations.

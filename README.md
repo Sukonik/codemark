@@ -24,19 +24,20 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.4.1 · Clean Combat<!--/latest-->
+<!--latest-->v0.40.4.2 · Companions: Homes and Bonds<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Clear enemy artwork and bounded defensive adaptations.
+Expand animal ownership, gift companions to followers and adopt named animals across the world.
 
-- No persistent enemy markings
-- Only one defensive adaptation
-- Temporary ground warnings remain
+- Eight pets per kind and ten horses
+- Release, gift and reclaim named companions
+- Actual animal artwork in shops
+- Ten regional NPC-owned adoptable animals
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.4.1/desktop.jpg) | <img src="docs/screenshots/v0.40.4.1/phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.4.2/cats-desktop.jpg) | <img src="docs/screenshots/v0.40.4.2/cats-phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 
