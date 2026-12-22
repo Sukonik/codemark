@@ -863,7 +863,7 @@ export class WorldScene extends Phaser.Scene {
     if (cfg.sea) dmgIn *= 1 - Math.min(0.8, G.gearStat('waterResist') / 100);   // v0.14.2: the Brine-Soaked Cloak eases water damage
     dmgIn = Math.max(1, Math.round(dmgIn));
     S.hp = Math.max(0, S.hp - dmgIn);
-    if (sl.ad?.unique === 'vampiric' && sl.hp > 0) { sl.hp = Math.min(sl.maxHp, sl.hp + dmgIn * G.adaptConfig().unique.vampiric.heal); sl.visualDrainUntil = this.time.now + 350; this.float(sl.x, sl.y - 60, 'drains', '#c83a4a'); }   // v0.36.5
+    if (sl.ad?.unique === 'vampiric' && sl.hp > 0) { sl.hp = Math.min(sl.maxHp, sl.hp + dmgIn * Math.min(.1,G.adaptConfig().unique.vampiric.heal)); sl.visualDrainUntil = this.time.now + 350; this.float(sl.x, sl.y - 60, 'drains', '#c83a4a'); }   // v0.36.5
     this.cameras.main.shake(120, 0.004);
     this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
     this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
