@@ -34,9 +34,9 @@ S.pos.x = 70 * 32; S.pos.y = 170 * 32; const n = G.nearestPlace('dog_shop'); ass
 S.mounts.horse = { name: 'Biscuit', bond: 0, fed: { day: 0, n: 0 } }; assert.ok(G.renameHorseAt(0, 'Ember')); assert.equal(G.horse().name, 'Ember');
 
 // ---- cats and eagles (v0.18.4)
-const P = G.PETS(); assert.ok(P.cats.filter(c => !c.wild).length >= 10 && P.cats.filter(c => !c.wild).length <= 12 && P.eagles.length === 8);
+const P = G.PETS(); assert.ok(P.cats.filter(c => !c.wild).length >= 10 && P.cats.filter(c => !c.wild).length <= 12 && P.eagles.length === 13);
 const want = ['bengal', 'maine_coon', 'siamese', 'abyssinian', 'savannah', 'american_shorthair', 'siberian', 'russian_blue'].map(x => 'cat_' + x); for (const w of want) assert.ok(P.cats.find(c => c.id === w), w);
-for (const w of ['golden', 'bonelli', 'steppe', 'tawny', 'eastern_imperial', 'spanish_imperial', 'bald']) assert.ok(P.eagles.find(c => c.id === 'eagle_' + w), w);
+for (const w of ['golden', 'bonelli', 'steppe', 'tawny', 'eastern_imperial', 'spanish_imperial', 'bald', 'white_tailed', 'philippine', 'harpy', 'stellers_sea', 'martial', 'wedge_tailed']) assert.ok(P.eagles.find(c => c.id === 'eagle_' + w), w);
 for (const d of [...P.cats.filter(c => !c.wild), ...P.eagles]) { assert.ok(D_sprites(d.id), d.id + ' sprite'); assert.ok(d.price > 0 && d.blurb); }
 function D_sprites(id) { return G.D.sprites.animals[id]?.recipe?.variant === id; }
 assert.ok(P.aggro.dog === 1 && P.aggro.eagle === 0.6 && P.aggro.cat === 0.2);
