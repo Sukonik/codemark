@@ -117,3 +117,28 @@ for(const c of newOwned){G.setState(G.newState('T','H',crest));G.S.pos={x:c.x*32
  assert.equal(G.migrate(JSON.parse(JSON.stringify(G.S))).pets.names[c.breed],c.name);}
 G.setState(G.newState('T','H',crest));G.S.gold=999999;G.S.land.plots.al_wardwood_cabin={bp:'wardwood_cabin',done:true};
 assert.ok(G.dogBuy('great_pyrenees',true).ok);assert.ok(G.dogSend('great_pyrenees','al_wardwood_cabin'));let before=G.S.gold;G.dogHomeGives();assert.equal(G.S.gold-before,9);
+
+// Jewels of the Sea: roster identity, bounded abilities, water-only gifts, cap and persistence.
+G.setState(G.newState('T','H',crest));G.S.gold=999999;
+assert.equal(G.petDefs('fish').length,25);assert.equal(new Set(G.petDefs('fish').map(f=>f.id)).size,25);
+assert.equal(G.fishBehavior('fish_tiger_shark').reach,156);assert.equal(G.fishBehavior('fish_dusky_shark').attackMs,1656);
+assert.equal(G.fishBehavior('fish_bignose_unicornfish').findMs,76500);
+assert.ok(G.fishBehavior('fish_silky_shark').follow>.08);
+for(const h of G.fishSeaHomes())assert.ok(G.fishWaterAt(h.x*32+16,h.y*32+16),h.id);
+for(const f of G.petDefs('fish').slice(0,8))assert.ok(G.petBuy('fish',f.id).ok);
+assert.equal(G.petBuy('fish','fish_tiger_shark').ok,false);assert.ok(G.petRelease('fish_clownfish'));assert.ok(G.petBuy('fish','fish_tiger_shark').ok);
+G.meet('cass_tidelove');G.S.followers.party.push('cass_tidelove');G.renamePet('fish_tiger_shark','Fin');
+assert.equal(G.giftCompanion('fish','fish_tiger_shark','cass_tidelove','').ok,false);
+const ocean=G.fishSeaHomes().find(h=>h.id==='sea:sz_reef');assert.ok(G.giftCompanion('fish','fish_tiger_shark','cass_tidelove',ocean.id).ok);
+const marine=G.giftedCompanions()[0];assert.equal(marine.custom_name,'Fin');assert.equal(G.companionHome(marine).id,ocean.id);
+assert.equal(G.reclaimCompanion(marine.id).ok,false);G.S.pos={x:ocean.x*32+16,y:ocean.y*32+16};assert.ok(G.reclaimCompanion(marine.id).ok);assert.equal(G.petName('fish_tiger_shark'),'Fin');
+assert.ok(!G.fishAquariumEligible('fish_tiger_shark'));assert.ok(G.fishAquariumEligible('fish_pufferfish'));
+assert.equal(G.fishAquarium('fish_pufferfish','not-owned').ok,false);
+
+const estate=G.estateList().find(e=>G.homeOfDest('estate:'+e.id));
+assert.ok(estate,'eligible estate exists');G.S.estates.owned[estate.id]=true;
+const tankDest='estate:'+estate.id;assert.ok(G.fishAquariumPlaces().some(p=>p.id===tankDest));
+assert.ok(G.fishAquarium('fish_pufferfish',tankDest).ok);
+assert.equal(G.fishAquariumOccupant(tankDest),'fish_pufferfish');
+assert.equal(G.fishAquarium('fish_blue_tang',tankDest).ok,false);
+assert.ok(G.petCall('fish_pufferfish'));assert.equal(G.fishAquariumOccupant(tankDest),null);
