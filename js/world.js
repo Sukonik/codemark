@@ -1756,6 +1756,16 @@ export class WorldScene extends Phaser.Scene {
     const m = G.meet(n.id);
     if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
+    const companions=G.regionalPetsOf(n.id);
+    if(companions.length) return choose(n.name,'What would you like to talk about?',[
+      {id:'normal',label:'Talk as usual'},
+      ...companions.map(c=>{const trust=G.regionalPetTrust(c);return {id:c.id,label:'Ask about '+c.name,sub:(G.petDef(c.breed)?.name||G.petKind(c.breed))+' · trust '+trust.count+'/'+trust.need};}),
+      {id:'leave',label:'Leave'}
+    ],id=>{if(id==='normal')return this.talkNormal(n);const c=companions.find(p=>p.id===id);if(c)return this.regionalOwnerTalk(n,c);});
+    return this.talkNormal(n);
+  }
+
+  talkNormal(n) {
     if (this.mapTalk(n)) return;
     if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
     if (n.rescue && G.rescueState(n.rescue)?.state === 'done' && n.s.visible) { const g = G.rescuedGreet(n.id); if (g) return dialog(g.lines.map(l => [n.name, l]), () => { if (g.gift) toast('A thank-you gift', 'good'); refreshHud && refreshHud(); }); }   // v0.26.6.2
@@ -2296,19 +2306,31 @@ export class WorldScene extends Phaser.Scene {
     const sp = this.add.sprite(c.x * T + 16, c.y * T + 24, k, 'idle_0').setOrigin(0.5, 0.9).setScale(A.size / A.px); sp.play(k + ':idle'); sp.hk = k; sp.setDepth(c.y * T + 24); sp.setFlipX(c.x % 2 === 0); return (this.catS[c.id] = sp);
   }
   updateStrays(time) {
-    const S = G.S; this.stray = [];
+    const S = G.S; this.stray = []; const visible=new Set();
     for (const [list, house] of [[G.strays(), false], [G.houseCats(), true], [G.regionalPets(), true]]) for (const c of list) {
-      const sp = this.strayCat(c); if (!sp) continue; const near = Math.hypot(c.x * T + 16 - S.pos.x, c.y * T + 24 - S.pos.y) < 900 && (house || G.catAvailable(c));
-      sp.setVisible(near); if (near) this.stray.push({ def: c, house, sp });
+      const near=Math.hypot(c.x*T+16-S.pos.x,c.y*T+24-S.pos.y)<900&&(house||G.catAvailable(c));
+      if(!near)continue;
+      const sp=this.strayCat(c);if(!sp)continue;
+      sp.setVisible(true);visible.add(c.id);this.stray.push({def:c,house,sp});
     }
-    for (const [id, sp] of Object.entries(this.catS || {})) if (S.pets.adopted[id]) sp.setVisible(false);
+    for(const [id,sp] of Object.entries(this.catS||{}))if(!visible.has(id))sp.setVisible(false);
+  }
+  regionalOwnerTalk(n,c) {
+    const owner=G.npcInfo(c.owner),kind=G.petDef(c.breed)?.name||G.petKind(c.breed);
+    if(!owner||n.id!==owner.id)return;
+    const why=G.regionalAdoptionWhy(c.id,n.id);
+    if(why)return choose(n.name,c.name+' is my '+kind+'. '+why,[{id:'back',label:'Not now'}],()=>{});
+    return choose(n.name,c.name+' trusts you. Would you like to give them a home?',[
+      {id:'yes',label:'Adopt '+c.name},{id:'no',label:'Not now'}
+    ],id=>{if(id!=='yes')return;const r=G.regionalAdopt(c.id,n.id);dialog([[n.name,r.msg]]);if(r.ok)refreshHud();});
   }
   catTalk(c, house) {
     if(c.regional){
       const owner=G.npcInfo(c.owner);const activeOwner=this.npcs.find(n=>n.id===c.owner&&n.s.visible&&Math.hypot(n.s.x-c.x*T-16,n.s.y-c.y*T-24)<160);
-      return choose(c.name,c.line,[{id:'pet',label:'Get acquainted'},...(activeOwner?[{id:'ask',label:'Ask '+owner.name+' to adopt'}]:[]),{id:'x',label:'Leave'}],id=>{
+      const trust=G.regionalPetTrust(c);
+      return choose(c.name,c.line+' Trust '+trust.count+'/'+trust.need+'.',[{id:'pet',label:'Get acquainted'},...(activeOwner?[{id:'ask',label:'Ask '+owner.name+' about adoption'}]:[]),{id:'x',label:'Leave'}],id=>{
         if(id==='pet')toast(G.catPet(c),'good');
-        if(id==='ask')dialog([[owner.name,'If '+c.name+' trusts you, I would be glad for them to travel with you.']],()=>choose(owner.name,'Adopt '+c.name+'?', [{id:'yes',label:'Adopt'},{id:'no',label:'Not now'}], opt=>{if(opt==='yes'){const r=G.regionalAdopt(c.id);dialog([[owner.name,r.msg]]);if(r.ok)refreshHud();}}));
+        if(id==='ask')return this.regionalOwnerTalk(activeOwner,c);
       });
     }
                                                       // pet a stray or house cat, or take a stray home

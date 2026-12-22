@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.40.4.3",
+   "name": "Companion Trails",
+   "date": "2026-12-22",
+   "commit": "dc4b194",
+   "summary": "Meet more dogs and eagles across CodeMark and ask their existing NPC caretakers directly about adoption.",
+   "highlights": [
+    "18 additional named animals, 28 regional companions in total",
+    "Ask owners directly, with trust and capacity checks",
+    "Ordinary NPC conversations and quests remain available",
+    "Existing artwork and all eight eagle breeds"
+   ],
+   "screenshots": [
+    "dog-adopt-desktop.jpg",
+    "dog-adopt-phone.jpg",
+    "dog-owner-desktop.jpg",
+    "dog-owner-phone.jpg",
+    "eagle-adopt-desktop.jpg",
+    "eagle-adopt-phone.jpg",
+    "eagle-owner-desktop.jpg",
+    "eagle-owner-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.40.4.2",
    "name": "Companions: Homes and Bonds",
    "date": "2026-12-22",

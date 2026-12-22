@@ -74,3 +74,15 @@ G.setState(G.newState('T','H',crest));G.S.gold=99999;
 for(const c of G.regionalPets()){assert.ok(G.petDef(c.breed),c.breed);assert.ok(G.npcInfo(c.owner));const rows=c.y<0?G.D.world.north.rows:G.D.world.rows;assert.ok('.P:,'.includes(rows[c.y<0?rows.length+c.y:c.y][c.x]),c.id);}
 const regional=G.regionalPets()[0];G.S.pos={x:regional.x*32+16,y:regional.y*32+24};assert.equal(G.regionalAdopt(regional.id).ok,false);for(let i=0;i<3;i++)G.catPet(regional);assert.ok(G.regionalAdopt(regional.id).ok);assert.equal(G.petName(regional.breed),regional.name);assert.equal(G.regionalAdopt(regional.id).ok,false);
 G.meet('cass_tidelove');G.S.followers.party.push('cass_tidelove');assert.ok(G.giftCompanion('dog',regional.breed,'cass_tidelove').ok);const gifted=G.giftedCompanions()[0];assert.equal(gifted.custom_name,regional.name);assert.ok(!G.petHas(regional.breed));const home=G.companionHome(gifted);G.S.pos={x:home.x*32+16,y:home.y*32+16};assert.ok(G.reclaimCompanion(gifted.id).ok);assert.equal(G.petName(regional.breed),regional.name);
+
+// Companion Trails: data, availability, consent route, trust, caps and persistence.
+G.setState(G.newState('T','H',crest));G.S.gold=99999;
+const roster=G.regionalPets();assert.equal(roster.length,28);assert.equal(new Set(roster.map(c=>c.id)).size,28);assert.equal(new Set(roster.map(c=>c.x+','+c.y)).size,28);
+assert.equal(roster.filter(c=>G.petKind(c.breed)==='dog').length,12);assert.equal(roster.filter(c=>G.petKind(c.breed)==='eagle').length,12);
+assert.equal(new Set(roster.filter(c=>G.petKind(c.breed)==='eagle').map(c=>c.breed)).size,8);
+for(const c of roster){assert.ok(G.regionalPetsOf(c.owner).includes(c));assert.ok(G.D.sprites.animals[c.breed],c.breed);assert.ok(!G.D.world.buildings.some(b=>c.x>=b.x&&c.x<b.x+b.w&&c.y>=b.y&&c.y<b.y+b.h),c.id+' inside building');}
+const trail=roster.find(c=>c.owner==='mara'),owner=G.npcInfo(trail.owner);G.S.pos={x:owner.x*32+16,y:owner.y*32+24};assert.deepEqual(G.regionalPetTrust(trail),{count:0,need:3});assert.match(G.regionalAdoptionWhy(trail.id,owner.id),/0\/3/);
+for(let i=0;i<3;i++)G.catPet(trail);assert.equal(G.regionalAdoptionWhy(trail.id,'edric').includes('caretaker'),true);
+assert.equal(G.regionalAdoptionWhy(trail.id,owner.id),null);assert.ok(G.regionalAdopt(trail.id,owner.id).ok);assert.equal(G.petName(trail.breed),'Maple');assert.equal(G.regionalPetsOf(owner.id).length,0);
+const trailSave=G.migrate(JSON.parse(JSON.stringify(G.S)));assert.equal(trailSave.pets.adopted[trail.id],true);assert.equal(trailSave.pets.names[trail.breed],'Maple');
+const bird=roster.find(c=>c.owner==='tamsin');for(let i=0;i<3;i++)G.catPet(bird);G.S.pos={x:0,y:0};assert.match(G.regionalAdoptionWhy(bird.id,bird.owner),/Visit/);G.S.pos={x:bird.x*32+16,y:bird.y*32+24};for(const d of G.petDefs('eagle'))assert.ok(G.petBuy('eagle',d.id).ok);assert.ok(G.regionalAdoptionWhy(bird.id,bird.owner));assert.ok(G.petRelease(bird.breed));assert.ok(G.regionalAdopt(bird.id,bird.owner).ok);assert.equal(G.petName(bird.breed),bird.name);
