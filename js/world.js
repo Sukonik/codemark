@@ -2347,7 +2347,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if ((!b || id !== b.id) && !G.petOutIds().includes(id) && !G.dogHome(id) && !G.dogSpot(id)) s.setVisible(false);
     if (!b || G.underwater()) return; const sp = this.dogSprite(b.id); if (!sp) return;
     if (this.sailing) { this.boatPassenger(sp, time, 0); return; }   // v0.38.12: dogs ride along quietly
-    const cfg = G.CS().dogs, dt = Math.min(0.05, (time - (this.lastDt || time)) / 1000); this.lastDt = time;
+    const cfg = G.dogBehavior(b.id), dt = Math.min(0.05, (time - (this.lastDt || time)) / 1000); this.lastDt = time;
     if (!sp.visible) sp.setPosition(S.pos.x - 20, S.pos.y + 6);
     if (Math.hypot(S.pos.x - sp.x, S.pos.y - sp.y) > 420) sp.setPosition(S.pos.x, S.pos.y);
     let tx, ty, mode = 'follow', tgt = null;
@@ -2362,10 +2362,10 @@ export class WorldScene extends Phaser.Scene {
       }
       if (tgt) { tx = tgt.x; ty = tgt.y; }
     }
-    if (mode === 'follow') { const p = this.trailAt((G.partyIds().length + 2.2) * G.followerGap()); tx = p.x + 10; ty = p.y + 8; }
+    if (mode === 'follow') { const p = this.trailAt((G.partyIds().length + 2.2 * cfg.followGap) * G.followerGap()); tx = p.x + 10; ty = p.y + 8; }
     const dx = tx - sp.x, dy = ty - sp.y, d = Math.hypot(dx, dy), stop = mode === 'fetch' ? 10 : mode === 'follow' ? 8 : 22;
     let moved = false;
-    if (d > stop) { const m = Math.min(d, Math.min(SPEED * (mode === 'follow' ? 1.25 : 1.7), d * 7) * dt); sp.x += dx / d * m; sp.y += dy / d * m; moved = true; if (Math.abs(dx) > 2) sp.setFlipX(dx > 0); }
+    if (d > stop) { const m = Math.min(d, Math.min(SPEED * (mode === 'follow' ? cfg.followSpeed : mode === 'fetch' ? cfg.fetchSpeed : cfg.chaseSpeed), d * 7) * dt); sp.x += dx / d * m; sp.y += dy / d * m; moved = true; if (Math.abs(dx) > 2) sp.setFlipX(dx > 0); }
     sp.setDepth(sp.y).setVisible(true); this.horseFace(sp, moved);
     if (d > stop) return;
     if (mode === 'fetch') {

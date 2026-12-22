@@ -785,6 +785,83 @@
    "regional": true,
    "line": "Copper spreads a speckled wing in the sea breeze.",
    "petNeed": 3
+  },
+  {
+   "id": "owned_wren_ashdown_dog",
+   "owner": "wren_ashdown",
+   "breed": "bloodhound",
+   "name": "Coppernose",
+   "x": 105,
+   "y": 163,
+   "regional": true,
+   "line": "Coppernose lifts his long ears and sniffs your boots.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_pip_quill_dog",
+   "owner": "pip_quill",
+   "breed": "borzoi",
+   "name": "Silk",
+   "x": 106,
+   "y": 339,
+   "regional": true,
+   "line": "Silk watches the road with a quiet, elegant stance.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_mira_tal_dog",
+   "owner": "mira_tal",
+   "breed": "giant_schnauzer",
+   "name": "Slatebeard",
+   "x": 106,
+   "y": 492,
+   "regional": true,
+   "line": "Slatebeard keeps a patient watch on the courier's route.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_yrsa_dog",
+   "owner": "yrsa_flintbraid",
+   "breed": "saint_bernard",
+   "name": "Barley",
+   "x": 189,
+   "y": 608,
+   "regional": true,
+   "line": "Barley rests beside the bakery, white blaze bright against his coat.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_raden_dog",
+   "owner": "raden_hartono",
+   "breed": "australian_shepherd",
+   "name": "Indigo",
+   "x": 742,
+   "y": 591,
+   "regional": true,
+   "line": "Indigo trots up with a bright blue-merle coat.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_pining_dog",
+   "owner": "pining_ocampo",
+   "breed": "chow_chow",
+   "name": "Mochi",
+   "x": 790,
+   "y": 273,
+   "regional": true,
+   "line": "Mochi sits like a little lion beside the costume loft.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hettie_dog",
+   "owner": "hettie_moon",
+   "breed": "irish_wolfhound",
+   "name": "Rowan",
+   "x": 746,
+   "y": -6,
+   "regional": true,
+   "line": "Rowan lifts his shaggy head above the roadside grasses.",
+   "petNeed": 3
   }
  ],
  "petNeed": 3,

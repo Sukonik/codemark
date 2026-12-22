@@ -1,0 +1,40 @@
+name: Prepare Canine Court release
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'patch/v0.40.4.5-canine-court'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Verify and freeze
+        run: |
+          if test -d versions/v0.40.4.5; then exit 0; fi
+          test -d versions/v0.40.4.4
+          python3 -m http.server 8765 >/tmp/codemark-http.log 2>&1 &
+          node tools/capture_dogs.mjs
+          node tools/test_pets.mjs
+          node tools/test_saves.mjs
+          mkdir -p docs/screenshots/v0.40.4.5
+          cp qa-dogs/*.jpg docs/screenshots/v0.40.4.5/
+          python3 tools/prepare_combat_release.py v0.40.4.5 "Canine Court" "Fourteen distinctive papercraft dog breeds with subtle unique specialties." "Twenty-three dog breeds in dog shops" "Actual dog sprites in shop and companion menus" "Seven new NPC-owned adoptable dogs across kingdoms 1–7" "Eight-dog cap and existing abilities preserved"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/version.js versions/v0.40.4.5 versions/versions.json docs/screenshots/v0.40.4.5 README.md docs/RELEASES.md
+          git commit -m "Freeze v0.40.4.5 and register dog shop screenshots"
+          git push origin HEAD:refs/heads/patch/v0.40.4.5-canine-court
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dog-gameplay
+          path: qa-dogs/
