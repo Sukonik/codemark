@@ -2485,10 +2485,11 @@ export class WorldScene extends Phaser.Scene {
     const pose=Math.floor(time/210)%3,texture=id==='fish_pufferfish'&&time<(this.fishPuffUntil||0)?key+'_puff':key+(pose?'_'+pose:'');
     if(sp.texture.key!==texture)sp.setTexture(texture);
     sp.setVisible(true).setPosition(x,y).setDepth(S.pos.y+2).setFlipX(S.pos.x<sp.x);
-    if(d?.traits&&time>(this.fishHitAt||0)){
-      let best=null,bd=b.reach;for(const m of this.slimes){if(!this.allyHostile(m)||!(sea?m.cfg.sea:m.cfg.reef))continue;const q=Math.hypot(m.x-sp.x,m.y-sp.y);if(q<bd){bd=q;best=m;}}
+    if(b.hit&&G.fishCanAttack(id,time-(this.lastCombatAt??-Infinity)<4000)&&time>(this.fishHitAt||0)){
+      let best=null,bd=b.reach;for(const m of this.slimes){if(!this.allyHostile(m)||!(sea?m.cfg.sea:m.cfg.reef)||(d.temper==='calm'&&Math.hypot(m.x-S.pos.x,m.y-S.pos.y)>80))continue;const q=Math.hypot(m.x-sp.x,m.y-sp.y);if(q<bd){bd=q;best=m;}}
       if(best){this.fishHitAt=time+b.attackMs;this.hitSrc='pet';this.hurtSlime(best,b.hit);if(id==='fish_pufferfish')this.fishPuffUntil=time+650;this.float(sp.x,sp.y-20,G.petName(id)+'!','#8ad8ff');}
-    }else if(d?.finds&&time>(this.fishFindAt||0)){this.fishFindAt=time+b.findMs;const f=G.fishFind(id);if(f){this.float(sp.x,sp.y-24,G.petName(id)+' found '+(G.item(f)?.name||f),'#9fe8c8');refreshHud();}}
+    }
+    if(d?.finds&&time>(this.fishFindAt||0)){this.fishFindAt=time+b.findMs;const f=G.fishFind(id);if(f){this.float(sp.x,sp.y-24,G.petName(id)+' found '+(G.item(f)?.name||f),'#9fe8c8');refreshHud();}}
   }
   // v0.33 signature powers of the Thatch siblings (data: follower.power). Automatic, on a cooldown, no extra buttons.
   followerPower(n, def, time) {

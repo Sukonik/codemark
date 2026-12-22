@@ -51,7 +51,8 @@ export function drawAquatic(ctx, f, phase=0, inflated=false) {
     case 'moray': case 'leopard_moray': case 'painted_moray': case 'ribbon_eel': {
       const ribbon=id==='ribbon_eel', leopard=id==='leopard_moray', painted=id==='painted_moray';
       const body=painted?'M8 26 Q18 13 33 26 Q47 57 69 53 Q92 49 111 31 Q109 54 86 64 Q59 78 36 50 Q23 34 12 39 L7 34Z':ribbon?'M12 25 Q25 13 37 25 Q53 53 75 38 Q94 23 110 31 Q99 45 81 50 Q45 67 30 39 L12 37 L8 31Z':'M8 25 Q20 12 37 24 Q52 48 71 48 Q94 48 111 23 Q113 48 90 60 Q64 76 41 52 Q26 35 12 39 L7 34Z';
-      p(body,b);line(ribbon?'M33 22 Q54 52 76 35 Q93 22 110 31':'M34 22 Q51 44 70 45 Q94 45 109 25',t,ribbon?4:3);
+      const sway=phase===1?4:phase===2?-4:0;const wave=d=>d.replace(/(11[01]|109|113|110|99|94|92|93) (\d+)/g,(_,x,y)=>x+' '+(Number(y)+sway));
+      p(wave(body),b);line(wave(ribbon?'M33 22 Q54 52 76 35 Q93 22 110 31':'M34 22 Q51 44 70 45 Q94 45 109 25'),t,ribbon?4:3);
       if(leopard||painted){const pts=[[24,24,3],[34,29,2],[39,35,3],[46,44,3],[55,51,3],[65,55,3],[76,55,3],[86,51,2],[98,39,2],[20,32,2],[49,51,1.7],[70,61,2]];dots(pts,a);if(leopard)dots(pts.map(([x,y,r])=>[x,y,r*.48]),b);}
       if(ribbon){line('M9 30 L26 27 L34 34',t,3);line('M17 20 L12 12 M20 20 L22 12',t,2);}
       line('M9 34 Q19 31 31 32',ink,2.2);if(!ribbon)for(let x=12;x<27;x+=5)line('M'+x+' 33 l2 3',paper,1.5);eye(22,24,3);break;

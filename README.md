@@ -34,6 +34,7 @@ Twenty-five distinctive aquatic companions, including sharks, eels and a dolphin
 - Distinct papercraft sprites and bounded specialties
 - Sea travel, sea gifts and estate aquariums
 - Eight-companion cap and existing ownership preserved
+- All 25 companions have 1–4 base damage; calm companions defend only in nearby fights and still find treasure.
 
 | Desktop | Phone |
 |---|---|
