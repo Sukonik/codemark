@@ -1,0 +1,1064 @@
+{
+ "cap": 8,
+ "horseCap": 10,
+ "aggro": {
+  "dog": 1,
+  "eagle": 0.6,
+  "cat": 0.2,
+  "fish": 0.5
+ },
+ "cat": {
+  "hit": 3,
+  "everyMs": 1700,
+  "huntRange": 150,
+  "follow": 2.8
+ },
+ "eagle": {
+  "hit": 5,
+  "everyMs": 1300,
+  "huntRange": 260,
+  "hover": 40,
+  "fishCooldownMin": 90,
+  "fishRange": 7,
+  "surveyRadius": 45,
+  "surveyCooldownMin": 30
+ },
+ "cats": [
+  {
+   "id": "cat_bengal",
+   "name": "Bengal",
+   "blurb": "A little leopard of the living room. Gold coat, dark rosettes, endless energy.",
+   "price": 400
+  },
+  {
+   "id": "cat_maine_coon",
+   "name": "Maine Coon",
+   "blurb": "A big, shaggy gentle giant with tufted ears and a tail like a feather duster.",
+   "price": 450
+  },
+  {
+   "id": "cat_siamese",
+   "name": "Siamese",
+   "blurb": "Cream coat, dark points and loud opinions. Talks back in a voice you cannot ignore.",
+   "price": 350
+  },
+  {
+   "id": "cat_abyssinian",
+   "name": "Abyssinian",
+   "blurb": "Warm ticked red coat and huge ears. Climbs everything and rules the shelves.",
+   "price": 380
+  },
+  {
+   "id": "cat_savannah",
+   "name": "Savannah",
+   "blurb": "Tall, spotted and long-legged. Part wild, all show.",
+   "price": 500
+  },
+  {
+   "id": "cat_american_shorthair",
+   "name": "American Shorthair",
+   "blurb": "A sturdy silver tabby, the original barn and ship cat.",
+   "price": 250
+  },
+  {
+   "id": "cat_siberian",
+   "name": "Siberian",
+   "blurb": "Thick, triple-fluffed coat from the cold north. Calm and strong.",
+   "price": 420
+  },
+  {
+   "id": "cat_russian_blue",
+   "name": "Russian Blue",
+   "blurb": "Silver-blue coat and green eyes. Quiet, careful and loyal to one person.",
+   "price": 400
+  },
+  {
+   "id": "cat_ragdoll",
+   "name": "Ragdoll",
+   "blurb": "Blue eyes, dark points and white mittens. Goes limp when you pick it up.",
+   "price": 450
+  },
+  {
+   "id": "cat_norwegian_forest",
+   "name": "Norwegian Forest Cat",
+   "blurb": "A woodland cat with a waterproof coat and a bushy tail. Born to climb.",
+   "price": 430
+  },
+  {
+   "id": "cat_persian",
+   "name": "Persian",
+   "blurb": "Long white fur, a flat little face and a very dignified walk.",
+   "price": 480
+  },
+  {
+   "id": "cat_british_shorthair",
+   "name": "British Shorthair",
+   "blurb": "Round face, round cheeks, plush blue-grey coat. Calm and a little smug.",
+   "price": 350
+  },
+  {
+   "id": "cat_cheetah",
+   "name": "Cheetah",
+   "blurb": "Long, lean and spotted. It sprints ahead of you and strikes fast, but tires of long fights.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 3,
+    "everyMs": 1100,
+    "huntRange": 260,
+    "speed": 1.9,
+    "aggro": 0.7
+   }
+  },
+  {
+   "id": "cat_cheetah_teen",
+   "name": "Cheetah (teen)",
+   "blurb": "A gangly young cheetah, all legs. Quick to chase, quick to get distracted.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 2,
+    "everyMs": 1300,
+    "huntRange": 220,
+    "speed": 1.7,
+    "aggro": 0.6
+   }
+  },
+  {
+   "id": "cat_lion_male",
+   "name": "African Lion (male)",
+   "blurb": "A maned lion with a heavy paw. Slow to strike, hard to ignore.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 7,
+    "everyMs": 2000,
+    "huntRange": 180,
+    "speed": 1.2,
+    "aggro": 0.85
+   }
+  },
+  {
+   "id": "cat_lion_female",
+   "name": "African Lion (female)",
+   "blurb": "The hunter of the pride. Steady, patient and relentless.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 5,
+    "everyMs": 1500,
+    "huntRange": 220,
+    "speed": 1.35,
+    "aggro": 0.9
+   }
+  },
+  {
+   "id": "cat_leopard",
+   "name": "African Leopard",
+   "blurb": "A solitary night stalker. It hits half again as hard after dark.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 5,
+    "everyMs": 1400,
+    "huntRange": 200,
+    "speed": 1.4,
+    "aggro": 0.8,
+    "nightHit": 1.5
+   }
+  },
+  {
+   "id": "cat_leopard_teen",
+   "name": "African Leopard (teen)",
+   "blurb": "A young leopard learning the dark. Better at night than by day.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 3,
+    "everyMs": 1500,
+    "huntRange": 180,
+    "speed": 1.3,
+    "aggro": 0.7,
+    "nightHit": 1.4
+   }
+  },
+  {
+   "id": "cat_panther",
+   "name": "Black Panther",
+   "blurb": "A black leopard from the Gloomwild. Silent, and at its best in the dark: it hits hard after nightfall.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 6,
+    "everyMs": 1300,
+    "huntRange": 220,
+    "speed": 1.5,
+    "aggro": 0.85,
+    "nightHit": 1.6
+   }
+  },
+  {
+   "id": "cat_serval",
+   "name": "Serval",
+   "blurb": "Big ears and long legs. It hunts small game for you as well as fighting beside you.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 3,
+    "everyMs": 1200,
+    "huntRange": 240,
+    "speed": 1.5,
+    "aggro": 0.75,
+    "game": true
+   }
+  },
+  {
+   "id": "cat_serval_teen",
+   "name": "Serval (teen)",
+   "blurb": "A young serval that pounces on everything that moves, game included.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 2,
+    "everyMs": 1300,
+    "huntRange": 220,
+    "speed": 1.4,
+    "aggro": 0.65,
+    "game": true
+   }
+  },
+  {
+   "id": "cat_caracal",
+   "name": "Caracal",
+   "blurb": "Tufted ears and a spring in its legs. It leaps on foes from a distance.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 4,
+    "everyMs": 1300,
+    "huntRange": 220,
+    "speed": 1.5,
+    "aggro": 0.75
+   }
+  },
+  {
+   "id": "cat_caracal_teen",
+   "name": "Caracal (teen)",
+   "blurb": "A young caracal practising its jump.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 3,
+    "everyMs": 1400,
+    "huntRange": 190,
+    "speed": 1.4,
+    "aggro": 0.65
+   }
+  },
+  {
+   "id": "cat_sand_cat",
+   "name": "Sand Cat",
+   "blurb": "A small pale cat that walks silently on the dunes. Cheeky, steady and hard to spot.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 2,
+    "everyMs": 1500,
+    "huntRange": 160,
+    "speed": 1.2,
+    "aggro": 0.5,
+    "nightHit": 1.5
+   }
+  },
+  {
+   "id": "cat_golden_cat",
+   "name": "African Golden Cat",
+   "blurb": "A rare rainforest cat that wandered far from home. Fast and fierce.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 6,
+    "everyMs": 1100,
+    "huntRange": 260,
+    "speed": 1.6,
+    "aggro": 0.9
+   }
+  }
+ ],
+ "eagles": [
+  {
+   "id": "eagle_golden",
+   "name": "Golden Eagle",
+   "blurb": "Broad brown wings and a golden nape. The classic hunter of the high country.",
+   "price": 900
+  },
+  {
+   "id": "eagle_bonelli",
+   "name": "Bonelli's Eagle",
+   "blurb": "Dark above and pale below. Quick, bold and hard to catch on the wing.",
+   "price": 850
+  },
+  {
+   "id": "eagle_steppe",
+   "name": "Steppe Eagle",
+   "blurb": "Plain brown and patient. Crosses open grassland for days.",
+   "price": 800
+  },
+  {
+   "id": "eagle_tawny",
+   "name": "Tawny Eagle",
+   "blurb": "Sandy tawny feathers. Happy in dry country and not picky about a meal.",
+   "price": 750
+  },
+  {
+   "id": "eagle_eastern_imperial",
+   "name": "Eastern Imperial Eagle",
+   "blurb": "Dark body, golden crown, white shoulder patches. Carries itself like a king.",
+   "price": 1100
+  },
+  {
+   "id": "eagle_spanish_imperial",
+   "name": "Spanish Imperial Eagle",
+   "blurb": "Nearly black with bright white shoulders and a pale crown. Rare and proud.",
+   "price": 1200
+  },
+  {
+   "id": "eagle_bald",
+   "name": "Bald Eagle",
+   "blurb": "White head and tail, brown body, yellow beak. Loves a good river.",
+   "price": 950
+  },
+  {
+   "id": "eagle_white_tailed",
+   "name": "White-tailed Eagle",
+   "blurb": "Broad brown wings, a pale brown head, golden-yellow beak and talons, and white tail tips.",
+   "price": 1050
+  },
+  {
+   "id": "eagle_philippine",
+   "name": "Philippine Eagle",
+   "blurb": "Grey layered feathers, a shaggy raised crest and a pale feathered chest.",
+   "price": 1450
+  },
+  {
+   "id": "eagle_harpy",
+   "name": "Harpy Eagle",
+   "blurb": "A larger, smooth-fluffed eagle with a light grey crest, black wings and white underparts.",
+   "price": 1500
+  },
+  {
+   "id": "eagle_stellers_sea",
+   "name": "Steller's Sea Eagle",
+   "blurb": "Dark grey wings, white lower body and a strong dark-yellow hooked beak and talons.",
+   "price": 1400
+  },
+  {
+   "id": "eagle_martial",
+   "name": "Martial Eagle",
+   "blurb": "Dark brown upper feathers over a white, lightly spotted underside.",
+   "price": 1250
+  },
+  {
+   "id": "eagle_wedge_tailed",
+   "name": "Wedge-tailed Eagle",
+   "blurb": "A long wedge-shaped tail and layered, speckled brown plumage.",
+   "price": 1200
+  }
+ ],
+ "fish": "smoked_fish",
+ "strays": [
+  {
+   "id": "stray_penny",
+   "breed": "cat_american_shorthair",
+   "name": "Penny",
+   "x": 96,
+   "y": 152,
+   "line": "A silver tabby watches you from the kerb, tail twitching."
+  },
+  {
+   "id": "stray_ash",
+   "breed": "cat_russian_blue",
+   "name": "Ash",
+   "x": 85,
+   "y": 152,
+   "line": "A grey cat with green eyes sits very still, like it is deciding something."
+  }
+ ],
+ "houseCats": [
+  {
+   "id": "house_biscuit",
+   "breed": "cat_ragdoll",
+   "name": "Mochi",
+   "owner": "odalys_wren",
+   "x": 112,
+   "y": 157,
+   "line": "A fluffy cat flops over the moment you kneel."
+  },
+  {
+   "id": "house_pepper",
+   "breed": "cat_siamese",
+   "name": "Pepper",
+   "owner": "hobb_ferrow",
+   "x": 93,
+   "y": 153,
+   "line": "A Siamese yells at you politely."
+  },
+  {
+   "id": "house_sirocco",
+   "breed": "cat_caracal",
+   "name": "Sirocco",
+   "owner": "darius_kane",
+   "x": 242,
+   "y": 468,
+   "line": "A caracal sits at the edge of the camp as if it is on guard duty."
+  },
+  {
+   "id": "house_pebble",
+   "breed": "cat_sand_cat",
+   "name": "Pebble",
+   "owner": "ama_owusu",
+   "x": 185,
+   "y": 479,
+   "line": "A small sand cat watches the oasis water without blinking."
+  }
+ ],
+ "regionalPets": [
+  {
+   "id": "owned_hester_bloom",
+   "owner": "hester_bloom",
+   "breed": "collie",
+   "name": "Clover",
+   "x": 89,
+   "y": 305,
+   "regional": true,
+   "line": "Clover waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_juno_marsh",
+   "owner": "juno_marsh",
+   "breed": "cat_ragdoll",
+   "name": "Poppy",
+   "x": 96,
+   "y": 305,
+   "regional": true,
+   "line": "Poppy waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_falk_ardene",
+   "owner": "falk_ardene",
+   "breed": "eagle_golden",
+   "name": "Aster",
+   "x": 111,
+   "y": 305,
+   "regional": true,
+   "line": "Aster waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_maren",
+   "owner": "maren",
+   "breed": "eagle_bonelli",
+   "name": "Zephyr",
+   "x": 130,
+   "y": 263,
+   "regional": true,
+   "line": "Zephyr waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_priya_nadarajah",
+   "owner": "priya_nadarajah",
+   "breed": "cat_siamese",
+   "name": "Jasmine",
+   "x": 304,
+   "y": 614,
+   "regional": true,
+   "line": "Jasmine waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_thilak_ranasinghe",
+   "owner": "thilak_ranasinghe",
+   "breed": "labrador",
+   "name": "Kavi",
+   "x": 330,
+   "y": 591,
+   "regional": true,
+   "line": "Kavi waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_bagus_pratama",
+   "owner": "bagus_pratama",
+   "breed": "eagle_bald",
+   "name": "Bayu",
+   "x": 612,
+   "y": 613,
+   "regional": true,
+   "line": "Bayu waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_bayani_cruzado",
+   "owner": "bayani_cruzado",
+   "breed": "husky",
+   "name": "Bituin",
+   "x": 807,
+   "y": 438,
+   "regional": true,
+   "line": "Bituin waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_carding_bayabas",
+   "owner": "carding_bayabas",
+   "breed": "cat_bengal",
+   "name": "Mango",
+   "x": 822,
+   "y": 318,
+   "regional": true,
+   "line": "Mango waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_haru_teadrop",
+   "owner": "haru_teadrop",
+   "breed": "cat_russian_blue",
+   "name": "Sora",
+   "x": 41,
+   "y": -14,
+   "regional": true,
+   "line": "Sora waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_mara",
+   "owner": "mara",
+   "breed": "beagle",
+   "name": "Maple",
+   "x": 24,
+   "y": 19,
+   "regional": true,
+   "line": "Maple sniffs the merchant's baskets, then looks up at you.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_edric",
+   "owner": "edric",
+   "breed": "shepherd",
+   "name": "Flint",
+   "x": 96,
+   "y": 69,
+   "regional": true,
+   "line": "Flint keeps a watchful eye on the mine road.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_odo",
+   "owner": "odo",
+   "breed": "dalmatian",
+   "name": "Pepper",
+   "x": 87,
+   "y": 208,
+   "regional": true,
+   "line": "Pepper rests near the inn, waiting for a friendly visitor.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_marit_tallis",
+   "owner": "marit_tallis",
+   "breed": "pointer",
+   "name": "Bramble",
+   "x": 89,
+   "y": 293,
+   "regional": true,
+   "line": "Bramble noses the orchard path and wags their tail.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_dorian_voss",
+   "owner": "dorian_voss",
+   "breed": "akita",
+   "name": "Kumo",
+   "x": 51,
+   "y": -21,
+   "regional": true,
+   "line": "Kumo sits calmly by the caravan guard.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hildra_deepstone",
+   "owner": "hildra_deepstone",
+   "breed": "husky",
+   "name": "Slate",
+   "x": 213,
+   "y": 596,
+   "regional": true,
+   "line": "Slate watches the tunnel entrance with bright eyes.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_vo_van_tam",
+   "owner": "vo_van_tam",
+   "breed": "brittany",
+   "name": "Lotus",
+   "x": 540,
+   "y": 613,
+   "regional": true,
+   "line": "Lotus wanders beside the market hall.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_ibu_siti_rahayu",
+   "owner": "ibu_siti_rahayu",
+   "breed": "collie",
+   "name": "Pandan",
+   "x": 726,
+   "y": 615,
+   "regional": true,
+   "line": "Pandan waits for the innkeeper outside.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_mh_golden_blossom_apiary_1",
+   "owner": "mh_golden_blossom_apiary_1",
+   "breed": "labrador",
+   "name": "Honey",
+   "x": 607,
+   "y": 501,
+   "regional": true,
+   "line": "Honey naps near the apiary, away from the busy hives.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_tamsin",
+   "owner": "tamsin",
+   "breed": "eagle_white_tailed",
+   "name": "Harbor",
+   "x": 87,
+   "y": 25,
+   "regional": true,
+   "line": "Harbor watches the harbor from a quiet spot.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_kiran_basu",
+   "owner": "kiran_basu",
+   "breed": "eagle_tawny",
+   "name": "Saffron",
+   "x": 118,
+   "y": 367,
+   "regional": true,
+   "line": "Saffron watches the tea stalls with patient eyes.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hawk_scout",
+   "owner": "hawk_scout",
+   "breed": "eagle_steppe",
+   "name": "Skylark",
+   "x": 175,
+   "y": 399,
+   "regional": true,
+   "line": "Skylark looks out over the open country.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_ravi_selvaraj",
+   "owner": "ravi_selvaraj",
+   "breed": "eagle_bald",
+   "name": "Pearl",
+   "x": 317,
+   "y": 614,
+   "regional": true,
+   "line": "Pearl follows the fishers' work from nearby.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hassan_didi",
+   "owner": "hassan_didi",
+   "breed": "eagle_bonelli",
+   "name": "Beacon",
+   "x": 442,
+   "y": 639,
+   "regional": true,
+   "line": "Beacon stretches their wings near the lighthouse.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_ketut_arimbawa",
+   "owner": "ketut_arimbawa",
+   "breed": "eagle_spanish_imperial",
+   "name": "Lantern",
+   "x": 626,
+   "y": 603,
+   "regional": true,
+   "line": "Lantern watches the shipping channel.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_arga_samudra",
+   "owner": "arga_samudra",
+   "breed": "eagle_golden",
+   "name": "Sol",
+   "x": 901,
+   "y": 606,
+   "regional": true,
+   "line": "Sol watches the strait in the afternoon light.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_tobias_merrin",
+   "owner": "tobias_merrin",
+   "breed": "eagle_eastern_imperial",
+   "name": "Boreal",
+   "x": 760,
+   "y": -6,
+   "regional": true,
+   "line": "Boreal waits in the cold air near the Hollow Inn.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_sun_ae_marrow",
+   "owner": "sun_ae_marrow",
+   "breed": "eagle_white_tailed",
+   "name": "Cloud",
+   "x": 513,
+   "y": 214,
+   "regional": true,
+   "line": "Cloud rests near the mountain temple.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_misa_eagle",
+   "owner": "misa_lakandula",
+   "breed": "eagle_philippine",
+   "name": "Amihan",
+   "x": 827,
+   "y": 279,
+   "regional": true,
+   "line": "Amihan raises a crown of grey feathers as you approach.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_dalia_eagle",
+   "owner": "hawk_fletcher",
+   "breed": "eagle_harpy",
+   "name": "Ivory",
+   "x": 179,
+   "y": 398,
+   "regional": true,
+   "line": "Ivory sits calmly, her broad wings folded.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hamish_eagle",
+   "owner": "hamish",
+   "breed": "eagle_stellers_sea",
+   "name": "Storm",
+   "x": 117,
+   "y": 20,
+   "regional": true,
+   "line": "Storm watches the fishing boats with golden eyes.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_tarek_eagle",
+   "owner": "tarek_basma",
+   "breed": "eagle_martial",
+   "name": "Sable",
+   "x": 203,
+   "y": 470,
+   "regional": true,
+   "line": "Sable studies the caravan road from nearby.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_gede_eagle",
+   "owner": "gede_santika",
+   "breed": "eagle_wedge_tailed",
+   "name": "Copper",
+   "x": 723,
+   "y": 603,
+   "regional": true,
+   "line": "Copper spreads a speckled wing in the sea breeze.",
+   "petNeed": 3
+  }
+ ],
+ "petNeed": 3,
+ "lines": {
+  "pet": [
+   "You scratch behind its ears. It leans in.",
+   "A slow blink. That is a compliment.",
+   "It purrs so hard your hand buzzes."
+  ],
+  "askNo": "{name} is not used to you yet. Pet {name} a few times and ask me again.",
+  "askYes": "Look at that. {name} has chosen you. Take {name}, and be good to {name}.",
+  "full": "You already keep {cap} cats. Send one to a new home first.",
+  "have": "You already have a {breed}.",
+  "strayAdopt": "{name} follows you home. A stray no more.",
+  "wildNo": "{name} keeps a careful distance. Pet {name} a few more times and see.",
+  "wildYes": "{name} rubs against your leg and follows you off. A wild cat no more, thanks to an old spell and good manners."
+ },
+ "wildCats": [
+  {
+   "id": "wild_zuri",
+   "breed": "cat_cheetah",
+   "name": "Zuri",
+   "x": 166,
+   "y": 497,
+   "hours": [
+    6,
+    18
+   ],
+   "petNeed": 3,
+   "wild": true,
+   "line": "A cheetah watches you from the shade of a dune, one paw lifted."
+  },
+  {
+   "id": "wild_kito",
+   "breed": "cat_cheetah_teen",
+   "name": "Kito",
+   "x": 175,
+   "y": 483,
+   "hours": [
+    6,
+    18
+   ],
+   "petNeed": 3,
+   "wild": true,
+   "line": "A half-grown cheetah trots up, stops, and tilts its head at you."
+  },
+  {
+   "id": "wild_jabari",
+   "breed": "cat_lion_male",
+   "name": "Jabari",
+   "x": 247,
+   "y": 499,
+   "hours": [
+    17,
+    9
+   ],
+   "petNeed": 6,
+   "wild": true,
+   "line": "A maned lion lies across the rock like it owns the desert. It does not seem to mind you."
+  },
+  {
+   "id": "wild_amani",
+   "breed": "cat_lion_female",
+   "name": "Amani",
+   "x": 218,
+   "y": 494,
+   "hours": [
+    17,
+    9
+   ],
+   "petNeed": 6,
+   "wild": true,
+   "line": "A lioness watches you with half-closed eyes. Nothing about her is in a hurry."
+  },
+  {
+   "id": "wild_shadi",
+   "breed": "cat_leopard",
+   "name": "Shadi",
+   "x": 233,
+   "y": 486,
+   "hours": [
+    19,
+    5
+   ],
+   "petNeed": 4,
+   "wild": true,
+   "line": "Two eyes shine out of the dark. A leopard, quite calm."
+  },
+  {
+   "id": "wild_pili",
+   "breed": "cat_leopard_teen",
+   "name": "Pili",
+   "x": 242,
+   "y": 488,
+   "hours": [
+    19,
+    5
+   ],
+   "petNeed": 3,
+   "wild": true,
+   "line": "A young leopard pads in a slow circle around you, then sits."
+  },
+  {
+   "id": "wild_kivuli",
+   "breed": "cat_panther",
+   "name": "Kivuli",
+   "x": 113,
+   "y": 123,
+   "hours": [
+    20,
+    5
+   ],
+   "petNeed": 5,
+   "wild": true,
+   "line": "Something dark shifts between the trunks. Two green eyes, patient and calm. A black panther, and it has already decided you are not a threat."
+  },
+  {
+   "id": "wild_dalia",
+   "breed": "cat_serval",
+   "name": "Dalia",
+   "x": 191,
+   "y": 475,
+   "hours": [
+    17,
+    8
+   ],
+   "petNeed": 3,
+   "wild": true,
+   "line": "A serval sits in the reeds with ears up, listening to something you cannot hear."
+  },
+  {
+   "id": "wild_ruby",
+   "breed": "cat_serval_teen",
+   "name": "Ruby",
+   "x": 198,
+   "y": 477,
+   "hours": [
+    17,
+    8
+   ],
+   "petNeed": 3,
+   "wild": true,
+   "line": "A young serval springs straight up, lands, and acts like nothing happened."
+  },
+  {
+   "id": "wild_tufa",
+   "breed": "cat_caracal_teen",
+   "name": "Tufa",
+   "x": 231,
+   "y": 481,
+   "hours": [
+    5,
+    17
+   ],
+   "petNeed": 3,
+   "wild": true,
+   "line": "A young caracal with black ear tufts sizes up a rock, then you."
+  },
+  {
+   "id": "wild_dhahabu",
+   "breed": "cat_golden_cat",
+   "name": "Dhahabu",
+   "x": 151,
+   "y": 504,
+   "hours": [
+    20,
+    4
+   ],
+   "petNeed": 5,
+   "rare": 5,
+   "wild": true,
+   "line": "A golden cat that should not be here. It looks at you as if you might be the strange one."
+  }
+ ],
+ "fishes": [
+  {
+   "id": "fish_clownfish",
+   "name": "Clownfish",
+   "blurb": "Orange with white bands. Bold for its size and it hides in your sleeve.",
+   "price": 150,
+   "temper": "bold",
+   "color": "#f08a2a",
+   "fin": "#e06a1a",
+   "stripe": "#ffffff",
+   "traits": {
+    "hit": 2,
+    "everyMs": 1800
+   }
+  },
+  {
+   "id": "fish_blue_tang",
+   "name": "Blue tang",
+   "blurb": "A round blue fish with a yellow tail. Calm, curious and a good finder.",
+   "price": 220,
+   "temper": "calm",
+   "color": "#2a6ad8",
+   "fin": "#f0d040",
+   "stripe": "#1a3a8a",
+   "finds": "coral_shard"
+  },
+  {
+   "id": "fish_lionfish",
+   "name": "Lionfish",
+   "blurb": "Fanned red stripes and venom in every spine. It starts fights and finishes them.",
+   "price": 420,
+   "temper": "bold",
+   "color": "#c8402a",
+   "fin": "#e8a070",
+   "stripe": "#ffe8d0",
+   "traits": {
+    "hit": 4,
+    "everyMs": 1500
+   }
+  },
+  {
+   "id": "fish_pufferfish",
+   "name": "Pufferfish",
+   "blurb": "Round, spotted and surprised by everything. It puffs up and bumps foes away.",
+   "price": 300,
+   "temper": "bold",
+   "color": "#e8d090",
+   "fin": "#c8a860",
+   "stripe": "#8a6a3a",
+   "traits": {
+    "hit": 3,
+    "everyMs": 2000
+   }
+  },
+  {
+   "id": "fish_seahorse",
+   "name": "Seahorse",
+   "blurb": "A gentle gold seahorse. It collects sea silk from the current.",
+   "price": 360,
+   "temper": "calm",
+   "color": "#e8b83a",
+   "fin": "#f0d878",
+   "stripe": "#b8861a",
+   "finds": "sea_silk"
+  },
+  {
+   "id": "fish_mandarin",
+   "name": "Mandarin dragonet",
+   "blurb": "A tiny swirl of blue, orange and green. Quiet, and it finds sea fans.",
+   "price": 480,
+   "temper": "calm",
+   "color": "#3a8ad0",
+   "fin": "#f08a3a",
+   "stripe": "#3ac08a",
+   "finds": "sea_fan"
+  },
+  {
+   "id": "fish_moray",
+   "name": "Moray eel",
+   "blurb": "Long, green and always smiling with too many teeth. Very bold.",
+   "price": 600,
+   "temper": "bold",
+   "color": "#4a8a4a",
+   "fin": "#2a5a2a",
+   "stripe": "#c8d84a",
+   "traits": {
+    "hit": 5,
+    "everyMs": 1400
+   }
+  },
+  {
+   "id": "fish_cuttlefish",
+   "name": "Cuttlefish",
+   "blurb": "It changes color to match your mood. Calm, and it finds pearls.",
+   "price": 540,
+   "temper": "calm",
+   "color": "#b87ad8",
+   "fin": "#8a4ab0",
+   "stripe": "#f0c8f8",
+   "finds": "pearl"
+  }
+ ]
+}

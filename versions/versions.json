@@ -1,6 +1,36 @@
 {
  "versions": [
   {
+   "version": "v0.40.4.4",
+   "name": "Wings of the Kingdoms",
+   "date": "2026-12-22",
+   "commit": "bbcd56a",
+   "summary": "Repair White-tailed Eagle art and introduce five distinctive new animated eagles.",
+   "highlights": [
+    "Thirteen eagle species in both bird shops",
+    "Larger cropped shop previews and actual gameplay artwork",
+    "Five new NPC-owned adoptable eagles",
+    "Eight-eagle cap and existing abilities preserved"
+   ],
+   "screenshots": [
+    "harpy-desktop.jpg",
+    "harpy-phone.jpg",
+    "harpy-world-desktop.jpg",
+    "harpy-world-phone.jpg",
+    "martial-desktop.jpg",
+    "martial-phone.jpg",
+    "philippine-desktop.jpg",
+    "philippine-phone.jpg",
+    "stellers_sea-desktop.jpg",
+    "stellers_sea-phone.jpg",
+    "wedge_tailed-desktop.jpg",
+    "wedge_tailed-phone.jpg",
+    "white_tailed-desktop.jpg",
+    "white_tailed-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.40.4.3",
    "name": "Companion Trails",
    "date": "2026-12-22",
