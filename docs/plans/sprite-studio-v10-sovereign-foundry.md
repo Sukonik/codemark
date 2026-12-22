@@ -24,7 +24,7 @@ Hidden Seven: each has three bases (Royal Papercraft Beast, Royal Papercraft hum
 | K4 | Skarvok | Skara Nyth (Skar) |
 | K5 | Lunareth | Lunara Ethiel (Luna) |
 
-Sovereign Five: one Beast base each: Urulok (K6), Veyron and Sunvar (K8), Grand Wardok and Borugath (K9). Total 26 primary bases, excluding poses. Ark's three supplied; Fen/Tau/Sery/Luna earlier filenames referenced but contents not yet verified. Rav/Skar artwork pending verification. Existing Urulok and Wardok references preserved. See [original roster](twelve-sovereign-beasts.md). No recruitment or story changes in studio.
+Sovereign Five: one Beast base each: Urulok (K6), Veyron and Sunvar (K8), Grand Wardok and Borugath (K9). Total 26 primary bases, excluding poses. Ark and Rav each have three approved master references; Fen/Tau/Sery/Luna earlier filenames referenced but contents not yet verified. Skar artwork pending. Rav is a full tiger Beastfolk with a Hand-forged Scimitar, compact Papercraft and taller Royal Anime proportions, and no human hairstyle. Existing Urulok and Wardok references preserved. See [original roster](twelve-sovereign-beasts.md). No recruitment or story changes in studio.
 
 ## Universal style profiles
 - Royal Papercraft V10: layered cut cardstock, tactile edges, expressive faces, dimensional clothing, readable weapons and silhouettes. NPC, male/female adventurer, follower and hidden realm humanoids.
@@ -57,7 +57,7 @@ Related #340, #341, #342, #343, #346, #347, #348, #349. Keep late-game Legacies 
 ## Acceptance checklist
 - [ ] V9 historical URL, roster counts, filters, presets and audit remain functional.
 - [ ] Sovereign tab lists exactly seven triple-base and five single-base entries.
-- [x] Import Ark originals and verify Git blob hashes; preserve existing approved art.
+- [x] Import Ark and Rav originals and verify Git blob hashes; preserve existing approved art.
 - [ ] Verify runtime alpha edges and provenance before integration.
 - [ ] All applicable collections expose V10 profiles and legacy fallback.
 - [ ] Test identity consistency, alpha, facing, anchor and scale on desktop/mobile.
