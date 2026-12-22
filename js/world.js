@@ -469,7 +469,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateResources(time);
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); this.workBob(time); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
-    this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time);
+    this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time); this.updateGiftedCompanions();
     updateHomeArt(this); cacheArt(this); updateElemental(this, time); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.updateWalkers(time, delta);
     this.syncSprites(time);
@@ -2201,6 +2201,26 @@ export class WorldScene extends Phaser.Scene {
     const wid = G.waitingAt(id); if (!wid || !G.destinations().find(d => d.id === wid)) return null;
     const pt = this.destPoint(wid, id); return { x: pt.x, y: pt.y + 8 };
   }
+  updateGiftedCompanions() {
+    const sprites=this.giftedAnimalSprites ||= {}, active=new Set(), S=G.S;
+    const here=G.homeAt(Math.floor(S.pos.x/T),Math.floor(S.pos.y/T));
+    for(const [i,g] of G.giftedCompanions().entries()){
+      const h=G.companionHome(g);if(!h||here)continue;
+      const pt=this.safeSpot(h.x*T+16+(i%3-1)*14,h.y*T+16+Math.floor(i%9/3)*12),x=pt.x,y=pt.y;
+      if(Math.hypot(x-S.pos.x,y-S.pos.y)>800)continue;
+      if(g.pet_type==='fish'){
+        const key='fishpet_'+g.breed_id;if(!this.textures.exists(key))continue;
+        let sp=sprites[g.id];
+        if(!sp){const basin=this.add.ellipse(0,0,32,19,0x377d87,.85).setStrokeStyle(2,0xb2a58c),fish=this.add.image(0,-2,key).setScale(.5);sp=sprites[g.id]=this.add.container(x,y,[basin,fish]);}
+        sp.setPosition(x,y).setDepth(y).setVisible(true);active.add(g.id);continue;
+      }
+      const id=g.pet_type==='horse'?G.horseSpriteId(g.horse):g.breed_id,A=G.D.sprites?.animals?.[id];if(!A)continue;
+      this.faunaKeys ||= {};const k=this.faunaKeys[id]??=registerAnimal(this,id,A);if(!k)continue;
+      const sp=sprites[g.id] ||= this.add.sprite(x,y,k,'idle_0').setOrigin(.5,.9).setScale(A.size/A.px);
+      sp.setPosition(x,y).setDepth(y).setVisible(true);sp.play(k+':idle',true);active.add(g.id);
+    }
+    for(const [id,sp] of Object.entries(sprites))if(!active.has(id)){sp.destroy();delete sprites[id];}
+  }
   updateHomeDogs(time) {                                                  // v0.17.1: dogs you sent to a house wait by its door; v0.39.1.2: any companion, any property, outside or inside
     const list = G.dogsAtHome(), S = G.S, here = G.homeAt(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)), inRank = {};
     for (const { id, plot } of list) {
@@ -2277,13 +2297,21 @@ export class WorldScene extends Phaser.Scene {
   }
   updateStrays(time) {
     const S = G.S; this.stray = [];
-    for (const [list, house] of [[G.strays(), false], [G.houseCats(), true]]) for (const c of list) {
+    for (const [list, house] of [[G.strays(), false], [G.houseCats(), true], [G.regionalPets(), true]]) for (const c of list) {
       const sp = this.strayCat(c); if (!sp) continue; const near = Math.hypot(c.x * T + 16 - S.pos.x, c.y * T + 24 - S.pos.y) < 900 && (house || G.catAvailable(c));
       sp.setVisible(near); if (near) this.stray.push({ def: c, house, sp });
     }
     for (const [id, sp] of Object.entries(this.catS || {})) if (S.pets.adopted[id]) sp.setVisible(false);
   }
-  catTalk(c, house) {                                                      // pet a stray or house cat, or take a stray home
+  catTalk(c, house) {
+    if(c.regional){
+      const owner=G.npcInfo(c.owner);const activeOwner=this.npcs.find(n=>n.id===c.owner&&n.s.visible&&Math.hypot(n.s.x-c.x*T-16,n.s.y-c.y*T-24)<160);
+      return choose(c.name,c.line,[{id:'pet',label:'Get acquainted'},...(activeOwner?[{id:'ask',label:'Ask '+owner.name+' to adopt'}]:[]),{id:'x',label:'Leave'}],id=>{
+        if(id==='pet')toast(G.catPet(c),'good');
+        if(id==='ask')dialog([[owner.name,'If '+c.name+' trusts you, I would be glad for them to travel with you.']],()=>choose(owner.name,'Adopt '+c.name+'?', [{id:'yes',label:'Adopt'},{id:'no',label:'Not now'}], opt=>{if(opt==='yes'){const r=G.regionalAdopt(c.id);dialog([[owner.name,r.msg]]);if(r.ok)refreshHud();}}));
+      });
+    }
+                                                      // pet a stray or house cat, or take a stray home
     const L = G.PETS().lines, opts = [{ id: 'pet', label: 'Pet' }].concat(house ? [] : [{ id: 'adopt', label: 'Take home' }], [{ id: 'x', label: 'Leave' }]);
     choose(c.name, c.line, opts, id => {
       if (id === 'pet') { toast(G.catPet(c), 'good'); this.float(c.x * T + 16, c.y * T - 20, '♥', '#ff9db4'); if (house && (G.S.pets.petted[c.id] || 0) === (G.PETS().petNeed || 3)) this.tip('cat_' + c.id, `${c.name} trusts you now. Ask the owner about adopting.`); }

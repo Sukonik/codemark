@@ -1,6 +1,32 @@
 {
  "versions": [
   {
+   "version": "v0.40.4.2",
+   "name": "Companions: Homes and Bonds",
+   "date": "2026-12-22",
+   "commit": "c65b78e",
+   "summary": "Expand animal ownership, gift companions to followers and adopt named animals across the world.",
+   "highlights": [
+    "Eight pets per kind and ten horses",
+    "Release, gift and reclaim named companions",
+    "Actual animal artwork in shops",
+    "Ten regional NPC-owned adoptable animals"
+   ],
+   "screenshots": [
+    "cats-desktop.jpg",
+    "cats-phone.jpg",
+    "dogs-desktop.jpg",
+    "dogs-phone.jpg",
+    "eagles-desktop.jpg",
+    "eagles-phone.jpg",
+    "fish-desktop.jpg",
+    "fish-phone.jpg",
+    "horses-desktop.jpg",
+    "horses-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.40.4.1",
    "name": "Clean Combat",
    "date": "2026-12-22",

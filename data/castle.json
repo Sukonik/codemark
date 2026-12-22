@@ -1,12 +1,12 @@
 {
- "note": "DRAFT. v0.16.5. Owning a castle gives a Horse Stable (six horses) and a companion dog. Cass will marry you once you own one.",
+ "note": "DRAFT. v0.16.5. Owning a castle gives a Horse Stable (ten horses) and a companion dog. Cass will marry you once you own one.",
  "blueprints": [
   "hartwall_keep",
   "stonecrown"
  ],
  "stable": {
-  "max": 6,
-  "gift": "A Horse Stable now stands on the castle grounds. It keeps up to six horses."
+  "max": 10,
+  "gift": "A Horse Stable now stands on the castle grounds. It keeps up to ten horses."
  },
  "dogs": {
   "hit": 4,

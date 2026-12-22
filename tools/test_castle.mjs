@@ -22,10 +22,10 @@ assert.ok(G.buyPlot(p.id) && G.castleOwned()); assert.ok(S.castle.stable && S.ca
 assert.ok(!G.dogChoose('nope')); assert.ok(G.dogChoose('pointer')); assert.equal(S.castle.dog, 'pointer'); assert.ok(!G.S.castle.dogPending && !G.dogChoose('akita'), 'one free dog');
 assert.equal(G.dogOut().id, 'pointer'); assert.ok(G.dogBuy('akita').ok && !G.dogBuy('akita').ok); assert.ok(G.dogSet('akita') && G.dogOut().id === 'akita'); assert.ok(!G.dogSet('brittany')); assert.ok(G.dogSet(null) && !G.dogOut());
 S.gold = 100; assert.ok(!G.dogBuy('brittany').ok, 'needs gold');
-// stable holds six
-S.gold = 99999; for (let i = 0; i < 6; i++) assert.ok(G.stableAdopt().ok, 'horse ' + i); assert.equal(G.stableHorses().length, 6); assert.ok(!G.stableAdopt().ok, 'full at six');
-assert.equal(new Set(G.stableHorses().map(h => h.name)).size, 6, 'unique names');
-const first = S.mounts.horse.name, other = S.castle.horses[0].name; assert.ok(G.stableSwap(0)); assert.equal(S.mounts.horse.name, other); assert.ok(S.castle.horses.some(h => h.name === first)); assert.equal(G.stableHorses().length, 6);
+// stable holds ten
+S.gold = 99999; for (let i = 0; i < 10; i++) assert.ok(G.stableAdopt().ok, 'horse ' + i); assert.equal(G.stableHorses().length, 10); assert.ok(!G.stableAdopt().ok, 'full at ten');
+assert.equal(new Set(G.stableHorses().map(h => h.name)).size, 10, 'unique names');
+const first = S.mounts.horse.name, other = S.castle.horses[0].name; assert.ok(G.stableSwap(0)); assert.equal(S.mounts.horse.name, other); assert.ok(S.castle.horses.some(h => h.name === first)); assert.equal(G.stableHorses().length, 10);
 // Cass: only romance marries, and a duke needs the castle in the story
 S = fresh(); G.meet('cass_tidelove'); assert.ok(!G.marry('cass_tidelove'), 'no marriage without romance');
 G.maxBond('cass_tidelove', 'romance'); assert.ok(G.marry('cass_tidelove')); assert.equal(G.spouse(), 'cass_tidelove'); assert.equal(G.dukeTitle(), 'Duke'); assert.equal(G.standingTitle(), 'Duke');

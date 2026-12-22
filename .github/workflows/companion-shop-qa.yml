@@ -1,0 +1,40 @@
+name: Prepare Companions release
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'patch/v0.40.4.2-companion-homes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Verify and freeze
+        run: |
+          if test -d versions/v0.40.4.2; then exit 0; fi
+          test -d versions/v0.40.4.1
+          python3 -m http.server 8765 >/tmp/codemark-http.log 2>&1 &
+          node tools/capture_companions.mjs
+          node tools/test_pets.mjs
+          node tools/test_saves.mjs
+          mkdir -p docs/screenshots/v0.40.4.2
+          cp qa-companions/*.jpg docs/screenshots/v0.40.4.2/
+          python3 tools/prepare_combat_release.py v0.40.4.2 "Companions: Homes and Bonds" "Expand animal ownership, gift companions to followers and adopt named animals across the world." "Eight pets per kind and ten horses" "Release, gift and reclaim named companions" "Actual animal artwork in shops" "Ten regional NPC-owned adoptable animals"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/version.js versions/v0.40.4.2 versions/versions.json docs/screenshots/v0.40.4.2 README.md docs/RELEASES.md
+          git commit -m "Freeze v0.40.4.2 and register companion shop screenshots"
+          git push origin HEAD:refs/heads/patch/v0.40.4.2-companion-homes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: companions-gameplay
+          path: qa-companions/

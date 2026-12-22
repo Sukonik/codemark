@@ -24,21 +24,33 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.4.1 · Clean Combat<!--/latest-->
+<!--latest-->v0.40.4.2 · Companions: Homes and Bonds<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Clear enemy artwork and bounded defensive adaptations.
+Expand animal ownership, gift companions to followers and adopt named animals across the world.
 
-- No persistent enemy markings
-- Only one defensive adaptation
-- Temporary ground warnings remain
+- Eight pets per kind and ten horses
+- Release, gift and reclaim named companions
+- Actual animal artwork in shops
+- Ten regional NPC-owned adoptable animals
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.4.1/desktop.jpg) | <img src="docs/screenshots/v0.40.4.1/phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.4.2/cats-desktop.jpg) | <img src="docs/screenshots/v0.40.4.2/cats-phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
+
+## Planned Artwork Updates: Sprite Studio V10
+
+[Sprite Studio V9](https://sukonik.github.io/codemark/sprite-studio/versions/v9/) · [V10 design roadmap](docs/plans/sprite-studio-v10-sovereign-foundry.md) · [Sovereign artwork registry](docs/design/sovereign-beasts/README.md)
+
+| Royal Papercraft V10 | Royal Anime V10 | Royal Beast V10 |
+|---|---|---|
+| <img src="docs/design/sovereign-beasts/ark_papercraft.webp" alt="Arka Morven, Royal Papercraft" width="220"> | <img src="docs/design/sovereign-beasts/ark_royal_anime.webp" alt="Arka Morven, Royal Anime" width="220"> | <img src="docs/design/sovereign-beasts/arkamor.webp" alt="Arkamor, the Mountain Sovereign" width="320"> |
+| Humanoid world sprites, NPCs and followers | Character profiles, dialogue and MarkBook | Wildlife, mobs, monsters and bosses |
+
+Arkamor and Arka Morven establish the three original master artwork standards for the planned V10 visual modernization. The Hidden Seven each receive three artwork bases; the Sovereign Five receive one Beast base each. The original transparent WebP masters are preserved unaltered. These are planned artwork updates, not yet deployed gameplay assets.
 
 ## A look around
 
