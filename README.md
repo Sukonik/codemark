@@ -9,6 +9,7 @@
   <a href="docs/RELEASES.md">Release notes</a> ·
   <a href="#kingdoms">Kingdoms</a> ·
   <a href="#guides">Guides</a> ·
+  <a href="#planned-artwork-updates-sprite-studio-v10">Planned Artwork</a> ·
   <a href="#roadmap">Roadmap</a> ·
   <a href="#readme-archive"><b>README Archive</b></a>
 </p>
@@ -40,11 +41,16 @@ Enemy Intelligence Phase V introduces three rare named elites with readable two-
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 
-## Sprite Studio V10: Sovereign Foundry (planned)
+## Planned Artwork Updates: Sprite Studio V10
 
 [Sprite Studio V9](https://sukonik.github.io/codemark/sprite-studio/versions/v9/) · [V10 design roadmap](docs/plans/sprite-studio-v10-sovereign-foundry.md) · [Sovereign artwork registry](docs/design/sovereign-beasts/README.md)
 
-Arkamor and Arka Morven establish three master art standards: layered Royal Papercraft for humanoid world sprites, Royal Anime for full-body character and dialogue artwork, and Royal Beast Papercraft for mobs, wildlife and bosses. The Hidden Seven each receive three bases; the Sovereign Five receive one Beast base each. Original Ark artwork has been supplied by the project owner and awaits binary import; V10 is not yet deployed.
+| Royal Papercraft V10 | Royal Anime V10 | Royal Beast V10 |
+|---|---|---|
+| <img src="docs/design/sovereign-beasts/ark_papercraft.webp" alt="Arka Morven, Royal Papercraft" width="220"> | <img src="docs/design/sovereign-beasts/ark_royal_anime.webp" alt="Arka Morven, Royal Anime" width="220"> | <img src="docs/design/sovereign-beasts/arkamor.webp" alt="Arkamor, the Mountain Sovereign" width="320"> |
+| Humanoid world sprites, NPCs and followers | Character profiles, dialogue and MarkBook | Wildlife, mobs, monsters and bosses |
+
+Arkamor and Arka Morven establish the three original master artwork standards for the planned V10 visual modernization. The Hidden Seven each receive three artwork bases; the Sovereign Five receive one Beast base each. The original transparent WebP masters are preserved unaltered. These are planned artwork updates, not yet deployed gameplay assets.
 
 ## A look around
 

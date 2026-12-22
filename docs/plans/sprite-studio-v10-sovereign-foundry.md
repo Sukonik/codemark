@@ -6,7 +6,7 @@ Design handoff for Ari and Cole | 2026-12-21 | Documentation only
 V10 is a studio-wide modernization, not just a Sovereign generator. Preserve V9 roster, historical version, presets, audit and filters. Add a dedicated Sovereign Beasts tab, split into Hidden Seven and Sovereign Five. Apply Ark's Papercraft and Royal Anime styles across humanoid collections, and Arkamor's Beast style across all mobs, wildlife, livestock, aquatic creatures, elites and bosses. Ordinary animals do not automatically gain armor or aggression.
 
 ## Master reference assets
-User supplied three original WebP files in chat: Ark Papercraft.webp (world follower, layered cardstock), Ark Royal Anime.webp (full-body character art, dialogue/MarkBook), Arkamor.webp (ivory ram, gold horns, jade armor). Preserve original files, face, proportions, golden ponytail, bronze skin, burgundy/gold outfit, hammer and ram heraldry. These files are not attached to this documentation PR; import exact originals before implementation, verify alpha, hash, edges and licensing/provenance. Never replace approved art silently. Existing Urulok and Wardok art remain unchanged.
+User supplied three original WebP files in chat: Ark Papercraft.webp (world follower, layered cardstock), Ark Royal Anime.webp (full-body character art, dialogue/MarkBook), Arkamor.webp (ivory ram, gold horns, jade armor). Preserve original files, face, proportions, golden ponytail, bronze skin, burgundy/gold outfit, hammer and ram heraldry. The three original WebP files are now committed byte-for-byte in [the Sovereign artwork registry](../design/sovereign-beasts/README.md); verify alpha edges and provenance before runtime integration. Never replace approved art silently. Existing Urulok and Wardok art remain unchanged.
 
 ## THE COLLECTION
 Tabs: NPC Collection; Male Adventurers; Female Adventurers; Royal Bestiary; Sovereign Beasts; Hidden Realms (draft); Saved Collection.
@@ -57,7 +57,8 @@ Related #340, #341, #342, #343, #346, #347, #348, #349. Keep late-game Legacies 
 ## Acceptance checklist
 - [ ] V9 historical URL, roster counts, filters, presets and audit remain functional.
 - [ ] Sovereign tab lists exactly seven triple-base and five single-base entries.
-- [ ] Import and verify Ark originals; preserve existing approved assets and provenance.
+- [x] Import Ark originals and verify Git blob hashes; preserve existing approved art.
+- [ ] Verify runtime alpha edges and provenance before integration.
 - [ ] All applicable collections expose V10 profiles and legacy fallback.
 - [ ] Test identity consistency, alpha, facing, anchor and scale on desktop/mobile.
 - [ ] Export manifest and WebP round trip; missing assets clearly marked.
@@ -66,4 +67,4 @@ Related #340, #341, #342, #343, #346, #347, #348, #349. Keep late-game Legacies 
 - [ ] Keep archive size bounded; avoid duplicating unchanged heavy assets.
 - [ ] Separate implementation PR and verified Pages deployment.
 
-This PR documents the design only. No runtime changes, version bump, generated artwork, tests or deployment claimed.
+This PR documents the design only. No runtime changes, version bump, newly generated artwork, runtime tests or deployment claimed.
