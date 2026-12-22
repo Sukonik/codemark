@@ -27,7 +27,7 @@ try{
   assert.equal(ids.length,25);
   const previews=await p.locator('#sheet li:has([data-buy]) img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()));return imgs.map(i=>({w:i.naturalWidth,h:i.naturalHeight,src:i.src}));});
   assert.equal(previews.length,25);assert.ok(previews.every(i=>i.w>0&&i.h>0));assert.equal(new Set(previews.map(i=>i.src)).size,25);
-  for(const id of ids){const row=p.locator('#sheet li').filter({has:p.locator('[data-buy="'+id+'"]')});await row.scrollIntoViewIfNeeded();await p.screenshot({path:'qa-fish/'+id+'-'+(phone?'phone':'desktop')+'.jpg',type:'jpeg',quality:89});}
+  for(const id of ids){const row=p.locator('#sheet li').filter({has:p.locator('[data-buy="'+id+'"]')});assert.match(await row.innerText(),/Damage: [1-4]\/4/);await row.scrollIntoViewIfNeeded();await p.screenshot({path:'qa-fish/'+id+'-'+(phone?'phone':'desktop')+'.jpg',type:'jpeg',quality:89});}
   await p.locator('#sheet [data-buy="fish_pufferfish"]').click();
   assert.equal(await p.evaluate(()=>CODEMARK.petOutId('fish')),'fish_pufferfish');
   const visibility=await p.evaluate(()=>{

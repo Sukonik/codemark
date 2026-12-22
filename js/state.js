@@ -3275,8 +3275,11 @@ export function fishAquarium(id,place) {
 }
 export function fishBehavior(id) {
  const d=petDef(id),b=d?.specialty,m=(k,min,max)=>b?.kind===k&&Number.isFinite(b.value)?Math.max(min,Math.min(max,b.value)):1;
- return {reach:130*m('reach',1,1.2),follow:.08*m('follow',1,1.15),attackMs:Math.round((d?.traits?.everyMs||1800)*m('attack',.92,1)),findMs:Math.round(90000*m('find',.85,1)),hit:d?.traits?.hit||0};
+ return {reach:130*m('reach',1,1.2),follow:.08*m('follow',1,1.15),attackMs:Math.round((d?.traits?.everyMs||2600)*m('attack',.92,1)),findMs:Math.round(90000*m('find',.85,1)),hit:d?Math.max(1,Math.min(4,Math.round(d.damage||d.traits?.hit||1))):0};
 }
+
+// Calm aquatic companions defend only during an ongoing nearby fight; treasure finding remains independent.
+export const fishCanAttack = (id,engaged=false) => petKind(id)==='fish' && !!petDef(id) && (petDef(id).temper==='bold'||engaged);
 
 export function companionHome(g) {
   if(g.pet_type==='fish')return fishSeaHomes().find(h=>h.id===g.home_location_id)||fishSeaHomes().find(h=>h.id==='sea:sz_reef')||null;

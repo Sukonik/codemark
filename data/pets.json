@@ -1050,7 +1050,8 @@
     "hit": 2,
     "everyMs": 1800
    },
-   "size": 39
+   "size": 39,
+   "damage": 2
   },
   {
    "id": "fish_blue_tang",
@@ -1062,7 +1063,8 @@
    "fin": "#f0d040",
    "stripe": "#1a3a8a",
    "finds": "coral_shard",
-   "size": 43
+   "size": 43,
+   "damage": 1
   },
   {
    "id": "fish_lionfish",
@@ -1077,7 +1079,8 @@
     "hit": 4,
     "everyMs": 1500
    },
-   "size": 49
+   "size": 49,
+   "damage": 4
   },
   {
    "id": "fish_pufferfish",
@@ -1092,7 +1095,8 @@
     "hit": 3,
     "everyMs": 2000
    },
-   "size": 43
+   "size": 43,
+   "damage": 3
   },
   {
    "id": "fish_seahorse",
@@ -1104,7 +1108,8 @@
    "fin": "#f0d878",
    "stripe": "#b8861a",
    "finds": "sea_silk",
-   "size": 40
+   "size": 40,
+   "damage": 1
   },
   {
    "id": "fish_mandarin",
@@ -1116,7 +1121,8 @@
    "fin": "#f08a3a",
    "stripe": "#3ac08a",
    "finds": "sea_fan",
-   "size": 38
+   "size": 38,
+   "damage": 1
   },
   {
    "id": "fish_moray",
@@ -1128,10 +1134,11 @@
    "fin": "#2a5a2a",
    "stripe": "#c8d84a",
    "traits": {
-    "hit": 5,
+    "hit": 4,
     "everyMs": 1400
    },
-   "size": 58
+   "size": 58,
+   "damage": 4
   },
   {
    "id": "fish_cuttlefish",
@@ -1143,7 +1150,8 @@
    "fin": "#8a4ab0",
    "stripe": "#f0c8f8",
    "finds": "pearl",
-   "size": 48
+   "size": 48,
+   "damage": 2
   },
   {
    "id": "fish_ribbon_eel",
@@ -1158,7 +1166,8 @@
    "traits": {
     "hit": 3,
     "everyMs": 1750
-   }
+   },
+   "damage": 3
   },
   {
    "id": "fish_leopard_moray",
@@ -1173,7 +1182,8 @@
    "traits": {
     "hit": 4,
     "everyMs": 1750
-   }
+   },
+   "damage": 4
   },
   {
    "id": "fish_emperor_angelfish",
@@ -1185,7 +1195,8 @@
    "fin": "#e3c149",
    "stripe": "#f9de73",
    "size": 46,
-   "finds": "coral_shard"
+   "finds": "coral_shard",
+   "damage": 1
   },
   {
    "id": "fish_queen_angelfish",
@@ -1197,7 +1208,8 @@
    "fin": "#e2be43",
    "stripe": "#184a89",
    "size": 46,
-   "finds": "sea_fan"
+   "finds": "sea_fan",
+   "damage": 1
   },
   {
    "id": "fish_parrotfish",
@@ -1209,7 +1221,8 @@
    "fin": "#f19f9b",
    "stripe": "#286e86",
    "size": 48,
-   "finds": "coral_shard"
+   "finds": "coral_shard",
+   "damage": 2
   },
   {
    "id": "fish_longhorn_cowfish",
@@ -1221,7 +1234,8 @@
    "fin": "#c19b3c",
    "stripe": "#796738",
    "size": 41,
-   "finds": "sea_silk"
+   "finds": "sea_silk",
+   "damage": 2
   },
   {
    "id": "fish_copperband",
@@ -1233,7 +1247,8 @@
    "fin": "#e5a547",
    "stripe": "#b76732",
    "size": 42,
-   "finds": "sea_fan"
+   "finds": "sea_fan",
+   "damage": 1
   },
   {
    "id": "fish_spotted_eagle_ray",
@@ -1245,7 +1260,8 @@
    "fin": "#a0b4ba",
    "stripe": "#f8efd9",
    "size": 64,
-   "finds": "pearl"
+   "finds": "pearl",
+   "damage": 3
   },
   {
    "id": "fish_tiger_shark",
@@ -1265,7 +1281,8 @@
     "kind": "reach",
     "value": 1.2,
     "label": "Reef patrol: detects hostile reef creatures 20% farther away."
-   }
+   },
+   "damage": 4
   },
   {
    "id": "fish_silky_shark",
@@ -1285,7 +1302,8 @@
     "kind": "follow",
     "value": 1.15,
     "label": "Swift swimmer: follows 15% faster."
-   }
+   },
+   "damage": 3
   },
   {
    "id": "fish_dusky_shark",
@@ -1305,7 +1323,8 @@
     "kind": "attack",
     "value": 0.92,
     "label": "Steady strike: 8% shorter strike interval."
-   }
+   },
+   "damage": 4
   },
   {
    "id": "fish_lemon_shark",
@@ -1322,7 +1341,8 @@
     "kind": "find",
     "value": 0.9,
     "label": "Reef forager: finds coral shards 10% sooner."
-   }
+   },
+   "damage": 3
   },
   {
    "id": "fish_bignose_unicornfish",
@@ -1339,7 +1359,8 @@
     "kind": "find",
     "value": 0.85,
     "label": "Sea garden scout: finds sea fans 15% sooner."
-   }
+   },
+   "damage": 2
   },
   {
    "id": "fish_largetooth_sawfish",
@@ -1359,7 +1380,8 @@
     "kind": "reach",
     "value": 1.15,
     "label": "Long reach: detects reef threats 15% farther away."
-   }
+   },
+   "damage": 4
   },
   {
    "id": "fish_painted_moray",
@@ -1372,14 +1394,15 @@
    "stripe": "#e2d3b5",
    "size": 59,
    "traits": {
-    "hit": 4,
+    "hit": 3,
     "everyMs": 1650
    },
    "specialty": {
     "kind": "reach",
     "value": 1.1,
     "label": "Crevice scout: detects reef threats 10% farther away."
-   }
+   },
+   "damage": 3
   },
   {
    "id": "fish_suttons_flyingfish",
@@ -1396,7 +1419,8 @@
     "kind": "follow",
     "value": 1.15,
     "label": "Gliding companion: follows 15% faster."
-   }
+   },
+   "damage": 1
   },
   {
    "id": "fish_rissos_dolphin",
@@ -1413,7 +1437,8 @@
     "kind": "find",
     "value": 0.9,
     "label": "Pearl guide: finds pearls 10% sooner."
-   }
+   },
+   "damage": 3
   }
  ],
  "seaHomes": [
