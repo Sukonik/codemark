@@ -2206,7 +2206,7 @@ export class WorldScene extends Phaser.Scene {
     const here=G.homeAt(Math.floor(S.pos.x/T),Math.floor(S.pos.y/T));
     for(const [i,g] of G.giftedCompanions().entries()){
       const h=G.companionHome(g);if(!h||here||g.pet_type==='fish')continue;
-      const x=h.x*T+16+(i%3-1)*14,y=h.y*T+16+Math.floor(i%9/3)*12;
+      const pt=this.safeSpot(h.x*T+16+(i%3-1)*14,h.y*T+16+Math.floor(i%9/3)*12),x=pt.x,y=pt.y;
       if(Math.hypot(x-S.pos.x,y-S.pos.y)>800)continue;
       const id=g.pet_type==='horse'?G.horseSpriteId(g.horse):g.breed_id,A=G.D.sprites?.animals?.[id];if(!A)continue;
       this.faunaKeys ||= {};const k=this.faunaKeys[id]??=registerAnimal(this,id,A);if(!k)continue;

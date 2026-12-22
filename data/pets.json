@@ -328,7 +328,13 @@
    "blurb": "White head and tail, brown body, yellow beak. Loves a good river.",
    "price": 950
   }
- ],
+,
+  {
+     "id": "eagle_white_tailed",
+     "name": "White-tailed Eagle",
+     "blurb": "A broad-winged coastal eagle with a pale head and white tail.",
+     "price": 1050
+  } ],
  "fish": "smoked_fish",
  "strays": [
   {

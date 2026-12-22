@@ -4,6 +4,7 @@ import { CATS, inventoryGroups, questRequirements, itemTags } from './inventory.
 // The Phaser scene only draws the world; anything with text lives here.
 import { houseText, houseJSON } from './exportkit.js';
 import { vehiclePreview } from './vehart.js';
+import { registerAnimal } from './v6people.js';
 import { Archive } from './archive.js';
 import { zipRead } from './zip.js';
 import * as G from './state.js';
@@ -804,6 +805,23 @@ function renderCompanions() {
   const badges = `<div class="comp-badges">${jd ? badge('lumen', S.familiar.name || 'Lumen', '') : ''}${badge('horse', 'Horse', cnt.horse)}${badge('dog', 'Dog', cnt.dog)}${badge('cat', 'Cat', cnt.cat)}${badge('eagle', 'Eagle', cnt.eagle)}${G.fishOn() ? badge('fish', 'Fish', cnt.fish) : ''}</div><p class="note">You can keep ${G.PET_CAP} of each kind of pet (dogs, cats, eagles, fish) and ${G.HORSE_CAP()} horses. One of each kind travels with you at a time.</p>`;
   const kind=sel==='lumen'?'dog':sel;
   return badges + (sel === 'lumen' && jd ? renderLumenCompanions() : (kind === 'horse' ? horseCard() : petCard(kind)) + companionOwnership(kind));
+}
+// Use the same rendered sprite as gameplay, rather than a generic emoji or coat swatch.
+const animalPreviewCache=new Map();
+function companionArt(id) {
+  const sc=globalThis.GAME?.()?.scene?.scenes?.find(x=>x.slimes);
+  if(!sc)return '';
+  if(!animalPreviewCache.has(id)){
+    try {
+      const spec=G.D.sprites?.animals?.[id],key=spec?registerAnimal(sc,id,spec):'fishpet_'+id;
+      if(!key||!sc.textures.exists(key))return '';
+      const tex=sc.textures.get(key),frame=spec?tex.get('idle_0'):tex.get();
+      const c=document.createElement('canvas');c.width=frame.cutWidth;c.height=frame.cutHeight;
+      c.getContext('2d').drawImage(frame.source.image,frame.cutX,frame.cutY,frame.cutWidth,frame.cutHeight,0,0,c.width,c.height);
+      animalPreviewCache.set(id,c.toDataURL());
+    }catch(e){return '';}
+  }
+  return '<img src="'+animalPreviewCache.get(id)+'" alt="" width="58" height="58" style="object-fit:contain;image-rendering:pixelated;flex:none">';
 }
 function companionOwnership(kind) {
  const own=kind==='horse'?G.stableHorses().map((h,i)=>({key:i,name:h.name})):G.petList(kind).map(id=>({key:id,name:G.petName(id)}));
@@ -2347,7 +2365,7 @@ function dogsTab(forSale, atShop = false) {
       const dot = b => `<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${esc(b.color)};margin-right:.4em"></span>`;
       const where = b => { const h = G.dogHome(b.id), cur = S().castle.dog === b.id ? 'me' : h || 'rest'; return `<select data-dw="${b.id}" aria-label="Where ${esc(b.name)} stays"><option value="me" ${cur === 'me' ? 'selected' : ''}>With you</option><option value="rest" ${cur === 'rest' ? 'selected' : ''}>Resting at the kennel</option>${homes.map(p => `<option value="${p.id}" ${cur === p.id ? 'selected' : ''}>At ${esc(p.name)}</option>`).join('')}</select>`; };
       const mine = own.map(b => `<li class="row"><span class="grow"><b>${dot(b)}${esc(b.name)}</b><small>${esc(b.blurb)}</small>${where(b)}</span></li>`).join('') || '<li class="empty">No dogs yet.</li>';
-      const sale = (C().dogs?.breeds || []).filter(b => !own.includes(b) && forSale(b)).map(b => `<li class="row"><span class="grow"><b>${dot(b)}${esc(b.name)}</b><small>${esc(b.blurb)}</small></span><button data-a="buy" data-id="${b.id}" ${S().gold >= b.price ? '' : 'disabled'}>${b.price} gold</button></li>`).join('');
+      const sale = (C().dogs?.breeds || []).filter(b => !own.includes(b) && forSale(b)).map(b => `<li class="row">${companionArt(b.id)}<span class="grow"><b>${dot(b)}${esc(b.name)}</b><small>${esc(b.blurb)}</small></span><button data-a="buy" data-id="${b.id}" ${S().gold >= b.price && G.petsOwned("dog") < G.PET_CAP ? '' : 'disabled'}>${b.price} gold</button></li>`).join('');
       return `<p>${atShop ? esc(C().dogs.shop.keeper) + ': “' + esc(C().dogs.shop.greeting) + '”' : 'A companion dog follows you, goes for enemies, hunts wild game and fetches drops from the ground while you fight.'} One dog comes along at a time. ${esc(C().dogs.shop.home.replace('{gold}', C().dogs.homeGold))}</p>
         <h3 class="section">Your dogs</h3><ul class="list">${mine}</ul>${sale ? `<h3 class="section">For sale</h3><ul class="list">${sale}</ul>` : ''}<p class="note" id="dgNote"></p>`;
     },
@@ -2405,7 +2423,7 @@ export function openHorseShop(id) {
       const dot = c => `<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${esc((G.horseCoats().find(x => x.id === c) || {}).primary || '#8a5a3a')};margin-right:.4em"></span>`;
       return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><p>Horses kept: ${own.length}/${G.HORSE_CAP()}. The one you ride shows in People > Companions; the rest are boarded here and you can ride any of them from the horse button.</p>
         <h3 class="section">Your horses</h3><ul class="list">${own.map((h, i) => `<li class="row"><span class="grow"><b>${dot(G.horseCoat(h))}${esc(h.name)}</b><small>${esc(nameOf(G.horseCoat(h)))}${i === 0 ? ' · the one you ride' : ''}</small><form data-hn="${i}"><input class="r-input" maxlength="16" value="${esc(h.name)}" aria-label="Name"> <button class="ghost" type="submit">Rename</button></form></span>${i === 0 ? '' : `<button data-ride="${i - 1}">Ride this one</button>`}</li>`).join('') || '<li class="empty">No horses yet.</li>'}</ul>
-        <h3 class="section">For sale</h3><ul class="list">${G.horseCoatsFor(id).map(c => `<li class="row"><span class="grow"><b>${dot(c.id)}${esc(c.name)}</b>${c.origin ? `<small>${esc(c.origin)}${c.desert ? ' · uses less water in the Reach' : ''}. ${esc(c.blurb || '')}</small>` : ''}</span><button data-hbuy="${c.id}" ${S.gold >= c.price && own.length < G.HORSE_CAP() ? '' : 'disabled'}>${c.price} gold</button></li>`).join('')}</ul><p class="note" id="hsNote"></p>`;
+        <h3 class="section">For sale</h3><ul class="list">${G.horseCoatsFor(id).map(c => `<li class="row">${companionArt(G.horseSpriteId({coat:c.id}))}<span class="grow"><b>${dot(c.id)}${esc(c.name)}</b>${c.origin ? `<small>${esc(c.origin)}${c.desert ? ' · uses less water in the Reach' : ''}. ${esc(c.blurb || '')}</small>` : ''}</span><button data-hbuy="${c.id}" ${S.gold >= c.price && own.length < G.HORSE_CAP() ? '' : 'disabled'}>${c.price} gold</button></li>`).join('')}</ul><p class="note" id="hsNote"></p>`;
     },
     bind: body => {
       body.onclick = e => { const bt = e.target.closest('[data-hbuy]'), rd = e.target.closest('[data-ride]'); if (bt) { const r = G.horseBuy(bt.dataset.hbuy); renderSheet(); const n = $('hsNote'); if (n) n.textContent = r.msg; refreshHud(); } else if (rd) { G.stableSwap(+rd.dataset.ride); renderSheet(); refreshHud(); } };
@@ -2422,7 +2440,7 @@ export function openPetShop(id, kind) {
       const S = G.S, own = G.petList(kind), sale = G.petDefs(kind).filter(d => !d.wild && !own.includes(d.id));
       return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><p>${noun[0].toUpperCase() + noun.slice(1)}s kept: ${G.petsOwned(kind)}/${G.PET_CAP} (each kind has its own limit). One ${noun} travels with you at a time.</p>
         <h3 class="section">Your ${noun}s</h3><ul class="list">${own.map(i => { const d = G.petDef(i); return `<li class="row"><span class="grow"><b>${esc(G.petName(i))}</b><small>${esc(d.name)} · ${G.petState(i)}</small></span></li>`; }).join('') || '<li class="empty">None yet.</li>'}</ul>
-        <h3 class="section">For sale</h3><ul class="list">${sale.map(d => `<li class="row"><span class="grow"><b>${esc(d.name)}</b><small>${esc(d.blurb)}</small></span><button data-buy="${d.id}" ${S.gold >= d.price ? '' : 'disabled'}>${d.price} gold</button></li>`).join('') || '<li class="empty">You have them all.</li>'}</ul><p class="note" id="psNote"></p>`;
+        <h3 class="section">For sale</h3><ul class="list">${sale.map(d => `<li class="row">${companionArt(d.id)}<span class="grow"><b>${esc(d.name)}</b><small>${esc(d.blurb)}</small></span><button data-buy="${d.id}" ${S.gold >= d.price && own.length < G.PET_CAP ? '' : 'disabled'}>${d.price} gold</button></li>`).join('') || '<li class="empty">You have them all.</li>'}</ul><p class="note" id="psNote"></p>`;
     },
     bind: body => { body.onclick = e => { const bt = e.target.closest('[data-buy]'); if (!bt) return; const r = G.petBuy(kind, bt.dataset.buy); renderSheet(); const n = $('psNote'); if (n) n.textContent = r.msg; refreshHud(); }; },
   }]);
