@@ -33,6 +33,6 @@ section=f"""## Current release
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 
 """
-s=re.sub(r'## Current release\n.*?(?=## A look around)',lambda _:section,s,flags=re.S);readme.write_text(s)
+s=re.sub(r'## Current release\n.*?(?=## Planned Artwork Updates:|## A look around)',lambda _:section,s,flags=re.S);readme.write_text(s)
 rel=root/'docs/RELEASES.md';s=rel.read_text();block=f"## {v} · {name}\n\n{summary}\n\n"+'\n'.join('- '+h for h in highlights)+f"\n\n[Desktop](https://sukonik.github.io/codemark/versions/{v}/) · [Phone](https://sukonik.github.io/codemark/versions/{v}/m/)\n\n![Gameplay](screenshots/{v}/{desk})\n\n"
 s=s.replace('Newest first. Every release stays playable at its own link.\n\n','Newest first. Every release stays playable at its own link.\n\n'+block,1);rel.write_text(s)

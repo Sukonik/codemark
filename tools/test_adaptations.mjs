@@ -54,3 +54,13 @@ G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453
 assert.deepEqual(G.S.adaptLog, {}); G.noteAdapt({ mutations: ['armored'], element: 'fire', unique: 'thorned', absolute: true }); G.noteAdapt({ mutations: ['armored'], element: null });
 assert.deepEqual(G.S.adaptLog, { 'e:fire': 1, 'm:armored': 2, 'u:thorned': 1, abs: 1 });
 console.log('Adaptations tests passed.');
+
+// v0.40.4.1: defense budget on live spawn; legacy rolls remain inspectable.
+for (let i=0;i<10000;i++) {
+ const a=G.balancedAdaptation(G.rollAdaptation({tier:'super'},rnd)); if(!a)continue;
+ const defensive=['armored','shielded','evasive','regenerative','fortified','reflective','stalwart','vampiric'];
+ assert.ok(Number(!!a.element)+a.mutations.filter(x=>defensive.includes(x)).length+Number(defensive.includes(a.unique))<=1);
+ assert.equal(a.absolute,false); assert.ok(G.adaptHit(a,'melee',null).mult>=.5);
+ if(a.element)assert.ok(G.adaptHit(a,'magic',a.element).mult>=.5);
+}
+assert.equal(G.balancedAdaptation(null),null);

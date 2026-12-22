@@ -23,6 +23,12 @@ try {
   await p.evaluate(async()=>{const U=await import(new URL('js/ui.js',document.baseURI));U.openPetShop('cat_shop','cat');});
   await p.waitForTimeout(300);assert.ok(await pic.count()>0,'actual cat artwork rendered');
   await p.screenshot({path:'qa-companions/cats-'+suffix+'.jpg',type:'jpeg',quality:90});
+  await p.evaluate(async()=>{const U=await import(new URL('js/ui.js',document.baseURI));U.openHorseShop('applewick_stables');});
+  await p.waitForTimeout(300);assert.ok(await pic.count()>0,'actual horse artwork rendered');
+  await p.screenshot({path:'qa-companions/horses-'+suffix+'.jpg',type:'jpeg',quality:90});
+  await p.evaluate(async()=>{const U=await import(new URL('js/ui.js',document.baseURI));U.openPetShop('cs_fish_shop','fish');});
+  await p.waitForTimeout(300);assert.ok(await pic.count()>0,'actual fish artwork rendered');
+  await p.screenshot({path:'qa-companions/fish-'+suffix+'.jpg',type:'jpeg',quality:90});
   assert.deepEqual(errors,[]);await context.close();
  }
 }finally{await browser.close();}

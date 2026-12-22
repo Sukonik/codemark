@@ -3898,6 +3898,16 @@ export function rollAdaptation(cfg, rnd = Math.random, place = null) {
   const els = Object.keys(A.elements), element = cls[1].element ? els[Math.floor(rnd() * els.length)] : null;
   return { cls: cls[0], mutations: muts, element, absolute: !!(element && cls[1].absoluteChance && rnd() < cls[1].absoluteChance), ...(uniq ? { unique: uniq } : {}) };
 }
+// Runtime defense budget: retain attack variety without stacking mitigation or healing.
+export function balancedAdaptation(ad) {
+  if (!ad) return null;
+  const defensive = new Set(['armored','shielded','evasive','regenerative','fortified','reflective','stalwart','vampiric']);
+  let used = !!ad.element;
+  const keep = k => { if (!defensive.has(k)) return true; if (used) return false; used = true; return true; };
+  const mutations = (ad.mutations || []).filter(keep);
+  const unique = ad.unique && keep(ad.unique) ? ad.unique : undefined;
+  return { ...ad, mutations, unique, absolute: false, balanced: true };
+}
 const pickUnique = (U, rnd) => { const ks = Object.keys(U).filter(k => U[k] && typeof U[k] === 'object'); return ks[Math.floor(rnd() * ks.length)]; };
 // How much of a hit lands. src is 'melee', 'ranged' or 'magic' (anything else, such as burn ticks, is untouched); el is the hit's element or elements (a weapon or a spell), or null for plain physical damage.
 export function adaptHit(ad, src, el) {
@@ -3911,6 +3921,7 @@ export function adaptHit(ad, src, el) {
     if (ad.element) { mult = ad.absolute ? 0 : A.physical.elemental; note = ad.absolute ? 'immune' : 'resisted'; }
     if (ad.mutations.includes('armored')) { mult *= A.mutations.armored.physical; note = note || 'armored'; }
   }
+  if (ad.balanced && mult < 0.5) { mult = 0.5; note = 'resisted'; }
   return { mult, note };
 }
 export const adaptLabel = ad => { const A = AD(); if (!ad || !A) return ''; const e = ad.element && A.elements[ad.element]; return [ad.absolute ? 'Absolute' : '', e?.name, ...ad.mutations.map(m => A.mutations[m].name), ad.unique && A.unique[ad.unique].name].filter(Boolean).join(' '); };
