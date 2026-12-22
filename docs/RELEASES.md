@@ -4,6 +4,19 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.4.3 · Companion Trails
+
+Meet more dogs and eagles across CodeMark and ask their existing NPC caretakers directly about adoption.
+
+- 18 additional named animals, 28 regional companions in total
+- Ask owners directly, with trust and capacity checks
+- Ordinary NPC conversations and quests remain available
+- Existing artwork and all eight eagle breeds
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4.3/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4.3/m/)
+
+![Gameplay](screenshots/v0.40.4.3/dog-adopt-desktop.jpg)
+
 ## v0.40.4.2 · Companions: Homes and Bonds
 
 Expand animal ownership, gift companions to followers and adopt named animals across the world.
