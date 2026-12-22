@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.40.4.1",
+   "name": "Clean Combat",
+   "date": "2026-12-22",
+   "commit": "cb2da90",
+   "summary": "Clear enemy artwork and bounded defensive adaptations.",
+   "highlights": [
+    "No persistent enemy markings",
+    "Only one defensive adaptation",
+    "Temporary ground warnings remain"
+   ],
+   "screenshots": [
+    "desktop.jpg",
+    "phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.40.4",
    "name": "Legendary Adversaries",
    "date": "2026-12-21",

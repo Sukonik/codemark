@@ -863,7 +863,7 @@ export class WorldScene extends Phaser.Scene {
     if (cfg.sea) dmgIn *= 1 - Math.min(0.8, G.gearStat('waterResist') / 100);   // v0.14.2: the Brine-Soaked Cloak eases water damage
     dmgIn = Math.max(1, Math.round(dmgIn));
     S.hp = Math.max(0, S.hp - dmgIn);
-    if (sl.ad?.unique === 'vampiric' && sl.hp > 0) { sl.hp = Math.min(sl.maxHp, sl.hp + dmgIn * G.adaptConfig().unique.vampiric.heal); sl.visualDrainUntil = this.time.now + 350; this.float(sl.x, sl.y - 60, 'drains', '#c83a4a'); }   // v0.36.5
+    if (sl.ad?.unique === 'vampiric' && sl.hp > 0) { sl.hp = Math.min(sl.maxHp, sl.hp + dmgIn * Math.min(.1,G.adaptConfig().unique.vampiric.heal)); sl.visualDrainUntil = this.time.now + 350; this.float(sl.x, sl.y - 60, 'drains', '#c83a4a'); }   // v0.36.5
     this.cameras.main.shake(120, 0.004);
     this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
     this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
@@ -889,10 +889,10 @@ export class WorldScene extends Phaser.Scene {
     if (!sl) return;
     sl.maxHp = sl.hp;
     if (sp?.summon) { sl.minion = true; sl.hp = sl.maxHp = Math.max(1, Math.round(sl.cfg.hp * (G.adaptConfig()?.mutations.summoning.hp || 0.35))); return; }
-    const ad = G.rollAdaptation(sl.cfg, Math.random, G.placeOfTile(Math.floor(sl.x / T), Math.floor(sl.y / T))); if (!ad) return;
+    const ad = G.balancedAdaptation(G.rollAdaptation(sl.cfg, Math.random, G.placeOfTile(Math.floor(sl.x / T), Math.floor(sl.y / T)))); if (!ad) return;
     const A = G.adaptConfig(); sl.ad = ad;
-    if (ad.mutations.includes('fortified')) { sl.hp = sl.maxHp = Math.round(sl.hp * A.mutations.fortified.hp); sl.dmgMul = A.mutations.fortified.damage; }
-    if (ad.mutations.includes('shielded')) sl.shield = sl.maxShield = Math.round(sl.maxHp * A.mutations.shielded.shield);
+    if (ad.mutations.includes('fortified')) { sl.hp = sl.maxHp = Math.round(sl.hp * Math.min(1.25, A.mutations.fortified.hp)); sl.dmgMul = A.mutations.fortified.damage; }
+    if (ad.mutations.includes('shielded')) sl.shield = sl.maxShield = Math.round(sl.maxHp * Math.min(.2, A.mutations.shielded.shield));
     // Identity is composited around the original sprite; no permanent labels or full-body tint.
   }
   adaptTick(sl, time, dt, d) {
@@ -907,7 +907,7 @@ export class WorldScene extends Phaser.Scene {
       }
       const line = say.filter(Boolean).join(' '); if (line) lumen(line, 9000);
     }
-    if (sl.shield < (sl.maxShield || 0) && time - (sl.hurtAt || 0) > A.mutations.shielded.regenAfterMs) { sl.shield = sl.maxShield; this.float(sl.x, sl.y - 60, 'shield back', '#6ab8ff'); }
+    if (!sl.shieldRecharged && sl.shield < (sl.maxShield || 0) && time - (sl.hurtAt || 0) > Math.max(12000, A.mutations.shielded.regenAfterMs)) { sl.shieldRecharged = true; sl.shield = sl.maxShield; this.float(sl.x, sl.y - 60, 'shield back', '#6ab8ff'); }
     const U = A.unique;
     if (ad.unique === 'enraged' && !sl.enraged && sl.hp > 0 && sl.hp <= sl.maxHp * U.enraged.below) { sl.enraged = true; this.float(sl.x, sl.y - 66, 'enraged!', '#ff5a2a'); this.cameras.main.shake(100, 0.003); }
     if (ad.unique === 'splitting' && !sl.split && sl.hp > 0 && sl.hp <= sl.maxHp * U.splitting.below) {
@@ -917,7 +917,7 @@ export class WorldScene extends Phaser.Scene {
         if (this.slimes.length > before) this.slimes[this.slimes.length - 1].owner = sl;
       }
     }
-    if (ad.mutations.includes('regenerative') && sl.hp < sl.maxHp && time - (sl.hurtAt || 0) > A.mutations.regenerative.idleMs) sl.hp = Math.min(sl.maxHp, sl.hp + sl.maxHp * A.mutations.regenerative.pctPerSec * dt);
+    if (ad.mutations.includes('regenerative') && sl.hp < sl.maxHp && time - (sl.hurtAt || 0) > Math.max(6000, A.mutations.regenerative.idleMs)) sl.hp = Math.min(sl.maxHp, sl.hp + sl.maxHp * Math.min(.01, A.mutations.regenerative.pctPerSec) * dt);
     if (ad.mutations.includes('summoning') && !sl.leaving && d < 320 && time > (sl.nextSummon || 0)) {
       sl.nextSummon = time + A.mutations.summoning.everyMs;
       if (this.slimes.filter(m => m.minion && m.owner === sl && m.hp > 0).length < A.mutations.summoning.max) {
@@ -933,12 +933,12 @@ export class WorldScene extends Phaser.Scene {
     if (r.note) this.float(sl.x, sl.y - 62, r.note, r.note === 'weak!' ? '#ffd36a' : '#9aa4b0');
     if (r.mult <= 0) return 0;
     dmg = Math.max(1, Math.round(dmg * r.mult));
-    if (ad.mutations.includes('evasive') && Math.random() < A.mutations.evasive.dodge) { this.float(sl.x, sl.y - 54, 'dodged', '#b07ae8'); return 0; }
-    if (ad.mutations.includes('reflective') && src === 'ranged' && Math.random() < A.mutations.reflective.chance) {
+    if (ad.mutations.includes('evasive') && Math.random() < Math.min(.15, A.mutations.evasive.dodge)) { this.float(sl.x, sl.y - 54, 'dodged', '#b07ae8'); return 0; }
+    if (ad.mutations.includes('reflective') && src === 'ranged' && Math.random() < Math.min(.15, A.mutations.reflective.chance)) {
       sl.visualReflectUntil = this.time.now + 350;
       const back = Math.max(1, Math.round(dmg * A.mutations.reflective.back * G.enemyDamageMultiplier())); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'reflected', '#e8f0ff'); refreshHud(); return 0;
     }
-    if (ad.unique === 'stalwart') { const cap = Math.max(1, Math.ceil(sl.maxHp * A.unique.stalwart.cap)); if (dmg > cap) { dmg = cap; this.float(sl.x, sl.y - 54, 'holds firm', '#c8a858'); } }
+    if (ad.unique === 'stalwart') { const cap = Math.max(1, Math.ceil(sl.maxHp * Math.max(.35, A.unique.stalwart.cap))); if (dmg > cap) { dmg = cap; this.float(sl.x, sl.y - 54, 'holds firm', '#c8a858'); } }
     if (ad.unique === 'thorned' && src === 'melee') { const back = Math.max(1, Math.round(dmg * A.unique.thorned.back * G.enemyDamageMultiplier())); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'thorns', '#7ab84a'); refreshHud(); }
     if (sl.shield > 0) {
       const k = src === 'magic' ? A.mutations.shielded.spellBreak : 1, amt = dmg * k;

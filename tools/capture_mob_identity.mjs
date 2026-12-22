@@ -19,16 +19,16 @@ for(const phone of [false,true]){
   for(const [id,element,mutations,unique] of fixtures){
    const before=sc.slimes.length;sc.trySpawn({enemy:id,rect:[49,18,50,20],roam:4,max:99,rescue:true,summon:true});
    if(sc.slimes.length===before)continue;
-   const sl=sc.slimes.at(-1),ix=sc.qaIdentity.length;sl.ad={cls:'exceptional',element,mutations,unique,absolute:false};sl.shield=sl.maxShield=mutations.includes('shielded')?40:0;sl.hidden=false;sl.x=S.pos.x+(ix%2?65:-55);sl.y=S.pos.y+(ix<2?-68:64);sl.s.setPosition(sl.x,sl.y);sl.cfg={...sl.cfg,speed:0};sl.calmUntil=CODEMARK.nowMin()+20;sl.stunUntil=0;sl.adNoted=true;sl.nextSummon=sc.time.now+12000;sc.qaIdentity.push(sl);
+   const sl=sc.slimes.at(-1),ix=sc.qaIdentity.length;sl.ad=CODEMARK.balancedAdaptation({cls:'exceptional',element,mutations,unique,absolute:true});sl.shield=sl.maxShield=mutations.includes('shielded')?40:0;sl.hidden=false;sl.x=S.pos.x+(ix%2?65:-55);sl.y=S.pos.y+(ix<2?-68:64);sl.s.setPosition(sl.x,sl.y);sl.cfg={...sl.cfg,speed:0};sl.calmUntil=CODEMARK.nowMin()+20;sl.stunUntil=0;sl.adNoted=true;sl.nextSummon=sc.time.now+12000;sc.qaIdentity.push(sl);
   }
   return sc.qaIdentity.length;
  });
  assert.ok(count>=3,'Expected three or more actual mobs');
  await p.waitForTimeout(1000);
  const result=await p.evaluate(()=>{const sc=CODEMARK_GAME().scene.getScene('world');return {drawn:sc.qaIdentity.filter(s=>s.identityVisual?.front.visible).length,labels:sc.qaIdentity.filter(s=>s.label).length};});
- assert.equal(result.drawn,count);assert.equal(result.labels,0);assert.deepEqual(errors,[]);
+ assert.equal(result.drawn,0);assert.equal(result.labels,0);assert.deepEqual(errors,[]);
  await p.screenshot({path:dir+'/'+(phone?'phone':'desktop')+'.jpg',type:'jpeg',quality:90});
  await context.close();
 }
-console.log('Captured both game viewports, verified identity graphics and no labels.');
+console.log('Captured both game viewports, verified no persistent identity graphics or labels.');
 }finally{await browser.close();}

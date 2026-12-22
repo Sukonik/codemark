@@ -18,11 +18,11 @@ for(const e of Object.keys(schema.elements))for(const m of Object.keys(schema.mu
   assert.ok(identityVisible(sl,view));assert.ok(identityTraits(ad,schema).length>=2);
   updateMobIdentity(scene,sl,1000,schema);
   updateMobIdentity(scene,sl,1100,schema,true);
-  assert.equal(creations,before+2);sl.x=900;assert.equal(identityVisible(sl,view),false);updateMobIdentity(scene,sl,1200,schema);
-  sl.s.destroyCb();
+  assert.equal(creations,before);sl.x=900;assert.equal(identityVisible(sl,view),false);updateMobIdentity(scene,sl,1200,schema);
+  assert.equal(sl.identityVisual,undefined);
 }
 const hidden=make({mutations:['armored']});hidden.hidden=true;const before=creations;updateMobIdentity(scene,hidden,1300,schema);assert.equal(creations,before);
-assert.equal(destroyed,creations);assert.ok(commands>0);
+assert.equal(destroyed,creations);assert.equal(commands,0);
 assert.ok(identityTraits({mutations:['armored','shielded'],unique:'thorned'},schema)[0].key==='thorned');
 const source=fs.readFileSync(new URL('../js/world.js',import.meta.url),'utf8');assert.ok(!source.includes('G.adaptLabel(ad)'));assert.ok(source.includes('updateMobIdentity(this, sl'));
 console.log('PASS: all 280 element/mutation/unique combinations, culling, shape budget schema, cleanup, no floating labels');
