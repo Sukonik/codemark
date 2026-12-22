@@ -2216,14 +2216,15 @@ export class WorldScene extends Phaser.Scene {
     const here=G.homeAt(Math.floor(S.pos.x/T),Math.floor(S.pos.y/T));
     for(const [i,g] of G.giftedCompanions().entries()){
       const h=G.companionHome(g);if(!h||here)continue;
-      const pt=this.safeSpot(h.x*T+16+(i%3-1)*14,h.y*T+16+Math.floor(i%9/3)*12),x=pt.x,y=pt.y;
-      if(Math.hypot(x-S.pos.x,y-S.pos.y)>800)continue;
       if(g.pet_type==='fish'){
-        const key='fishpet_'+g.breed_id;if(!this.textures.exists(key))continue;
-        let sp=sprites[g.id];
-        if(!sp){const basin=this.add.ellipse(0,0,32,19,0x377d87,.85).setStrokeStyle(2,0xb2a58c),fish=this.add.image(0,-2,key).setScale(.5);sp=sprites[g.id]=this.add.container(x,y,[basin,fish]);}
+        if(!this.sailing||!G.fishWaterAt(S.pos.x,S.pos.y))continue;
+        const key='fishpet_'+g.breed_id,x=h.x*T+16+Math.sin(this.time.now/900+i)*12,y=h.y*T+16+Math.cos(this.time.now/1200+i)*7;
+        if(Math.hypot(x-S.pos.x,y-S.pos.y)>800||!this.textures.exists(key))continue;
+        let sp=sprites[g.id];if(!sp)sp=sprites[g.id]=this.add.image(x,y,key).setScale((G.petDef(g.breed_id)?.size||44)/120);
         sp.setPosition(x,y).setDepth(y).setVisible(true);active.add(g.id);continue;
       }
+      const pt=this.safeSpot(h.x*T+16+(i%3-1)*14,h.y*T+16+Math.floor(i%9/3)*12),x=pt.x,y=pt.y;
+      if(Math.hypot(x-S.pos.x,y-S.pos.y)>800)continue;
       const id=g.pet_type==='horse'?G.horseSpriteId(g.horse):g.breed_id,A=G.D.sprites?.animals?.[id];if(!A)continue;
       this.faunaKeys ||= {};const k=this.faunaKeys[id]??=registerAnimal(this,id,A);if(!k)continue;
       const sp=sprites[g.id] ||= this.add.sprite(x,y,k,'idle_0').setOrigin(.5,.9).setScale(A.size/A.px);
@@ -2462,17 +2463,33 @@ export class WorldScene extends Phaser.Scene {
   }
   // v0.33.1 reef fish pets: one fish swims beside you underwater. Bold fish hit the nearest hostile foe, calm fish now and then find a reef good.
   updateFish(time) {
-    const S = G.S, id = G.petOutId('fish'), show = !!id && G.fishOn() && G.underwater() && !this.sailing && !!this.textures.exists('fishpet_' + id);
-    if (!show) { if (this.fishSp) this.fishSp.setVisible(false); return; }
-    if (!this.fishSp || this.fishSp.fid !== id) { if (this.fishSp) this.fishSp.destroy(); this.fishSp = this.add.image(S.pos.x - 26, S.pos.y - 18, 'fishpet_' + id).setScale(0.7); this.fishSp.fid = id; }
-    const sp = this.fishSp, d = G.petDef(id), bob = Math.sin(time / 380) * 4, tx = S.pos.x - 26 + Math.cos(time / 1100) * 10, ty = S.pos.y - 22 + bob;
-    sp.setVisible(true).setPosition(sp.x + (tx - sp.x) * 0.08, sp.y + (ty - sp.y) * 0.08).setDepth(S.pos.y + 2).setFlipX(S.pos.x < sp.x);
-    if (d?.traits && time > (this.fishHitAt || 0)) {
-      let best = null, bd = 130; for (const m of this.slimes) { if (!this.allyHostile(m)||!m.cfg.reef) continue; const q = Math.hypot(m.x - sp.x, m.y - sp.y); if (q < bd) { bd = q; best = m; } }
-      if (best) { this.fishHitAt = time + d.traits.everyMs; this.hitSrc = 'pet'; this.hurtSlime(best, d.traits.hit); this.float(sp.x, sp.y - 20, G.petName(id) + '!', '#8ad8ff'); }
-    } else if (d?.finds && time > (this.fishFindAt ||= time + 60000)) {
-      this.fishFindAt = time + 90000; const f = G.fishFind(id); if (f) { this.float(sp.x, sp.y - 24, `${G.petName(id)} found ${G.item(f)?.name || f}`, '#9fe8c8'); refreshHud(); }
+    const S=G.S,id=G.petOutId('fish'),here=G.homeAt(Math.floor(S.pos.x/T),Math.floor(S.pos.y/T));
+    const tankId=here?.estate&&G.fishAquariumOccupant(G.homeDest(here));
+    if(tankId){
+      const pt=this.indoorSpots(here)[0]||{x:(here.origin[0]+here.enter[0])*T,y:(here.origin[1]+here.enter[1])*T};
+      if(!this.fishTank||this.fishTank.fid!==tankId||this.fishTank.home!==here.id){
+        this.fishTank?.destroy();const tank=this.add.rectangle(0,0,52,36,0x347d8d,.8).setStrokeStyle(2,0xd9c691),fish=this.add.image(0,0,'fishpet_'+tankId).setScale(.29);
+        this.fishTank=this.add.container(pt.x,pt.y,[tank,fish]);this.fishTank.fid=tankId;this.fishTank.home=here.id;
+      }
+      this.fishTank.setVisible(true).setDepth(pt.y+1);this.fishTank.list[1].x=Math.sin(time/650)*5;
+    }else if(this.fishTank){this.fishTank.destroy();this.fishTank=null;}
+    const sea=this.sailing&&G.fishWaterAt(S.pos.x,S.pos.y),dive=G.underwater()&&!this.sailing;
+    const show=!!id&&G.fishOn()&&(sea||dive)&&this.textures.exists('fishpet_'+id);
+    if(!show){if(this.fishSp)this.fishSp.setVisible(false);return;}
+    const d=G.petDef(id),b=G.fishBehavior(id),key='fishpet_'+id;
+    if(!this.fishSp||this.fishSp.fid!==id){this.fishSp?.destroy();this.fishSp=this.add.image(S.pos.x,S.pos.y,key).setScale((d.size||44)/120);this.fishSp.fid=id;this.fishPuffUntil=0;this.fishFindAt=time+Math.round(b.findMs*2/3);}
+    const sp=this.fishSp;let tx=S.pos.x-35+Math.cos(time/1100)*10,ty=S.pos.y+(sea?16:-22)+Math.sin(time/380)*4;
+    if(sea&&!G.fishWaterAt(tx,ty)){tx=S.pos.x;ty=S.pos.y;}
+    let x=sp.x+(tx-sp.x)*b.follow,y=sp.y+(ty-sp.y)*b.follow;
+    if(!sp.visible||Math.hypot(x-S.pos.x,y-S.pos.y)>180||(sea&&!G.fishWaterAt(x,y))){x=tx;y=ty;}
+    const pose=Math.floor(time/210)%3,texture=id==='fish_pufferfish'&&time<(this.fishPuffUntil||0)?key+'_puff':key+(pose?'_'+pose:'');
+    if(sp.texture.key!==texture)sp.setTexture(texture);
+    sp.setVisible(true).setPosition(x,y).setDepth(S.pos.y+2).setFlipX(S.pos.x<sp.x);
+    if(b.hit&&G.fishCanAttack(id,time-(this.lastCombatAt??-Infinity)<4000)&&time>(this.fishHitAt||0)){
+      let best=null,bd=b.reach;for(const m of this.slimes){if(!this.allyHostile(m)||!(sea?m.cfg.sea:m.cfg.reef)||(d.temper==='calm'&&Math.hypot(m.x-S.pos.x,m.y-S.pos.y)>80))continue;const q=Math.hypot(m.x-sp.x,m.y-sp.y);if(q<bd){bd=q;best=m;}}
+      if(best){this.fishHitAt=time+b.attackMs;this.hitSrc='pet';this.hurtSlime(best,b.hit);if(id==='fish_pufferfish')this.fishPuffUntil=time+650;this.float(sp.x,sp.y-20,G.petName(id)+'!','#8ad8ff');}
     }
+    if(d?.finds&&time>(this.fishFindAt||0)){this.fishFindAt=time+b.findMs;const f=G.fishFind(id);if(f){this.float(sp.x,sp.y-24,G.petName(id)+' found '+(G.item(f)?.name||f),'#9fe8c8');refreshHud();}}
   }
   // v0.33 signature powers of the Thatch siblings (data: follower.power). Automatic, on a cooldown, no extra buttons.
   followerPower(n, def, time) {

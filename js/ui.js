@@ -814,28 +814,33 @@ function companionArt(id) {
   if(!animalPreviewCache.has(id)){
     try {
       const spec=G.D.sprites?.animals?.[id],key=spec?registerAnimal(sc,id,spec):'fishpet_'+id;
-      if(!key||!sc.textures.exists(key))return id.startsWith('eagle_')?'<span class="note" role="img" aria-label="Artwork unavailable">🦅</span>':'';
+      if(!key||!sc.textures.exists(key))return id.startsWith('fish_')?'<span class="note" role="img" aria-label="Artwork unavailable">🐟</span>':id.startsWith('eagle_')?'<span class="note" role="img" aria-label="Artwork unavailable">🦅</span>':'';
       const tex=sc.textures.get(key),frame=spec?tex.get('idle_0'):tex.get();
       let c=document.createElement('canvas');c.width=frame.cutWidth;c.height=frame.cutHeight;
       c.getContext('2d').drawImage(frame.source.image,frame.cutX,frame.cutY,frame.cutWidth,frame.cutHeight,0,0,c.width,c.height);
-      if(id.startsWith('eagle_')||G.breedDef(id)?.breedBonus){
+      if(id.startsWith('eagle_')||id.startsWith('fish_')||G.breedDef(id)?.breedBonus){
         // The gameplay frame includes transparent flight space. Crop only the shop thumbnail.
         const {data}=c.getContext('2d').getImageData(0,0,c.width,c.height);
         let x0=c.width,y0=c.height,x1=-1,y1=-1;
         for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(data[(y*c.width+x)*4+3]>20){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
-        if(x1<x0)return '<span class="note" role="img" aria-label="Artwork unavailable">'+(id.startsWith('eagle_')?'🦅':'🐕')+'</span>';
+        if(x1<x0)return '<span class="note" role="img" aria-label="Artwork unavailable">'+(id.startsWith('fish_')?'🐟':id.startsWith('eagle_')?'🦅':'🐕')+'</span>';
         const cropped=document.createElement('canvas');cropped.width=x1-x0+5;cropped.height=y1-y0+5;
         cropped.getContext('2d').drawImage(c,x0,y0,x1-x0+1,y1-y0+1,2,2,x1-x0+1,y1-y0+1);c=cropped;
       }
       animalPreviewCache.set(id,c.toDataURL());
-    }catch(e){return id.startsWith("eagle_")?'<span class="note" role="img" aria-label="Artwork unavailable">🦅</span>':'';}
+    }catch(e){return id.startsWith('fish_')?'<span class="note" role="img" aria-label="Artwork unavailable">🐟</span>':id.startsWith("eagle_")?'<span class="note" role="img" aria-label="Artwork unavailable">🦅</span>':'';}
   }
   return '<img src="'+animalPreviewCache.get(id)+'" alt="" width="58" height="58" style="object-fit:contain;image-rendering:auto;flex:none">';
 }
 function companionOwnership(kind) {
  const own=kind==='horse'?G.stableHorses().map((h,i)=>({key:i,name:h.name})):G.petList(kind).map(id=>({key:id,name:G.petName(id)}));
- const recipients=G.companionRecipients(), places=G.petPlaces();
- return '<h3 class="section">Owned companions</h3>'+own.map(a=>'<div class="r-card" data-animal-row><b>'+esc(a.name)+'</b><p><button data-animal-action="release" data-kind="'+kind+'" data-key="'+esc(a.key)+'">Release</button></p>'+ (recipients.length? '<label>Gift to follower <select data-recipient>'+recipients.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')+'</select></label><label>Home <select data-home><option value="">Follower home</option>'+places.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')+'</select></label><button data-animal-action="gift" data-kind="'+kind+'" data-key="'+esc(a.key)+'">Gift</button>':'')+'</div>').join('')+'<h3 class="section">Gifted companions</h3>'+G.giftedCompanions().filter(x=>x.pet_type===kind).map(g=>'<div class="r-card"><b>'+esc(g.custom_name)+'</b><p>'+esc(G.companionHome(g)?.name||'Home unavailable')+'</p><button data-animal-action="reclaim" data-key="'+esc(g.id)+'">Bring back (visit home)</button></div>').join('');
+ const recipients=G.companionRecipients(), places=kind==='fish'?G.fishSeaHomes():G.petPlaces();
+ const aquaria=kind==='fish'?G.fishAquariumPlaces():[];
+ const opts=places.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+(kind==='fish'?' ('+x.x+', '+x.y+')':'')+'</option>').join('');
+ return '<h3 class="section">Owned companions</h3>'+own.map(a=>{
+  const tank=kind==='fish'&&G.fishAquariumEligible(a.key)&&aquaria.length?'<label>Estate aquarium <select data-aquarium>'+aquaria.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+(G.fishAquariumOccupant(x.id)?' · occupied':'')+'</option>').join('')+'</select></label><button data-animal-action="aquarium" data-kind="fish" data-key="'+esc(a.key)+'">Place in aquarium</button>':'';
+  return '<div class="r-card" data-animal-row>'+ (kind==='fish'?companionArt(a.key):'')+'<b>'+esc(a.name)+'</b>'+ (kind==='fish'?'<small>'+esc('Damage: '+G.fishBehavior(a.key).hit+'/4 · '+(G.petDef(a.key)?.specialty?.label||G.petDef(a.key)?.blurb||''))+'</small>':'')+'<p><button data-animal-action="release" data-kind="'+kind+'" data-key="'+esc(a.key)+'">Release</button></p>'+tank+(recipients.length?'<label>Gift to follower <select data-recipient>'+recipients.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')+'</select></label><label>'+(kind==='fish'?'Sea':'Home')+' <select data-home>'+(kind==='fish'?'':'<option value="">Follower home</option>')+opts+'</select></label><button data-animal-action="gift" data-kind="'+kind+'" data-key="'+esc(a.key)+'">Gift</button>':'')+'</div>';
+ }).join('')+'<h3 class="section">Gifted companions</h3>'+G.giftedCompanions().filter(x=>x.pet_type===kind).map(g=>'<div class="r-card"><b>'+esc(g.custom_name)+'</b><p>'+esc(G.companionHome(g)?.name||'Home unavailable')+(kind==='fish'&&G.companionHome(g)?' ('+G.companionHome(g).x+', '+G.companionHome(g).y+')':'')+'</p><button data-animal-action="reclaim" data-key="'+esc(g.id)+'">Bring back (visit '+(kind==='fish'?'sea':'home')+')</button></div>').join('');
 }
 function horseCard() {
   const S = G.S, h = G.horse(), nh = G.stableHorses().length;
@@ -846,12 +851,12 @@ function petCard(kind) {
   const S = G.S, id = G.petActive(kind), d = id && G.petDef(id), st = id ? G.petState(id) : '', pf = S.pets.dungeon, cap = G.PET_CAP, P = G.PETS();
   const noun = kind[0].toUpperCase() + kind.slice(1), aggro = Math.round(((id && d?.traits?.aggro) ?? P.aggro?.[kind] ?? 1) * 100), on = S.pets.buttons?.[kind] !== false && (kind === 'dog' || S.pets.buttons?.[kind]);
   const tr = id && d?.traits, trl = tr ? ` ${esc(d.blurb)} Hits for ${tr.hit}${tr.nightHit ? ' (more at night)' : ''} every ${(tr.everyMs / 1000).toFixed(1)}s${tr.game ? ' and hunts game too' : ''}.` : '';
-  const extra = trl + (kind === 'fish' ? ' Reef fish only swim with you underwater and rest at camp on land. Bold fish help in fights and calm ones find reef goods. Turn them off any time in Settings.' : kind === 'eagle' ? ' Eagles catch fish for you when you are near water and scout the area, then come back.' : kind === 'cat' ? ' Cats are the quietest company. Strays and house cats around town can be adopted.' : ' Dogs fetch drops and hunt for you.' + (d?.breedBonus ? ' ' + esc(d.breedBonus.label) : ''));
+  const extra = trl + (kind === 'fish' ? ' Aquatic companions swim beside your boat and underwater, never on land. Bold fish seek hostile targets; calm companions find reef goods and defend in nearby fights. Damage: '+(d?G.fishBehavior(d.id).hit:0)+'/4. Turn them off any time in Settings.' : kind === 'eagle' ? ' Eagles catch fish for you when you are near water and scout the area, then come back.' : kind === 'cat' ? ' Cats are the quietest company. Strays and house cats around town can be adopted.' : ' Dogs fetch drops and hunt for you.' + (d?.breedBonus ? ' ' + esc(d.breedBonus.label) : ''));
   return `<h3 class="section">${noun} <small>${G.petList(kind).length}/${cap} owned</small></h3>${id ? `<ul class="list"><li class="row"><span class="grow"><b>${esc(G.petName(id))}</b><small>${esc(d.name)} · ${st}</small></span></li></ul>
       <p><button class="${st === 'with you' ? 'primary' : 'ghost'}" data-pc="call" data-k="${kind}">Call</button> <button class="ghost" data-pc="wait" data-k="${kind}" ${st === 'with you' ? '' : 'disabled'}>Wait here</button> <button class="ghost" data-pc="camp" data-k="${kind}" ${st === 'at camp' ? 'disabled' : ''}>Send to camp</button>${kind === 'eagle' ? ` <button class="ghost" data-pc="fish">Catch a fish</button> <button class="ghost" data-pc="scout">Scout</button>` : ''}</p>
       <p><b>When you enter a dungeon</b><br><button class="${pf === 'wait' ? 'primary' : 'ghost'}" data-pc="dun" data-v="wait" aria-pressed="${pf === 'wait'}">Wait at the entrance</button> <button class="${pf === 'along' ? 'primary' : 'ghost'}" data-pc="dun" data-v="along" aria-pressed="${pf === 'along'}">Come along</button></p>
       <form class="r-card" data-pc-form="${kind}"><label>Name <input class="r-input" id="pcName" maxlength="16" value="${esc(G.petName(id))}"></label> <button class="ghost" type="submit">Rename</button></form>
-      <p class="note">Joins a fight about ${aggro} percent of the time.${extra} The ${kind} travels one at a time. Call it from the ${noun} button on the screen any time.</p>` : `<p class="empty">No ${kind} yet. ${kind === 'dog' ? 'The Dog Shop in Aldermark sells them, and a castle gives you one.' : kind === 'cat' ? 'The Cat Shop sells them, and strays can be adopted.' : kind === 'fish' ? 'The Finwise Fish Shop in Coral Square sells them.' : 'The Bird Shop sells them.'}</p>`}
+      <p class="note">${kind==='fish'?'':`Joins a fight about ${aggro} percent of the time.`}${extra} The ${kind} travels one at a time. Call it from the ${noun} button on the screen any time.</p>` : `<p class="empty">No ${kind} yet. ${kind === 'dog' ? 'The Dog Shop in Aldermark sells them, and a castle gives you one.' : kind === 'cat' ? 'The Cat Shop sells them, and strays can be adopted.' : kind === 'fish' ? 'The Finwise Fish Shop in Coral Square sells them.' : 'The Bird Shop sells them.'}</p>`}
     <p><button class="${on ? 'primary' : 'ghost'}" data-pc="btn" data-k="${kind}" aria-pressed="${!!on}">${on ? `${noun} button on the screen: on (tap to hide)` : `${noun} button on the screen: off (tap to show)`}</button></p>`;
 }
 function renderLumenCompanions() {
@@ -901,6 +906,7 @@ function bindCompanions(body) {
       const {animalAction:a,kind:k,key}=animal.dataset;let r;
       if(a==='release'){if(!window.confirm('Release this companion? This cannot be undone.'))return; r={ok:k==='horse'?G.horseRelease(Number(key)):G.petRelease(key),msg:'Companion released.'};}
       else if(a==='gift'){const row=animal.closest('[data-animal-row]');if(!window.confirm('Gift this companion and free an owned slot?'))return;r=G.giftCompanion(k,key,row.querySelector('[data-recipient]').value,row.querySelector('[data-home]').value);}
+      else if(a==='aquarium'){const row=animal.closest('[data-animal-row]');r=G.fishAquarium(key,row.querySelector('[data-aquarium]').value);}
       else r=G.reclaimCompanion(key);
       toast(r.msg,r.ok?'good':'');refreshHud();return renderSheet();
     }
@@ -2447,10 +2453,11 @@ export function openPetShop(id, kind) {
   openSheet(b.name, [{
     id: 'ps', label: kind === 'eagle' ? 'Eagles' : kind === 'fish' ? 'Fish' : 'Cats',
     render: () => {
-      const S = G.S, own = G.petList(kind), sale = G.petDefs(kind).filter(d => !d.wild && !own.includes(d.id));
-      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><p>${noun[0].toUpperCase() + noun.slice(1)}s kept: ${G.petsOwned(kind)}/${G.PET_CAP} (each kind has its own limit). One ${noun} travels with you at a time.</p>
-        <h3 class="section">Your ${noun}s</h3><ul class="list">${own.map(i => { const d = G.petDef(i); return `<li class="row">${companionArt(i)}<span class="grow"><b>${esc(G.petName(i))}</b><small>${esc(d.name)} · ${G.petState(i)}</small></span></li>`; }).join('') || '<li class="empty">None yet.</li>'}</ul>
-        <h3 class="section">For sale</h3><ul class="list">${sale.map(d => `<li class="row">${companionArt(d.id)}<span class="grow"><b>${esc(d.name)}</b><small>${esc(d.blurb)}</small></span><button data-buy="${d.id}" ${S.gold >= d.price && own.length < G.PET_CAP ? '' : 'disabled'}>${d.price} gold</button></li>`).join('') || '<li class="empty">You have them all.</li>'}</ul><p class="note" id="psNote"></p>`;
+      const S = G.S, own = G.petList(kind), sale = G.petDefs(kind).filter(d => !d.wild && !own.includes(d.id)), plural=kind==='fish'?'Fish':noun[0].toUpperCase()+noun.slice(1)+'s';
+      const ability=d=>kind==='fish'?'<small><b>Damage: '+G.fishBehavior(d.id).hit+'/4 · '+(d.temper==='calm'?'Defensive':'Bold')+'</b></small>'+(d.finds?'<small>Finds '+esc(G.item(d.finds)?.name||d.finds)+'</small>':'')+(d.specialty?'<small>'+esc(d.specialty.label)+'</small>':''):'';
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><p>${plural} kept: ${G.petsOwned(kind)}/${G.PET_CAP} (each kind has its own limit). One ${noun} travels with you at a time.</p>
+        <h3 class="section">Your ${plural.toLowerCase()}</h3><ul class="list">${own.map(i => { const d = G.petDef(i); return `<li class="row">${companionArt(i)}<span class="grow"><b>${esc(G.petName(i))}</b><small>${esc(d.name)} · ${G.petState(i)}</small>${ability(d)}</span></li>`; }).join('') || '<li class="empty">None yet.</li>'}</ul>
+        <h3 class="section">For sale</h3><ul class="list">${sale.map(d => `<li class="row">${companionArt(d.id)}<span class="grow"><b>${esc(d.name)}</b><small>${esc(d.blurb)}</small>${ability(d)}</span><button data-buy="${d.id}" ${S.gold >= d.price && own.length < G.PET_CAP ? '' : 'disabled'}>${d.price} gold</button></li>`).join('') || '<li class="empty">You have them all.</li>'}</ul><p class="note" id="psNote"></p>`;
     },
     bind: body => { body.onclick = e => { const bt = e.target.closest('[data-buy]'); if (!bt) return; const r = G.petBuy(kind, bt.dataset.buy); renderSheet(); const n = $('psNote'); if (n) n.textContent = r.msg; refreshHud(); }; },
   }]);
@@ -2635,7 +2642,7 @@ function renderSettings() {
     <li class="row"><span class="grow"><b>iPad and iPhone compatibility</b><small>On by default. On an iPhone or iPad it uses a smaller drawing size and less memory so Safari keeps the game running. It does nothing on other devices.</small></span><label class="switch"><input type="checkbox" data-pref="compat" ${p.compat !== false ? 'checked' : ''}> ${p.compat !== false ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>RAM saver</b><small>Off by default. Turn it on for a smaller drawing size and less memory use; the picture is a little softer. Good for older phones.</small></span><label class="switch"><input type="checkbox" data-pref="ramSaver" ${p.ramSaver ? 'checked' : ''}> ${p.ramSaver ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Spell buttons</b><small>Off by default. Shows your quick-slot spells as buttons on screen. The magic wheel (U) and keys 1 to 4 always work.</small></span><label class="switch"><input type="checkbox" data-pref="spellButtons" ${p.spellButtons ? 'checked' : ''}> ${p.spellButtons ? 'On' : 'Off'}</label></li>
-    <li class="row"><span class="grow"><b>Reef fish pets 🐠</b><small>Off by default. Turn it on to keep fish companions from the Fish Shop in Coral Square. Fish swim with you underwater and rest at camp on land. Turning it off hides the fish shop menu, button and companion tab; your fish stay safe.</small></span><label class="switch"><input type="checkbox" data-pref="fishPets" ${p.fishPets === true ? 'checked' : ''}> ${p.fishPets === true ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Reef fish pets 🐠</b><small>Off by default. Turn it on to keep fish companions from the Fish Shop in Coral Square. Aquatic companions swim beside your boat or underwater, never on land. Turning it off hides the fish shop menu, button and companion tab; your fish stay safe.</small></span><label class="switch"><input type="checkbox" data-pref="fishPets" ${p.fishPets === true ? 'checked' : ''}> ${p.fishPets === true ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Vehicle button 🛞</b><small>Off by default. Adds a wheel button on screen once you own a vehicle: tap it to pick which bike, motorcycle or car to ride, and tap it again to get off.</small></span><label class="switch"><input type="checkbox" data-pref="vehicleButton" ${p.vehicleButton ? 'checked' : ''}> ${p.vehicleButton ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Intelligent maps 🧭</b><small>Off by default (regular maps). On, your town maps also use what your party and friends know: fighters mark enemy bases, a medic marks rest fires, and Ines and Kaia pencil in what they have found. Ask Ines in Saltby to explain.</small></span><label class="switch"><input type="checkbox" data-pref="intelligentMaps" ${p.intelligentMaps ? 'checked' : ''}> ${p.intelligentMaps ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Battery saver</b><small>Off by default. Caps the game at 30 frames per second and turns off the night glow, so phones stay cooler.</small></span><label class="switch"><input type="checkbox" data-pref="batterySaver" ${p.batterySaver ? 'checked' : ''}> ${p.batterySaver ? 'On' : 'Off'}</label></li></ul>

@@ -24,20 +24,21 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.4.5 · Canine Court<!--/latest-->
+<!--latest-->v0.40.4.6 · Jewels of the Sea<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Fourteen distinctive papercraft dog breeds with subtle unique specialties.
+Twenty-five distinctive aquatic companions, including sharks, eels and a dolphin.
 
-- Twenty-three dog breeds in dog shops
-- Actual dog sprites in shop and companion menus
-- Seven new NPC-owned adoptable dogs across kingdoms 1–7
-- Eight-dog cap and existing abilities preserved
+- Eight original aquatic companions redesigned; seventeen new species
+- Distinct papercraft sprites and bounded specialties
+- Sea travel, sea gifts and estate aquariums
+- Eight-companion cap and existing ownership preserved
+- All 25 companions have 1–4 base damage; calm companions defend only in nearby fights and still find treasure.
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.4.5/airedale_terrier-desktop.jpg) | <img src="docs/screenshots/v0.40.4.5/airedale_terrier-phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.4.6/fish_bignose_unicornfish-desktop.jpg) | <img src="docs/screenshots/v0.40.4.6/fish_bignose_unicornfish-phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 
