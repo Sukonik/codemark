@@ -4,6 +4,18 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.4.1 · Clean Combat
+
+Clear enemy artwork and bounded defensive adaptations.
+
+- No persistent enemy markings
+- Only one defensive adaptation
+- Temporary ground warnings remain
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4.1/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4.1/m/)
+
+![Gameplay](screenshots/v0.40.4.1/desktop.jpg)
+
 ## v0.40.4 · Legendary Adversaries
 
 Enemy Intelligence Phase V introduces three rare named elites with readable two-stage attacks and Bestiary lore.
