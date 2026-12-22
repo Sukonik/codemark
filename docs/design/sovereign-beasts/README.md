@@ -33,3 +33,19 @@ Preserve original transparency, proportions and heraldry. Runtime derivatives mu
 | Ravash.webp | [ravash.webp](ravash.webp) | 1536 × 1024 | `334c68b66193d839bac13a827d05a7b6882c8bb3499395d026d2cc822755445c` |
 
 All three have RGBA alpha. Minor colored edge residue and tight margins may require cleanup in separate runtime derivatives; never overwrite these approved masters. No game implementation or stat change.
+
+## Skarvok / Skara Nyth (Skar)
+
+**Owner-approved master references, 2026-12-22.** Preserve these exact named WebPs byte-for-byte under normalized repository filenames. Skar is a human, not naturally Beastfolk; cursed into the rat Sovereign form and separated from sister Seraya Nyth. Warm bronze skin, blue-black tied hair, amber eyes, subtle stubble, navy coat, aged gold trim, weathered sand scarf, leather gear and twin curved daggers plus throwing blades. Compact Papercraft and taller illustrated Royal Anime, with subtle travel wear; no rat ears or tail in the human form. Skarvok is a quadrupedal slate/charcoal rat with amber eyes, segmented tail and tarnished gold armor bearing scarab-like heraldry. K4 Yuhold.
+
+| Royal Papercraft | Royal Anime | Royal Beast |
+|---|---|---|
+| <img src="skar_papercraft.webp" width="220" alt="Skar Papercraft"> | <img src="skar_royal_anime.webp" width="220" alt="Skar Royal Anime"> | <img src="skarvok.webp" width="320" alt="Skarvok"> |
+
+| Original filename | Repository master | Dimensions | SHA-256 |
+|---|---|---|---|
+| Skar Papercraft(1).webp | [skar_papercraft.webp](skar_papercraft.webp) | 1086 × 1448 | `9de12416ad3180023f728c8c5f1c259239189a39b1ddac8e648670d95a012c2f` |
+| Skar Royal Anime(1).webp | [skar_royal_anime.webp](skar_royal_anime.webp) | 1086 × 1448 | `9f2e3dcf8600db48c7f83974afabc3046c9aa87ff419260dfe60f352dd54039a` |
+| Skarvok(1).webp | [skarvok.webp](skarvok.webp) | 1536 × 1024 | `f710f444666229c35b062f4c45ae579a00baf466ee341f9abcc2284a915a47c4` |
+
+All three contain RGBA alpha; runtime derivatives may need edge cleanup and padding, without overwriting masters. No game implementation.
