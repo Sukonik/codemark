@@ -469,7 +469,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateResources(time);
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); this.workBob(time); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
-    this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time);
+    this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time); this.updateGiftedCompanions();
     updateHomeArt(this); cacheArt(this); updateElemental(this, time); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.updateWalkers(time, delta);
     this.syncSprites(time);
@@ -2200,6 +2200,20 @@ export class WorldScene extends Phaser.Scene {
   waitSpot(id) {
     const wid = G.waitingAt(id); if (!wid || !G.destinations().find(d => d.id === wid)) return null;
     const pt = this.destPoint(wid, id); return { x: pt.x, y: pt.y + 8 };
+  }
+  updateGiftedCompanions() {
+    const sprites=this.giftedAnimalSprites ||= {}, active=new Set(), S=G.S;
+    const here=G.homeAt(Math.floor(S.pos.x/T),Math.floor(S.pos.y/T));
+    for(const [i,g] of G.giftedCompanions().entries()){
+      const h=G.companionHome(g);if(!h||here||g.pet_type==='fish')continue;
+      const x=h.x*T+16+(i%3-1)*14,y=h.y*T+16+Math.floor(i%9/3)*12;
+      if(Math.hypot(x-S.pos.x,y-S.pos.y)>800)continue;
+      const id=g.pet_type==='horse'?G.horseSpriteId(g.horse):g.breed_id,A=G.D.sprites?.animals?.[id];if(!A)continue;
+      this.faunaKeys ||= {};const k=this.faunaKeys[id]??=registerAnimal(this,id,A);if(!k)continue;
+      const sp=sprites[g.id] ||= this.add.sprite(x,y,k,'idle_0').setOrigin(.5,.9).setScale(A.size/A.px);
+      sp.setPosition(x,y).setDepth(y).setVisible(true);sp.play(k+':idle',true);active.add(g.id);
+    }
+    for(const [id,sp] of Object.entries(sprites))if(!active.has(id)){sp.destroy();delete sprites[id];}
   }
   updateHomeDogs(time) {                                                  // v0.17.1: dogs you sent to a house wait by its door; v0.39.1.2: any companion, any property, outside or inside
     const list = G.dogsAtHome(), S = G.S, here = G.homeAt(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)), inRank = {};

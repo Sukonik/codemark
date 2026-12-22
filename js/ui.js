@@ -800,9 +800,15 @@ let compSel = null;
 const EMO = { lumen: '💡', horse: '🐎', dog: '🐕', cat: '🐈', eagle: '🦅', fish: '🐠' };
 function renderCompanions() {
   const S = G.S, jd = G.hasJumpDrive(), sel = compSel || (jd ? 'lumen' : 'horse'), cnt = { horse: `${G.stableHorses().length}/${G.HORSE_CAP()}`, dog: `${G.petList('dog').length}/${G.PET_CAP}`, cat: `${G.petList('cat').length}/${G.PET_CAP}`, eagle: `${G.petList('eagle').length}/${G.PET_CAP}`, fish: `${G.petList('fish').length}/${G.PET_CAP}` };
-  const badge = (k, name, c) => `<button class="comp-badge ${sel === k ? 'on' : ''}" data-comp="${k}" aria-pressed="${sel === k}" aria-label="${name}"><span class="circ"><span class="emo" aria-hidden="true">${EMO[k]}</span></span><small>${name}${c ? ' ' + c : ''}</small></button>`;
+  const badge = (k, name, c) => `<button class="comp-badge ${sel === k ? 'on' : ''}" data-comp="${k}" aria-pressed="${sel === k}" aria-label="${name}"><span class="circ"><span class="emo" aria-hidden="true">${EMO[k]}</span></span><small>${name}${c ? ' ' + c + (c.split('/')[0] === c.split('/')[1] ? ' · Full' : '') : ''}</small></button>`;
   const badges = `<div class="comp-badges">${jd ? badge('lumen', S.familiar.name || 'Lumen', '') : ''}${badge('horse', 'Horse', cnt.horse)}${badge('dog', 'Dog', cnt.dog)}${badge('cat', 'Cat', cnt.cat)}${badge('eagle', 'Eagle', cnt.eagle)}${G.fishOn() ? badge('fish', 'Fish', cnt.fish) : ''}</div><p class="note">You can keep ${G.PET_CAP} of each kind of pet (dogs, cats, eagles, fish) and ${G.HORSE_CAP()} horses. One of each kind travels with you at a time.</p>`;
-  return badges + (sel === 'lumen' && jd ? renderLumenCompanions() : sel === 'horse' ? horseCard() : petCard(sel === 'lumen' ? 'dog' : sel));
+  const kind=sel==='lumen'?'dog':sel;
+  return badges + (sel === 'lumen' && jd ? renderLumenCompanions() : (kind === 'horse' ? horseCard() : petCard(kind)) + companionOwnership(kind));
+}
+function companionOwnership(kind) {
+ const own=kind==='horse'?G.stableHorses().map((h,i)=>({key:i,name:h.name})):G.petList(kind).map(id=>({key:id,name:G.petName(id)}));
+ const recipients=G.companionRecipients(), places=G.petPlaces();
+ return '<h3 class="section">Owned companions</h3>'+own.map(a=>'<div class="r-card" data-animal-row><b>'+esc(a.name)+'</b><p><button data-animal-action="release" data-kind="'+kind+'" data-key="'+esc(a.key)+'">Release</button></p>'+ (recipients.length? '<label>Gift to follower <select data-recipient>'+recipients.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')+'</select></label><label>Home <select data-home><option value="">Follower home</option>'+places.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')+'</select></label><button data-animal-action="gift" data-kind="'+kind+'" data-key="'+esc(a.key)+'">Gift</button>':'')+'</div>').join('')+'<h3 class="section">Gifted companions</h3>'+G.giftedCompanions().filter(x=>x.pet_type===kind).map(g=>'<div class="r-card"><b>'+esc(g.custom_name)+'</b><p>'+esc(G.companionHome(g)?.name||'Home unavailable')+'</p><button data-animal-action="reclaim" data-key="'+esc(g.id)+'">Bring back (visit home)</button></div>').join('');
 }
 function horseCard() {
   const S = G.S, h = G.horse(), nh = G.stableHorses().length;
@@ -863,6 +869,14 @@ function bindLamp(body) {
 function bindCompanions(body) {
   body.onsubmit = e => { e.preventDefault(); const k = e.target.dataset.pcForm; if (k === 'horse') { if (G.renameHorse($('pcHorse').value)) toast('Renamed.', 'good'); } else if (G.renamePet(G.petActive(k), $('pcName').value)) toast('Renamed.', 'good'); renderSheet(); };
   body.onclick = e => { const cb = e.target.closest('[data-comp]'); if (cb) { compSel = cb.dataset.comp; return renderSheet(); }
+    const animal=e.target.closest('[data-animal-action]');
+    if(animal){
+      const {animalAction:a,kind:k,key}=animal.dataset;let r;
+      if(a==='release'){if(!window.confirm('Release this companion? This cannot be undone.'))return; r={ok:k==='horse'?G.horseRelease(Number(key)):G.petRelease(key),msg:'Companion released.'};}
+      else if(a==='gift'){const row=animal.closest('[data-animal-row]');if(!window.confirm('Gift this companion and free an owned slot?'))return;r=G.giftCompanion(k,key,row.querySelector('[data-recipient]').value,row.querySelector('[data-home]').value);}
+      else r=G.reclaimCompanion(key);
+      toast(r.msg,r.ok?'good':'');refreshHud();return renderSheet();
+    }
     const pc = e.target.closest('[data-pc]'); if (pc) { const a = pc.dataset.pc, k = pc.dataset.k || 'dog', S = G.S, id = G.petActive(k);
       if (a === 'ride') UI.onRide && UI.onRide(); else if (a === 'call') { G.petCall(id); toast(`${G.petName(id)} ${k === 'eagle' ? 'swoops in' : 'comes running'}.`, 'good'); }
       else if (a === 'wait') { const p = UI.dogPos ? UI.dogPos(k) : S.pos; G.petWait(k, p.x, p.y); } else if (a === 'camp') G.petCamp(id); else if (a === 'dun') G.setDungeonPref(pc.dataset.v);
