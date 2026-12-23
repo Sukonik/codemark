@@ -73,7 +73,7 @@ This PR documents the design only. No runtime changes, version bump, newly gener
 
 Owner requests a reference review of eight anime inspirations (six roster-source groupings and two broader thematic influences) before the studio implementation. Gather the titles, character archetypes, visual qualities and gameplay themes the owner wants to combine into original CodeMark designs; do not copy protected characters, exact costumes, artwork, storylines or locations. Prefer a compact roster proposal with original names, roles, silhouettes and kingdom fit. Kingdoms 8 (Jade) and 9 (Platinum) are the primary targets for enrichment; Kingdom 10 (Markmel) is now owner-approved for planning after Kingdom 9, via two island towns; [Markmel crown pathways and original roster plan](kingdom-10-markmel-crowns.md). No runtime kingdom or character is shipped here. Preserve the twelve-Sovereign roster. Obtain approval of the expanded collection plan before building V10.
 
-The 41-slot original NPC planning roster uses simple first-initial names, one adult age per slot, and two art bases per ordinary NPC; six Markmel names are owner-confirmed, other roster identities await review. See the Markmel plan for the exact roster count, confirmed names and proposed slot 16 example.
+The 42-slot original NPC planning roster uses simple first-initial names, one adult age per slot, and two art bases per ordinary NPC. Six Markmel names, Tsu Yakushi, Ka Raiden, Nar Kazama and Al Magnus are confirmed; other roster identities await review. See the Markmel plan for the roster count, confirmed names and approved slot 16 design.
 
 ### Tsu Yakushi | Approved standing art and follower wardrobe
 
