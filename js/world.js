@@ -209,7 +209,7 @@ export class WorldScene extends Phaser.Scene {
       this.v6[n.id] = k; const old = n.s, size = D.sprites.size || 52;
       const sp = this.add.sprite(old.x, old.y + 2, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(size, size).setVisible(old.visible).setAlpha(old.alpha).setDepth(old.depth);
       { const an = this.anims.get(k + ':idle'), nf = an ? an.frames.length : 1; sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * Math.min(3, nf)) }); }
-      old.destroy(); n.s = sp; return true;
+      old.destroy(); n.s = sp; this.applyFollowerWardrobe(n); return true;
     };
     this.upgradeNearNpcs = (budget = 3, range = 760) => {
       const S = G.S; for (const n of this.npcs) {
@@ -597,7 +597,7 @@ export class WorldScene extends Phaser.Scene {
         if (sp.anims.currentAnim?.key !== k + ':idle') sp.play(k + ':idle', true);
         if (!close && time >= w.until) {   // pick a spot near home that is open ground
           const ang = Math.random() * 6.283, r = 16 + Math.random() * (W.radius - 16), x = w.hx + Math.cos(ang) * r, y = w.hy + Math.sin(ang) * r;
-          const rc = G.D.sprites.people?.[k.slice(3)] || G.D.sprites.outfits?.[k.slice(3)];
+          const rc = n.wardrobeKey === k ? G.followerWardrobeRecipe(n.id) : G.D.sprites.people?.[k.slice(3)] || G.D.sprites.outfits?.[k.slice(3)];
           if (this.walkBuilt === time) w.until = time + 50;   // one person's walk frames per frame, so nothing hitches
           else if (rc && this.free(x, y - 2, 6, 4) && (this.anims.exists(k + ':walk') || (this.walkBuilt = time, ensureWalk(this, k, rc, G.D.sprites.px || 96)))) { w.tx = x; w.ty = y; }
           else if (!rc) w.until = time + 30000;
@@ -1977,6 +1977,28 @@ export class WorldScene extends Phaser.Scene {
     if (st === 'follower') return dialog(L(K.follower), () => { G.kingFollowerGift(); toast(`${K.followerGold} gold for Annastasia's keep`, 'gold big'); refreshHud(); if (G.kingStage()) again(); });
     if (st === 'royal') return dialog(L(K.royal), () => choose(n.name, K.royalAsk, G.royalChoices().map(id => ({ id, label: G.titleName(id) })), id => { G.kingRoyal(id); toast(`You are now ${G.titleName(id)}`, 'gold big'); refreshHud(); dialog(L(K.royalDone.map(l => l.replace('{title}', G.titleName(id))))); }));
   }
+  // Keep one generated wardrobe texture per person; discard old idle/walk frames after switching.
+  applyFollowerWardrobe(n) {
+    if (!n || n.lazyArt || !n.s?.anims || n.id === 'annastasia') return;
+    const pick = G.followerWardrobe(n.id), signature = pick?.color || '', base = 'v6_' + n.id;
+    if ((n.wardrobeSignature || '') === signature) return;
+    let next = base;
+    if (pick) {
+      const slot = n.wardrobeSlot === 1 ? 0 : 1;
+      next = registerPerson(this, 'wardrobe_' + n.id + '_' + slot, G.followerWardrobeRecipe(n.id), G.D.sprites.px || 96);
+      if (!next) return;
+      n.wardrobeSlot = slot;
+    }
+    if (!this.textures.exists(next)) return;
+    const old = n.wardrobeKey;
+    n.s.stop(); n.s.setTexture(next, 'idle_0'); n.s.play(next + ':idle');
+    this.v6[n.id] = next; n.wardrobeSignature = signature; n.wardrobeKey = pick ? next : null;
+    if (n.w) n.w.tx = null;
+    if (old && old !== next) {
+      for (const a of ['idle','walk']) if (this.anims.exists(old + ':' + a)) this.anims.remove(old + ':' + a);
+      for (const k of [old,old+'w']) if (this.textures.exists(k)) this.textures.remove(k);
+    }
+  }
   applyAnnaOutfit() {                                                     // v0.18.6: Annastasia changes outfits
     const n = this.npcs?.find(x => x.id === 'annastasia'), oid = G.S.anna?.outfit || 'annastasia', k = n && (this.v6[oid] || (this.v6recipe(oid) && registerPerson(this, oid, this.v6recipe(oid), D.sprites.px || 96) && (this.v6[oid] = 'v6_' + oid))); if (!n || !k || n.s.texture?.key === k) return;
     n.s.setTexture(k, 'idle_0'); n.s.play(k + ':idle');
@@ -2731,7 +2753,9 @@ export class WorldScene extends Phaser.Scene {
       toast(`Daily profits: ${info.net >= 0 ? '+' : ''}${info.net} gold (${top}${e.length > 3 ? `, +${e.length - 3} more` : ''}). Menu > Business has the books.`, 'gold big');
     }
     if (type === 'order' && info?.toast) { toast(info.toast, 'gold big'); if (info.tip) lumen(info.tip, 7000); }
-    if (type === 'look' || type === 'followers') this.applyAnnaOutfit();
+    if (type === 'look' || type === 'followers' || type === 'load') this.applyAnnaOutfit();
+    if (type === 'follower-wardrobe') this.applyFollowerWardrobe(this.npcs?.find(n => n.id === info?.id));
+    if (type === 'load') for (const n of this.npcs || []) this.applyFollowerWardrobe(n);
     if (type === 'followers' || type === 'load') { this.updateCaches(); this.updateQuestNpcs(); }
     if (type === 'levelup') { const s = G.D.skills.skills.find(x => x.id === info.id); toast(`${s.name} level ${info.level}`, 'gold big'); this.updateQuestNpcs(); }
     if (type === 'deed') {
