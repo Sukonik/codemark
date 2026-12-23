@@ -38,14 +38,11 @@ export function updateElementalEffects(scene,time,enabled){
  if(a&&(!enabled||!valid(a)||time>=a.end))clearElementalImpact(scene);
 }
 function draw(g,q,p,alpha,impact=false,quiet=false){
- g.clear();g.fillStyle(p.color,impact?.24:.10+alpha*.10);g.lineStyle(impact?3:2,p.color,.92);
+ g.clear();g.fillStyle(p.color,impact?.22:.12+alpha*.07);
  if(q.shape==='lane'){
   const dx=q.ex-q.x,dy=q.ey-q.y,l=Math.hypot(dx,dy)||1,nx=-dy/l*q.w,ny=dx/l*q.w;
-  const points=[{x:q.x+nx,y:q.y+ny},{x:q.ex+nx,y:q.ey+ny},{x:q.ex-nx,y:q.ey-ny},{x:q.x-nx,y:q.y-ny}];
-  g.fillPoints(points,true);g.strokePoints(points,true);g.lineStyle(1,p.color,.85).lineBetween(q.x,q.y,q.ex,q.ey);
-  for(let i=1;i<=3;i++){const t=i/4,x=q.x+dx*t,y=q.y+dy*t;g.lineBetween(x-nx*.7,y-ny*.7,x+nx*.7,y+ny*.7);}
-  if(impact&&!quiet)g.lineStyle(2,0xffffff,.8).lineBetween(q.x,q.y,q.ex,q.ey);
- }else{g.fillCircle(q.x,q.y,q.r);g.strokeCircle(q.x,q.y,q.r);g.lineStyle(1,p.color,.65).strokeCircle(q.x,q.y,Math.max(2,q.r*(quiet?.65:alpha)));const n=q.shape==='self'?4:3;for(let i=0;i<n;i++){const t=i*Math.PI*2/n;g.lineBetween(q.x+Math.cos(t)*q.r*.7,q.y+Math.sin(t)*q.r*.7,q.x+Math.cos(t)*q.r,q.y+Math.sin(t)*q.r);}}
+  g.fillPoints([{x:q.x+nx,y:q.y+ny},{x:q.ex+nx,y:q.ey+ny},{x:q.ex-nx,y:q.ey-ny},{x:q.x-nx,y:q.y-ny}],true);
+ }else g.fillCircle(q.x,q.y,q.r);
 }
 export function elementalTick(scene,sl,time,player,schema,eligible,quiet=false){
  const a=scene.elementalCast;

@@ -470,7 +470,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateResources(time);
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); this.workBob(time); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
-    this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time);
+    this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time); this.updateGiftedCompanions();
     updateHomeArt(this); cacheArt(this); updateElemental(this, time); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.updateWalkers(time, delta);
     this.syncSprites(time);
@@ -877,7 +877,7 @@ export class WorldScene extends Phaser.Scene {
     if (cfg.sea) dmgIn *= 1 - Math.min(0.8, G.gearStat('waterResist') / 100);   // v0.14.2: the Brine-Soaked Cloak eases water damage
     dmgIn = Math.max(1, Math.round(dmgIn));
     S.hp = Math.max(0, S.hp - dmgIn);
-    if (sl.ad?.unique === 'vampiric' && sl.hp > 0) { sl.hp = Math.min(sl.maxHp, sl.hp + dmgIn * G.adaptConfig().unique.vampiric.heal); sl.visualDrainUntil = this.time.now + 350; this.float(sl.x, sl.y - 60, 'drains', '#c83a4a'); }   // v0.36.5
+    if (sl.ad?.unique === 'vampiric' && sl.hp > 0) { sl.hp = Math.min(sl.maxHp, sl.hp + dmgIn * Math.min(.1,G.adaptConfig().unique.vampiric.heal)); sl.visualDrainUntil = this.time.now + 350; this.float(sl.x, sl.y - 60, 'drains', '#c83a4a'); }   // v0.36.5
     this.cameras.main.shake(120, 0.004);
     this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
     this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
@@ -903,10 +903,10 @@ export class WorldScene extends Phaser.Scene {
     if (!sl) return;
     sl.maxHp = sl.hp;
     if (sp?.summon) { sl.minion = true; sl.hp = sl.maxHp = Math.max(1, Math.round(sl.cfg.hp * (G.adaptConfig()?.mutations.summoning.hp || 0.35))); return; }
-    const ad = G.rollAdaptation(sl.cfg, Math.random, G.placeOfTile(Math.floor(sl.x / T), Math.floor(sl.y / T))); if (!ad) return;
+    const ad = G.balancedAdaptation(G.rollAdaptation(sl.cfg, Math.random, G.placeOfTile(Math.floor(sl.x / T), Math.floor(sl.y / T)))); if (!ad) return;
     const A = G.adaptConfig(); sl.ad = ad;
-    if (ad.mutations.includes('fortified')) { sl.hp = sl.maxHp = Math.round(sl.hp * A.mutations.fortified.hp); sl.dmgMul = A.mutations.fortified.damage; }
-    if (ad.mutations.includes('shielded')) sl.shield = sl.maxShield = Math.round(sl.maxHp * A.mutations.shielded.shield);
+    if (ad.mutations.includes('fortified')) { sl.hp = sl.maxHp = Math.round(sl.hp * Math.min(1.25, A.mutations.fortified.hp)); sl.dmgMul = A.mutations.fortified.damage; }
+    if (ad.mutations.includes('shielded')) sl.shield = sl.maxShield = Math.round(sl.maxHp * Math.min(.2, A.mutations.shielded.shield));
     // Identity is composited around the original sprite; no permanent labels or full-body tint.
   }
   adaptTick(sl, time, dt, d) {
@@ -921,7 +921,7 @@ export class WorldScene extends Phaser.Scene {
       }
       const line = say.filter(Boolean).join(' '); if (line) lumen(line, 9000);
     }
-    if (sl.shield < (sl.maxShield || 0) && time - (sl.hurtAt || 0) > A.mutations.shielded.regenAfterMs) { sl.shield = sl.maxShield; this.float(sl.x, sl.y - 60, 'shield back', '#6ab8ff'); }
+    if (!sl.shieldRecharged && sl.shield < (sl.maxShield || 0) && time - (sl.hurtAt || 0) > Math.max(12000, A.mutations.shielded.regenAfterMs)) { sl.shieldRecharged = true; sl.shield = sl.maxShield; this.float(sl.x, sl.y - 60, 'shield back', '#6ab8ff'); }
     const U = A.unique;
     if (ad.unique === 'enraged' && !sl.enraged && sl.hp > 0 && sl.hp <= sl.maxHp * U.enraged.below) { sl.enraged = true; this.float(sl.x, sl.y - 66, 'enraged!', '#ff5a2a'); this.cameras.main.shake(100, 0.003); }
     if (ad.unique === 'splitting' && !sl.split && sl.hp > 0 && sl.hp <= sl.maxHp * U.splitting.below) {
@@ -931,7 +931,7 @@ export class WorldScene extends Phaser.Scene {
         if (this.slimes.length > before) this.slimes[this.slimes.length - 1].owner = sl;
       }
     }
-    if (ad.mutations.includes('regenerative') && sl.hp < sl.maxHp && time - (sl.hurtAt || 0) > A.mutations.regenerative.idleMs) sl.hp = Math.min(sl.maxHp, sl.hp + sl.maxHp * A.mutations.regenerative.pctPerSec * dt);
+    if (ad.mutations.includes('regenerative') && sl.hp < sl.maxHp && time - (sl.hurtAt || 0) > Math.max(6000, A.mutations.regenerative.idleMs)) sl.hp = Math.min(sl.maxHp, sl.hp + sl.maxHp * Math.min(.01, A.mutations.regenerative.pctPerSec) * dt);
     if (ad.mutations.includes('summoning') && !sl.leaving && d < 320 && time > (sl.nextSummon || 0)) {
       sl.nextSummon = time + A.mutations.summoning.everyMs;
       if (this.slimes.filter(m => m.minion && m.owner === sl && m.hp > 0).length < A.mutations.summoning.max) {
@@ -947,12 +947,12 @@ export class WorldScene extends Phaser.Scene {
     if (r.note) this.float(sl.x, sl.y - 62, r.note, r.note === 'weak!' ? '#ffd36a' : '#9aa4b0');
     if (r.mult <= 0) return 0;
     dmg = Math.max(1, Math.round(dmg * r.mult));
-    if (ad.mutations.includes('evasive') && Math.random() < A.mutations.evasive.dodge) { this.float(sl.x, sl.y - 54, 'dodged', '#b07ae8'); return 0; }
-    if (ad.mutations.includes('reflective') && src === 'ranged' && Math.random() < A.mutations.reflective.chance) {
+    if (ad.mutations.includes('evasive') && Math.random() < Math.min(.15, A.mutations.evasive.dodge)) { this.float(sl.x, sl.y - 54, 'dodged', '#b07ae8'); return 0; }
+    if (ad.mutations.includes('reflective') && src === 'ranged' && Math.random() < Math.min(.15, A.mutations.reflective.chance)) {
       sl.visualReflectUntil = this.time.now + 350;
       const back = Math.max(1, Math.round(dmg * A.mutations.reflective.back * G.enemyDamageMultiplier())); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'reflected', '#e8f0ff'); refreshHud(); return 0;
     }
-    if (ad.unique === 'stalwart') { const cap = Math.max(1, Math.ceil(sl.maxHp * A.unique.stalwart.cap)); if (dmg > cap) { dmg = cap; this.float(sl.x, sl.y - 54, 'holds firm', '#c8a858'); } }
+    if (ad.unique === 'stalwart') { const cap = Math.max(1, Math.ceil(sl.maxHp * Math.max(.35, A.unique.stalwart.cap))); if (dmg > cap) { dmg = cap; this.float(sl.x, sl.y - 54, 'holds firm', '#c8a858'); } }
     if (ad.unique === 'thorned' && src === 'melee') { const back = Math.max(1, Math.round(dmg * A.unique.thorned.back * G.enemyDamageMultiplier())); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'thorns', '#7ab84a'); refreshHud(); }
     if (sl.shield > 0) {
       const k = src === 'magic' ? A.mutations.shielded.spellBreak : 1, amt = dmg * k;
@@ -1773,6 +1773,16 @@ export class WorldScene extends Phaser.Scene {
     const m = G.meet(n.id);
     if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
+    const companions=G.regionalPetsOf(n.id);
+    if(companions.length) return choose(n.name,'What would you like to talk about?',[
+      {id:'normal',label:'Talk as usual'},
+      ...companions.map(c=>{const trust=G.regionalPetTrust(c);return {id:c.id,label:'Ask about '+c.name,sub:(G.petDef(c.breed)?.name||G.petKind(c.breed))+' · trust '+trust.count+'/'+trust.need};}),
+      {id:'leave',label:'Leave'}
+    ],id=>{if(id==='normal')return this.talkNormal(n);const c=companions.find(p=>p.id===id);if(c)return this.regionalOwnerTalk(n,c);});
+    return this.talkNormal(n);
+  }
+
+  talkNormal(n) {
     if (this.mapTalk(n)) return;
     if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
     if (n.rescue && G.rescueState(n.rescue)?.state === 'done' && n.s.visible) { const g = G.rescuedGreet(n.id); if (g) return dialog(g.lines.map(l => [n.name, l]), () => { if (g.gift) toast('A thank-you gift', 'good'); refreshHud && refreshHud(); }); }   // v0.26.6.2
@@ -2218,6 +2228,27 @@ export class WorldScene extends Phaser.Scene {
     const wid = G.waitingAt(id); if (!wid || !G.destinations().find(d => d.id === wid)) return null;
     const pt = this.destPoint(wid, id); return { x: pt.x, y: pt.y + 8 };
   }
+  updateGiftedCompanions() {
+    const sprites=this.giftedAnimalSprites ||= {}, active=new Set(), S=G.S;
+    const here=G.homeAt(Math.floor(S.pos.x/T),Math.floor(S.pos.y/T));
+    for(const [i,g] of G.giftedCompanions().entries()){
+      const h=G.companionHome(g);if(!h||here)continue;
+      if(g.pet_type==='fish'){
+        if(!this.sailing||!G.fishWaterAt(S.pos.x,S.pos.y))continue;
+        const key='fishpet_'+g.breed_id,x=h.x*T+16+Math.sin(this.time.now/900+i)*12,y=h.y*T+16+Math.cos(this.time.now/1200+i)*7;
+        if(Math.hypot(x-S.pos.x,y-S.pos.y)>800||!this.textures.exists(key))continue;
+        let sp=sprites[g.id];if(!sp)sp=sprites[g.id]=this.add.image(x,y,key).setScale((G.petDef(g.breed_id)?.size||44)/120);
+        sp.setPosition(x,y).setDepth(y).setVisible(true);active.add(g.id);continue;
+      }
+      const pt=this.safeSpot(h.x*T+16+(i%3-1)*14,h.y*T+16+Math.floor(i%9/3)*12),x=pt.x,y=pt.y;
+      if(Math.hypot(x-S.pos.x,y-S.pos.y)>800)continue;
+      const id=g.pet_type==='horse'?G.horseSpriteId(g.horse):g.breed_id,A=G.D.sprites?.animals?.[id];if(!A)continue;
+      this.faunaKeys ||= {};const k=this.faunaKeys[id]??=registerAnimal(this,id,A);if(!k)continue;
+      const sp=sprites[g.id] ||= this.add.sprite(x,y,k,'idle_0').setOrigin(.5,.9).setScale(A.size/A.px);
+      sp.setPosition(x,y).setDepth(y).setVisible(true);sp.play(k+':idle',true);active.add(g.id);
+    }
+    for(const [id,sp] of Object.entries(sprites))if(!active.has(id)){sp.destroy();delete sprites[id];}
+  }
   updateHomeDogs(time) {                                                  // v0.17.1: dogs you sent to a house wait by its door; v0.39.1.2: any companion, any property, outside or inside
     const list = G.dogsAtHome(), S = G.S, here = G.homeAt(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)), inRank = {};
     for (const { id, plot } of list) {
@@ -2293,14 +2324,34 @@ export class WorldScene extends Phaser.Scene {
     const sp = this.add.sprite(c.x * T + 16, c.y * T + 24, k, 'idle_0').setOrigin(0.5, 0.9).setScale(A.size / A.px); sp.play(k + ':idle'); sp.hk = k; sp.setDepth(c.y * T + 24); sp.setFlipX(c.x % 2 === 0); return (this.catS[c.id] = sp);
   }
   updateStrays(time) {
-    const S = G.S; this.stray = [];
-    for (const [list, house] of [[G.strays(), false], [G.houseCats(), true]]) for (const c of list) {
-      const sp = this.strayCat(c); if (!sp) continue; const near = Math.hypot(c.x * T + 16 - S.pos.x, c.y * T + 24 - S.pos.y) < 900 && (house || G.catAvailable(c));
-      sp.setVisible(near); if (near) this.stray.push({ def: c, house, sp });
+    const S = G.S; this.stray = []; const visible=new Set();
+    for (const [list, house] of [[G.strays(), false], [G.houseCats(), true], [G.regionalPets(), true]]) for (const c of list) {
+      const near=Math.hypot(c.x*T+16-S.pos.x,c.y*T+24-S.pos.y)<900&&(house||G.catAvailable(c));
+      if(!near)continue;
+      const sp=this.strayCat(c);if(!sp)continue;
+      sp.setVisible(true);visible.add(c.id);this.stray.push({def:c,house,sp});
     }
-    for (const [id, sp] of Object.entries(this.catS || {})) if (S.pets.adopted[id]) sp.setVisible(false);
+    for(const [id,sp] of Object.entries(this.catS||{}))if(!visible.has(id))sp.setVisible(false);
   }
-  catTalk(c, house) {                                                      // pet a stray or house cat, or take a stray home
+  regionalOwnerTalk(n,c) {
+    const owner=G.npcInfo(c.owner),kind=G.petDef(c.breed)?.name||G.petKind(c.breed);
+    if(!owner||n.id!==owner.id)return;
+    const why=G.regionalAdoptionWhy(c.id,n.id);
+    if(why)return choose(n.name,c.name+' is my '+kind+'. '+why,[{id:'back',label:'Not now'}],()=>{});
+    return choose(n.name,c.name+' trusts you. Would you like to give them a home?',[
+      {id:'yes',label:'Adopt '+c.name},{id:'no',label:'Not now'}
+    ],id=>{if(id!=='yes')return;const r=G.regionalAdopt(c.id,n.id);dialog([[n.name,r.msg]]);if(r.ok)refreshHud();});
+  }
+  catTalk(c, house) {
+    if(c.regional){
+      const owner=G.npcInfo(c.owner);const activeOwner=this.npcs.find(n=>n.id===c.owner&&n.s.visible&&Math.hypot(n.s.x-c.x*T-16,n.s.y-c.y*T-24)<160);
+      const trust=G.regionalPetTrust(c);
+      return choose(c.name,c.line+' Trust '+trust.count+'/'+trust.need+'.',[{id:'pet',label:'Get acquainted'},...(activeOwner?[{id:'ask',label:'Ask '+owner.name+' about adoption'}]:[]),{id:'x',label:'Leave'}],id=>{
+        if(id==='pet')toast(G.catPet(c),'good');
+        if(id==='ask')return this.regionalOwnerTalk(activeOwner,c);
+      });
+    }
+                                                      // pet a stray or house cat, or take a stray home
     const L = G.PETS().lines, opts = [{ id: 'pet', label: 'Pet' }].concat(house ? [] : [{ id: 'adopt', label: 'Take home' }], [{ id: 'x', label: 'Leave' }]);
     choose(c.name, c.line, opts, id => {
       if (id === 'pet') { toast(G.catPet(c), 'good'); this.float(c.x * T + 16, c.y * T - 20, '♥', '#ff9db4'); if (house && (G.S.pets.petted[c.id] || 0) === (G.PETS().petNeed || 3)) this.tip('cat_' + c.id, `${c.name} trusts you now. Ask the owner about adopting.`); }
@@ -2314,7 +2365,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if ((!b || id !== b.id) && !G.petOutIds().includes(id) && !G.dogHome(id) && !G.dogSpot(id)) s.setVisible(false);
     if (!b || G.underwater()) return; const sp = this.dogSprite(b.id); if (!sp) return;
     if (this.sailing) { this.boatPassenger(sp, time, 0); return; }   // v0.38.12: dogs ride along quietly
-    const cfg = G.CS().dogs, dt = Math.min(0.05, (time - (this.lastDt || time)) / 1000); this.lastDt = time;
+    const cfg = G.dogBehavior(b.id), dt = Math.min(0.05, (time - (this.lastDt || time)) / 1000); this.lastDt = time;
     if (!sp.visible) sp.setPosition(S.pos.x - 20, S.pos.y + 6);
     if (Math.hypot(S.pos.x - sp.x, S.pos.y - sp.y) > 420) sp.setPosition(S.pos.x, S.pos.y);
     let tx, ty, mode = 'follow', tgt = null;
@@ -2329,10 +2380,10 @@ export class WorldScene extends Phaser.Scene {
       }
       if (tgt) { tx = tgt.x; ty = tgt.y; }
     }
-    if (mode === 'follow') { const p = this.trailAt((G.partyIds().length + 2.2) * G.followerGap()); tx = p.x + 10; ty = p.y + 8; }
+    if (mode === 'follow') { const p = this.trailAt((G.partyIds().length + 2.2 * cfg.followGap) * G.followerGap()); tx = p.x + 10; ty = p.y + 8; }
     const dx = tx - sp.x, dy = ty - sp.y, d = Math.hypot(dx, dy), stop = mode === 'fetch' ? 10 : mode === 'follow' ? 8 : 22;
     let moved = false;
-    if (d > stop) { const m = Math.min(d, Math.min(SPEED * (mode === 'follow' ? 1.25 : 1.7), d * 7) * dt); sp.x += dx / d * m; sp.y += dy / d * m; moved = true; if (Math.abs(dx) > 2) sp.setFlipX(dx > 0); }
+    if (d > stop) { const m = Math.min(d, Math.min(SPEED * (mode === 'follow' ? cfg.followSpeed : mode === 'fetch' ? cfg.fetchSpeed : cfg.chaseSpeed), d * 7) * dt); sp.x += dx / d * m; sp.y += dy / d * m; moved = true; if (Math.abs(dx) > 2) sp.setFlipX(dx > 0); }
     sp.setDepth(sp.y).setVisible(true); this.horseFace(sp, moved);
     if (d > stop) return;
     if (mode === 'fetch') {
@@ -2429,17 +2480,33 @@ export class WorldScene extends Phaser.Scene {
   }
   // v0.33.1 reef fish pets: one fish swims beside you underwater. Bold fish hit the nearest hostile foe, calm fish now and then find a reef good.
   updateFish(time) {
-    const S = G.S, id = G.petOutId('fish'), show = !!id && G.fishOn() && G.underwater() && !this.sailing && !!this.textures.exists('fishpet_' + id);
-    if (!show) { if (this.fishSp) this.fishSp.setVisible(false); return; }
-    if (!this.fishSp || this.fishSp.fid !== id) { if (this.fishSp) this.fishSp.destroy(); this.fishSp = this.add.image(S.pos.x - 26, S.pos.y - 18, 'fishpet_' + id).setScale(0.7); this.fishSp.fid = id; }
-    const sp = this.fishSp, d = G.petDef(id), bob = Math.sin(time / 380) * 4, tx = S.pos.x - 26 + Math.cos(time / 1100) * 10, ty = S.pos.y - 22 + bob;
-    sp.setVisible(true).setPosition(sp.x + (tx - sp.x) * 0.08, sp.y + (ty - sp.y) * 0.08).setDepth(S.pos.y + 2).setFlipX(S.pos.x < sp.x);
-    if (d?.traits && time > (this.fishHitAt || 0)) {
-      let best = null, bd = 130; for (const m of this.slimes) { if (!this.allyHostile(m)||!m.cfg.reef) continue; const q = Math.hypot(m.x - sp.x, m.y - sp.y); if (q < bd) { bd = q; best = m; } }
-      if (best) { this.fishHitAt = time + d.traits.everyMs; this.hitSrc = 'pet'; this.hurtSlime(best, d.traits.hit); this.float(sp.x, sp.y - 20, G.petName(id) + '!', '#8ad8ff'); }
-    } else if (d?.finds && time > (this.fishFindAt ||= time + 60000)) {
-      this.fishFindAt = time + 90000; const f = G.fishFind(id); if (f) { this.float(sp.x, sp.y - 24, `${G.petName(id)} found ${G.item(f)?.name || f}`, '#9fe8c8'); refreshHud(); }
+    const S=G.S,id=G.petOutId('fish'),here=G.homeAt(Math.floor(S.pos.x/T),Math.floor(S.pos.y/T));
+    const tankId=here?.estate&&G.fishAquariumOccupant(G.homeDest(here));
+    if(tankId){
+      const pt=this.indoorSpots(here)[0]||{x:(here.origin[0]+here.enter[0])*T,y:(here.origin[1]+here.enter[1])*T};
+      if(!this.fishTank||this.fishTank.fid!==tankId||this.fishTank.home!==here.id){
+        this.fishTank?.destroy();const tank=this.add.rectangle(0,0,52,36,0x347d8d,.8).setStrokeStyle(2,0xd9c691),fish=this.add.image(0,0,'fishpet_'+tankId).setScale(.29);
+        this.fishTank=this.add.container(pt.x,pt.y,[tank,fish]);this.fishTank.fid=tankId;this.fishTank.home=here.id;
+      }
+      this.fishTank.setVisible(true).setDepth(pt.y+1);this.fishTank.list[1].x=Math.sin(time/650)*5;
+    }else if(this.fishTank){this.fishTank.destroy();this.fishTank=null;}
+    const sea=this.sailing&&G.fishWaterAt(S.pos.x,S.pos.y),dive=G.underwater()&&!this.sailing;
+    const show=!!id&&G.fishOn()&&(sea||dive)&&this.textures.exists('fishpet_'+id);
+    if(!show){if(this.fishSp)this.fishSp.setVisible(false);return;}
+    const d=G.petDef(id),b=G.fishBehavior(id),key='fishpet_'+id;
+    if(!this.fishSp||this.fishSp.fid!==id){this.fishSp?.destroy();this.fishSp=this.add.image(S.pos.x,S.pos.y,key).setScale((d.size||44)/120);this.fishSp.fid=id;this.fishPuffUntil=0;this.fishFindAt=time+Math.round(b.findMs*2/3);}
+    const sp=this.fishSp;let tx=S.pos.x-35+Math.cos(time/1100)*10,ty=S.pos.y+(sea?16:-22)+Math.sin(time/380)*4;
+    if(sea&&!G.fishWaterAt(tx,ty)){tx=S.pos.x;ty=S.pos.y;}
+    let x=sp.x+(tx-sp.x)*b.follow,y=sp.y+(ty-sp.y)*b.follow;
+    if(!sp.visible||Math.hypot(x-S.pos.x,y-S.pos.y)>180||(sea&&!G.fishWaterAt(x,y))){x=tx;y=ty;}
+    const pose=Math.floor(time/210)%3,texture=id==='fish_pufferfish'&&time<(this.fishPuffUntil||0)?key+'_puff':key+(pose?'_'+pose:'');
+    if(sp.texture.key!==texture)sp.setTexture(texture);
+    sp.setVisible(true).setPosition(x,y).setDepth(S.pos.y+2).setFlipX(S.pos.x<sp.x);
+    if(b.hit&&G.fishCanAttack(id,time-(this.lastCombatAt??-Infinity)<4000)&&time>(this.fishHitAt||0)){
+      let best=null,bd=b.reach;for(const m of this.slimes){if(!this.allyHostile(m)||!(sea?m.cfg.sea:m.cfg.reef)||(d.temper==='calm'&&Math.hypot(m.x-S.pos.x,m.y-S.pos.y)>80))continue;const q=Math.hypot(m.x-sp.x,m.y-sp.y);if(q<bd){bd=q;best=m;}}
+      if(best){this.fishHitAt=time+b.attackMs;this.hitSrc='pet';this.hurtSlime(best,b.hit);if(id==='fish_pufferfish')this.fishPuffUntil=time+650;this.float(sp.x,sp.y-20,G.petName(id)+'!','#8ad8ff');}
     }
+    if(d?.finds&&time>(this.fishFindAt||0)){this.fishFindAt=time+b.findMs;const f=G.fishFind(id);if(f){this.float(sp.x,sp.y-24,G.petName(id)+' found '+(G.item(f)?.name||f),'#9fe8c8');refreshHud();}}
   }
   // v0.33 signature powers of the Thatch siblings (data: follower.power). Automatic, on a cooldown, no extra buttons.
   followerPower(n, def, time) {

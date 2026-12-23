@@ -102,7 +102,7 @@ function defaults() {
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
     animals: { tended: {} },
     farm: { beds: {} },                  // v0.12.7: garden beds on your land, by plot
-    pets: { names: {}, spots: {}, last: null, dungeon: 'wait', cats: [], eagles: [], fishes: [], out: { cat: null, eagle: null, fish: null }, lastBy: { cat: null, eagle: null, fish: null }, buttons: { dog: true, cat: false, eagle: false, fish: false }, inside: {}, petted: {}, adopted: {}, cd: {} },   // v0.18.0: pet names, where waiting pets are, dungeon preference
+    pets: { gifted: [], giftSerial: 0, giftRewards: {}, names: {}, spots: {}, last: null, dungeon: 'wait', cats: [], eagles: [], fishes: [], out: { cat: null, eagle: null, fish: null }, lastBy: { cat: null, eagle: null, fish: null }, buttons: { dog: true, cat: false, eagle: false, fish: false }, inside: {}, petted: {}, adopted: {}, cd: {} },   // v0.18.0: pet names, where waiting pets are, dungeon preference
     castle: { stable: false, horses: [], dogs: [], dog: null, dogPending: false, homes: {} },   // v0.16.5: the castle's stable and dogs
     wedding: { spouse: null, day: 0 },
     races: { best: {}, tier: {}, runs: 0 },   // v0.24.8: Dune Riders race times (best seconds, best tier index) and runs
@@ -3056,6 +3056,7 @@ export const horseCfg = () => D.animals?.horse || {};
 const cleanName = t => String(t ?? '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
 export function adoptHorse(name) {
   if (S.mounts.horse) return { ok: false, msg: 'You already have a horse.' };
+  if (stableHorses().length >= HORSE_CAP()) return { ok: false, msg: 'Your stable is full.' };
   if (!ownsLand()) return { ok: false, msg: 'Own a plot of land first, so the horse has a home.' };
   const cost = horseCfg().adoptCost || 150; if (!spend(cost)) return { ok: false, msg: `A horse costs ${cost} gold.` };
   const names = horseCfg().names || ['Biscuit'];
@@ -3149,7 +3150,7 @@ export function castleGift() {   // the first castle brings a Horse Stable and a
 export const stableHorses = () => [S.mounts.horse, ...(S.castle.horses || [])].filter(Boolean);
 export function stableAdopt() {
   if (!S.castle.stable) return { ok: false, msg: 'You need a castle first.' };
-  const max = CS().stable?.max || 6; if (stableHorses().length >= max) return { ok: false, msg: `The stable holds ${max} horses.` };
+  const max = HORSE_CAP(); if (stableHorses().length >= max) return { ok: false, msg: `The stable holds ${max} horses.` };
   const cost = horseCfg().adoptCost || 150; if (!spend(cost)) return { ok: false, msg: `A horse costs ${cost} gold.` };
   const names = horseCfg().names || ['Biscuit'], used = stableHorses().map(h => h.name), name = names.find(n => !used.includes(n)) || `${names[0]} ${used.length + 1}`;
   const h = { name, bond: 0, fed: { day: 0, n: 0 } };
@@ -3178,8 +3179,18 @@ export function horseBuy(coat) {
 }
 export const breedDef = id => (CS().dogs?.breeds || []).find(b => b.id === id);
 export const dogOut = () => S.castle?.dog ? breedDef(S.castle.dog) : null;
+// A breed may have exactly one modest specialty. No stacking, no new save schema.
+export function dogBehavior(id) {
+  const cfg=CS().dogs, b=breedDef(id)?.breedBonus;
+  const multiplier=(kind,min,max)=>b?.kind===kind&&Number.isFinite(b.value)?Math.max(min,Math.min(max,b.value)):1;
+  return {hit:cfg.hit,everyMs:Math.round(cfg.everyMs*multiplier('interval',.92,1)),
+    fetchRange:cfg.fetchRange*multiplier('fetchRange',1,1.3),huntRange:cfg.huntRange*multiplier('huntRange',1,1.2),
+    followSpeed:1.25*multiplier('followSpeed',1,1.15),chaseSpeed:1.7*multiplier('chaseSpeed',1,1.15),
+    fetchSpeed:1.7*multiplier('fetchSpeed',1,1.15),followGap:multiplier('followGap',.8,1),
+    homeGold:b?.kind==='homeGold'&&Number.isFinite(b.value)?Math.max(0,Math.min(3,Math.floor(b.value))):0};
+}
 // v0.18.0: companion pets: names, wait, camp, call, shared cap
-export const PET_CAP = 4, HORSE_CAP = () => CS().stable?.max || 6;
+export const PET_CAP = 8, HORSE_CAP = () => CS().stable?.max || 10;
 export const PETS = () => D.pets || {};
 const KINDS = ['dog', 'cat', 'eagle', 'fish'];
 export const petKind = id => String(id).startsWith('cat_') ? 'cat' : String(id).startsWith('eagle_') ? 'eagle' : String(id).startsWith('fish_') ? 'fish' : 'dog';
@@ -3202,8 +3213,8 @@ export const petSpot = id => S.pets?.spots?.[id] || null;
 export const dogSpot = petSpot;
 export const petState = id => petOutIds().includes(id) ? 'with you' : petSpot(id) ? 'waiting' : dogHome(id) ? 'at a house' : 'at camp';
 export const dogState = petState;
-export const petActive = k => k === 'dog' ? dogActive() : (S.pets.out[k] || S.pets.lastBy[k] || petList(k)[0] || null);
-export const dogActive = () => S.castle.dog || S.pets.last || (S.castle.dogs || [])[0] || null;
+export const petActive = k => [petOutId(k), k === 'dog' ? S.pets.last : S.pets.lastBy[k], ...petList(k)].find(id => id && petHas(id)) || null;
+export const dogActive = () => petActive('dog');
 const markLast = (k, id) => { if (k === 'dog') S.pets.last = id; else S.pets.lastBy[k] = id; };
 export function petCall(id) {          // always works: the pet comes straight back to you
   if (!petHas(id)) return false; const k = petKind(id), cur = petOutId(k);
@@ -3230,13 +3241,109 @@ export function petBuy(k, id) {        // cats and eagles come from their shops
   if (!spend(d.price)) return { ok: false, msg: `${d.name} costs ${d.price} gold.` };
   petList(k).push(id); if (!petOutId(k)) { setOut(k, id); markLast(k, id); } logEvent(`${d.name} joins you`); emit('dogs'); autosave(); return { ok: true, msg: `${d.name} is yours.` };
 }
-export function petRelease(id) { if (!petHas(id)) return false; const k = petKind(id); petCamp(id); const l = petList(k); l.splice(l.indexOf(id), 1); delete S.pets.names[id]; if (S.pets.lastBy[k] === id) S.pets.lastBy[k] = null; emit('dogs'); autosave(); return true; }
+function detachPet(id) {
+  if (!petHas(id)) return false;
+  const k=petKind(id), l=petList(k);
+  if(petOutId(k)===id)setOut(k,null);
+  l.splice(l.indexOf(id),1);
+  delete S.pets.names[id]; delete S.pets.spots[id]; delete S.castle.homes[id]; delete S.pets.inside?.[id];
+  if(S.pets.last===id) S.pets.last=null;
+  if(S.pets.lastBy[k]===id) S.pets.lastBy[k]=null;
+  return true;
+}
+export function petRelease(id) { if(!detachPet(id))return false; emit('dogs');autosave();return true; }
+function detachHorse(index) {
+  const h=stableHorses()[index]; if(!h)return null;
+  if(h===S.mounts.horse){S.mounts.riding=false;S.mounts.horse=S.castle.horses.shift()||null;}
+  else S.castle.horses.splice(S.castle.horses.indexOf(h),1);
+  return h;
+}
+export function horseRelease(index){if(!detachHorse(index))return false;emit('horse');autosave();return true;}
+export const giftedCompanions=()=>S.pets.gifted ||= [];
+export const companionRecipients=()=>[...new Set([...S.followers.party,...Object.keys(S.followers.waiting)])].filter(id=>followerDef(id)&&npcInfo(id)).map(id=>({id,name:npcInfo(id).name}));
+
+// Aquatic residence and bounded species specialties (existing pet save fields).
+export const fishSeaHomes = () => PETS().seaHomes || [];
+export const fishWaterAt = (x,y) => {const tx=Math.floor(x/32),ty=Math.floor(y/32),rows=ty<0?D.world.north?.rows:D.world.rows;return rows?.[ty<0?rows.length+ty:ty]?.[tx]==='~';};
+export const fishAquariumPlaces = () => petPlaces().filter(p=>p.id.startsWith('estate:') && p.inside);
+export const fishAquariumEligible = id => petKind(id)==='fish' && !!petDef(id) && !/shark|sawfish|eagle_ray|dolphin|flyingfish/.test(id);
+export const fishAquariumOccupant = place => petList('fish').find(id=>dogHome(id)===place && fishAquariumEligible(id)) || null;
+export function fishAquarium(id,place) {
+  if(!petHas(id)||!fishAquariumEligible(id)||!fishAquariumPlaces().some(p=>p.id===place))return {ok:false,msg:'Choose a suitable reef companion and an owned estate with an interior.'};
+  const other=fishAquariumOccupant(place);if(other&&other!==id)return {ok:false,msg:'This aquarium already has a companion.'};
+  if(petOutId('fish')===id)setOut('fish',null);delete S.pets.spots[id];S.castle.homes[id]=place; S.pets.inside ||= {};S.pets.inside[id]=true;emit('dogs');autosave();return {ok:true,msg:petName(id)+' is now in the estate aquarium.'};
+}
+export function fishBehavior(id) {
+ const d=petDef(id),b=d?.specialty,m=(k,min,max)=>b?.kind===k&&Number.isFinite(b.value)?Math.max(min,Math.min(max,b.value)):1;
+ return {reach:130*m('reach',1,1.2),follow:.08*m('follow',1,1.15),attackMs:Math.round((d?.traits?.everyMs||2600)*m('attack',.92,1)),findMs:Math.round(90000*m('find',.85,1)),hit:d?Math.max(1,Math.min(4,Math.round(d.damage||d.traits?.hit||1))):0};
+}
+
+// Calm aquatic companions defend only during an ongoing nearby fight; treasure finding remains independent.
+export const fishCanAttack = (id,engaged=false) => petKind(id)==='fish' && !!petDef(id) && (petDef(id).temper==='bold'||engaged);
+
+export function companionHome(g) {
+  if(g.pet_type==='fish')return fishSeaHomes().find(h=>h.id===g.home_location_id)||fishSeaHomes().find(h=>h.id==='sea:sz_reef')||null;
+  if(g.home_location_id.startsWith('npc:')) {
+    const n=npcInfo(g.owner_follower_id); if(n)return {name:n.name+"'s home",x:n.x,y:n.y};
+  }
+  return destinations().find(d=>d.id===g.home_location_id)||null;
+}
+export function giftCompanion(kind,key,recipient,place='') {
+  if(!companionRecipients().some(r=>r.id===recipient))return {ok:false,msg:'Choose a recruited follower.'};
+  if(kind==='fish'&&!fishSeaHomes().some(p=>p.id===place))return {ok:false,msg:'Choose a sea for this companion.'};
+  if(kind!=='fish'&&place&&!petPlaces().some(p=>p.id===place))return {ok:false,msg:'Choose an owned property.'};
+  const horse=kind==='horse'?stableHorses()[Number(key)]:null;
+  if(kind==='horse'?!horse:!KINDS.includes(kind)||!petHas(key)||petKind(key)!==kind)return {ok:false,msg:'Companion not found.'};
+  const name=horse?horse.name:petName(key), rewardKey=horse?(horse.giftRewardKey ||= 'horse:'+ (S.pets.giftSerial||0)+':'+name):key;
+  const home=place||'npc:'+recipient;
+  const record={id:'companion:'+ (S.pets.giftSerial=(S.pets.giftSerial||0)+1),owner_follower_id:recipient,home_location_id:home,pet_type:kind,custom_name:name,...(horse?{horse:{...horse}}:{breed_id:key})};
+  if(horse)detachHorse(Number(key));else detachPet(key);
+  giftedCompanions().push(record);
+  const rewards=S.pets.giftRewards ||= {}, m=S.markbook.met[recipient]; let gain=0;
+  if(!rewards[rewardKey]&&m){gain=bump(fresh(m,recipient),5);rewards[rewardKey]=true;emit('markbook',{id:recipient});}
+  emit('dogs');emit('horse');autosave();return {ok:true,msg:name+' has a new home.'+(gain?' Affection +'+gain+'.':'')};
+}
+export function reclaimCompanion(id) {
+  const list=giftedCompanions(),g=list.find(x=>x.id===id);if(!g)return {ok:false,msg:'Companion not found.'};
+  const home=companionHome(g);if(!home||Math.hypot(S.pos.x-(home.x*32+16),S.pos.y-(home.y*32+16))>160)return {ok:false,msg:'Visit their home to bring them back.'};
+  if(g.pet_type==='fish'&&!fishWaterAt(S.pos.x,S.pos.y))return {ok:false,msg:'Sail to their sea to bring them back.'};
+  if(g.pet_type==='horse'){
+    if(stableHorses().length>=HORSE_CAP())return {ok:false,msg:'Your stable is full.'};
+    if(!S.mounts.horse)S.mounts.horse=g.horse;else S.castle.horses.push(g.horse);
+  }else{
+    if(petsOwned(g.pet_type)>=PET_CAP||petHas(g.breed_id))return {ok:false,msg:'No available slot for this companion.'};
+    petList(g.pet_type).push(g.breed_id);S.pets.names[g.breed_id]=g.custom_name;
+  }
+  list.splice(list.indexOf(g),1);emit('dogs');emit('horse');autosave();return {ok:true,msg:g.custom_name+' is back with you.'};
+}
 export function setPetButton(k, on) { S.pets.buttons[k] = !!on; emit('dogs'); autosave(); }
 // strays and house cats you can pet, and adopt
 export const catAvailable = c => (!c.hours || inHours(hourNow(), c.hours)) && (!c.rare || S.time.day % c.rare === 0);   // v0.24.6: wild cats keep their own hours; the rarest only some days
 export const strays = () => [...(PETS().strays || []), ...(PETS().wildCats || [])].filter(c => !S.pets.adopted[c.id]);
 export const houseCats = () => (PETS().houseCats || []).filter(c => !S.pets.adopted[c.id]);
-export function catPet(c) { const n = S.pets.petted[c.id] = (S.pets.petted[c.id] || 0) + 1; const L = PETS().lines.pet; emit('dogs'); autosave(); return L[(n - 1) % L.length]; }
+export const regionalPets=()=> (PETS().regionalPets||[]).filter(c=>!S.pets.adopted[c.id]);
+export const regionalPetsOf=owner=>regionalPets().filter(c=>c.owner===owner);
+export const regionalPetTrust=c=>({count:Math.min(S.pets.petted[c.id]||0,c.petNeed||PETS().petNeed||3),need:c.petNeed||PETS().petNeed||3});
+export function regionalAdoptionWhy(id,ownerId=null) {
+ const c=regionalPets().find(x=>x.id===id);if(!c)return 'This companion is no longer available.';
+ if(ownerId!==null&&ownerId!==c.owner)return 'Ask the companion\'s own caretaker.';
+ const trust=regionalPetTrust(c);if(trust.count<trust.need)return c.name+' is not used to you yet. Get acquainted nearby ('+trust.count+'/'+trust.need+').';
+ const owner=ownerId&&npcInfo(ownerId);
+ const nearPet=Math.hypot(S.pos.x-(c.x*32+16),S.pos.y-(c.y*32+24))<=96;
+ const nearOwner=owner&&Math.hypot(S.pos.x-(owner.x*32+16),S.pos.y-(owner.y*32+24))<=96;
+ if(!nearPet&&!nearOwner)return 'Visit the companion and owner first.';
+ const kind=petKind(c.breed);
+ if(petHas(c.breed))return 'You already own this breed.';
+ if(petsOwned(kind)>=PET_CAP)return 'Your '+kind+' collection is full ('+PET_CAP+'/'+PET_CAP+').';
+ return null;
+}
+export function regionalAdopt(id,ownerId=null) {
+ const why=regionalAdoptionWhy(id,ownerId);if(why)return {ok:false,msg:why};
+ const c=regionalPets().find(x=>x.id===id),kind=petKind(c.breed);
+ petList(kind).push(c.breed);S.pets.names[c.breed]=c.name;S.pets.adopted[id]=true;if(!petOutId(kind)){setOut(kind,c.breed);markLast(kind,c.breed);}
+ logEvent(c.name+' was adopted from '+npcInfo(c.owner).name);emit('dogs');autosave();return {ok:true,msg:c.name+' has chosen you. Take good care of them.'};
+}
+export function catPet(c) { const n = S.pets.petted[c.id] = (S.pets.petted[c.id] || 0) + 1; const L = c.regional ? ['You greet '+c.name+' gently.',''+c.name+' is warming up to you.',''+c.name+' seems happy to see you.'] : PETS().lines.pet; emit('dogs'); autosave(); return L[(n - 1) % L.length]; }
 export function catAdopt(c, house) {
   const L = PETS().lines, f = t => t.replace(/\{name\}/g, c.name).replace('{cap}', PET_CAP).replace('{breed}', petDef(c.breed)?.name || 'cat');
   if (S.pets.adopted[c.id]) return { ok: false, msg: '' };
@@ -3267,7 +3374,7 @@ export function nearestPlace(id) {
   return { name: b.name, tiles: d, dir: d < 6 ? 'right here' : dir };
 }
 export function dogChoose(id) {   // the free gift dog
-  if (!S.castle.dogPending || !breedDef(id)) return false;
+  if (!S.castle.dogPending || !breedDef(id) || petHas(id) || petsOwned('dog') >= PET_CAP) return false;
   S.castle.dogPending = false; S.castle.dogs.push(id); S.castle.dog = id; logEvent(`${breedDef(id).name} is your companion dog`); emit('dogs'); autosave(); return true;
 }
 export function dogBuy(id, atShop = false) {   // castle breeds can be adopted at the castle kennel; every breed is sold at the Dog Shop
@@ -3290,6 +3397,7 @@ export const homesOwned = petPlaces;
 export const petInside = id => !!S.pets?.inside?.[id];
 export function dogSend(id, destId, inside = false) {
   if (!petHas(id)) return false;
+  if(petKind(id)==='fish'&&destId)return fishAquarium(id,destId).ok;
   if (destId && !petPlaces().some(p => p.id === destId)) return false;
   if (petOutId(petKind(id)) === id) setOut(petKind(id), null); delete S.pets.spots[id]; S.pets.inside ||= {};
   if (destId) { S.castle.homes[id] = destId; if (inside && homeOfDest(destId)) S.pets.inside[id] = true; else delete S.pets.inside[id]; } else { delete S.castle.homes[id]; delete S.pets.inside[id]; }
@@ -3297,8 +3405,8 @@ export function dogSend(id, destId, inside = false) {
 }
 export const dogsAtHome = () => { if (!Object.keys(S.castle?.homes || {}).length) return []; const ok = new Set(petPlaces().map(p => p.id)); return Object.entries(S.castle?.homes || {}).filter(([id, pid]) => petHas(id) && ok.has(pid)).map(([id, pid]) => ({ id, plot: pid })); };
 export function dogHomeGives() {
-  const g = CS().dogs?.homeGold || 0, list = dogsAtHome().filter(d => S.land.plots[d.plot]?.done); if (!g || !list.length) return;
-  const t = g * list.length; S.gold += t; S.stats.earned += t; emit('gold'); logEvent(`Your guard dogs earned ${t} gold for your houses`);
+  const g = CS().dogs?.homeGold || 0, list = dogsAtHome().filter(d => petKind(d.id)!=='fish' && S.land.plots[d.plot]?.done); if (!g || !list.length) return;
+  const t = list.reduce((sum,d)=>sum+g+(petKind(d.id)==='dog'?dogBehavior(d.id).homeGold:0),0); S.gold += t; S.stats.earned += t; emit('gold'); logEvent(`Your guard dogs earned ${t} gold for your houses`);
 }
 export const spouse = () => S.wedding?.spouse || null;
 export const dukeTitle = () => S.anna?.title ? titleName(S.anna.title) : S.lyceria?.duke ? LY().duke.titles[S.look?.gender === 'female' ? 'female' : 'male'] : S.wedding?.spouse && S.flags?.duke ? (CS().wedding?.title?.[S.look?.gender === 'female' ? 'female' : 'male'] || 'Duke') : '';
@@ -3837,6 +3945,16 @@ export function rollAdaptation(cfg, rnd = Math.random, place = null) {
   const els = Object.keys(A.elements), element = cls[1].element ? els[Math.floor(rnd() * els.length)] : null;
   return { cls: cls[0], mutations: muts, element, absolute: !!(element && cls[1].absoluteChance && rnd() < cls[1].absoluteChance), ...(uniq ? { unique: uniq } : {}) };
 }
+// Runtime defense budget: retain attack variety without stacking mitigation or healing.
+export function balancedAdaptation(ad) {
+  if (!ad) return null;
+  const defensive = new Set(['armored','shielded','evasive','regenerative','fortified','reflective','stalwart','vampiric']);
+  let used = !!ad.element;
+  const keep = k => { if (!defensive.has(k)) return true; if (used) return false; used = true; return true; };
+  const mutations = (ad.mutations || []).filter(keep);
+  const unique = ad.unique && keep(ad.unique) ? ad.unique : undefined;
+  return { ...ad, mutations, unique, absolute: false, balanced: true };
+}
 const pickUnique = (U, rnd) => { const ks = Object.keys(U).filter(k => U[k] && typeof U[k] === 'object'); return ks[Math.floor(rnd() * ks.length)]; };
 // How much of a hit lands. src is 'melee', 'ranged' or 'magic' (anything else, such as burn ticks, is untouched); el is the hit's element or elements (a weapon or a spell), or null for plain physical damage.
 export function adaptHit(ad, src, el) {
@@ -3850,6 +3968,7 @@ export function adaptHit(ad, src, el) {
     if (ad.element) { mult = ad.absolute ? 0 : A.physical.elemental; note = ad.absolute ? 'immune' : 'resisted'; }
     if (ad.mutations.includes('armored')) { mult *= A.mutations.armored.physical; note = note || 'armored'; }
   }
+  if (ad.balanced && mult < 0.5) { mult = 0.5; note = 'resisted'; }
   return { mult, note };
 }
 export const adaptLabel = ad => { const A = AD(); if (!ad || !A) return ''; const e = ad.element && A.elements[ad.element]; return [ad.absolute ? 'Absolute' : '', e?.name, ...ad.mutations.map(m => A.mutations[m].name), ad.unique && A.unique[ad.unique].name].filter(Boolean).join(' '); };

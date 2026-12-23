@@ -1,0 +1,44 @@
+name: Prepare Jewels of the Sea release
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'patch/v0.40.4.6-jewels-of-the-sea'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Verify and freeze
+        run: |
+          if test -d versions/v0.40.4.6 && cmp -s data/pets.json versions/v0.40.4.6/data/pets.json && cmp -s js/fish-art.js versions/v0.40.4.6/js/fish-art.js; then exit 0; fi
+          test -d versions/v0.40.4.5
+          python3 -m http.server 8765 >/tmp/codemark-http.log 2>&1 &
+          node tools/capture_fish.mjs
+          node tools/test_pets.mjs
+          node tools/test_saves.mjs
+          mkdir -p docs/screenshots/v0.40.4.6
+          cp qa-fish/*.jpg docs/screenshots/v0.40.4.6/
+          if test -d versions/v0.40.4.6; then
+            python3 tools/refresh_unmerged_fish_archive.py
+          else
+            python3 tools/prepare_combat_release.py v0.40.4.6 "Jewels of the Sea" "Twenty-five distinctive aquatic companions, including sharks, eels and a dolphin." "Eight original aquatic companions redesigned; seventeen new species" "Distinct papercraft sprites and bounded specialties" "Sea travel, sea gifts and estate aquariums" "Eight-companion cap and existing ownership preserved"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/version.js versions/v0.40.4.6 versions/versions.json docs/screenshots/v0.40.4.6 README.md docs/RELEASES.md
+          git commit -m "Freeze v0.40.4.6 and register fish shop screenshots"
+          git push origin HEAD:refs/heads/patch/v0.40.4.6-jewels-of-the-sea
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fish-gameplay
+          path: qa-fish/

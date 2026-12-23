@@ -1,8 +1,8 @@
 {
- "cap": 4,
- "horseCap": 6,
+ "cap": 8,
+ "horseCap": 10,
  "aggro": {
-  "dog": 1.0,
+  "dog": 1,
   "eagle": 0.6,
   "cat": 0.2,
   "fish": 0.5
@@ -327,6 +327,42 @@
    "name": "Bald Eagle",
    "blurb": "White head and tail, brown body, yellow beak. Loves a good river.",
    "price": 950
+  },
+  {
+   "id": "eagle_white_tailed",
+   "name": "White-tailed Eagle",
+   "blurb": "Broad brown wings, a pale brown head, golden-yellow beak and talons, and white tail tips.",
+   "price": 1050
+  },
+  {
+   "id": "eagle_philippine",
+   "name": "Philippine Eagle",
+   "blurb": "Grey layered feathers, a shaggy raised crest and a pale feathered chest.",
+   "price": 1450
+  },
+  {
+   "id": "eagle_harpy",
+   "name": "Harpy Eagle",
+   "blurb": "A larger, smooth-fluffed eagle with a light grey crest, black wings and white underparts.",
+   "price": 1500
+  },
+  {
+   "id": "eagle_stellers_sea",
+   "name": "Steller's Sea Eagle",
+   "blurb": "Dark grey wings, white lower body and a strong dark-yellow hooked beak and talons.",
+   "price": 1400
+  },
+  {
+   "id": "eagle_martial",
+   "name": "Martial Eagle",
+   "blurb": "Dark brown upper feathers over a white, lightly spotted underside.",
+   "price": 1250
+  },
+  {
+   "id": "eagle_wedge_tailed",
+   "name": "Wedge-tailed Eagle",
+   "blurb": "A long wedge-shaped tail and layered, speckled brown plumage.",
+   "price": 1200
   }
  ],
  "fish": "smoked_fish",
@@ -384,6 +420,448 @@
    "x": 185,
    "y": 479,
    "line": "A small sand cat watches the oasis water without blinking."
+  }
+ ],
+ "regionalPets": [
+  {
+   "id": "owned_hester_bloom",
+   "owner": "hester_bloom",
+   "breed": "collie",
+   "name": "Clover",
+   "x": 89,
+   "y": 305,
+   "regional": true,
+   "line": "Clover waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_juno_marsh",
+   "owner": "juno_marsh",
+   "breed": "cat_ragdoll",
+   "name": "Poppy",
+   "x": 96,
+   "y": 305,
+   "regional": true,
+   "line": "Poppy waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_falk_ardene",
+   "owner": "falk_ardene",
+   "breed": "eagle_golden",
+   "name": "Aster",
+   "x": 111,
+   "y": 305,
+   "regional": true,
+   "line": "Aster waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_maren",
+   "owner": "maren",
+   "breed": "eagle_bonelli",
+   "name": "Zephyr",
+   "x": 130,
+   "y": 263,
+   "regional": true,
+   "line": "Zephyr waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_priya_nadarajah",
+   "owner": "priya_nadarajah",
+   "breed": "cat_siamese",
+   "name": "Jasmine",
+   "x": 304,
+   "y": 614,
+   "regional": true,
+   "line": "Jasmine waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_thilak_ranasinghe",
+   "owner": "thilak_ranasinghe",
+   "breed": "labrador",
+   "name": "Kavi",
+   "x": 330,
+   "y": 591,
+   "regional": true,
+   "line": "Kavi waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_bagus_pratama",
+   "owner": "bagus_pratama",
+   "breed": "eagle_bald",
+   "name": "Bayu",
+   "x": 612,
+   "y": 613,
+   "regional": true,
+   "line": "Bayu waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_bayani_cruzado",
+   "owner": "bayani_cruzado",
+   "breed": "husky",
+   "name": "Bituin",
+   "x": 807,
+   "y": 438,
+   "regional": true,
+   "line": "Bituin waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_carding_bayabas",
+   "owner": "carding_bayabas",
+   "breed": "cat_bengal",
+   "name": "Mango",
+   "x": 822,
+   "y": 318,
+   "regional": true,
+   "line": "Mango waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_haru_teadrop",
+   "owner": "haru_teadrop",
+   "breed": "cat_russian_blue",
+   "name": "Sora",
+   "x": 41,
+   "y": -14,
+   "regional": true,
+   "line": "Sora waits near their owner.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_mara",
+   "owner": "mara",
+   "breed": "beagle",
+   "name": "Maple",
+   "x": 24,
+   "y": 19,
+   "regional": true,
+   "line": "Maple sniffs the merchant's baskets, then looks up at you.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_edric",
+   "owner": "edric",
+   "breed": "shepherd",
+   "name": "Flint",
+   "x": 96,
+   "y": 69,
+   "regional": true,
+   "line": "Flint keeps a watchful eye on the mine road.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_odo",
+   "owner": "odo",
+   "breed": "dalmatian",
+   "name": "Pepper",
+   "x": 87,
+   "y": 208,
+   "regional": true,
+   "line": "Pepper rests near the inn, waiting for a friendly visitor.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_marit_tallis",
+   "owner": "marit_tallis",
+   "breed": "pointer",
+   "name": "Bramble",
+   "x": 89,
+   "y": 293,
+   "regional": true,
+   "line": "Bramble noses the orchard path and wags their tail.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_dorian_voss",
+   "owner": "dorian_voss",
+   "breed": "akita",
+   "name": "Kumo",
+   "x": 51,
+   "y": -21,
+   "regional": true,
+   "line": "Kumo sits calmly by the caravan guard.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hildra_deepstone",
+   "owner": "hildra_deepstone",
+   "breed": "husky",
+   "name": "Slate",
+   "x": 213,
+   "y": 596,
+   "regional": true,
+   "line": "Slate watches the tunnel entrance with bright eyes.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_vo_van_tam",
+   "owner": "vo_van_tam",
+   "breed": "brittany",
+   "name": "Lotus",
+   "x": 540,
+   "y": 613,
+   "regional": true,
+   "line": "Lotus wanders beside the market hall.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_ibu_siti_rahayu",
+   "owner": "ibu_siti_rahayu",
+   "breed": "collie",
+   "name": "Pandan",
+   "x": 726,
+   "y": 615,
+   "regional": true,
+   "line": "Pandan waits for the innkeeper outside.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_mh_golden_blossom_apiary_1",
+   "owner": "mh_golden_blossom_apiary_1",
+   "breed": "labrador",
+   "name": "Honey",
+   "x": 607,
+   "y": 501,
+   "regional": true,
+   "line": "Honey naps near the apiary, away from the busy hives.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_tamsin",
+   "owner": "tamsin",
+   "breed": "eagle_white_tailed",
+   "name": "Harbor",
+   "x": 87,
+   "y": 25,
+   "regional": true,
+   "line": "Harbor watches the harbor from a quiet spot.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_kiran_basu",
+   "owner": "kiran_basu",
+   "breed": "eagle_tawny",
+   "name": "Saffron",
+   "x": 118,
+   "y": 367,
+   "regional": true,
+   "line": "Saffron watches the tea stalls with patient eyes.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hawk_scout",
+   "owner": "hawk_scout",
+   "breed": "eagle_steppe",
+   "name": "Skylark",
+   "x": 175,
+   "y": 399,
+   "regional": true,
+   "line": "Skylark looks out over the open country.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_ravi_selvaraj",
+   "owner": "ravi_selvaraj",
+   "breed": "eagle_bald",
+   "name": "Pearl",
+   "x": 317,
+   "y": 614,
+   "regional": true,
+   "line": "Pearl follows the fishers' work from nearby.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hassan_didi",
+   "owner": "hassan_didi",
+   "breed": "eagle_bonelli",
+   "name": "Beacon",
+   "x": 442,
+   "y": 639,
+   "regional": true,
+   "line": "Beacon stretches their wings near the lighthouse.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_ketut_arimbawa",
+   "owner": "ketut_arimbawa",
+   "breed": "eagle_spanish_imperial",
+   "name": "Lantern",
+   "x": 626,
+   "y": 603,
+   "regional": true,
+   "line": "Lantern watches the shipping channel.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_arga_samudra",
+   "owner": "arga_samudra",
+   "breed": "eagle_golden",
+   "name": "Sol",
+   "x": 901,
+   "y": 606,
+   "regional": true,
+   "line": "Sol watches the strait in the afternoon light.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_tobias_merrin",
+   "owner": "tobias_merrin",
+   "breed": "eagle_eastern_imperial",
+   "name": "Boreal",
+   "x": 760,
+   "y": -6,
+   "regional": true,
+   "line": "Boreal waits in the cold air near the Hollow Inn.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_sun_ae_marrow",
+   "owner": "sun_ae_marrow",
+   "breed": "eagle_white_tailed",
+   "name": "Cloud",
+   "x": 513,
+   "y": 214,
+   "regional": true,
+   "line": "Cloud rests near the mountain temple.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_misa_eagle",
+   "owner": "misa_lakandula",
+   "breed": "eagle_philippine",
+   "name": "Amihan",
+   "x": 827,
+   "y": 279,
+   "regional": true,
+   "line": "Amihan raises a crown of grey feathers as you approach.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_dalia_eagle",
+   "owner": "hawk_fletcher",
+   "breed": "eagle_harpy",
+   "name": "Ivory",
+   "x": 179,
+   "y": 398,
+   "regional": true,
+   "line": "Ivory sits calmly, her broad wings folded.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hamish_eagle",
+   "owner": "hamish",
+   "breed": "eagle_stellers_sea",
+   "name": "Storm",
+   "x": 117,
+   "y": 20,
+   "regional": true,
+   "line": "Storm watches the fishing boats with golden eyes.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_tarek_eagle",
+   "owner": "tarek_basma",
+   "breed": "eagle_martial",
+   "name": "Sable",
+   "x": 203,
+   "y": 470,
+   "regional": true,
+   "line": "Sable studies the caravan road from nearby.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_gede_eagle",
+   "owner": "gede_santika",
+   "breed": "eagle_wedge_tailed",
+   "name": "Copper",
+   "x": 723,
+   "y": 603,
+   "regional": true,
+   "line": "Copper spreads a speckled wing in the sea breeze.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_wren_ashdown_dog",
+   "owner": "wren_ashdown",
+   "breed": "bloodhound",
+   "name": "Coppernose",
+   "x": 105,
+   "y": 163,
+   "regional": true,
+   "line": "Coppernose lifts his long ears and sniffs your boots.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_pip_quill_dog",
+   "owner": "pip_quill",
+   "breed": "borzoi",
+   "name": "Silk",
+   "x": 106,
+   "y": 339,
+   "regional": true,
+   "line": "Silk watches the road with a quiet, elegant stance.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_mira_tal_dog",
+   "owner": "mira_tal",
+   "breed": "giant_schnauzer",
+   "name": "Slatebeard",
+   "x": 106,
+   "y": 492,
+   "regional": true,
+   "line": "Slatebeard keeps a patient watch on the courier's route.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_yrsa_dog",
+   "owner": "yrsa_flintbraid",
+   "breed": "saint_bernard",
+   "name": "Barley",
+   "x": 189,
+   "y": 608,
+   "regional": true,
+   "line": "Barley rests beside the bakery, white blaze bright against his coat.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_raden_dog",
+   "owner": "raden_hartono",
+   "breed": "australian_shepherd",
+   "name": "Indigo",
+   "x": 742,
+   "y": 591,
+   "regional": true,
+   "line": "Indigo trots up with a bright blue-merle coat.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_pining_dog",
+   "owner": "pining_ocampo",
+   "breed": "chow_chow",
+   "name": "Mochi",
+   "x": 790,
+   "y": 273,
+   "regional": true,
+   "line": "Mochi sits like a little lion beside the costume loft.",
+   "petNeed": 3
+  },
+  {
+   "id": "owned_hettie_dog",
+   "owner": "hettie_moon",
+   "breed": "irish_wolfhound",
+   "name": "Rowan",
+   "x": 746,
+   "y": -6,
+   "regional": true,
+   "line": "Rowan lifts his shaggy head above the roadside grasses.",
+   "petNeed": 3
   }
  ],
  "petNeed": 3,
@@ -571,7 +1049,9 @@
    "traits": {
     "hit": 2,
     "everyMs": 1800
-   }
+   },
+   "size": 39,
+   "damage": 2
   },
   {
    "id": "fish_blue_tang",
@@ -582,12 +1062,14 @@
    "color": "#2a6ad8",
    "fin": "#f0d040",
    "stripe": "#1a3a8a",
-   "finds": "coral_shard"
+   "finds": "coral_shard",
+   "size": 43,
+   "damage": 1
   },
   {
    "id": "fish_lionfish",
    "name": "Lionfish",
-   "blurb": "Fanned red stripes and venom in every spine. It starts fights and finishes them.",
+   "blurb": "Fanned red stripes and long spines. Bold against hostile reef creatures.",
    "price": 420,
    "temper": "bold",
    "color": "#c8402a",
@@ -596,12 +1078,14 @@
    "traits": {
     "hit": 4,
     "everyMs": 1500
-   }
+   },
+   "size": 49,
+   "damage": 4
   },
   {
    "id": "fish_pufferfish",
    "name": "Pufferfish",
-   "blurb": "Round, spotted and surprised by everything. It puffs up and bumps foes away.",
+   "blurb": "Round and spotted. Inflates briefly when striking a hostile reef creature.",
    "price": 300,
    "temper": "bold",
    "color": "#e8d090",
@@ -610,7 +1094,9 @@
    "traits": {
     "hit": 3,
     "everyMs": 2000
-   }
+   },
+   "size": 43,
+   "damage": 3
   },
   {
    "id": "fish_seahorse",
@@ -621,7 +1107,9 @@
    "color": "#e8b83a",
    "fin": "#f0d878",
    "stripe": "#b8861a",
-   "finds": "sea_silk"
+   "finds": "sea_silk",
+   "size": 40,
+   "damage": 1
   },
   {
    "id": "fish_mandarin",
@@ -632,7 +1120,9 @@
    "color": "#3a8ad0",
    "fin": "#f08a3a",
    "stripe": "#3ac08a",
-   "finds": "sea_fan"
+   "finds": "sea_fan",
+   "size": 38,
+   "damage": 1
   },
   {
    "id": "fish_moray",
@@ -644,9 +1134,11 @@
    "fin": "#2a5a2a",
    "stripe": "#c8d84a",
    "traits": {
-    "hit": 5,
+    "hit": 4,
     "everyMs": 1400
-   }
+   },
+   "size": 58,
+   "damage": 4
   },
   {
    "id": "fish_cuttlefish",
@@ -657,7 +1149,400 @@
    "color": "#b87ad8",
    "fin": "#8a4ab0",
    "stripe": "#f0c8f8",
-   "finds": "pearl"
+   "finds": "pearl",
+   "size": 48,
+   "damage": 2
+  },
+  {
+   "id": "fish_ribbon_eel",
+   "name": "Ribbon Eel",
+   "blurb": "Long cobalt ribbon with yellow crest and jaws.",
+   "price": 700,
+   "temper": "bold",
+   "color": "#1469ba",
+   "fin": "#f4cc42",
+   "stripe": "#8bdbe7",
+   "size": 58,
+   "traits": {
+    "hit": 3,
+    "everyMs": 1750
+   },
+   "damage": 3
+  },
+  {
+   "id": "fish_leopard_moray",
+   "name": "Leopard Moray",
+   "blurb": "Cream honeycomb coat with a curved jaw.",
+   "price": 780,
+   "temper": "bold",
+   "color": "#ead9a2",
+   "fin": "#8b6948",
+   "stripe": "#493e32",
+   "size": 58,
+   "traits": {
+    "hit": 4,
+    "everyMs": 1750
+   },
+   "damage": 4
+  },
+  {
+   "id": "fish_emperor_angelfish",
+   "name": "Emperor Angelfish",
+   "blurb": "Royal blue and gold bands with a dark eye mask.",
+   "price": 480,
+   "temper": "calm",
+   "color": "#3468b5",
+   "fin": "#e3c149",
+   "stripe": "#f9de73",
+   "size": 46,
+   "finds": "coral_shard",
+   "damage": 1
+  },
+  {
+   "id": "fish_queen_angelfish",
+   "name": "Queen Angelfish",
+   "blurb": "Turquoise crown, golden fins and dark blue accents.",
+   "price": 540,
+   "temper": "calm",
+   "color": "#399fbd",
+   "fin": "#e2be43",
+   "stripe": "#184a89",
+   "size": 46,
+   "finds": "sea_fan",
+   "damage": 1
+  },
+  {
+   "id": "fish_parrotfish",
+   "name": "Parrotfish",
+   "blurb": "Jade and turquoise scales, salmon cheek and rounded beak.",
+   "price": 490,
+   "temper": "calm",
+   "color": "#46a688",
+   "fin": "#f19f9b",
+   "stripe": "#286e86",
+   "size": 48,
+   "finds": "coral_shard",
+   "damage": 2
+  },
+  {
+   "id": "fish_longhorn_cowfish",
+   "name": "Longhorn Cowfish",
+   "blurb": "Golden box-shaped body, dark spots and long horns.",
+   "price": 460,
+   "temper": "calm",
+   "color": "#e5be52",
+   "fin": "#c19b3c",
+   "stripe": "#796738",
+   "size": 41,
+   "finds": "sea_silk",
+   "damage": 2
+  },
+  {
+   "id": "fish_copperband",
+   "name": "Copperband Butterflyfish",
+   "blurb": "Ivory body, copper bars and a slender nose.",
+   "price": 390,
+   "temper": "calm",
+   "color": "#f3ead7",
+   "fin": "#e5a547",
+   "stripe": "#b76732",
+   "size": 42,
+   "finds": "sea_fan",
+   "damage": 1
+  },
+  {
+   "id": "fish_spotted_eagle_ray",
+   "name": "Spotted Eagle Ray",
+   "blurb": "Wide dark wings sprinkled with ivory spots and a long tail.",
+   "price": 850,
+   "temper": "calm",
+   "color": "#425468",
+   "fin": "#a0b4ba",
+   "stripe": "#f8efd9",
+   "size": 64,
+   "finds": "pearl",
+   "damage": 3
+  },
+  {
+   "id": "fish_tiger_shark",
+   "name": "Tiger Shark",
+   "blurb": "Broad slate shark with dark tiger markings and a pale belly.",
+   "price": 1100,
+   "temper": "bold",
+   "color": "#657c85",
+   "fin": "#435c69",
+   "stripe": "#c3cbd0",
+   "size": 70,
+   "traits": {
+    "hit": 4,
+    "everyMs": 1700
+   },
+   "specialty": {
+    "kind": "reach",
+    "value": 1.2,
+    "label": "Reef patrol: detects hostile reef creatures 20% farther away."
+   },
+   "damage": 4
+  },
+  {
+   "id": "fish_silky_shark",
+   "name": "Silky Shark",
+   "blurb": "Sleek silver-grey body, long sweeping fins and fine tail.",
+   "price": 1020,
+   "temper": "bold",
+   "color": "#8e9ba2",
+   "fin": "#637b87",
+   "stripe": "#d9e3e4",
+   "size": 66,
+   "traits": {
+    "hit": 3,
+    "everyMs": 1650
+   },
+   "specialty": {
+    "kind": "follow",
+    "value": 1.15,
+    "label": "Swift swimmer: follows 15% faster."
+   },
+   "damage": 3
+  },
+  {
+   "id": "fish_dusky_shark",
+   "name": "Dusky Shark",
+   "blurb": "Robust smoky grey shark with shaded fin tips.",
+   "price": 1080,
+   "temper": "bold",
+   "color": "#626d78",
+   "fin": "#414b56",
+   "stripe": "#c6d2d2",
+   "size": 69,
+   "traits": {
+    "hit": 4,
+    "everyMs": 1800
+   },
+   "specialty": {
+    "kind": "attack",
+    "value": 0.92,
+    "label": "Steady strike: 8% shorter strike interval."
+   },
+   "damage": 4
+  },
+  {
+   "id": "fish_lemon_shark",
+   "name": "Lemon Shark",
+   "blurb": "Golden olive shark with two prominent dorsal fins.",
+   "price": 900,
+   "temper": "calm",
+   "color": "#b8ad77",
+   "fin": "#938750",
+   "stripe": "#ece2af",
+   "size": 65,
+   "finds": "coral_shard",
+   "specialty": {
+    "kind": "find",
+    "value": 0.9,
+    "label": "Reef forager: finds coral shards 10% sooner."
+   },
+   "damage": 3
+  },
+  {
+   "id": "fish_bignose_unicornfish",
+   "name": "Bignose Unicornfish",
+   "blurb": "Blue-grey body, prominent forehead bump and yellow tail accents.",
+   "price": 480,
+   "temper": "calm",
+   "color": "#749ca5",
+   "fin": "#c5bf68",
+   "stripe": "#405f80",
+   "size": 47,
+   "finds": "sea_fan",
+   "specialty": {
+    "kind": "find",
+    "value": 0.85,
+    "label": "Sea garden scout: finds sea fans 15% sooner."
+   },
+   "damage": 2
+  },
+  {
+   "id": "fish_largetooth_sawfish",
+   "name": "Largetooth Sawfish",
+   "blurb": "Wide sand-grey body, long toothed rostrum and swept fins.",
+   "price": 1200,
+   "temper": "bold",
+   "color": "#9b9d87",
+   "fin": "#798475",
+   "stripe": "#e5dfc1",
+   "size": 75,
+   "traits": {
+    "hit": 4,
+    "everyMs": 1800
+   },
+   "specialty": {
+    "kind": "reach",
+    "value": 1.15,
+    "label": "Long reach: detects reef threats 15% farther away."
+   },
+   "damage": 4
+  },
+  {
+   "id": "fish_painted_moray",
+   "name": "Painted Moray Eel",
+   "blurb": "Dark mottled eel with cream flecks and a slender curved body.",
+   "price": 820,
+   "temper": "bold",
+   "color": "#54645b",
+   "fin": "#889777",
+   "stripe": "#e2d3b5",
+   "size": 59,
+   "traits": {
+    "hit": 3,
+    "everyMs": 1650
+   },
+   "specialty": {
+    "kind": "reach",
+    "value": 1.1,
+    "label": "Crevice scout: detects reef threats 10% farther away."
+   },
+   "damage": 3
+  },
+  {
+   "id": "fish_suttons_flyingfish",
+   "name": "Sutton's Flyingfish",
+   "blurb": "Silver-blue fish with expansive winglike pectoral fins.",
+   "price": 620,
+   "temper": "calm",
+   "color": "#6ba2bd",
+   "fin": "#7c85b0",
+   "stripe": "#e1edf1",
+   "size": 51,
+   "finds": "sea_silk",
+   "specialty": {
+    "kind": "follow",
+    "value": 1.15,
+    "label": "Gliding companion: follows 15% faster."
+   },
+   "damage": 1
+  },
+  {
+   "id": "fish_rissos_dolphin",
+   "name": "Risso's Dolphin",
+   "blurb": "Silver-grey blunt-headed dolphin with pale scar-like streaks.",
+   "price": 1250,
+   "temper": "calm",
+   "color": "#8296a3",
+   "fin": "#596b80",
+   "stripe": "#e2e4e4",
+   "size": 73,
+   "finds": "pearl",
+   "specialty": {
+    "kind": "find",
+    "value": 0.9,
+    "label": "Pearl guide: finds pearls 10% sooner."
+   },
+   "damage": 3
+  }
+ ],
+ "seaHomes": [
+  {
+   "id": "sea:sz_rift",
+   "name": "The Rift",
+   "x": 315,
+   "y": 559
+  },
+  {
+   "id": "sea:sz_trench",
+   "name": "The Eastern Trench",
+   "x": 361,
+   "y": 606
+  },
+  {
+   "id": "sea:sz_lagoon",
+   "name": "Twelve Isles Lagoon",
+   "x": 422,
+   "y": 605
+  },
+  {
+   "id": "sea:sz_outer_reef",
+   "name": "The Outer Reef",
+   "x": 424,
+   "y": 577
+  },
+  {
+   "id": "sea:sz_delta",
+   "name": "The Lotus Delta Waters",
+   "x": 539,
+   "y": 587
+  },
+  {
+   "id": "sea:sz_tidegate",
+   "name": "The Tidegate Strait",
+   "x": 642,
+   "y": 588
+  },
+  {
+   "id": "sea:sz_coral_approach",
+   "name": "The Thalassor Approach",
+   "x": 676,
+   "y": 596
+  },
+  {
+   "id": "sea:sz_spice_coast",
+   "name": "The Spice Coast Waters",
+   "x": 768,
+   "y": 577
+  },
+  {
+   "id": "sea:sz_shademere_gulf",
+   "name": "The Shademere Gulf",
+   "x": 809,
+   "y": 475
+  },
+  {
+   "id": "sea:sz_strait",
+   "name": "Yuhold Strait",
+   "x": 269,
+   "y": 600
+  },
+  {
+   "id": "sea:sz_reef",
+   "name": "Maravel Reef",
+   "x": 289,
+   "y": 604
+  },
+  {
+   "id": "sea:sz_uncharted",
+   "name": "Uncharted waters",
+   "x": 644,
+   "y": 43
+  },
+  {
+   "id": "sea:sz_jade_reef",
+   "name": "The Jade Reef",
+   "x": 519,
+   "y": 170
+  },
+  {
+   "id": "sea:sz_jade_deep",
+   "name": "The Third Sea",
+   "x": 387,
+   "y": 156
+  },
+  {
+   "id": "sea:sz_jade_north",
+   "name": "The Pale Shoals",
+   "x": 519,
+   "y": 46
+  },
+  {
+   "id": "sea:sz_jade_east",
+   "name": "The Lantern Shallows",
+   "x": 644,
+   "y": 177
+  },
+  {
+   "id": "sea:sz_jade_south",
+   "name": "The Whisper Deeps",
+   "x": 519,
+   "y": 279
   }
  ]
 }

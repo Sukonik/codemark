@@ -1,3 +1,4 @@
+import { drawAquatic } from './fish-art.js';
 import { ESTATE_LOOKS } from './estates.js';
 // All art is drawn in code for now, so the prototype needs no asset files.
 // Swap any of these for real sprites later by loading an image under the same key.
@@ -19,14 +20,11 @@ export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's':
 export const SOLID = new Set(['κ', '^', '~', 'T', 'R', 'Q', 'H', 'J', 'V', 'A', 'Y', 'G', 'K', 'b']);   // v0.18.5: apple, pear, grape and kiwi plants are solid too
 
 // v0.33.1 reef fish companions: one small paper-cut fish per entry in data/pets.json "fishes" (color, fin, stripe)
-export function makeFishPets(scene, list) {
-  for (const f of list || []) canvas(scene, 'fishpet_' + f.id, 64, 44, ctx => {
-    ctx.lineJoin = 'round'; ellipse(ctx, 22, 24, 16, 8, f.fin);
-    ctx.fillStyle = f.fin; ctx.beginPath(); ctx.moveTo(40, 22); ctx.lineTo(60, 10); ctx.lineTo(56, 22); ctx.lineTo(60, 34); ctx.closePath(); ctx.fill();
-    ellipse(ctx, 32, 22, 22, 13, f.color); ellipse(ctx, 34, 28, 15, 5, 'rgba(255,255,255,.35)');
-    ctx.fillStyle = f.stripe; for (const x of [22, 32, 42]) ctx.fillRect(x, 12, 4, 20);
-    circle(ctx, 18, 20, 3.2, '#fff'); circle(ctx, 17.5, 20, 1.6, '#1a1a22');
-  });
+export function makeFishPets(scene,list) {
+ for (const f of list||[]) {
+   for(let phase=0;phase<3;phase++)canvas(scene,'fishpet_'+f.id+(phase?'_'+phase:''),120,80,ctx=>drawAquatic(ctx,f,phase,false));
+   if(f.id==='fish_pufferfish')canvas(scene,'fishpet_'+f.id+'_puff',120,80,ctx=>drawAquatic(ctx,f,0,true));
+ }
 }
 export function makeTileset(scene) {
   const T = 32;

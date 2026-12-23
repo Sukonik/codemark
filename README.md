@@ -9,6 +9,7 @@
   <a href="docs/RELEASES.md">Release notes</a> ·
   <a href="#kingdoms">Kingdoms</a> ·
   <a href="#guides">Guides</a> ·
+  <a href="#planned-artwork-updates-sprite-studio-v10">Planned Artwork</a> ·
   <a href="#roadmap">Roadmap</a> ·
   <a href="#readme-archive"><b>README Archive</b></a>
 </p>
@@ -27,7 +28,7 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Shared dungeon summoning engine for future Sovereign Beasts. Screenshots show an isolated QA fixture; existing bosses remain unchanged.
+Shared dungeon summoning engine for future Sovereign Beasts, refreshed on top of the companion and combat patches through v0.40.4.6. Existing bosses remain unchanged.
 
 - Data-driven HP phases, locked ground tells and encounter-owned waves.
 - Strict summon cap, finite lifespan, safe spawn locations and clean exit.
@@ -39,6 +40,19 @@ Shared dungeon summoning engine for future Sovereign Beasts. Screenshots show an
 | ![Gameplay](docs/screenshots/v0.40.5/summon-warning-desktop.jpg) | <img src="docs/screenshots/v0.40.5/summon-warning-phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
+
+## Planned Artwork Updates: Sprite Studio V10
+
+[Sprite Studio V9](https://sukonik.github.io/codemark/sprite-studio/versions/v9/) · [V10 design roadmap](docs/plans/sprite-studio-v10-sovereign-foundry.md) · [Sovereign artwork registry](docs/design/sovereign-beasts/README.md)
+
+| Royal Papercraft V10 | Royal Anime V10 | Royal Beast V10 |
+|---|---|---|
+| <img src="docs/design/sovereign-beasts/ark_papercraft.webp" alt="Arka Morven, Royal Papercraft" width="220"> | <img src="docs/design/sovereign-beasts/ark_royal_anime.webp" alt="Arka Morven, Royal Anime" width="220"> | <img src="docs/design/sovereign-beasts/arkamor.webp" alt="Arkamor, the Mountain Sovereign" width="320"> |
+| <img src="docs/design/sovereign-beasts/rav_papercraft.webp" alt="Ravan Toshin, Royal Papercraft" width="220"> | <img src="docs/design/sovereign-beasts/rav_royal_anime.webp" alt="Ravan Toshin, Royal Anime" width="220"> | <img src="docs/design/sovereign-beasts/ravash.webp" alt="Ravash, the Golden Fang" width="320"> |
+| <img src="docs/design/sovereign-beasts/skar_papercraft.webp" alt="Skara Nyth, Royal Papercraft" width="220"> | <img src="docs/design/sovereign-beasts/skar_royal_anime.webp" alt="Skara Nyth, Royal Anime" width="220"> | <img src="docs/design/sovereign-beasts/skarvok.webp" alt="Skarvok, the Hollow King" width="320"> |
+| Humanoid world sprites, NPCs and followers | Character profiles, dialogue and MarkBook | Wildlife, mobs, monsters and bosses |
+
+Arkamor and Arka Morven establish the three master artwork standards for V10. Ravash and Ravan Toshin (Rav) are the second approved set: full tiger Beastfolk, compact Papercraft follower, taller Royal Anime reference, and armored quadrupedal Beast. Skarvok and Skara Nyth (Skar) are the third approved set: a cursed human rogue whose Beast form is an armored rat. The Hidden Seven each receive three artwork bases; the Sovereign Five receive one Beast base each. The original transparent WebP masters are preserved unaltered. These are planned artwork updates, not yet deployed gameplay assets.
 
 ## A look around
 

@@ -6,7 +6,7 @@ Newest first. Every release stays playable at its own link.
 
 ## v0.40.5 · Sovereign Beasts I: The Summoning Foundation
 
-Shared dungeon summoning engine for future Sovereign Beasts. Screenshots show an isolated QA fixture; existing bosses remain unchanged.
+Shared dungeon summoning engine for future Sovereign Beasts, refreshed on top of the companion and combat patches through v0.40.4.6. Existing bosses remain unchanged.
 
 - Data-driven HP phases, locked ground tells and encounter-owned waves.
 - Strict summon cap, finite lifespan, safe spawn locations and clean exit.
@@ -16,6 +16,84 @@ Shared dungeon summoning engine for future Sovereign Beasts. Screenshots show an
 [Desktop](https://sukonik.github.io/codemark/versions/v0.40.5/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.5/m/)
 
 ![Gameplay](screenshots/v0.40.5/summon-warning-desktop.jpg)
+
+## v0.40.4.6 · Jewels of the Sea
+
+Twenty-five distinctive aquatic companions, including sharks, eels and a dolphin.
+
+- Eight original aquatic companions redesigned; seventeen new species
+- Distinct papercraft sprites and bounded specialties
+- Sea travel, sea gifts and estate aquariums
+- Eight-companion cap and existing ownership preserved
+- All 25 companions have 1–4 base damage; calm companions defend only in nearby fights and still find treasure.
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4.6/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4.6/m/)
+
+![Gameplay](screenshots/v0.40.4.6/fish_bignose_unicornfish-desktop.jpg)
+
+## v0.40.4.5 · Canine Court
+
+Fourteen distinctive papercraft dog breeds with subtle unique specialties.
+
+- Twenty-three dog breeds in dog shops
+- Actual dog sprites in shop and companion menus
+- Seven new NPC-owned adoptable dogs across kingdoms 1–7
+- Eight-dog cap and existing abilities preserved
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4.5/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4.5/m/)
+
+![Gameplay](screenshots/v0.40.4.5/airedale_terrier-desktop.jpg)
+
+## v0.40.4.4 · Wings of the Kingdoms
+
+Repair White-tailed Eagle art and introduce five distinctive new animated eagles.
+
+- Thirteen eagle species in both bird shops
+- Larger cropped shop previews and actual gameplay artwork
+- Five new NPC-owned adoptable eagles
+- Eight-eagle cap and existing abilities preserved
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4.4/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4.4/m/)
+
+![Gameplay](screenshots/v0.40.4.4/harpy-desktop.jpg)
+
+## v0.40.4.3 · Companion Trails
+
+Meet more dogs and eagles across CodeMark and ask their existing NPC caretakers directly about adoption.
+
+- 18 additional named animals, 28 regional companions in total
+- Ask owners directly, with trust and capacity checks
+- Ordinary NPC conversations and quests remain available
+- Existing artwork and all eight eagle breeds
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4.3/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4.3/m/)
+
+![Gameplay](screenshots/v0.40.4.3/dog-adopt-desktop.jpg)
+
+## v0.40.4.2 · Companions: Homes and Bonds
+
+Expand animal ownership, gift companions to followers and adopt named animals across the world.
+
+- Eight pets per kind and ten horses
+- Release, gift and reclaim named companions
+- Actual animal artwork in shops
+- Ten regional NPC-owned adoptable animals
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4.2/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4.2/m/)
+
+![Gameplay](screenshots/v0.40.4.2/cats-desktop.jpg)
+
+## v0.40.4.1 · Clean Combat
+
+Clear enemy artwork and bounded defensive adaptations.
+
+- No persistent enemy markings
+- Only one defensive adaptation
+- Temporary ground warnings remain
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.4.1/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.4.1/m/)
+
+![Gameplay](screenshots/v0.40.4.1/desktop.jpg)
 
 ## v0.40.4 · Legendary Adversaries
 

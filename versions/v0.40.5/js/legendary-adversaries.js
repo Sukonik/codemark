@@ -23,26 +23,20 @@ export function clearLegendMark(scene){if(scene.legendMark?.scene)scene.legendMa
 export function updateLegends(scene,time,enabled,player){
  const a=scene.legendCast,valid=m=>scene.slimes.includes(m)&&m.hp>0&&!m.turnedUntil&&!m.leaving&&!m.hidden;
  if(a&&(!enabled||!valid(a.owner)))clearLegend(scene);
- if(!enabled){clearLegendMark(scene);return;}
- let best=null,d=360;for(const m of scene.slimes)if(m.legend&&valid(m)){const n=Math.hypot(m.x-player.x,m.y-player.y);if(n<d){best=m;d=n;}}
- if(!best){clearLegendMark(scene);return;}
- const g=scene.legendMark||=(scene.add.graphics());g.clear().setDepth(best.y-2);
- // Three notches of gold/sage/violet physical ground geometry, no name tag.
- const r=25;g.lineStyle(2,best.legend.color,.92);
- for(let i=0;i<best.legend.mark+2;i++){const t=i*2*Math.PI/(best.legend.mark+2),x=best.x+Math.cos(t)*r,y=best.y+Math.sin(t)*r*.58;g.lineBetween(x-5,y,x,y-4);g.lineBetween(x,y-4,x+5,y);}
+ clearLegendMark(scene);
 }
 function draw(g,q,color,progress,quiet,impact=false){
- g.clear();g.lineStyle(impact?3:2,color,.95);g.fillStyle(color,impact?.24:.10);
- if(q.shape==='lane'){const dx=q.ex-q.x,dy=q.ey-q.y,l=Math.hypot(dx,dy)||1,nx=-dy/l*q.w,ny=dx/l*q.w;const points=[{x:q.x+nx,y:q.y+ny},{x:q.ex+nx,y:q.ey+ny},{x:q.ex-nx,y:q.ey-ny},{x:q.x-nx,y:q.y-ny}];g.fillPoints(points,true);g.strokePoints(points,true);g.lineBetween(q.x,q.y,q.ex,q.ey);}
- else {g.fillCircle(q.x,q.y,q.r);g.strokeCircle(q.x,q.y,q.r);g.lineStyle(1,color,.8).strokeCircle(q.x,q.y,q.r*(quiet?.65:Math.max(.15,progress)));}
+ g.clear();g.fillStyle(color,impact?.22:.12+progress*.07);
+ if(q.shape==='lane'){const dx=q.ex-q.x,dy=q.ey-q.y,l=Math.hypot(dx,dy)||1,nx=-dy/l*q.w,ny=dx/l*q.w;g.fillPoints([{x:q.x+nx,y:q.y+ny},{x:q.ex+nx,y:q.ey+ny},{x:q.ex-nx,y:q.ey-ny},{x:q.x-nx,y:q.y-ny}],true);}
+ else g.fillCircle(q.x,q.y,q.r);
 }
 export function legendTick(scene,m,time,player,eligible,quiet=false){
  const a=scene.legendCast,p=m.legend;
  if(a?.owner===m){
   if(!eligible||Math.hypot(player.x-m.x,player.y-m.y)>260){clearLegend(scene);return false;}
-  if(a.phase==='recover'){if(time<a.end)return true;clearLegend(scene);scene.legendNext=time+1000;return false;}
+  if(a.phase==='recover'){a.gfx.clear();if(time<a.end)return true;clearLegend(scene);scene.legendNext=time+1000;return false;}
   if(a.phase==='gap'){
-   if(time<a.end)return true;
+   if(time<a.end){a.gfx.clear();return true;}
    a.phase='warn';a.index=1;a.start=time;a.end=time+850;a.q=stageGeometry(p,1,m,player);
   }
   draw(a.gfx,a.q,p.color,Math.min(1,(time-a.start)/850),quiet);

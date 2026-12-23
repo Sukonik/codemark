@@ -1,9 +1,9 @@
-name: Prepare v0.40.5 release
+name: Sovereign summoning desktop and phone QA
 on:
   push:
     branches: [ari/v0405-sovereign-foundation]
 permissions:
-  contents: write
+  contents: read
 jobs:
   package:
     runs-on: ubuntu-latest
@@ -19,13 +19,6 @@ jobs:
       - run: |
           python3 -m http.server 8765 >/tmp/codemark-http.log 2>&1 &
           node tools/capture_sovereign_summons.mjs
-      - run: |
-          python3 tools/prepare_combat_release.py v0.40.5 'Sovereign Beasts I: The Summoning Foundation' 'Shared dungeon summoning engine for future Sovereign Beasts. Screenshots show an isolated QA fixture; existing bosses remain unchanged.' 'Data-driven HP phases, locked ground tells and encounter-owned waves.' 'Strict summon cap, finite lifespan, safe spawn locations and clean exit.' 'No summon loot, kill credit or direct attack XP; boss rewards stay separate.' 'Existing Urulok fight and all live dungeons unchanged. New Beast art and encounters follow.'
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add js/version.js versions/v0.40.5 versions/versions.json docs/screenshots/v0.40.5 README.md docs/RELEASES.md
-          git commit -m 'Freeze v0.40.5 release and QA screenshots'
-          git push origin HEAD:ari/v0405-sovereign-foundation
       - uses: actions/upload-artifact@v4
         if: always()
         with:
