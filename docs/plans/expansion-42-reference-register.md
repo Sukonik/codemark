@@ -14,9 +14,9 @@ Recovered from the owner's December 22 reference discussion and existing Markmel
 | 8 | Margaret Odius | Pending | — |
 | 9 | Laura Hardry | Pending | — |
 | 10 | Juzel Rossini | Pending | — |
-| 11 | Emma Wolfclan | Pending | Adult daughter, 19–24, Lyceria; Wulff naming pending |
-| 12 | Luna Wolfclan | Pending | Adult daughter, 19–24, Lyceria; Wulff naming pending |
-| 13 | Clara Wolfclan | Pending | Matriarch, 45, Aldermark; Wulff naming pending |
+| 11 | Emma Wolfclan | Pending | Adult daughter, 19–24, Lyceria; Wolfclan/Wulff provisional surname accepted |
+| 12 | Luna Wolfclan | Pending | Adult daughter, 19–24, Lyceria; Wolfclan/Wulff provisional surname accepted |
+| 13 | Clara Wolfclan | Pending | Matriarch, 45, Aldermark; Wolfclan/Wulff provisional surname accepted |
 | 14 | Edokia Colorha | Pending | — |
 | 15 | Coleen Messala | Pending | — |
 | 16 | Tsunade Senju | Tsu Yakushi | Approved art reference |
@@ -47,4 +47,4 @@ Recovered from the owner's December 22 reference discussion and existing Markmel
 | 41 | Marika | Pending | — |
 | 42 | Original slot | Al Magnus | — |
 
-See [werewolf design](../design/regal-v11/werewolves/README.md) and [Markmel plan](kingdom-10-markmel-crowns.md). The user referenced Wulff; specific original first names and exact surname mapping remain pending. The male visual baseline is not an additional confirmed character slot.
+See [werewolf design](../design/regal-v11/werewolves/README.md) and [Markmel plan](kingdom-10-markmel-crowns.md). The owner explicitly accepts Wolfclan and Wulff as interchangeable provisional clan surnames. Original given names and final ID mapping remain pending; do not create duplicate characters for the aliases. The male visual baseline is not an additional confirmed character slot.
