@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.40.6",
+   "name": "The Royal Wardrobe",
+   "date": "2026-12-23",
+   "commit": "8dbc924",
+   "summary": "Personalize your followers with clothing colors, retaining their existing outfits, appearance, combat equipment and relationship progress.",
+   "highlights": [
+    "Wardrobe button for all 90 existing named followers after meeting them; rescued followers with humanoid recipes are covered as well.",
+    "Jade, Lilac and Yuzu presets, a custom color picker and an Original reset for standard outfits.",
+    "Annastasia retains her three authored gowns and a riding robe through Wardrobe.",
+    "Individual colors survive saves and old saves retain original appearances."
+   ],
+   "screenshots": [
+    "follower-wardrobe-desktop.png",
+    "follower-wardrobe-phone.png"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.40.5",
    "name": "Sovereign Beasts I: The Summoning Foundation",
    "date": "2026-12-22",

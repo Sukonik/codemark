@@ -8,6 +8,7 @@ globalThis.localStorage={setItem(){},getItem(){return null;}};
 G.setState(G.newState('T','H',{shape:'heater',division:'plain',c1:'#2453a6',c2:'#d9a933',charge:'hammer',marks:[]}));
 const S=G.S;
 assert.ok(G.followerWardrobeAvailable('tova'));
+for (const def of G.FD().followers) if(def.id!=='annastasia') assert.ok(G.followerWardrobeAvailable(def.id), def.id+' wardrobe coverage');
 assert.equal(G.followerWardrobeAvailable('annastasia'),false);
 assert.equal(G.setFollowerWardrobe('tova','jade'),false,'meet first');
 G.meet('tova'); G.meet('orrin');

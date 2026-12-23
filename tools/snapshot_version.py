@@ -23,14 +23,13 @@ import argparse, datetime, json, pathlib, re, shutil, subprocess, sys, tarfile, 
 from lean_archive import optimize_new_snapshot
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-GAME_PATHS = ["index.html", "m", "css", "js", "data", "lib", "sprite-studio", "art"]
+GAME_PATHS = ["index.html", "m", "css", "js", "data", "lib", "sprite-studio", "art", "docs/design/royal-collection", "docs/design/sovereign-beasts"]
 
 def sh(*a):
     return subprocess.run(a, cwd=ROOT, check=True, capture_output=True).stdout
 
 def copy_from_ref(ref, dest):
-    have = set(sh("git", "ls-tree", "--name-only", ref).decode().split())
-    paths = [p for p in GAME_PATHS if p in have]
+    paths = [p for p in GAME_PATHS if subprocess.run(["git", "cat-file", "-e", f"{ref}:{p}"], cwd=ROOT, capture_output=True).returncode == 0]
     tar = sh("git", "archive", "--format=tar", ref, *paths)
     with tarfile.open(fileobj=io.BytesIO(tar)) as t:
         t.extractall(dest, filter="data")
@@ -38,7 +37,9 @@ def copy_from_ref(ref, dest):
 def copy_from_tree(dest):
     for p in GAME_PATHS:
         src = ROOT / p
-        if src.is_dir(): shutil.copytree(src, dest / p)
+        if src.is_dir():
+            (dest / p).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(src, dest / p)
         elif src.exists(): shutil.copy2(src, dest / p)
 
 def badge(version):

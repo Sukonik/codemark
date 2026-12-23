@@ -24,26 +24,28 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.5 · Sovereign Beasts I: The Summoning Foundation<!--/latest-->
+<!--latest-->v0.40.6 · The Royal Wardrobe<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Shared dungeon summoning engine for future Sovereign Beasts, refreshed on top of the companion and combat patches through v0.40.4.6. Existing bosses remain unchanged.
+Personalize your followers with clothing colors, retaining their existing outfits, appearance, combat equipment and relationship progress.
 
-- Data-driven HP phases, locked ground tells and encounter-owned waves.
-- Strict summon cap, finite lifespan, safe spawn locations and clean exit.
-- No summon loot, kill credit or direct attack XP; boss rewards stay separate.
-- Existing Urulok fight and all live dungeons unchanged. New Beast art and encounters follow.
+- Wardrobe button for all 90 existing named followers after meeting them; rescued followers with humanoid recipes are covered as well.
+- Jade, Lilac and Yuzu presets, a custom color picker and an Original reset for standard outfits.
+- Annastasia retains her three authored gowns and a riding robe through Wardrobe.
+- Individual colors survive saves and old saves retain original appearances.
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.5/summon-warning-desktop.jpg) | <img src="docs/screenshots/v0.40.5/summon-warning-phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Wardrobe QA](docs/screenshots/v0.40.6/follower-wardrobe-desktop.png) | <img src="docs/screenshots/v0.40.6/follower-wardrobe-phone.png" alt="Phone wardrobe QA" width="200"> |
+
+Screenshots from the tested wardrobe foundation (PR #380); the release labels the control Wardrobe.
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 
 ## Planned Artwork Updates: Sprite Studio V10
 
-[Sprite Studio V9](https://sukonik.github.io/codemark/sprite-studio/versions/v9/) · [V10 design roadmap](docs/plans/sprite-studio-v10-sovereign-foundry.md) · [Sovereign artwork registry](docs/design/sovereign-beasts/README.md) · [Markmel planning](docs/plans/kingdom-10-markmel-crowns.md)
+[Sprite Studio V9](https://sukonik.github.io/codemark/sprite-studio/versions/v9/) · [Sprite Studio V10 preview](https://sukonik.github.io/codemark/sprite-studio/versions/v10/) · [V10 design roadmap](docs/plans/sprite-studio-v10-sovereign-foundry.md) · [Sovereign artwork registry](docs/design/sovereign-beasts/README.md) · [Markmel planning](docs/plans/kingdom-10-markmel-crowns.md)
 
 | Royal Papercraft V10 | Royal Anime V10 | Royal Beast V10 |
 |---|---|---|
