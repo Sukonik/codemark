@@ -112,8 +112,8 @@ The Great Drift (see [lore](../lore/the-great-drift.md)) establishes the distinc
 | Archetype | Female visual reference | Male visual reference | Next action |
 | --- | --- | --- | --- |
 | Human | Tsu, Ark approved proportion reference | Skar approved proportion reference | Strong visual baseline; create modular body kit and diverse faces/builds, ensure updated Ark/Skar source assets registered |
-| Dark Elf | Peri (approved) | Needed | establish male counterpart |
-| Wood Elf | Tauri (approved) | Needed | establish male counterpart |
+| Dark Elf | Peri and independent pair (approved) | Independent pair (approved) | modular kit pending |
+| Wood Elf | Tauri and independent pair (approved) | Independent pair (approved) | modular kit pending |
 | High Elf | Elin (approved) | Needed | establish male counterpart |
 | Tigerfolk (Beastkin) | Needed | Rav (approved) | establish female tiger anatomy |
 | Dwarf | Hildra Deepstone (approved) | Bolverk Stonefist (approved) | naturally short, sturdy adult anatomy, not compressed human; modular kits pending |
@@ -152,3 +152,6 @@ Owner-approved addition: Werewolf followers have a unique manual Transform butto
 
 
 The owner approved the [dark elf independent female/male kin pair](../design/regal-v11/elves/README.md) on December 23, 2026. Before the human age studies, proceed with independent wood elf and high elf pairs; preserve the distinctive named princess identities and approved personal wardrobes. No modular implementation or new NPC identities are inferred.
+
+
+The owner approved the independent [Wood Elf female/male pair](../design/regal-v11/elves/README.md) on December 23, 2026. Tauri's unique ranger and Woodland Robe identities remain unchanged. High Elf pair is next: signature blonde hair, rugged male and regal elegant female sample styling; preserve Elin's independent wardrobe and identity.
