@@ -50,9 +50,10 @@ Every release stays playable at its own link and keeps its own save, so no versi
 |---|---|---|
 | <img src="docs/design/sovereign-beasts/ark_papercraft.webp" alt="Arka Morven, Royal Papercraft" width="220"> | <img src="docs/design/sovereign-beasts/ark_royal_anime.webp" alt="Arka Morven, Royal Anime" width="220"> | <img src="docs/design/sovereign-beasts/arkamor.webp" alt="Arkamor, the Mountain Sovereign" width="320"> |
 | <img src="docs/design/sovereign-beasts/rav_papercraft.webp" alt="Ravan Toshin, Royal Papercraft" width="220"> | <img src="docs/design/sovereign-beasts/rav_royal_anime.webp" alt="Ravan Toshin, Royal Anime" width="220"> | <img src="docs/design/sovereign-beasts/ravash.webp" alt="Ravash, the Golden Fang" width="320"> |
+| <img src="docs/design/sovereign-beasts/skar_papercraft.webp" alt="Skara Nyth, Royal Papercraft" width="220"> | <img src="docs/design/sovereign-beasts/skar_royal_anime.webp" alt="Skara Nyth, Royal Anime" width="220"> | <img src="docs/design/sovereign-beasts/skarvok.webp" alt="Skarvok, the Hollow King" width="320"> |
 | Humanoid world sprites, NPCs and followers | Character profiles, dialogue and MarkBook | Wildlife, mobs, monsters and bosses |
 
-Arkamor and Arka Morven establish the three master artwork standards for V10. Ravash and Ravan Toshin (Rav) are the second approved set: full tiger Beastfolk, compact Papercraft follower, taller Royal Anime reference, and armored quadrupedal Beast. The Hidden Seven each receive three artwork bases; the Sovereign Five receive one Beast base each. The original transparent WebP masters are preserved unaltered. These are planned artwork updates, not yet deployed gameplay assets.
+Arkamor and Arka Morven establish the three master artwork standards for V10. Ravash and Ravan Toshin (Rav) are the second approved set: full tiger Beastfolk, compact Papercraft follower, taller Royal Anime reference, and armored quadrupedal Beast. Skarvok and Skara Nyth (Skar) are the third approved set: a cursed human rogue whose Beast form is an armored rat. The Hidden Seven each receive three artwork bases; the Sovereign Five receive one Beast base each. The original transparent WebP masters are preserved unaltered. These are planned artwork updates, not yet deployed gameplay assets.
 
 ## A look around
 
