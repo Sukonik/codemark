@@ -13,7 +13,9 @@ Raccoonfolk is the sole spelling; Foxfolk and Minkfolk are related forest-dwelli
 ## Catfolk and Dogfolk
 
 - [Catfolk approved pair](catfolk-approved-pair.webp): approved December 23, 2026. Human faces and bodies, upright feline ears and slender feline tails. Preserve additional headroom in future individual masters.
-- [Dogfolk approved direction](dogfolk-approved-direction.webp) (Canine Beastfolk): Akita-eared baseline approved December 23, 2026, with refinement requested. Required Akita anatomy: compact, upright, broad triangular canine ears, gently rounded tips, natural roots integrated into head/hair; no droop. Dense upward-curled Akita tail rooted naturally at sacrum. Refined sample male: tan/red-brown hair and fur; female: silver-grey/black hair and fur; both slightly fairer complexions. These palettes are sample character choices, not race-wide restrictions. Predominantly human anatomy; Werewolves/Wolfclan remain distinct. Refined artwork pending final review.
+- [Dogfolk final approved pair](dogfolk-approved-pair.webp) (Canine Beastfolk): Refined Akita-eared baseline approved December 23, 2026. [Earlier direction retained for reference](dogfolk-approved-direction.webp). Required Akita anatomy: compact, upright, broad triangular canine ears, gently rounded tips, natural roots integrated into head/hair; no droop. Dense upward-curled Akita tail rooted naturally at sacrum. Refined sample male: tan/red-brown hair and fur; female: silver-grey/black hair and fur; both slightly fairer complexions. These palettes are sample character choices, not race-wide restrictions. Predominantly human anatomy; Werewolves/Wolfclan remain distinct. Final refined artwork is locked; the earlier direction is superseded.
+
+The next Avianfolk (Avian Beastkin) baseline is a separate full-animal-head, feathered race. Concept artwork pending approval; no gameplay or flight mechanic is canonized by the art.
 
 ## V11 player creator and NPC production contract
 
