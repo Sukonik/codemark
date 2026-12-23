@@ -4,6 +4,21 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.6 · The Royal Wardrobe
+
+Personalize your followers with clothing colors, retaining their existing outfits, appearance, combat equipment and relationship progress.
+
+- Wardrobe button for all 90 existing named followers after meeting them; rescued followers with humanoid recipes are covered as well.
+- Jade, Lilac and Yuzu presets, a custom color picker and an Original reset for standard outfits.
+- Annastasia retains her three authored gowns and a riding robe through Wardrobe.
+- Individual colors survive saves and old saves retain original appearances.
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.6/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.6/m/)
+
+![Wardrobe QA](screenshots/v0.40.6/follower-wardrobe-desktop.png)
+
+Foundation QA screenshot; final control is labeled Wardrobe.
+
 ## v0.40.5 · Sovereign Beasts I: The Summoning Foundation
 
 Shared dungeon summoning engine for future Sovereign Beasts, refreshed on top of the companion and combat patches through v0.40.4.6. Existing bosses remain unchanged.
