@@ -5,8 +5,8 @@ Game identity: `tauri_silverbough`. Wood elf princess, archer and scout from the
 ## Wardrobe references
 | Outfit | File | Status | SHA-256 |
 | --- | --- | --- | --- |
-| Silverbough Ranger Attire | [ranger.webp](ranger.webp) | Owner-approved default, 2026-12-23 | `45147d4ee98a5bcc7539017ae3e7b656ecbdb4c3d011c2ff098c0c6dcc3486b8` |
-| Woodland Robe | [woodland-robe.webp](woodland-robe.webp) | Owner-approved alternate, 2026-12-23 | `33e36cce8aa652144ec0b0c89e199e0b32c8cba91139520dea41513281980c18` |
+| Outfit 1: Silverbough Ranger Attire | [ranger.webp](ranger.webp) | Owner-approved default, 2026-12-23 | `45147d4ee98a5bcc7539017ae3e7b656ecbdb4c3d011c2ff098c0c6dcc3486b8` |
+| Outfit 2: Woodland Robe | [woodland-robe.webp](woodland-robe.webp) | Owner-approved alternate, 2026-12-23 | `33e36cce8aa652144ec0b0c89e199e0b32c8cba91139520dea41513281980c18` |
 
 Both assets are 1024 × 1536 WebP with alpha. The robe changes the outfit and expression, not the character identity. It is unarmored, without bow or quiver, with a green wrap robe, sage sash, silver birch motifs and simple brown footwear. It is intended as a relaxed wardrobe choice, not a gameplay equipment change.
 
