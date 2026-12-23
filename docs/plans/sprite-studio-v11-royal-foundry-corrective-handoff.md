@@ -149,3 +149,6 @@ The owner approved the Catfolk, refined Akita Dogfolk and Avianfolk image pairs.
 
 
 Owner-approved addition: Werewolf followers have a unique manual Transform button, analogous to but independent of Lumen’s established human/form control. It switches the same follower between human and grounded, walking quadrupedal white wolf. See [approved artwork and proposed implementation requirements](../design/regal-v11/werewolves/README.md). This is an accepted feature requirement, not a deployed implementation.
+
+
+The owner approved the [dark elf independent female/male kin pair](../design/regal-v11/elves/README.md) on December 23, 2026. Before the human age studies, proceed with independent wood elf and high elf pairs; preserve the distinctive named princess identities and approved personal wardrobes. No modular implementation or new NPC identities are inferred.
