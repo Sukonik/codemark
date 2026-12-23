@@ -1,0 +1,26 @@
+name: Sovereign summoning desktop and phone QA
+on:
+  push:
+    branches: [ari/v0405-sovereign-foundation]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/test_sovereign_summons.mjs && node tools/test_follower_tactics.mjs && node tools/test_legendary_adversaries.mjs
+      - run: |
+          python3 -m http.server 8765 >/tmp/codemark-http.log 2>&1 &
+          node tools/capture_sovereign_summons.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v0.40.5-screenshots
+          path: docs/screenshots/v0.40.5/

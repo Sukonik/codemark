@@ -4,6 +4,19 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.5 · Sovereign Beasts I: The Summoning Foundation
+
+Shared dungeon summoning engine for future Sovereign Beasts, refreshed on top of the companion and combat patches through v0.40.4.6. Existing bosses remain unchanged.
+
+- Data-driven HP phases, locked ground tells and encounter-owned waves.
+- Strict summon cap, finite lifespan, safe spawn locations and clean exit.
+- No summon loot, kill credit or direct attack XP; boss rewards stay separate.
+- Existing Urulok fight and all live dungeons unchanged. New Beast art and encounters follow.
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.5/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.5/m/)
+
+![Gameplay](screenshots/v0.40.5/summon-warning-desktop.jpg)
+
 ## v0.40.4.6 · Jewels of the Sea
 
 Twenty-five distinctive aquatic companions, including sharks, eels and a dolphin.
