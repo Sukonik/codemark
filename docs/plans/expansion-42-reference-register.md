@@ -30,7 +30,7 @@ Recovered from the owner's December 22 reference discussion and existing Markmel
 | 24 | Ino Yamanaka | Pending | — |
 | 25 | Tenten | Pending | — |
 | 26 | Temari Nara | Pending | — |
-| 27 | Raphtalia | Talia Coontree | Traveling warrior |
+| 27 | Raphtalia | Talia Coontree | 24, Raccoonfolk, independent traveling swordswoman; first Woodland Wanderer art approved |
 | 28 | Rishia Ivyred | Rachel Greenstone | Strategist |
 | 29 | Ren Amaki | Reno Cutman | Sword champion |
 | 30 | Itsuki Kawasumi | Ivan Arowknee | Bow champion |
