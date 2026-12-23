@@ -61,3 +61,7 @@ The milestones EG-01 to EG-10 are not version numbers. A suggested mapping, to b
 | L4 | Sunvar: Martial Legends, tournament, staff and aerial travel | [#347](https://github.com/Sukonik/codemark/issues/347) |
 
 Each Legacy is independently earned by its own boss victory; retain entitlement and saved progress if optional AddOn disabled. Preserve Urulok unchanged, current v0.40 schedule, and archived releases. See the full plan for acceptance criteria and approval gates.
+
+## Future expansion (unscheduled): Kingdom 10 · Markmel
+
+[The Crowns of the Rift planning handoff](kingdom-10-markmel-crowns.md): a compact sea after K9 with Okinawa and Amami Ōshima island towns; Alex-linked rift origin; Queen Mari Melos and Princess Malt Melos; Knight, King (two succession outcomes), Emperor; unique palace economy and six confirmed original character names. Original 41-slot NPC roster distributed across kingdoms after review. Studio V10 and Sovereign releases remain independent; no version/deployment assigned.

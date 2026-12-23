@@ -44,7 +44,7 @@ Every release stays playable at its own link and keeps its own save, so no versi
 
 ## Planned Artwork Updates: Sprite Studio V10
 
-[Sprite Studio V9](https://sukonik.github.io/codemark/sprite-studio/versions/v9/) · [V10 design roadmap](docs/plans/sprite-studio-v10-sovereign-foundry.md) · [Sovereign artwork registry](docs/design/sovereign-beasts/README.md)
+[Sprite Studio V9](https://sukonik.github.io/codemark/sprite-studio/versions/v9/) · [V10 design roadmap](docs/plans/sprite-studio-v10-sovereign-foundry.md) · [Sovereign artwork registry](docs/design/sovereign-beasts/README.md) · [Markmel planning](docs/plans/kingdom-10-markmel-crowns.md)
 
 | Royal Papercraft V10 | Royal Anime V10 | Royal Beast V10 |
 |---|---|---|
