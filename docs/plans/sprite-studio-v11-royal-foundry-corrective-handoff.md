@@ -1,7 +1,7 @@
 # 👑 CODEMARK Sprite Studio V11 — The Royal Foundry
 Corrective design and engineering handoff for Ari and Cole | 2026-12-23 | Owner review requested
 
-**Status:** Owner approved the clean V11 direction and chose Regal Papercraft first on 2026-12-23. The Ark proportion gate is now pending visual approval; do not begin mass production, lock corrected bodies, promote the Studio default, or change live game sprites until the gate is resolved. V9, V10 and the v0.40.6 game archive stay historically intact.
+**Status:** Owner approved the clean V11 direction and chose Regal Papercraft first on 2026-12-23. Ark's corrected size and Skar's corrected Papercraft have been visually approved; Rav's Papercraft proportion study is next; do not begin mass production, lock corrected bodies, promote the Studio default, or change live game sprites until the gate is resolved. V9, V10 and the v0.40.6 game archive stay historically intact.
 
 ## 🧭 1. What went wrong
 
@@ -103,4 +103,4 @@ No bulk art generation or promotion before the visual pilot is approved. A passi
 - [V10 preview PR #379](https://github.com/Sukonik/codemark/pull/379)
 - [Wardrobe release PR #381](https://github.com/Sukonik/codemark/pull/381)
 
-**Next action:** V11 is approved as the successor. Present corrected Ark proportion candidate to Nate, obtain the additional Anime and missing species baselines, and secure visual sign-off before proceeding with the modular Regal Papercraft player system.
+**Next action:** V11 is approved as the successor. Ark's corrected proportions and Skar's updated Regal Papercraft have owner approval (2026-12-23). Preserve Skar's existing Anime and Beast forms unchanged. Rav's revised Regal Papercraft should share Skar's mature full-body format while retaining distinct broader tigerfolk physique and feline anatomy; the creature form remains unchanged. Rav's Regal Anime master requires a later smoother, illustrated treatment (less polygonal/papercraft faceting); do not change that master during the Papercraft pass. Secure Rav visual sign-off, obtain missing species baselines, and validate the modular Regal Papercraft player system. Approval of proportions is not proof of a modular body kit or runtime readiness.
