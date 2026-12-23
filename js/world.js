@@ -1,3 +1,4 @@
+import {allowedMob,copyAddConfig,clearAllSummons} from './sovereign-summons.js';
 import {FOLLOWER_PATTERNS, followerPattern, followerAuto, hostileTarget, selectFollowerTarget, meleeGoal} from './follower-tactics.js';
 import {navalProfile, navalState, navalSteering, navalTick, waterLine, cancelNaval, updateNavalEffects} from './naval-intelligence.js';
 import { chooseLegend, legendKey, legendTick, updateLegends, clearLegend, clearLegendMark } from './legendary-adversaries.js';
@@ -208,7 +209,7 @@ export class WorldScene extends Phaser.Scene {
       this.v6[n.id] = k; const old = n.s, size = D.sprites.size || 52;
       const sp = this.add.sprite(old.x, old.y + 2, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(size, size).setVisible(old.visible).setAlpha(old.alpha).setDepth(old.depth);
       { const an = this.anims.get(k + ':idle'), nf = an ? an.frames.length : 1; sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * Math.min(3, nf)) }); }
-      old.destroy(); n.s = sp; return true;
+      old.destroy(); n.s = sp; this.applyFollowerWardrobe(n); return true;
     };
     this.upgradeNearNpcs = (budget = 3, range = 760) => {
       const S = G.S; for (const n of this.npcs) {
@@ -277,7 +278,7 @@ export class WorldScene extends Phaser.Scene {
     UI.handlers.onOwned = id => { this.makeBanner(id); this.loadCrest(); this.tip('owned'); };
 
     this.off = G.on((type, info) => { if (type === 'prefs') this.applyPrefs(); if (type === 'road') this.paintLampPosts?.(); this.onEvent(type, info); });
-    this.events.once('shutdown', () => { cancelElemental(this); clearElementalImpact(this); cancelNaval(this); clearLegend(this); clearLegendMark(this); this.off(); this.scale.off('resize', this.onResize, this); });
+    this.events.once('shutdown', () => { cancelElemental(this); clearElementalImpact(this); cancelNaval(this); clearLegend(this); clearLegendMark(this); clearAllSummons(this); this.off(); this.scale.off('resize', this.onResize, this); });
 
     this.applyPrefs();
     if (this.sailing) this.showBoat();
@@ -596,7 +597,7 @@ export class WorldScene extends Phaser.Scene {
         if (sp.anims.currentAnim?.key !== k + ':idle') sp.play(k + ':idle', true);
         if (!close && time >= w.until) {   // pick a spot near home that is open ground
           const ang = Math.random() * 6.283, r = 16 + Math.random() * (W.radius - 16), x = w.hx + Math.cos(ang) * r, y = w.hy + Math.sin(ang) * r;
-          const rc = G.D.sprites.people?.[k.slice(3)] || G.D.sprites.outfits?.[k.slice(3)];
+          const rc = n.wardrobeKey === k ? G.followerWardrobeRecipe(n.id) : G.D.sprites.people?.[k.slice(3)] || G.D.sprites.outfits?.[k.slice(3)];
           if (this.walkBuilt === time) w.until = time + 50;   // one person's walk frames per frame, so nothing hitches
           else if (rc && this.free(x, y - 2, 6, 4) && (this.anims.exists(k + ':walk') || (this.walkBuilt = time, ensureWalk(this, k, rc, G.D.sprites.px || 96)))) { w.tx = x; w.ty = y; }
           else if (!rc) w.until = time + 30000;
@@ -697,6 +698,24 @@ export class WorldScene extends Phaser.Scene {
     lines.push([b.name, st === 'cleared' ? `Nobody is posted here right now. They come back in about ${Math.max(1, G.baseRespawn(id) - (G.S.time.day - (G.S.bases[id].last || 0)))} days.` : G.basePeace(id) ? 'The riders have stood down. You made peace.' : `${left} ${left === 1 ? 'guard stands' : 'guards stand'} outside. Clear them for ${P.gold || 0} gold${Object.keys(P.items || {}).length ? ' and ' + Object.entries(P.items).map(([k, n]) => `${n} ${G.item(k)?.name || k}`).join(', ') : ''}${G.S.bases?.[id]?.clears ? ' (less after the first time)' : ''}.${b.bounty ? (G.S.bases?.[id]?.taken ? ` Your bounty adds ${b.bounty} gold.` : ` A bounty of ${b.bounty} gold is posted on boards and at inns.`) : ''}`]);
     dialog(lines);
   }
+  // Shared ordinary land sprite factory, also used by bounded Sovereign adds.
+  makeLandMob(sp,cfg,x,y) {
+    const key = cfg.sprite || (sp.enemy === 'troll' ? 'troll' : 'slime');
+    let s, base = 1, v6 = null, face = 0;
+    const mv = this.mobSprite(sp.enemy, x, y, key, 0.9); if (mv.v6) { s = mv.s.setAlpha(0); base = mv.base; v6 = mv.v6; face = mv.face; s.setScale(base); }
+    else if (cfg.studio) { mv.s.destroy(); registerSprite(this, cfg.studio.key, cfg.studio.recipe); base = (cfg.studio.size || 42) / 96; s = this.add.sprite(x, y, cfg.studio.key, 'idle_0').setOrigin(0.5, 0.9).setScale(base).setAlpha(0); s.play(cfg.studio.key + ':idle'); }   // Sprite Studio art: animated, same collision and combat rules
+    else { mv.s.destroy(); base = cfg.scale || 1; s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setScale(base).setAlpha(0); }
+    this.tweens.add({ targets: s, alpha: 1, duration: 500 });
+    const spawned={ kind: sp.enemy, cfg, sp, x, y, s, v6, face, hp: Math.round(cfg.hp * (sp.power || 1)), hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 };
+    this.slimes.push(spawned);return spawned;
+
+  }
+  spawnSovereignAdd(owner,spot,arena,expires) {
+    const raw=G.D.items.enemies[spot.kind];if(!allowedMob(raw)||!this.free(spot.x,spot.y,10,8))return null;
+    const cfg=copyAddConfig(G.enemyDef(spot.kind)),rect=[Math.floor(arena[0]/T),Math.floor(arena[1]/T),Math.ceil(arena[2]/T)-1,Math.ceil(arena[3]/T)-1];
+    const m=this.makeLandMob({enemy:spot.kind,rect,roam:0,max:6},cfg,spot.x,spot.y);
+    m.sovereignOwner=owner;m.sovereignExpires=expires;m.minion=true;m.noted=true;m.maxHp=m.hp;m.hitAt=this.time.now;return m;
+  }
   trySpawn(sp) {
     if (sp.sea) return this.trySeaSpawn(sp);
     const S = G.S, cfg = G.enemyDef(sp.enemy), cave = sp.cave && G.D.world.caves?.find(c => c.id === sp.cave);
@@ -714,14 +733,7 @@ export class WorldScene extends Phaser.Scene {
       const far = Phaser.Math.Distance.Between(x, y, S.pos.x, S.pos.y);
       if ((cfg.jungle || cfg.desert) && far > 1100) continue;
       if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.summon ? 30 : sp.enemy === 'slime' ? 220 : 120) && (sp.base || sp.rescue || sp.summon || !G.townOfTile(Math.floor(x / T), Math.floor(y / T)))) {   // v0.20.3: camps and bases sit inside named lands (the Orchard Road, Lyceria, the flanks), so their guards are exempt from the no-mobs-in-towns rule; this is why the old hostage camps never filled
-        const key = cfg.sprite || (sp.enemy === 'troll' ? 'troll' : 'slime');
-        let s, base = 1, v6 = null, face = 0;
-        const mv = this.mobSprite(sp.enemy, x, y, key, 0.9); if (mv.v6) { s = mv.s.setAlpha(0); base = mv.base; v6 = mv.v6; face = mv.face; s.setScale(base); }
-        else if (cfg.studio) { mv.s.destroy(); registerSprite(this, cfg.studio.key, cfg.studio.recipe); base = (cfg.studio.size || 42) / 96; s = this.add.sprite(x, y, cfg.studio.key, 'idle_0').setOrigin(0.5, 0.9).setScale(base).setAlpha(0); s.play(cfg.studio.key + ':idle'); }   // Sprite Studio art: animated, same collision and combat rules
-        else { mv.s.destroy(); base = cfg.scale || 1; s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setScale(base).setAlpha(0); }
-        this.tweens.add({ targets: s, alpha: 1, duration: 500 });
-        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6, face, hp: Math.round(cfg.hp * (sp.power || 1)), hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
-        const spawned=this.slimes[this.slimes.length-1];
+        const spawned=this.makeLandMob(sp,cfg,x,y),s=spawned.s,key=cfg.sprite||(sp.enemy==='troll'?'troll':'slime');
         this.applyAdapt(spawned, sp);
         spawned.legend=chooseLegend(spawned,G.intelligenceOn(),this.slimes);
         if (cfg.ambush) s.setAlpha(0.5);
@@ -746,7 +758,8 @@ export class WorldScene extends Phaser.Scene {
     this.spawnAcc += delta;
     if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); this.spawnBaseGuards(); }
     for (let i = this.slimes.length - 1; i >= 0; i--) {
-      const sl = this.slimes[i], cfg = sl.cfg, sp = sl.sp;
+      const sl = this.slimes[i];if(!sl)continue;const cfg = sl.cfg, sp = sl.sp;
+      if(sl.sovereignOwner&&(sl.sovereignOwner.hp<=0||this.dun?.boss!==sl.sovereignOwner||time>=sl.sovereignExpires)){sl.hp=0;this.removeMob(sl);continue;}
       const d = Phaser.Math.Distance.Between(sl.x, sl.y, S.pos.x, S.pos.y);
       if (cfg.dboss) {
         if(cfg.dboss.drake) {
@@ -827,6 +840,7 @@ export class WorldScene extends Phaser.Scene {
         const nx = sl.x + vx * spd * slow * dt, ny = sl.y + vy * spd * slow * dt;
         if (!sp.night && !sp.roam || !G.townOfTile(Math.floor(nx / T), Math.floor(ny / T))) this.moveBody(sl, vx * spd * slow * dt, vy * spd * slow * dt);   // beasts of the road never enter a village
       }
+      if(sl.sovereignOwner){sl.x=Math.max(sp.rect[0]*T+12,Math.min((sp.rect[2]+1)*T-12,sl.x));sl.y=Math.max(sp.rect[1]*T+12,Math.min((sp.rect[3]+1)*T-12,sl.y));}
       const squish = sl.kind === 'troll' || cfg.jungle ? 1 : 1 + Math.sin(time / 140 + sl.x) * 0.08;
       const gait = cfg.jungle && (vx || vy) && !sl.windUntil ? Math.abs(Math.sin(time / (cfg.big ? 190 : 120) + sl.x)) : 0;   // a hop when moving, a lean when charging
       const b = sl.base || 1;
@@ -1048,6 +1062,7 @@ export class WorldScene extends Phaser.Scene {
   }
   // Where you wake after being knocked out: the last place you slept (inn, bath house or your Hall), else your Hall.
   faint(cause) {
+    clearAllSummons(this);
     cancelElemental(this); clearElementalImpact(this); cancelNaval(this);
     const S = G.S, home = G.D.world.buildings.find(x => x.id === 'home'), rs = S.respawn;
     const pct = cause === 'mermaid' ? 0.3 : 0.1, lost = Math.floor(S.gold * pct);
@@ -1261,7 +1276,7 @@ export class WorldScene extends Phaser.Scene {
     if (w.fx?.burn && this.time.now < this.webUntil) { this.webUntil = 0; this.float(S.pos.x, S.pos.y - 50, 'burned free', '#ffb060'); }
     sl.by = w.family;                                              // the kill goes to this weapon's badge
     this.player.setFlipX(sl.x < S.pos.x);
-    G.addXp('melee', 4);
+    if(!sl.sovereignOwner)G.addXp('melee', 4);
     if (w.ranged) this.shot(sl, w);
     if (hit.crit) this.float(sl.x, sl.y - 44, 'crit!', '#ffd36a');
     const k = w.knock || 14;
@@ -1378,6 +1393,7 @@ export class WorldScene extends Phaser.Scene {
       if (sl.identityVisual) { sl.identityVisual.ground.setVisible(false); sl.identityVisual.front.setVisible(false); }
       this.tweens.killTweensOf(sl.s);
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
+      if(sl.sovereignOwner)return; // transient adds grant no kills, XP, loot or binding
       if (sl.covenant && this.time.now < sl.covenant) { const cv = G.covenantBind(sl.kind, sl.cfg); if (cv.ok) { toast(G.OR().covenant.bound.replace('{name}', cv.name), 'gold big'); } }   // v0.20.2: the Black Covenant
       G.noteMob(sl.kind, 'kills'); if(sl.legend&&G.intelligenceOn())G.noteMob(legendKey(sl.legend),'kills'); G.countWeaponKill(sl.by); if (sl.cfg?.yield) toast(sl.cfg.yield, 'gold big');   // v0.25.4.1: Zevi yields, nobody dies
       if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
@@ -1445,6 +1461,7 @@ export class WorldScene extends Phaser.Scene {
         t.turnedUntil = now + cfg.secs * 1000; t.s.setTint(dark); this.float(t.x, t.y - 52, 'hollowed', '#b28cff'); G.logEvent(`Cast ${sp.name}`); refreshMana();
         return { ...r, lines: [...r.lines, `The foe fights for you for ${cfg.secs} seconds.`] };
       }
+      if(t.sovereignOwner){refund();return {ok:false,lines:['Conjured creatures cannot be bound.']};}
       const why = G.covenantWhy(t.cfg); if (why) { refund(); return { ok: false, lines: [why] }; }
       t.covenant = now + cfg.secs * 1000; t.s.setTint(dark); this.float(t.x, t.y - 52, 'marked', '#b28cff'); G.logEvent(`Cast ${sp.name}`); refreshMana();
       return { ...r, lines: [...r.lines, `The mark holds for ${cfg.secs} seconds. If the foe falls, it is bound to you.`] };
@@ -1959,6 +1976,28 @@ export class WorldScene extends Phaser.Scene {
     if (st === 'mansion') return dialog(L(K.mansion), () => ask(n.name, K.mansionAsk, () => { G.kingMansion(true); toast(`Gold Mansion: yours, and ${K.mansionGold} gold`, 'gold big'); refreshHud(); dialog(L(K.mansionYes), () => { if (G.kingStage()) again(); }); }, () => dialog(L(K.mansionNo)), 'Accept', 'Not yet'));
     if (st === 'follower') return dialog(L(K.follower), () => { G.kingFollowerGift(); toast(`${K.followerGold} gold for Annastasia's keep`, 'gold big'); refreshHud(); if (G.kingStage()) again(); });
     if (st === 'royal') return dialog(L(K.royal), () => choose(n.name, K.royalAsk, G.royalChoices().map(id => ({ id, label: G.titleName(id) })), id => { G.kingRoyal(id); toast(`You are now ${G.titleName(id)}`, 'gold big'); refreshHud(); dialog(L(K.royalDone.map(l => l.replace('{title}', G.titleName(id))))); }));
+  }
+  // Keep one generated wardrobe texture per person; discard old idle/walk frames after switching.
+  applyFollowerWardrobe(n) {
+    if (!n || n.lazyArt || !n.s?.anims || n.id === 'annastasia') return;
+    const pick = G.followerWardrobe(n.id), signature = pick?.color || '', base = 'v6_' + n.id;
+    if ((n.wardrobeSignature || '') === signature) return;
+    let next = base;
+    if (pick) {
+      const slot = n.wardrobeSlot === 1 ? 0 : 1;
+      next = registerPerson(this, 'wardrobe_' + n.id + '_' + slot, G.followerWardrobeRecipe(n.id), G.D.sprites.px || 96);
+      if (!next) return;
+      n.wardrobeSlot = slot;
+    }
+    if (!this.textures.exists(next)) return;
+    const old = n.wardrobeKey;
+    n.s.stop(); n.s.setTexture(next, 'idle_0'); n.s.play(next + ':idle');
+    this.v6[n.id] = next; n.wardrobeSignature = signature; n.wardrobeKey = pick ? next : null;
+    if (n.w) n.w.tx = null;
+    if (old && old !== next) {
+      for (const a of ['idle','walk']) if (this.anims.exists(old + ':' + a)) this.anims.remove(old + ':' + a);
+      for (const k of [old,old+'w']) if (this.textures.exists(k)) this.textures.remove(k);
+    }
   }
   applyAnnaOutfit() {                                                     // v0.18.6: Annastasia changes outfits
     const n = this.npcs?.find(x => x.id === 'annastasia'), oid = G.S.anna?.outfit || 'annastasia', k = n && (this.v6[oid] || (this.v6recipe(oid) && registerPerson(this, oid, this.v6recipe(oid), D.sprites.px || 96) && (this.v6[oid] = 'v6_' + oid))); if (!n || !k || n.s.texture?.key === k) return;
@@ -2714,7 +2753,9 @@ export class WorldScene extends Phaser.Scene {
       toast(`Daily profits: ${info.net >= 0 ? '+' : ''}${info.net} gold (${top}${e.length > 3 ? `, +${e.length - 3} more` : ''}). Menu > Business has the books.`, 'gold big');
     }
     if (type === 'order' && info?.toast) { toast(info.toast, 'gold big'); if (info.tip) lumen(info.tip, 7000); }
-    if (type === 'look' || type === 'followers') this.applyAnnaOutfit();
+    if (type === 'look' || type === 'followers' || type === 'load') this.applyAnnaOutfit();
+    if (type === 'follower-wardrobe') this.applyFollowerWardrobe(this.npcs?.find(n => n.id === info?.id));
+    if (type === 'load') for (const n of this.npcs || []) this.applyFollowerWardrobe(n);
     if (type === 'followers' || type === 'load') { this.updateCaches(); this.updateQuestNpcs(); }
     if (type === 'levelup') { const s = G.D.skills.skills.find(x => x.id === info.id); toast(`${s.name} level ${info.level}`, 'gold big'); this.updateQuestNpcs(); }
     if (type === 'deed') {

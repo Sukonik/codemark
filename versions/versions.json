@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.40.5",
+   "name": "Sovereign Beasts I: The Summoning Foundation",
+   "date": "2026-12-22",
+   "commit": "1d4b00c",
+   "summary": "Shared dungeon summoning engine for future Sovereign Beasts, refreshed on top of the companion and combat patches through v0.40.4.6. Existing bosses remain unchanged.",
+   "highlights": [
+    "Data-driven HP phases, locked ground tells and encounter-owned waves.",
+    "Strict summon cap, finite lifespan, safe spawn locations and clean exit.",
+    "No summon loot, kill credit or direct attack XP; boss rewards stay separate.",
+    "Existing Urulok fight and all live dungeons unchanged. New Beast art and encounters follow."
+   ],
+   "screenshots": [
+    "summon-warning-desktop.jpg",
+    "summon-warning-phone.jpg",
+    "summon-wave-desktop.jpg",
+    "summon-wave-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.40.4.6",
    "name": "Jewels of the Sea",
    "date": "2026-12-22",

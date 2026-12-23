@@ -64,4 +64,4 @@ Each Legacy is independently earned by its own boss victory; retain entitlement 
 
 ## Future expansion (unscheduled): Kingdom 10 · Markmel
 
-[The Crowns of the Rift planning handoff](kingdom-10-markmel-crowns.md): a compact sea after K9 with Okinawa and Amami Ōshima island towns; Alex-linked rift origin; Queen Mari Melos and Princess Malt Melos; Knight, King (two succession outcomes), Emperor; unique palace economy and six confirmed original character names. Original 41-slot NPC roster distributed across kingdoms after review. Studio V10 and Sovereign releases remain independent; no version/deployment assigned.
+[The Crowns of the Rift planning handoff](kingdom-10-markmel-crowns.md): a compact sea after K9 with Okinawa and Amami Ōshima island towns; Alex-linked rift origin; Queen Mari Melos and Princess Malt Melos; Knight, King (two succession outcomes), Emperor; unique palace economy and six confirmed original character names. Original 42-slot NPC roster distributed across kingdoms after review. Studio V10 and Sovereign releases remain independent; no version/deployment assigned.

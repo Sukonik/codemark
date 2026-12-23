@@ -1,3 +1,4 @@
+import {tickSummons,clearSummons} from './sovereign-summons.js';
 // v0.14.1 Dungeons and boss fights for the world scene. Geometry comes from world.json dungeons[] (built by tools/build_world.py),
 // boss rules from js/boss.js and data/bosses.json. Everything here is drawing and wiring; the rules are tested in Node.
 import * as G from './state.js';
@@ -85,6 +86,7 @@ function spawnBoss(sc, d) {
 }
 export function removeBoss(sc) {
   const b = sc.dun?.boss; if (!b) return;
+  clearSummons(sc,b);
   clearFx(sc);
   b.hp=0; const i = sc.slimes.indexOf(b); if (i >= 0) sc.slimes.splice(i, 1);
   sc.tweens.killTweensOf(b.s); b.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx', 'shadow']) b[k]?.destroy(); sc.dun.boss = null;
@@ -118,6 +120,7 @@ export function updateDungeons(sc, time, delta) {
   const d = D.defs.find(x => x.id === here);
   if (d && !D.boss && G.bossReady(G.bossOf(d.id)?.id) && inRect(S.pos.x, S.pos.y, arenaOf(d))) spawnBoss(sc, d);
   if (d && d.id === 'alex_lair' && inRect(S.pos.x, S.pos.y, arenaOf(d))) k7Enter(sc);   // v0.38.6: Alex waits in the arena
+  if(D.boss&&D.bossDungeon)tickSummons(sc,D.boss,arenaOf(D.bossDungeon),S.pos,time,G.D.items.enemies);
   if (D.boss && !D.boss.cfg.dboss.drake && !inRect(S.pos.x, S.pos.y, [arenaOf(D.bossDungeon)[0] - 160, arenaOf(D.bossDungeon)[1] - 160, arenaOf(D.bossDungeon)[2] + 160, arenaOf(D.bossDungeon)[3] + 160])) removeBoss(sc);   // you ran away: it goes back to sleep at full health
 }
 
@@ -303,6 +306,7 @@ export function bossHit(sc, sl, dmg, src, elements) {
 }
 function bossDown(sc, sl) {
   const def = sl.cfg.dboss, S = G.S;
+  clearSummons(sc,sl);
   const i = sc.slimes.indexOf(sl); if (i >= 0) sc.slimes.splice(i, 1);
   sc.dun.boss = null; sc.tweens.killTweensOf(sl.s);
   sc.tweens.add({ targets: sl.s, alpha: 0, duration: def.mechanic === 'duel' ? 1200 : def.drake ? 1600 : 700, onComplete: () => { sl.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx', 'shadow']) sl[k]?.destroy(); } });

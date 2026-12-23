@@ -24,21 +24,20 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.4.6 · Jewels of the Sea<!--/latest-->
+<!--latest-->v0.40.5 · Sovereign Beasts I: The Summoning Foundation<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Twenty-five distinctive aquatic companions, including sharks, eels and a dolphin.
+Shared dungeon summoning engine for future Sovereign Beasts, refreshed on top of the companion and combat patches through v0.40.4.6. Existing bosses remain unchanged.
 
-- Eight original aquatic companions redesigned; seventeen new species
-- Distinct papercraft sprites and bounded specialties
-- Sea travel, sea gifts and estate aquariums
-- Eight-companion cap and existing ownership preserved
-- All 25 companions have 1–4 base damage; calm companions defend only in nearby fights and still find treasure.
+- Data-driven HP phases, locked ground tells and encounter-owned waves.
+- Strict summon cap, finite lifespan, safe spawn locations and clean exit.
+- No summon loot, kill credit or direct attack XP; boss rewards stay separate.
+- Existing Urulok fight and all live dungeons unchanged. New Beast art and encounters follow.
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.4.6/fish_bignose_unicornfish-desktop.jpg) | <img src="docs/screenshots/v0.40.4.6/fish_bignose_unicornfish-phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.5/summon-warning-desktop.jpg) | <img src="docs/screenshots/v0.40.5/summon-warning-phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 

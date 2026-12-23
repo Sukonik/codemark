@@ -690,7 +690,7 @@ function bindPhone(body) {
 }
 
 // ---------- Followers (F): expandable party, existing relationship rules ----------
-let packSel = null;
+let packSel = null, wardrobeSel = null;
 function renderPack(id) {
   const S = G.S, p = G.packOf(id), n = G.npcInfo(id), w = G.packWeapon(id), first = n.name.split(' ')[0];
   const theirs = Object.entries(p.items).map(([k, c]) => { const it = G.item(k); return `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>× ${c} · yours for ${G.packBuyPrice(k)} gold</small></span><button class="ghost" data-a="ptake" data-id="${id}" data-item="${k}">Take</button><button data-a="pbuy" data-id="${id}" data-item="${k}">Buy</button></li>`; }).join('');
@@ -715,8 +715,13 @@ function renderFollowers() {
     h += act ? `<button class="ghost" disabled>In your party</button>` : `<button class="primary" data-a="join" data-id="${def.id}" ${why ? 'disabled' : ''}>Join Party</button>`;
     h += `<select class="r-input" data-dest="${def.id}" aria-label="Property for ${esc(n.name)}" ${act ? '' : 'disabled'}>${dests.filter(x => !x.only || x.only === def.id).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="ghost" data-a="send" data-id="${def.id}" ${act ? '' : 'disabled'}>Send to Property</button>`;
     if (def.id === 'annastasia') h += `<button class="ghost" data-a="outfit" data-id="${def.id}">Outfit: ${esc((G.annaOutfits().find(o => o.id === S.anna.outfit) || {}).name || 'Blue gown')}</button>`;
+    if (G.followerWardrobeAvailable(def.id)) { const chosen = G.followerWardrobe(def.id); h += `<button class="ghost" data-a="wardrobe" data-id="${def.id}" aria-expanded="${wardrobeSel === def.id}">Outfit: ${esc(G.WARDROBE_PRESETS.find(p=>p.id===chosen?.id)?.name || (chosen ? 'Custom' : 'Original'))}</button>`; }
     if ((def.weapons || []).length > 1) { h += G.followerWeapons(def.id).map(w=>`<button class="${G.followerWeapon(def.id)?.id===w.id?'primary':'ghost'}" data-a="wchoose" data-id="${def.id}" data-weapon="${w.id}" aria-pressed="${G.followerWeapon(def.id)?.id===w.id}" ${act?'':'disabled'}>${w.ranged?'Ranged':'Melee'}: ${esc(w.name)}</button>`).join(''); }
     h += `<button class="ghost" data-a="talk" data-id="${def.id}" ${act && G.followerTalk() !== 'never' ? '' : 'disabled'}>Talk</button><button class="ghost" data-a="dance" data-id="${def.id}" ${act ? '' : 'disabled'}>Dance</button><button class="ghost" data-a="pack" data-id="${def.id}" ${act ? '' : 'disabled'}>Pack and trade</button><button class="ghost" data-a="book" data-id="${def.id}">MarkBook</button></div>`;
+    if (wardrobeSel === def.id && G.followerWardrobeAvailable(def.id)) {
+      const chosen = G.followerWardrobe(def.id), initial = chosen?.color || G.D.sprites.people[def.id].primary;
+      h += `<div class="fquest"><b>Outfit colors</b><div class="btns">${G.WARDROBE_PRESETS.map(p=>`<button class="${chosen?.id===p.id?'primary':'ghost'}" data-a="wardrobe-preset" data-id="${def.id}" data-v="${p.id}" aria-pressed="${chosen?.id===p.id}"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:${p.color}"></span> ${p.name}</button>`).join('')}<button class="ghost" data-a="wardrobe-preset" data-id="${def.id}" data-v="original" aria-pressed="${!chosen}">Original</button></div><p><label>Custom color <input type="color" data-wardrobe-color="${def.id}" value="${/^#[0-9a-f]{6}$/i.test(initial)?initial:'#42634f'}"></label></p><small>Appearance only. Your follower keeps their equipment, abilities and relationship.</small></div>`;
+    }
     if (!act && why) h += `<p class="note">${esc(why)}</p>`;
     // sealing and gifts (they must be with you)
     if (act) {
@@ -769,11 +774,13 @@ function renderFollowers() {
     ${settings}<h3 class="section">Your followers</h3><ul class="list fcards">${cards}</ul>`;
 }
 function bindFollowers(body) {
-  body.onchange=e=>{if(e.target.matches('[data-fauto]')){G.setFollowerSetting('autoAttack',e.target.checked);renderSheet();}};
+  body.onchange=e=>{if(e.target.matches('[data-wardrobe-color]')){G.setFollowerWardrobe(e.target.dataset.wardrobeColor,'custom',e.target.value);renderSheet();return;}if(e.target.matches('[data-fauto]')){G.setFollowerSetting('autoAttack',e.target.checked);renderSheet();}};
   body.onclick = e => {
     const fs = e.target.closest('[data-fs]'); if (fs) { G.setFollowerSetting(fs.dataset.fs, fs.dataset.v); renderSheet(); return; }
     const b = e.target.closest('[data-a]'); if (!b) return;
     const id = b.dataset.id, a = b.dataset.a, name = G.npcInfo(id).name.split(' ')[0];
+    if (a === 'wardrobe') { wardrobeSel = wardrobeSel===id ? null : id; renderSheet(); return; }
+    if (a === 'wardrobe-preset') { G.setFollowerWardrobe(id,b.dataset.v); renderSheet(); return; }
     if (a === 'pack') { packSel = id; renderSheet(); return; }
     if (a === 'pback') { packSel = null; renderSheet(); return; }
     if (a === 'pgold' || a === 'ptake' || a === 'pgive' || a === 'pbuy' || a === 'psell') { const it = b.dataset.item, nn = +b.dataset.n || 0;
