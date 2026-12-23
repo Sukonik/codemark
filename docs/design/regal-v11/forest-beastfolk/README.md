@@ -13,7 +13,7 @@ Raccoonfolk is the sole spelling; Foxfolk and Minkfolk are related forest-dwelli
 ## Catfolk and Dogfolk
 
 - [Catfolk approved pair](catfolk-approved-pair.webp): approved December 23, 2026. Human faces and bodies, upright feline ears and slender feline tails. Preserve additional headroom in future individual masters.
-- Dogfolk (Canine Beastfolk): revised design pending review. Required breed reference is Akita: upright, broad triangular canine ears, gently rounded tips; no droop. Predominantly human anatomy and canine tails. Werewolves/Wolfclan remain distinct from Dogfolk.
+- [Dogfolk approved direction](dogfolk-approved-direction.webp) (Canine Beastfolk): Akita-eared baseline approved December 23, 2026, with refinement requested. Required Akita anatomy: compact, upright, broad triangular canine ears, gently rounded tips, natural roots integrated into head/hair; no droop. Dense upward-curled Akita tail rooted naturally at sacrum. Refined sample male: tan/red-brown hair and fur; female: silver-grey/black hair and fur; both slightly fairer complexions. These palettes are sample character choices, not race-wide restrictions. Predominantly human anatomy; Werewolves/Wolfclan remain distinct. Refined artwork pending final review.
 
 ## V11 player creator and NPC production contract
 
