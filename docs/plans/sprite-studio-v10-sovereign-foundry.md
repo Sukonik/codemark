@@ -83,4 +83,9 @@ Owner approved the revised Royal Anime and Royal Papercraft standing design for 
 - Jade: approved jade-green, ivory trim, midnight-blue sash, charcoal accent. Lilac: lavender main fabric on the same base. Yuzu: citrus-yellow main fabric on the same base (shade pending final artwork review).
 - All three use the same approved no-braid/no-stockings standing design, identity, silhouette, pose and tall Papercraft proportions; color changes only. Generate or recolor matched Royal Anime and Papercraft variants; no alternate facial or body geometry.
 - Proposed implementation: Jade default; persist the chosen outfit per follower in save data. Refresh world sprite and character portrait immediately. Cosmetic only; no effects on equipment, combat, stats, kinship or romance. Validate missing/legacy save values against the default.
-- Register the approved art masters and review alpha edges before runtime integration. Jade design is approved; Lilac and Yuzu recolors still need production artwork. This is a planning requirement, not a shipped feature.
+- The six transparent WebP masters are registered in merged [PR #378](https://github.com/Sukonik/codemark/pull/378): Jade approved, Lilac and Yuzu recolors awaiting owner review. Review alpha edges before runtime integration. In-game follower Outfit is still a planning requirement, not a shipped feature.
+
+
+### Universal Outfit contract (owner direction)
+- Outfit is a reusable per-follower cosmetic setting, not exclusive to Tsu. Offer three named preset colors and a custom color picker for characters with an editable outfit palette or dedicated garment mask. Legacy humanoid recipes can recolor their textile palette; flat raster masters use pre-rendered presets until masks exist. Never tint skin, hair, eyes, weapons, mounts or the background.
+- Persist per follower, with default/legacy fallback and no effect on combat or relationship mechanics. The initial Studio implementation in [PR #379](https://github.com/Sukonik/codemark/pull/379) provides the V10 collection and local preview preferences; gameplay save migration and follower menu implementation remain separate.
