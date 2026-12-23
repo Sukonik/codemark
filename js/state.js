@@ -1,3 +1,4 @@
+import { WARDROBE_PRESETS, wardrobeChoice, wardrobeRecipe, cleanWardrobe } from './follower-wardrobe.js';
 import { normalizeDifficulty, damageMultiplier, TACTICAL_PROFILES } from './difficulty.js';
 import { questItemIds, questItemCount } from './inventory.js';
 // Game state + rules that don't depend on rendering.
@@ -81,7 +82,7 @@ function defaults() {
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {}, slots: [null, null, null, null] },   // v0.12.8: four quick-cast slots
     markbook: { met: {}, lore: [] },   // v0.29.3: lore = ids of knowledge entries you have unlocked
-    followers: { cap: 4, packs: {}, party: [], waiting: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
+    followers: { cap: 4, wardrobe: {}, packs: {}, party: [], waiting: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
     land: { plots: {} },
     yuhold: { parties: 0, lastParty: -99 },
     guilds: {},
@@ -239,6 +240,7 @@ const MIGRATIONS = [
 ];
 export function migrate(s) {
   fill(s, defaults());
+  s.followers.wardrobe = cleanWardrobe(s.followers.wardrobe);
   s.addons = normalizeAddons(s.addons, D.addons || { addons: [] });
   // Earlier Entourage builds allowed switching it off with an oversized party.
   // Restore the expansion in those saves instead of dismissing companions.
@@ -409,6 +411,23 @@ export function derivedFollower(id) {
   return { id, derived: true, role: T.role, roleLabel: c.kind === 'thane' ? 'Thane' : T.roleLabel, weapon: T.weapon, hit: T.hit, everyMs: T.everyMs, join: T.join, advice: [], buffName: T.buffName, buffText: T.buffText, talk: T.talk };
 }
 export const followerList = () => [...FD().followers, ...(S?.crew || []).filter(c => c.npc && (c.kind === 'follower' || c.kind === 'thane')).map(c => derivedFollower(c.npc)).filter(Boolean)];
+export { WARDROBE_PRESETS };
+export function followerWardrobeAvailable(id) {
+  const recipe = D.sprites?.people?.[id], npc = D.npcs?.npcs?.find(n => n.id === id);
+  return id !== 'annastasia' && !!npc && !npc.goblin && !!followerDef(id) && !!recipe && ['npc','male','female'].includes(recipe.category);
+}
+export function followerWardrobe(id) { return followerWardrobeAvailable(id) ? wardrobeChoice(S?.followers?.wardrobe?.[id]) : null; }
+export function followerWardrobeRecipe(id) { return wardrobeRecipe(D.sprites?.people?.[id], followerWardrobe(id)); }
+export function setFollowerWardrobe(id, choice, color) {
+  if (!S || !followerWardrobeAvailable(id) || !S.markbook.met[id]) return false;
+  const next = choice === 'original' ? null : wardrobeChoice({id:choice,color});
+  if (choice !== 'original' && !next) return false;
+  const current = followerWardrobe(id);
+  if (current?.id === next?.id && current?.color === next?.color) return true;
+  if (next) S.followers.wardrobe[id] = next; else delete S.followers.wardrobe[id];
+  dirty(); emit('follower-wardrobe', {id}); autosave(); return true;
+}
+
 export { findRoute } from './quest-compass.js';
 export function compassTarget() {   // the tracked destination as a tile, or null (used by the world scene to plan a route)
   const nav = S?.compass; if (!nav?.guide) return null;
