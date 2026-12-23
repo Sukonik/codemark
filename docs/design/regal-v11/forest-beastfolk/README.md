@@ -10,7 +10,10 @@ Approved by the creative director on December 23, 2026. Male left, female right.
 
 Raccoonfolk is the sole spelling; Foxfolk and Minkfolk are related forest-dwelling branches. All retain predominantly human anatomy, unlike Tigerfolk and Avian Beastkin.
 
-Catfolk and Dogfolk (Canine Beastfolk) are next, and their draft designs remain pending approval. Werewolves/Wolfclan remain distinct from Dogfolk.
+## Catfolk and Dogfolk
+
+- [Catfolk approved pair](catfolk-approved-pair.webp): approved December 23, 2026. Human faces and bodies, upright feline ears and slender feline tails. Preserve additional headroom in future individual masters.
+- Dogfolk (Canine Beastfolk): revised design pending review. Required breed reference is Akita: upright, broad triangular canine ears, gently rounded tips; no droop. Predominantly human anatomy and canine tails. Werewolves/Wolfclan remain distinct from Dogfolk.
 
 ## V11 player creator and NPC production contract
 
