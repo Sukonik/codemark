@@ -7713,7 +7713,7 @@
     571
    ],
    "flag": "hammerdeepOpen",
-   "msg": "A great round door of iron stands shut at the foot of the stair. Forge Warden Yuna Ishikawa, just above it, will open it for friends of the Forgewrights."
+   "msg": "A great round door of iron stands shut at the foot of the stair. Forge Warden Yuna Ishikawa, just above it, opens for anyone who has finished a quest."
   },
   {
    "id": "yuhold_gate",

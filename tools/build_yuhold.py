@@ -48,7 +48,7 @@ P = [
   ["Ayumi Takahara. This lodge keeps a bed for anyone who came down the mountain hurt. Payment is optional. The soup is not.", "Climbers lie about how high they went. The rope does not. I check the rope.", "If you meet Kael Yun on a ledge, tell him dinner is at six."],
   look("female", "athletic", "ponytail", "headwrap", "soft", "kind smile", "coat", "satchel", "slung pouch", "forward lean", "scarf", "#6a7a8a", "#e8c860", "#3a4450", "#f0d4b4", "#1e1a18", "#3a2a22")),
  ("yuna_ishikawa", "Yuna Ishikawa", 228, 556, "Forge Warden", "The Hammerdeep stair, Yuhold", 31,
-  ["Yuna Ishikawa. I guard the stair down to Hammerdeep. It is a very long stair and I have counted every step twice.", "The dwarves keep the deep gate. I keep the top of it. Nobody has complained, which is the whole job.", "The way down is not open to you yet. Come back when the Forgewrights vouch for you."],
+  ["Yuna Ishikawa. I guard the stair down to Hammerdeep. It is a very long stair and I have counted every step twice.", "The dwarves keep the deep gate. I keep the top of it. Nobody has complained, which is the whole job.", "The way down opens for anyone who has finished a quest. Do one, any one, and come back."],
   look("female", "athletic", "bob", "circlet", "angular", "calm", "armor", "spear", "right pauldron", "watchful", "cape", "#2a3a5a", "#b8bcc8", "#14161e", "#f0d4b8", "#14121a", "#3a3a4a")),
  ("kael_yun", "Kael Yun", 219, 545, "Mountaineer prince", "Hammer Row, Yuhold", 25,
   ["Kael Yun. I have climbed every peak in Yuhold. The last one was rude about it.", "A mountain is just a very slow conversation. You have to be willing to be wrong about the weather.", "If you see me hanging off a ledge, I am fine. That is the cheerful kind of hanging."],
