@@ -7502,6 +7502,489 @@
      "blurb": "Soak and recover. Restores mana."
     }
    ]
+  },
+  "th_garden": {
+   "keeper": "Old Raku Moss",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_genmaicha",
+     "name": "Genmaicha",
+     "price": 15,
+     "give": {
+      "genmaicha": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "kw_sand_garden": {
+   "keeper": "Luningning Pastor",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_kapeng_barako",
+     "name": "Barako coffee",
+     "price": 11,
+     "give": {
+      "kapeng_barako": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "cs_sand_garden": {
+   "keeper": "Wulan Karang",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_teh_manis",
+     "name": "Sweet tea",
+     "price": 8,
+     "give": {
+      "teh_manis": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "tp_sand": {
+   "keeper": "Lola Basyang",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_kapeng_barako",
+     "name": "Barako coffee",
+     "price": 11,
+     "give": {
+      "kapeng_barako": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "jh_sandgarden": {
+   "keeper": "The keeper",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "nh_sandgarden": {
+   "keeper": "The keeper",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "ot_wattle_sandgarden": {
+   "keeper": "Gardener Fenn Hartley",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "ot_redshore_saltgarden": {
+   "keeper": "Rake-Keeper Imre Dunmore",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "nh_temple": {
+   "keeper": "The keeper",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "jh_pagoda": {
+   "keeper": "The keeper",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "lh_lotus_pagoda": {
+   "keeper": "Thay Minh Tue",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_lotus_tea",
+     "name": "Lotus tea",
+     "price": 8,
+     "give": {
+      "lotus_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "mv_dagoba": {
+   "keeper": "Bhante Sumana ()",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_black_tea",
+     "name": "Island black tea",
+     "price": 10,
+     "give": {
+      "black_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "jh_lotus": {
+   "keeper": "The keeper",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "nh_botanic": {
+   "keeper": "The keeper",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "cs_taman_cahaya": {
+   "keeper": "Bu Lestari",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_teh_manis",
+     "name": "Sweet tea",
+     "price": 8,
+     "give": {
+      "teh_manis": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "cs_inverted_bale": {
+   "keeper": "Gusti Ayu",
+   "greeting": "Take your shoes off and stay a while. It is quiet here, and that is the whole point.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_teh_manis",
+     "name": "Sweet tea",
+     "price": 8,
+     "give": {
+      "teh_manis": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true
+  },
+  "ot_ironbark_coolcellar": {
+   "keeper": "Wren Ashcombe",
+   "greeting": "Sit anywhere. The kitchen is warm and the plates are full.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_shashlik",
+     "name": "Georgy's Shashlik",
+     "price": 8,
+     "give": {
+      "shashlik": 1
+     }
+    },
+    {
+     "id": "buy_honey_tea",
+     "name": "Honey tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "buy_smoked_meat",
+     "name": "Smoked meat",
+     "price": 17,
+     "give": {
+      "smoked_meat": 1
+     }
+    }
+   ],
+   "destination": "restaurant",
+   "proposed": true
+  },
+  "tir_pendopo": {
+   "keeper": "Raden Hartono",
+   "greeting": "The show is about to begin. Find a seat.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_nasi_goreng",
+     "name": "Nasi goreng",
+     "price": 14,
+     "give": {
+      "nasi_goreng": 1
+     }
+    },
+    {
+     "id": "buy_teh_manis",
+     "name": "Sweet tea",
+     "price": 8,
+     "give": {
+      "teh_manis": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "show",
+     "name": "A seat for the show",
+     "kind": "rest",
+     "fee": 6,
+     "blurb": "Enjoy the performance. Rest an hour and heal fully."
+    }
+   ],
+   "destination": "venue",
+   "proposed": true
   }
  },
  "investments": [

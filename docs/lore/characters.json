@@ -10958,6 +10958,173 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Travel Destinations II (proposed)": [
+      {
+        "name": "Lira Vael",
+        "where": "The Climbers' Lodge",
+        "who": "Elf. Mountain guide at the Climbers' Lodge, age 29.",
+        "unique": "Mountain guide at the Climbers' Lodge.",
+        "design": {
+          "appearance": "Ponytail hair, warden.",
+          "signature": "bow",
+          "hook": "A working destination."
+        },
+        "setting": "Travel Destinations",
+        "kingdom": "Travel Destinations",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ilo Sennen",
+        "where": "Botanical Pavilion",
+        "who": "Elf. Caretaker of the Botanical Pavilion, age 41.",
+        "unique": "Caretaker of the Botanical Pavilion.",
+        "design": {
+          "appearance": "Bun hair, robe.",
+          "signature": "herb",
+          "hook": "A working destination."
+        },
+        "setting": "Travel Destinations",
+        "kingdom": "Travel Destinations",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mika Tarn",
+        "where": "Batu Gamelan Amphitheater",
+        "who": "Cat-folk. Dancer at the Gamelan Amphitheater, age 23.",
+        "unique": "Dancer at the Gamelan Amphitheater.",
+        "design": {
+          "appearance": "Braid hair, dress.",
+          "signature": "none",
+          "hook": "A working destination."
+        },
+        "setting": "Travel Destinations",
+        "kingdom": "Travel Destinations",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Nyla Pell",
+        "where": "The Water Puppet Theatre",
+        "who": "Cat-folk. Puppeteer at the Water Puppet Theatre, age 34.",
+        "unique": "Puppeteer at the Water Puppet Theatre.",
+        "design": {
+          "appearance": "Short hair, apron.",
+          "signature": "none",
+          "hook": "A working destination."
+        },
+        "setting": "Travel Destinations",
+        "kingdom": "Travel Destinations",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tabi Marsh",
+        "where": "The Cider House",
+        "who": "Cat-folk. Cider pourer at the Cider House, age 27.",
+        "unique": "Cider pourer at the Cider House.",
+        "design": {
+          "appearance": "Ponytail hair, apron.",
+          "signature": "basket",
+          "hook": "A working destination."
+        },
+        "setting": "Travel Destinations",
+        "kingdom": "Travel Destinations",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Fen Sorrelle",
+        "where": "The Twinwake Teahouse",
+        "who": "Fox-folk. Herbalist at the Twinwake Teahouse, age 31.",
+        "unique": "Herbalist at the Twinwake Teahouse.",
+        "design": {
+          "appearance": "Ponytail hair, robe.",
+          "signature": "herb",
+          "hook": "A working destination."
+        },
+        "setting": "Travel Destinations",
+        "kingdom": "Travel Destinations",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kiri Ashgrove",
+        "where": "The Coastal Spa",
+        "who": "Fox-folk. Attendant at the Coastal Spa, age 25.",
+        "unique": "Attendant at the Coastal Spa.",
+        "design": {
+          "appearance": "Waves hair, dress.",
+          "signature": "none",
+          "hook": "A working destination."
+        },
+        "setting": "Travel Destinations",
+        "kingdom": "Travel Destinations",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Vix Hollow",
+        "where": "Brisa Bandstand",
+        "who": "Fox-folk. Musician at the Brisa Bandstand, age 28.",
+        "unique": "Musician at the Brisa Bandstand.",
+        "design": {
+          "appearance": "Short hair, tunic.",
+          "signature": "none",
+          "hook": "A working destination."
+        },
+        "setting": "Travel Destinations",
+        "kingdom": "Travel Destinations",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Cora Bellweather",
+        "where": "The Slag Tap",
+        "who": "Human. Hostess at The Slag Tap, age 38.",
+        "unique": "Hostess at The Slag Tap.",
+        "design": {
+          "appearance": "Braid hair, apron.",
+          "signature": "basket",
+          "hook": "A working destination."
+        },
+        "setting": "Travel Destinations",
+        "kingdom": "Travel Destinations",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Dessa Quill",
+        "where": "Regatta Arena",
+        "who": "Human. Announcer and duelist at the Regatta Arena, age 30.",
+        "unique": "Announcer and duelist at the Regatta Arena.",
+        "design": {
+          "appearance": "Ponytail hair, battle.",
+          "signature": "estoc",
+          "hook": "A working destination."
+        },
+        "setting": "Travel Destinations",
+        "kingdom": "Travel Destinations",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Marek Lowell",
+        "where": "Residential House, Lantern Row",
+        "who": "Human. Steward of the Lantern Row house, age 47.",
+        "unique": "Steward of the Lantern Row house.",
+        "design": {
+          "appearance": "Short hair, coat.",
+          "signature": "none",
+          "hook": "A working destination."
+        },
+        "setting": "Travel Destinations",
+        "kingdom": "Travel Destinations",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [
