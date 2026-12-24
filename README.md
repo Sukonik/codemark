@@ -24,7 +24,11 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.39.8.3 · Deep Gate fix<!--/latest-->
+<!--latest-->v0.40.7 · Deep Gate fix<!--/latest-->
+
+Hammerdeep's Deep Gate recognises players who already earned it, including on older saves. Recent releases: v0.40.6 The Royal Wardrobe (below), v0.40.5 Sovereign Beasts I, v0.40.4.x Legendary Adversaries and the companion updates. [All release notes](docs/RELEASES.md).
+
+**v0.40.6 · The Royal Wardrobe**
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
