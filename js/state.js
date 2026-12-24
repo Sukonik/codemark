@@ -88,7 +88,8 @@ function defaults() {
     guilds: {},
     weapons: [],
     equipped: null,
-    favorites: [],
+    favorites: [], wheelNote: null, destinations: { seen: {} },   // v0.40.9.4: destinations you have walked into
+   
     weaponsFound: [],
     seenWeapons: [],
     dropPity: 0,
@@ -1180,17 +1181,50 @@ export function equipWeapon(id) {
   if (id && !S.weapons.includes(id)) return false;
   S.equipped = id || null; if (id) S.seenWeapons = [...new Set([...(S.seenWeapons || []), id])]; dirty(); emit('inv'); autosave(); return true;
 }
-export function toggleFavorite(id) {
-  if (!S.weapons.includes(id)) return false;
-  const i = S.favorites.indexOf(id); if (i >= 0) S.favorites.splice(i, 1); else S.favorites.push(id);
-  emit('inv'); autosave(); return true;
-}
-// The weapon wheel: favorites first, then what you own, the wielded one always included. Up to 8 slices.
-export function wheelWeapons() {
-  const ids = [...S.favorites.filter(i => S.weapons.includes(i)), ...S.weapons.filter(i => !S.favorites.includes(i))];
-  const out = ids.slice(0, 8); if (S.equipped && S.weapons.includes(S.equipped) && !out.includes(S.equipped)) out[out.length - 1] = S.equipped;
+
+// ---------- v0.40.9.4 the Travel Guide: every hotel, restaurant, venue, retreat, bath and residence in towns you have found ----------
+export const DEST_LABEL = { hotel: 'Hotel', restaurant: 'Restaurant', venue: 'Entertainment', retreat: 'Retreat', bath: 'Hot spring', residence: 'Merchant house' };
+export function noteDestination(id) { const d = (S.destinations ||= { seen: {} }).seen; if (!d[id]) { d[id] = S.time.day; logEvent(`Visited ${D.world.buildings.find(b => b.id === id)?.name || id}`); autosave(); } }
+export function destinationGuide() {
+  const pl = (D.world.places || []).filter(p => p.rect && (p.rect[2] - p.rect[0]) * (p.rect[3] - p.rect[1]) < 30000), px = S.pos.x / 32, py = S.pos.y / 32, seen = (S.destinations?.seen) || {};
+  const placeOf = b => { let best = null; for (const p of pl) { const [x0, y0, x1, y1] = p.rect; if (b.x >= x0 && b.x <= x1 && b.y >= y0 && b.y <= y1 && (!best || (x1 - x0) * (y1 - y0) < (best.rect[2] - best.rect[0]) * (best.rect[3] - best.rect[1]))) best = p; } return best; };
+  const out = [];
+  for (const b of D.world.buildings) {
+    if (!b.destination) continue; const cfg = D.biz.shops[b.id]; if (!cfg) continue; const p = placeOf(b);
+    const known = !!seen[b.id] || (p ? (S.discovered || []).includes(p.id) : false), rooms = cfg.rooms || [], night = rooms.find(r => r.kind === 'night'), sleeps = !!night;
+    out.push({ id: b.id, name: b.name, type: b.destination, label: DEST_LABEL[b.destination] || 'Destination', town: p?.name || 'The open road', known, seen: !!seen[b.id], x: b.door[0], y: b.door[1], dist: Math.round(Math.hypot(b.door[0] - px, b.door[1] - py)),
+      services: [sleeps ? `A bed for ${night.fee} gold` : '', rooms.some(r => r.kind === 'rest') ? 'A seat and a rest' : '', rooms.some(r => r.kind === 'bath') ? 'A hot spring soak' : '', cfg.sells?.length ? `${cfg.sells.length} thing${cfg.sells.length > 1 ? 's' : ''} to eat or drink` : ''].filter(Boolean) });
+  }
   return out;
 }
+export const WHEEL_MAX = 8;
+export const wheelChosen = () => S.favorites.filter(i => S.weapons.includes(i)).slice(0, WHEEL_MAX);   // v0.40.9.4: the weapons you picked for your wheel, in slot order
+export const wheelSlot = id => wheelChosen().indexOf(id);
+function setWheel(list) { const chosen = [...new Set(list)].filter(i => S.weapons.includes(i)), rest = S.favorites.filter(i => S.weapons.includes(i) && !chosen.includes(i)); S.favorites = [...chosen, ...rest]; }
+// Add a weapon to your wheel. When the wheel is full, say which weapon it replaces (replaceId); the answer tells you what changed.
+export function wheelAdd(id, replaceId) {
+  if (!S.weapons.includes(id)) return { ok: false };
+  const c = wheelChosen(); if (c.includes(id)) return { ok: true, slot: c.indexOf(id) + 1, same: true };
+  if (c.length < WHEEL_MAX) { setWheel([...c, id]); S.wheelNote = { in: id, out: null, slot: c.length + 1, at: Date.now() }; emit('inv'); autosave(); return { ok: true, slot: c.length + 1 }; }
+  if (!replaceId || !c.includes(replaceId)) return { ok: false, full: true };
+  const i = c.indexOf(replaceId); c[i] = id; S.favorites = S.favorites.filter(f => f !== replaceId); setWheel(c); S.wheelNote = { in: id, out: replaceId, slot: i + 1, at: Date.now() }; emit('inv'); autosave(); return { ok: true, slot: i + 1, out: replaceId };
+}
+export function wheelRemove(id) { const c = wheelChosen(), i = c.indexOf(id); if (i < 0) return false; c.splice(i, 1); S.favorites = S.favorites.filter(f => f !== id); setWheel(c); S.wheelNote = { in: null, out: id, slot: i + 1, at: Date.now() }; emit('inv'); autosave(); return true; }
+export function wheelMove(id, dir) { const c = wheelChosen(), i = c.indexOf(id), j = i + dir; if (i < 0 || j < 0 || j >= c.length) return false; [c[i], c[j]] = [c[j], c[i]]; setWheel(c); emit('inv'); autosave(); return true; }
+const TIER_RANK = { super: 4, epic: 3, guild: 3, ok: 1 };
+export function wheelBest() {   // fill the wheel with your eight strongest weapons
+  const score = id => { const w = weaponDef(id); return (TIER_RANK[w.tier] || 0) * 100 + (w.damage || 0) + enchantLevel(id); };
+  const top = [...S.weapons].sort((a, b) => score(b) - score(a)).slice(0, WHEEL_MAX); setWheel(top); S.wheelNote = { best: true, at: Date.now() }; emit('inv'); autosave(); return top;
+}
+export function toggleFavorite(id) { return wheelSlot(id) >= 0 ? wheelRemove(id) : wheelAdd(id).ok; }
+// The weapon wheel: the weapons you chose first (slot order), then what you own to fill up to eight, and the wielded one is always on it.
+export function wheelSlots() {
+  const chosen = wheelChosen(), out = chosen.map(id => ({ id, kind: 'chosen' }));
+  for (const id of S.weapons) { if (out.length >= WHEEL_MAX) break; if (!chosen.includes(id)) out.push({ id, kind: 'auto' }); }
+  if (S.equipped && S.weapons.includes(S.equipped) && !out.some(x => x.id === S.equipped)) out[out.length - 1] = { id: S.equipped, kind: 'temp' };
+  return out;
+}
+export const wheelWeapons = () => wheelSlots().map(x => x.id);
 export const isNewWeapon = id => !(S.seenWeapons || []).includes(id) && S.weapons.includes(id);
 
 // Melee damage for one hit: weapon base (enchants included), a little from melee level, a 50% bonus point, perks and gear.
