@@ -6626,6 +6626,882 @@
      "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
     }
    ]
+  },
+  "slag_tap": {
+   "keeper": "Innkeeper",
+   "greeting": "Come in out of the road. There is food on the table and a bed upstairs.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_miners_stew",
+     "name": "Miner's stew",
+     "price": 14,
+     "give": {
+      "miners_stew": 1
+     }
+    },
+    {
+     "id": "buy_roast_venison",
+     "name": "Roast venison",
+     "price": 25,
+     "give": {
+      "roast_venison": 1
+     }
+    },
+    {
+     "id": "buy_ale",
+     "name": "Ale",
+     "price": 11,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "destination": "hotel",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room upstairs",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "mountain_lodge": {
+   "keeper": "Ayumi Takahara",
+   "greeting": "Come in out of the road. There is food on the table and a bed upstairs.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_miners_stew",
+     "name": "Miner's stew",
+     "price": 14,
+     "give": {
+      "miners_stew": 1
+     }
+    },
+    {
+     "id": "buy_roast_venison",
+     "name": "Roast venison",
+     "price": 25,
+     "give": {
+      "roast_venison": 1
+     }
+    },
+    {
+     "id": "buy_ale",
+     "name": "Ale",
+     "price": 11,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "destination": "hotel",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room upstairs",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "cs_pos_jaga": {
+   "keeper": "Arga Samudra",
+   "greeting": "Come in out of the road. There is food on the table and a bed upstairs.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_nasi_goreng",
+     "name": "Nasi goreng",
+     "price": 14,
+     "give": {
+      "nasi_goreng": 1
+     }
+    },
+    {
+     "id": "buy_teh_manis",
+     "name": "Sweet tea",
+     "price": 8,
+     "give": {
+      "teh_manis": 1
+     }
+    },
+    {
+     "id": "buy_satay_skewer",
+     "name": "Satay skewers",
+     "price": 13,
+     "give": {
+      "satay_skewer": 1
+     }
+    }
+   ],
+   "destination": "hotel",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room upstairs",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "yh_harbor_lodge": {
+   "keeper": "The harbor master ()",
+   "greeting": "Come in out of the road. There is food on the table and a bed upstairs.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_miners_stew",
+     "name": "Miner's stew",
+     "price": 14,
+     "give": {
+      "miners_stew": 1
+     }
+    },
+    {
+     "id": "buy_roast_venison",
+     "name": "Roast venison",
+     "price": 25,
+     "give": {
+      "roast_venison": 1
+     }
+    },
+    {
+     "id": "buy_ale",
+     "name": "Ale",
+     "price": 11,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "destination": "hotel",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room upstairs",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "hawk_perch_house": {
+   "keeper": "Kit Swiftwing",
+   "greeting": "Come in out of the road. There is food on the table and a bed upstairs.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_hunters_pie",
+     "name": "Hunter's pie",
+     "price": 48,
+     "give": {
+      "hunters_pie": 1
+     }
+    },
+    {
+     "id": "buy_honey_tea",
+     "name": "Honey tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "buy_roast_venison",
+     "name": "Roast venison",
+     "price": 25,
+     "give": {
+      "roast_venison": 1
+     }
+    }
+   ],
+   "destination": "hotel",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room upstairs",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "coral_hut": {
+   "keeper": "Tobias Brine",
+   "greeting": "Come in out of the road. There is food on the table and a bed upstairs.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_nasi_goreng",
+     "name": "Nasi goreng",
+     "price": 14,
+     "give": {
+      "nasi_goreng": 1
+     }
+    },
+    {
+     "id": "buy_teh_manis",
+     "name": "Sweet tea",
+     "price": 8,
+     "give": {
+      "teh_manis": 1
+     }
+    },
+    {
+     "id": "buy_satay_skewer",
+     "name": "Satay skewers",
+     "price": 13,
+     "give": {
+      "satay_skewer": 1
+     }
+    }
+   ],
+   "destination": "hotel",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room upstairs",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "nh_house1": {
+   "keeper": "The house steward",
+   "greeting": "Guests are always welcome. Eat, rest, and tell me where you have been.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_noodle_soup",
+     "name": "Rice noodle soup",
+     "price": 13,
+     "give": {
+      "noodle_soup": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_rice_ball",
+     "name": "Rice ball",
+     "price": 13,
+     "give": {
+      "rice_ball": 1
+     }
+    }
+   ],
+   "destination": "residence",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "night",
+     "name": "The guest room",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "A made bed and a quiet house. Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "nh_house2": {
+   "keeper": "The house steward",
+   "greeting": "Guests are always welcome. Eat, rest, and tell me where you have been.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_noodle_soup",
+     "name": "Rice noodle soup",
+     "price": 13,
+     "give": {
+      "noodle_soup": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_rice_ball",
+     "name": "Rice ball",
+     "price": 13,
+     "give": {
+      "rice_ball": 1
+     }
+    }
+   ],
+   "destination": "residence",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "night",
+     "name": "The guest room",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "A made bed and a quiet house. Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "nh_house3": {
+   "keeper": "The house steward",
+   "greeting": "Guests are always welcome. Eat, rest, and tell me where you have been.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_noodle_soup",
+     "name": "Rice noodle soup",
+     "price": 13,
+     "give": {
+      "noodle_soup": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_rice_ball",
+     "name": "Rice ball",
+     "price": 13,
+     "give": {
+      "rice_ball": 1
+     }
+    }
+   ],
+   "destination": "residence",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "night",
+     "name": "The guest room",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "A made bed and a quiet house. Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "kw_balay": {
+   "keeper": "Hamin Salonga",
+   "greeting": "Guests are always welcome. Eat, rest, and tell me where you have been.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_adobo",
+     "name": "Chicken adobo",
+     "price": 15,
+     "give": {
+      "adobo": 1
+     }
+    },
+    {
+     "id": "buy_halo_halo",
+     "name": "Halo-halo",
+     "price": 14,
+     "give": {
+      "halo_halo": 1
+     }
+    },
+    {
+     "id": "buy_kapeng_barako",
+     "name": "Barako coffee",
+     "price": 11,
+     "give": {
+      "kapeng_barako": 1
+     }
+    }
+   ],
+   "destination": "residence",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "night",
+     "name": "The guest room",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "A made bed and a quiet house. Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "cider_house": {
+   "keeper": "Tamsin Orchardson",
+   "greeting": "Sit anywhere. The kitchen is warm and the plates are full.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_apple_tart",
+     "name": "Apple tart",
+     "price": 20,
+     "give": {
+      "apple_tart": 1
+     }
+    },
+    {
+     "id": "buy_hard_cider",
+     "name": "Hard cider",
+     "price": 28,
+     "give": {
+      "hard_cider": 1
+     }
+    },
+    {
+     "id": "buy_bread",
+     "name": "Farmhouse bread",
+     "price": 11,
+     "give": {
+      "bread": 1
+     }
+    }
+   ],
+   "destination": "restaurant",
+   "proposed": true
+  },
+  "flintbraid_oven": {
+   "keeper": "Yrsa Flintbraid",
+   "greeting": "Sit anywhere. The kitchen is warm and the plates are full.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_miners_stew",
+     "name": "Miner's stew",
+     "price": 14,
+     "give": {
+      "miners_stew": 1
+     }
+    },
+    {
+     "id": "buy_roast_venison",
+     "name": "Roast venison",
+     "price": 25,
+     "give": {
+      "roast_venison": 1
+     }
+    },
+    {
+     "id": "buy_ale",
+     "name": "Ale",
+     "price": 11,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "destination": "restaurant",
+   "proposed": true
+  },
+  "nh_tea": {
+   "keeper": "The keeper",
+   "greeting": "Sit anywhere. The kitchen is warm and the plates are full.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_noodle_soup",
+     "name": "Rice noodle soup",
+     "price": 13,
+     "give": {
+      "noodle_soup": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_rice_ball",
+     "name": "Rice ball",
+     "price": 13,
+     "give": {
+      "rice_ball": 1
+     }
+    }
+   ],
+   "destination": "restaurant",
+   "proposed": true
+  },
+  "jh_teahouse": {
+   "keeper": "The tea keeper",
+   "greeting": "Sit anywhere. The kitchen is warm and the plates are full.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_lotus_tea",
+     "name": "Lotus tea",
+     "price": 8,
+     "give": {
+      "lotus_tea": 1
+     }
+    },
+    {
+     "id": "buy_rice_ball",
+     "name": "Rice ball",
+     "price": 13,
+     "give": {
+      "rice_ball": 1
+     }
+    },
+    {
+     "id": "buy_tea_mochi",
+     "name": "Tea mochi",
+     "price": 20,
+     "give": {
+      "tea_mochi": 1
+     }
+    }
+   ],
+   "destination": "restaurant",
+   "proposed": true
+  },
+  "brisa_stage": {
+   "keeper": "Sunny Pellegrin",
+   "greeting": "The show is about to begin. Find a seat.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_bread",
+     "name": "Farmhouse bread",
+     "price": 11,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_veggie_soup",
+     "name": "Garden soup",
+     "price": 14,
+     "give": {
+      "veggie_soup": 1
+     }
+    }
+   ],
+   "destination": "venue",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "show",
+     "name": "A seat for the show",
+     "kind": "rest",
+     "fee": 5,
+     "blurb": "Enjoy the performance. Rest an hour and heal fully."
+    }
+   ]
+  },
+  "lh_puppet_theatre": {
+   "keeper": "Nguyen Hoang Yen",
+   "greeting": "The show is about to begin. Find a seat.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_noodle_soup",
+     "name": "Rice noodle soup",
+     "price": 13,
+     "give": {
+      "noodle_soup": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "destination": "venue",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "show",
+     "name": "A seat for the show",
+     "kind": "rest",
+     "fee": 5,
+     "blurb": "Enjoy the performance. Rest an hour and heal fully."
+    }
+   ]
+  },
+  "cs_gamelan_bowl": {
+   "keeper": "Laksmi Dewi",
+   "greeting": "The show is about to begin. Find a seat.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_nasi_goreng",
+     "name": "Nasi goreng",
+     "price": 14,
+     "give": {
+      "nasi_goreng": 1
+     }
+    },
+    {
+     "id": "buy_teh_manis",
+     "name": "Sweet tea",
+     "price": 8,
+     "give": {
+      "teh_manis": 1
+     }
+    }
+   ],
+   "destination": "venue",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "show",
+     "name": "A seat for the show",
+     "kind": "rest",
+     "fee": 6,
+     "blurb": "Enjoy the performance. Rest an hour and heal fully."
+    }
+   ]
+  },
+  "lm_organ": {
+   "keeper": "Pilar Cabrera",
+   "greeting": "The show is about to begin. Find a seat.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_adobo",
+     "name": "Chicken adobo",
+     "price": 15,
+     "give": {
+      "adobo": 1
+     }
+    },
+    {
+     "id": "buy_halo_halo",
+     "name": "Halo-halo",
+     "price": 14,
+     "give": {
+      "halo_halo": 1
+     }
+    }
+   ],
+   "destination": "venue",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "show",
+     "name": "A seat for the show",
+     "kind": "rest",
+     "fee": 5,
+     "blurb": "Enjoy the performance. Rest an hour and heal fully."
+    }
+   ]
+  },
+  "vg_puppets": {
+   "keeper": "Caspar Wynn",
+   "greeting": "The show is about to begin. Find a seat.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_bean_chili",
+     "name": "Bean chili",
+     "price": 18,
+     "give": {
+      "bean_chili": 1
+     }
+    },
+    {
+     "id": "buy_garlic_bread",
+     "name": "Garlic bread",
+     "price": 20,
+     "give": {
+      "garlic_bread": 1
+     }
+    }
+   ],
+   "destination": "venue",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "show",
+     "name": "A seat for the show",
+     "kind": "rest",
+     "fee": 5,
+     "blurb": "Enjoy the performance. Rest an hour and heal fully."
+    }
+   ]
+  },
+  "vg_techno": {
+   "keeper": "Juno Vance",
+   "greeting": "The show is about to begin. Find a seat.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_bean_chili",
+     "name": "Bean chili",
+     "price": 18,
+     "give": {
+      "bean_chili": 1
+     }
+    },
+    {
+     "id": "buy_garlic_bread",
+     "name": "Garlic bread",
+     "price": 20,
+     "give": {
+      "garlic_bread": 1
+     }
+    }
+   ],
+   "destination": "venue",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "show",
+     "name": "A seat for the show",
+     "kind": "rest",
+     "fee": 6,
+     "blurb": "Enjoy the performance. Rest an hour and heal fully."
+    }
+   ]
+  },
+  "arsenale_arena": {
+   "keeper": "Livia Corsini ()",
+   "greeting": "The show is about to begin. Find a seat.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_bread",
+     "name": "Farmhouse bread",
+     "price": 11,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_veggie_soup",
+     "name": "Garden soup",
+     "price": 14,
+     "give": {
+      "veggie_soup": 1
+     }
+    }
+   ],
+   "destination": "venue",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "show",
+     "name": "A seat for the show",
+     "kind": "rest",
+     "fee": 6,
+     "blurb": "Enjoy the performance. Rest an hour and heal fully."
+    }
+   ]
+  },
+  "nh_spa": {
+   "keeper": "The keeper",
+   "greeting": "The water is hot and the towels are clean. Take your time.",
+   "buys": [],
+   "sells": [],
+   "destination": "bath",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "bath",
+     "name": "The hot spring",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "Soak and recover. Restores mana."
+    }
+   ]
+  },
+  "jh_onsen": {
+   "keeper": "The spring keeper",
+   "greeting": "The water is hot and the towels are clean. Take your time.",
+   "buys": [],
+   "sells": [],
+   "destination": "bath",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "bath",
+     "name": "The hot spring",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "Soak and recover. Restores mana."
+    }
+   ]
   }
  },
  "investments": [

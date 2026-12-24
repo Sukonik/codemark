@@ -68,7 +68,7 @@ for site in HL["sites"]:
     sid = site["id"]
     if sid not in M or site["kind"] not in ("manor", "winery", "apiary", "ranch"): continue
     rng.seed("manor-" + sid)                                       # each estate has its own stable cast
-    m = M[sid]; x, y, w, h = site["rect"]; name = site["name"]; hands = site["hands"]; wine = m.get("kind") == "winery"; kind = m.get("kind", "manor"); unit, unit1 = {"apiary": ("jars", "jar"), "ranch": ("pails", "pail")}.get(kind, ("{unit}", "basket"))
+    m = M[sid]; x, y, w, h = site["rect"]; name = site["name"]; hands = site["hands"]; wine = m.get("kind") == "winery"; kind = m.get("kind", "manor"); unit, unit1 = {"apiary": ("jars", "jar"), "ranch": ("pails", "pail")}.get(kind, ("baskets", "basket"))
     if kind in ("apiary", "ranch"): site["price"] = m["price"]
     if wine: m["crops"] = list(dict.fromkeys(k for wn in m["wines"] for k in wn[2])); site["price"] = m["price"]
     price = site["price"]; crop0 = m["crops"][0]

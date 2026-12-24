@@ -17,7 +17,7 @@ const gate = W.gates.find(g => g.id === 'k8_gateway'); assert.equal(gate.flag, '
 for (let y = 20; y < 300; y += 10) { assert.ok(!'.,:n'.includes(t(699, y)) || y === 41 || (y >= 40 && y <= 43), `no land bridge at 699,${y}`); }
 // v0.38.31 the six isles with buildings
 for (const [id, look] of [['jh_crimson', 'pagoda'], ['jh_longwater', 'boathouse'], ['jh_twinwake', 'teahouse'], ['jh_discovery', 'lotus'], ['jh_lantern', 'sandgarden'], ['jh_whisper', 'onsen']]) {
-  const b = W.buildings.find(x => x.id === 'jh_' + look), p = W.places.find(x => x.id === id); assert.ok(b && p && b.kind === 'hall' && b.lines.length === 3, id);
+  const b = W.buildings.find(x => x.id === 'jh_' + look), p = W.places.find(x => x.id === id); assert.ok(b && p && (b.kind === 'hall' || b.destination) && b.lines.length === 3, id);   // v0.40.9.1: two isles' buildings became a teahouse and a hot spring
   assert.ok(b.x >= p.rect[0] && b.x + b.w <= p.rect[2] && b.y >= p.rect[1] && b.y + b.h <= p.rect[3], id + ' building on its isle'); assert.ok('.n'.includes(t(b.door[0], b.door[1])), id + ' door on land');
   for (const l of b.lines) assert.ok(!/—/.test(l), id); }
 for (const z of ['sz_jade_north', 'sz_jade_east', 'sz_jade_south']) assert.ok(Z.zones.find(x => x.id === z), z);

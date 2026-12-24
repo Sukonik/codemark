@@ -10,7 +10,7 @@ for (const need of ['Harbor Office', 'Grand Marketplace', 'Exchange Bank', 'Tea 
 // everything is reachable on foot from the harbor pier
 const dock = W.docks.find(d => d.id === 'nanhai_harbor'); assert.ok(dock); const start = [dock.rect[0] + 1, dock.rect[1]]; assert.equal(t(...start), '=');
 const seen = new Set([start.join(',')]), q = [start]; while (q.length) { const [x, y] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (!seen.has(k) && '.:Pn='.includes(t(nx, ny) || '#')) { seen.add(k); q.push([nx, ny]); } } }
-for (const b of bs) { assert.ok(seen.has(b.door.join(',')), b.id + ' door is reachable'); assert.equal(b.kind, 'hall'); for (const l of b.lines) assert.ok(!/—/.test(l), b.id); }
+for (const b of bs) { assert.ok(seen.has(b.door.join(',')), b.id + ' door is reachable'); assert.ok(b.kind === 'hall' || b.destination, b.id + ' hall or destination'); for (const l of b.lines) assert.ok(!/—/.test(l), b.id); }
 for (const c of W.chests.filter(c => c.id.startsWith('ch_nanhai_'))) assert.ok(seen.has(c.x + ',' + c.y) || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has((c.x + dx) + ',' + (c.y + dy))), 'chest reachable');
 // people
 const people = NJ.npcs.filter(n => n.where === 'Nanhai Island'); assert.equal(people.length, 6);

@@ -15,7 +15,7 @@ for (const b of B) {
   assert.ok(['quayhouse', 'ochre', 'lotus', 'boathouse', 'ropeloft', 'dockshed'].includes(b.look), b.id + ' look');
   assert.ok(b.keeper && b.lines.length === 2 && !/—/.test(b.lines.join('')), b.id + ' keeper and lines');
   assert.ok(':='.includes(tile(b.door[0], b.door[1])), b.id + ' door is on a path or boardwalk');
-  if (b.kind === 'shop') { const s = D.biz.shops[b.id]; assert.ok(s && s.proposed && s.sells.length >= 3, b.id + ' shop'); for (const o of s.sells) for (const k of Object.keys(o.give || {})) assert.ok(D.items.items.some(i => i.id === k), b.id + ' sells a real item ' + k); for (const k of s.buys) assert.ok(D.items.items.some(i => i.id === k), b.id + ' buys a real item ' + k); }
+  if (b.kind === 'shop') { const s = D.biz.shops[b.id]; assert.ok(s && s.proposed && (s.sells.length >= 3 || s.destination), b.id + ' shop'); for (const o of s.sells) for (const k of Object.keys(o.give || {})) assert.ok(D.items.items.some(i => i.id === k), b.id + ' sells a real item ' + k); for (const k of s.buys) assert.ok(D.items.items.some(i => i.id === k), b.id + ' buys a real item ' + k); }
 }
 // people: proposed, registry, standing on walkable ground, no em dashes
 const people = D.npcs.npcs.filter(n => n.where === 'Lienhoa'); assert.equal(people.length, 11);
