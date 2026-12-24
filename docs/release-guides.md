@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Deep Gate fix (v0.39.8.3)
+
+Deep Gate fix.
+
 ## Living Estates II and open wilds (v0.39.8.2)
 
 Living Estates II and open wilds.
