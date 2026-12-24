@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Any quest opens the Deep Gate (v0.40.8)
+
+Any quest opens the Deep Gate.
+
 ## Deep Gate fix (v0.40.7)
 
 Deep Gate fix.
