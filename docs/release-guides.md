@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Follower Lives (v0.40.9.3)
+
+Follower Lives.
+
 ## Travel Destinations II (v0.40.9.2)
 
 Travel Destinations II.

@@ -15724,6 +15724,306 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG Travel Destinations character"
+  },
+  {
+   "id": "ysa_dunmere",
+   "name": "Ysa Dunmere",
+   "x": 207,
+   "y": 526,
+   "cloak": "#3a2a4a",
+   "skin": "#5a3a2a",
+   "role": "Smith at the Forgewrights' Hall",
+   "where": "The Forgewrights' Hall",
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "I am Ysa. Dark elves forge by lamplight. The metal listens better in the dark.",
+    "Dark elf, 33. Smith at the Forgewrights' Hall. I would travel if the right person asked.",
+    "Ask me about my plans, if you are the kind who listens."
+   ],
+   "doing": [
+    "Smith, hard at work."
+   ],
+   "bio": "Dark elf. Smith at the Forgewrights' Hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Follower Lives character"
+  },
+  {
+   "id": "sera_lumeth",
+   "name": "Sera Lumeth",
+   "x": 107,
+   "y": 348,
+   "cloak": "#f8f4ec",
+   "skin": "#f0d4bc",
+   "role": "Healer at the Arcanum",
+   "where": "The Arcanum",
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "Sera Lumeth. High elves are taught to heal first and argue second. I try to honor the order.",
+    "High elf, 38. Healer at the Arcanum. I would travel if the right person asked.",
+    "Ask me about my plans, if you are the kind who listens."
+   ],
+   "doing": [
+    "Healer, hard at work."
+   ],
+   "bio": "High elf. Healer at the Arcanum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Follower Lives character"
+  },
+  {
+   "id": "wren_ivyleaf",
+   "name": "Wren Ivyleaf",
+   "x": 837,
+   "y": 328,
+   "cloak": "#3a6a3a",
+   "skin": "#ecd0b4",
+   "role": "Storyteller at the Drowned Scriptorium",
+   "where": "The Drowned Scriptorium",
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "Wren. Wood elves keep the old stories in their trees. I carry a few in my pockets, just in case.",
+    "Wood elf, 41. Storyteller at the Drowned Scriptorium. I would travel if the right person asked.",
+    "Ask me about my plans, if you are the kind who listens."
+   ],
+   "doing": [
+    "Storyteller, hard at work."
+   ],
+   "bio": "Wood elf. Storyteller at the Drowned Scriptorium. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Follower Lives character"
+  },
+  {
+   "id": "bree_hollis",
+   "name": "Bree Hollis",
+   "x": 67,
+   "y": 273,
+   "cloak": "#b04a2a",
+   "skin": "#c89060",
+   "role": "Gate cheerer at the Oathhall",
+   "where": "The Oathhall",
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "Bree! Dog-folk make friends at the speed of a wagging tail. Hello, hello!",
+    "Dog-folk, 21. Gate cheerer at the Oathhall. I would travel if the right person asked.",
+    "Ask me about my plans, if you are the kind who listens."
+   ],
+   "doing": [
+    "Gate cheerer, hard at work."
+   ],
+   "bio": "Dog-folk. Gate cheerer at the Oathhall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Follower Lives character"
+  },
+  {
+   "id": "tor_gale",
+   "name": "Tor Gale",
+   "x": 158,
+   "y": 467,
+   "cloak": "#8a6a3a",
+   "skin": "#b07a4a",
+   "role": "Guide at the Dune Riders' Post",
+   "where": "The Dune Riders' Post",
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "Tor Gale. Dog-folk are good at following. I am better at going first and looking back.",
+    "Dog-folk, 28. Guide at the Dune Riders' Post. I would travel if the right person asked.",
+    "Ask me about my plans, if you are the kind who listens."
+   ],
+   "doing": [
+    "Guide, hard at work."
+   ],
+   "bio": "Dog-folk. Guide at the Dune Riders' Post. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Follower Lives character"
+  },
+  {
+   "id": "sable_quick",
+   "name": "Sable Quick",
+   "x": 97,
+   "y": 72,
+   "cloak": "#2a2a3a",
+   "skin": "#8a8a90",
+   "role": "Gambler's smith at the Mine Gate",
+   "where": "Mine Gate",
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "Sable. Cat-folk smiths take big risks. Sometimes the blade is beautiful. Sometimes it is a spoon.",
+    "Cat-folk, 26. Gambler's smith at the Mine Gate. I would travel if the right person asked.",
+    "Ask me about my plans, if you are the kind who listens."
+   ],
+   "doing": [
+    "Gambler's smith, hard at work."
+   ],
+   "bio": "Cat-folk. Gambler's smith at the Mine Gate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Follower Lives character"
+  },
+  {
+   "id": "tira_vance",
+   "name": "Tira Vance",
+   "x": 757,
+   "y": -23,
+   "cloak": "#b06a22",
+   "skin": "#d8a860",
+   "role": "Warden at the Hunters' Notice Hall",
+   "where": "The Hunters' Notice Hall",
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "Tira Vance. Tiger-folk walk the old road that Gabe walked. I count my steps, as my family does.",
+    "Tiger-folk, 29. Warden at the Hunters' Notice Hall. I would travel if the right person asked.",
+    "Ask me about my plans, if you are the kind who listens."
+   ],
+   "doing": [
+    "Warden, hard at work."
+   ],
+   "bio": "Tiger-folk. Warden at the Hunters' Notice Hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Follower Lives character"
+  },
+  {
+   "id": "kes_talonne",
+   "name": "Kes Talonne",
+   "x": 181,
+   "y": 400,
+   "cloak": "#4a6a8a",
+   "skin": "#d8b890",
+   "role": "Watch scout at the Windward Watch",
+   "where": "The Windward Watch",
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "Kes Talonne. Avian-folk see farther. We just have to be reminded to look down once in a while.",
+    "Avian-folk, 25. Watch scout at the Windward Watch. I would travel if the right person asked.",
+    "Ask me about my plans, if you are the kind who listens."
+   ],
+   "doing": [
+    "Watch scout, hard at work."
+   ],
+   "bio": "Avian-folk. Watch scout at the Windward Watch. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Follower Lives character"
+  },
+  {
+   "id": "juni_reyard",
+   "name": "Juni Reyard",
+   "x": 17,
+   "y": 409,
+   "cloak": "#c8803a",
+   "skin": "#c07040",
+   "role": "Night owl at the Quiet Stash",
+   "where": "The Quiet Stash",
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "Juni. Fox-folk are night people. We pick up gossip with the dew and tell it before breakfast.",
+    "Fox-folk, 22. Night owl at the Quiet Stash. I would travel if the right person asked.",
+    "Ask me about my plans, if you are the kind who listens."
+   ],
+   "doing": [
+    "Night owl, hard at work."
+   ],
+   "bio": "Fox-folk. Night owl at the Quiet Stash. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Follower Lives character"
+  },
+  {
+   "id": "lutra_brook",
+   "name": "Lutra Brook",
+   "x": 399,
+   "y": 600,
+   "cloak": "#3a6a7a",
+   "skin": "#7a5a3a",
+   "role": "Boat helper at the Dhoni Boatyard",
+   "where": "The Dhoni Boatyard",
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "Lutra Brook. Mink-folk swim before they walk. I patch boats and people, mostly in that order.",
+    "Mink-folk, 23. Boat helper at the Dhoni Boatyard. I would travel if the right person asked.",
+    "Ask me about my plans, if you are the kind who listens."
+   ],
+   "doing": [
+    "Boat helper, hard at work."
+   ],
+   "bio": "Mink-folk. Boat helper at the Dhoni Boatyard. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Follower Lives character"
+  },
+  {
+   "id": "joss_marlowe",
+   "name": "Joss Marlowe",
+   "x": 98,
+   "y": 220,
+   "cloak": "#3a4a6a",
+   "skin": "#e0b090",
+   "role": "Warden at the Dunmore Wardhouse",
+   "where": "The Dunmore Wardhouse",
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "Joss Marlowe. I keep the border for Aldermark. Now I would like to keep a bit of the road for you.",
+    "Human, 34. Warden at the Dunmore Wardhouse. I would travel if the right person asked.",
+    "Ask me about my plans, if you are the kind who listens."
+   ],
+   "doing": [
+    "Warden, hard at work."
+   ],
+   "bio": "Human. Warden at the Dunmore Wardhouse. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Follower Lives character"
+  },
+  {
+   "id": "odo_fenwick",
+   "name": "Odo Fenwick",
+   "x": 65,
+   "y": 203,
+   "cloak": "#5a4a3a",
+   "skin": "#e8c8a8",
+   "role": "Keeper of tales at the Alder Archive",
+   "where": "The Alder Archive",
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "Odo Fenwick. Every crest ever made is kept in this archive, and the stories behind them are kept in me.",
+    "Human, 58. Keeper of tales at the Alder Archive. I would travel if the right person asked.",
+    "Ask me about my plans, if you are the kind who listens."
+   ],
+   "doing": [
+    "Keeper of tales, hard at work."
+   ],
+   "bio": "Human. Keeper of tales at the Alder Archive. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Follower Lives character"
   }
  ]
 }

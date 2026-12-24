@@ -11125,6 +11125,188 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Follower Lives (proposed)": [
+      {
+        "name": "Ysa Dunmere",
+        "where": "The Forgewrights' Hall",
+        "who": "Dark elf. Smith at the Forgewrights' Hall, age 33.",
+        "unique": "Dark elf smith.",
+        "design": {
+          "appearance": "Braid hair, apron.",
+          "signature": "hammer",
+          "hook": "A companion with a personal plan."
+        },
+        "setting": "Follower Lives",
+        "kingdom": "Follower Lives",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Sera Lumeth",
+        "where": "The Arcanum",
+        "who": "High elf. Healer at the Arcanum, age 38.",
+        "unique": "High elf healer.",
+        "design": {
+          "appearance": "Waves hair, robe.",
+          "signature": "staff",
+          "hook": "A companion with a personal plan."
+        },
+        "setting": "Follower Lives",
+        "kingdom": "Follower Lives",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Wren Ivyleaf",
+        "where": "The Drowned Scriptorium",
+        "who": "Wood elf. Storyteller at the Drowned Scriptorium, age 41.",
+        "unique": "Wood elf storyteller.",
+        "design": {
+          "appearance": "Ponytail hair, robe.",
+          "signature": "none",
+          "hook": "A companion with a personal plan."
+        },
+        "setting": "Follower Lives",
+        "kingdom": "Follower Lives",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bree Hollis",
+        "where": "The Oathhall",
+        "who": "Dog-folk. Gate cheerer at the Oathhall, age 21.",
+        "unique": "Dog-folk cheerful scout.",
+        "design": {
+          "appearance": "Ponytail hair, tunic.",
+          "signature": "none",
+          "hook": "A companion with a personal plan."
+        },
+        "setting": "Follower Lives",
+        "kingdom": "Follower Lives",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tor Gale",
+        "where": "The Dune Riders' Post",
+        "who": "Dog-folk. Guide at the Dune Riders' Post, age 28.",
+        "unique": "Dog-folk scout.",
+        "design": {
+          "appearance": "Short hair, leather.",
+          "signature": "none",
+          "hook": "A companion with a personal plan."
+        },
+        "setting": "Follower Lives",
+        "kingdom": "Follower Lives",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Sable Quick",
+        "where": "Mine Gate",
+        "who": "Cat-folk. Gambler's smith at the Mine Gate, age 26.",
+        "unique": "Cat-folk gambler smith.",
+        "design": {
+          "appearance": "Braid hair, apron.",
+          "signature": "hammer",
+          "hook": "A companion with a personal plan."
+        },
+        "setting": "Follower Lives",
+        "kingdom": "Follower Lives",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tira Vance",
+        "where": "The Hunters' Notice Hall",
+        "who": "Tiger-folk. Warden at the Hunters' Notice Hall, age 29.",
+        "unique": "Tiger-folk warrior.",
+        "design": {
+          "appearance": "Long hair, leather.",
+          "signature": "greatsword",
+          "hook": "A companion with a personal plan."
+        },
+        "setting": "Follower Lives",
+        "kingdom": "Follower Lives",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kes Talonne",
+        "where": "The Windward Watch",
+        "who": "Avian-folk. Watch scout at the Windward Watch, age 25.",
+        "unique": "Avian-folk scout.",
+        "design": {
+          "appearance": "Ponytail hair, warden.",
+          "signature": "bow",
+          "hook": "A companion with a personal plan."
+        },
+        "setting": "Follower Lives",
+        "kingdom": "Follower Lives",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Juni Reyard",
+        "where": "The Quiet Stash",
+        "who": "Fox-folk. Night owl at the Quiet Stash, age 22.",
+        "unique": "Fox-folk storyteller.",
+        "design": {
+          "appearance": "Waves hair, robe.",
+          "signature": "none",
+          "hook": "A companion with a personal plan."
+        },
+        "setting": "Follower Lives",
+        "kingdom": "Follower Lives",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Lutra Brook",
+        "where": "The Dhoni Boatyard",
+        "who": "Mink-folk. Boat helper at the Dhoni Boatyard, age 23.",
+        "unique": "Mink-folk medic.",
+        "design": {
+          "appearance": "Short hair, apron.",
+          "signature": "none",
+          "hook": "A companion with a personal plan."
+        },
+        "setting": "Follower Lives",
+        "kingdom": "Follower Lives",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Joss Marlowe",
+        "where": "The Dunmore Wardhouse",
+        "who": "Human. Warden at the Dunmore Wardhouse, age 34.",
+        "unique": "Human border warden.",
+        "design": {
+          "appearance": "Braid hair, warden.",
+          "signature": "sword",
+          "hook": "A companion with a personal plan."
+        },
+        "setting": "Follower Lives",
+        "kingdom": "Follower Lives",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Odo Fenwick",
+        "where": "The Alder Archive",
+        "who": "Human. Keeper of tales at the Alder Archive, age 58.",
+        "unique": "Human storyteller.",
+        "design": {
+          "appearance": "Short hair, coat.",
+          "signature": "none",
+          "hook": "A companion with a personal plan."
+        },
+        "setting": "Follower Lives",
+        "kingdom": "Follower Lives",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

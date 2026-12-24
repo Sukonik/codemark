@@ -468,7 +468,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.saveAcc > 20000) { this.saveAcc = 0; G.autosave(); }
 
     this.updateResources(time);
-    this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); this.workBob(time); updateDungeons(this, time, delta);
+    this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); this.workBob(time); this.warnMobs(time); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
     this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time); this.updateGiftedCompanions();
     updateHomeArt(this); cacheArt(this); updateElemental(this, time); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
@@ -487,6 +487,12 @@ export class WorldScene extends Phaser.Scene {
     this.faunaKeys ||= {}; this.faunaCount = {}; this.faunaZones = [...Z, ...(G.D.estateprops?.herds || [])].filter(z => A[z.animal] && G.animalDef(z.animal)).map(z => ({ z, done: false }));
     this.spawnFaunaNear(true);
   }
+  followerLifeEvent(e) {   // v0.40.9.3: a companion marks a milestone, and sometimes hands you something they made
+    const name = G.npcInfo(e.id).name, g = e.gift;
+    const note = !g ? '' : g.weapon ? `${name} made you the ${g.weapon.name} (${(G.D.weapons.tiers[g.tier] || {}).label || g.tier})${g.dup ? ' (you had one, so it became gold)' : ''}` : g.gold ? `${name} gave you ${g.gold} gold` : g.item ? `${name} gave you ${g.item.n || 1} ${G.item(g.item.id)?.name || g.item.id}` : '';
+    const lines = (e.say || []).map(l => [name, l]); const done = () => { if (note) toast(note, g?.tier === 'super' ? 'gold big' : 'good'); refreshHud(); };
+    lines.length ? dialog(lines, done) : done();
+  }
   estateOwned(site, up) { return !!G.S.ventures?.[site]?.upgrades?.includes(up); }
   buildEstateProps() {   // v0.39.8.2 Living Estates II: farm furniture (non-blocking) and the extras that appear when an estate upgrade is bought
     this.estateProps = (G.D.estateprops?.props || []).map(p => {
@@ -496,6 +502,10 @@ export class WorldScene extends Phaser.Scene {
     }).filter(Boolean); this.refreshEstateProps();
   }
   refreshEstateProps() { for (const e of this.estateProps || []) e.s.setVisible(!e.p.needs || this.estateOwned(e.p.site, e.p.needs)); }
+  warnMobs(time) {   // v0.40.9.3: a medic who knows a creature warns you the first time you meet it
+    if (time < (this.warnAt || 0)) return; this.warnAt = time + 1500; const S = G.S;
+    for (const sl of this.slimes || []) { if (sl.hp <= 0 || !sl.kind || Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) > 320) continue; const a = G.followerMobAdvice(sl.kind); if (a) { subtitle(a.name, a.line, { kind: 'companion' }); return; } }
+  }
   workBob(time) {   // v0.39.8.2: estate hands work in silence: a slow lift and settle, no floating text
     const S = G.S, r = 420;
     for (const n of this.npcs) {
@@ -1260,7 +1270,7 @@ export class WorldScene extends Phaser.Scene {
     this.tweens.add({ targets: r.s, x: r.s.x + 2, duration: 40, yoyo: true, repeat: 1 });
     if (Math.random() > Math.min(0.95, r.cfg.chance + 0.03 * (lvl - 1) + G.weaponGather(r.cfg.skill))) { this.float(r.s.x, r.s.y - 30, 'miss', '#ccc'); return; }
     const gx = 1 + G.perkVal('gatherer', 'extra', 0); G.give(r.cfg.item, gx);
-    G.addXp(r.cfg.skill, r.cfg.xp);
+    G.addXp(r.cfg.skill, r.cfg.xp); G.noteGather(r.cfg.skill);   // v0.40.9.3: companions notice how much you chop and mine
     this.float(r.s.x, r.s.y - 34, `+${gx} ${G.item(r.cfg.item).name}`, '#f3e3a8');
     const bonus = G.miningBonus(r.cfg); if (bonus) { G.give(bonus, 1); this.float(r.s.x, r.s.y - 52, `+1 ${G.item(bonus).name}`, '#e8c01a'); }
     r.down = this.time.now + r.cfg.respawn * 1000; this.cut.add(r);
@@ -1771,7 +1781,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   talk(n) {
-    const m = G.meet(n.id);
+    const m = G.meet(n.id); this.time.delayedCall(2600, () => { const r = G.followerReact(n.id); if (r) subtitle(r.name, r.line, { kind: 'companion' }); });   // v0.40.9.3: a companion adds a thought
     if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
     const companions=G.regionalPetsOf(n.id);
@@ -2705,6 +2715,11 @@ export class WorldScene extends Phaser.Scene {
       const made = S.biz.brewery.ale - before, earned = S.gold - gold;
       toast(full ? `Day ${S.time.day}. You wake rested.` : 'You rest for an hour.', 'good');
       if (S.owns.brewery && (made > 0 || earned > 0)) toast(earned > 0 ? `Overnight: your brewery earned ${earned} gold.` : `Overnight: ${made} ale brewed.`, 'gold big');
+      if (full) {   // v0.40.9.3: a story at bedtime, and gladness at the profit of a new day
+        const st = G.followerStory(), sl = G.followerSleepy(earned);
+        if (st) this.time.delayedCall(900, () => dialog(st.chapter.lines.map(l => [st.name, l]), () => toast(`${st.name} told you: ${st.chapter.title} (${st.n} of ${st.of})`, 'gold')));
+        else if (sl) this.time.delayedCall(900, () => subtitle(sl.name, sl.line, { kind: 'companion' }));
+      }
     });
   }
 
@@ -2771,6 +2786,7 @@ export class WorldScene extends Phaser.Scene {
     if (type === 'estate-report') toast(`Morning commerce report: ${info.n} estate${info.n > 1 ? 's' : ''} earned ${info.sum} gold.`, 'gold big');
     if (type === 'contract') toast(`Dawn: Hilde paid ${info.gold} gold for ${info.ale} ale.`, 'gold big');
     if (type === 'quest-done') this.updateQuestNpcs();
+    if (type === 'follower-life') this.followerLifeEvent(info);
     if (type === 'deep-gate') toast('The Deep Gate to Hammerdeep is open', '');
     if (type === 'look') this.applyLook();
     if (type === 'lumenform') this.syncLumen();
