@@ -333,6 +333,12 @@
    "name": "Rumor: a city beneath the sea",
    "always": true,
    "hideIf": "coral_square"
+  },
+  {
+   "id": "dragons_reach",
+   "icon": "palm",
+   "kind": "island",
+   "major": true
   }
  ],
  "kingdoms": [
@@ -783,6 +789,19 @@
    "y": 41,
    "r": 6,
    "flag": "k8LandingSeen"
+  },
+  {
+   "id": "dragons_reach_rumor",
+   "x": 640,
+   "y": 70,
+   "r": 90,
+   "flag": "dragonIslandHeard",
+   "needsFlag": "k8Open",
+   "title": "A Green Island",
+   "lines": [
+    "Look at the horizon. There is an island out here, thick with trees, and a plume of warm air above its northern peak.",
+    "I would bet a month of tea there are dragons. The compass will show you the pier on its south side."
+   ]
   }
  ]
 }

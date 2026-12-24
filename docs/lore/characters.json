@@ -11307,6 +11307,233 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Dragon's Reach (proposed)": [
+      {
+        "name": "Mara Quay",
+        "where": "Tangelo Harbor Office",
+        "who": "Human. Harbor master, age 41.",
+        "unique": "Harbor master.",
+        "design": {
+          "appearance": "Braid hair, coat.",
+          "signature": "none",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Wick Tanager",
+        "where": "The Wandering Orange Inn",
+        "who": "Human. Keeper of the Wandering Orange Inn, age 46.",
+        "unique": "Keeper of the Wandering Orange Inn.",
+        "design": {
+          "appearance": "Short hair, apron.",
+          "signature": "ladle",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Pia Ledger",
+        "where": "The Adventurers' Hall",
+        "who": "Human. Clerk of the Adventurers' Hall, age 31.",
+        "unique": "Clerk of the Adventurers' Hall.",
+        "design": {
+          "appearance": "Bun hair, coat.",
+          "signature": "satchel",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Sol Tanager",
+        "where": "Tideglass Resort",
+        "who": "Human. Manager of the Tideglass Resort, age 38.",
+        "unique": "Manager of the Tideglass Resort.",
+        "design": {
+          "appearance": "Waves hair, dress.",
+          "signature": "none",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Elo Lift",
+        "where": "Tangelo Harbor Office",
+        "who": "Human. Tinkerer at the Caiman Ford, age 24.",
+        "unique": "Tinkerer at the Caiman Ford.",
+        "design": {
+          "appearance": "Ponytail hair, apron.",
+          "signature": "satchel",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ai Hata",
+        "where": "Aihata Garden House",
+        "who": "Human. Gardener and teacher of Hopfield, age 33.",
+        "unique": "Gardener and teacher of Hopfield.",
+        "design": {
+          "appearance": "Braid hair, apron.",
+          "signature": "herb",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Lily Heil",
+        "where": "Tideglass Resort",
+        "who": "Human. Envoy at the Tideglass Resort, age 25.",
+        "unique": "Envoy at the Tideglass Resort.",
+        "design": {
+          "appearance": "Long hair, dress.",
+          "signature": "none",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hopa Burrow",
+        "where": "Hopfield Burrow Hall",
+        "who": "Rabbit-folk. Elder of Hopfield, age 58.",
+        "unique": "Elder of Hopfield.",
+        "design": {
+          "appearance": "Waves hair, robe.",
+          "signature": "staff",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Shay Hau",
+        "where": "Hopfield Market",
+        "who": "Rabbit-folk. Champion of Hopfield, age 24.",
+        "unique": "Champion of Hopfield.",
+        "design": {
+          "appearance": "Ponytail hair, leather.",
+          "signature": "hammer",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tia Clar",
+        "where": "The Dragon's Refuge",
+        "who": "Dragon-folk. Caretaker of the Dragon's Refuge, age 30.",
+        "unique": "Caretaker of the Dragon's Refuge.",
+        "design": {
+          "appearance": "Long hair, warden.",
+          "signature": "spear",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Yu Nocturne",
+        "where": "The Ape Lair survey camp",
+        "who": "Night-born. Survey mage at the Lair camp, age 29.",
+        "unique": "Survey mage at the Lair camp.",
+        "design": {
+          "appearance": "Long hair, robe.",
+          "signature": "wand",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kay Shira",
+        "where": "Lantern Chapel and Clinic",
+        "who": "Human. Healer of the Lantern Chapel, age 26.",
+        "unique": "Healer of the Lantern Chapel.",
+        "design": {
+          "appearance": "Bun hair, robe.",
+          "signature": "staff",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Shu Yuzu",
+        "where": "The Adventurers' Hall",
+        "who": "Human. Swordswoman of the Adventurers' Hall, age 27.",
+        "unique": "Swordswoman of the Adventurers' Hall.",
+        "design": {
+          "appearance": "Ponytail hair, battle.",
+          "signature": "estoc",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Haj Nagu",
+        "where": "Brightmetal Forge",
+        "who": "Human. Smith of the Brightmetal Forge, age 28.",
+        "unique": "Smith of the Brightmetal Forge.",
+        "design": {
+          "appearance": "Short hair, apron.",
+          "signature": "hammer",
+          "hook": "Dragon's Reach."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bryn",
+        "where": "The Dragon's Refuge",
+        "who": "Dragon. A small blue and yellow dragon, young and curious.",
+        "unique": "A rideable, fire-breathing follower freed from the Ape Lair.",
+        "design": {
+          "appearance": "Blue back, yellow belly and wings, about 90 px.",
+          "signature": "Red fire bolts",
+          "hook": "A Dragon in a Cage."
+        },
+        "setting": "Dragon's Reach",
+        "kingdom": "Dragon's Reach",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

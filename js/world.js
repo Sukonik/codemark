@@ -31,6 +31,7 @@ import { makeJadeMobs } from './jademobs.js';
 import { updateElemental } from './elemental.js';
 import { makeVehicleArt, SEAT, VEHICLE_SIZE, VEHICLE_SCALE } from './vehart.js';
 import { updateHomeArt, homeTargets, homeDoor, useHomeFeature } from './interior.js';
+import { makeDragonArt } from './dragonart.js';
 import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
 const T = 32;
@@ -44,6 +45,7 @@ export class WorldScene extends Phaser.Scene {
   constructor() { super('world'); }
 
   create() {
+    if (G.S?.dragon) G.S.dragon.riding = false;   // v0.40.9.5: you always start a session on the ground
     calmCamera(this.cameras.main);   // v0.36.21: reduced motion turns off shakes and flashes
     const D = G.D, S = G.S, W = D.world;
     const NORTH = W.north?.rows || [];   // v0.21.6.1: land above row 0 (rows y = -N .. -1). Every old coordinate stays the same; oy is the offset into the grids.
@@ -56,6 +58,7 @@ export class WorldScene extends Phaser.Scene {
     this.v6recipe = id => D.sprites.people?.[id] || D.sprites.outfits?.[id];
     // v0.12.3: paper-cut people from Sprite Studio v6, with the old sprite as the fallback
     D.npcs.npcs.forEach(n => n.goblin ? makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }) : makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
+    makeDragonArt(this);   // v0.40.9.5: Bryn's picture replaces the person picture the loop above made for him
     G.weaponsOfTier('ok', false, true).forEach(w => makeWeapon(this, w));
     makeCamp(this, W.tents || []);
     W.buildings.forEach(b => b.kind === 'base' ? makeBase(this, b, G.baseKind(b.base)) : makeBuilding(this, b));
@@ -308,7 +311,12 @@ export class WorldScene extends Phaser.Scene {
     return w(x - hw, y - hh) && w(x + hw, y - hh) && w(x - hw, y + hh) && w(x + hw, y + hh);
   }
   get sailing() { return !!G.S?.boat?.using; }
+  get flying() { return !!G.S?.dragon?.riding; }
   moveBody(o, dx, dy) {
+    if (o === G.S.pos && this.flying) {   // v0.40.9.5: on Bryn's back you fly over water and land alike, inside the Jade Sea zone
+      const Z = G.FLIGHT_ZONE, inZ = (x, y) => x >= Z[0] * T && x <= (Z[2] + 1) * T && y >= Z[1] * T && y <= (Z[3] + 1) * T;
+      if (dx && inZ(o.x + dx, o.y)) o.x += dx; if (dy && inZ(o.x, o.y + dy)) o.y += dy; return;
+    }
     const sea = o.sea || (o === G.S.pos && this.sailing), ok = (x, y) => sea ? this.freeWater(x, y, o.sea ? 10 : 7, o.sea ? 8 : 5) : this.free(x, y);
     if (dx && ok(o.x + dx, o.y)) o.x += dx;
     if (dy && ok(o.x, o.y + dy)) o.y += dy;
@@ -446,9 +454,10 @@ export class WorldScene extends Phaser.Scene {
     if (this.moving) setCompassHeading(Math.atan2(vx, -vy) * 180 / Math.PI);   // v0.25.3.5: the compass ribbon follows the way you walk
     tickCompassRibbon(time);
     if (this.moving) {
-      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1) * (G.underwater() ? 1 + 0.06 * G.diveUpgrades() : 1);
+      const spd = SPEED * (this.flying ? 1.6 : 1) * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1) * (G.underwater() ? 1 + 0.06 * G.diveUpgrades() : 1);
       if (this.time.now >= this.webUntil && this.time.now >= this.stunUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
+      this.aimX = vx; this.aimY = vy;   // the way you last flew or walked: where Bryn's fire goes
     }
     if (this.heroKey && this.player.anims) { const want = this.moving ? 'walk' : 'idle', cur = this.player.anims.currentAnim?.key; if (cur !== this.heroKey + ':' + want) this.player.play(this.heroKey + ':' + want, true); }
 
@@ -468,7 +477,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.saveAcc > 20000) { this.saveAcc = 0; G.autosave(); }
 
     this.updateResources(time);
-    this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); this.workBob(time); this.warnMobs(time); updateDungeons(this, time, delta);
+    this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); this.updateBolts(dt); this.workBob(time); this.warnMobs(time); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
     this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time); this.updateGiftedCompanions();
     updateHomeArt(this); cacheArt(this); updateElemental(this, time); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
@@ -636,7 +645,8 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;
     const riding = !!((S.mounts.riding && S.mounts.horse) || G.vehRiding()) && !this.sailing;
     this.player.setPosition(S.pos.x, S.pos.y - bob - (riding ? (G.vehRiding() ? 9 : 13) : 0)).setDepth(S.pos.y + (riding ? 1 : 0));
-    this.seatRider(riding, bob);   // v0.38.20: riders sit in the saddle instead of standing on the ride
+    this.seatRider(riding, bob);
+    if (this.flying) this.player.setPosition(S.pos.x + (this.player.flipX ? 4 : -4), S.pos.y - 36 - bob * 0.3).setDepth(S.pos.y + 3);   // v0.40.9.5: sitting on Bryn's back   // v0.38.20: riders sit in the saddle instead of standing on the ride
     const lg = G.followerGap('lumen') - 17, lsh = G.compShown('lumen');   // v0.14.5: Lumen's follow distance (13 to 47 px) and show/hide
     let tx = S.pos.x + (this.player.flipX ? 13 + lg : -13 - lg), ty = S.pos.y - 36 + Math.sin(time / 380) * 3;   // hovers close at the shoulder
     if (this.lumenH) {                                                   // human form: walks beside you, with the glow above their head
@@ -1101,7 +1111,9 @@ export class WorldScene extends Phaser.Scene {
   updateTarget() {
     const S = G.S, px = S.pos.x, py = S.pos.y, dist = (x, y) => Math.hypot(x - px, y - py);
     let best = null;
-    const consider = (t, d, max) => { if (d <= max && (!best || d < best.d)) best = { ...t, d }; };
+    const consider = (t, d, max) => { if (this.flying && t.kind !== 'dragon') return; if (d <= max && (!best || d < best.d)) best = { ...t, d }; };
+    if (this.flying) consider({ kind: 'dragon', label: 'Land' }, 0, 99);
+    else if (G.brynInParty()) { const bn = this.npcs.find(x => x.id === 'bryn'); if (bn?.s?.visible) consider({ kind: 'dragon', label: 'Ride Bryn' }, dist(bn.s.x, bn.s.y), 80); }
     for (const ht of homeTargets(this)) consider({ kind: 'homeFeat', ref: ht, label: ht.f.label }, dist(ht.x, ht.y), 44);   // v0.38.15
     { const ca = G.D.k7story?.cache; if (ca && S.flags.k7Refused) consider({ kind: 'k7cache', label: S.flags.k7CacheOpened ? 'Look' : 'Open' }, dist(ca.x * T + 16, ca.y * T + 16), 46); }   // v0.38.17
     for (const c of this.chests) if (!S.chests[c.id]) consider({ kind: 'chest', ref: c, label: 'Open' }, dist(c.x * T + 16, c.y * T + 16), 46);
@@ -1172,6 +1184,7 @@ export class WorldScene extends Phaser.Scene {
     const t = this.target;
     this.cooldown = 380;
     if (t.kind === 'slime') { this.cooldown = G.equippedWeapon().cooldown; return this.swing2(t.ref); }
+    if (t.kind === 'dragon') return this.toggleDragon();
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
@@ -1200,7 +1213,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'deepspot') return this.deepSearch(t.ref);
     if (t.kind === 'secret') return this.openSecretBox(t.ref);
     if (t.kind === 'mermaid') return this.mermaidTalk(t.ref);
-    if (t.kind === 'dungeon' || t.kind === 'dungeonExit' || t.kind === 'valve') return useDungeonTarget(this, t);
+    if (t.kind === 'dungeon' || t.kind === 'dungeonExit' || t.kind === 'valve' || t.kind === 'cell') return useDungeonTarget(this, t);
     if (t.kind === 'door') {
       const k = t.ref.kind;
       if (t.ref.id === 'silver_shop' && !G.mansionOwned()) dialog([['Notice', 'The Silver Shop is vacant. Boards on the windows. A notice: "To let, through the owner of the Silver Mansion next door."']]);
@@ -1433,11 +1446,44 @@ export class WorldScene extends Phaser.Scene {
   swing2(sl) { const w = G.equippedWeapon(); if (w.hitAll) { this.cooldown = 0; return this.swing(); } this.attack(sl); }
   swing() {
     if (this.cooldown > 0) return;
+    if (this.flying) return this.dragonFire();
     const S = G.S, w = G.equippedWeapon();
     const inReach = this.slimes.map(sl => ({ sl, d: Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) })).filter(o => o.sl.hp > 0 && o.d <= w.reach).sort((a, b) => (w.ranged ? drakePriority(a.sl)-drakePriority(b.sl) : 0) || a.d - b.d);
     this.cooldown = w.cooldown;
     if (!inReach.length) { this.float(S.pos.x, S.pos.y - 40, w.ranged ? 'no target' : 'swish', '#ddd'); return; }
     if (w.hitAll) inReach.forEach(o => this.attack(o.sl)); else this.attack(inReach[0].sl);
+  }
+  toggleDragon() {   // v0.40.9.5: climb onto Bryn, or land
+    const S = G.S;
+    if (this.flying) {
+      let spot = null; const T0 = Math.floor(S.pos.x / T), T1 = Math.floor(S.pos.y / T);
+      for (let r = 0; r <= 8 && !spot; r++) for (let dy = -r; dy <= r && !spot; dy++) for (let dx = -r; dx <= r && !spot; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; const x = (T0 + dx) * T + 16, y = (T1 + dy) * T + 16; if (this.free(x, y, 8, 6) && !this.isDeadSpot(x, y)) spot = [x, y]; }
+      if (!spot) return toast('No place to land here. Fly to a beach, a dock or a clearing.', '');
+      S.pos.x = spot[0]; S.pos.y = spot[1]; G.setDragonRiding(false); this.trail.length = 0; this.refollow?.(); this.cameras.main.flash(200, 200, 230, 255); toast('You land. Bryn shakes out his wings.', 'good'); return;
+    }
+    const why = G.rideWhy(); if (why) return toast(why, '');
+    G.setDragonRiding(true); this.cameras.main.flash(260, 255, 230, 160);
+    toast('Hold on! Move to fly. Press attack to breathe fire. Act lands you.', 'gold big');
+  }
+  isDeadSpot(x, y) { const ch = G.D.world.rows[Math.floor(y / T)]?.[Math.floor(x / T)]; return ch === '~' || ch === 'H'; }
+  dragonFire() {   // v0.40.9.5: you steer, Bryn breathes. A red bolt flies the way you are heading (it leans toward a foe close to that line).
+    const S = G.S; this.cooldown = 430;
+    let dx = this.aimX || 0, dy = this.aimY || 0; const m = Math.hypot(dx, dy); if (m < 0.1) { dx = this.player.flipX ? -1 : 1; dy = 0; } else { dx /= m; dy /= m; }
+    let best = null, bd = 9999;
+    for (const sl of this.slimes) { if (sl.hp <= 0) continue; const rx = sl.x - S.pos.x, ry = sl.y - S.pos.y, d = Math.hypot(rx, ry); if (d > 380 || d < 20) continue; const cos = (rx * dx + ry * dy) / d; if (cos > 0.86 && d < bd) { bd = d; best = sl; } }
+    if (best) { const rx = best.x - S.pos.x, ry = best.y - 14 - S.pos.y, d = Math.hypot(rx, ry); dx = rx / d; dy = ry / d; }
+    const x0 = S.pos.x + dx * 46, y0 = S.pos.y - 14 + dy * 22, s = this.add.image(x0, y0, 'dragon_bolt').setDepth(S.pos.y + 20).setRotation(Math.atan2(dy, dx));
+    (this.bolts ||= []).push({ s, x: x0, y: y0, vx: dx * 560, vy: dy * 560, life: 0.65, dmg: Math.max(3, G.followerDamage('bryn').dmg + 1) });
+    this.tweens.add({ targets: G.partyIds().includes('bryn') ? this.npcs.find(n => n.id === 'bryn')?.s : null, scaleX: 0.48, scaleY: 0.42, duration: 70, yoyo: true });
+  }
+  updateBolts(dt) {
+    if (!this.bolts?.length) return;
+    for (const b of [...this.bolts]) {
+      b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; b.s.setPosition(b.x, b.y);
+      let hit = null; for (const sl of this.slimes) { if (sl.hp > 0 && Math.hypot(sl.x - b.x, (sl.y - 12) - b.y) < (sl.cfg?.dboss ? 46 : 22)) { hit = sl; break; } }
+      if (hit) { hit.by = 'dragon'; this.hitSrc = 'ranged'; this.hitEl = ['fire']; this.hurtSlime(hit, b.dmg, b.vx * 0.03, b.vy * 0.03, 'ranged', ['fire']); this.float(hit.x, hit.y - 40, 'fire!', '#ff9a4a'); this.cameras.main.shake(60, 0.002); }
+      if (hit || b.life <= 0) { b.s.destroy(); this.bolts.splice(this.bolts.indexOf(b), 1); }
+    }
   }
   castSlot(i) {   // v0.12.8: the quick spell buttons and keys 1 to 4
     const id = G.S.magic.slots[i]; if (!id || !G.S.magic.known.includes(id)) return;
@@ -2170,6 +2216,7 @@ export class WorldScene extends Phaser.Scene {
     this.time.delayedCall(3600, () => dialog([[G.petName(id), seen.length ? 'I flew a loop. I can see: ' + seen.map(o => `${o.name}, ${Math.round(o.d)} steps ${dir(o)}`).join('; ') + '.' : 'I flew a loop and saw nothing but open country.']]));
   }
   toggleRide() {
+    if (this.flying || (!G.S.mounts.horse && !G.vehRiding() && G.brynInParty())) return this.toggleDragon();   // v0.40.9.5: the Ride key lands you on Bryn, or climbs on when you have no horse
     const S = G.S;
     if (G.vehRiding()) { const r = G.vehDismount(); toast(r.msg, 'good'); refreshHud(); return; }   // the R key gets you off a vehicle too
     if (!G.horse()) return toast('You have no horse yet. Adopt one at Hartfield Ranch.');
@@ -2457,6 +2504,7 @@ export class WorldScene extends Phaser.Scene {
       const idx = party.indexOf(n.id);
       if (idx >= 0) {
         n.fstate = 'party';
+        if (n.id === 'bryn' && this.flying) { n.fx = S.pos.x; n.fy = S.pos.y; n.walking = 0; n.s.setPosition(S.pos.x, S.pos.y + 6 + Math.sin(time / 170) * 3).setDepth(S.pos.y + 1).setVisible(true).setFlipX(this.player.flipX).setAlpha(1); continue; }   // v0.40.9.5
         if (this.sailing) {                                                      // they ride along in the boat
           n.fx = S.pos.x + (idx - 1) * 12; n.fy = S.pos.y + 2 + (idx % 2) * 3; n.walking = 0;
           n.s.setPosition(n.fx, n.fy - 10 + Math.sin(time / 420 + idx) * 1.5).setDepth(S.pos.y + 1 + idx).setVisible(true);

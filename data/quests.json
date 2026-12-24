@@ -4148,6 +4148,185 @@
      ]
     }
    ]
+  },
+  {
+   "id": "caiman_crossing",
+   "title": "Crossing the Caiman River",
+   "giver": "elo_lift",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "dragons_reach"
+    }
+   ],
+   "hint": "Elo Lift, at the Tangelo harbor, has three clever ways to cross the Caiman River. Bring what she needs: six logs, three dragon fruit, or four planks and two logs.",
+   "done": [
+    [
+     "Elo Lift",
+     "Dry boots, no teeth marks, and a very good story. That is the best kind of crossing."
+    ]
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "crossingDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Elo Lift's three ideas for the river.",
+     "dialog": [
+      [
+       "Elo Lift",
+       "The Caiman River is two tiles wide and about forty crocodiles deep. Nobody swims it. I have three ideas, and you only need one."
+      ],
+      [
+       "Elo Lift",
+       "A raft: six logs. A lure: three dragon fruit. A rope bridge: four planks and two logs. Bring me any of them."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Elo Lift six logs, three dragon fruit, or four planks and two logs.",
+     "wait": {
+      "flag": "caimanCrossed"
+     },
+     "mapTargets": [
+      {
+       "npc": "elo_lift"
+      },
+      {
+       "xy": [
+        619,
+        105
+       ],
+       "name": "The Caiman Ford"
+      }
+     ],
+     "again": [
+      [
+       "Elo Lift",
+       "Six logs, three dragon fruit, or four planks and two logs. Any one will do."
+      ]
+     ]
+    },
+    {
+     "text": "Cross the river.",
+     "dialog": [
+      [
+       "Elo Lift",
+       "That is how you cross a river with teeth. The north is yours now: the jungle, Hopfield, the Refuge and the Ape Lair."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dragon_in_a_cage",
+   "title": "A Dragon in a Cage",
+   "giver": "tia_clar",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "dragonFordOpen"
+    }
+   ],
+   "hint": "Tia Clar at the Dragon's Refuge needs the young dragon Bryn freed from the Ape Lair in the west cliff. Beat the Ape Tyrant, take his key and open the large cell.",
+   "done": [
+    [
+     "Tia Clar",
+     "He is home, and he is flying. You gave him back the sky."
+    ]
+   ],
+   "reward": {
+    "gold": 300,
+    "flags": {
+     "brynHomeDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Tia Clar's story.",
+     "dialog": [
+      [
+       "Tia Clar",
+       "The Ape Tyrant took our youngest. You are the first who has come with a plan."
+      ]
+     ]
+    },
+    {
+     "text": "Speak with Tia Clar at the Dragon's Refuge.",
+     "wait": {
+      "flag": "tiaTold"
+     },
+     "mapTargets": [
+      {
+       "npc": "tia_clar"
+      }
+     ],
+     "again": [
+      [
+       "Tia Clar",
+       "The west cliff. The Ape Lair. Please hurry."
+      ]
+     ]
+    },
+    {
+     "text": "Defeat the Ape Tyrant in the Ape Lair (the west cliff). He drops the key.",
+     "wait": {
+      "flag": "apeTyrantSlain"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        590,
+        99
+       ],
+       "name": "The Ape Lair"
+      }
+     ],
+     "again": [
+      [
+       "Yu Nocturne",
+       "Hit the glowing stone on his chest with something ranged. Then hit him while he kneels."
+      ]
+     ]
+    },
+    {
+     "text": "Open the large cell and free Bryn.",
+     "wait": {
+      "flag": "brynFreed"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        590,
+        99
+       ],
+       "name": "The Ape Lair"
+      }
+     ],
+     "again": [
+      [
+       "Tia Clar",
+       "The key opens the large cell at the back of the lair. He is waiting."
+      ]
+     ]
+    },
+    {
+     "text": "Return to Tia Clar at the Refuge.",
+     "dialog": [
+      [
+       "Tia Clar",
+       "Bryn told me everything. You ought to know: he has decided you are his. Dragons do that."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

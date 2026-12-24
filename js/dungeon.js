@@ -4,6 +4,7 @@ import {tickSummons,clearSummons} from './sovereign-summons.js';
 import * as G from './state.js';
 import { UI, toast, dialog, lumen, refreshHud, banner } from './ui.js';
 import { makeBossArt, loadPoseArt } from './bossart.js';
+import { makeDragonArt } from './dragonart.js';
 import { jonDown, jonAfterBoss } from './jon.js';
 import { mirageSpawn, popClone, mirageTick, realShadow, poseKey, poseData, clawFan, tailSweep, victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
 import { newBoss, bossHurt, bossStep, exposed, breathSector } from './boss.js';
@@ -14,6 +15,7 @@ const hex = s => parseInt(s.replace('#', ''), 16);
 
 export function setupDungeons(sc) {
   makeBossArt(sc, G.D.jon && G.D.jon.recipe, { ...(G.D.jon && G.D.jon.duels), k7alex: G.D.k7story ? { npc: 'alex_oriomark', def: G.D.k7story.alex.def } : null }, G.D.sprites && G.D.sprites.people);
+  makeDragonArt(sc);
   const ds = G.dungeonDefs();
   sc.dun = { defs: ds, torches: [], blades: [], lava: [], glyphs: [], lights: [], boss: null, intro: {}, coolUntil: 0, valves: [], doors: [], exits: [] };
   for (const d of ds) {
@@ -40,6 +42,13 @@ export function setupDungeons(sc) {
       sc.dun.lava.push({ r, gl, rect: [a * T, b * T, (c + 1) * T, (e + 1) * T], id: d.id });
     }
     if (d.valve) { const [vx, vy] = d.valve; sc.add.image(vx * T + 16, vy * T + 16, 'dun_valve').setDepth(vy * T + 16); sc.dun.valves.push({ d, x: vx * T + 16, y: vy * T + 16 }); }
+    if (d.cell && !G.S.flags[d.cell.flag]) {   // v0.40.9.5: a large cell with bars, and a small blue and yellow dragon who wants out
+      const c = d.cell, [bx, y0, y1] = c.bars, bars = [];
+      for (let y = y0; y <= y1; y++) { sc.solid[(y + sc.oy) * sc.cols + bx] = 1; bars.push(sc.add.image(bx * T + 16, y * T + 16, 'dun_bars').setDepth(y * T + 30)); }
+      const pr = sc.add.image(c.dragon[0] * T + 16, c.dragon[1] * T + 30, 'dragon_bryn').setOrigin(0.5, 0.92).setScale(0.44).setDepth(c.dragon[1] * T + 12).setFlipX(true);
+      sc.tweens.add({ targets: pr, y: pr.y - 3, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      sc.dun.cell = { d, c, bars, pr, x: c.stand[0] * T + 16, y: c.stand[1] * T + 16 };
+    }
     for (const [gx, gy] of d.pillarGlyphs || []) { const s = sc.add.image(gx * T + 16, gy * T + 16, 'dun_glyph').setBlendMode('ADD').setAlpha(0.8).setDepth(gy * T + 20); sc.dun.glyphs.push(s); }
   }
 }
@@ -49,6 +58,7 @@ export function dungeonTargets(sc, consider, dist) {
   if (!sc.dun) return;
   for (const o of sc.dun.doors) consider({ kind: 'dungeon', ref: o.d, label: 'Enter' }, dist(o.x, o.y), 40);
   for (const o of sc.dun.exits) consider({ kind: 'dungeonExit', ref: o.d, label: 'Leave' }, dist(o.x, o.y), 44);
+  if (sc.dun.cell && !G.S.flags[sc.dun.cell.c.flag]) consider({ kind: 'cell', ref: sc.dun.cell }, dist(sc.dun.cell.x, sc.dun.cell.y), 56);
   for (const o of sc.dun.valves) consider({ kind: 'valve', ref: o.d, label: sc.time.now < sc.dun.coolUntil ? 'Cooled' : 'Turn valve' }, dist(o.x, o.y), 44);
 }
 export function useDungeonTarget(sc, t) {
@@ -64,6 +74,12 @@ export function useDungeonTarget(sc, t) {
     const d = t.ref; removeBoss(sc);
     for (const w of G.petsWaiting()) if (w.auto) { G.petCall(w.id); const sp = sc.dogSprite(w.id); if (sp) sp.setPosition(d.entrance[0] * T + 16, (d.entrance[1] + 2) * T); }
     S.pos.x = d.entrance[0] * T + 16; S.pos.y = (d.entrance[1] + 2) * T; sc.cameras.main.flash(250, 240, 230, 200); sc.trail.length = 0; sc.refollow(); G.autosave();
+  } else if (t.kind === 'cell') {
+    const k = t.ref, c = k.c;
+    if (!(S.inv[c.key] > 0)) return dialog([['Bryn', 'Psst. Over here. The Ape Tyrant has the key on his belt. He is much too big for a small cell, so he put me in the large one.'], ['Bryn', 'If you win, I will wait. I am very good at waiting. I am terrible at it, but I am good at pretending.']]);
+    const r = G.freeBryn(); for (const b of k.bars) b.destroy(); const [bx, y0, y1] = c.bars; for (let y = y0; y <= y1; y++) sc.solid[(y + sc.oy) * sc.cols + bx] = 0;
+    sc.tweens.add({ targets: k.pr, alpha: 0, y: k.pr.y - 30, duration: 700, onComplete: () => k.pr.destroy() }); sc.dun.cell = null; sc.cameras.main.flash(300, 255, 230, 160);
+    dialog([['', 'The key turns with a heavy clunk. The bars swing wide, and a small blue and yellow dragon explodes out of the cell in a whirl of wings.'], ['Bryn', 'FREE! Oh, thank you, thank you. I counted the bricks forty times and the last count was wrong.'], ['Bryn', r.joined ? 'I am coming with you. If you want to fly, find me and say so. I can carry you over the sea, and I can breathe fire at things.' : 'Your party is full, so I will wait at the Dragon\'s Refuge with Tia. When you have a space, ask me to join. I can carry you over the sea, and I can breathe fire.']], () => { toast(r.joined ? 'Bryn joins you! Ride him from the Act button.' : 'Bryn waits at the Dragon\'s Refuge.', 'gold big'); refreshHud(); sc.updateQuestNpcs?.(); });
   } else if (t.kind === 'valve') {
     if (sc.time.now < sc.dun.coolUntil) return toast('The lava is already cooled.');
     sc.dun.coolUntil = sc.time.now + 120000; toast('Water floods the channels. The lava cools to stone for two minutes.', 'good big'); sc.cameras.main.flash(300, 160, 200, 255);

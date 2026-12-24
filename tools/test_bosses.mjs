@@ -17,7 +17,7 @@ assert.ok(verGE('v0.14.2', 'v0.14.1') && verGE('v0.14.1', 'v0.14.1') && !verGE('
 
 // ---- data ----
 const B = D.bosses.bosses, world = D.world, rows = world.rows;
-assert.deepEqual(B.map(b => b.id), ['salt_knight', 'rock_giant', 'ash_golem', 'geode_colossus', 'bakunawa', 'urulok', 'kapre', 'tikbalang']);
+assert.deepEqual(B.map(b => b.id), ['salt_knight', 'rock_giant', 'ash_golem', 'geode_colossus', 'bakunawa', 'urulok', 'kapre', 'tikbalang', 'ape_tyrant']);
 for (const b of B) {
   const d = world.dungeons.find(x => x.id === b.dungeon); assert.ok(d, b.id + ' dungeon');
   assert.ok(b.hp >= 300 && b.meleeMult <= 0.4 && (b.meleeMult > 0 || b.mechanic === 'drake'), b.id + ' tough, melee weak');
@@ -43,7 +43,7 @@ function reach(from, to, blocked = () => false) {
 }
 const spawn = world.spawn;
 for (const d of world.dungeons) {
-  if (d.entrance[1] >= 0) assert.ok(reach(['moon_hollow', 'hollow_balete', 'wrong_way_trail', 'urulok_hoard'].includes(d.id) ? [815, 430] : spawn, [d.entrance[0], d.entrance[1] + 1]), d.id + ' door is reachable from the start (the Hollow: from Kawayan, across the sea)');
+  if (d.entrance[1] >= 0) assert.ok(reach(['moon_hollow', 'hollow_balete', 'wrong_way_trail', 'urulok_hoard'].includes(d.id) ? [815, 430] : d.id === 'ape_lair' ? [619, 126] : spawn, [d.entrance[0], d.entrance[1] + 1]), d.id + ' door is reachable from the start (the Hollow: from Kawayan, across the sea; the Ape Lair: from the Tangelo pier)');
   assert.ok(reach(d.enter, [d.bossAt[0], d.bossAt[1]]) && reach(d.enter, d.arenaDoor), d.id + ' arena is reachable from inside');
   assert.ok(!solid(d.enter[0], d.enter[1]) && !solid(d.bossAt[0], d.bossAt[1]));
   assert.equal(G.dungeonAtTile ? (G.setState(G.newState('T', 'H', crest)), G.dungeonAtTile(d.enter[0], d.enter[1])) : d.id, d.id);

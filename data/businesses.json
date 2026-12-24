@@ -7985,6 +7985,252 @@
    ],
    "destination": "venue",
    "proposed": true
+  },
+  "dr_inn": {
+   "keeper": "Wick Tanager",
+   "greeting": "Come in out of the road. There is food on the table and a bed upstairs.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_fruit_plate",
+     "name": "Fruit plate",
+     "price": 15,
+     "give": {
+      "fruit_plate": 1
+     }
+    },
+    {
+     "id": "buy_dragon_fruit",
+     "name": "Dragon fruit",
+     "price": 13,
+     "give": {
+      "dragon_fruit": 1
+     }
+    },
+    {
+     "id": "buy_coconut",
+     "name": "Coconut",
+     "price": 7,
+     "give": {
+      "coconut": 1
+     }
+    }
+   ],
+   "destination": "hotel",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room upstairs",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "dr_cantina": {
+   "keeper": "Cook Marmalade",
+   "greeting": "Sit anywhere. The kitchen is warm and the plates are full.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_fruit_plate",
+     "name": "Fruit plate",
+     "price": 15,
+     "give": {
+      "fruit_plate": 1
+     }
+    },
+    {
+     "id": "buy_dragon_fruit",
+     "name": "Dragon fruit",
+     "price": 13,
+     "give": {
+      "dragon_fruit": 1
+     }
+    },
+    {
+     "id": "buy_pineapple",
+     "name": "Pineapple",
+     "price": 8,
+     "give": {
+      "pineapple": 1
+     }
+    }
+   ],
+   "destination": "restaurant",
+   "proposed": true
+  },
+  "dr_chapel": {
+   "keeper": "Kay Shira",
+   "greeting": "Welcome.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 25,
+     "give": {
+      "herbal_tonic": 1
+     }
+    },
+    {
+     "id": "buy_coconut",
+     "name": "Coconut",
+     "price": 7,
+     "give": {
+      "coconut": 1
+     }
+    }
+   ],
+   "destination": "retreat",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "A quiet seat",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Sit a while. Rest an hour and heal fully."
+    }
+   ]
+  },
+  "dr_resort": {
+   "keeper": "Sol Tanager",
+   "greeting": "Come in out of the road. There is food on the table and a bed upstairs.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_fruit_plate",
+     "name": "Fruit plate",
+     "price": 15,
+     "give": {
+      "fruit_plate": 1
+     }
+    },
+    {
+     "id": "buy_coconut",
+     "name": "Coconut",
+     "price": 7,
+     "give": {
+      "coconut": 1
+     }
+    },
+    {
+     "id": "buy_honey_tea",
+     "name": "Honey tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    }
+   ],
+   "destination": "hotel",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room upstairs",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "dr_baths": {
+   "keeper": "The bath keeper",
+   "greeting": "The water is hot and the towels are clean. Take your time.",
+   "buys": [],
+   "sells": [],
+   "destination": "bath",
+   "proposed": true,
+   "rooms": [
+    {
+     "id": "bath",
+     "name": "The hot spring",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "Soak and recover. Restores mana."
+    }
+   ]
+  },
+  "dr_market": {
+   "keeper": "Merchant of the Reach",
+   "greeting": "Baskets of everything, and half of it will not keep. Buy it today.",
+   "proposed": true,
+   "buys": [
+    "logs",
+    "plank",
+    "coconut",
+    "dragon_fruit",
+    "pineapple"
+   ],
+   "sells": [
+    {
+     "id": "buy_dragon_fruit",
+     "name": "Dragon fruit",
+     "price": 13,
+     "give": {
+      "dragon_fruit": 1
+     }
+    },
+    {
+     "id": "buy_coconut",
+     "name": "Coconut",
+     "price": 7,
+     "give": {
+      "coconut": 1
+     }
+    },
+    {
+     "id": "buy_pineapple",
+     "name": "Pineapple",
+     "price": 8,
+     "give": {
+      "pineapple": 1
+     }
+    },
+    {
+     "id": "buy_fruit_plate",
+     "name": "Fruit plate",
+     "price": 15,
+     "give": {
+      "fruit_plate": 1
+     }
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    }
+   ]
   }
  },
  "investments": [
