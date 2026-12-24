@@ -4,7 +4,7 @@
    "version": "v0.40.9",
    "name": "Companions and sea creatures steady",
    "date": "2026-12-24",
-   "commit": "pending",
+   "commit": "48bd5a7",
    "summary": "Dogs, cats and eagles now face the way they walk instead of sliding sideways, and sea creatures no longer buzz on their tile when seen from land.",
    "highlights": [
     "Companions face their own direction of travel",
