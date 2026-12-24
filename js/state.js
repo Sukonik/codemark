@@ -237,7 +237,7 @@ const MIGRATIONS = [
   s => { // Followers II: one-time, evidence-based relationship skill credit for existing saves.
     backfillRelationshipXp(s);
   },
-  s => { retroForge(s); },   // v0.39.8.3: Hammerdeep's Deep Gate. Players who finished Anvil and Ember, or already stood in Hammerdeep, keep their way down
+  s => { retroForge(s); },   // v0.40.7: Hammerdeep's Deep Gate. Players who finished Anvil and Ember, or already stood in Hammerdeep, keep their way down
 ];
 // The Deep Gate opens for friends of the Forgewrights. Older saves finished Anvil and Ember (or walked down) before forgeFriend and hammerdeepOpen were saved, so recognise what they already did.
 export function retroForge(s) {
@@ -297,7 +297,7 @@ export const hasJumpDrive = () => !!S?.flags.jumpDrive;
 // v0.21.4: chain quests (kind "chain") have several steps. A step with a `wait.flag` moves on by itself when that flag is set (for example when a base is cleared).
 export function questWaitCheck() {
   let moved = false;
-  retroForge(S);   // v0.39.8.3
+  retroForge(S);   // v0.40.7
   for (const id of ['nanhai', 'sunmere', 'kjade']) if (S.discovered?.includes(id)) S.flags['disc_' + id] = true;
   if (S.flags.k8Open) S.flags.k8GateFound = true; if (S.flags.disc_nanhai || S.discovered?.some(p => p.startsWith('jh_'))) S.flags.k8LandingSeen = true;   // v0.39.8: places you have already found count for The Eighth Signal, even from old saves
   for (const q of D.quests?.quests || []) {

@@ -1,4 +1,4 @@
-// v0.39.8.3: the Deep Gate stays open for players who already earned it (old saves that never stored forgeFriend or hammerdeepOpen).
+// v0.40.7: the Deep Gate stays open for players who already earned it (old saves that never stored forgeFriend or hammerdeepOpen).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as G from '../js/state.js';
