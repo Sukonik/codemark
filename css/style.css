@@ -536,3 +536,30 @@ body[data-royal="papercraft"] .mbface.big{border-radius:8px}
 .ledger li { display: flex; gap: 10px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
 .ledger li b { color: #e8c15a; }
 .ledger li small { margin-left: auto; opacity: .7; }
+
+/* v0.40.9.4 weapon wheel loadout */
+.wslots{list-style:none;margin:6px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.wslot{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-left:4px solid var(--tier,#9fa8a4)}
+.wslot .wn{font-weight:800;color:#e8c15a;min-width:14px;text-align:center}
+.wslot .wname{flex:1;min-width:0;display:flex;flex-direction:column}
+.wslot .wname small{opacity:.7;font-size:11px;line-height:1.2}
+.wslot.auto{opacity:.65;border-style:dashed}
+.wslot.temp{border-color:#e08a4a}
+.wslot .wctl{display:flex;gap:2px}
+.wslot .wctl button{min-width:30px;padding:2px 6px}
+.wslot.just{animation:wslotflash 1.6s ease-out 2;box-shadow:0 0 0 2px #7fe08c}
+@keyframes wslotflash{0%{background:rgba(127,224,140,.45)}100%{background:rgba(255,255,255,.05)}}
+.wnote{margin:4px 0;padding:6px 10px;border-radius:8px;background:rgba(127,224,140,.14);border:1px solid rgba(127,224,140,.4);font-size:13px}
+.fav.wbtn{font-size:13px;min-width:70px;border-radius:999px;border:1px solid rgba(255,255,255,.2);padding:4px 10px;white-space:nowrap}
+.fav.wbtn.on{border-color:#ffd36a}
+.wheel-slice .wnum{position:absolute;left:-2px;top:-2px;min-width:18px;height:18px;border-radius:9px;background:#0b1410;color:#e8c15a;font:800 11px/18px system-ui;text-align:center;border:1px solid #e8c15a}
+.wheel-slice.auto{opacity:.78}.wheel-slice .tag{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-size:9px;font-weight:800;background:#444;color:#fff;border-radius:6px;padding:0 4px}
+.wheel-slice.temp .tag{background:#e08a4a;color:#111}
+@media (prefers-reduced-motion:reduce){.wslot.just{animation:none}}
+.wheel-mid .wsw{display:block;color:#7fe08c;margin-top:2px}
+
+/* v0.40.9.4 destination interiors */
+.venue-room{display:block;width:100%;max-width:640px;aspect-ratio:640/300;margin:6px auto 10px;border-radius:12px;border:2px solid rgba(255,255,255,.15);background:#222;image-rendering:pixelated}
+.venue-staff small{opacity:.75}
+.guide-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.guide-chips button{padding:4px 12px;border-radius:999px}

@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.40.9.4 Interiors, Travel Guide and Weapon Wheel** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.9.4/) · [guide](release-guides.md#interiors-travel-guide-and-weapon-wheel-v04094)) 2026-12-24. v0.40.9.4: Interiors, Travel Guide and Weapon Wheel.
+
 **v0.40.9.3 Follower Lives** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.9.3/) · [guide](release-guides.md#follower-lives-v04093)) 2026-12-24. v0.40.9.3: Follower Lives.
 
 **v0.40.9.2 Travel Destinations II** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.9.2/) · [guide](release-guides.md#travel-destinations-ii-v04092)) 2026-12-24. v0.40.9.2: Travel Destinations II.
@@ -794,7 +796,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.40.9.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.40.9.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.40.9.4** Interiors, Travel Guide and Weapon Wheel | 2026-12-24 | Destination interiors with staff, a Travel Guide, and an easy weapon wheel | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.4/m/) | [source](https://github.com/Sukonik/codemark/commit/185d219) |
 | **v0.40.9.3** Follower Lives | 2026-12-24 | Followers with plans, gifts, stories and warnings; twelve new followers | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.3/m/) | [source](https://github.com/Sukonik/codemark/commit/e1b15ea) |
 | **v0.40.9.2** Travel Destinations II | 2026-12-24 | 18 more destinations and 11 new people, 4 follower eligible | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.2/m/) | [source](https://github.com/Sukonik/codemark/commit/5afce0f) |
 | **v0.40.9.1** Travel Destinations | 2026-12-24 | Draft labels gone, 23 empty halls became working destinations | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.1/m/) | [source](https://github.com/Sukonik/codemark/commit/4c472af) |

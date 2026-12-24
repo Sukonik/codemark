@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.40.9.4",
+   "name": "Interiors, Travel Guide and Weapon Wheel",
+   "date": "2026-12-24",
+   "commit": "185d219",
+   "summary": "Step inside hotels, restaurants, venues, retreats and baths and meet the people who work there. A new Travel Guide lists where to eat, sleep and soak. And your weapon wheel is easy to set up, with clear notes when you swap one weapon for another.",
+   "highlights": [
+    "An Inside tab with a painted room and staff for 41 destinations",
+    "Travel Guide with Guide me buttons and filters",
+    "Weapon wheel loadout: eight numbered slots, replace prompts, best-eight button",
+    "Swaps are shown with toasts, flashes and AUTO and TEMP tags"
+   ],
+   "screenshots": [
+    "hotel-inside.jpg",
+    "retreat-inside.jpg",
+    "travel-guide.jpg",
+    "wheel-loadout.jpg",
+    "wheel-open.jpg",
+    "phone-hotel-inside.jpg",
+    "phone-travel-guide.jpg",
+    "phone-wheel-open.jpg"
+   ]
+  },
+  {
    "version": "v0.40.9.3",
    "name": "Follower Lives",
    "date": "2026-12-24",

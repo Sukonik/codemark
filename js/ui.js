@@ -1,3 +1,4 @@
+import { paintVenue, insideHtml, venueStaff } from './venue.js';
 import { LEGENDS, legendKey } from './legendary-adversaries.js';
 import { CATS, inventoryGroups, questRequirements, itemTags } from './inventory.js';
 // DOM interface: title, crest creator, HUD, dialog, and sheet panels.
@@ -1069,7 +1070,7 @@ const MENU = [
   { id: 'spells', label: 'Magic', pages: ['magic'] },
   { id: 'quests', label: 'Quests', pages: ['quests', 'questCompass', 'jobs', 'story'] },
   { id: 'status', label: 'Status', pages: ['status'] },
-  { id: 'world', label: 'World', pages: ['worldmap', 'map', 'land', 'farm', 'guilds', 'teaparty', 'houses', 'bestiary', 'adapt', 'log'] },
+  { id: 'world', label: 'World', pages: ['worldmap', 'guide', 'map', 'land', 'farm', 'guilds', 'teaparty', 'houses', 'bestiary', 'adapt', 'log'] },
   { id: 'property', label: 'Property', pages: ['property'] },
   { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures', 'estates'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook', 'rings'] },
@@ -1095,6 +1096,7 @@ export function openMenu(active) {
     { id: 'story', label: 'Story', render: renderStory },
     { id: 'status', label: 'Kingdom Status', render: renderStatus },
     { id: 'worldmap', label: 'World Map', render: renderWorldMap, bind: bindWorldMap },
+    { id: 'guide', label: 'Travel Guide', render: renderTravelGuide, bind: bindTravelGuide },
     { id: 'map', label: 'Town Map', render: renderMap, bind: bindMap },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
     { id: 'farm', label: 'Farm', render: renderFarm, bind: bindFarm, on: G.ownsLand() },
@@ -1134,6 +1136,21 @@ export function openMenu(active) {
 let compassView = { filter:'active', map:'', selected:'', point:0, labels:true, placing:false };
 function compassRows() { return QC.objectives(G.D,G.S,G.questAvailable); }
 const COMPASS_MODES = [['minimal', 'Minimal', 'Just the direction and distance'], ['classic', 'Classic RPG', 'Ribbon, arrow and name (default)'], ['detailed', 'Detailed', 'Adds the place and the current step']];
+// v0.40.9.4: the Travel Guide (with Jon Saphir's travel notes, DRAFT): where to eat, sleep, soak and be entertained, in towns you have found
+let guideFilter = 'all';
+function renderTravelGuide() {
+  const all = G.destinationGuide(), known = all.filter(d => d.known), types = [...new Set(all.map(d => d.type))], list = known.filter(d => guideFilter === 'all' || d.type === guideFilter).sort((a, b) => a.dist - b.dist);
+  const chips = `<div class="guide-chips" role="group" aria-label="Filter">${['all', ...types].map(t => `<button class="${guideFilter === t ? 'primary' : 'ghost'}" data-gf="${t}">${t === 'all' ? 'All' : esc(G.DEST_LABEL[t])}</button>`).join('')}</div>`;
+  const rows = list.map(d => `<li class="row"><span class="grow"><b>${esc(d.name)}</b>${d.seen ? '<span class="tier-chip" style="background:#7fe08c;color:#111">Visited</span>' : ''}<small>${esc(d.label)} · ${esc(d.town)} · ${d.dist} tiles away<br>${esc(d.services.join(' · ') || 'Take a look inside')}</small></span><button data-gg="${d.id}">Guide me</button></li>`).join('');
+  return `<p class="note"><b>Travel Guide.</b> Notes gathered by Jon Saphir for travelers: where to eat, sleep, soak and be entertained. Places show up here once you have found their town. ${known.length} of ${all.length} found.</p>${chips}${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nothing here yet. Find a town and its hotels, restaurants and baths appear.</p>'}`;
+}
+function bindTravelGuide(body) {
+  body.onclick = e => {
+    const f = e.target.closest('[data-gf]'), g = e.target.closest('[data-gg]');
+    if (f) { guideFilter = f.dataset.gf; renderSheet(); }
+    else if (g) { const d = G.destinationGuide().find(x => x.id === g.dataset.gg); if (!d) return; const nav = compassNav(), p = { x: d.x, y: d.y, label: d.name }; nav.waypoint = p; nav.guide = { kind: 'waypoint', point: p }; nav.show = true; refreshCompassGuide(); toast(`Guiding you to ${d.name}.`, 'good'); }
+  };
+}
 function compassNav(){ const n = G.S.compass || (G.S.compass = { guide: null, waypoint: null, show: true, mode: 'classic' }); if (!COMPASS_MODES.some(m => m[0] === n.mode)) n.mode = 'classic'; return n; }
 let compassRoute = null;   // session only: { key, route, aim } for the tracked target, set by the world scene
 export function setCompassRoute(r) { compassRoute = r; }
@@ -1963,9 +1980,10 @@ export function openShop(kind) {
   if (cfg.vehicles) return openVehicleShop(kind);
   if (cfg.boatyard) return openBoathouse(kind);
   const b = G.D.world.buildings.find(x => x.id === kind) || { name: cfg.name || kind };   // v0.27.5: a portable shop has no building
+  if (cfg.destination) G.noteDestination(kind);   // v0.40.9.4
   if (cfg.beast && G.bfGreet(cfg.beast)) toast(`${G.bfTown(cfg.beast).elder} writes your name on the perch board`, 'good');
   if (kind === 'th_pagoda' && G.thGreet()) toast('The Elder writes your name in the ledger', 'good');
-  openSheet(b.name, [{
+  openSheet(b.name, [...(cfg.destination && G.D.venues?.types?.[cfg.destination] ? [insideTab(kind, cfg, b)] : []), {
     id: 'shop', label: 'Trade',
     render: () => {
       const sellRows = cfg.buys.map(id => {
@@ -1992,7 +2010,20 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.legends ? [legendsTab(cfg.legends)] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.caravan ? [ledgerTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(cfg.beast ? [bfTab(cfg.beast)] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.legends ? [legendsTab(cfg.legends)] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.caravan ? [ledgerTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(cfg.beast ? [bfTab(cfg.beast)] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.destination && G.D.venues?.types?.[cfg.destination] ? 'inside' : cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+}
+// v0.40.9.4: the Inside tab of a destination, and a way back to a given tab of any shop
+export function openShopTab(kind, tab) { openShop(kind); if (sheet && sheet.tabs.some(t => t.id === tab)) { sheet.active = tab; renderSheet(); } }
+function insideTab(kind, cfg, b) {
+  return { id: 'inside', label: 'Inside', render: () => insideHtml(b, cfg).html,
+    bind: body => {
+      const staff = venueStaff(b, cfg), cv = body.querySelector('canvas.venue-room'); if (cv) paintVenue(cv, b, cfg, staff);
+      body.onclick = e => {
+        const t = e.target.closest('[data-vtalk]'), a = e.target.closest('[data-vact]');
+        if (t) { const p = staff[+t.dataset.vtalk]; closeSheet(); dialog((p.lines.length ? p.lines : ['Welcome.']).slice(0, 3).map(l => [p.name, l]), () => openShopTab(kind, 'inside')); }
+        else if (a) { const p = staff[+a.dataset.vact]; const tab = p.action === 'rooms' ? 'rooms' : 'shop'; if (sheet.tabs.some(x => x.id === tab)) { sheet.active = tab; renderSheet(); } }
+      };
+    } };
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -2534,13 +2565,21 @@ export function refreshWeaponIcon() {
   b.style.setProperty('--tier', (G.D.weapons.tiers[w.tier || 'ok']?.color) || '#9fa8a4');
   b.title = w.name; b.setAttribute('aria-label', `Weapon wheel. Wielding ${w.name}`);
 }
+function wheelPanel() {   // v0.40.9.4: your wheel, slot by slot, with what changed
+  const S = G.S, slots = G.wheelSlots(), n = S.wheelNote, recent = n && Date.now() - n.at < 120000, chosen = G.wheelChosen().length;
+  const chip = (x, i) => { const d = G.weaponDef(x.id), t = tierOf(d), just = recent && n.slot === i + 1 && n.in === x.id;
+    return `<li class="wslot ${x.kind}${just ? ' just' : ''}" style="--tier:${t.color}"><span class="wn">${i + 1}</span>${wIcon(d)}<span class="wname"><b>${esc(d.name)}</b><small>${x.kind === 'chosen' ? esc(t.label) : x.kind === 'auto' ? 'Automatic: tap Wheel on a weapon to choose' : 'Wielded, not on your wheel (borrowing the last slot)'}</small></span>${x.kind === 'chosen' ? `<span class="wctl"><button data-wmove="${x.id}:-1" aria-label="Move ${esc(d.name)} earlier" ${i === 0 ? 'disabled' : ''}>◀</button><button data-wmove="${x.id}:1" aria-label="Move ${esc(d.name)} later" ${i === chosen - 1 ? 'disabled' : ''}>▶</button><button data-wrem="${x.id}" aria-label="Remove ${esc(d.name)} from the wheel">✕</button></span>` : ''}</li>`; };
+  let note = '';
+  if (recent) { const nm = id => id ? esc(G.weaponDef(id)?.name || id) : ''; note = n.best ? '<p class="wnote">Your eight strongest weapons are on the wheel now.</p>' : n.in && n.out ? `<p class="wnote">Swapped: <b>${nm(n.in)}</b> is in slot ${n.slot}, <b>${nm(n.out)}</b> is off the wheel.</p>` : n.in ? `<p class="wnote"><b>${nm(n.in)}</b> is on your wheel, slot ${n.slot}.</p>` : n.out ? `<p class="wnote"><b>${nm(n.out)}</b> was taken off your wheel.</p>` : ''; }
+  return `<h3 class="section">Your weapon wheel (${chosen} of ${G.WHEEL_MAX} chosen)</h3><p class="note">Open it with Q. Choose up to eight weapons: tap <b>☆ Wheel</b> on any weapon below. If the wheel is full, you pick which weapon it replaces.</p>${note}<ol class="wslots">${slots.map(chip).join('') || '<li class="empty">No weapons yet.</li>'}</ol><div class="btns"><button class="ghost" data-wbest>Pick my 8 best</button></div>`;
+}
 function renderWeapons() {
   const S = G.S, tiers = G.D.weapons.tiers, order = tiers.order, cur = G.equippedWeapon();
   const k = id => C.keyLabel(S.controls.keys[id]);
   const head = `<div class="btns"><button data-open="enhance">Enhancements (${k('enhance')})</button><button data-open="buffs" class="ghost">Buffs (${k('buffs')})</button><button data-open="wheel" class="ghost">Weapon wheel (${k('wheel')})</button></div>`;
   const owned = order.map(t => {
     const list = S.weapons.map(G.weaponDef).filter(w => w && w.tier === t); if (!list.length) return '';
-    return `<h3 class="section">${esc(tiers[t].label)} weapons</h3><ul class="list">` + list.map(w => `<li class="row" style="--tier:${tiers[t].color}">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><span class="tier-chip">${esc(tiers[t].label)}</span>${w.rarity ? `<span class="tier-chip" style="background:${G.D.weapons.rarities.colors[w.rarity]};color:#111">${esc(G.D.weapons.rarities.labels[w.rarity])}</span>` : ''}${G.isNewWeapon(w.id) ? '<span class="tier-chip" style="background:#e8c15a">New</span>' : ''}<br><small>${esc(weaponStats(w))}${w.buff ? '<br>' + esc(G.buffName(typeof w.buff === 'string' ? { kind: w.buff } : w.buff) + ': ' + G.buffText(typeof w.buff === 'string' ? { kind: w.buff } : w.buff, G.enchantLevel(w.id))) : ''}</small></span><button class="fav ${S.favorites.includes(w.id) ? 'on' : ''}" data-fav="${w.id}" aria-label="Favorite ${esc(w.name)}">${S.favorites.includes(w.id) ? '★' : '☆'}</button>${cur.id === w.id ? '<span class="tag-planned">Wielded</span>' : `<button data-equip="${w.id}">Equip</button>`}</li>`).join('') + '</ul>';
+    return `<h3 class="section">${esc(tiers[t].label)} weapons</h3><ul class="list">` + list.map(w => `<li class="row" style="--tier:${tiers[t].color}">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><span class="tier-chip">${esc(tiers[t].label)}</span>${w.rarity ? `<span class="tier-chip" style="background:${G.D.weapons.rarities.colors[w.rarity]};color:#111">${esc(G.D.weapons.rarities.labels[w.rarity])}</span>` : ''}${G.isNewWeapon(w.id) ? '<span class="tier-chip" style="background:#e8c15a">New</span>' : ''}<br><small>${esc(weaponStats(w))}${w.buff ? '<br>' + esc(G.buffName(typeof w.buff === 'string' ? { kind: w.buff } : w.buff) + ': ' + G.buffText(typeof w.buff === 'string' ? { kind: w.buff } : w.buff, G.enchantLevel(w.id))) : ''}</small></span><button class="fav wbtn ${G.wheelSlot(w.id) >= 0 ? 'on' : ''}" data-fav="${w.id}" aria-label="${G.wheelSlot(w.id) >= 0 ? 'Remove ' + esc(w.name) + ' from your wheel' : 'Add ' + esc(w.name) + ' to your wheel'}">${G.wheelSlot(w.id) >= 0 ? '★ Slot ' + (G.wheelSlot(w.id) + 1) : '☆ Wheel'}</button>${cur.id === w.id ? '<span class="tag-planned">Wielded</span>' : `<button data-equip="${w.id}">Equip</button>`}</li>`).join('') + '</ul>';
   }).join('');
   const fists = `<ul class="list"><li class="row"><span class="grow"><b>Fists</b><small>${esc(weaponStats(G.FISTS()))}</small></span>${cur.id === 'fists' ? '<span class="tag-planned">Wielded</span>' : '<button data-equip="none">Bare hands</button>'}</li></ul>`;
   const missing = order.map(t => {
@@ -2548,13 +2587,21 @@ function renderWeapons() {
     const src = w => w.source.kind === 'forge' ? `Sold at forges in Saltby and Cairn for ${w.price} gold` : w.source.kind === 'chest' ? 'Found in scattered chests (about 1 in 20)' : w.source.kind === 'shop' ? `Sold at Tidelove Blades in the Aldermark Gateway for ${w.shop?.price} gold` : w.source.kind === 'quest' ? esc(w.source.hint || 'A romance quest reward') : w.source.kind === 'join' ? `Join ${esc(G.D.guilds.guilds.find(g => g.id === w.source.ref)?.name || 'its guild')}` : 'Dropped by slimes and trolls (rare)';
     return `<details class="find"><summary>${esc(tiers[t].label)} (${list.length} to find)</summary><ul class="list">${list.map(w => `<li class="row">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><small>${src(w)}</small></span></li>`).join('')}</ul></details>`;
   }).join('');
-  return head + owned + fists + `<p class="note">What you wear is on the Backpack's Gear tab.</p><h3 class="section">Find more weapons</h3>${missing}`;
+  return head + wheelPanel() + owned + fists + `<p class="note">What you wear is on the Backpack's Gear tab.</p><h3 class="section">Find more weapons</h3>${missing}`;
 }
 function bindWeapons(body) {
   body.onclick = e => {
-    const el = e.target.closest('[data-equip],[data-fav],[data-wear],[data-unwear],[data-open]'); if (!el) return;
-    if (el.dataset.equip !== undefined) G.equipWeapon(el.dataset.equip === 'none' ? null : el.dataset.equip);
-    else if (el.dataset.fav) G.toggleFavorite(el.dataset.fav);
+    const el = e.target.closest('[data-equip],[data-fav],[data-wear],[data-unwear],[data-open],[data-wmove],[data-wrem],[data-wbest]'); if (!el) return;
+    if (el.dataset.equip !== undefined) { const prev = G.S.equipped, to = el.dataset.equip === 'none' ? null : el.dataset.equip; if (G.equipWeapon(to) && prev !== to) toast(to ? `Switched to the ${G.weaponDef(to).name}. Put away: ${G.weaponDef(prev)?.name || 'fists'}` : `Switched to bare hands. Put away: ${G.weaponDef(prev)?.name || 'fists'}`, 'good'); }
+    else if (el.dataset.wmove) { const [id, d] = el.dataset.wmove.split(':'); G.wheelMove(id, +d); }
+    else if (el.dataset.wrem) { const d = G.weaponDef(el.dataset.wrem); if (G.wheelRemove(el.dataset.wrem)) toast(`${d.name} is off your wheel`, ''); }
+    else if (el.dataset.wbest !== undefined) { G.wheelBest(); toast('Your eight strongest weapons are on the wheel', 'good'); }
+    else if (el.dataset.fav) {
+      const id = el.dataset.fav, d = G.weaponDef(id);
+      if (G.wheelSlot(id) >= 0) { G.wheelRemove(id); toast(`${d.name} is off your wheel`, ''); }
+      else { const r = G.wheelAdd(id); if (r.ok) toast(`${d.name} added to your wheel, slot ${r.slot}`, 'good');
+        else if (r.full) return choose('Your wheel is full', `Which weapon should the ${d.name} replace?`, [...G.wheelChosen().map((x, i) => ({ id: x, label: `Slot ${i + 1}: ${G.weaponDef(x).name}` })), { id: '', label: 'Keep my wheel as it is' }], pick => { if (!pick) return; const r2 = G.wheelAdd(id, pick); if (r2.ok) toast(`${d.name} replaces ${G.weaponDef(pick).name} in slot ${r2.slot}`, 'good big'); refreshHud(); renderSheet(); }); }
+    }
     else if (el.dataset.wear) G.equipGear(el.dataset.wear);
     else if (el.dataset.unwear) G.unequipGear(el.dataset.unwear);
     else if (el.dataset.open) { closeSheet(); return ({ enhance: openEnhance, buffs: openBuffs, wheel: openWheel })[el.dataset.open](); }
@@ -2590,12 +2637,12 @@ let wheelSel = -1;
 export function openWheel() {
   if (!$('wheel').hidden) return closeWheel();
   if (!$('sheet').hidden || !$('dialog').hidden) return;
-  const ids = G.wheelWeapons(); if (!ids.length) return toast('No weapons yet. Blacksmiths in Saltby and Cairn sell them.');
-  const w = $('wheel'), tiers = G.D.weapons.tiers, cur = G.S.equipped;
-  w.innerHTML = `<div class="wheel-ring">${ids.map((id, i) => { const d = G.weaponDef(id);
-    return `<button class="wheel-slice ${id === cur ? 'cur' : ''} ${G.isNewWeapon(id) ? 'new' : ''}" data-w="${id}" data-i="${i}" style="--a:${Math.round(i * 360 / ids.length)}deg;--tier:${tiers[d.tier].color}" aria-label="${esc(d.name)}">${G.S.favorites.includes(id) ? '<span class="star">★</span>' : ''}<img alt="" src="${weaponIconURL(d)}"></button>`; }).join('')}<div class="wheel-mid" id="wheelMid"></div></div>`;
+  const slots = G.wheelSlots(), ids = slots.map(x => x.id); if (!ids.length) return toast('No weapons yet. Blacksmiths in Saltby and Cairn sell them.');
+  const w = $('wheel'), tiers = G.D.weapons.tiers, cur = G.S.equipped, wn = G.S.wheelNote, fresh = wn && Date.now() - wn.at < 90000 && !wn.best;
+  w.innerHTML = `<div class="wheel-ring">${slots.map((x, i) => { const d = G.weaponDef(x.id);
+    return `<button class="wheel-slice ${x.kind} ${x.id === cur ? 'cur' : ''} ${G.isNewWeapon(x.id) ? 'new' : ''}" data-w="${x.id}" data-i="${i}" style="--a:${Math.round(i * 360 / ids.length)}deg;--tier:${tiers[d.tier].color}" aria-label="Slot ${i + 1}: ${esc(d.name)}${x.kind === 'temp' ? ', not on your wheel' : ''}"><span class="wnum">${i + 1}</span>${x.kind === 'temp' ? '<span class="tag">TEMP</span>' : x.kind === 'auto' ? '<span class="tag">AUTO</span>' : ''}<img alt="" src="${weaponIconURL(d)}"></button>`; }).join('')}<div class="wheel-mid" id="wheelMid"></div></div>`;
   w.hidden = false; w._kind = 'weapon'; wheelSel = Math.max(0, ids.indexOf(cur));
-  const show = i => { wheelSel = i; const d = G.weaponDef(ids[i]); w.querySelectorAll('.wheel-slice').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('wheelMid').innerHTML = `<div><b>${esc(d.name)}</b><small>${esc(tiers[d.tier].label)} · ${esc(weaponStats(d))}</small></div>`; };
+  const show = i => { wheelSel = i; const d = G.weaponDef(ids[i]); w.querySelectorAll('.wheel-slice').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); const k = slots[i].kind, sw = fresh && wn.slot === i + 1 && wn.in === ids[i] ? `<small class="wsw">${wn.out ? 'Just swapped in for ' + esc(G.weaponDef(wn.out)?.name || '') : 'Just added'}</small>` : ''; $('wheelMid').innerHTML = `<div><b>${esc(d.name)}</b><small>Slot ${i + 1} · ${esc(tiers[d.tier].label)} · ${esc(weaponStats(d))}</small>${k === 'temp' ? '<small class="wsw">Not on your wheel (it borrows the last slot). Add it in Menu &gt; Weapons.</small>' : k === 'auto' ? '<small class="wsw">Automatic slot. Choose your own in Menu &gt; Weapons.</small>' : ''}${sw}</div>`; };
   w._ids = ids; w._show = show; show(wheelSel);
   w._at = Date.now(); w._hover = false;
   w.onpointerover = e => { const b = e.target.closest('.wheel-slice'); if (b) { w._hover = true; show(+b.dataset.i); } };
@@ -2605,7 +2652,8 @@ export function closeWheel() { const w = $('wheel'); if (w && !w.hidden) { w.hid
 function wheelPick(i) {
   const w = $('wheel'), id = w._ids?.[i], kind = w._kind; closeWheel(); if (!id) return;
   if (kind === 'magic') { G.S.magic.active = id; toast(`${G.spell(id).name} is your Z spell.`, 'good'); refreshSpellBar(); return; }
-  if (G.equipWeapon(id)) { toast(`Wielding the ${G.weaponDef(id).name}`, 'good'); refreshHud(); }
+  const prev = G.S.equipped, slot = G.wheelSlot(id);
+  if (G.equipWeapon(id)) { toast(prev && prev !== id ? `Switched to the ${G.weaponDef(id).name}${slot >= 0 ? ' (slot ' + (slot + 1) + ')' : ' (not on your wheel)'}. Put away: ${G.weaponDef(prev)?.name || 'fists'}` : `Wielding the ${G.weaponDef(id).name}`, 'good'); refreshHud(); }
 }
 export const wheelOpen = () => !$('wheel').hidden;
 export function wheelStep(d) { const w = $('wheel'); if (w.hidden) return; const n = w._ids.length; w._show((wheelSel + d + n) % n); }
