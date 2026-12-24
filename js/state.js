@@ -82,7 +82,7 @@ function defaults() {
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {}, slots: [null, null, null, null] },   // v0.12.8: four quick-cast slots
     markbook: { met: {}, lore: [] },   // v0.29.3: lore = ids of knowledge entries you have unlocked
-    followers: { cap: 4, wardrobe: {}, packs: {}, party: [], waiting: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
+    followers: { cap: 4, wardrobe: {}, packs: {}, party: [], waiting: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {}, lives: { done: {}, story: {}, warned: {}, reactDay: {}, said: {} } },   // v0.40.9.3: personal milestones, stories told, mob warnings given, chatter days
     land: { plots: {} },
     yuhold: { parties: 0, lastParty: -99 },
     guilds: {},
@@ -300,6 +300,7 @@ export const hasJumpDrive = () => !!S?.flags.jumpDrive;
 export function questWaitCheck() {
   let moved = false;
   retroForge(S);   // v0.40.7
+  followerLifeCheck();   // v0.40.9.3
   for (const id of ['nanhai', 'sunmere', 'kjade']) if (S.discovered?.includes(id)) S.flags['disc_' + id] = true;
   if (S.flags.k8Open) S.flags.k8GateFound = true; if (S.flags.disc_nanhai || S.discovered?.some(p => p.startsWith('jh_'))) S.flags.k8LandingSeen = true;   // v0.39.8: places you have already found count for The Eighth Signal, even from old saves
   for (const q of D.quests?.quests || []) {
@@ -487,12 +488,77 @@ export function recruitWhy(id) {             // why this person cannot join righ
   if (partyIds().length >= followerCap()) return `Your party is full (${partyIds().length}/${followerCap()})`;
   return '';
 }
+
+// ---------- v0.40.9.3 follower lives: personal milestones, gifts, stories, chatter and mob warnings (all from data/followers.json `life`) ----------
+const LIFE = () => FD().lifeConfig || {};
+const lives = () => (S.followers.lives ||= { done: {}, story: {}, warned: {}, reactDay: {}, said: {} });
+export const noteGather = skill => { const k = skill === 'woodcutting' ? 'chopped' : skill === 'mining' ? 'mined' : ''; if (k) { S.stats[k] = (S.stats[k] || 0) + 1; followerLifeCheck(); } };
+export function followerClass(id) {   // what a follower brings to a team: archer, swordsman, mage, healer or fighter
+  const f = followerDef(id); if (!f) return ''; if (f.role === 'medic') return 'healer';
+  return (LIFE().weaponClass || {})[f.weapon] || (f.weapon ? 'fighter' : 'scout');
+}
+export function lifeProgress() {
+  const isl = new RegExp(LIFE().islandWords || 'isle|island|isla|cay|cayo|reef', 'i'), pl = D.world.places || [];
+  const seen = (S.discovered || []).map(id => pl.find(p => p.id === id)).filter(Boolean);
+  return { places: seen.length, towns: seen.filter(p => !isl.test(p.name)).length, islands: seen.filter(p => isl.test(p.name)).length,
+    chopped: S.stats.chopped || 0, mined: S.stats.mined || 0, days: S.time.day, items: Object.values(S.inv || {}).filter(n => n > 0).length,
+    classes: partyIds().map(followerClass) };
+}
+const whenMet = (w, pr) => Object.entries(w || {}).every(([k, v]) => k === 'party' ? v.every(c => pr.classes.includes(c)) : (pr[k] || 0) >= v);
+export function lifeTasks(id) {   // a follower's plan: each step with its progress
+  const f = followerDef(id), pr = lifeProgress(), d = lives().done;
+  return (f?.life?.milestones || []).map(m => ({ id: m.id, task: m.task || m.id, done: !!d[id + ':' + m.id], ready: whenMet(m.when, pr), progress: Object.entries(m.when || {}).map(([k, v]) => k === 'party' ? `party: ${v.join(', ')}` : `${Math.min(pr[k] || 0, v)}/${v} ${k}`).join(', ') }));
+}
+function pickGift(g, f) {
+  if (g.gold) { S.gold += g.gold; emit('gold'); return { gold: g.gold }; }
+  if (g.item) { give(g.item.id, g.item.n || 1); return { item: g.item }; }
+  const odds = g.odds || LIFE().giftOdds || { ok: 50, epic: 40, super: 10 }, total = Object.values(odds).reduce((a, b) => a + b, 0); let r = Math.random() * total, tier = 'ok';
+  for (const [t, w] of Object.entries(odds)) { if ((r -= w) < 0) { tier = t; break; } }
+  const classes = g.classes || [f.weapon].filter(Boolean), fam = w => w.family || w.id;
+  const pool = (D.weapons?.weapons || []).filter(w => w.tier === tier && classes.includes(fam(w)) && !S.weapons.includes(w.id));
+  const w = pool[Math.floor(Math.random() * pool.length)] || (D.weapons?.weapons || []).filter(w => w.tier === 'ok' && classes.includes(fam(w)) && !S.weapons.includes(w.id))[0];
+  if (!w) { const gp = 60; S.gold += gp; emit('gold'); return { gold: gp }; }
+  const r2 = giveWeapon(w.id, 'gift'); return { weapon: w, tier: w.tier, dup: r2.dup };
+}
+export function followerLifeCheck() {
+  if (!S?.followers || !followersOn()) return null; const pr = lifeProgress(), d = lives().done;
+  for (const id of partyIds()) for (const m of followerDef(id)?.life?.milestones || []) {
+    const key = id + ':' + m.id; if (d[key] || !whenMet(m.when, pr)) continue;
+    d[key] = S.time.day; const gift = m.gift ? pickGift(m.gift, followerDef(id)) : null;
+    logEvent(`${npcInfo(id).name}: ${m.task || m.id}`); emit('follower-life', { id, say: m.say || [], gift }); autosave(); return { id, m, gift };
+  }
+  return null;
+}
+export function followerStory() {   // told when you sleep: the next chapter from a travelling companion who tells stories
+  const L = lives();
+  for (const id of partyIds()) {
+    const st = followerDef(id)?.life?.stories; if (!st?.length) continue; const i = L.story[id] || 0; if (i >= st.length) continue;
+    L.story[id] = i + 1; return { id, name: npcInfo(id).name, chapter: st[i], n: i + 1, of: st.length };
+  }
+  return null;
+}
+export function followerSleepy(earned) {   // a companion who is glad you slept, and glad of the profit
+  const ids = partyIds().filter(id => followerDef(id)?.life?.sleepy); if (!ids.length) return null; const id = ids[Math.floor(Math.random() * ids.length)];
+  const lines = followerDef(id).life.sleepy; return { name: npcInfo(id).name, line: lines[Math.floor(Math.random() * lines.length)].replace('{gold}', earned) };
+}
+export function followerReact(npcId) {   // a companion adds a thought after you talk to someone
+  const L = lives(), day = S.time.day;
+  const ids = partyIds().filter(id => id !== npcId && followerDef(id)?.life?.reacts && L.reactDay[id] !== day + ':' + npcId);
+  const id = ids[Math.floor(Math.random() * ids.length)]; if (!id) return null; const r = followerDef(id).life.reacts;
+  const pool = r.npcs?.[npcId] || ((Math.random() < 0.5) ? r.any : null); if (!pool?.length) return null;
+  L.reactDay[id] = day + ':' + npcId; return { name: npcInfo(id).name, line: pool[Math.floor(Math.random() * pool.length)] };
+}
+export function followerMobAdvice(kind) {   // a medic who knows the creature warns you the first time you meet it
+  const L = lives(); if (L.warned[kind]) return null;
+  for (const id of partyIds()) { const a = followerDef(id)?.life?.mobAdvice; const line = a?.[kind]; if (line) { L.warned[kind] = 1; return { name: npcInfo(id).name, line }; } }
+  return null;
+}
 export function joinParty(id) {
   if (recruitWhy(id)) return false;
   S.followers.party.push(id); delete S.followers.waiting[id]; if (S.household) delete S.household.where[id]; rel(id);
   if (id === 'annastasia') { S.anna.bonus = true; S.anna.state = 'follower'; }   // v0.18.6: her name works for you from now on
   const gi = followerDef(id)?.giveItem; if (gi && !S.inv[gi]) give(gi, 1);   // v0.27.5: Rayna brings her Field Workshop
-  logEvent(`${npcInfo(id).name} joined you`); grantEstate(id); emit('followers'); checkDeeds(); autosave(); return true;
+  logEvent(`${npcInfo(id).name} joined you`); grantEstate(id); emit('followers'); checkDeeds(); followerLifeCheck(); autosave(); return true;
 }
 // Destinations for Send to Property: your Hall in Emberwell, and any finished building on your land.
 // ---------- v0.39.3 the Transporter (data/transporter.json): a button that takes you to an inn in a town you have visited, in a kingdom you have reached ----------
