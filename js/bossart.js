@@ -190,6 +190,23 @@ export function makeBossArt(scene, recipe, duels, people) {
     c.save(); c.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 4000; i++) { c.fillStyle = i % 2 ? 'rgba(255,240,210,.07)' : 'rgba(40,6,6,.08)'; c.fillRect(rnd() * W - 30, rnd() * H, 2, 2); } c.restore();
   });
   // The Old Kapre (v0.36.10): a huge shaggy bark-brown giant sitting in a balete tree's lap, with a glowing cigar ember on his chest.
+  // v0.40.9.5 The Ape Tyrant of Dragon's Reach: a huge jungle ape in vines and a crown of leaves, with an ember-stone on his chest (the weak spot for ranged hits).
+  cv(scene, 'boss_ape_tyrant', 240, 270, (c) => {
+    ell(c, 120, 260, 70, 9, 'rgba(10,14,24,.35)');
+    cut(c, g => { g.ellipse(86, 234, 22, 24, 0, 0, 7); }, '#3a2c20', .7); cut(c, g => { g.ellipse(154, 234, 22, 24, 0, 0, 7); }, '#3a2c20', .7);                       // legs
+    cut(c, g => { g.moveTo(52, 190); g.bezierCurveTo(30, 150, 44, 96, 80, 84); g.lineTo(160, 84); g.bezierCurveTo(196, 96, 210, 150, 188, 190); g.closePath(); }, '#4a3a2a', 1.2);   // torso
+    cut(c, g => { g.ellipse(120, 150, 50, 44, 0, 0, 7); }, '#8a6a4a', .8);                                                                                              // chest
+    cut(c, g => { g.moveTo(24, 96); g.bezierCurveTo(4, 150, 10, 210, 40, 232); g.lineTo(62, 220); g.bezierCurveTo(44, 180, 44, 130, 58, 96); g.closePath(); }, '#3c2e22', 1);   // left arm
+    cut(c, g => { g.moveTo(216, 96); g.bezierCurveTo(236, 150, 230, 210, 200, 232); g.lineTo(178, 220); g.bezierCurveTo(196, 180, 196, 130, 182, 96); g.closePath(); }, '#3c2e22', 1);   // right arm
+    cut(c, g => { g.ellipse(38, 236, 22, 16, 0, 0, 7); }, '#2c2018', .6); cut(c, g => { g.ellipse(202, 236, 22, 16, 0, 0, 7); }, '#2c2018', .6);                        // fists
+    for (const [x1, y1, x2, y2] of [[60, 100, 180, 190], [180, 100, 70, 200], [70, 120, 170, 140]]) { c.strokeStyle = '#2a7a3a'; c.lineWidth = 6; c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 + 14, x2, y2); c.stroke(); for (let i = 1; i < 4; i++) { const t = i / 4; dot(c, x1 + (x2 - x1) * t, y1 + (y2 - y1) * t + 8 * Math.sin(t * 3), 5, '#4aa84a'); } }   // vines
+    ell(c, 120, 146, 17, 17, 'rgba(255,120,40,.35)'); ell(c, 120, 146, 11, 11, '#ff8a2a'); ell(c, 120, 146, 6, 6, '#fff0a0');                                              // the ember-stone
+    cut(c, g => { g.ellipse(120, 62, 40, 38, 0, 0, 7); }, '#4a3a2a', 1.2); cut(c, g => { g.ellipse(120, 76, 28, 24, 0, 0, 7); }, '#a07a58', .8);                         // head and muzzle
+    cut(c, g => { g.ellipse(80, 62, 10, 12, 0, 0, 7); }, '#a07a58', .6); cut(c, g => { g.ellipse(160, 62, 10, 12, 0, 0, 7); }, '#a07a58', .6);                           // ears
+    dot(c, 106, 56, 5, '#fff3d8'); dot(c, 134, 56, 5, '#fff3d8'); dot(c, 107, 57, 2.6, '#7a1a1a'); dot(c, 135, 57, 2.6, '#7a1a1a');                                       // eyes
+    c.strokeStyle = '#2a1a12'; c.lineWidth = 3; c.beginPath(); c.moveTo(106, 84); c.quadraticCurveTo(120, 92, 134, 84); c.stroke(); dot(c, 112, 72, 2, '#2a1a12'); dot(c, 128, 72, 2, '#2a1a12');
+    for (let i = 0; i < 7; i++) { const a = -2.6 + i * 0.36; leaf(c, 120 + Math.cos(a) * 34, 40 + Math.sin(a) * 30, 20, 6, a, '#3aa04a', 'rgba(10,50,10,.5)'); }   // crown of leaves
+  });
   cv(scene, 'boss_kapre', 240, 280, (c) => {
     ell(c, 120, 268, 96, 10, 'rgba(10,14,24,.4)');
     for (const x of [30, 70, 150, 190]) cut(c, g => { g.moveTo(x, 268); g.bezierCurveTo(x - 20, 240, x + 4, 220, x + 18, 214); g.lineTo(x + 30, 226); g.bezierCurveTo(x + 22, 250, x + 36, 262, x + 40, 268); g.closePath(); }, '#4a3a22', .8);   // balete roots

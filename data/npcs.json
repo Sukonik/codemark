@@ -16024,6 +16024,486 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG Follower Lives character"
+  },
+  {
+   "id": "mara_quay",
+   "name": "Mara Quay",
+   "x": 602,
+   "y": 110,
+   "cloak": "#2a6a7a",
+   "skin": "#e0b090",
+   "role": "Harbor master",
+   "where": "Tangelo Harbor Office",
+   "lines": [
+    "Mara Quay. Every boat that lands here goes in my book, and so does every captain's excuse.",
+    "The north of the island is jungle, and the river between is a mood. Tidy folk go with a guide.",
+    "If you meet a young tinkerer by the ford, listen to her. She is annoying and usually right."
+   ],
+   "doing": [
+    "Harbor master, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Harbor master. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character"
+  },
+  {
+   "id": "wick_tanager",
+   "name": "Wick Tanager",
+   "x": 618,
+   "y": 111,
+   "cloak": "#c87a2a",
+   "skin": "#e0b090",
+   "role": "Keeper of the Wandering Orange Inn",
+   "where": "The Wandering Orange Inn",
+   "lines": [
+    "Wick Tanager. The orange on the sign is not a fruit, it is a promise: sweet outside, a bit of a bite once you get in.",
+    "Rooms upstairs, hammocks on the porch. The hammocks are free if you do not mind a gecko.",
+    "My cousin Sol runs the resort across the town. She would tell you it is fancier. She would be right."
+   ],
+   "doing": [
+    "Keeper, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Keeper of the Wandering Orange Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character"
+  },
+  {
+   "id": "pia_ledger",
+   "name": "Pia Ledger",
+   "x": 629,
+   "y": 116,
+   "cloak": "#5a4a6a",
+   "skin": "#f0d4bc",
+   "role": "Clerk of the Adventurers' Hall",
+   "where": "The Adventurers' Hall",
+   "lines": [
+    "Pia Ledger, hall clerk. I keep the board, the ink and the grudges, in that order.",
+    "The Ape Lair is in the west cliff, north of the river. Do not go in without a team of different fighters.",
+    "If you free whatever is in the back cell, please tell Tia Clar first. She cries easily and then pretends it was smoke."
+   ],
+   "doing": [
+    "Clerk, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Clerk of the Adventurers' Hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character"
+  },
+  {
+   "id": "sol_tanager",
+   "name": "Sol Tanager",
+   "x": 644,
+   "y": 114,
+   "cloak": "#2a8aa8",
+   "skin": "#d8a878",
+   "role": "Manager of the Tideglass Resort",
+   "where": "Tideglass Resort",
+   "lines": [
+    "Sol Tanager, resort manager. Everything here is included, even your own relaxation. Especially that.",
+    "The baths come in warm from the reef. We do not know why. We stopped asking in the second year.",
+    "If your party is tired, rest here. The guests will pretend not to notice the swords."
+   ],
+   "doing": [
+    "Manager, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Manager of the Tideglass Resort. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character"
+  },
+  {
+   "id": "elo_lift",
+   "name": "Elo Lift",
+   "x": 602,
+   "y": 113,
+   "cloak": "#4a8a4a",
+   "skin": "#e0b090",
+   "role": "Tinkerer at the Caiman Ford",
+   "where": "Tangelo Harbor Office",
+   "lines": [
+    "Elo Lift. If a problem has teeth, I try to solve it without being near them.",
+    "The crocodiles in the Caiman River watch the ford like a bank. I have three ideas and a bad habit of testing them.",
+    "Bring me logs, bring me fruit, or bring me planks. Any one of them will do, and I will show you why."
+   ],
+   "doing": [
+    "Tinkerer, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Tinkerer at the Caiman Ford. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character",
+   "quest": "caiman_crossing",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "caimanCrossed"
+     ],
+     "atQuest": [
+      "caiman_crossing",
+      1
+     ],
+     "set": [
+      "caimanCrossed",
+      "dragonFordOpen"
+     ],
+     "lines": [
+      "Six logs? A raft, then. Lash them flat, push off, and the crocodiles will politely assume it is a very large turtle.",
+      "Stand back. There. A crossing nobody can argue with."
+     ],
+     "has": {
+      "logs": 6
+     },
+     "take": {
+      "logs": 6
+     },
+     "toast": "The Caiman Ford is open"
+    },
+    {
+     "if": [],
+     "unless": [
+      "caimanCrossed"
+     ],
+     "atQuest": [
+      "caiman_crossing",
+      1
+     ],
+     "set": [
+      "caimanCrossed",
+      "dragonFordOpen"
+     ],
+     "lines": [
+      "Three dragon fruit? Oh, clever. We leave them upstream, the whole river follows the smell, and the ford is as empty as a library.",
+      "Quick, now. They will be back when the fruit is gone."
+     ],
+     "has": {
+      "dragon_fruit": 3
+     },
+     "take": {
+      "dragon_fruit": 3
+     },
+     "toast": "The Caiman Ford is open"
+    },
+    {
+     "if": [],
+     "unless": [
+      "caimanCrossed"
+     ],
+     "atQuest": [
+      "caiman_crossing",
+      1
+     ],
+     "set": [
+      "caimanCrossed",
+      "dragonFordOpen"
+     ],
+     "lines": [
+      "Planks and logs for a rope bridge. You think like a carpenter. Up it goes, high enough that a crocodile has to stand on its tail to complain.",
+      "Walk across, do not look down, and wave if you are feeling confident."
+     ],
+     "has": {
+      "plank": 4,
+      "logs": 2
+     },
+     "take": {
+      "plank": 4,
+      "logs": 2
+     },
+     "toast": "The Caiman Ford is open"
+    }
+   ]
+  },
+  {
+   "id": "ai_hata",
+   "name": "Ai Hata",
+   "x": 596,
+   "y": 97,
+   "cloak": "#4a7a3a",
+   "skin": "#d8a878",
+   "role": "Gardener and teacher of Hopfield",
+   "where": "Aihata Garden House",
+   "lines": [
+    "Ai Hata. I teach what grows and I grow what is taught. It is a very short syllabus.",
+    "The jungle takes everything back eventually. I just ask it to wait until after harvest.",
+    "The little ones in the village come by after lessons. They are better at weeding than I am, which is a sad secret."
+   ],
+   "doing": [
+    "Gardener and teacher, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Gardener and teacher of Hopfield. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character"
+  },
+  {
+   "id": "lily_heil",
+   "name": "Lily Heil",
+   "x": 648,
+   "y": 114,
+   "cloak": "#e8e0f0",
+   "skin": "#f0d4bc",
+   "role": "Envoy at the Tideglass Resort",
+   "where": "Tideglass Resort",
+   "lines": [
+    "Lily Heil, envoy of a very small and very polite kingdom. I am here to be diplomatic at the sea.",
+    "Two peoples, one island, a great many opinions. It makes a diplomat feel useful.",
+    "If you need a letter of introduction anywhere on the Reach, ask. I write a very good one."
+   ],
+   "doing": [
+    "Envoy, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Envoy at the Tideglass Resort. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character"
+  },
+  {
+   "id": "hopa_burrow",
+   "name": "Hopa Burrow",
+   "x": 586,
+   "y": 85,
+   "cloak": "#8a6a4a",
+   "skin": "#d8c0a0",
+   "role": "Elder of Hopfield",
+   "where": "Hopfield Burrow Hall",
+   "lines": [
+    "Hopa Burrow, elder. Rabbit-folk hear the ground before we hear the words. It is a good thing, and a very tiring one.",
+    "We keep the Hopfield warm and the carrots counted. The jungle keeps us humble.",
+    "My granddaughter Shay is the fastest hammer on the island. Do not tell her I said so. She will want a raise."
+   ],
+   "doing": [
+    "Elder, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Rabbit-folk. Elder of Hopfield. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character"
+  },
+  {
+   "id": "shay_hau",
+   "name": "Shay Hau",
+   "x": 593,
+   "y": 89,
+   "cloak": "#c87a8a",
+   "skin": "#d8c0a0",
+   "role": "Champion of Hopfield",
+   "where": "Hopfield Market",
+   "lines": [
+    "Shay Hau. Rabbit-folk hear trouble first and run toward it second. I am working on the order.",
+    "My hammer is as big as I am. People say that like it is a surprise.",
+    "If you need someone to hold a line, I am your rabbit."
+   ],
+   "doing": [
+    "Champion, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Rabbit-folk. Champion of Hopfield. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character"
+  },
+  {
+   "id": "tia_clar",
+   "name": "Tia Clar",
+   "x": 635,
+   "y": 81,
+   "cloak": "#4a6aa8",
+   "skin": "#d8b890",
+   "role": "Caretaker of the Dragon's Refuge",
+   "where": "The Dragon's Refuge",
+   "lines": [
+    "Tia Clar. The dragons of the Refuge are my family. Today there is one fewer, and I have not slept.",
+    "He is a small one, blue with a yellow belly, very curious. The Ape Tyrant took him from the highland two nights ago.",
+    "I cannot leave the Refuge. If you can reach the lair, and free him, I will never forget it."
+   ],
+   "doing": [
+    "Caretaker, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Dragon-folk. Caretaker of the Dragon's Refuge. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character",
+   "quest": "dragon_in_a_cage",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "tiaTold"
+     ],
+     "atQuest": [
+      "dragon_in_a_cage",
+      1
+     ],
+     "set": [
+      "tiaTold"
+     ],
+     "lines": [
+      "Tia Clar sits on the rim of the Refuge and does not look up. 'He is a young dragon. Blue back, yellow belly, a bit too curious for his own safety.'",
+      "'The Ape Lair is in the west cliff, north of the river. The Tyrant keeps him in a large cell at the back. He has the key, and he will not give it up.'",
+      "'Hit the stone on his chest, then hit him. Bring Bryn back.'"
+     ],
+     "toast": "A dragon in a cage"
+    }
+   ]
+  },
+  {
+   "id": "yu_nocturne",
+   "name": "Yu Nocturne",
+   "x": 588,
+   "y": 101,
+   "cloak": "#2a2a4a",
+   "skin": "#e8dcd0",
+   "role": "Survey mage at the Lair camp",
+   "where": "The Ape Lair survey camp",
+   "lines": [
+    "Yu Nocturne, survey mage. I count the lair's heartbeats and write them down.",
+    "The Ape Tyrant keeps a tame stone on his chest. It glows when ranged blows land. Aim at it, then hit him while he kneels.",
+    "I prefer the night. The jungle is quieter, and nothing in it expects me to be cheerful."
+   ],
+   "doing": [
+    "Survey mage, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Night-born. Survey mage at the Lair camp. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character"
+  },
+  {
+   "id": "kay_shira",
+   "name": "Kay Shira",
+   "x": 622,
+   "y": 121,
+   "cloak": "#e8e0b0",
+   "skin": "#f0d4bc",
+   "role": "Healer of the Lantern Chapel",
+   "where": "Lantern Chapel and Clinic",
+   "lines": [
+    "Kay Shira, healer. I keep the chapel lamps lit and the clinic door open.",
+    "Come in if you hurt. Come in if you do not. Half my patients just need to sit.",
+    "The Reach is wild, but a wild place is a good teacher. It has taught me a lot about bandages."
+   ],
+   "doing": [
+    "Healer, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Healer of the Lantern Chapel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character"
+  },
+  {
+   "id": "shu_yuzu",
+   "name": "Shu Yuzu",
+   "x": 632,
+   "y": 117,
+   "cloak": "#3a4a8a",
+   "skin": "#e0b090",
+   "role": "Swordswoman of the Adventurers' Hall",
+   "where": "The Adventurers' Hall",
+   "lines": [
+    "Shu Yuzu. Three swords, one rule: never hurry a draw you plan to finish.",
+    "I train at the Hall most mornings. The jungle is a better dojo than any hall, but it bites back.",
+    "If you want a sparring partner, ask. If you want to win, ask more than once."
+   ],
+   "doing": [
+    "Swordswoman, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Swordswoman of the Adventurers' Hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character"
+  },
+  {
+   "id": "haj_nagu",
+   "name": "Haj Nagu",
+   "x": 605,
+   "y": 121,
+   "cloak": "#4a4a5a",
+   "skin": "#e0b090",
+   "role": "Smith of the Brightmetal Forge",
+   "where": "Brightmetal Forge",
+   "lines": [
+    "Haj Nagu, smith. If it can be made, I will make it. If it cannot, I will make it anyway and apologize later.",
+    "This island has ore that sings and ore that sulks. Both are useful, if you listen.",
+    "Bring me strange things from the jungle and I will make them stranger."
+   ],
+   "doing": [
+    "Smith, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Smith of the Brightmetal Forge. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Dragon's Reach character"
+  },
+  {
+   "id": "bryn",
+   "name": "Bryn",
+   "x": 639,
+   "y": 82,
+   "cloak": "#3a78d6",
+   "skin": "#f2c84b",
+   "role": "Little dragon",
+   "where": "The Dragon's Refuge",
+   "needsFlag": "brynFreed",
+   "scale": 0.44,
+   "dragon": true,
+   "proposed": true,
+   "still": true,
+   "lines": [
+    "Bryn here! Blue on top, yellow underneath, and very good at being rescued. Not that I have much practice.",
+    "I can carry you and I can breathe fire. The fire is for the bad things. Mostly.",
+    "Tia always says my wings are too big for my head. She is wrong. My head is the right size for exactly the right amount of cleverness."
+   ],
+   "doing": [
+    "Stretching his wings on a warm rock."
+   ],
+   "bio": "Dragon. A small blue and yellow dragon, about the size of a pony. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "dragon_fruit"
+   ],
+   "tags": "original fantasy RPG dragon companion"
   }
  ]
 }

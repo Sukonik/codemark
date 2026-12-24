@@ -13,8 +13,8 @@ let S; const fresh = () => { G.setState(G.newState('Test', 'Hero', crest)); S = 
 import { normalizeRecipe, isHuman } from '../sprite-studio/versions/v6/engine.js';
 const D = G.D, W = D.world, npc = id => D.npcs.npcs.find(n => n.id === id);
 // ---- every person has a v6 recipe, with a clear gender ----
-const P = D.sprites.people; assert.equal(Object.keys(P).length, D.npcs.npcs.length, 'a recipe for every person'); assert.ok(D.sprites.size >= 36 && D.sprites.size <= 64 && D.sprites.px >= 64);
-for (const n of D.npcs.npcs) { const r = P[n.id]; assert.ok(r, n.id + ' has a v6 recipe'); const x = normalizeRecipe(r); assert.ok(isHuman(x) && x.preset.animation_frames.idle >= 1 && x.version === 6, n.id);
+const P = D.sprites.people; assert.equal(Object.keys(P).length, D.npcs.npcs.filter(n => !n.dragon).length, 'a recipe for every person (Bryn the dragon has his own picture)'); assert.ok(D.sprites.size >= 36 && D.sprites.size <= 64 && D.sprites.px >= 64);
+for (const n of D.npcs.npcs.filter(n => !n.dragon)) { const r = P[n.id]; assert.ok(r, n.id + ' has a v6 recipe'); const x = normalizeRecipe(r); assert.ok(isHuman(x) && x.preset.animation_frames.idle >= 1 && x.version === 6, n.id);
   assert.ok(['male', 'female'].includes(r.gender), n.id + ' reads as male or female'); assert.equal(r.name, n.name);
   if (r.gender === 'male') { assert.ok((n.id === 'george_dachamp' || !['long', 'ponytail', 'braid'].includes(r.hairstyle)) && r.face !== 'soft', n.id + ' masculine'); }
   else { assert.ok(!['buzz', 'spiky', 'swept'].includes(r.hairstyle) && (r.body !== 'broad' || n.id === 'gina_castellan') && r.body !== 'hunched', n.id + ' feminine'); } }

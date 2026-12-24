@@ -6162,6 +6162,19 @@
     "hint": "The Unclaimed Fortune, Kingdom 7"
    },
    "unique": true
+  },
+  {
+   "id": "dragon_fire",
+   "name": "Dragon fire",
+   "family": "bow",
+   "tier": "super",
+   "color": "#ff5a2a",
+   "unique": true,
+   "source": {
+    "kind": "follower",
+    "hint": "Bryn the little dragon, freed from the Ape Lair"
+   },
+   "blurb": "Red fire bolts that fly as far as an arrow and burn on the way. Bryn's own. DRAFT."
   }
  ],
  "guilds": [

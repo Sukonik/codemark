@@ -774,6 +774,60 @@
      "once": true
     }
    ]
+  },
+  {
+   "id": "ape_tyrant",
+   "name": "The Ape Tyrant",
+   "dungeon": "ape_lair",
+   "since": "v0.40.9.5",
+   "flag": "apeTyrantSlain",
+   "hp": 560,
+   "damage": 8,
+   "speed": 40,
+   "xp": 1300,
+   "hitMs": 1900,
+   "meleeMult": 0.12,
+   "mechanic": "eye",
+   "art": "ape_tyrant",
+   "size": [
+    120,
+    132
+   ],
+   "eye": {
+    "kneelMs": 5600,
+    "exposedMult": 1.45,
+    "eyeCdMs": 8000,
+    "slamEvery": 6500,
+    "slamWarn": 950,
+    "slamRadius": 120,
+    "slamDmg": 9,
+    "slamKnock": 80
+   },
+   "intro": [
+    [
+     "",
+     "The lair smells of smoke and wet fur. A huge ape in a crown of leaves lifts his head from a heap of bones and fruit, and beats a fist on his chest. A stone the color of an ember burns there."
+    ],
+    [
+     "",
+     "His arms shrug off blows. Hit the glowing ember-stone with something ranged to make him kneel, then strike while he is down. Somewhere behind him, something small is crying out."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Ape Tyrant sags against the wall and the ember-stone goes dark. A brass key on a loop of vine slides from his belt and rings against the stone."
+    ]
+   ],
+   "gold": 400,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.40.9.5",
+     "item": "ape_lair_key",
+     "n": 1
+    }
+   ]
   }
  ]
 }

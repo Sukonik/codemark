@@ -24,7 +24,7 @@ for (const [id, cfg] of Object.entries(W.sea)) if (cfg.mouth) assert.ok(seen.has
 assert.ok(seen.has(W.sea.sunken_ship.center[1] * W.width + W.sea.sunken_ship.center[0]) || true);
 for (const c of W.chests.filter(c => c.x >= 124 && c.y >= 0 && c.y < 78)) assert.equal(W.rows[c.y][c.x], '.', c.id + ' on grass');   // the Gloomwild chests (v0.11) stand on jungle floor and are checked in test_gloomwild
 assert.equal(W.chests.filter(c => c.x >= 124 && c.x < 200 && c.y < 78).length, 12, 'four chests on each of the three islands');
-assert.equal(W.chests.length, 85);   // v0.39.2: +2 in the Kingdom of Jade; v0.39.1: +2 on Sunmere Isle; v0.38.32: +2 on Nanhai Island; v0.38.31: +6 more Jade Sea isles; v0.38.30: +4 on the Jade Sea isles
+assert.equal(W.chests.length, 87);   // v0.40.9.5: +2 on Dragon's Reach; v0.39.2: +2 in the Kingdom of Jade; v0.39.1: +2 on Sunmere Isle; v0.38.32: +2 on Nanhai Island; v0.38.31: +6 more Jade Sea isles; v0.38.30: +4 on the Jade Sea isles
 // earlier:   // v0.38.3: +2 in Hollowrock Canyon; v0.38.2: +6 in the Red Heart;  v0.36.4: +3 swamp, +2 Lumot; v0.36.2: +2 Kawayan; v0.29.2: +10 on the Twelve Isles, v0.30: +2 Lienhoa, v0.31: +2 Tidegate, v0.32: +2 Tirtana
 
 // ---- boats ----

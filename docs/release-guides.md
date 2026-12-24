@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Dragon's Reach (v0.40.9.5)
+
+Dragon's Reach.
+
 ## Interiors, Travel Guide and Weapon Wheel (v0.40.9.4)
 
 Interiors, Travel Guide and Weapon Wheel.

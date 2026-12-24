@@ -1,6 +1,32 @@
 {
  "versions": [
   {
+   "version": "v0.40.9.5",
+   "name": "Dragon's Reach",
+   "date": "2026-12-24",
+   "commit": "638fa28",
+   "summary": "A new island in the Jade Sea: two small towns with wild jungle between them, a gated river ford, and the Ape Lair, where an Ape Tyrant keeps a small blue and yellow dragon in a large cell. Beat him, take the key, free Bryn, and he becomes a follower you can ride through the air and who breathes red fire bolts that you can aim yourself.",
+   "highlights": [
+    "Dragon's Reach: Tangelo Landing, Hopfield, the Wildwood, the Dragon's Refuge and a resort",
+    "The Ape Lair dungeon, the Ape Tyrant and the cell key",
+    "Bryn: a rideable, fire-breathing little dragon follower",
+    "Fire bolts that fly like arrows, on the ground or in the air, and you steer and fire while riding",
+    "Fourteen new people, six follower eligible; two quests"
+   ],
+   "screenshots": [
+    "island-map.jpg",
+    "tangelo-landing.jpg",
+    "cell-dragon.jpg",
+    "cell-freed.jpg",
+    "bryn-follower.jpg",
+    "flying-fire.jpg",
+    "sea-fire.jpg",
+    "phone-tangelo-landing.jpg",
+    "phone-cell-dragon.jpg",
+    "phone-flying-fire.jpg"
+   ]
+  },
+  {
    "version": "v0.40.9.4",
    "name": "Interiors, Travel Guide and Weapon Wheel",
    "date": "2026-12-24",

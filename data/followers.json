@@ -7587,6 +7587,593 @@
      }
     ]
    }
+  },
+  {
+   "id": "shay_hau",
+   "role": "combat",
+   "roleLabel": "Rabbit-folk champion",
+   "weapon": "hammer",
+   "hit": 5,
+   "everyMs": 1250,
+   "join": "Shay Hau. Rabbit-folk hear trouble first and run toward it second. I am working on the order.",
+   "advice": [],
+   "buffName": "Shay's Way",
+   "buffText": "rabbit-folk champion: a steady friend with a plan of her own",
+   "talk": {
+    "join": [
+     "Shay Hau. Rabbit-folk hear trouble first and run toward it second. I am working on the order.",
+     "I fight best beside people who know their jobs. Find me an archer, a mage, a blade. We will make a good team.",
+     "Steady now. Count the enemies, count the exits, then count your friends. The last number should be bigger.",
+     "I will take the front. Do not argue. I like the front.",
+     "If I shout 'down', go down. I have never been wrong about down.",
+     "I trained for years to stand in the way of things. I would like to do it for you.",
+     "Do not let me chase a fight for its own sake. Pull my sleeve.",
+     "Right. Lead on. If anything bites, I am your answer."
+    ],
+    "kinship": [
+     "You watch the flanks without being told. That is what a team is.",
+     "I do not trust easily. You made it easy.",
+     "My old unit is gone. Standing next to you feels like the first day of a new one.",
+     "I will always step in front of you. Please do not let that make you reckless."
+    ],
+    "romance": [
+     "I have fought a lot of enemies. None of them made my heart race like you walking into a room.",
+     "I am not good with words. I am good with showing up. I will always show up.",
+     "Stand next to me. Not behind. I want to see your face when we win.",
+     "I would carry you out of a fire and then tell you off for walking into it. Both are love.",
+     "I have never lost a fight I really cared about. I am not losing this one either.",
+     "Tell me when you are ready to rest. I will keep the watch and think of you the whole time."
+    ],
+    "later": {
+     "any": [
+      "We have not been attacked in two days. I find it suspicious. I am reading the hedges.",
+      "My shield is polished. The road is not. That is a metaphor, I think."
+     ],
+     "kinship": [
+      "I picked the camp spot because you like the east wind. It is nothing."
+     ],
+     "romance": [
+      "I held the first watch so you could sleep. You smiled in your sleep. I noticed."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "ford",
+      "task": "See the Dragon's Refuge",
+      "when": {
+       "flag": "dragonFordOpen"
+      },
+      "say": [
+       "You got across the Caiman River! I could hear the crocodiles grumbling from here.",
+       "We will need a lot of that cleverness where we are going."
+      ],
+      "gift": {
+       "gold": 80
+      }
+     },
+     {
+      "id": "team",
+      "task": "Travel with an archer and a mage",
+      "when": {
+       "party": [
+        "archer",
+        "mage"
+       ]
+      },
+      "say": [
+       "Look at us: a hammer, an arrow and a spell. The Ape Tyrant will have a very long afternoon.",
+       "Take this. A good rabbit always keeps a spare."
+      ],
+      "gift": {
+       "classes": [
+        "hammer",
+        "axe"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "tia_clar",
+   "role": "combat",
+   "roleLabel": "Dragon-folk guardian",
+   "weapon": "spear",
+   "hit": 5,
+   "everyMs": 1100,
+   "join": "Tia Clar. The dragons of the Refuge are my family. Today there is one fewer, and I have not slept.",
+   "advice": [],
+   "buffName": "Tia's Way",
+   "buffText": "dragon-folk guardian: a steady friend with a plan of her own",
+   "talk": {
+    "join": [
+     "Tia Clar. The dragons of the Refuge are my family. Today there is one fewer, and I have not slept.",
+     "I fight best beside people who know their jobs. Find me an archer, a mage, a blade. We will make a good team.",
+     "Steady now. Count the enemies, count the exits, then count your friends. The last number should be bigger.",
+     "I will take the front. Do not argue. I like the front.",
+     "If I shout 'down', go down. I have never been wrong about down.",
+     "I trained for years to stand in the way of things. I would like to do it for you.",
+     "Do not let me chase a fight for its own sake. Pull my sleeve.",
+     "Right. Lead on. If anything bites, I am your answer."
+    ],
+    "kinship": [
+     "You watch the flanks without being told. That is what a team is.",
+     "I do not trust easily. You made it easy.",
+     "My old unit is gone. Standing next to you feels like the first day of a new one.",
+     "I will always step in front of you. Please do not let that make you reckless."
+    ],
+    "romance": [
+     "I have fought a lot of enemies. None of them made my heart race like you walking into a room.",
+     "I am not good with words. I am good with showing up. I will always show up.",
+     "Stand next to me. Not behind. I want to see your face when we win.",
+     "I would carry you out of a fire and then tell you off for walking into it. Both are love.",
+     "I have never lost a fight I really cared about. I am not losing this one either.",
+     "Tell me when you are ready to rest. I will keep the watch and think of you the whole time."
+    ],
+    "later": {
+     "any": [
+      "We have not been attacked in two days. I find it suspicious. I am reading the hedges.",
+      "My shield is polished. The road is not. That is a metaphor, I think."
+     ],
+     "kinship": [
+      "I picked the camp spot because you like the east wind. It is nothing."
+     ],
+     "romance": [
+      "I held the first watch so you could sleep. You smiled in your sleep. I noticed."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "freed",
+      "task": "Free Bryn from the Ape Lair",
+      "when": {
+       "flag": "brynFreed"
+      },
+      "say": [
+       "You did it. He is flying again. I could see him over the ridge, and I cried, and I am very glad you were not there to see it.",
+       "Take this. It was my teacher's. I would like it to see some sky."
+      ],
+      "gift": {
+       "classes": [
+        "spear",
+        "sword"
+       ],
+       "odds": {
+        "ok": 10,
+        "epic": 50,
+        "super": 40
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "yu_nocturne",
+   "role": "combat",
+   "roleLabel": "Night-born survey mage",
+   "weapon": "wand",
+   "hit": 4,
+   "everyMs": 1000,
+   "join": "Yu Nocturne, survey mage. I count the lair's heartbeats and write them down.",
+   "advice": [],
+   "buffName": "Yu's Way",
+   "buffText": "night-born survey mage: a steady friend with a plan of her own",
+   "talk": {
+    "join": [
+     "Yu Nocturne, survey mage. I count the lair's heartbeats and write them down.",
+     "A task done is a worry gone. Let us go find some.",
+     "I keep a ledger. If it helps, I will note what you do and keep score for you.",
+     "Do not be alarmed if I check the road ahead twice. I check everything twice. I am delightful about it.",
+     "We will visit towns, see islands, find what there is to find. In that order, give or take.",
+     "Write down your goals. I will tell you how far you are from them. Gently.",
+     "The best plan has a small mistake built in. It makes the day interesting.",
+     "Ready. Let us start with the easy things and work up to the heroic ones."
+    ],
+    "kinship": [
+     "You finish what you start. That is rarer than courage.",
+     "I never had a partner for the long lists. You make them shorter.",
+     "Nothing on my list says friend. It should. I am adding it.",
+     "You never rush me. Plans take time. You understand."
+    ],
+    "romance": [
+     "There is one line on my list I never meant to write. It has your name.",
+     "I scheduled a quiet evening. I am only telling you because I would like you to be in it.",
+     "I crossed off a goal today and felt nothing. Then you smiled and I felt everything. Add that to the ledger.",
+     "If we have a future, I would like to plan it with you. If we do not, I would still like to plan it with you.",
+     "I do not like surprises. I like you. Please keep being both.",
+     "Take my hand. It is the first thing on my new list."
+    ],
+    "later": {
+     "any": [
+      "Two towns, an island and a soup. A good day by any ledger.",
+      "I updated the plan while you were asleep. Nothing alarming. Mostly snacks."
+     ],
+     "kinship": [
+      "I wrote down your birthday. I will not tell you how I found it."
+     ],
+     "romance": [
+      "I moved something on my schedule. I will not say what. It was important and you are more."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "lair",
+      "task": "Defeat the Ape Tyrant",
+      "when": {
+       "flag": "apeTyrantSlain"
+      },
+      "say": [
+       "The lair's heartbeat stopped. The pattern changed. I am going to write about this for a very long time.",
+       "Here. A little something I made while you were inside."
+      ],
+      "gift": {
+       "classes": [
+        "wand",
+        "staff"
+       ],
+       "odds": {
+        "ok": 20,
+        "epic": 50,
+        "super": 30
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "kay_shira",
+   "role": "medic",
+   "roleLabel": "Human healer",
+   "hit": 3,
+   "everyMs": 1000,
+   "join": "Kay Shira, healer. I keep the chapel lamps lit and the clinic door open.",
+   "advice": [],
+   "buffName": "Kay's Way",
+   "buffText": "human healer: a steady friend with a plan of her own",
+   "talk": {
+    "join": [
+     "Kay Shira, healer. I keep the chapel lamps lit and the clinic door open.",
+     "If something looks dangerous, I will say so. If it is dangerous and you walk toward it anyway, I will say so louder.",
+     "I carry bandages, honey, a very small saw, and no opinion about your decisions. That last one is a lie.",
+     "Do not be brave on my account. Be smart on yours.",
+     "I notice cuts before you do. It is a gift and also an occupational hazard.",
+     "Eat something. Drink something. Then we will talk about the thing you are pretending is fine.",
+     "I will always know where the exits are. It is the first rule of my training.",
+     "Lead on. I will stay one step behind you and ten steps ahead of trouble."
+    ],
+    "kinship": [
+     "You tell me when you hurt. Most people lie. You do not. I am grateful.",
+     "You thank me every time. It does not go unnoticed. It does go to my head.",
+     "A healer rarely has someone who checks on her back. You check. That is why I stay.",
+     "Whatever comes next, you will be on your feet. I will see to it."
+    ],
+    "romance": [
+     "I know the sound of your heartbeat when you are resting. I did not mean to learn it. I did.",
+     "Be careful. I mean it more than a healer should.",
+     "I stitched a cut once and wanted to hold the hand afterwards. I was very professional and also very late for supper.",
+     "Sit. Let me look at you. Not for injuries. Just to look.",
+     "I stay for the patients. I also stay for you. Those are different lists.",
+     "If I ask to walk beside you, it is not a tactical decision."
+    ],
+    "later": {
+     "any": [
+      "I counted your breaths in the night. Strictly clinical. You are fine.",
+      "That tea is for you. Drink it. It is not a request."
+     ],
+     "kinship": [
+      "I saved the best bandage for you. It matches your cloak."
+     ],
+     "romance": [
+      "I am a terrible patient and a worse friend. Sit with me."
+     ]
+    }
+   },
+   "heal": {
+    "everyMs": 11500,
+    "amount": 3
+   },
+   "life": {
+    "mobAdvice": {
+     "green_monkey": "Monkeys steal first and apologize never. Keep your pack zipped.",
+     "wild_boar": "Boars charge in straight lines. Step aside at the last moment and they will go right past.",
+     "mire_crocodile": "Do not wade in the Caiman River. Not even to cool your feet.",
+     "ape_tyrant": "The ape guards a glowing stone. Strike it from range and he kneels, then you hit hard.",
+     "any": "I do not know that one. Let me watch how it moves."
+    },
+    "milestones": [
+     {
+      "id": "ford",
+      "task": "Cross the Caiman River",
+      "when": {
+       "flag": "dragonFordOpen"
+      },
+      "say": [
+       "Dry boots and no teeth marks. A very good start.",
+       "Take this tonic. It is the one I give people who do clever things."
+      ],
+      "gift": {
+       "item": {
+        "id": "herbal_tonic",
+        "n": 2
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "shu_yuzu",
+   "role": "combat",
+   "roleLabel": "Swordswoman",
+   "weapon": "sword",
+   "hit": 4,
+   "everyMs": 950,
+   "join": "Shu Yuzu. Three swords, one rule: never hurry a draw you plan to finish.",
+   "advice": [],
+   "buffName": "Shu's Way",
+   "buffText": "swordswoman: a steady friend with a plan of her own",
+   "talk": {
+    "join": [
+     "Shu Yuzu. Three swords, one rule: never hurry a draw you plan to finish.",
+     "I fight best beside people who know their jobs. Find me an archer, a mage, a blade. We will make a good team.",
+     "Steady now. Count the enemies, count the exits, then count your friends. The last number should be bigger.",
+     "I will take the front. Do not argue. I like the front.",
+     "If I shout 'down', go down. I have never been wrong about down.",
+     "I trained for years to stand in the way of things. I would like to do it for you.",
+     "Do not let me chase a fight for its own sake. Pull my sleeve.",
+     "Right. Lead on. If anything bites, I am your answer."
+    ],
+    "kinship": [
+     "You watch the flanks without being told. That is what a team is.",
+     "I do not trust easily. You made it easy.",
+     "My old unit is gone. Standing next to you feels like the first day of a new one.",
+     "I will always step in front of you. Please do not let that make you reckless."
+    ],
+    "romance": [
+     "I have fought a lot of enemies. None of them made my heart race like you walking into a room.",
+     "I am not good with words. I am good with showing up. I will always show up.",
+     "Stand next to me. Not behind. I want to see your face when we win.",
+     "I would carry you out of a fire and then tell you off for walking into it. Both are love.",
+     "I have never lost a fight I really cared about. I am not losing this one either.",
+     "Tell me when you are ready to rest. I will keep the watch and think of you the whole time."
+    ],
+    "later": {
+     "any": [
+      "We have not been attacked in two days. I find it suspicious. I am reading the hedges.",
+      "My shield is polished. The road is not. That is a metaphor, I think."
+     ],
+     "kinship": [
+      "I picked the camp spot because you like the east wind. It is nothing."
+     ],
+     "romance": [
+      "I held the first watch so you could sleep. You smiled in your sleep. I noticed."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "team",
+      "task": "Travel with a healer, an archer and a mage",
+      "when": {
+       "party": [
+        "healer",
+        "archer",
+        "mage"
+       ]
+      },
+      "say": [
+       "A full team. Good. We can finally fight like professionals.",
+       "Take this. A swordswoman should never be seen with a bad edge."
+      ],
+      "gift": {
+       "classes": [
+        "sword",
+        "dual_blades"
+       ],
+       "odds": {
+        "ok": 25,
+        "epic": 45,
+        "super": 30
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "haj_nagu",
+   "role": "combat",
+   "roleLabel": "Human inventor-smith",
+   "weapon": "hammer",
+   "hit": 4,
+   "everyMs": 1100,
+   "join": "Haj Nagu, smith. If it can be made, I will make it. If it cannot, I will make it anyway and apologize later.",
+   "advice": [],
+   "buffName": "Haj's Way",
+   "buffText": "human inventor-smith: a steady friend with a plan of her own",
+   "talk": {
+    "join": [
+     "Haj Nagu, smith. If it can be made, I will make it. If it cannot, I will make it anyway and apologize later.",
+     "I will make you something good someday. Possibly something great. Possibly something to sit on.",
+     "Do not touch the hammer. It knows who I am and it has opinions.",
+     "Every blade has a mood. Mine usually come out cheerful, sometimes they come out a bit smug.",
+     "If you find good ore, tell me. If you find bad ore, also tell me, I like a challenge.",
+     "A smith carries the fire in her chest. Keep me warm and I will keep you armed.",
+     "I pack light. Tongs, two hammers, a lot of rags. Mostly rags.",
+     "Let's go. Every forge in the world is a little bit mine."
+    ],
+    "kinship": [
+     "You carry my ore without complaining. That is rare, and I notice rare.",
+     "My teacher said you can tell a friend by how they look at a half-finished blade. You look at it like it is going to be wonderful.",
+     "I never made a blade for someone I liked before. It is harder than it sounds. It is also easier. I am confused.",
+     "Sit by the fire. I do not need to talk to be with you."
+    ],
+    "romance": [
+     "I made you a ring from the offcuts. It is not very good. I am going to give it to you anyway.",
+     "My hands are always warm. Hold one. See?",
+     "You like my work, but you like me while I work. That is a different thing and I am very, very fond of it.",
+     "If the world ended I would want to be beside a forge with you on the other side of the anvil.",
+     "I have burned my fingers twice today thinking about you. Do not tell the other smiths.",
+     "Ask me anything. I will answer it truthfully, and then I will blush at the anvil."
+    ],
+    "later": {
+     "any": [
+      "Three towns and not one decent anvil. I am practically grieving.",
+      "I sharpened your knife while you slept. Do not ask how I got it."
+     ],
+     "kinship": [
+      "I made a tiny spoon from a scrap. It is yours."
+     ],
+     "romance": [
+      "I carved your initial into a hammer handle. Do not tell my hammer."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "ore",
+      "task": "Mine 20 rocks together",
+      "when": {
+       "mined": 20
+      },
+      "say": [
+       "Good ore. Better than the last. It practically hummed.",
+       "I tried something new with it. Do not ask how many times it failed."
+      ],
+      "gift": {
+       "classes": [
+        "sword",
+        "dagger",
+        "hammer",
+        "spear"
+       ]
+      }
+     },
+     {
+      "id": "lair",
+      "task": "Defeat the Ape Tyrant",
+      "when": {
+       "flag": "apeTyrantSlain"
+      },
+      "say": [
+       "The Tyrant is down! That means his crown of vines is free. I can make something from it.",
+       "Here. It is hot. Do not hold it long."
+      ],
+      "gift": {
+       "classes": [
+        "greatsword",
+        "axe",
+        "hammer"
+       ],
+       "odds": {
+        "ok": 10,
+        "epic": 40,
+        "super": 50
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "bryn",
+   "role": "combat",
+   "roleLabel": "Little dragon: fire bolts and flight",
+   "weapon": "dragon_fire",
+   "hit": 5,
+   "everyMs": 950,
+   "join": "Fly with you? Yes. Yes, please. I will even let you steer. Mostly.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "The stars are closer when you are flying. I will take you up if you want to see."
+    }
+   ],
+   "buffName": "Dragonfire",
+   "buffText": "red fire bolts that fly like arrows; ride him over water and land, and breathe fire yourself",
+   "talk": {
+    "join": [
+     "Thank you. That cage was very small and I am not small anymore. Well. A little.",
+     "I can fly higher than the tallest tree on Dragon's Reach. I will show you.",
+     "Climb on when you are ready. Hold on with your knees. Not my ears, please.",
+     "Fire bolts are the best thing about me. I have practiced on several coconuts.",
+     "I like island hopping. All the water in the world, and nobody can follow us.",
+     "If I yawn, do not worry. Flying makes you hungry. Dragon fruit is welcome.",
+     "Tia told me never to burn anything that has not earned it. I try to keep a list.",
+     "Where to? Anywhere. Somewhere with a view, ideally."
+    ],
+    "kinship": [
+     "You freed me without being asked twice. I will remember that for a hundred years, and that is not a figure of speech.",
+     "Dragons do not make friends easily. We keep them forever, though.",
+     "When I am a very big dragon, I will still let you ride. Possibly with a slightly bigger saddle.",
+     "I am glad it was you who found the key."
+    ],
+    "romance": [
+     "I am not sure what the word is for what I feel. It is warm, and it smells a little like dragon fruit.",
+     "You are my favorite rider, my favorite voice, and my favorite person to burn things with.",
+     "If a dragon could blush, I would. Instead I sneeze a small flame. Sorry about your eyebrows.",
+     "Sit with me and watch the sun go down over the Reach. Nothing needs saying.",
+     "I hid a piece of dragon fruit for you. It is not much. It is everything I have.",
+     "I would go anywhere with you. Even into a cage, if you were waiting at the other end."
+    ],
+    "later": {
+     "any": [
+      "The sky has a different color every hour. Have you noticed?",
+      "A seagull tried to race me. I let it win. A good dragon is a gracious one."
+     ],
+     "kinship": [
+      "I picked the warm rock for your seat tonight."
+     ],
+     "romance": [
+      "I flew a very slow circle just to keep you company."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "islands",
+      "task": "See 2 islands together",
+      "when": {
+       "islands": 2
+      },
+      "say": [
+       "Islands from the air look like cake. Very green, very round, very in need of a fork.",
+       "I found this on a beach. It is yours. A dragon only keeps what is shiny, and it was shiny."
+      ],
+      "gift": {
+       "gold": 90
+      }
+     },
+     {
+      "id": "places",
+      "task": "Visit 6 places together",
+      "when": {
+       "places": 6
+      },
+      "say": [
+       "Six places. My wings are tired and my heart is not.",
+       "Take this. It is from a hoard I did not know I was building."
+      ],
+      "gift": {
+       "item": {
+        "id": "dragon_fruit",
+        "n": 4
+       }
+      }
+     }
+    ]
+   }
   }
  ],
  "dance": {
