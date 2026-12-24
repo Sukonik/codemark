@@ -38,7 +38,7 @@ assert.ok(G.preferAddon('the-entourage',true)); assert.equal(G.followerCap(),6);
 for (const id of ['alex_oriomark','jon_saphir']) assert.ok(G.joinParty(id));
 G.advance(1440); assert.equal(G.S.skills.kinship,60); assert.equal(G.S.skills.romance,30);
 const saved = G.toPacket(); G.setState(G.fromPacket(saved)); assert.equal(G.S.skills.kinship,60);
-const legacy = structuredClone(G.S); legacy.rev -= 2; legacy.skills.kinship = 0; legacy.skills.romance = 0;
+const legacy = structuredClone(G.S); legacy.rev -= 3; legacy.skills.kinship = 0; legacy.skills.romance = 0;
 G.setState(legacy); assert.equal(G.S.skills.kinship,60); assert.equal(G.S.skills.romance,30);
 G.setState(G.migrate(G.S)); assert.equal(G.S.skills.kinship,60,'backfill only once');
 assert.equal(G.partyIds().length,6);

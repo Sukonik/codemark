@@ -238,13 +238,15 @@ const MIGRATIONS = [
     backfillRelationshipXp(s);
   },
   s => { retroForge(s); },   // v0.40.7: Hammerdeep's Deep Gate. Players who finished Anvil and Ember, or already stood in Hammerdeep, keep their way down
+  s => { retroForge(s); },   // v0.40.8: any one finished quest opens the Deep Gate, so run it again for saves already at the last revision
 ];
 // The Deep Gate opens for friends of the Forgewrights. Older saves finished Anvil and Ember (or walked down) before forgeFriend and hammerdeepOpen were saved, so recognise what they already did.
 export function retroForge(s) {
   const f = s.flags || (s.flags = {});
   const has = (list, id) => Array.isArray(list) && list.includes(id);   // very old saves keep these in other shapes
   if (s.quests?.anvil_and_ember?.done || has(s.deeds, 'yuhold:forge')) f.forgeFriend = true;
-  if (f.forgeFriend || has(s.discovered, 'hammerdeep') || s.quests?.ketta_sunlight) f.hammerdeepOpen = true;
+  const anyQuest = Object.values(s.quests || {}).some(q => q?.done);   // v0.40.8: any ONE finished quest is enough (the gate is already deep in Yuhold)
+  if (f.forgeFriend || anyQuest || has(s.discovered, 'hammerdeep') || s.quests?.ketta_sunlight) f.hammerdeepOpen = true;
 }
 export function migrate(s) {
   fill(s, defaults());
@@ -369,6 +371,7 @@ export function completeQuest(q) {
   for (const [k, v] of Object.entries(r.flags || {})) S.flags[k] = v;
   for (const id of r.magicEntries || []) if (!S.magic.entries.includes(id)) S.magic.entries.push(id);
   logEvent('Quest complete: ' + q.title);
+  const gateWas = !!S.flags.hammerdeepOpen; retroForge(S); if (!gateWas && S.flags.hammerdeepOpen) { logEvent('The Deep Gate to Hammerdeep is open'); emit('deep-gate'); }   // v0.40.8
   emit('quest-done', q); checkDeeds(); autosave();
   return true;
 }

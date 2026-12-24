@@ -2770,6 +2770,7 @@ export class WorldScene extends Phaser.Scene {
     if (type === 'estate-report') toast(`Morning commerce report: ${info.n} estate${info.n > 1 ? 's' : ''} earned ${info.sum} gold.`, 'gold big');
     if (type === 'contract') toast(`Dawn: Hilde paid ${info.gold} gold for ${info.ale} ale.`, 'gold big');
     if (type === 'quest-done') this.updateQuestNpcs();
+    if (type === 'deep-gate') toast('The Deep Gate to Hammerdeep is open', '');
     if (type === 'look') this.applyLook();
     if (type === 'lumenform') this.syncLumen();
     if (type === 'spell') toast(`Spell learned: ${G.spell(info.id).name}. Cast with ${C.keyLabel(G.S.controls.keys.magic) || 'the flame button'} or the flame button.`, 'gold big');
