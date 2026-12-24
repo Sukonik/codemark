@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Travel Destinations (v0.40.9.1)
+
+Travel Destinations.
+
 ## Companions and sea creatures steady (v0.40.9)
 
 Companions and sea creatures steady.

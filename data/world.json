@@ -1451,7 +1451,7 @@
    "lines": [
     "There is no sign. The door is oiled, so it never creaks. Somebody always knows you are there.",
     "Duelists, bodyguards and, some say, assassins. The Quiet Knives deny the last part, politely.",
-    "Some of their clients came back from Lyceria with stewards who stood too still. Odessa keeps a list of those names. DRAFT."
+    "Some of their clients came back from Lyceria with stewards who stood too still. Odessa keeps a list of those names."
    ]
   },
   {
@@ -1471,7 +1471,7 @@
   {
    "id": "brisa_stage",
    "name": "Brisa Bandstand",
-   "kind": "hall",
+   "kind": "shop",
    "x": 147,
    "y": 8,
    "w": 5,
@@ -1485,12 +1485,13 @@
    "lines": [
     "A little island with a big stage. Coconut shells hang from the rafters as chimes.",
     "Sunny plays here every morning, and every afternoon when the tide lets her."
-   ]
+   ],
+   "destination": "venue"
   },
   {
    "id": "coral_hut",
    "name": "Tobias's Tide Hut",
-   "kind": "hall",
+   "kind": "shop",
    "x": 173,
    "y": 25,
    "w": 4,
@@ -1504,7 +1505,8 @@
    "lines": [
     "Lobster pots, an old accordion, and a lamp that has not gone out in nine years.",
     "A note: 'If the sea goes quiet, stay in. The quiet is not for you.'"
-   ]
+   ],
+   "destination": "hotel"
   },
   {
    "id": "marisol_boathouse",
@@ -1596,7 +1598,7 @@
     138,
     29
    ],
-   "keeper": "Livia Corsini (DRAFT)",
+   "keeper": "Livia Corsini ()",
    "lines": [
     "Columns and a pediment, and in front of them a plaza where shipwrights argue about keels.",
     "Porto Arsenale was laid out like a lagoon city with a Roman forum stuck on the front. Nobody has ever agreed which half came first."
@@ -1616,7 +1618,7 @@
     152,
     29
    ],
-   "keeper": "Zara Quillon (DRAFT)",
+   "keeper": "Zara Quillon ()",
    "boat": "fleet"
   },
   {
@@ -1633,12 +1635,12 @@
     137,
     39
    ],
-   "keeper": "Tiberio Marin (DRAFT)"
+   "keeper": "Tiberio Marin ()"
   },
   {
    "id": "arsenale_arena",
    "name": "Regatta Arena",
-   "kind": "hall",
+   "kind": "shop",
    "look": "quayhouse",
    "x": 149,
    "y": 36,
@@ -1649,11 +1651,12 @@
     151,
     39
    ],
-   "keeper": "Livia Corsini (DRAFT)",
+   "keeper": "Livia Corsini ()",
    "lines": [
     "A round stone arena built for boat races. Every spring the canals are the track and the whole island is the crowd.",
     "Pirates are welcome to race. They are not welcome to win by cannon."
-   ]
+   ],
+   "destination": "venue"
   },
   {
    "id": "gloom_outpost",
@@ -2134,7 +2137,7 @@
   {
    "id": "cider_house",
    "name": "The Cider House",
-   "kind": "hall",
+   "kind": "shop",
    "x": 96,
    "y": 316,
    "w": 5,
@@ -2148,7 +2151,8 @@
    "lines": [
     "The press runs from the first apple to the last frost. Apples in, cider out.",
     "Pick apples in the orchard west of the road and bring a basket to the market."
-   ]
+   ],
+   "destination": "restaurant"
   },
   {
    "id": "applewick_market",
@@ -2267,7 +2271,7 @@
    "lines": [
     "Targets hang at every distance, and every one of them is full of arrows. A sandbag fan blows across the practice yard.",
     "Archers who train against the desert wind. They say a Hawkline shot never misses, only the wind does.",
-    "Hawkline scouts on the ridges have seen servants walk the Lyceria roads at night who never blink and never answer. Zainab says to ask who they belong to. DRAFT."
+    "Hawkline scouts on the ridges have seen servants walk the Lyceria roads at night who never blink and never answer. Zainab says to ask who they belong to."
    ]
   },
   {
@@ -2288,7 +2292,7 @@
    "lines": [
     "A wall of price boards, chalked and rubbed out and chalked again. The lantern seal over the door opens a stall in any market.",
     "Merchants and traders. They set the prices across the seven kingdoms, and they never let you forget it.",
-    "A ledger page is pinned face down. Saffi says coin has been leaving the spice market for a hall nobody will name. DRAFT."
+    "A ledger page is pinned face down. Saffi says coin has been leaving the spice market for a hall nobody will name."
    ]
   },
   {
@@ -2309,7 +2313,7 @@
    "lines": [
     "Wagon wheels lean against every wall and a long rack holds more spears than any one person could count. A map of the spice road is pinned by the door, every well marked.",
     "Caravan guards who fight in formation. They say the Long Spear has never lost a convoy, and they say it every day.",
-    "Tariq's old home hall is in Barren Reach, far out in the desert. It comes in a later update. DRAFT."
+    "Tariq's old home hall is in Barren Reach, far out in the desert. It comes in a later update."
    ]
   },
   {
@@ -2330,7 +2334,7 @@
    "lines": [
     "Blue sparks jump between copper rods along the ceiling. A practice dummy in the corner has been drawn on, quickly, about two hundred times.",
     "Duelists who cast faster than a sword can swing. This is only their chapter at the Arcanum; the main hall is in Voltgard.",
-    "A kettle sits on the sill, trading wards for tea. DRAFT."
+    "A kettle sits on the sill, trading wards for tea."
    ]
   },
   {
@@ -2351,7 +2355,7 @@
    "lines": [
     "Pots the size of washtubs steam on a long iron range. Strings of dried chilies hang over every doorway and somebody is always stirring.",
     "The cooks of the spice market. They trade recipes, argue about cardamom and feed half the city.",
-    "A hand-written menu board lists a dish called Loud Goat Stew. Nobody will say why. DRAFT."
+    "A hand-written menu board lists a dish called Loud Goat Stew. Nobody will say why."
    ]
   },
   {
@@ -2630,7 +2634,7 @@
   {
    "id": "hawk_perch_house",
    "name": "The Perch House",
-   "kind": "hall",
+   "kind": "shop",
    "look": "perch",
    "x": 160,
    "y": 397,
@@ -2645,7 +2649,8 @@
    "lines": [
     "A long, low house with a perch rail along every wall. Cloaks hang by the door, all of them a little feathery.",
     "Families share it in winter, when the ridge wind is too cold for the high perches."
-   ]
+   ],
+   "destination": "hotel"
   },
   {
    "id": "hawk_watch",
@@ -2911,7 +2916,7 @@
     90,
     506
    ],
-   "keeper": "Rebel workshop",
+   "keeper": "Back Alley Workshop",
    "lines": [
     "Wire, solder and a door that stays shut. The soldering iron is still warm."
    ]
@@ -2930,7 +2935,7 @@
     118,
     506
    ],
-   "keeper": "Rebel store",
+   "keeper": "Smugglers' Store",
    "lines": [
     "Crates stamped with Kessler marks that are not quite right."
    ]
@@ -2992,7 +2997,7 @@
   {
    "id": "vg_puppets",
    "name": "Caspar's Puppet Stage",
-   "kind": "hall",
+   "kind": "shop",
    "look": "velvet",
    "x": 88,
    "y": 480,
@@ -3007,7 +3012,8 @@
    "lines": [
     "A little stage with a painted curtain and a row of puppets with very sharp eyes. Every puppet has been dressed to look like somebody in Voltgard.",
     "Caspar sells his shows cheap and his silences expensive."
-   ]
+   ],
+   "destination": "venue"
   },
   {
    "id": "vg_glowink",
@@ -3032,7 +3038,7 @@
   {
    "id": "vg_techno",
    "name": "The Techno Bard Guild",
-   "kind": "hall",
+   "kind": "shop",
    "look": "voltmill",
    "x": 96,
    "y": 490,
@@ -3047,7 +3053,8 @@
    "lines": [
     "Neon strips, a wall of enchanted speakers and a floor that thumps. The Techno Bard Guild plays techno, house and trance, and every instrument in here is enchanted.",
     "Two bard mages run the room. They will teach you a groove if you can hold the count."
-   ]
+   ],
+   "destination": "venue"
   },
   {
    "id": "gale_hall",
@@ -3738,7 +3745,7 @@
   {
    "id": "slag_tap",
    "name": "The Slag Tap",
-   "kind": "hall",
+   "kind": "shop",
    "look": "dockshed",
    "x": 196,
    "y": 534,
@@ -3753,12 +3760,13 @@
    "lines": [
     "A smoky tavern built around a working stove. The tables are anvil-stone, the stew is hot and the stools are bolted down for a reason.",
     "Smiths drink here at the end of a shift and tell the same three stories."
-   ]
+   ],
+   "destination": "hotel"
   },
   {
    "id": "mountain_lodge",
    "name": "The Climbers' Lodge",
-   "kind": "hall",
+   "kind": "shop",
    "look": "leanto",
    "x": 209,
    "y": 534,
@@ -3773,7 +3781,8 @@
    "lines": [
     "A timber lodge with rope on every hook and a rack of ice axes by the stove. A refuge for climbers who came down hurt.",
     "Ayumi Takahara keeps the beds warm and the maps honest."
-   ]
+   ],
+   "destination": "hotel"
   },
   {
    "id": "builders_hall",
@@ -3905,7 +3914,7 @@
     207,
     558
    ],
-   "keeper": "The bathhouse keeper (DRAFT)",
+   "keeper": "The bathhouse keeper ()",
    "lines": [
     "Steam rises off a basalt basin that the mountain keeps hot for free. Three pools sit at three temperatures, and a lava glow turns the steam copper.",
     "A sign in tidy script: Rinse first. The mountain is generous, not clean."
@@ -3925,7 +3934,7 @@
     216,
     558
    ],
-   "keeper": "The garden keeper (DRAFT)",
+   "keeper": "The garden keeper ()",
    "lines": [
     "Black sand raked into slow waves around five red stones. Nobody walks on it. The lava glow does the rest.",
     "A sign: Sit. Look until the stones become islands."
@@ -3945,7 +3954,7 @@
     224,
     558
    ],
-   "keeper": "The tea pavilion keeper (DRAFT)",
+   "keeper": "The tea pavilion keeper ()",
    "lines": [
     "A little open pavilion with a kettle that has never gone cold. The tea is hot, the floor is warmer."
    ]
@@ -3953,7 +3962,7 @@
   {
    "id": "yh_harbor_lodge",
    "name": "The Harbor Master's Lodge",
-   "kind": "hall",
+   "kind": "shop",
    "look": "slipway",
    "x": 234,
    "y": 556,
@@ -3964,11 +3973,12 @@
     236,
     560
    ],
-   "keeper": "The harbor master (DRAFT)",
+   "keeper": "The harbor master ()",
    "lines": [
     "A narrow lodge with a ship's bell over the door and a tide table chalked on a slate. Every window faces the water.",
     "The harbor master logs every boat that comes up the inlet, which is not many, and every one gets a name in the book."
-   ]
+   ],
+   "destination": "hotel"
   },
   {
    "id": "yh_fishmarket",
@@ -3984,7 +3994,7 @@
     243,
     560
    ],
-   "keeper": "The fishmonger (DRAFT)",
+   "keeper": "The fishmonger ()",
    "lines": [
     "Crates of ice-packed catch and a cold stone counter. Gulls are not welcome and they come anyway.",
     "Rods for lending, fish for buying, and a pier that is open from first light."
@@ -4025,7 +4035,7 @@
     302,
     598
    ],
-   "keeper": "Kasun Perera (DRAFT)",
+   "keeper": "Kasun Perera ()",
    "lines": [
     "A whitewashed office with a red tile roof and a ledger on every sill. The sign says: Every boat is welcome. Every boat is written down.",
     "Kasun logs each arrival from the ferry and the strait. He does it with the calm of a man who has seen every kind of weather and a few kinds of storm."
@@ -4146,7 +4156,7 @@
     321,
     590
    ],
-   "keeper": "Bhante Sumana (DRAFT)",
+   "keeper": "Bhante Sumana ()",
    "lines": [
     "A white bell-shaped dome on a round terrace with a gold spire and a ring of oil lamps. The sand around it is raked every dawn.",
     "Bhante Sumana keeps the shrine. He says the sea is the oldest teacher and it only ever repeats one lesson: let go, then come back."
@@ -4335,7 +4345,7 @@
   {
    "id": "lh_puppet_theatre",
    "name": "The Water Puppet Theatre",
-   "kind": "hall",
+   "kind": "shop",
    "look": "boathouse",
    "x": 521,
    "y": 603,
@@ -4350,7 +4360,8 @@
    "lines": [
     "A pavilion standing in a shallow pond, with a painted gate and a curtain of bamboo. The puppets dance on the water and the puppeteers stand hidden waist-deep behind the screen.",
     "Nguyen Hoang Yen leads the troupe. The stories are old: a dragon, a fisher, a buffalo boy and a very smug fish. The fish always wins."
-   ]
+   ],
+   "destination": "venue"
   },
   {
    "id": "lh_market_hall",
@@ -4976,7 +4987,7 @@
   {
    "id": "cs_gamelan_bowl",
    "name": "Batu Gamelan Amphitheater",
-   "kind": "hall",
+   "kind": "shop",
    "look": "dagoba",
    "x": 872,
    "y": 603,
@@ -4991,12 +5002,13 @@
    "lines": [
     "A basalt bowl carved into the reef slope. When the bronze plays here the sound comes up through your boots and out through your teeth, four times as fast as it does on land.",
     "Laksmi Dewi leads the evening circle. Passing current-pilots always stop for one song and stay for three."
-   ]
+   ],
+   "destination": "venue"
   },
   {
    "id": "cs_pos_jaga",
    "name": "Pos Jaga Selat",
-   "kind": "hall",
+   "kind": "shop",
    "look": "tower",
    "x": 905,
    "y": 603,
@@ -5011,7 +5023,8 @@
    "lines": [
     "A stilted watchtower tavern at the edge of a roaring current channel, with a mission board by the door and a rack of bladder-flasks full of palm nectar.",
     "Arga Samudra keeps the board. Drift-race bets are settled on the porch, and he keeps the stakes in a very old jar."
-   ]
+   ],
+   "destination": "hotel"
   },
   {
    "id": "kw_harbor_house",
@@ -5156,7 +5169,7 @@
   {
    "id": "kw_balay",
    "name": "The Balay of the Datu",
-   "kind": "hall",
+   "kind": "shop",
    "look": "walawwa",
    "x": 805,
    "y": 411,
@@ -5171,7 +5184,8 @@
    "lines": [
     "A long timber house raised on carved posts, with a broad stair and a gong by the door. This is where Kawayan settles its arguments over food.",
     "Datu Hamin Salonga leads the town. He says a datu is just the person everybody complains to, politely, until something gets done."
-   ]
+   ],
+   "destination": "residence"
   },
   {
    "id": "kw_sand_garden",
@@ -5296,7 +5310,7 @@
   {
    "id": "lm_organ",
    "name": "The Bamboo Organ Hall",
-   "kind": "hall",
+   "kind": "shop",
    "look": "pagoda",
    "x": 830,
    "y": 308,
@@ -5311,7 +5325,8 @@
    "lines": [
     "A gabled hall with a great organ of bamboo pipes along one wall. When the wind comes up the whole building hums a very low note.",
     "Pilar Cabrera tunes the pipes. She says the organ plays itself whenever it rains and she only helps."
-   ]
+   ],
+   "destination": "venue"
   },
   {
    "id": "lm_lodge",
@@ -6097,7 +6112,7 @@
   {
    "id": "flintbraid_oven",
    "name": "Flintbraid's Oven",
-   "kind": "hall",
+   "kind": "shop",
    "look": "dockshed",
    "x": 183,
    "y": 602,
@@ -6112,7 +6127,8 @@
    "lines": [
     "A bakery with a stone oven that never needs wood. The residual forge heat from the street above rises right through the floor.",
     "Yrsa Flintbraid is a retired dwarven baker. She still bakes at four in the morning out of spite."
-   ]
+   ],
+   "destination": "restaurant"
   },
   {
    "id": "lens_works",
@@ -6624,7 +6640,7 @@
     520,
     74
    ],
-   "keeper": "A weathered signpost",
+   "keeper": "The Crimson Shrine",
    "lines": [
     "Two red-lacquered beams cross over a small shrine, one running north and south, one east and west. Sailors tie ribbons to them for a calm crossing.",
     "A ribbon near the door reads: May your hull be dry and your reckoning true.",
@@ -6645,7 +6661,7 @@
     394,
     151
    ],
-   "keeper": "A weathered signpost",
+   "keeper": "The Longwater Boathouse",
    "lines": [
     "A long grey boathouse on stilts. The reef is so long that the old fishers kept three boats here, one for each end of the day.",
     "Nets hang from the rafters, mended in four different knots. Every knot has a name.",
@@ -6655,7 +6671,7 @@
   {
    "id": "jh_teahouse",
    "name": "The Twinwake Teahouse",
-   "kind": "hall",
+   "kind": "shop",
    "look": "teahouse",
    "x": 460,
    "y": 259,
@@ -6666,12 +6682,13 @@
     463,
     263
    ],
-   "keeper": "A weathered signpost",
+   "keeper": "The Twinwake Teahouse",
    "lines": [
     "Two little isles joined by a bar of pale sand, with a teahouse on the western one. The cups here come in pairs.",
     "A note on the table: Two boats came here once, from opposite coasts. They left as one.",
     "The kettle is warm. Nobody is home."
-   ]
+   ],
+   "destination": "restaurant"
   },
   {
    "id": "jh_lotus",
@@ -6687,7 +6704,7 @@
     360,
     135
    ],
-   "keeper": "A weathered signpost",
+   "keeper": "The Discovery Pavilion",
    "lines": [
     "A ring of reef around a still lagoon, and on the north rim a pavilion standing over a pond of lotus. Every chart of this sea begins here.",
     "Pinned on a post: a hand-drawn map with the first coastline ever inked, wobbly and proud.",
@@ -6708,7 +6725,7 @@
     630,
     164
    ],
-   "keeper": "A weathered signpost",
+   "keeper": "The Lantern Garden",
    "lines": [
     "Pale sand raked into long waves around a ring of stone lanterns. At dusk someone lights them one by one, and nobody ever sees who.",
     "The lanterns are fed with fish oil and patience. A tag on the first one reads: For those still at sea.",
@@ -6718,7 +6735,7 @@
   {
    "id": "jh_onsen",
    "name": "The Whisper Spring",
-   "kind": "hall",
+   "kind": "shop",
    "look": "onsen",
    "x": 537,
    "y": 271,
@@ -6729,12 +6746,13 @@
     540,
     274
    ],
-   "keeper": "A weathered signpost",
+   "keeper": "The Whisper Spring",
    "lines": [
     "A hot spring tucked among low rocks, so quiet that the steam seems to murmur. Sailors say you can hear the sea thinking.",
     "The water is the colour of weak jade and warm all the way through. A towel hangs on a peg, folded, dry, waiting.",
     "Carved on a stone: Speak softly. The island is listening."
-   ]
+   ],
+   "destination": "bath"
   },
   {
    "id": "nh_harbor",
@@ -6750,7 +6768,7 @@
     496,
     242
    ],
-   "keeper": "Harbor ledger",
+   "keeper": "Nanhai Harbor Office",
    "lines": [
     "The Central Harbor. Every hull that docks here is written in the big book by the door, in three hands and two colours of ink.",
     "A notice: Nanhai first. Nobody sails on to the mainland without a stamp from this office.",
@@ -6771,7 +6789,7 @@
     510,
     219
    ],
-   "keeper": "Market board",
+   "keeper": "The Grand Marketplace",
    "lines": [
     "Silk, tea, porcelain, rope, spices and one very confident parrot. The Grand Marketplace is loud before breakfast and louder after.",
     "The board lists the day's prices in chalk. Nobody argues with the board. They argue with the person who wrote it.",
@@ -6792,7 +6810,7 @@
     491,
     229
    ],
-   "keeper": "Brass plaque",
+   "keeper": "Nanhai Exchange Bank",
    "lines": [
     "A grey stone hall with brass shutters and a very quiet door. The Exchange Bank keeps the Jade Sea's coin honest.",
     "A brass plaque: Deposits by day, deeds by appointment, rumours never.",
@@ -6802,7 +6820,7 @@
   {
    "id": "nh_tea",
    "name": "The Tea Gardens Pavilion",
-   "kind": "hall",
+   "kind": "shop",
    "look": "teahouse",
    "x": 526,
    "y": 225,
@@ -6813,12 +6831,13 @@
     529,
     229
    ],
-   "keeper": "Tea tray",
+   "keeper": "The Tea Gardens Pavilion",
    "lines": [
     "Terraced green rows climb the slope behind the pavilion, each row a different harvest and a different opinion.",
     "A tray of small cups sits ready. A tag on the pot reads: First steep for the guest, second for the host, third for the quarrel.",
     "The pavilion is open on all sides. The wind is part of the recipe."
-   ]
+   ],
+   "destination": "restaurant"
   },
   {
    "id": "nh_botanic",
@@ -6834,7 +6853,7 @@
     529,
     217
    ],
-   "keeper": "Garden sign",
+   "keeper": "Botanical Pavilion",
    "lines": [
     "A glass-roofed pavilion over a pond of lotus, with cuttings from every island of the Jade Sea labelled in careful hands.",
     "A sign: Please do not pick the orchids. The orchids are watching.",
@@ -6855,7 +6874,7 @@
     491,
     217
    ],
-   "keeper": "Guild notice",
+   "keeper": "Maritime Guild Hall",
    "lines": [
     "The Maritime Guild Hall. Charts, hull plans and the great brass sextant that is only ever used on holidays.",
     "A notice: Pilots, shipwrights and ferry captains, sign the book. Merchants, sign twice.",
@@ -6876,7 +6895,7 @@
     507,
     213
    ],
-   "keeper": "Temple bell",
+   "keeper": "The Mountain Temple",
    "lines": [
     "A temple of five red roofs above the island, so high the clouds sometimes sit in the courtyard.",
     "A bell hangs by the door. It is rung once at dawn for every ship still at sea.",
@@ -6886,7 +6905,7 @@
   {
    "id": "nh_spa",
    "name": "The Coastal Spa",
-   "kind": "hall",
+   "kind": "shop",
    "look": "onsen",
    "x": 529,
    "y": 236,
@@ -6897,12 +6916,13 @@
     532,
     239
    ],
-   "keeper": "Spa menu",
+   "keeper": "The Coastal Spa",
    "lines": [
     "A hot spring on the eastern shore, steaming into the sea air. The spa promises an hour, and a sleep afterwards that lasts longer.",
     "A menu on the wall: Soak, steam, tea, rest, repeat. Prices by the hour, comfort by the person.",
     "Wooden duckboards run down to the water. The tide is warm here, and nobody has been able to explain why."
-   ]
+   ],
+   "destination": "bath"
   },
   {
    "id": "nh_sandgarden",
@@ -6918,7 +6938,7 @@
     488,
     238
    ],
-   "keeper": "Retreat sign",
+   "keeper": "The Sand Garden Retreat",
    "lines": [
     "A raked sand garden at the southern shore, five stones and a very long afternoon.",
     "A sign: Walk the edge, not the sand. The sand is thinking.",
@@ -6928,7 +6948,7 @@
   {
    "id": "nh_house1",
    "name": "Residential House, Lantern Row",
-   "kind": "hall",
+   "kind": "shop",
    "look": "ochre",
    "x": 498,
    "y": 234,
@@ -6939,17 +6959,18 @@
     500,
     237
    ],
-   "keeper": "Shuttered house",
+   "keeper": "Residential House, Lantern Row",
    "lines": [
     "Shuttered and quiet. A cat watches from the window and does not share its opinion.",
     "A paper lantern hangs by the door, lit for someone who has not yet come home.",
     "Laundry flaps on the line. Whoever lives here is on the sea or the market."
-   ]
+   ],
+   "destination": "residence"
   },
   {
    "id": "nh_house2",
    "name": "Residential House, Willow Lane",
-   "kind": "hall",
+   "kind": "shop",
    "look": "ochre",
    "x": 517,
    "y": 235,
@@ -6960,17 +6981,18 @@
     519,
     238
    ],
-   "keeper": "Shuttered house",
+   "keeper": "Residential House, Willow Lane",
    "lines": [
     "A narrow house with a willow tree growing through the courtyard wall, with the wall's full permission.",
     "A child's drawing is taped inside the window: a boat, a bigger boat, and an enormous fish.",
     "The door is painted a different colour every spring. This year it is blue."
-   ]
+   ],
+   "destination": "residence"
   },
   {
    "id": "nh_house3",
    "name": "Residential House, Harbor Row",
-   "kind": "hall",
+   "kind": "shop",
    "look": "ochre",
    "x": 512,
    "y": 239,
@@ -6981,12 +7003,13 @@
     514,
     242
    ],
-   "keeper": "Shuttered house",
+   "keeper": "Residential House, Harbor Row",
    "lines": [
     "A house by the harbour road with a bench outside. The bench has seen every ship that came in.",
     "A handwritten sign: Gone fishing. Back before the tide, or after.",
     "There is a plate of dried fruit on the step for whoever walks by."
-   ]
+   ],
+   "destination": "residence"
   },
   {
    "id": "mn_golden_pineapple",
@@ -7018,9 +7041,9 @@
     356,
     187
    ],
-   "keeper": "Crate stack",
+   "keeper": "Golden Pineapple Estate Storehouse",
    "lines": [
-    "Sacks, crates and {unit} of pineapple, passion fruit, long beans, stacked to the beams.",
+    "Sacks, crates and baskets of pineapple, passion fruit, long beans, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
     "The hands of Golden Pineapple Estate keep this place swept, and it shows."
    ]
@@ -7055,9 +7078,9 @@
     416,
     187
    ],
-   "keeper": "Crate stack",
+   "keeper": "Passion Valley Manor Storehouse",
    "lines": [
-    "Sacks, crates and {unit} of passion fruit, kiwi, pineapple, stacked to the beams.",
+    "Sacks, crates and baskets of passion fruit, kiwi, pineapple, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
     "The hands of Passion Valley Manor keep this place swept, and it shows."
    ]
@@ -7092,9 +7115,9 @@
     354,
     215
    ],
-   "keeper": "Crate stack",
+   "keeper": "Crimson Hibiscus Manor Storehouse",
    "lines": [
-    "Sacks, crates and {unit} of hibiscus flowers, green tea, stacked to the beams.",
+    "Sacks, crates and baskets of hibiscus flowers, green tea, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
     "The hands of Crimson Hibiscus Manor keep this place swept, and it shows."
    ]
@@ -7129,9 +7152,9 @@
     420,
     215
    ],
-   "keeper": "Crate stack",
+   "keeper": "Sunset Coast Winery Cellar",
    "lines": [
-    "Sacks, crates and {unit} of pineapple, passion fruit, stacked to the beams.",
+    "Sacks, crates and baskets of pineapple, passion fruit, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
     "The hands of Sunset Coast Winery keep this place swept, and it shows."
    ]
@@ -7166,9 +7189,9 @@
     354,
     247
    ],
-   "keeper": "Crate stack",
+   "keeper": "Mandarin Coast Estate Storehouse",
    "lines": [
-    "Sacks, crates and {unit} of mandarins, passion fruit, asian pears, stacked to the beams.",
+    "Sacks, crates and baskets of mandarins, passion fruit, asian pears, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
     "The hands of Mandarin Coast Estate keep this place swept, and it shows."
    ]
@@ -7203,9 +7226,9 @@
     420,
     247
    ],
-   "keeper": "Crate stack",
+   "keeper": "Crimson Flower Winery Cellar",
    "lines": [
-    "Sacks, crates and {unit} of passion fruit, hibiscus flowers, stacked to the beams.",
+    "Sacks, crates and baskets of passion fruit, hibiscus flowers, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
     "The hands of Crimson Flower Winery keep this place swept, and it shows."
    ]
@@ -7240,7 +7263,7 @@
     390,
     257
    ],
-   "keeper": "Crate stack",
+   "keeper": "Tropical Honey Farm Honey House",
    "lines": [
     "Sacks, crates and jars of hibiscus honey, tropical blossom honey, beeswax, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
@@ -7277,7 +7300,7 @@
     390,
     183
    ],
-   "keeper": "Crate stack",
+   "keeper": "Highland Cattle Manor Dairy",
    "lines": [
     "Sacks, crates and pails of premium highland milk, butter, farm cheese, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
@@ -7314,9 +7337,9 @@
     360,
     335
    ],
-   "keeper": "Crate stack",
+   "keeper": "Jadeleaf Manor Storehouse",
    "lines": [
-    "Sacks, crates and {unit} of green tea, bamboo, stacked to the beams.",
+    "Sacks, crates and baskets of green tea, bamboo, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
     "The hands of Jadeleaf Manor keep this place swept, and it shows."
    ]
@@ -7351,9 +7374,9 @@
     360,
     393
    ],
-   "keeper": "Crate stack",
+   "keeper": "Silver Blossom Manor Storehouse",
    "lines": [
-    "Sacks, crates and {unit} of asian pears, kiwi, mandarins, stacked to the beams.",
+    "Sacks, crates and baskets of asian pears, kiwi, mandarins, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
     "The hands of Silver Blossom Manor keep this place swept, and it shows."
    ]
@@ -7388,9 +7411,9 @@
     360,
     451
    ],
-   "keeper": "Crate stack",
+   "keeper": "Imperial Rice Winery Cellar",
    "lines": [
-    "Sacks, crates and {unit} of rice, stacked to the beams.",
+    "Sacks, crates and baskets of rice, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
     "The hands of Imperial Rice Winery keep this place swept, and it shows."
    ]
@@ -7425,7 +7448,7 @@
     360,
     499
    ],
-   "keeper": "Crate stack",
+   "keeper": "Green Valley Cattle Ranch Dairy",
    "lines": [
     "Sacks, crates and pails of milk, farm cheese, butter, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
@@ -7462,9 +7485,9 @@
     598,
     335
    ],
-   "keeper": "Crate stack",
+   "keeper": "Golden Harvest Manor Storehouse",
    "lines": [
-    "Sacks, crates and {unit} of rice, cabbage, soybeans, stacked to the beams.",
+    "Sacks, crates and baskets of rice, cabbage, soybeans, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
     "The hands of Golden Harvest Manor keep this place swept, and it shows."
    ]
@@ -7499,9 +7522,9 @@
     598,
     393
    ],
-   "keeper": "Crate stack",
+   "keeper": "Emerald Fields Manor Storehouse",
    "lines": [
-    "Sacks, crates and {unit} of soybeans, long beans, cabbage, stacked to the beams.",
+    "Sacks, crates and baskets of soybeans, long beans, cabbage, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
     "The hands of Emerald Fields Manor keep this place swept, and it shows."
    ]
@@ -7536,9 +7559,9 @@
     598,
     451
    ],
-   "keeper": "Crate stack",
+   "keeper": "Silver Orchard Winery Cellar",
    "lines": [
-    "Sacks, crates and {unit} of asian pears, mandarins, stacked to the beams.",
+    "Sacks, crates and baskets of asian pears, mandarins, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",
     "The hands of Silver Orchard Winery keep this place swept, and it shows."
    ]
@@ -7573,7 +7596,7 @@
     598,
     499
    ],
-   "keeper": "Crate stack",
+   "keeper": "Golden Blossom Apiary Honey House",
    "lines": [
     "Sacks, crates and jars of floral honey, amber honey, beeswax, stacked to the beams.",
     "A tally board by the door has a tidy column for every harvest this year.",

@@ -1200,7 +1200,7 @@ export class WorldScene extends Phaser.Scene {
       else if (k === 'plot') { const hm = G.homeFor(null, t.ref.plot); if (hm) homeDoor(this, hm, { label: 'Home menu', run: () => openPlotHome(t.ref.plot) }); else openPlotHome(t.ref.plot); }
       else if (k === 'hall' && t.ref.estate) this.estateDoor(t.ref);
       else if (k === 'vacant') dialog([['Notice', t.ref.line]]);
-      else if (k === 'hall') dialog((t.ref.openFlag && G.S.flags[t.ref.openFlag] && t.ref.openLines || t.ref.lines).map(l => [t.ref.keeper, l]));
+      else if (k === 'hall') dialog((t.ref.openFlag && G.S.flags[t.ref.openFlag] && t.ref.openLines || t.ref.lines).map(l => [t.ref.keeper || t.ref.name, l]));
       else if (k === 'brewery') openBrewery();
       else if (k === 'home') openHome();
     }

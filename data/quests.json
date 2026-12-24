@@ -2981,7 +2981,7 @@
       ],
       [
        "Kaimana Reyes-Hale",
-       "Bring me six {unit} of pineapple and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six baskets of pineapple and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -2998,7 +2998,7 @@
      "again": [
       [
        "Kaimana Reyes-Hale",
-       "Six {unit} of pineapple. The farmhouse shop sells them if the fields cannot spare any."
+       "Six baskets of pineapple. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3038,7 +3038,7 @@
       ],
       [
        "Dalu Okpara-Wen",
-       "Bring me six {unit} of passion fruit and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six baskets of passion fruit and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3055,7 +3055,7 @@
      "again": [
       [
        "Dalu Okpara-Wen",
-       "Six {unit} of passion fruit. The farmhouse shop sells them if the fields cannot spare any."
+       "Six baskets of passion fruit. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3095,7 +3095,7 @@
       ],
       [
        "Lehua Quan",
-       "Bring me six {unit} of hibiscus flowers and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six baskets of hibiscus flowers and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3112,7 +3112,7 @@
      "again": [
       [
        "Lehua Quan",
-       "Six {unit} of hibiscus flowers. The farmhouse shop sells them if the fields cannot spare any."
+       "Six baskets of hibiscus flowers. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3152,7 +3152,7 @@
       ],
       [
        "Captain Raul Pemberton",
-       "Bring me six {unit} of pineapple and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six baskets of pineapple and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3169,7 +3169,7 @@
      "again": [
       [
        "Captain Raul Pemberton",
-       "Six {unit} of pineapple. The farmhouse shop sells them if the fields cannot spare any."
+       "Six baskets of pineapple. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3209,7 +3209,7 @@
       ],
       [
        "Bao Tideman",
-       "Bring me six {unit} of mandarins and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six baskets of mandarins and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3226,7 +3226,7 @@
      "again": [
       [
        "Bao Tideman",
-       "Six {unit} of mandarins. The farmhouse shop sells them if the fields cannot spare any."
+       "Six baskets of mandarins. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3266,7 +3266,7 @@
       ],
       [
        "Dame Hibiki Alvarado",
-       "Bring me six {unit} of passion fruit and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six baskets of passion fruit and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3283,7 +3283,7 @@
      "again": [
       [
        "Dame Hibiki Alvarado",
-       "Six {unit} of passion fruit. The farmhouse shop sells them if the fields cannot spare any."
+       "Six baskets of passion fruit. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3437,7 +3437,7 @@
       ],
       [
        "Master Liang Tao",
-       "Bring me six {unit} of green tea and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six baskets of green tea and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3454,7 +3454,7 @@
      "again": [
       [
        "Master Liang Tao",
-       "Six {unit} of green tea. The farmhouse shop sells them if the fields cannot spare any."
+       "Six baskets of green tea. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3494,7 +3494,7 @@
       ],
       [
        "Madame Ilse Quan",
-       "Bring me six {unit} of asian pears and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six baskets of asian pears and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3511,7 +3511,7 @@
      "again": [
       [
        "Madame Ilse Quan",
-       "Six {unit} of asian pears. The farmhouse shop sells them if the fields cannot spare any."
+       "Six baskets of asian pears. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3551,7 +3551,7 @@
       ],
       [
        "Elder Takumi Reyes",
-       "Bring me six {unit} of rice and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six baskets of rice and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3568,7 +3568,7 @@
      "again": [
       [
        "Elder Takumi Reyes",
-       "Six {unit} of rice. The farmhouse shop sells them if the fields cannot spare any."
+       "Six baskets of rice. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3665,7 +3665,7 @@
       ],
       [
        "Dowager Suyin Hale",
-       "Bring me six {unit} of rice and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six baskets of rice and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3682,7 +3682,7 @@
      "again": [
       [
        "Dowager Suyin Hale",
-       "Six {unit} of rice. The farmhouse shop sells them if the fields cannot spare any."
+       "Six baskets of rice. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3722,7 +3722,7 @@
       ],
       [
        "Old Teo Abara",
-       "Bring me six {unit} of soybeans and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six baskets of soybeans and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3739,7 +3739,7 @@
      "again": [
       [
        "Old Teo Abara",
-       "Six {unit} of soybeans. The farmhouse shop sells them if the fields cannot spare any."
+       "Six baskets of soybeans. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3779,7 +3779,7 @@
       ],
       [
        "Madame Calla Brightwater",
-       "Bring me six {unit} of asian pears and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six baskets of asian pears and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3796,7 +3796,7 @@
      "again": [
       [
        "Madame Calla Brightwater",
-       "Six {unit} of asian pears. The farmhouse shop sells them if the fields cannot spare any."
+       "Six baskets of asian pears. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }

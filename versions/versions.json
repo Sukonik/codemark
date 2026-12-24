@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.40.9.1",
+   "name": "Travel Destinations",
+   "date": "2026-12-24",
+   "commit": "4c472af",
+   "summary": "No more Draft labels, and 23 empty halls became real places to visit: hotels, restaurants, entertainment venues, hot spring baths and merchant residences.",
+   "highlights": [
+    "23 buildings became hotels, restaurants, venues, baths and residences",
+    "Regional foods and rooms to rest in",
+    "Draft labels, object names posing as people and a raw template are gone",
+    "A full building audit for the next batches"
+   ],
+   "screenshots": [
+    "hotel-rooms.jpg",
+    "theatre.jpg",
+    "phone-hotel-rooms.jpg",
+    "phone-theatre.jpg"
+   ]
+  },
+  {
    "version": "v0.40.9",
    "name": "Companions and sea creatures steady",
    "date": "2026-12-24",
