@@ -4,7 +4,7 @@
    "version": "v0.39.8.3",
    "name": "Deep Gate fix",
    "date": "2026-12-18",
-   "commit": "pending",
+   "commit": "649333a",
    "summary": "Hammerdeep's Deep Gate now stays open for players who already finished Anvil and Ember or walked down before, including on older saves.",
    "highlights": [
     "The Deep Gate recognises Anvil and Ember, the Friend of the Forge deed and earlier visits",
