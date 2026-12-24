@@ -1,0 +1,307 @@
+{
+ "note": "DRAFT. v0.16.5. Owning a castle gives a Horse Stable (ten horses) and a companion dog. Cass will marry you once you own one.",
+ "blueprints": [
+  "hartwall_keep",
+  "stonecrown"
+ ],
+ "stable": {
+  "max": 10,
+  "gift": "A Horse Stable now stands on the castle grounds. It keeps up to ten horses."
+ },
+ "dogs": {
+  "hit": 4,
+  "everyMs": 1100,
+  "fetchRange": 260,
+  "huntRange": 170,
+  "kennelCost": 250,
+  "pending": "The castle kennel has a gift for you: a companion dog. Open the castle to choose one.",
+  "prompt": "Choose your companion dog. The others wait at the kennel and can be added later.",
+  "breeds": [
+   {
+    "id": "akita",
+    "name": "Akita",
+    "blurb": "Fawn and cream, thick-furred and steady. Loyal to the bone.",
+    "color": "#d9a066",
+    "price": 250,
+    "castle": true
+   },
+   {
+    "id": "brittany",
+    "name": "Brittany",
+    "blurb": "White with orange patches, quick and cheerful, never tires of a chase.",
+    "color": "#e07a30",
+    "price": 250,
+    "castle": true
+   },
+   {
+    "id": "pointer",
+    "name": "Pointer",
+    "blurb": "White with liver-brown patches. A born hunter with a very good nose.",
+    "color": "#7a4a30",
+    "price": 250,
+    "castle": true
+   },
+   {
+    "id": "collie",
+    "name": "Collie",
+    "blurb": "Sable and white, a gentle herder with a long, silky coat.",
+    "color": "#c88a4a",
+    "price": 300
+   },
+   {
+    "id": "beagle",
+    "name": "Beagle",
+    "blurb": "Small, merry and nosy. Follows a scent anywhere.",
+    "color": "#d9b27a",
+    "price": 200
+   },
+   {
+    "id": "labrador",
+    "name": "Labrador",
+    "blurb": "Golden and good-natured, happiest with something to carry.",
+    "color": "#e0be6a",
+    "price": 350
+   },
+   {
+    "id": "husky",
+    "name": "Husky",
+    "blurb": "Grey and white with a thick coat and a restless streak.",
+    "color": "#8e98a6",
+    "price": 450
+   },
+   {
+    "id": "dalmatian",
+    "name": "Dalmatian",
+    "blurb": "White with black spots. Fast, loud and unmistakable.",
+    "color": "#f4f2ec",
+    "price": 400
+   },
+   {
+    "id": "shepherd",
+    "name": "Shepherd",
+    "blurb": "Black and tan, watchful and fiercely loyal.",
+    "color": "#4a3a30",
+    "price": 600
+   },
+   {
+    "id": "bloodhound",
+    "name": "Bloodhound",
+    "blurb": "Russet and black saddle; drooping ears, wrinkled brow and heavy muzzle.",
+    "color": "#a46a42",
+    "price": 700,
+    "breedBonus": {
+     "kind": "fetchRange",
+     "value": 1.3,
+     "label": "Scent trail: fetches drops from 30% farther away."
+    }
+   },
+   {
+    "id": "great_pyrenees",
+    "name": "Great Pyrenees",
+    "blurb": "Huge ivory coat, cream ear shading and a plumed tail.",
+    "color": "#eee7d9",
+    "price": 900,
+    "breedBonus": {
+     "kind": "homeGold",
+     "value": 3,
+     "label": "Mountain guardian: +3 gold per morning at a completed player-built home."
+    }
+   },
+   {
+    "id": "saint_bernard",
+    "name": "Saint Bernard",
+    "blurb": "Massive chest, red-brown patches, white blaze and dark mask.",
+    "color": "#ac673d",
+    "price": 950,
+    "breedBonus": {
+     "kind": "fetchRange",
+     "value": 1.2,
+     "label": "Rescue nose: fetches drops from 20% farther away."
+    }
+   },
+   {
+    "id": "irish_wolfhound",
+    "name": "Irish Wolfhound",
+    "blurb": "Very tall, long-legged, shaggy grey coat and whiskered muzzle.",
+    "color": "#777a75",
+    "price": 950,
+    "breedBonus": {
+     "kind": "huntRange",
+     "value": 1.15,
+     "label": "Long watch: notices hunt targets 15% farther away."
+    }
+   },
+   {
+    "id": "komondor",
+    "name": "Komondor",
+    "blurb": "Large ivory corded coat with drooping locks and thick covered legs.",
+    "color": "#e8e0d0",
+    "price": 850,
+    "breedBonus": {
+     "kind": "homeGold",
+     "value": 2,
+     "label": "Flock guardian: +2 gold per morning at a completed player-built home."
+    }
+   },
+   {
+    "id": "briard",
+    "name": "Briard",
+    "blurb": "Tawny, long flowing coat, hair fringe and low plume.",
+    "color": "#a67948",
+    "price": 700,
+    "breedBonus": {
+     "kind": "followSpeed",
+     "value": 1.12,
+     "label": "Steady herder: follows 12% faster."
+    }
+   },
+   {
+    "id": "borzoi",
+    "name": "Borzoi",
+    "blurb": "Tall, lean ivory sighthound, narrow head, curved back and plume.",
+    "color": "#f1e8d9",
+    "price": 850,
+    "breedBonus": {
+     "kind": "chaseSpeed",
+     "value": 1.15,
+     "label": "Swift pursuit: runs 15% faster while hunting."
+    }
+   },
+   {
+    "id": "airedale_terrier",
+    "name": "Airedale Terrier",
+    "blurb": "Square wiry tan body with dark saddle, folded ears and beard.",
+    "color": "#b47e47",
+    "price": 550,
+    "breedBonus": {
+     "kind": "fetchSpeed",
+     "value": 1.1,
+     "label": "Quick retriever: runs 10% faster when fetching."
+    }
+   },
+   {
+    "id": "australian_shepherd",
+    "name": "Australian Shepherd",
+    "blurb": "Blue merle coat, white ruff, copper points and bobtail.",
+    "color": "#848b9a",
+    "price": 650,
+    "breedBonus": {
+     "kind": "fetchSpeed",
+     "value": 1.15,
+     "label": "Agile helper: runs 15% faster when fetching."
+    }
+   },
+   {
+    "id": "chow_chow",
+    "name": "Chow Chow",
+    "blurb": "Compact cinnamon body, rounded lion mane, small ears and curled tail.",
+    "color": "#b8753d",
+    "price": 650,
+    "breedBonus": {
+     "kind": "followGap",
+     "value": 0.8,
+     "label": "Close companion: leaves 20% less spacing behind your party."
+    }
+   },
+   {
+    "id": "belgian_tervuren",
+    "name": "Belgian Tervuren",
+    "blurb": "Elegant fawn sable, charcoal mask, long ruff and pricked ears.",
+    "color": "#b58b4f",
+    "price": 750,
+    "breedBonus": {
+     "kind": "followSpeed",
+     "value": 1.15,
+     "label": "Attentive partner: follows 15% faster."
+    }
+   },
+   {
+    "id": "giant_schnauzer",
+    "name": "Giant Schnauzer",
+    "blurb": "Tall muscular charcoal body, rectangular beard and prominent eyebrows.",
+    "color": "#343a40",
+    "price": 800,
+    "breedBonus": {
+     "kind": "interval",
+     "value": 0.92,
+     "label": "Measured guard: 8% shorter attack interval; same hit damage."
+    }
+   },
+   {
+    "id": "rhodesian_ridgeback",
+    "name": "Rhodesian Ridgeback",
+    "blurb": "Athletic wheaten coat, distinctive dark dorsal ridge and long tail.",
+    "color": "#b67b4b",
+    "price": 750,
+    "breedBonus": {
+     "kind": "huntRange",
+     "value": 1.2,
+     "label": "Trail scout: notices hunt targets 20% farther away."
+    }
+   },
+   {
+    "id": "bernese_mountain_dog",
+    "name": "Bernese Mountain Dog",
+    "blurb": "Broad tricolor body, rust points, white chest and blaze.",
+    "color": "#302e2e",
+    "price": 900,
+    "breedBonus": {
+     "kind": "homeGold",
+     "value": 1,
+     "label": "Estate companion: +1 gold per morning at a completed player-built home."
+    }
+   }
+  ],
+  "homeGold": 6,
+  "homePlaces": [
+   "gateway",
+   "ashcombe_fields",
+   "hartfield_ranch",
+   "fort_dunmore",
+   "wardwood_east",
+   "wardwood_west",
+   "kingsreach",
+   "alder_archive",
+   "marches"
+  ],
+  "shop": {
+   "keeper": "Wick, the kennel keeper (DRAFT)",
+   "greeting": "Every dog here has been walked, fed and told a joke. Pick one and send it wherever it is needed.",
+   "home": "Dogs sent to a house guard it, and each one earns the house {gold} gold a morning."
+  }
+ },
+ "wedding": {
+  "spouse": "cass_tidelove",
+  "needsCastle": true,
+  "hint": [
+   "I will say it plainly. I want a wedding, and I want it to count. I want to be a Duke.",
+   "Get yourself a castle in Aldermark, a proper one, with a stable for the horses. Then ask me again, and I will say yes before you finish the question."
+  ],
+  "propose": [
+   "You own a castle. A real castle, with a stable. Look at that.",
+   "I have been practising this. Will you marry me, and make me a Duke while you are at it?"
+  ],
+  "prompt": "Marry Cass?",
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes, I will marry you"
+   },
+   {
+    "id": "no",
+    "label": "Not yet"
+   }
+  ],
+  "yes": [
+   "Yes! That is the best word. Gran, did you hear that? I am going to be a Duke!",
+   "The ceremony is in the castle hall. Everyone from the Gateway is invited, and Gran has already brought the cake."
+  ],
+  "no": "Take your time. The castle is not going anywhere. Neither am I.",
+  "toast": "You are married to Cass Tidelove",
+  "title": {
+   "male": "Duke",
+   "female": "Duchess"
+  },
+  "after": "Duke Cass. It has a nice ring. Do not tell the horses."
+ }
+}

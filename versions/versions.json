@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.40.9.3",
+   "name": "Follower Lives",
+   "date": "2026-12-24",
+   "commit": "pending",
+   "summary": "Followers now have lives of their own: personal plans that follow what you do, gifts from smiths (sometimes a dud), medics who warn about creatures, bedtime stories and chatter. Twelve new adult followers join: dark, high and wood elves, dog-folk, cat-folk, tiger-folk, avian-folk, fox-folk, mink-folk and humans.",
+   "highlights": [
+    "Personal plans tied to places, items, trees, rocks, days and team makeup",
+    "Gifts of plain, epic or super weapons from smiths",
+    "Medics who warn about creatures, bedtime stories, chatter",
+    "Twelve new adult followers"
+   ],
+   "screenshots": [
+    "milestone-gift.jpg",
+    "gift-toast.jpg",
+    "plans.jpg",
+    "phone-milestone-gift.jpg",
+    "phone-plans.jpg"
+   ]
+  },
+  {
    "version": "v0.40.9.2",
    "name": "Travel Destinations II",
    "date": "2026-12-24",
