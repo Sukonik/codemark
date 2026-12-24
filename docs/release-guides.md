@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Interiors, Travel Guide and Weapon Wheel (v0.40.9.4)
+
+Interiors, Travel Guide and Weapon Wheel.
+
 ## Follower Lives (v0.40.9.3)
 
 Follower Lives.

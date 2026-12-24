@@ -1,0 +1,223 @@
+{
+ "_note": "v0.38.23 (DRAFT lines): things to do with a resident. Needs the person to be living at one of your homes. Kinship and romance activities build the existing bond; friends can do the easy ones. Limits: each activity once a day per person, three a day per person.",
+ "dailyEach": 1,
+ "dailyMax": 3,
+ "activities": [
+  {
+   "id": "breakfast",
+   "label": "Have breakfast together",
+   "hours": [
+    6,
+    10
+   ],
+   "bond": "any",
+   "aff": 4,
+   "skill": "cooking",
+   "xp": 10,
+   "heal": 0.1,
+   "say": {
+    "kinship": [
+     "{n} pushes the bread toward you. 'Eat. A day goes better on toast.'",
+     "You trade the jam back and forth and talk about nothing in particular. It is the best part of the morning."
+    ],
+    "romance": [
+     "{n} has set two cups and one plate. 'I forgot to make you a plate,' they say, and share theirs.",
+     "The sun comes through the window. For a minute, neither of you reaches for the day."
+    ],
+    "friend": [
+     "{n} sets out bread and tea. 'Sit. You look like you skipped supper.'",
+     "You eat in comfortable quiet. It counts for something."
+    ]
+   }
+  },
+  {
+   "id": "cook",
+   "label": "Cook a meal together",
+   "hours": [
+    0,
+    24
+   ],
+   "bond": "any",
+   "aff": 4,
+   "skill": "cooking",
+   "xp": 25,
+   "say": {
+    "kinship": [
+     "You chop, {n} stirs. Somehow you end up with a stew that is mostly honest effort.",
+     "{n} tastes it and nods. 'Needs salt. Everything needs salt.'"
+    ],
+    "romance": [
+     "Your hands meet over the same knife. {n} laughs and lets you finish the onion.",
+     "The kitchen smells of thyme and something you can't name. It will do."
+    ],
+    "friend": [
+     "{n} hands you an apron. 'You can stir. Do not improvise.'",
+     "The pot bubbles. You both pretend you invented the recipe."
+    ]
+   }
+  },
+  {
+   "id": "hearth",
+   "label": "Relax by the hearth",
+   "hours": [
+    16,
+    24
+   ],
+   "bond": "any",
+   "aff": 3,
+   "heal": 0.3,
+   "say": {
+    "kinship": [
+     "The fire pops. {n} tells a story you have heard before, and it is better the second time.",
+     "You stretch your feet toward the warmth and say very little."
+    ],
+    "romance": [
+     "{n} leans against you and watches the flames. 'Stay a while,' they say.",
+     "The room is warm and the world is far. It is enough."
+    ],
+    "friend": [
+     "You share the sofa and the fire. {n} offers you a blanket.",
+     "A quiet evening. You feel your shoulders drop."
+    ]
+   }
+  },
+  {
+   "id": "read",
+   "label": "Read together",
+   "hours": [
+    0,
+    24
+   ],
+   "bond": "any",
+   "aff": 3,
+   "skill": "stewardship",
+   "xp": 15,
+   "say": {
+    "kinship": [
+     "{n} reads a paragraph aloud, then argues with it. You enjoy the argument more than the book.",
+     "You swap pages. {n} dog-ears the good ones."
+    ],
+    "romance": [
+     "{n} reads to you in a low voice until you lose track of the story and keep the voice.",
+     "You read the same line three times and nobody minds."
+    ],
+    "friend": [
+     "{n} recommends something with a cracked spine. You borrow it.",
+     "The afternoon passes in pages."
+    ]
+   }
+  },
+  {
+   "id": "dance",
+   "label": "Dance together",
+   "hours": [
+    17,
+    24
+   ],
+   "bond": "romance",
+   "aff": 6,
+   "skill": "music",
+   "xp": 25,
+   "say": {
+    "romance": [
+     "{n} holds out a hand. There is no music, so you hum the first thing that comes to mind.",
+     "You turn through the parlor. {n} counts the steps wrong on purpose."
+    ]
+   }
+  },
+  {
+   "id": "train",
+   "label": "Train together",
+   "hours": [
+    6,
+    20
+   ],
+   "bond": "any",
+   "aff": 4,
+   "skill": "melee",
+   "xp": 30,
+   "role": "combat",
+   "say": {
+    "kinship": [
+     "{n} tosses you a practice blade. 'Again. And this time mean it.'",
+     "You trade blows until you are both out of breath, then laugh about it."
+    ],
+    "romance": [
+     "You spar in the yard. {n} wins on a technicality and a very smug grin.",
+     "{n} corrects your stance with two fingers on your shoulder, and the lesson sticks."
+    ],
+    "friend": [
+     "{n} runs you through a drill. It is humbling.",
+     "You finish with sore arms and a better guard."
+    ]
+   }
+  },
+  {
+   "id": "celebrate",
+   "label": "Celebrate something (50 gold)",
+   "hours": [
+    0,
+    24
+   ],
+   "bond": "any",
+   "aff": 6,
+   "cost": 50,
+   "say": {
+    "kinship": [
+     "A small feast, three candles and one terrible toast. {n} wipes a tear and denies it.",
+     "You raise a cup. 'To the road, and the people on it.'"
+    ],
+    "romance": [
+     "{n} has been saving a good bottle. 'For the right night,' they say. It seems this is it.",
+     "The two of you toast the long road and the longer one still ahead."
+    ],
+    "friend": [
+     "You pool some coin for a little dinner. {n} makes a speech nobody asked for.",
+     "It is a good evening, and it did not need a reason."
+    ]
+   }
+  },
+  {
+   "id": "sunset",
+   "label": "Watch the sunset",
+   "hours": [
+    17,
+    20
+   ],
+   "bond": "romance",
+   "aff": 8,
+   "outdoors": true,
+   "say": {
+    "romance": [
+     "{n} points at the colour in the sky and says nothing, which is exactly right.",
+     "You sit close and watch the light go gold, then rose, then the long blue."
+    ]
+   }
+  },
+  {
+   "id": "garden",
+   "label": "Walk through the garden",
+   "hours": [
+    6,
+    19
+   ],
+   "bond": "any",
+   "aff": 4,
+   "outdoors": true,
+   "say": {
+    "kinship": [
+     "You walk the path and name every flower wrong. {n} corrects you gently, then not so gently.",
+     "{n} shows you the plants that came back after the frost."
+    ],
+    "romance": [
+     "{n} takes your arm without asking. The path is long and you do not hurry.",
+     "A butterfly follows you for half a lap. {n} says it is a sign. You decide to believe them."
+    ],
+    "friend": [
+     "{n} points out the tomatoes with great pride.",
+     "You walk the garden and talk about small, good things."
+    ]
+   }
+  }
+ ]
+}
