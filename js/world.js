@@ -1008,7 +1008,7 @@ export class WorldScene extends Phaser.Scene {
     if (winding || stunned) { /* committed warning or frozen */ }
     else if (intel&&tactic.returning) { [vx,vy]=navalSteering(sl,S.pos,reach,tactic); if(kraken||calm)k=.35; }
     else if (eligible&&d>14) { [vx,vy]=navalSteering(sl,S.pos,reach,tactic); }
-    else if (!intel && hostile && d < aggro && d > 14) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; }
+    else if (!intel && hostile && d < aggro && d > 14 && (mode === 'dive' || this.freeWater(S.pos.x, S.pos.y))) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; }   // v0.40.9: they only chase you when you are on the water, so seen from land they no longer push against the shore
     else {
       const [x0, y0, x1, y1] = sp.rect, out = sl.x < x0 * T || sl.x > (x1 + 1) * T || sl.y < y0 * T || sl.y > (y1 + 1) * T;
       sl.turn -= delta;
@@ -1016,10 +1016,11 @@ export class WorldScene extends Phaser.Scene {
       else { if (sl.turn <= 0) { sl.dir = Math.random() * 6.28; sl.turn = 1500 + Math.random() * 2500; } vx = Math.cos(sl.dir) * 0.5; vy = Math.sin(sl.dir) * 0.5; }
       if (kraken || calm) k = 0.35;                                                     // calm: it drifts and barely moves
     }
-    if (vx || vy) { const before = sl.x + sl.y; this.moveBody(sl, vx * cfg.speed * k * dt, vy * cfg.speed * k * dt); if (sl.x + sl.y === before) sl.dir += 1.7; }
+    const ease = Math.min(1, dt * 7); sl.mvx = (sl.mvx || 0) + (vx - (sl.mvx || 0)) * ease; sl.mvy = (sl.mvy || 0) + (vy - (sl.mvy || 0)) * ease;   // v0.40.9: steer smoothly, so a heading that flips frame to frame no longer makes a creature buzz on its tile
+    if (Math.abs(sl.mvx) > 0.02 || Math.abs(sl.mvy) > 0.02) { const before = sl.x + sl.y; this.moveBody(sl, sl.mvx * cfg.speed * k * dt, sl.mvy * cfg.speed * k * dt); if (sl.x + sl.y === before && (vx || vy)) sl.dir += 1.7; }
     const bob = Math.sin(time / 300 + sl.x) * 2;
     sl.s.setPosition(sl.x, sl.y + bob).setDepth(sl.y);
-    if (vx) sl.s.setFlipX(vx < 0);
+    if (Math.abs(sl.mvx) > 0.12) sl.s.setFlipX(sl.mvx < 0);
     if (stunned) sl.s.setTint(0x8fb4ff); else if (calm) sl.s.setTint(0xbfe6ff); else if (sl.s.isTinted && !sl.provoked) sl.s.clearTint();
     if (!winding && hostile && (!intel||(eligible&&!navalProfile(sl.kind).shape&&clearPath(sl.x,sl.y,S.pos.x,S.pos.y))) && d < reach && time - sl.hitAt > (cfg.hitMs || 1300)) {
       sl.hitAt = time; this.seaStrike(sl,cfg);
@@ -2188,7 +2189,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, h = G.horse(); if (!h) { if (this.horseS) this.horseS.setVisible(false); return; }
     const sp = this.horseSprite(); if (!sp) return;
     const riding = S.mounts.riding && !this.sailing, kin = G.horseKin();
-    if (riding) { sp.setPosition(S.pos.x, S.pos.y).setDepth(S.pos.y).setVisible(true); this.horseFace(sp, this.moving); }
+    if (riding) { sp.setPosition(S.pos.x, S.pos.y).setDepth(S.pos.y).setVisible(true); this.horseFace(sp, this.moving, true); }
     else if (kin && !this.sailing) {
       const p = this.trailAt((G.partyIds().length + 1.4) * G.followerGap()), dx = p.x - sp.x, dy = p.y + 6 - sp.y, d = Math.hypot(dx, dy), dt = Math.min(0.05, (time - (this.lastHt || time)) / 1000); this.lastHt = time;
       const m = d > 5 ? Math.min(d, Math.min(128 * 2.1, d * 7) * dt) : 0; if (d > 400) sp.setPosition(S.pos.x, S.pos.y); else if (m) sp.setPosition(sp.x + dx / d * m, sp.y + dy / d * m);
@@ -2422,9 +2423,9 @@ export class WorldScene extends Phaser.Scene {
       }
     }
   }
-  horseFace(sp, moving) {
+  horseFace(sp, moving, byInput = false) {
     const k = sp.hk + ':' + (moving ? 'walk' : 'idle'); if (sp.anims?.currentAnim?.key !== k) sp.play(k, true);
-    if (sp.visible && this.moving) { const vx = (this.keys.D.isDown || this.keys.RIGHT.isDown ? 1 : 0) - (this.keys.A.isDown || this.keys.LEFT.isDown ? 1 : 0) + UI.joy.x; if (Math.abs(vx) > 0.1) sp.setFlipX(vx > 0); }
+    if (byInput && sp.visible && this.moving) { const vx = (this.keys.D.isDown || this.keys.RIGHT.isDown ? 1 : 0) - (this.keys.A.isDown || this.keys.LEFT.isDown ? 1 : 0) + UI.joy.x; if (Math.abs(vx) > 0.1) sp.setFlipX(vx > 0); }
   }
   trailAt(dist) {
     const tr = this.trail; let rem = dist;

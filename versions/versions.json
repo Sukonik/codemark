@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.40.9",
+   "name": "Companions and sea creatures steady",
+   "date": "2026-12-24",
+   "commit": "48bd5a7",
+   "summary": "Dogs, cats and eagles now face the way they walk instead of sliding sideways, and sea creatures no longer buzz on their tile when seen from land.",
+   "highlights": [
+    "Companions face their own direction of travel",
+    "Eagles over a boat no longer strafe",
+    "Sea creatures steer smoothly and only chase you on the water",
+    "Companion motion guard test"
+   ],
+   "screenshots": [
+    "dog-trailing.jpg",
+    "phone-dog-trailing.jpg"
+   ]
+  },
+  {
    "version": "v0.40.8",
    "name": "Any quest opens the Deep Gate",
    "date": "2026-12-24",
