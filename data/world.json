@@ -2517,7 +2517,7 @@
   {
    "id": "th_garden",
    "name": "The Raked Garden",
-   "kind": "hall",
+   "kind": "shop",
    "look": "sandgarden",
    "x": 62,
    "y": -24,
@@ -2532,7 +2532,8 @@
    "lines": [
     "Pale sand raked into waves around five grey stones. Nobody walks on it. It is not a rule, it is a manner.",
     "A sign in tidy script: Look until you see the island."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "th_onsen",
@@ -4145,7 +4146,7 @@
   {
    "id": "mv_dagoba",
    "name": "The Dagoba of Quiet Waves",
-   "kind": "hall",
+   "kind": "shop",
    "look": "dagoba",
    "x": 318,
    "y": 584,
@@ -4160,7 +4161,8 @@
    "lines": [
     "A white bell-shaped dome on a round terrace with a gold spire and a ring of oil lamps. The sand around it is raked every dawn.",
     "Bhante Sumana keeps the shrine. He says the sea is the oldest teacher and it only ever repeats one lesson: let go, then come back."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "ti_pearl_hut",
@@ -4285,7 +4287,7 @@
   {
    "id": "lh_lotus_pagoda",
    "name": "The Lotus Pillar Pagoda",
-   "kind": "hall",
+   "kind": "shop",
    "look": "lotus",
    "x": 543,
    "y": 584,
@@ -4300,7 +4302,8 @@
    "lines": [
     "A small red-roofed shrine on a single stone pillar, standing in a pond of pink lotus. A stone path crosses the water to a bell and a bowl of incense.",
     "Thay Minh Tue keeps the pagoda. He says the lotus grows out of mud and never seems embarrassed about it."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "lh_egg_coffee",
@@ -4646,7 +4649,7 @@
   {
    "id": "tir_pendopo",
    "name": "The Raja's Pendopo",
-   "kind": "hall",
+   "kind": "shop",
    "look": "joglo",
    "x": 738,
    "y": 580,
@@ -4661,7 +4664,8 @@
    "lines": [
     "A grand open pavilion under a stepped roof on carved teak posts, with a gamelan set waiting in the shade. Governors have been receiving guests here for as long as the posts have been dark.",
     "Raden Hartono is the steward. He sets the cushions, pours the tea and knows exactly who sits where. He says a pavilion is mostly a promise that the roof will be there."
-   ]
+   ],
+   "destination": "venue"
   },
   {
    "id": "tir_inn",
@@ -4766,7 +4770,7 @@
   {
    "id": "cs_inverted_bale",
    "name": "The Inverted Bale",
-   "kind": "hall",
+   "kind": "shop",
    "look": "joglo",
    "x": 884,
    "y": 576,
@@ -4781,12 +4785,13 @@
    "lines": [
     "A bale pavilion with a high curved roof that traps a clear pocket of air. Divers sit on woven rattan above the waterline with their gill collars unclipped, swapping reef rumors in dry voices.",
     "Gusti Ayu hosts it. She asks for one rumor from every guest, and keeps a very good book of them."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "cs_taman_cahaya",
    "name": "Taman Cahaya",
-   "kind": "hall",
+   "kind": "shop",
    "look": "lotus",
    "x": 876,
    "y": 576,
@@ -4801,7 +4806,8 @@
    "lines": [
     "A current-free coral nursery lit by glowing sponges and sea pens, with woven hammocks hung between the frames. Manta rays glide overhead and nobody is in a hurry.",
     "Bu Lestari tends the garden. She says the sponges glow brighter when you speak kindly to them, and that she has tested this."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "cs_thatch_inn",
@@ -4887,7 +4893,7 @@
   {
    "id": "cs_sand_garden",
    "name": "The Coral Sand Garden",
-   "kind": "hall",
+   "kind": "shop",
    "look": "sandgarden",
    "x": 894,
    "y": 564,
@@ -4902,7 +4908,8 @@
    "lines": [
     "White coral sand raked into slow rings around seven dark stones, with a single sea fan standing in the middle like a lantern. Nobody hurries here. The current is raked in too, a little.",
     "Wulan Karang tends it between graftings. She says the rings are not a pattern, they are a conversation."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "cs_pasar_terapung",
@@ -5190,7 +5197,7 @@
   {
    "id": "kw_sand_garden",
    "name": "The White Sand Garden",
-   "kind": "hall",
+   "kind": "shop",
    "look": "sandgarden",
    "x": 821,
    "y": 411,
@@ -5205,7 +5212,8 @@
    "lines": [
     "A court of pale sand raked into long tide lines around three black stones and one low frangipani. Everything about it is still on purpose.",
     "Luningning Pastor rakes the sand each dawn. She says the lines are the sea, the stones are the islands, and you are the weather."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "lm_post",
@@ -5472,7 +5480,7 @@
   {
    "id": "tp_sand",
    "name": "The Quiet Sand Garden",
-   "kind": "hall",
+   "kind": "shop",
    "look": "sandgarden",
    "x": 823,
    "y": 264,
@@ -5487,7 +5495,8 @@
    "lines": [
     "A raked garden behind a low wall. Seven rocks stand in the sand, each with its own ripple, and the pattern changes when the wind changes its mind.",
     "Lola Basyang rakes it. She says a duel is just a very noisy way of sitting still."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "tp_spring",
@@ -5572,7 +5581,7 @@
   {
    "id": "ot_redshore_saltgarden",
    "name": "The Salt Pan Garden",
-   "kind": "hall",
+   "kind": "shop",
    "look": "sandgarden",
    "x": 867,
    "y": 152,
@@ -5587,7 +5596,8 @@
    "lines": [
     "A garden of raked white salt and red sand, with stones set out like islands. Nobody is allowed to walk on it, and everybody wants to.",
     "Imre Dunmore rakes it every dawn. He says it is the only job where tidy is the whole point."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "ot_redshore_provisions",
@@ -5812,7 +5822,7 @@
   {
    "id": "ot_ironbark_coolcellar",
    "name": "The Stone Cooler",
-   "kind": "hall",
+   "kind": "shop",
    "look": "burrow",
    "x": 725,
    "y": -12,
@@ -5827,7 +5837,8 @@
    "lines": [
     "A cellar dug into the cliff, cool even at noon. Barrels, cheeses and one very proud jar of something nobody has named.",
     "Wren Ashcombe is an elf who brews. She says the cellar was a gift from the cliff, and she has been thanking it ever since."
-   ]
+   ],
+   "destination": "restaurant"
   },
   {
    "id": "ot_ironbark_shchitpost",
@@ -5852,7 +5863,7 @@
   {
    "id": "ot_wattle_sandgarden",
    "name": "The Wattle Sand Garden",
-   "kind": "hall",
+   "kind": "shop",
    "look": "sandgarden",
    "x": 745,
    "y": -12,
@@ -5867,7 +5878,8 @@
    "lines": [
     "A garden of red sand raked in long curves around three tall stones. The marks change with the wind, and nobody rakes the same pattern twice.",
     "Fenn Hartley rakes the garden. He says it is not about the pattern. It is about the quiet it makes in your head."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "ot_wattle_teahall",
@@ -6629,7 +6641,7 @@
   {
    "id": "jh_pagoda",
    "name": "The Crimson Shrine",
-   "kind": "hall",
+   "kind": "shop",
    "look": "pagoda",
    "x": 517,
    "y": 69,
@@ -6645,7 +6657,8 @@
     "Two red-lacquered beams cross over a small shrine, one running north and south, one east and west. Sailors tie ribbons to them for a calm crossing.",
     "A ribbon near the door reads: May your hull be dry and your reckoning true.",
     "The incense has not gone out in years. Nobody here will say who lights it."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "jh_boathouse",
@@ -6693,7 +6706,7 @@
   {
    "id": "jh_lotus",
    "name": "The Discovery Pavilion",
-   "kind": "hall",
+   "kind": "shop",
    "look": "lotus",
    "x": 357,
    "y": 132,
@@ -6709,12 +6722,13 @@
     "A ring of reef around a still lagoon, and on the north rim a pavilion standing over a pond of lotus. Every chart of this sea begins here.",
     "Pinned on a post: a hand-drawn map with the first coastline ever inked, wobbly and proud.",
     "A guest book is kept under a stone. The first entry says only: We were not the first, but we wrote it down."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "jh_sandgarden",
    "name": "The Lantern Garden",
-   "kind": "hall",
+   "kind": "shop",
    "look": "sandgarden",
    "x": 627,
    "y": 161,
@@ -6730,7 +6744,8 @@
     "Pale sand raked into long waves around a ring of stone lanterns. At dusk someone lights them one by one, and nobody ever sees who.",
     "The lanterns are fed with fish oil and patience. A tag on the first one reads: For those still at sea.",
     "The sand has no footprints in it. It never does."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "jh_onsen",
@@ -6842,7 +6857,7 @@
   {
    "id": "nh_botanic",
    "name": "Botanical Pavilion",
-   "kind": "hall",
+   "kind": "shop",
    "look": "lotus",
    "x": 526,
    "y": 213,
@@ -6858,7 +6873,8 @@
     "A glass-roofed pavilion over a pond of lotus, with cuttings from every island of the Jade Sea labelled in careful hands.",
     "A sign: Please do not pick the orchids. The orchids are watching.",
     "A gardener's trowel leans against the lotus pond, polished by use."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "nh_guild",
@@ -6884,7 +6900,7 @@
   {
    "id": "nh_temple",
    "name": "The Mountain Temple",
-   "kind": "hall",
+   "kind": "shop",
    "look": "pagoda",
    "x": 504,
    "y": 208,
@@ -6900,7 +6916,8 @@
     "A temple of five red roofs above the island, so high the clouds sometimes sit in the courtyard.",
     "A bell hangs by the door. It is rung once at dawn for every ship still at sea.",
     "The monks do not ask what you believe. They ask if you have eaten."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "nh_spa",
@@ -6927,7 +6944,7 @@
   {
    "id": "nh_sandgarden",
    "name": "The Sand Garden Retreat",
-   "kind": "hall",
+   "kind": "shop",
    "look": "sandgarden",
    "x": 485,
    "y": 235,
@@ -6943,7 +6960,8 @@
     "A raked sand garden at the southern shore, five stones and a very long afternoon.",
     "A sign: Walk the edge, not the sand. The sand is thinking.",
     "A rake leans in a corner, worn to the shape of many hands."
-   ]
+   ],
+   "destination": "retreat"
   },
   {
    "id": "nh_house1",

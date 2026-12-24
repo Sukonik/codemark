@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Travel Destinations II (v0.40.9.2)
+
+Travel Destinations II.
+
 ## Travel Destinations (v0.40.9.1)
 
 Travel Destinations.

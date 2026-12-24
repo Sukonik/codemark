@@ -6037,6 +6037,229 @@
      ]
     }
    }
+  },
+  {
+   "id": "lira_vael",
+   "role": "combat",
+   "roleLabel": "Elf archer and mountain guide",
+   "weapon": "bow",
+   "hit": 3,
+   "everyMs": 1000,
+   "join": "The slopes will keep. I am coming with you. Stay on the line I walk and mind your footing.",
+   "buffName": "Ridge Walker",
+   "buffText": "a steady aim and a guide's eye: she picks her shots from high ground",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Dark ledges are for people with a rope and a plan. Keep the lamp lit."
+    }
+   ],
+   "talk": {
+    "join": [
+     "Right. A guide who leaves the mountain is still a guide. Just a lonelier one.",
+     "Elves read terrain the way you read a face. You have a face that says, we are about to go the wrong way. Shall we?",
+     "I carry three coils of rope and one very small kettle. Do not ask which matters more.",
+     "Keep to my left on narrow ground. I shoot with my right.",
+     "If I raise a hand, stop. If I raise two, run.",
+     "Mountains are honest. They just do not tell you everything at once.",
+     "I used to count steps on a climb. Now I count the people who follow me home. That is a better sum.",
+     "Tell me when you want to rest. I will pretend it was my idea."
+    ],
+    "kinship": [
+     "You do not complain on a climb. That alone makes you a better friend than half the lodge.",
+     "I trust people who tie a knot twice. You tie it three times. I think we are going to be fine.",
+     "My people live long. I am used to losing friends slowly. You make me want to hold on faster.",
+     "Family, here, is whoever is at the other end of the rope."
+    ],
+    "romance": [
+     "I would write you a poem, but I only know the names of ridges. Yours is called warm.",
+     "I caught myself looking at you instead of the weather. That is a dangerous habit for a guide.",
+     "When you laugh the whole valley seems to lean closer. I noticed. I did not say so. Until now.",
+     "Stay with me on the summit tonight. The stars are very close and I have a very good kettle.",
+     "I have climbed every peak in Yuhold and none of them were as hard as saying this.",
+     "If you ask, I will stay. It is the only path I never planned."
+    ],
+    "later": {
+     "any": [
+      "Three days on the road and no one has fallen. I am nearly disappointed. Nearly.",
+      "The wind changed an hour ago. I like the way it smells now."
+     ],
+     "kinship": [
+      "You walk at my pace without being asked. I have noticed. Thank you."
+     ],
+     "romance": [
+      "I made two cups of tea on the trail and handed you both. Did you notice? That was on purpose."
+     ]
+    }
+   }
+  },
+  {
+   "id": "mika_tarn",
+   "role": "advice",
+   "roleLabel": "Cat-folk dancer, lifts your spirits",
+   "join": "A dancer who stays in one bowl misses the whole sea. Lead on, I will keep the rhythm.",
+   "buffName": "Reef Rhythm",
+   "buffText": "a dancer's beat: she keeps your pace light and warns you before things go wrong",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Night is when the reef hums loudest. Walk to the beat and nothing will step on you."
+    },
+    {
+     "on": "place",
+     "place": "coral_square",
+     "text": "The bowl is behind us now, but the beat follows. Listen for it under the waves."
+    }
+   ],
+   "talk": {
+    "join": [
+     "Oh, you want me to come along? I was going to say yes before you finished asking.",
+     "Cat-folk are curious. I am just the one who admits it.",
+     "I dance on any floor. Sand, stone, deck, mud. Mud is a very bad idea. I learned that.",
+     "If you hear me humming, it means I am happy. If I stop, check behind you.",
+     "I can balance on a boat rail. Do not make me prove it.",
+     "Every place has a beat. You just have to stand still long enough to find it.",
+     "I do not fight much, but I move very well. Moving is half of not being hit.",
+     "Come on, the tide is turning and I do not want to miss the next verse."
+    ],
+    "kinship": [
+     "You laugh at my jokes even when they are bad. That is how I know we are friends.",
+     "You never rush me when I stop to watch the sunset. Most people do. Thank you.",
+     "At home I was the youngest of seven. Being your friend is very much like that. Loud and warm.",
+     "I never had a partner for the long dances. I think I do now."
+    ],
+    "romance": [
+     "I count in beats. With you the beat feels slower. In a good way. In a very good way.",
+     "I practiced a dance for you. It is bad. I am going to do it anyway.",
+     "Do you know what the best part of a dance is? The moment right before the last step, when you almost stop. That is what looking at you feels like.",
+     "I might purr when you are close. I am not going to apologize.",
+     "Take my hand. The music is imaginary, but the steps are real.",
+     "I danced in front of a thousand people and never felt nervous. One question to you and my tail is a mess."
+    ],
+    "later": {
+     "any": [
+      "The road has a rhythm too. It goes left, right, left, snack.",
+      "I taught a gull to spin. It was very proud."
+     ],
+     "kinship": [
+      "I save the best spot at the fire for you now. Do not tell anyone."
+     ],
+     "romance": [
+      "Sorry, I was humming. It is your song. I made it up this morning."
+     ]
+    }
+   }
+  },
+  {
+   "id": "fen_sorrelle",
+   "role": "medic",
+   "roleLabel": "Fox-folk herbalist, brews a restoring tea",
+   "heal": {
+    "everyMs": 13000,
+    "amount": 2
+   },
+   "join": "Pack a flask, I will bring the leaves. Someone has to keep you from limping home.",
+   "buffName": "Fennel and Honey",
+   "buffText": "a restoring tea at your side: steady, small heals that never stop",
+   "advice": [
+    {
+     "on": "night",
+     "text": "A cup of something warm before sleep. That is medicine. I do not make the rules, I just write them down."
+    }
+   ],
+   "talk": {
+    "join": [
+     "Fox-folk have a name for cleverness. I have a name for tea. I think the second is more useful.",
+     "I brought leaves for every kind of tired. I will tell you which one you are on the way.",
+     "I am not a fighter. I am a very good reason to stay alive. Both are useful.",
+     "If you get hurt, tell me quietly. I will fix it quietly. Heroes are bad at asking for help.",
+     "I keep a spare cup. It was meant for a friend. You can have it.",
+     "Do not eat anything glossy and purple. I will explain later. Or not. It is funnier that way.",
+     "Every tea has a story. Most of mine end with someone feeling better.",
+     "Lead on. The teahouse will keep. The kettle comes with me."
+    ],
+    "kinship": [
+     "You drink what I give you without asking. That is trust. I will not waste it.",
+     "My grandmother said you can tell a person by how they hold a cup. You hold it like you mean to stay.",
+     "I never told anyone I was scared of leaving the teahouse. You were the first to find out, and you did not laugh.",
+     "There are two kinds of friends. The kind who share a meal and the kind who share a silence. You are both."
+    ],
+    "romance": [
+     "I mixed a blend today and named it after you. It is sweet and a little bit stubborn.",
+     "You ask how I am and then you actually wait for the answer. Nobody does that.",
+     "I wrote your name on a leaf and then ate the leaf in a panic. It was fine. It was a good leaf.",
+     "Stay for one more cup. Then one more. I will find reasons all night.",
+     "The tide goes in and out under the teahouse. I have started timing it with how fast my heart goes when you smile.",
+     "If I am ever too clever to say it plainly, please assume it means yes."
+    ],
+    "later": {
+     "any": [
+      "The road has plenty of weeds for tea. I may have to stop every ten steps.",
+      "I put a leaf in your pack. It is for luck. It is also for a headache. Both are true."
+     ],
+     "kinship": [
+      "I made your tea first today before mine. Habit now, I suppose."
+     ],
+     "romance": [
+      "I dried a flower for you. It is not for tea. It is just a flower."
+     ]
+    }
+   }
+  },
+  {
+   "id": "dessa_quill",
+   "role": "combat",
+   "roleLabel": "Duelist and race caller",
+   "weapon": "sword",
+   "hit": 4,
+   "everyMs": 1000,
+   "join": "Right. Duels at last, and no one will call the winner but me. Lead on.",
+   "buffName": "Caller's Edge",
+   "buffText": "a duelist's timing: she watches for the opening and strikes first",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Duels at night are for people with better lamps than pride. Mind the shadows."
+    }
+   ],
+   "talk": {
+    "join": [
+     "I have called a thousand races. I would like to be in one.",
+     "A good duelist and a good announcer have the same secret: watch the moment before the move.",
+     "I do not make speeches before a fight. I do make a very good speech afterwards.",
+     "If I yell a number, move. I will explain the number later.",
+     "Stay in my sight. The arena taught me to keep track of everyone at once.",
+     "I like clean wins and loud applause. In that order.",
+     "The sea is just a long arena. Lead on, captain.",
+     "Let us go. The crowd can wait. They are very patient. They are also very sticky."
+    ],
+    "kinship": [
+     "You hold your line when it matters. I respect that more than I respect trophies.",
+     "I never had a second in my duels. I would like you to be it.",
+     "Friends are the only audience I do not mind losing in front of.",
+     "You applaud the right moments. That is a rare gift."
+    ],
+    "romance": [
+     "I have rehearsed this speech in the mirror. It started well and then you walked into it.",
+     "You are the only person who makes me forget the count.",
+     "I would lose a duel to you on purpose. Do not tell anyone. I have a reputation.",
+     "Stand beside me. Not behind. The best view of the field is next to the person I trust.",
+     "When the crowd roars I look for you first. Every single time.",
+     "Ask me anything. I will answer it in front of a thousand people if you want."
+    ],
+    "later": {
+     "any": [
+      "Three towns and no duels. You are bad luck for my career.",
+      "I wrote the roster of today's travelers in my head. We are first."
+     ],
+     "kinship": [
+      "I picked the lunch spot because you looked tired. Eat."
+     ],
+     "romance": [
+      "I counted down in my head just now. When I reached zero you smiled. Coincidence. Probably."
+     ]
+    }
+   }
   }
  ],
  "dance": {

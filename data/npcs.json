@@ -15449,6 +15449,281 @@
      "toast": "The Forgotten Survey"
     }
    ]
+  },
+  {
+   "id": "lira_vael",
+   "name": "Lira Vael",
+   "x": 210,
+   "y": 539,
+   "cloak": "#2a4a3a",
+   "skin": "#ecd0b4",
+   "role": "Mountain guide at the Climbers' Lodge",
+   "where": "The Climbers' Lodge",
+   "lines": [
+    "Lira Vael. I guide climbers up the slopes and, more often, back down. Back down is the harder half.",
+    "Elves count the way a ridge is read, not the way a ledger is. I know every handhold between here and the snow.",
+    "If you want to see the Ice Axe Pass at dawn, tell me the night before. I do not do mornings after surprises."
+   ],
+   "doing": [
+    "Checking the climbing ropes, one knot at a time."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Elf. Mountain guide at the Climbers' Lodge. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Travel Destinations character"
+  },
+  {
+   "id": "ilo_sennen",
+   "name": "Ilo Sennen",
+   "x": 527,
+   "y": 218,
+   "cloak": "#4a7a5a",
+   "skin": "#f0d4bc",
+   "role": "Caretaker of the Botanical Pavilion",
+   "where": "Botanical Pavilion",
+   "lines": [
+    "Ilo Sennen. Every cutting in this pavilion came from a traveler who loved a plant too much to leave it behind.",
+    "The lotus blooms for about three days. I have sat through every one of them and I still hold my breath at the first petal.",
+    "You may touch the leaves. You may not name them. Plants dislike being named by strangers."
+   ],
+   "doing": [
+    "Misting the lotus pond, very gently."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Elf. Caretaker of the Botanical Pavilion. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Travel Destinations character"
+  },
+  {
+   "id": "mika_tarn",
+   "name": "Mika Tarn",
+   "x": 874,
+   "y": 612,
+   "cloak": "#c8803a",
+   "skin": "#d8a878",
+   "role": "Dancer at the Gamelan Amphitheater",
+   "where": "Batu Gamelan Amphitheater",
+   "lines": [
+    "Mika Tarn. I dance when the bronze plays, and the bronze plays whenever the tide is right.",
+    "Cat-folk land on their feet, but a dancer lands on the beat. It took me three years to learn the difference.",
+    "Come to the bowl at dusk. The whole reef slope hums, and I promise not to knock anything off a shelf."
+   ],
+   "doing": [
+    "Stretching on the amphitheater steps, tail swishing."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cat-folk. Dancer at the Gamelan Amphitheater. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Travel Destinations character"
+  },
+  {
+   "id": "nyla_pell",
+   "name": "Nyla Pell",
+   "x": 522,
+   "y": 612,
+   "cloak": "#2a6a8a",
+   "skin": "#c89060",
+   "role": "Puppeteer at the Water Puppet Theatre",
+   "where": "The Water Puppet Theatre",
+   "lines": [
+    "Nyla Pell. I stand waist deep in the pond and make wooden dragons dance. The water is cold. The dragons are worth it.",
+    "My puppets have never once been late. Cat-folk puppeteers do not tolerate lateness, in anyone.",
+    "The best part is the splash at the end. Sit near the front if you want to be part of the story."
+   ],
+   "doing": [
+    "Repainting a dragon's wooden scales."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cat-folk. Puppeteer at the Water Puppet Theatre. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Travel Destinations character"
+  },
+  {
+   "id": "tabi_marsh",
+   "name": "Tabi Marsh",
+   "x": 96,
+   "y": 322,
+   "cloak": "#b0502a",
+   "skin": "#e0b890",
+   "role": "Cider pourer at the Cider House",
+   "where": "The Cider House",
+   "lines": [
+    "Tabi Marsh. I pour the cider and keep the cats of Applewick from sitting in the apples. It is a full time job.",
+    "A cat will always find the warmest barrel. I let it. It keeps the cider from freezing.",
+    "Try the hard cider only if you do not plan to climb anything afterwards."
+   ],
+   "doing": [
+    "Polishing mugs and watching the door."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cat-folk. Cider pourer at the Cider House. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Travel Destinations character"
+  },
+  {
+   "id": "fen_sorrelle",
+   "name": "Fen Sorrelle",
+   "x": 461,
+   "y": 264,
+   "cloak": "#7a5a3a",
+   "skin": "#c07040",
+   "role": "Herbalist at the Twinwake Teahouse",
+   "where": "The Twinwake Teahouse",
+   "lines": [
+    "Fen Sorrelle. I grow the leaves, I dry the leaves, and I pretend not to know which tea is for which heartache.",
+    "Fox-folk are supposed to be sly. I am only sly about prices. The tea is honest.",
+    "Sit on the sandbar side. The tide comes in under the floor and the whole house sways like a boat."
+   ],
+   "doing": [
+    "Drying tea leaves on a bamboo rack."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Fox-folk. Herbalist at the Twinwake Teahouse. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Travel Destinations character"
+  },
+  {
+   "id": "kiri_ashgrove",
+   "name": "Kiri Ashgrove",
+   "x": 530,
+   "y": 240,
+   "cloak": "#e8c8a8",
+   "skin": "#c07040",
+   "role": "Attendant at the Coastal Spa",
+   "where": "The Coastal Spa",
+   "lines": [
+    "Kiri Ashgrove. Towels, tea and a very hot spring. That is the whole job and I love every minute.",
+    "The spring is warm because the sea is warm because, I am told, the sun is generous. I try to be like the sun.",
+    "If you fall asleep in the water I will wake you gently. I have only had to wake a person with a bucket once."
+   ],
+   "doing": [
+    "Folding a stack of warm towels."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Fox-folk. Attendant at the Coastal Spa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Travel Destinations character"
+  },
+  {
+   "id": "vix_hollow",
+   "name": "Vix Hollow",
+   "x": 148,
+   "y": 17,
+   "cloak": "#8a5a2a",
+   "skin": "#c07040",
+   "role": "Musician at the Brisa Bandstand",
+   "where": "Brisa Bandstand",
+   "lines": [
+    "Vix Hollow. I play the coconut shell chimes, the little drum, and anything else Sunny lets me hold.",
+    "The whole bandstand is made of rhythm. If a rafter creaks, I count it.",
+    "I know a song about every island in the sea. Sing along. Nobody here is a critic. Except the gulls."
+   ],
+   "doing": [
+    "Tuning a little drum."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Fox-folk. Musician at the Brisa Bandstand. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Travel Destinations character"
+  },
+  {
+   "id": "cora_bellweather",
+   "name": "Cora Bellweather",
+   "x": 201,
+   "y": 539,
+   "cloak": "#8a3a2a",
+   "skin": "#e0b090",
+   "role": "Hostess at The Slag Tap",
+   "where": "The Slag Tap",
+   "lines": [
+    "Cora Bellweather. I run the front of the house at the Slag Tap. If you are cold, you will not be cold for long.",
+    "Smiths drink here after a shift. The tables are anvil stone, so spilled ale just rings.",
+    "Rooms upstairs are small and warm. The walls are thick. The stories travel through them anyway."
+   ],
+   "doing": [
+    "Wiping down an anvil table."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Hostess at The Slag Tap. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Travel Destinations character"
+  },
+  {
+   "id": "dessa_quill",
+   "name": "Dessa Quill",
+   "x": 149,
+   "y": 40,
+   "cloak": "#2a4a8a",
+   "skin": "#e0b090",
+   "role": "Announcer and duelist at the Regatta Arena",
+   "where": "Regatta Arena",
+   "lines": [
+    "Dessa Quill. I call the races in spring and fence in the off season. The two jobs are shockingly similar.",
+    "A regatta is a duel with sails. Somebody always cuts across somebody else's wind.",
+    "If you want to learn the blade, ask. If you want to learn the sailing, ask someone else."
+   ],
+   "doing": [
+    "Practicing a lunge against the arena rail."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Announcer and duelist at the Regatta Arena. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Travel Destinations character"
+  },
+  {
+   "id": "marek_lowell",
+   "name": "Marek Lowell",
+   "x": 502,
+   "y": 238,
+   "cloak": "#3a3a4a",
+   "skin": "#e8c8a8",
+   "role": "Steward of the Lantern Row house",
+   "where": "Residential House, Lantern Row",
+   "lines": [
+    "Marek Lowell, steward. The family who owns this house sails four months a year. I keep the lamps lit for the other eight.",
+    "A guest room is made up every day. Nobody ever stays. You are the first in a long while.",
+    "If the cat on the windowsill glares at you, that is just her way of saying welcome."
+   ],
+   "doing": [
+    "Trimming a lamp wick."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Steward of the Lantern Row house. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Travel Destinations character"
   }
  ]
 }

@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.40.9.2",
+   "name": "Travel Destinations II",
+   "date": "2026-12-24",
+   "commit": "5afce0f",
+   "summary": "Eighteen more places to visit (quiet retreats, a restaurant, a venue) and eleven new original people, four of them follower eligible: an elf archer, a cat-folk dancer, a fox-folk herbalist and a human duelist.",
+   "highlights": [
+    "41 working destinations in all",
+    "16 quiet retreats in sand gardens, shrines and pavilions",
+    "Eleven new people: elves, cat-folk, fox-folk and humans",
+    "Four new follower eligible companions"
+   ],
+   "screenshots": [
+    "fen-sorrelle.jpg",
+    "fen-talk.jpg",
+    "retreat.jpg",
+    "phone-fen-sorrelle.jpg",
+    "phone-retreat.jpg"
+   ]
+  },
+  {
    "version": "v0.40.9.1",
    "name": "Travel Destinations",
    "date": "2026-12-24",
