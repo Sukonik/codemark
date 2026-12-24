@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Companions and sea creatures steady (v0.40.9)
+
+Companions and sea creatures steady.
+
 ## Any quest opens the Deep Gate (v0.40.8)
 
 Any quest opens the Deep Gate.

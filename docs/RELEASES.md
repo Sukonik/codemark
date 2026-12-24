@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.40.9 Companions and sea creatures steady** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.9/) · [guide](release-guides.md#companions-and-sea-creatures-steady-v0409)) 2026-12-24. v0.40.9: Companions and sea creatures steady.
+
 **v0.40.8 Any quest opens the Deep Gate** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.8/) · [guide](release-guides.md#any-quest-opens-the-deep-gate-v0408)) 2026-12-24. v0.40.8: Any quest opens the Deep Gate.
 
 **v0.40.7 Deep Gate fix** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.7/) · [guide](release-guides.md#deep-gate-fix-v03983)) 2026-12-24. v0.40.7: Deep Gate fix.
@@ -786,7 +788,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.40.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.40.9) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.40.9** Companions and sea creatures steady | 2026-12-24 | Companions stop strafing, sea creatures stop buzzing | [Play](https://sukonik.github.io/codemark/versions/v0.40.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.40.8** Any quest opens the Deep Gate | 2026-12-24 | The Deep Gate opens after any one finished quest | [Play](https://sukonik.github.io/codemark/versions/v0.40.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.8/m/) | [source](https://github.com/Sukonik/codemark/commit/c39afb1) |
 | **v0.40.7** Deep Gate fix | 2026-12-24 | Hammerdeep's Deep Gate opens for players who already earned it | [Play](https://sukonik.github.io/codemark/versions/v0.40.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.7/m/) | [source](https://github.com/Sukonik/codemark/commit/649333a) |
 | **v0.40.6** The Royal Wardrobe | 2026-12-23 | Personalize your followers with clothing colors, retaining their existing outfits, appearance, combat equipment and relationship progress. | [Play](https://sukonik.github.io/codemark/versions/v0.40.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.6/m/) | [source](https://github.com/Sukonik/codemark/commit/8dbc924) |
