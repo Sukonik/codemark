@@ -60,7 +60,12 @@
     "cider",
     "apple_tart",
     "bread",
-    "hard_cider"
+    "hard_cider",
+    "white_antler",
+    "moon_antler",
+    "golden_pelt",
+    "silver_pelt",
+    "ermine_pelt"
    ],
    "sells": [
     {
@@ -122,7 +127,12 @@
     "produce_crate",
     "trade_goods",
     "cider",
-    "hard_cider"
+    "hard_cider",
+    "white_antler",
+    "moon_antler",
+    "golden_pelt",
+    "silver_pelt",
+    "ermine_pelt"
    ],
    "sells": [
     {

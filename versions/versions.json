@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.44.4",
+   "name": "Rare Game",
+   "date": "2026-12-25",
+   "commit": "87029ce",
+   "summary": "Hunting grows up. Five unique animals roam the lands some days: a White Stag in the Wardwood, a Moon Stag in Snagwood after dark, a Golden Hare on the Eastern Downs, a Silver Fox in the Western Fells and an Ermine on the Western Steppe. You find their tracks first, some dodge your arrows, and each always drops a trophy worth 120 to 190 gold. A new Hunting Journal on the Skills page lists everything you have hunted, a Tracker perk reaches further, and taking all five makes you a Master Hunter.",
+   "highlights": [
+    "Five rare animals that show up only some days in their own country (the Moon Stag only at night)",
+    "Fresh tracks toast with a direction; the new Tracker perk (Hunting level 9) doubles the reach",
+    "Rare game flees further, dodges arrows (Golden Hare, Ermine, Silver Fox) and is worth 3 to 4 times the Hunting XP",
+    "Always-drop trophies: white antler, moon antler, golden, silver and ermine pelts, sold at the General Store and Saltby Market",
+    "Hunting Journal on the Skills page: kills for every wild animal, rare game hidden until you find tracks",
+    "Master Hunter: all five for 500 gold, 400 XP and the Hunter's horn",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "tracks.png",
+    "stag-taken.png",
+    "journal.png",
+    "phone-tracks.png",
+    "phone-stag-taken.png",
+    "phone-journal.png"
+   ]
+  },
+  {
    "version": "v0.44.3",
    "name": "Raiders",
    "date": "2026-12-25",

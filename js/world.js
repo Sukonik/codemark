@@ -442,6 +442,11 @@ export class WorldScene extends Phaser.Scene {
   }
   updateBoatButton() { showBoatButton(this.sailing || !!this.shoreLaunch(), this.sailing); this.updateRodButton(); this.updateHuntButton(); }
   // ---------- v0.44 hunting: the Hunt button (and H) shoots a brown arrow with a ranged weapon, or slashes ----------
+  huntTracks() {   // fresh tracks: rare game within tracking range (once a day each)
+    const S = G.S; if (!G.huntingOn() || !this.fauna?.length) return; const r = G.trackRange();
+    for (const a of this.fauna) { if (!a.def.rare || a.hidden || a.hp <= 0) continue; const dx = a.x - S.pos.x, dy = a.y - S.pos.y, d = Math.hypot(dx, dy) / T; if (d > r) continue;
+      if (G.noteTracks(a.kind)) { const dir = (dy < -Math.abs(dx) * .5 ? 'north' : dy > Math.abs(dx) * .5 ? 'south' : '') + (dx > Math.abs(dy) * .5 ? 'east' : dx < -Math.abs(dy) * .5 ? 'west' : ''); toast(G.D.animals.tracks.text.replace('{name}', a.def.name).replace('{dir}', dir || 'close by'), 'gold big'); } }
+  }
   huntTarget(maxD = 1e9) {
     const S = G.S; let best = null, bd = maxD;
     for (const a of this.fauna || []) { if (a.def.kind !== 'wild' || a.hidden || a.hp <= 0) continue; const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); if (d < bd) { bd = d; best = a; } }
@@ -476,6 +481,7 @@ export class WorldScene extends Phaser.Scene {
   }
   huntHit(a, clean, how) {
     if (!a.s?.active || a.hp <= 0 || !this.fauna.includes(a)) return; const S = G.S, X = G.HN().text || {};
+    if (a.def.dodge && Math.random() < a.def.dodge) { a.alertUntil = this.time.now + 4000; return this.float(a.x, a.y - 30, X.miss || 'Missed', '#ddd'); }   // v0.44.4: some rare game dodges
     const hit = G.huntDamage(clean); a.hp -= hit.dmg; a.alertUntil = this.time.now + 4000;
     this.float(a.x, a.y - 30, clean && G.huntPerk('cleanMult', 'max', 1) > 1 ? `${X.clean || 'Clean shot!'} -${hit.dmg}` : '-' + hit.dmg, clean && G.huntPerk('cleanMult', 'max', 1) > 1 ? '#ffe08a' : '#fff');
     a.s.setTintFill(0xffffff); this.time.delayedCall(90, () => a.s.active && a.s.clearTint());
@@ -484,6 +490,8 @@ export class WorldScene extends Phaser.Scene {
     this.tweens.add({ targets: a.s, alpha: 0, scaleY: 0.2, duration: 240, onComplete: () => a.s.destroy() });
     const lv = G.skillLevel('hunting'), drops = G.huntDrops(a.kind, clean); this.float(a.x, a.y - 44, drops.map(d => `+${d.n} ${G.item(d.item).name}`).join(', ') || 'nothing', '#ffe08a');
     if (a.def.stink) this.float(S.pos.x, S.pos.y - 52, 'phew', '#9fe86a');
+    if (drops.rare) { this.float(a.x, a.y - 62, X.rare || 'Rare game!', '#ffe08a'); toast(`${a.def.name}${drops.first ? ': your first. It is in your Hunting Journal.' : ' taken.'}`, 'gold big'); }
+    if (drops.master) this.time.delayedCall(900, () => toast(drops.master, 'gold big'));
     if (G.skillLevel('hunting') > lv) { const pk = G.HN().perks.find(p => p.level === G.skillLevel('hunting')); toast(`Hunting level ${G.skillLevel('hunting')}${pk ? '. New perk: ' + pk.name : ''}`, 'gold big'); }
     refreshHud();
   }
@@ -621,7 +629,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateWalkers(time, delta);
     this.syncSprites(time);
     this.updateDark();
-    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; WM.tick(); this.deepGlow(); this.checkTips(); this.followerAdvice(); this.updateBoatButton(); this.updateCompassRoute(); refreshCompassGuide(); }
+    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; WM.tick(); this.huntTracks(); this.deepGlow(); this.checkTips(); this.followerAdvice(); this.updateBoatButton(); this.updateCompassRoute(); refreshCompassGuide(); }
   }
 
   buildHero() {                                                           // (re)draw the hero from G.heroRecipe(); returns a texture key, or null to keep the old sprite
@@ -663,9 +671,12 @@ export class WorldScene extends Phaser.Scene {
   spawnFaunaNear(all) {
     if (!this.faunaZones) return; const A = G.D.sprites.animals, S = G.S, tx = S.pos.x / T, ty = S.pos.y / T, pad = 26; let budget = all ? 99 : 1;
     for (const f of this.faunaZones) {
+      const zr = f.z; if (zr.rare !== undefined && f.done && f.day !== G.S.time.day) {   // v0.44.4: rare game is rolled again each day
+        for (const a of this.fauna.filter(q => q.zone === zr)) { a.s.destroy(); this.fauna.splice(this.fauna.indexOf(a), 1); } f.done = false; }
       if (f.done || budget <= 0) continue; const z = f.z; if (z.needs && !this.estateOwned(z.site, z.needs)) continue;
       if (tx < z.rect[0] - pad || tx > z.rect[2] + pad || ty < z.rect[1] - pad || ty > z.rect[3] + pad) continue;
-      f.done = true; budget--;
+      f.done = true; budget--; f.day = G.S.time.day;
+      if (z.rare !== undefined) { let h = 2166136261; for (const ch of `${z.zone}:${G.S.time.day}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); if (((h >>> 0) % 1000) / 1000 >= z.rare || G.S.hunt?.slain?.[z.animal] === G.S.time.day) continue; }   // some days it is not there
       const spec = A[z.animal], def = G.animalDef(z.animal), k = this.faunaKeys[z.animal] ??= registerAnimal(this, z.animal, spec); if (!k) continue;
       const rng = (() => { let a = 7919 * (z.rect[0] + z.rect[1]) + z.animal.length * 131; return () => (a = (a * 1664525 + 1013904223) >>> 0) / 4294967296; })();
       for (let i = 0; i < z.max; i++) {
