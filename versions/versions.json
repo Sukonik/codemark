@@ -1,6 +1,32 @@
 {
  "versions": [
   {
+   "version": "v0.45.4",
+   "name": "Highlands and Jungle",
+   "date": "2026-12-25",
+   "commit": "b05116a",
+   "summary": "Kingdom 9 grows. The island of Platinum now has staked-out space for all sixteen Society estates, with the last two on the Southern Orchid Coast bordering the two entrances to the Southern Jungle at opposite ends. Two L-shaped jungle trails meet in a stone glade where a Hidden Stone sits in the wall of jungle: press Push and it slides aside, revealing a path to Kagemori Village at the island's southern end. The island also gets its wildlife: six huntable animals and four watch-only animals you photograph for the new Wildlife Collection.",
+   "highlights": [
+    "Sixteen estate sites staked out and joined to the roads, in the districts the plan names; sites 15 and 16 border the two jungle entrances",
+    "The Southern Jungle: dense, with two L-shaped trails that meet in a stone glade",
+    "The Hidden Stone: press Push and it slides aside; a path runs on to Kagemori Village (no transitions)",
+    "Kagemori Village (proposed name): plaza and four buildings, ready for the Kunai Guild in v0.46.7",
+    "Huntable island game: Mountain Boar, Highland Stag, Jade Barking Deer, Jade Pheasant, Island Rabbit, Moonwater Duck",
+    "Watch-only: Jade Mountain Bear, Island Macaque, Platinum Blue Magpie, Emerald Pangolin, photographed for the Wildlife Collection",
+    "Signs on every estate site and at the jungle entrances; old saves load untouched"
+   ],
+   "screenshots": [
+    "jungle-west-entrance.png",
+    "stone-before.png",
+    "stone-moved.png",
+    "kagemori-village.png",
+    "sites-central.png",
+    "phone-stone-before.png",
+    "phone-stone-moved.png",
+    "phone-kagemori-village.png"
+   ]
+  },
+  {
    "version": "v0.45.3",
    "name": "Island of Platinum",
    "date": "2026-12-25",

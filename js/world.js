@@ -160,6 +160,7 @@ export class WorldScene extends Phaser.Scene {
       this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
     }
     this.makeSprings();   // v0.43.1/2: after the water map exists
+    this.makeStones(); this.makeSigns();   // v0.45.4
     this.refreshCamp(); this.time.delayedCall(2600, () => this.campGiftNote());   // v0.44
     this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
     this.deepSpots = G.deepSpots().map(sp => ({ ...sp, s: this.add.image(sp.x * T + 16, sp.y * T + 20, 'glow').setBlendMode('ADD').setScale(0.9 + 0.15 * sp.tier).setTint([0x9fe8ff, 0x9fb8ff, 0xc89fff][sp.tier] || 0x9fe8ff).setDepth(5000).setVisible(false) }));   // v0.34.2
@@ -731,6 +732,7 @@ export class WorldScene extends Phaser.Scene {
   nearFlank(x, y) { return Math.hypot(x - G.S.pos.x, y - G.S.pos.y) < 14; }   // animals do not walk through you
   useFauna(a) {
     const S = G.S;
+    if (a.def.kind === 'watch') return this.photograph(a);   // v0.45.4: watch-only animals are photographed
     if (a.def.kind === 'farm' && a.kind === 'horse' && !G.horse() && G.ownsLand()) {            // v0.12.7: adopt a horse (press twice to confirm)
       const cost = G.horseCfg().adoptCost || 150;
       if (this.adoptArm === a.uid && this.time.now < this.adoptUntil) { const r = G.adoptHorse(''); this.adoptArm = null; toast(r.msg, r.ok ? 'gold big' : ''); refreshHud(); return; }
@@ -1322,7 +1324,9 @@ export class WorldScene extends Phaser.Scene {
     if (!this.swimming) { const bt = G.bathAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (bt) consider({ kind: 'bathexit', ref: bt, label: 'Leave' }, dist(bt.exit[0] * T + 16, bt.exit[1] * T + 16), 56); }   // v0.43.2
     if (!this.swimming) for (const sp of G.springList()) if (sp.drinkTile) consider({ kind: 'spring', ref: sp, label: 'Spring' }, dist(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16), 40);   // v0.43.1
     for (const id of G.missingIds()) { const k = G.missingInfo(id); if (k.cleared || G.kidnapLeft(id) === 0) consider({ kind: 'captive', ref: id, label: 'Free' }, dist(k.x * T + 34, k.y * T + 16), 54); }   // v0.44.5
-    for (const a of this.fauna) if (!a.hidden && !(a.def.kind === 'wild' && G.huntingOn())) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
+    for (const st of this.stones || []) if (!S.flags[st.flag]) { consider({ kind: 'stone', ref: st, label: 'Push' }, dist(st.x * T + 16, st.y * T + 16), 54); if (dist(st.x * T + 16, st.y * T + 16) < 120) this.tip('k9stone', st.hint); }   // v0.45.4
+    for (const sg of G.D.platinum?.signs || []) consider({ kind: 'psign', ref: sg, label: 'Read' }, dist(sg.x * T + 16, sg.y * T + 16), 44);
+    for (const a of this.fauna) if (!a.hidden && !(a.def.kind === 'wild' && G.huntingOn())) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : a.def.kind === 'watch' ? 'Photograph' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'watch' ? (G.D.animals.photo?.range || 70) : a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
     if (G.underwater() && !this.sailing) for (const sp of this.deepSpots || []) consider({ kind: 'deepspot', ref: sp, label: 'Search' }, dist(sp.x * T + 16, sp.y * T + 20), 44);   // v0.34.2
     for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
     if (this.sailing) { if (!best && this.landSpot()) best = { kind: 'land', label: 'Land', d: 0 }; }
@@ -1396,6 +1400,8 @@ export class WorldScene extends Phaser.Scene {
       return choose(sp.name, sp.blurb, opts, id => { if (id === 'swim') this.startSwim(); else if (id === 'drink') { const r = G.drinkSpring(sp.id); this.splash(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16); toast(r.msg, r.ok ? 'good big' : ''); refreshHud(); } });
     }
     if (t.kind === 'captive') return this.freeCaptive(t.ref);
+    if (t.kind === 'stone') return this.pushStone(t.ref);
+    if (t.kind === 'psign') { const sg = t.ref; return dialog([[sg.title, sg.lines[0]], ['', sg.lines.slice(1).join(' ')]]); }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
@@ -3012,6 +3018,22 @@ export class WorldScene extends Phaser.Scene {
     J.fire = this.add.image(x, y, 'campfire').setOrigin(0.5, 0.9).setDepth(y); this.tweens.add({ targets: J.fire, scaleY: { from: 0.97, to: 1.06 }, scaleX: { from: 1, to: 0.96 }, duration: 210, yoyo: true, repeat: -1 });
     for (const id of G.campFurn()) { const d = G.CP().furniture[id]; if (!d) continue; const o = this.add.image(x + d.at[0], y + d.at[1], 'camp_f_' + id).setOrigin(0.5, 0.9).setDepth(y + d.at[1]); J.furn.push(o); if (id === 'lantern_pole') { const gl = this.add.circle(x + d.at[0] + 6, y + d.at[1] - 38, 40, 0xffd36a, 0.14).setDepth(y + d.at[1] - 1); this.tweens.add({ targets: gl, alpha: { from: 0.09, to: 0.2 }, duration: 700, yoyo: true, repeat: -1 }); J.furn.push(gl); } }
     if (c.cabin) { const tex = c.cabin === 'stone' ? 'camp_cabin_stone' : 'camp_cabin_wood'; J.cabin = this.add.image(x - 54, y - 16, tex).setOrigin(0.5, 0.92).setDepth(y - 18); }
+  }
+  // v0.45.4 Kingdom 9: the Hidden Stone in the jungle (it slides aside when pushed; nothing else changes), and signs on the island
+  makeStones() {
+    this.stones = [];
+    for (const d of G.D.platinum?.stones || []) { if (G.S.flags[d.flag]) continue; this.solid[(d.y + this.oy) * this.cols + d.x] = 1; this.stones.push({ ...d, s: this.add.image(d.x * T + 16, d.y * T + 30, 'k9_stone').setOrigin(0.5, 1).setDepth(d.y * T + 30) }); }
+  }
+  makeSigns() { for (const sg of G.D.platinum?.signs || []) this.add.image(sg.x * T + 16, sg.y * T + 30, 'sign_island').setOrigin(0.5, 1).setDepth(sg.y * T + 30); }
+  pushStone(st) {
+    const S = G.S; if (S.flags[st.flag]) return; S.flags[st.flag] = true; this.cooldown = 600;
+    this.tweens.add({ targets: st.s, x: st.s.x + 34, duration: 650, ease: 'Sine.easeInOut', onComplete: () => st.s.destroy() }); this.cameras.main.shake(300, 0.002);
+    for (let i = 0; i < 6; i++) this.float(st.s.x - 14 + i * 6, st.s.y - 6 - (i % 2) * 8, '.', '#cfc6ae');
+    this.solid[(st.y + this.oy) * this.cols + st.x] = 0; this.stones = this.stones.filter(q => q !== st); G.logEvent('Moved the Hidden Stone in the Southern Jungle'); G.autosave(); toast(st.toast, 'gold big');
+  }
+  photograph(a) {
+    const S = G.S, P = G.D.animals.photo, r = G.photograph(a.kind); if (!r) return; this.cameras.main.flash(110, 255, 255, 255); this.player.setFlipX(a.x < S.pos.x);
+    this.float(a.x, a.y - 40, 'click', '#ffffff'); toast((r.first ? P.text : P.again).replace('{name}', r.name) + (r.first && P.gold ? ` +${P.gold} gold` : ''), r.first ? 'gold big' : 'good'); refreshHud();
   }
   campGiftNote() {   // Jon's gift, shown once on the next login
     const S = G.S; if (S && (S.flags.campGiftSeen || !G.hasCampKit() || !G.campingOn())) return;

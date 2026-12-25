@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Highlands and Jungle (v0.45.4)
+
+Highlands and Jungle.
+
 ## Island of Platinum (v0.45.3)
 
 Island of Platinum.

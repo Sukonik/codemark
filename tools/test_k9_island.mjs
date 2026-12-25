@@ -12,7 +12,7 @@ const SOLID = new Set(['κ', '^', '~', 'T', 'R', 'Q', 'H', 'J', 'V', 'A', 'Y', '
 // the sea and the island
 for (const id of ['platinum', 'platinum_harbor', 'pt_highlands', 'pt_central', 'pt_emerald', 'pt_plains', 'pt_moonwater', 'pt_orchid']) assert.ok(W.places.find(p => p.id === id), id);
 const isl = W.places.find(p => p.id === 'platinum').rect; for (const id of ['platinum_harbor', 'pt_highlands', 'pt_central', 'pt_emerald', 'pt_plains', 'pt_moonwater', 'pt_orchid']) { const r = W.places.find(p => p.id === id).rect; assert.ok(r[0] >= isl[0] - 2 && r[2] <= isl[2] + 2 && r[1] >= isl[1] && r[3] <= isl[3] + 2, id + ' inside the island'); }
-assert.equal(W.places.filter(p => p.id.startsWith('pt_') || p.id === 'platinum_harbor').length, 7, 'seven districts');
+assert.equal(W.places.filter(p => ['platinum_harbor', 'pt_highlands', 'pt_central', 'pt_emerald', 'pt_plains', 'pt_moonwater', 'pt_orchid'].includes(p.id)).length, 7, 'seven districts');
 let landTiles = 0, treeTiles = 0; for (let y = isl[1]; y <= isl[3]; y++) for (let x = isl[0]; x <= isl[2]; x++) { const c = tile(x, y); if (c !== '~' && c !== 'H') landTiles++; if (treeCh(c)) treeTiles++; } assert.ok(landTiles > 4000, 'a proper island: ' + landTiles + ' tiles'); assert.ok(treeTiles > 300, 'orchards, tea and forest');
 for (const ch of ['σ', 'μ', 'π', 'Z', 'a', 'g', 'φ', 'ψ']) { let n = 0; for (let y = isl[1]; y <= isl[3]; y++) for (let x = isl[0]; x <= isl[2]; x++) if (tile(x, y) === ch) n++; assert.ok(n > 0, 'plants: ' + ch); }
 // buildings, doors, people

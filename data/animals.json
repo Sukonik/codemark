@@ -426,6 +426,159 @@
     }
    ],
    "hint": "Western Steppe, some days. Small and fast."
+  },
+  "mountain_boar": {
+   "name": "Mountain Boar",
+   "kind": "wild",
+   "speed": 20,
+   "flee": 90,
+   "hp": 16,
+   "drops": [
+    {
+     "item": "raw_meat",
+     "n": 2
+    },
+    {
+     "item": "hide",
+     "n": 1
+    },
+    {
+     "item": "boar_tusk",
+     "n": 1,
+     "chance": 0.4
+    }
+   ],
+   "island": "platinum"
+  },
+  "highland_stag": {
+   "name": "Highland Stag",
+   "kind": "wild",
+   "speed": 24,
+   "flee": 130,
+   "hp": 13,
+   "drops": [
+    {
+     "item": "venison",
+     "n": 3
+    },
+    {
+     "item": "hide",
+     "n": 1
+    },
+    {
+     "item": "antler",
+     "n": 1,
+     "chance": 0.4
+    }
+   ],
+   "island": "platinum"
+  },
+  "jade_barking_deer": {
+   "name": "Jade Barking Deer",
+   "kind": "wild",
+   "speed": 26,
+   "flee": 120,
+   "hp": 7,
+   "drops": [
+    {
+     "item": "venison",
+     "n": 2
+    },
+    {
+     "item": "hide",
+     "n": 1,
+     "chance": 0.5
+    }
+   ],
+   "island": "platinum"
+  },
+  "jade_pheasant": {
+   "name": "Jade Pheasant",
+   "kind": "wild",
+   "speed": 28,
+   "flee": 110,
+   "hp": 2,
+   "drops": [
+    {
+     "item": "feather",
+     "n": 2
+    },
+    {
+     "item": "raw_meat",
+     "n": 1
+    }
+   ],
+   "island": "platinum"
+  },
+  "island_rabbit": {
+   "name": "Island Rabbit",
+   "kind": "wild",
+   "speed": 26,
+   "flee": 90,
+   "hp": 2,
+   "drops": [
+    {
+     "item": "rabbit_meat",
+     "n": 1
+    },
+    {
+     "item": "rabbit_pelt",
+     "n": 1,
+     "chance": 0.5
+    }
+   ],
+   "island": "platinum"
+  },
+  "moonwater_duck": {
+   "name": "Moonwater Duck",
+   "kind": "wild",
+   "speed": 18,
+   "flee": 80,
+   "hp": 2,
+   "drops": [
+    {
+     "item": "raw_meat",
+     "n": 1
+    },
+    {
+     "item": "feather",
+     "n": 1,
+     "chance": 0.7
+    }
+   ],
+   "island": "platinum"
+  },
+  "jade_mountain_bear": {
+   "name": "Jade Mountain Bear",
+   "kind": "watch",
+   "speed": 14,
+   "photo": true,
+   "blurb": "Big, black and slow. It looks at you as if you were the one visiting.",
+   "island": "platinum"
+  },
+  "island_macaque": {
+   "name": "Island Macaque",
+   "kind": "watch",
+   "speed": 14,
+   "photo": true,
+   "blurb": "A grey-brown macaque with a clever face. It steals nothing but attention.",
+   "island": "platinum"
+  },
+  "platinum_blue_magpie": {
+   "name": "Platinum Blue Magpie",
+   "kind": "watch",
+   "speed": 14,
+   "photo": true,
+   "blurb": "A long-tailed blue bird that looks like it knows it is beautiful.",
+   "island": "platinum"
+  },
+  "emerald_pangolin": {
+   "name": "Emerald Pangolin",
+   "kind": "watch",
+   "speed": 14,
+   "photo": true,
+   "blurb": "A shy, scaled creature that rolls into a ball at the first camera click, then peeks out.",
+   "island": "platinum"
   }
  },
  "tendCooldownDays": 1,
@@ -661,5 +814,12 @@
   "item": "hunters_horn",
   "xp": 400,
   "text": "Master Hunter! You have found every rare animal. The Hunter's horn is yours."
+ },
+ "photo": {
+  "text": "Click! {name} is in your MarkBook Wildlife Collection.",
+  "again": "Another good picture of {name}.",
+  "gold": 15,
+  "range": 70,
+  "far": "Too far for a good picture. Step closer."
  }
 }
