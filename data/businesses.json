@@ -12504,6 +12504,38 @@
     }
    ],
    "proposed": true
+  },
+  "hd_jeweler": {
+   "keeper": "Ilsa Brightvein",
+   "greeting": "Cut stones, set stones, and a quiet street. I have the first two. The third is up to you.",
+   "buys": [
+    "cut_amethyst",
+    "cut_emerald",
+    "cut_sapphire",
+    "cut_ruby",
+    "cut_diamond",
+    "pearl",
+    "black_pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_cut_amethyst",
+     "name": "Cut amethyst",
+     "price": 95,
+     "give": {
+      "cut_amethyst": 1
+     }
+    },
+    {
+     "id": "buy_cut_emerald",
+     "name": "Cut emerald",
+     "price": 170,
+     "give": {
+      "cut_emerald": 1
+     }
+    }
+   ],
+   "proposed": true
   }
  },
  "investments": [

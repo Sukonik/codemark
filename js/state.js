@@ -76,6 +76,8 @@ function defaults() {
     quests: {},
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     slept: {},
+    jeweler: { n: 0, given: [], text: '' },   // v0.42.6: Ilsa Brightvein's gifts
+    stageAt: {},   // v0.42.6: the day a repeating stage (stage.every) last ran
     manors: {},   // v0.39.4: per estate, the retired owner's tea days (S.manors[estate] = { tea: lastDay, teas: n, gifts: [3, 7] })
     favorite: null,   // v0.39.3.3: the one favorite spot of the 8 Digit Calculator Resin Watch: { x, y, label }   // v0.39.3.1: shop id -> the day you last slept there (the Transporter can take you back to any bed you have used)
     profile: { originCity: '', path: null, pathAt: null, askAfter: D.alignment?.askAfterSeconds ?? 300 },
@@ -1312,6 +1314,7 @@ export function giveGear(id) {
   const g = gearDef(id); if (!g) return { ok: false };
   if (S.gearOwned.includes(id)) { const gold = 10; S.gold += gold; emit('gold'); return { ok: true, dup: true, gold, g }; }
   S.gearOwned.push(id);
+  if (!S.buffs[id] && g.buff) S.buffs[id] = { ...asBuff(g.buff) };   // v0.42.6: a unique piece keeps the enchantment it was made with
   if (!S.buffs[id]) S.buffs[id] = { kind: (D.buffs?.random || ['resist'])[Math.floor(Math.random() * (D.buffs?.random?.length || 1))] };
   const at = slotFor(g); if (!S.gear[at]) { S.gear[at] = id; recalcMaxHp(); }
   for (const sp of g.spells || []) { if (!S.magic.entries.includes(sp)) S.magic.entries.push(sp); if (learnSpell(sp) === 'ok') { S.magic.active ||= sp; logEvent(`The ${g.name} taught you ${spell(sp)?.name}`); } }
@@ -1526,6 +1529,7 @@ export function buyPlot(id) {
   const cost = deal(def.price, 'property') + offsiteFee(def); S.gold -= cost;
   S.land.plots[id] = { since: S.time.day, bp: null, stage: 0, done: false, damaged: !!def.damaged };
   if (def.prebuilt) { const bp = blueprint(def.prebuilt); S.land.plots[id] = { ...S.land.plots[id], bp: def.prebuilt, stage: bp.stages.length, done: true }; }   // v0.16.3: the Silver Mansion comes built
+  for (const f of def.onBuy || []) S.flags[f] = true;   // v0.42.6: a deed can set flags (the Deepstone Manor tells the jeweler and the king)
   logEvent(`Bought ${def.name} for ${cost} gold`);
   if (OR().plots?.includes(id) && !S.order.letter) S.order.pending = true;   // v0.20.0: the Order writes the next morning
   if (blueprint(def.prebuilt)?.castle) castleGift();
@@ -2449,7 +2453,7 @@ export function npcQuestAction(n) {
   const step = q.steps?.[st.step];
   return !!step && !step.wait;
 }
-export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => questMaterialCount(k) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && (st.party || []).every(isActive) && (!st.atQuest || (S.quests[st.atQuest[0]] && !S.quests[st.atQuest[0]].done && S.quests[st.atQuest[0]].step === st.atQuest[1])) && Object.entries(st.minBeast || {}).every(([k, v]) => bfStanding(k) >= v) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
+export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => questMaterialCount(k) >= v) && (!st.every || S.time.day - (S.stageAt?.[st.every.key] ?? -9999) >= st.every.days) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && (st.party || []).every(isActive) && (!st.atQuest || (S.quests[st.atQuest[0]] && !S.quests[st.atQuest[0]].done && S.quests[st.atQuest[0]].step === st.atQuest[1])) && Object.entries(st.minBeast || {}).every(([k, v]) => bfStanding(k) >= v) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
 export const totalKills = () => Object.values(S.stats.kills || {}).reduce((a, b) => a + b, 0);
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
 // v0.12.1: the Alder Archive reads your crest's history out of data/archive.json
@@ -2462,6 +2466,15 @@ export const stageLines = st => [...st.lines, ...(st.history ? crestStory() : []
 export const standing = () => S.kingdom?.standing || 0;
 export const standingTitle = () => S?.crowns?.claimed && S.crowns.title ? `${standingTitleBase()}, ${S.crowns.title}` : standingTitleBase();
 const standingTitleBase = () => dukeTitle() ? dukeTitle() : S.flags?.knighted ? 'Knight of the Oath' : (D.archive?.titles || []).find(([min]) => standing() >= min)?.[1] || 'Stranger to Aldermark';
+// v0.42.6: Ilsa Brightvein gifts a piece of jewelry with its own enchantment every few days (data: jeweler.json). When all are given she cuts you a gem purse instead.
+export function jewelerGift() {
+  const J = D.jeweler, rec = (S.jeweler ||= { n: 0, given: [], text: '' }); if (!J) return null;
+  const next = J.pieces.find(p => !rec.given.includes(p.gear));
+  if (!next) { const gold = J.afterAll?.gold || 150; S.gold += gold; emit('gold'); rec.n++; rec.text = `Ilsa gave you a purse of ${gold} gold`; logEvent(rec.text); return { gold }; }
+  rec.given.push(next.gear); rec.n++; const r = giveGear(next.gear), g = gearDef(next.gear);
+  rec.text = `${g?.name || next.gear}: ${next.text}`; logEvent(`Ilsa Brightvein gave you the ${g?.name}`); return { gear: next.gear, text: next.text };
+}
+export const jewelerToast = () => S.jeweler?.text || '';
 export function applyStage(st, n) {
   if (Object.entries(st.take || {}).some(([k,v])=>questMaterialCount(k)<v)) return false;
   if (n && st.bond) { const m = rel(n.id); if (m) { m.bond[st.bond] = true; m.bond[st.bond + 'Day'] = S.time.day; } }
@@ -2475,6 +2488,8 @@ export function applyStage(st, n) {
   if (st.spell) { if (!S.magic.entries.includes(st.spell)) S.magic.entries.push(st.spell); if (learnSpell(st.spell) === 'ok') { S.magic.active ||= st.spell; logEvent(`Learned ${spell(st.spell)?.name}`); } }   // v0.23: a teacher can teach a spell
   if (st.standing) { S.kingdom ||= { standing: 0 }; S.kingdom.standing = Math.min(100, S.kingdom.standing + st.standing); }
   if (st.log) logEvent(fillName(st.log));
+  if (st.every) (S.stageAt ||= {})[st.every.key] = S.time.day;
+  if (st.jeweler) jewelerGift();
   if (st.crowns) claimCrowns();
   questWaitCheck(); checkDeeds(); autosave(); return true;
 }

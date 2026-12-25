@@ -1333,6 +1333,30 @@
    "showBuilt": true,
    "vacantLine": "Bellgate Townhouse. Shutters closed and dust on the step. A montenegrin stone townhouse with a terracotta roof and a tiny bell tower. The deed is held by the family, and the family gives it to those they trust.",
    "blurb": "A vacant family home, a Montenegrin stone townhouse with a terracotta roof and a tiny bell tower."
+  },
+  {
+   "id": "hd_deepstone_manor",
+   "name": "Deepstone Castle Fort",
+   "place": "hammerdeep",
+   "rect": [
+    174,
+    611,
+    12,
+    6
+   ],
+   "size": "estate",
+   "price": 3200,
+   "seller": "Ilsa Brightvein",
+   "prebuilt": "deepstone_manor",
+   "showBuilt": true,
+   "onBuy": [
+    "hdManorBought"
+   ],
+   "requires": {
+    "flag": "hammerdeepOpen",
+    "hint": "Deepstone must be open to you first."
+   },
+   "blurb": "A large dwarven castle fort of whitewashed stone, across the street from Brightvein Jewelers. Ilsa Brightvein holds the lease and wants it lived in. It pays rent, and the king will be pleased."
   }
  ],
  "blueprints": [
@@ -2795,6 +2819,29 @@
    "stages": [
     {
      "name": "Moved in",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "deepstone_manor",
+   "name": "Deepstone Castle Fort",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#5a5a62",
+   "look": "c_albania",
+   "places": [
+    "hammerdeep"
+   ],
+   "income": 70,
+   "blurb": "A large dwarven castle fort in the Albanian stone-tower style, whitewashed above a heavy cut-stone base, with narrow windows and a copper door. Rest and sleep here, and shelter people you rescue. Ilsa Brightvein's jewelry trade across the street pays you rent every morning.",
+   "stages": [
+    {
+     "name": "Finished house",
      "needs": {},
      "xp": 0,
      "minutes": 0

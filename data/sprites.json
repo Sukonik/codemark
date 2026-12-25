@@ -28276,6 +28276,54 @@
      "trim": "#c02840"
     }
    }
+  },
+  "ilsa_brightvein": {
+   "version": 6,
+   "category": "npc",
+   "variant": "exp1_hammerdeep_ilsa_brightvein",
+   "name": "Ilsa Brightvein",
+   "seed": 26777,
+   "species": "human",
+   "gender": "female",
+   "body": "lean",
+   "hairstyle": "braid",
+   "headwear": "glasses",
+   "face": "soft",
+   "expression": "smile",
+   "outfit": "apron",
+   "prop": "none",
+   "asymmetry": "none",
+   "pose": "graceful",
+   "flow": "ribbon",
+   "primary": "#9a6ac0",
+   "accent": "#f0d060",
+   "shade": "#3a2a52",
+   "skin": "#e8c8b0",
+   "hair": "#6a3a22",
+   "iris": "#5a3a6a",
+   "border": true,
+   "preset": {
+    "preset_name": "game_gilda_deepstone",
+    "canvas_size": "48x48",
+    "perspective": "Top-Down 3/4",
+    "head_to_body_ratio": "1:4",
+    "outline_style": "Selective Colored (Sel-Out)",
+    "palette_max_colors": 20,
+    "shading_technique": "Soft Hue-Shifted",
+    "primary_silhouette_hook": "braid hair, circlet, apron with ribbon",
+    "animation_frames": {
+     "idle": 4,
+     "walk": 6,
+     "action": 5
+    },
+    "release_scope": "expansion",
+    "evolves_from": null,
+    "has_inferred_details": true
+   },
+   "age": 70,
+   "age_group": "Working adult",
+   "age_inferred": true,
+   "kingdom": "Yuhold (Hammerdeep)"
   }
  },
  "mobs": {

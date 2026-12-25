@@ -8626,6 +8626,26 @@
     "The Deepstone Rest. Stone beds, wool blankets and a hearth that has not gone out in three hundred years.",
     "Travelers from Yuhold say the quiet down here is the best part. The dwarves say the soup is."
    ]
+  },
+  {
+   "id": "hd_jeweler",
+   "name": "Brightvein Jewelers",
+   "kind": "shop",
+   "look": "velvet",
+   "x": 177,
+   "y": 602,
+   "w": 5,
+   "h": 4,
+   "roof": "#9a6ac0",
+   "door": [
+    179,
+    606
+   ],
+   "keeper": "Ilsa Brightvein",
+   "lines": [
+    "A small shop with a very big window, and a lot of light for a town that has never seen the sun.",
+    "Ilsa Brightvein sets stones for the king's table and for anyone she likes. She likes people who buy the fort across the street."
+   ]
   }
  ],
  "pois": [
