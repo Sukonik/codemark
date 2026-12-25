@@ -22729,6 +22729,70 @@
    ],
    "max": 2,
    "region": "wisdom_isle"
+  },
+  {
+   "zone": "rare_wardwood",
+   "animal": "white_stag",
+   "rect": [
+    124,
+    207,
+    149,
+    221
+   ],
+   "max": 1,
+   "rare": 0.4
+  },
+  {
+   "zone": "rare_snagwood",
+   "animal": "moon_stag",
+   "rect": [
+    8,
+    50,
+    34,
+    72
+   ],
+   "max": 1,
+   "rare": 0.4,
+   "hours": [
+    20,
+    5
+   ]
+  },
+  {
+   "zone": "rare_downs",
+   "animal": "golden_hare",
+   "rect": [
+    158,
+    182,
+    190,
+    274
+   ],
+   "max": 1,
+   "rare": 0.35
+  },
+  {
+   "zone": "rare_fells",
+   "animal": "silver_fox",
+   "rect": [
+    10,
+    182,
+    54,
+    274
+   ],
+   "max": 1,
+   "rare": 0.35
+  },
+  {
+   "zone": "rare_steppe",
+   "animal": "ermine",
+   "rect": [
+    10,
+    292,
+    54,
+    336
+   ],
+   "max": 1,
+   "rare": 0.35
   }
  ],
  "spawns": [

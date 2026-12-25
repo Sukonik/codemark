@@ -77,6 +77,7 @@ function defaults() {
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     slept: {},
     springs: { found: {}, dips: {}, drank: {}, buff: null, soaks: 0, soakDay: 0, soaked: {}, inHot: false, tooWarm: false },   // v0.43.1: the Spring Log
+    hunt: { tracked: {}, slain: {} },   // v0.44.4: rare game tracks found and when each was last slain
     campStore: { furn: [], chest: {} },   // v0.44.2: camp furniture and the camp chest (they stay with you when you pack up)
     camp: null,   // v0.44: the campsite { x, y, cabin: null | 'wood' | 'stone', day }
     pelts: [],   // v0.43: gifts of fur waiting for a follower who finds something on the road
@@ -2577,6 +2578,15 @@ export function huntDamage(clean) {   // one hunting hit: your weapon's damage, 
   if (huntingOn()) { d *= 1 + huntPerk('dmgMult'); if (clean) d *= huntPerk('cleanMult', 'max', 1); }
   return { dmg: Math.max(1, Math.round(d)), crit: !!hit.crit };
 }
+export const rareIds = () => Object.entries(D.animals?.animals || {}).filter(([, a]) => a.rare).map(([id]) => id);
+export const trackRange = () => (huntingOn() ? huntPerk('trackRange', 'max', D.animals?.tracks?.range || 40) : 0);
+export function huntJournal() {   // every wild animal: what you have hunted, and where the rare ones are once you have found their tracks
+  return Object.entries(D.animals?.animals || {}).filter(([, a]) => a.kind === 'wild').map(([id, a]) => {
+    const kills = S.stats.kills[id] || 0, found = kills > 0 || !!S.hunt?.tracked?.[id];
+    return { id, name: a.name, kills, rare: !!a.rare, hint: a.rare ? (found ? a.hint : 'Not found yet. Keep hunting; rare game leaves tracks.') : '', found };
+  }).sort((x, y) => (y.rare - x.rare) || x.name.localeCompare(y.name));
+}
+export function noteTracks(kind) { const h = (S.hunt ||= { tracked: {}, slain: {} }); if (h.tracked[kind] === S.time.day) return false; h.tracked[kind] = S.time.day; return true; }
 export function huntPerkLine() {
   const n = huntPerkNext(), got = huntPerks();
   return (got.length ? 'Perks: ' + got.map(p => p.name).join(', ') + '. ' : 'No perks yet. ') + (n ? `Next at level ${n.level}: ${n.name}, ${n.text.toLowerCase()}` : 'Every perk earned.');
@@ -2591,9 +2601,10 @@ export function huntDrops(species, clean = false) {
       give(dr.item, n); out.push({ item: dr.item, n });
     }
   }
-  S.stats.kills[species] = (S.stats.kills[species] || 0) + 1;
-  if (on) { const x = HN().xp || {}, before = skillLevel('hunting'); addXp('hunting', Math.round((x.base || 5) + (a?.hp || 1) * (x.perHp || 1.5) + (clean ? x.cleanBonus || 0 : 0))); if (skillLevel('hunting') > before) { const pk = HN().perks.find(p => p.level === skillLevel('hunting')); logEvent(`Hunting level ${skillLevel('hunting')}${pk ? ': ' + pk.name : ''}`); emit('huntlevel', pk); } }
+  const firstKill = !(S.stats.kills[species] > 0); S.stats.kills[species] = (S.stats.kills[species] || 0) + 1; if (a?.rare) { (S.hunt ||= { tracked: {}, slain: {} }).slain[species] = S.time.day; out.rare = true; out.first = firstKill; }
+  if (on) { const x = HN().xp || {}, before = skillLevel('hunting'); addXp('hunting', Math.round(((x.base || 5) + (a?.hp || 1) * (x.perHp || 1.5) + (clean ? x.cleanBonus || 0 : 0)) * (a?.xpMult || 1))); if (skillLevel('hunting') > before) { const pk = HN().perks.find(p => p.level === skillLevel('hunting')); logEvent(`Hunting level ${skillLevel('hunting')}${pk ? ': ' + pk.name : ''}`); emit('huntlevel', pk); } }
   else addXp('melee', 2);
+  if (a?.rare && !S.flags.huntMaster && rareIds().every(id => S.stats.kills[id] > 0)) { const M = D.animals.master; S.flags.huntMaster = true; S.gold += M.gold; give(M.item, 1); addXp('hunting', M.xp); logEvent('Became a Master Hunter'); out.master = M.text; emit('gold'); }
   if (out.length) logEvent(`Hunted a ${a.name.toLowerCase()}`);
   emit('inv'); checkDeeds(); autosave(); return out;
 }

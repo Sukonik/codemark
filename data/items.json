@@ -3868,6 +3868,56 @@
    "icon": "mug",
    "cat": "food",
    "blurb": "Apples baked in the embers with a spoon of honey. DRAFT."
+  },
+  {
+   "id": "white_antler",
+   "name": "White antler",
+   "value": 160,
+   "color": "#f4f1ea",
+   "cat": "trophy",
+   "blurb": "The antler of the White Stag. Pale as milk. A trophy hunters talk about. DRAFT."
+  },
+  {
+   "id": "moon_antler",
+   "name": "Moon antler",
+   "value": 190,
+   "color": "#9fb8e8",
+   "cat": "trophy",
+   "blurb": "A silvery antler from the Moon Stag that only walks at night. DRAFT."
+  },
+  {
+   "id": "golden_pelt",
+   "name": "Golden pelt",
+   "value": 150,
+   "color": "#e8b830",
+   "cat": "trophy",
+   "blurb": "The pelt of the Golden Hare. It shines like straw in the sun. DRAFT."
+  },
+  {
+   "id": "silver_pelt",
+   "name": "Silver pelt",
+   "value": 130,
+   "color": "#a9b0b8",
+   "cat": "trophy",
+   "blurb": "The pelt of a Silver Fox. Furriers pay well for it. DRAFT."
+  },
+  {
+   "id": "ermine_pelt",
+   "name": "Ermine pelt",
+   "value": 120,
+   "color": "#f2efe8",
+   "cat": "trophy",
+   "blurb": "A soft white ermine pelt, the kind that trims a noble's cloak. DRAFT."
+  },
+  {
+   "id": "hunters_horn",
+   "name": "Hunter's horn",
+   "value": 0,
+   "color": "#c9a46a",
+   "quest": true,
+   "icon": "gem",
+   "cat": "trophy",
+   "blurb": "The Master Hunter's horn. You found every one of the rare game. DRAFT."
   }
  ],
  "fishing": {

@@ -1576,6 +1576,11 @@ document.addEventListener('keydown', e => {
   refreshHint(); renderSheet();
 }, true);
 
+// v0.44.4: the Hunting Journal. Every wild animal you have hunted, and the rare game with where to look once you find tracks.
+function huntJournalHtml() {
+  const rows = G.huntJournal(), master = G.S.flags.huntMaster;
+  return `<h3 class="section">Hunting Journal${master ? ' · Master Hunter' : ''}</h3><ul class="list">` + rows.map(r => `<li class="row${r.kills || !r.rare ? '' : ' planned'}"><span class="lvl">${r.kills}</span><span class="grow"><b>${esc(r.rare && !r.found ? '???' : r.name)}</b>${r.rare ? ' <span class="r-badge">Rare</span>' : ''}<small>${r.rare ? esc(r.hint) : (r.kills ? 'Hunted ' + r.kills : 'Not hunted yet')}</small></span></li>`).join('') + '</ul>';
+}
 function renderSkills() {
   const by = {};
   G.D.skills.skills.filter(s => !s.needsFlag || G.S.flags[s.needsFlag]).filter(s => s.id !== 'hunting' || G.huntingOn()).forEach(s => (by[s.category] ||= []).push(s));
@@ -1585,7 +1590,7 @@ function renderSkills() {
     const pct = l >= mx ? 100 : Math.round(100 * (xp - a) / (b - a));
     return `<li class="row"><span class="lvl">${l}</span><span class="grow"><b>${s.name}</b><small>${s.blurb} · ${xp} xp${s.id === 'swimming' ? ` · swim speed ${G.swimSpeed()}x` : ''}${s.id === 'hunting' ? `<br>${esc(G.huntPerkLine())}` : ''}</small>
       <div class="meter"><i style="width:${pct}%;background:${s.color}"></i></div></span></li>`;
-  }).join('') + '</ul>').join('') + `<p style="margin-top:14px">No classes. Every skill grows by doing it.</p>`;
+  }).join('') + '</ul>').join('') + (G.huntingOn() ? huntJournalHtml() : '') + `<p style="margin-top:14px">No classes. Every skill grows by doing it.</p>`;
 }
 function weaponLine(w) {
   const bits = [`${w.damage} damage`, `${(w.cooldown / 1000).toFixed(2).replace(/0$/, '')}s swing`];

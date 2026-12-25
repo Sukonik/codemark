@@ -18,7 +18,8 @@
   "miss": "Missed",
   "far": "Too far. Get closer.",
   "none": "Nothing to hunt nearby.",
-  "tip": "Use the Hunt button (H) to hunt. Act no longer hunts when Camping and Hunting is on."
+  "tip": "Use the Hunt button (H) to hunt. Act no longer hunts when Camping and Hunting is on.",
+  "rare": "Rare game!"
  },
  "perks": [
   {
@@ -48,6 +49,13 @@
    "name": "Field Dressing",
    "text": "Half of your kills give one extra meat.",
    "meatChance": 0.5
+  },
+  {
+   "level": 9,
+   "id": "tracker",
+   "name": "Tracker",
+   "text": "You find rare game's tracks from 70 tiles away.",
+   "trackRange": 70
   },
   {
    "level": 11,
