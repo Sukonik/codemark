@@ -1,0 +1,139 @@
+{
+ "note": "v0.42 Swimming (DRAFT). speeds: the swim speed multiplier from each skill level up. xp: about one XP for every `tilesPerXp` tiles swum. Sea, rivers, lagoons and springs all work the same way.",
+ "speeds": [
+  {
+   "level": 1,
+   "mult": 1.0
+  },
+  {
+   "level": 5,
+   "mult": 1.2
+  },
+  {
+   "level": 9,
+   "mult": 1.4
+  },
+  {
+   "level": 13,
+   "mult": 1.6
+  },
+  {
+   "level": 17,
+   "mult": 1.8
+  },
+  {
+   "level": 20,
+   "mult": 2.0
+  },
+  {
+   "level": 26,
+   "mult": 2.2
+  },
+  {
+   "level": 32,
+   "mult": 2.4
+  }
+ ],
+ "tilesPerXp": 12,
+ "openSeaBonus": 1.5,
+ "firstTimeXp": 0,
+ "chat": {
+  "everyMs": [
+   24000,
+   42000
+  ],
+  "lumen": [
+   "Good news: I am waterproof. Bad news: I have never tested it.",
+   "If I sink, please remember me as a very bright lamp and a very poor swimmer.",
+   "Splash fact: the sea is just very large soup with fewer carrots.",
+   "I tried to float, but I am a ball of light. I just hover. It is cheating, honestly.",
+   "Wet light is the best light. That is a joke. I am so sorry.",
+   "Every fish here is judging my glow. It is a lot of pressure.",
+   "Please do not splash the lamp. Splash the people. I mean, ahead. Ahead is fine.",
+   "They say the water is fine. I asked the fish. The fish said blub.",
+   "I would make a pun about waves, but I do not want to make a big splash.",
+   "Do not tell the fish I am bright. They will all want to stay for dinner.",
+   "My cousin the candle would not last a minute in here. I feel very superior and slightly damp.",
+   "I am keeping an eye on the deep end. Mostly because I am afraid of it."
+  ],
+  "start": [
+   "Lumen: Splash! I am bobbing, not sinking. It is a lifestyle.",
+   "Lumen: Careful, the water is about as deep as my feelings. Which is very. Hm."
+  ],
+  "any": [
+   "This is the life. Water, sun, no paperwork.",
+   "I swim better than I walk. Do not tell my boots.",
+   "I forgot how nice it is to be weightless. Let's not tell the blacksmith.",
+   "Is that a fish or a rumor? Either way, it is looking at me.",
+   "Race you to the next ripple. I will not tell you where it is.",
+   "I am practicing my backstroke. Please look impressed.",
+   "The water is perfect. Do not ask how I know."
+  ],
+  "byId": {
+   "onette_ursula": [
+    "A knight does not paddle, she advances through water. Gracefully. With her armor off. Please do not ask.",
+    "I wish to state for the record that I am not floating. I am deliberately horizontal.",
+    "Charge! Oh. In water it is mostly a gentle glide. How disappointing."
+   ],
+   "nila_dawnflare": [
+    "Elves swim like arrows. Obviously. Watch my form.",
+    "My bow is dry. My pride is a little damp. I will live.",
+    "I have swum with dolphins. They were better at it, but I looked better."
+   ],
+   "mina_pearl": [
+    "The Quiet Lantern is very peaceful on the water. I am saying a small prayer for the fish.",
+    "I am so sorry, little crab. I did not mean to step on you."
+   ],
+   "cora_field": [
+    "Back home we only swim in the cow pond. This is much bigger. And much cleaner.",
+    "Do you think the fish like cream? Asking for a friend."
+   ],
+   "wyn_hex": [
+    "My hat floats. That is the entire spell.",
+    "If I turn into a frog, nobody is to say a word. Nobody.",
+    "Water: the original potion."
+   ],
+   "gwyn_ledger": [
+    "I have a waterproof ledger. It is a rock. It has been updated.",
+    "I am logging this swim as work. It is research. For the files."
+   ],
+   "dorra_stoneblow": [
+    "Dwarves sink. It is in the contract. I am doing it on purpose, you see.",
+    "The stone beneath says hello. It is very far down.",
+    "I float, but only out of spite."
+   ],
+   "tor_kheth": [
+    "The water is warm. I am so happy I could eat cheese. Oh, I always could.",
+    "Lizard-folk are born swimmers. My tail is a rudder. A very fashionable rudder."
+   ],
+   "elin_dawnflare": [
+    "A princess may swim. A princess may also splash a guard. Do not tell the guards.",
+    "Nila! You are doing it wrong! No, you are doing it very well. I am annoyed."
+   ],
+   "bryn": [
+    "I can fly, and I can swim. I just prefer to be dry and dramatic.",
+    "Wet wings are heavy. I am pretending this is fine."
+   ],
+   "mel_lionheart": [
+    "A guild captain leads from the front, even into the sea. Especially into the sea.",
+    "If anyone splashes the stew, I am coming for them."
+   ],
+   "eliza_lionheart": [
+    "The water is lovely. Let me know if anyone needs a towel. I have several."
+   ],
+   "purslane": [
+    "Water and light, it is a good mix. Ethina hates it. That makes me love it more."
+   ],
+   "bali_rose": [
+    "Water! I knew it. A swimmer's heart never lies.",
+    "A sword is a good friend on land. In the water I prefer to be unarmed and unbothered.",
+    "Race you to the buoy. Do not look back. I will win."
+   ],
+   "becky_soma": [
+    "Swimming is just punching the water in a very polite order.",
+    "I would like it noted that I am winning. Quietly.",
+    "If a fish gets in my way, we will have words."
+   ]
+  }
+ }
+}

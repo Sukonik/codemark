@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.42.5",
+   "name": "Adapted Mobs",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Adapted and mutated mobs are readable again, the way they first were: a colour filter on the mob itself, one colour per element, mutation or unique. All the floating adaptation text is gone (no labels, no weak, dodged, shield or calls kin popups), and the per-frame identity loop is removed so it is lighter than before. Far-off adapted mobs now cost nothing. The rules are unchanged. This release also records the Kingdom 9, two islands and Kingdom 10 plan.",
+   "highlights": [
+    "Adapted mobs wear a colour filter again, one colour per element, mutation or unique",
+    "No floating adaptation text of any kind",
+    "Lighter: no per-frame identity loop, adapted mobs beyond 900 pixels are skipped",
+    "Rules, loot, Bestiary and the Adaptations tab are unchanged",
+    "Plan doc for Kingdom 9 (Platinum Society, Ninja Village, Tsu, Kunai Guild), the two islands and Kingdom 10 Markmel"
+   ],
+   "screenshots": [
+    "tinted-mobs.png",
+    "phone-tinted-mobs.png"
+   ]
+  },
+  {
    "version": "v0.42.4",
    "name": "The Abyssal Dungeon",
    "date": "2026-12-25",

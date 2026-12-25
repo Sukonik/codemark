@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Adapted Mobs (v0.42.5)
+
+Adapted Mobs.
+
 ## The Abyssal Dungeon (v0.42.4)
 
 The Abyssal Dungeon.
