@@ -950,6 +950,12 @@ export function seaZoneAt(tx, ty) {   // v0.28.4: data/seazones.json, first matc
   const z = (D.seazones?.zones || []).find(q => tx >= q.rect[0] && tx <= q.rect[2] && ty >= q.rect[1] && ty <= q.rect[3]);
   return z ? { ...z, levelName: D.seazones.levels[z.level] || '' } : null;
 }
+// v0.45.1 sailing hazards (data/seazones.json `hazards`): a current pushes you, fog slows you at night, squalls and scrapes hit now and then. Never lethal.
+export const seaHazardsAt = (tx, ty) => seaZoneAt(tx, ty)?.hazards || [];
+export const hazardLive = (h, hour) => !h.hours || inHours(hour, h.hours);
+export const seaHazardNames = z => [...new Set((z?.hazards || []).map(h => ({ current: 'Current', fog: 'Fog', squall: 'Squalls', scrape: 'Shoals' })[h.kind]).filter(Boolean))].join(' · ');
+export function seaHazardDamage(base, reduce = 0, resist = 0) { return Math.max(1, Math.round(base * (1 - Math.min(0.9, reduce)) * (1 - Math.min(0.8, resist / 100)))); }
+export const seaHazardGap = h => ((h.every?.[0] || 60) + Math.random() * ((h.every?.[1] || 90) - (h.every?.[0] || 60))) * 1000;
 export function seaVisit(id) { if (S.seaLog.includes(id)) return false; S.seaLog.push(id); const z = D.seazones.zones.find(q => q.id === id); logEvent(`Sailed into ${z?.name || id}`); return true; }
 export const spellSlots = () => S.magic.slots.map(id => (id && S.magic.known.includes(id) ? spell(id) : null));
 export function discover(id) {

@@ -213,7 +213,7 @@ export function setSeaChip(z, note = '') {   // v0.28.4: where you are on the wa
   const el = $('hudSea'); if (!el) return;
   if (!z) { el.hidden = true; return; }
   el.hidden = false; el.dataset.level = z.level; $('seaName').textContent = z.name;
-  $('seaLevel').textContent = `${'●'.repeat(z.level)}${'○'.repeat(3 - z.level)} ${z.levelName}${note ? ' · ' + note : ''}`;
+  const hz = G.seaHazardNames(z); $('seaLevel').textContent = `${'●'.repeat(z.level)}${'○'.repeat(3 - z.level)} ${z.levelName}${hz ? ' · ' + hz : ''}${note ? ' · ' + note : ''}`;   // v0.45.1: hazards in the chip
 }
 export function refreshHud() {
   const S = G.S; if (!S) return;

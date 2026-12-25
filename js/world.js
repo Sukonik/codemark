@@ -621,7 +621,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.moving) setCompassHeading(Math.atan2(vx, -vy) * 180 / Math.PI);   // v0.25.3.5: the compass ribbon follows the way you walk
     tickCompassRibbon(time);
     if (this.moving) {
-      const spd = SPEED * (this.flying ? 1.6 : 1) * (this.swimming ? G.swimSpeed() : 1) * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) * (1 + G.partyPerk('sailPct') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1) * (G.underwater() ? 1 + 0.06 * G.diveUpgrades() : 1);
+      const spd = SPEED * (this.flying ? 1.6 : 1) * (this.swimming ? G.swimSpeed() : 1) * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) * (1 + G.partyPerk('sailPct') / 100) * (this.hazSlow || 1) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1) * (G.underwater() ? 1 + 0.06 * G.diveUpgrades() : 1);
       if (this.time.now >= this.webUntil && this.time.now >= this.stunUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
       this.aimX = vx; this.aimY = vy;   // the way you last flew or walked: where Borook's fire goes
@@ -1876,8 +1876,30 @@ export class WorldScene extends Phaser.Scene {
     }
   }
   // Poison, spore air and camps, once a second.
+  // v0.45.1: sailing hazards from the sea zone you are in. Runs once a second while sailing. Never takes you below 1 health.
+  seaHazards() {
+    const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T), z = G.seaZoneAt(tx, ty), hs = z?.hazards || [], now = this.time.now, hour = G.hourNow(); let slow = 1, fog = false;
+    this.hzNext ||= {};
+    for (const h of hs) {
+      if (!G.hazardLive(h, hour)) continue;
+      if (h.kind === 'current') { const nx = S.pos.x + h.dx * h.px, ny = S.pos.y + h.dy * h.px, ix = Math.floor(nx / T), iy = Math.floor(ny / T); if (this.water[(iy + this.oy) * this.cols + ix] && this.freeWater(nx, ny)) { S.pos.x = nx; S.pos.y = ny; } if (!S.tips['hz_' + z.id + 'c']) { S.tips['hz_' + z.id + 'c'] = 1; lumen(h.text, 7000); } }
+      else if (h.kind === 'fog') { slow *= h.slow; fog = true; if (!S.tips['hz_' + z.id + 'f']) { S.tips['hz_' + z.id + 'f'] = 1; lumen(h.text, 7000); } }
+      else if (h.kind === 'squall' || h.kind === 'scrape') {
+        const key = z.id + h.kind; if (!this.hzNext[key]) { this.hzNext[key] = now + G.seaHazardGap(h); continue; }
+        if (now < this.hzNext[key]) continue; this.hzNext[key] = now + G.seaHazardGap(h);
+        const b = G.activeBoat(), dmg = G.seaHazardDamage(h.dmg, b.reduce || 0, G.gearStat('waterResist')); S.hp = Math.max(1, S.hp - dmg);
+        this.float(S.pos.x, S.pos.y - 40, '-' + dmg, '#ff9d8f'); this.cameras.main.shake(h.kind === 'squall' ? 320 : 140, h.kind === 'squall' ? 0.006 : 0.003); toast(h.text, 'bad'); refreshHud();
+        if (h.slow) this.hzSlowUntil = now + (h.slowMs || 6000), this.hzSlowMult = h.slow;
+      }
+    }
+    if (now < (this.hzSlowUntil || 0)) slow *= this.hzSlowMult || 1;
+    this.hazSlow = slow;
+    if (!this.fogRect) this.fogRect = this.add.rectangle(0, 0, 4000, 4000, 0xdfe8ee, 0).setOrigin(0).setScrollFactor(0).setDepth(8800);
+    this.tweens.add({ targets: this.fogRect, fillAlpha: fog ? 0.22 : 0, duration: 1200 });
+  }
   hazards() {
     const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T);
+    if (this.sailing) this.seaHazards(); else if (this.hazSlow !== 1) { this.hazSlow = 1; if (this.fogRect) this.tweens.add({ targets: this.fogRect, fillAlpha: 0, duration: 600 }); }
     if (!this.sailing && G.inReach(tx, ty)) {   // v0.24 the Barren Reach: by day the heat drains your water, and a dry canteen burns
       if (!S.tips.reachWarn) { S.tips.reachWarn = 1; lumen('The Barren Reach. The sun drains your water by day, and a dry canteen burns. A Waterskin holds more, and the great oasis refills it. Bottled spring water or a spring canteen in your bag keeps the heat from hurting you. Nights are cool.', 9000); }
       const r = G.reachTick(1);

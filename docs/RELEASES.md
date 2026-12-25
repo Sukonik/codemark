@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.45.1 Sea and Passage** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.45.1/) · [guide](release-guides.md#sea-and-passage-v0451)) 2026-12-25. v0.45.1: Sea and Passage.
+
 **v0.44.8 Save Polish** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.44.8/) · [guide](release-guides.md#save-polish-v0448)) 2026-12-25. v0.44.8: Save Polish.
 
 **v0.44.7 Chop and Swim** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.44.7/) · [guide](release-guides.md#chop-and-swim-v0447)) 2026-12-25. v0.44.7: Chop and Swim.
@@ -856,7 +858,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.44.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.45.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.45.1** Sea and Passage | 2026-12-25 | Sea and Passage: Jade Sea sailing hazards and the Heron Passage gate toward Kingdom 9 | [Play](https://sukonik.github.io/codemark/versions/v0.45.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.1/m/) | [source](https://github.com/Sukonik/codemark/commit/e0fabfc) |
 | **v0.44.8** Save Polish | 2026-12-25 | Save Polish: House card with stats, paged Log tab, save health notes, key cap fix | [Play](https://sukonik.github.io/codemark/versions/v0.44.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.8/m/) | [source](https://github.com/Sukonik/codemark/commit/0cfed47) |
 | **v0.44.7** Chop and Swim | 2026-12-25 | Chop and Swim: Chop button (T), Swim button, Act swim fix, key caps | [Play](https://sukonik.github.io/codemark/versions/v0.44.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.7/m/) | [source](https://github.com/Sukonik/codemark/commit/10c52d1) |
 | **v0.44.6** Fitting Room | 2026-12-25 | Fitting Room: Wardrobe mirror, filters, icon tabs and shop try-on previews | [Play](https://sukonik.github.io/codemark/versions/v0.44.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.6/m/) | [source](https://github.com/Sukonik/codemark/commit/e269e53) |
