@@ -7,7 +7,7 @@ G.setData(Object.fromEntries(fs.readdirSync(new URL('../data/', import.meta.url)
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const fresh = g => { G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] })); G.S.followers.cap = 6; if (g) G.S.look.gender = g; return G.S; };
 const D = G.D, W = D.wardrobe, swim = W.styles.filter(s => s.set === 'swim');
-assert.equal(swim.length, 26); assert.equal(swim.filter(s => s.gender === 'female').length, 13); assert.equal(swim.filter(s => s.gender === 'male').length, 11); assert.equal(swim.filter(s => s.gender === 'any').length, 2);
+assert.equal(swim.length, 29); assert.equal(swim.filter(s => s.gender === 'female').length, 14); assert.equal(swim.filter(s => s.gender === 'male').length, 12); assert.equal(swim.filter(s => s.gender === 'any').length, 3);
 assert.deepEqual(W.sets.map(s => s.id), ['everyday', 'casual', 'swim', 'night', 'formal']);
 const casual = W.styles.filter(s => s.set === 'casual'); assert.deepEqual(casual.map(s => s.id), ['casual_tee', 'casual_flannel', 'casual_sporty', 'casual_leather', 'casual_tank', 'casual_neon', 'casual_forge', 'casual_wilma_blue']); assert.ok(casual.every(s => s.gender === 'any'), 'casual looks fit everyone');
 const OUT = fs.readFileSync(new URL('../sprite-studio/versions/v9/engine.js', import.meta.url), 'utf8');

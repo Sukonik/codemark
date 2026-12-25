@@ -861,6 +861,30 @@
      "give": {
       "salt_lemonade": 1
      }
+    },
+    {
+     "id": "buy_wd_spa_robe",
+     "name": "Spa robe",
+     "price": 40,
+     "give": {
+      "wd_spa_robe": 1
+     }
+    },
+    {
+     "id": "buy_wd_towel_wrap",
+     "name": "Towel wrap",
+     "price": 30,
+     "give": {
+      "wd_towel_wrap": 1
+     }
+    },
+    {
+     "id": "buy_wd_towel_trunks",
+     "name": "Towel and trunks",
+     "price": 25,
+     "give": {
+      "wd_towel_trunks": 1
+     }
     }
    ],
    "rooms": [
@@ -2526,6 +2550,30 @@
      "give": {
       "green_tea": 1
      }
+    },
+    {
+     "id": "buy_wd_spa_robe",
+     "name": "Spa robe",
+     "price": 40,
+     "give": {
+      "wd_spa_robe": 1
+     }
+    },
+    {
+     "id": "buy_wd_towel_wrap",
+     "name": "Towel wrap",
+     "price": 30,
+     "give": {
+      "wd_towel_wrap": 1
+     }
+    },
+    {
+     "id": "buy_wd_towel_trunks",
+     "name": "Towel and trunks",
+     "price": 25,
+     "give": {
+      "wd_towel_trunks": 1
+     }
     }
    ],
    "rooms": [
@@ -3700,6 +3748,30 @@
      "price": 10,
      "give": {
       "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_wd_spa_robe",
+     "name": "Spa robe",
+     "price": 40,
+     "give": {
+      "wd_spa_robe": 1
+     }
+    },
+    {
+     "id": "buy_wd_towel_wrap",
+     "name": "Towel wrap",
+     "price": 30,
+     "give": {
+      "wd_towel_wrap": 1
+     }
+    },
+    {
+     "id": "buy_wd_towel_trunks",
+     "name": "Towel and trunks",
+     "price": 25,
+     "give": {
+      "wd_towel_trunks": 1
      }
     }
    ],
@@ -8273,7 +8345,32 @@
    "keeper": "The keeper",
    "greeting": "The water is hot and the towels are clean. Take your time.",
    "buys": [],
-   "sells": [],
+   "sells": [
+    {
+     "id": "buy_wd_spa_robe",
+     "name": "Spa robe",
+     "price": 40,
+     "give": {
+      "wd_spa_robe": 1
+     }
+    },
+    {
+     "id": "buy_wd_towel_wrap",
+     "name": "Towel wrap",
+     "price": 30,
+     "give": {
+      "wd_towel_wrap": 1
+     }
+    },
+    {
+     "id": "buy_wd_towel_trunks",
+     "name": "Towel and trunks",
+     "price": 25,
+     "give": {
+      "wd_towel_trunks": 1
+     }
+    }
+   ],
    "destination": "bath",
    "proposed": true,
    "rooms": [
@@ -8290,7 +8387,32 @@
    "keeper": "The spring keeper",
    "greeting": "The water is hot and the towels are clean. Take your time.",
    "buys": [],
-   "sells": [],
+   "sells": [
+    {
+     "id": "buy_wd_spa_robe",
+     "name": "Spa robe",
+     "price": 40,
+     "give": {
+      "wd_spa_robe": 1
+     }
+    },
+    {
+     "id": "buy_wd_towel_wrap",
+     "name": "Towel wrap",
+     "price": 30,
+     "give": {
+      "wd_towel_wrap": 1
+     }
+    },
+    {
+     "id": "buy_wd_towel_trunks",
+     "name": "Towel and trunks",
+     "price": 25,
+     "give": {
+      "wd_towel_trunks": 1
+     }
+    }
+   ],
    "destination": "bath",
    "proposed": true,
    "rooms": [

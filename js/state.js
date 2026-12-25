@@ -76,7 +76,7 @@ function defaults() {
     quests: {},
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     slept: {},
-    springs: { found: {}, dips: {}, drank: {}, buff: null },   // v0.43.1: the Spring Log
+    springs: { found: {}, dips: {}, drank: {}, buff: null, soaks: 0, soakDay: 0, soaked: {}, inHot: false, tooWarm: false },   // v0.43.1: the Spring Log
     pelts: [],   // v0.43: gifts of fur waiting for a follower who finds something on the road
     jeweler: { n: 0, given: [], text: '' },   // v0.42.6: Ilsa Brightvein's gifts
     stageAt: {},   // v0.42.6: the day a repeating stage (stage.every) last ran
@@ -4266,14 +4266,14 @@ export function setDifficulty(mode,locked=false){if(!S||locked||!['normal','hard
 
 // ---------- v0.42 Swimming: one skill, one speed table, the same for sea, rivers, lagoons and springs (data/swimming.json) ----------
 export const swimSteps = () => D.swimming?.speeds || [{ level: 1, mult: 1 }];
-export function swimSpeed() { const lv = skillLevel('swimming'); let m = 1; for (const s of swimSteps()) if (lv >= s.level) m = s.mult; return m * (1 + songBuff('swimSpeed') / 100); }   // v0.43: Morning Swimsong
+export function swimSpeed() { const lv = skillLevel('swimming'); let m = 1; for (const s of swimSteps()) if (lv >= s.level) m = s.mult; return m * (1 + songBuff('swimSpeed') / 100) * (S.springs?.tooWarm ? 0.7 : 1); }   // v0.43: Morning Swimsong
 export const swimNext = () => { const lv = skillLevel('swimming'); return swimSteps().find(s => s.level > lv) || null; };
 export const isSwimming = () => !!S?.swim?.on;
 export function setSwimming(on) { (S.swim ||= { on: false, tiles: 0, acc: 0 }).on = !!on; if (on) logEvent('Went for a swim'); emit('swim'); }
 // tiles swum since the last call: about one XP per `tilesPerXp`, more in open sea. Returns the new speed if a step was reached.
 export function noteSwim(tiles, open = false) {
   const w = (S.swim ||= { on: false, tiles: 0, acc: 0 }), per = D.swimming?.tilesPerXp || 12, before = swimSpeed();
-  w.tiles += tiles; w.acc += tiles * (open ? (D.swimming?.openSeaBonus || 1) : 1) * (1 + swimBonusPct() / 100);   // v0.42.1: swimwear
+  w.tiles += tiles; w.acc += tiles * (open ? (D.swimming?.openSeaBonus || 1) : 1) * (1 + swimBonusPct() / 100) * (S.springs?.inHot ? 0.5 : 1);   // v0.43.2: hot water is too warm to train hard   // v0.42.1: swimwear
   while (w.acc >= per) { w.acc -= per; addXp('swimming', 1); }
   const after = swimSpeed(); return after > before ? after : 0;
 }
@@ -4307,7 +4307,31 @@ export function drinkSpring(id) {
   give('spring_water', 1); logEvent(`Drank from ${s.name}`); springFlags(); emit('gold'); emit('quest'); autosave();
   return { ok: true, msg: `${s.drink || 'Cool and clean.'}${e.buff ? ' ' + (e.buff.text || '') : ''}`, spring: s };
 }
-export const springBuffLeft = () => { const b = S.springs?.buff; return b && nowMin() < b.until ? { ...b, minutes: b.until - nowMin(), name: springDef(b.spring)?.name } : null; };
+export const springBuffLeft = () => { const b = S.springs?.buff; return b && nowMin() < b.until ? { ...b, minutes: b.until - nowMin(), name: b.label || springDef(b.spring)?.name } : null; };
+// ---------- v0.43.2 Hot springs and bathhouses: soaking, steam, and indoor pools (data/springs.json baths) ----------
+export const bathList = () => D.springs?.baths || [];
+export const bathFor = buildingId => bathList().find(b => b.building === buildingId) || null;
+export const bathAtTile = (tx, ty) => bathList().find(b => tx >= b.origin[0] && ty >= b.origin[1] && tx < b.origin[0] + b.size[0] && ty < b.origin[1] + b.size[1]) || null;
+export const poolAtTile = (tx, ty) => { const b = bathAtTile(tx, ty); return b && tx >= b.pool[0] && tx <= b.pool[2] && ty >= b.pool[1] && ty <= b.pool[3] ? b : null; };
+export const waterBodyAt = (tx, ty) => springAtTile(tx, ty) || poolAtTile(tx, ty);
+export const isHotWater = body => !!body && (body.hot === true || body.kind === 'hot');
+const setSpringBuff = (kind, pct, minutes, label, spring) => { const L = S.springs, cur = L.buff; if (cur && nowMin() < cur.until && (cur.pct ?? 0) > pct && cur.until - nowMin() > minutes) return; L.buff = { kind, pct, until: nowMin() + minutes, spring, label }; };
+export function noteSoak(body) {   // thirty quiet seconds in hot water: Soaked
+  const L = (S.springs ||= { found: {}, dips: {}, drank: {}, buff: null }); const cfg = D.springs?.soak || {};
+  L.soaks = (L.soaks || 0) + 1; (L.soaked ||= {})[body.id] = S.time.day; setSpringBuff('regen', cfg.pct || 60, cfg.minutes || 60, 'Soaked', body.id);
+  S.mana = Math.min(D.magic?.mana?.max ?? 100, (S.mana || 0) + (cfg.mana || 20)); let bonded = 0;
+  if (L.soakDay !== S.time.day) { L.soakDay = S.time.day; for (const id of partyIds()) { const m = S.markbook?.met?.[id]; if (m) { m.affection = Math.min(100, (m.affection || 0) + (cfg.bond || 2)); bonded++; } } }   // once a day, everyone who soaks with you warms to you
+  S.flags.firstSoak = true; logEvent(`Soaked in ${body.name}`); emit('quest'); emit('gold'); autosave(); return { bonded, cfg };
+}
+export function noteWaterExit(kind) {   // leaving a spring after a proper dip: Steamed (hot) or Crisp (cool)
+  const cfg = D.springs?.exit?.[kind]; if (!cfg || !S.springs) return null; setSpringBuff(cfg.kind, cfg.pct, cfg.minutes, cfg.label, null); emit('gold'); return cfg;
+}
+export const fireProof = () => gearStat('fireResist') > 0;
+export function bathDress(mode) {   // everyone in the party changes for the baths: spa robes, their own swimwear, or back to everyday clothes
+  let n = 0; for (const id of ['you', ...partyIds()]) { if (id !== 'you' && !followerWardrobeAvailable(id)) continue;
+    if (mode === 'robes') { if (setOutfit(id, 'swim', 'spa_robe')) n++; } else if (mode === 'swim') { if (setWornSet(id, 'swim')) n++; } else if (setWornSet(id, 'everyday')) n++; } return n;
+}
+
 
 // ---------- v0.42.1 Wardrobe: outfit sets for you and your followers (data/wardrobe.json). Swimwear can be worn anywhere; its XP bonus counts only while the wearer swims ----------
 export const WD = () => D.wardrobe || { sets: [], styles: [], colors: [], bonus: {} };

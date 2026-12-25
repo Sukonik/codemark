@@ -59,7 +59,7 @@ export class WorldScene extends Phaser.Scene {
     D.npcs.npcs.forEach(n => n.goblin ? makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }) : makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
     makeDragonArt(this);   // v0.40.9.5: Borook's picture replaces the person picture the loop above made for him
     G.weaponsOfTier('ok', false, true).forEach(w => makeWeapon(this, w));
-    makeCamp(this, W.tents || []); this.makeSprings();
+    makeCamp(this, W.tents || []);
     W.buildings.forEach(b => b.kind === 'base' ? makeBase(this, b, G.baseKind(b.base)) : makeBuilding(this, b));
 
     // terrain
@@ -159,6 +159,7 @@ export class WorldScene extends Phaser.Scene {
       for (let j = po.y; j < po.y + po.h; j++) for (let i = po.x; i < po.x + po.w; i++) this.water[(j + this.oy) * this.cols + i] = 0;
       this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
     }
+    this.makeSprings();   // v0.43.1/2: after the water map exists
     this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
     this.deepSpots = G.deepSpots().map(sp => ({ ...sp, s: this.add.image(sp.x * T + 16, sp.y * T + 20, 'glow').setBlendMode('ADD').setScale(0.9 + 0.15 * sp.tier).setTint([0x9fe8ff, 0x9fb8ff, 0xc89fff][sp.tier] || 0x9fe8ff).setDepth(5000).setVisible(false) }));   // v0.34.2
     this.secrets = G.secretBoxes().map(b => {
@@ -950,7 +951,7 @@ export class WorldScene extends Phaser.Scene {
       if (stunned) sl.s.setTint(0x8fb4ff); else if (time < (sl.windUntil || 0)) sl.s.setTint(0xffe9a0); else if (time < (sl.spookUntil || 0)) sl.s.setTint(0xfff0a0); else if (sl.s.isTinted) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }
       if (!stunned && !sl.leaving && !calm && time >= (sl.spookUntil || 0) && d < (cfg.big ? 40 : sl.kind === 'troll' ? 30 : 22) && time - sl.hitAt > (cfg.hitMs || 1300)) { sl.hitAt = time; this.hitPlayer(sl, cfg); }
     }
-    this.updateDrop(time); this.updateSprings(time);
+    this.updateDrop(time); this.updateSprings(time); this.updateSteam(time);
   }
   turnedTick(sl, time, dt, d) {   // v0.20.2: a hollowed foe hunts its own kind for you, or keeps close
     const cfg = sl.cfg; let tgt = null, bd = 260;
@@ -1199,6 +1200,7 @@ export class WorldScene extends Phaser.Scene {
       if (sl.cfg.talk && !sl.provoked) consider({ kind: 'mermaid', ref: sl, label: 'Talk' }, dist(sl.x, sl.y), 70);
       else consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
     }
+    if (!this.swimming) { const bt = G.bathAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (bt) consider({ kind: 'bathexit', ref: bt, label: 'Leave' }, dist(bt.exit[0] * T + 16, bt.exit[1] * T + 16), 56); }   // v0.43.2
     for (const sp of G.springList()) if (sp.drinkTile) consider({ kind: 'spring', ref: sp, label: 'Drink' }, dist(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16), 40);   // v0.43.1
     for (const a of this.fauna) if (!a.hidden) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
     if (G.underwater() && !this.sailing) for (const sp of this.deepSpots || []) consider({ kind: 'deepspot', ref: sp, label: 'Search' }, dist(sp.x * T + 16, sp.y * T + 20), 44);   // v0.34.2
@@ -1268,6 +1270,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'swim') return this.startSwim();
     if (t.kind === 'getout') return this.endSwim();
     if (t.kind === 'dragon') return this.toggleDragon();
+    if (t.kind === 'bathexit') return this.leaveBath(t.ref);
     if (t.kind === 'spring') { const r = G.drinkSpring(t.ref.id); this.splash(t.ref.drinkTile[0] * T + 16, t.ref.drinkTile[1] * T + 16); toast(r.msg, r.ok ? 'good big' : ''); refreshHud(); return; }   // v0.43.1
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
@@ -1301,6 +1304,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'door') {
       const k = t.ref.kind;
       if (t.ref.id === 'silver_shop' && !G.mansionOwned()) dialog([['Notice', 'The Silver Shop is vacant. Boards on the windows. A notice: "To let, through the owner of the Silver Mansion next door."']]);
+      else if (k === 'shop' && G.bathFor(t.ref.id)) this.bathDoor(t.ref);   // v0.43.2: the bathhouses are walk-in now
       else if (k === 'store' || k === 'tavern' || k === 'shop') { const sc = G.D.biz?.shops?.[t.ref.id]; if (sc?.needsFlag && !G.S.flags[sc.needsFlag]) return toast(sc.locked || 'Closed to you for now.', ''); openShop(t.ref.id); }
       else if (k === 'blacksmith') openForge(t.ref.id);
       else if (k === 'guild') openGuild(t.ref.guild, t.ref);
@@ -2766,12 +2770,39 @@ export class WorldScene extends Phaser.Scene {
   makeSprings() {
     this.springStones = []; for (const sp of G.springList()) { if (!sp.drinkTile) continue; const x = sp.drinkTile[0] * T + 16, y = sp.drinkTile[1] * T + 18;
       this.springStones.push(this.add.ellipse(x, y + 3, 24, 11, 0x6d7480).setDepth(y - 3), this.add.ellipse(x, y, 20, 9, 0xaab4c0).setDepth(y - 2), this.add.ellipse(x - 3, y - 1, 9, 3, 0xdfeaf4, 0.8).setDepth(y - 1)); }
+    // v0.43.2: hot water is milky and warm; the bathhouse rooms get benches and lanterns
+    const g = this.add.graphics().setDepth(3); g.fillStyle(0xe4f8ee, 0.2);
+    const milk = (x0, y0, x1, y1) => { for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) if (this.water[(ty + this.oy) * this.cols + tx]) g.fillRect(tx * T, ty * T, T, T); };
+    for (const sp of G.springList()) if (sp.hot) milk(...sp.box); for (const b of G.bathList()) milk(...b.pool);
+    for (const b of G.bathList()) { for (const [x, y, len] of b.benches) { this.add.rectangle(x * T + len * T / 2, y * T + 16, len * T, 16, 0x8a6038).setDepth(y * T + 8).setStrokeStyle(2, 0x5a3a22); this.add.rectangle(x * T + 10, y * T + 8, 14, 8, 0xf4f0e8).setDepth(y * T + 9); }
+      for (const dx of [3, 20]) this.add.circle((b.origin[0] + dx) * T + 16, (b.origin[1] + 1) * T + 14, 6, 0xffd36a, 0.9).setDepth(9000); this.add.rectangle(b.exit[0] * T + 16, (b.exit[1] + 1) * T + 6, 52, 14, 0x6a4a2c).setDepth(2).setStrokeStyle(2, 0x3a2a1a); }
   }
   updateSprings(time) {
     if (time < (this.springAt || 0)) return; this.springAt = time + 900; const S = G.S; if (!S?.springs || G.inDungeon() || this.flying) return;
     const sp = G.springNear(S.pos.x, S.pos.y, 6 + G.springSense());
     if (sp && !S.springs.found[sp.id]) { const s = G.noteSpringFound(sp.id); if (s) { toast(`A spring: ${s.name}. ${G.springsFound()} of ${G.springList().length} found.`, 'gold big'); this.tip('spring', 'A spring! Walk up to the flat stone and press the action button to drink. Or step into the water and swim. The Spring Log is on the Kingdom Status tab.'); } }
-    if (this.swimming) { const d = G.springAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (d && !S.springs.dips[d.id]) { const s = G.noteSpringDip(d.id); if (s) toast(`First dip in ${s.name}. Swimming XP.`, 'good big'); } }
+    const tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T), body = this.swimming ? G.waterBodyAt(tx, ty) : null, hot = G.isHotWater(body);
+    if (body && body.drinkTile && !S.springs.dips[body.id]) { const s = G.noteSpringDip(body.id); if (s) toast(`First dip in ${s.name}. Swimming XP.`, 'good big'); }
+    if (body) {   // v0.43.2: dwell, soak and the too-warm slowdown
+      const w = (this.waterStay ||= { ms: 0, still: 0, hotMs: 0, soaked: false, kind: 'cool', last: { x: S.pos.x, y: S.pos.y } }), moved = Math.hypot(S.pos.x - w.last.x, S.pos.y - w.last.y); w.last = { x: S.pos.x, y: S.pos.y };
+      w.ms += 900; w.still = moved < 10 ? w.still + 900 : 0; w.kind = hot ? 'hot' : 'cool'; S.springs.inHot = hot;
+      const cfg = G.D.springs?.soak || {};
+      if (hot) { w.hotMs += 900; if (!w.soaked && w.still >= (cfg.stillMs || 30000)) { w.soaked = true; const r = G.noteSoak(body); toast(`You soak in ${body.name}. Soaked: health and mana come back.${r.bonded ? ' Your followers warm to you.' : ''}`, 'gold big'); refreshHud(); this.splash(S.pos.x, S.pos.y); }
+        const warm = w.hotMs >= (cfg.tooWarmMs || 360000) && !G.fireProof(); if (warm && !S.springs.tooWarm) toast('It is getting too warm. You slow down. Step out for a bit.', ''); S.springs.tooWarm = warm; }
+    } else if (this.waterStay) {
+      const w = this.waterStay; this.waterStay = null; S.springs.inHot = false; S.springs.tooWarm = false;
+      if (w.ms >= 10000) { const c = G.noteWaterExit(w.kind); if (c) toast(`${c.label}: ${w.kind === 'hot' ? 'warmed through, health comes back faster' : 'brisk and clear, you swim faster'} for a while.`, 'good'); }
+    }
+  }
+  updateSteam(time) {   // a little steam over the nearest hot water, only while you are close, and not with battery saver or reduced motion
+    const S = G.S; if (time < (this.steamAt || 0)) return; this.steamAt = time + 320; if (S.prefs?.batterySaver || S.prefs?.reducedMotion || G.inDungeon()) return;
+    const px = S.pos.x / T, py = S.pos.y / T; let best = null, bd = 14;
+    for (const sp of G.springList()) if (sp.hot) { const d = Math.hypot(px - (sp.box[0] + sp.box[2] + 1) / 2, py - (sp.box[1] + sp.box[3] + 1) / 2); if (d < bd) { bd = d; best = sp.box; } }
+    const bt = G.bathAtTile(Math.floor(px), Math.floor(py)); if (bt) best = bt.pool;
+    if (!best) return; this.steamN = this.steamN || 0; if (this.steamN >= 12) return;
+    for (let tries = 0; tries < 6; tries++) { const tx = best[0] + Math.floor(Math.random() * (best[2] - best[0] + 1)), ty = best[1] + Math.floor(Math.random() * (best[3] - best[1] + 1)); if (!this.water[(ty + this.oy) * this.cols + tx]) continue;
+      const o = this.add.circle(tx * T + 8 + Math.random() * 16, ty * T + 20, 5 + Math.random() * 5, 0xffffff, 0.32).setDepth(ty * T + 40); this.steamN++;
+      this.tweens.add({ targets: o, y: o.y - 46 - Math.random() * 20, x: o.x + (Math.random() - 0.5) * 18, alpha: 0, scale: 1.8, duration: 1500 + Math.random() * 600, onComplete: () => { o.destroy(); this.steamN--; } }); break; }
   }
   followerBomb(n, def, time, ctx) {   // Wilma Portia throws something odd when two or more foes crowd you
     const b = def.bomb, S = G.S; if (!b || !followerAuto(S.followers.settings)) return; if (n.downUntil || !G.compShown(n.id) || time < (n.bombAt || 0) || time < (this.bombLook || 0)) return; this.bombLook = time + 900;
@@ -2781,6 +2812,23 @@ export class WorldScene extends Phaser.Scene {
     const o = this.add.circle(n.fx, n.fy - 14, 5, b.color || 0xffd36a).setDepth(7000); this.tweens.add({ targets: o, x: t.x, y: t.y - 6, duration: 380, ease: 'Sine.easeOut', onComplete: () => {
       o.destroy(); const r = b.radius || 70, ring = this.add.circle(t.x, t.y, 8, b.color || 0xffd36a, 0.55).setDepth(7000).setStrokeStyle(2, 0xffffff); this.tweens.add({ targets: ring, scale: r / 8, alpha: 0, duration: 420, onComplete: () => ring.destroy() }); this.cameras.main.shake(90, 0.003);
       this.hitSrc = 'ranged'; for (const sl of this.slimes) if (sl.hp > 0 && !sl.cfg?.dboss && Math.hypot(sl.x - t.x, sl.y - t.y) <= r && this.allyHostile(sl, ctx)) this.hurtSlime(sl, Math.max(2, Math.round(b.dmg + G.followerDamage(n.id).dmg * 0.5)), (sl.x - t.x) * 0.15, (sl.y - t.y) * 0.15, 'ranged', []); this.hitSrc = 'other'; } });
+  }
+  // ---------- v0.43.2 the bathhouses: go in, change, soak, swim, leave ----------
+  bathDoor(b) {
+    const bath = G.bathFor(b.id); choose(b.name, `${b.name}. A door to the baths, and a counter for towels and robes.`, [{ id: 'in', label: 'Go in to the pools' }, { id: 'counter', label: 'The counter' }, { id: 'x', label: 'Not now' }], id => { if (id === 'in') this.enterBath(bath); else if (id === 'counter') openShop(b.id); });
+  }
+  enterBath(bath) {
+    const S = G.S; S.pos.x = bath.enter[0] * T + 16; S.pos.y = bath.enter[1] * T + 16; this.cameras.main.flash(250, 240, 250, 255); this.trail.length = 0; this.refollow?.(); this.nudgePlayerOut?.();
+    toast(bath.name, 'gold big'); G.logEvent(`Went into ${bath.name}`);
+    this.time.delayedCall(700, () => { dialog(bath.lines.map(l => [bath.name, l]), () => choose(bath.name, 'The keeper looks at your clothes, politely.', [{ id: 'robes', label: 'Spa robes for everyone' }, { id: 'swim', label: 'Swimwear for everyone' }, { id: 'asis', label: 'As we are' }], id => {
+      if (id === 'robes') { if (!(S.inv.wd_spa_robe > 0)) { G.give('wd_spa_robe', 1); toast('The keeper lends you a clean robe. Keep it.', 'good'); } const n = G.bathDress('robes'); toast(n ? 'Everyone is in a spa robe.' : 'No one could change just now.', n ? 'good' : ''); }
+      else if (id === 'swim') toast(G.bathDress('swim') ? 'Swimwear on. Press the action button at the water.' : '', 'good');
+      this.tip('bath', 'Swim in the pool, or stand still in it for half a minute to soak. Soaking heals, restores mana and warms your followers to you. Do not stay in too long, hot water slows you down.'); })); });
+  }
+  leaveBath(bath) {
+    const S = G.S; choose(bath.name, 'Leave the baths?', [{ id: 'out', label: 'Leave as we are' }, { id: 'back', label: 'Leave and change back' }, { id: 'x', label: 'Stay a while' }], id => {
+      if (id === 'x') return; if (id === 'back') G.bathDress('everyday');
+      S.pos.x = bath.out[0] * T + 16; S.pos.y = bath.out[1] * T + 16; this.cameras.main.flash(250, 240, 230, 200); this.trail.length = 0; this.refollow?.(); G.autosave(); });
   }
   pairBanter(time) {   // two followers who know each other talk once in a while (data: followers.json pairs)
     const [lo, hi] = G.D.followers.banterEveryMs || [60000, 110000];
