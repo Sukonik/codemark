@@ -12690,6 +12690,15 @@
     }
    ],
    "proposed": true
+  },
+  "camp_fire": {
+   "keeper": "Your campfire",
+   "greeting": "The fire is steady. What are we cooking?",
+   "buys": [],
+   "sells": [],
+   "proposed": true,
+   "name": "Your campfire",
+   "craftOnly": true
   }
  },
  "investments": [

@@ -13,9 +13,9 @@ import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerPerson, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
-import { showRodButton, UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { showHuntButton, openShopTab, showRodButton, UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import * as WM from './worldmap.js';
-import { makeTileset, makeFishPets, makeProps, makeEstateProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
+import { makeCampKit, makeTileset, makeFishPets, makeProps, makeEstateProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
@@ -59,7 +59,7 @@ export class WorldScene extends Phaser.Scene {
     D.npcs.npcs.forEach(n => n.goblin ? makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }) : makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
     makeDragonArt(this);   // v0.40.9.5: Borook's picture replaces the person picture the loop above made for him
     G.weaponsOfTier('ok', false, true).forEach(w => makeWeapon(this, w));
-    makeCamp(this, W.tents || []);
+    makeCamp(this, W.tents || []); makeCampKit(this);
     W.buildings.forEach(b => b.kind === 'base' ? makeBase(this, b, G.baseKind(b.base)) : makeBuilding(this, b));
 
     // terrain
@@ -160,6 +160,7 @@ export class WorldScene extends Phaser.Scene {
       this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
     }
     this.makeSprings();   // v0.43.1/2: after the water map exists
+    this.refreshCamp(); this.time.delayedCall(2600, () => this.campGiftNote());   // v0.44
     this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
     this.deepSpots = G.deepSpots().map(sp => ({ ...sp, s: this.add.image(sp.x * T + 16, sp.y * T + 20, 'glow').setBlendMode('ADD').setScale(0.9 + 0.15 * sp.tier).setTint([0x9fe8ff, 0x9fb8ff, 0xc89fff][sp.tier] || 0x9fe8ff).setDepth(5000).setVisible(false) }));   // v0.34.2
     this.secrets = G.secretBoxes().map(b => {
@@ -257,6 +258,7 @@ export class WorldScene extends Phaser.Scene {
       if (!UI.busy()) {
         const r = C.resolve(e.code);
         if (r?.id === 'weapon') this.swing();                       // hold X to keep swinging
+        else if (r?.id === 'hunt') this.hunt();                     // v0.44: hold H to keep hunting
         else if (r && !e.repeat) { if (r.id === 'magic') this.castFirst(); else hotkey(r); }
       }
       if (e.code === 'Escape') { if (UI.busy()) closeSheet(); else openMenu('skills'); }   // Esc is the only key for the main menu
@@ -264,6 +266,8 @@ export class WorldScene extends Phaser.Scene {
     this.input.keyboard.on('keyup', e => { if (['wheel', 'spellwheel'].includes(C.resolve(e.code)?.id)) wheelRelease(); });
     UI.onAction = () => this.act();
     UI.handlers.onRod = () => this.rodButton();
+    UI.handlers.onCamp = () => this.campMenu();
+    UI.handlers.onHunt = () => this.hunt();
     UI.onCombat = () => { if (!UI.busy()) this.swing(); };   // v0.26.4.1: the combat (sword) button
     UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
     UI.onCastSlot = i => { if (!UI.busy()) this.castSlot(i); };
@@ -436,7 +440,53 @@ export class WorldScene extends Phaser.Scene {
     }
     return bd <= 2.3 ? best : null;
   }
-  updateBoatButton() { showBoatButton(this.sailing || !!this.shoreLaunch(), this.sailing); this.updateRodButton(); }
+  updateBoatButton() { showBoatButton(this.sailing || !!this.shoreLaunch(), this.sailing); this.updateRodButton(); this.updateHuntButton(); }
+  // ---------- v0.44 hunting: the Hunt button (and H) shoots a brown arrow with a ranged weapon, or slashes ----------
+  huntTarget(maxD = 1e9) {
+    const S = G.S; let best = null, bd = maxD;
+    for (const a of this.fauna || []) { if (a.def.kind !== 'wild' || a.hidden || a.hp <= 0) continue; const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); if (d < bd) { bd = d; best = a; } }
+    return best ? { a: best, d: bd } : null;
+  }
+  updateHuntButton() {
+    const on = G.huntingOn() && G.S.prefs?.huntButton !== false && !G.inDungeon() && !this.flying && !G.underwater();
+    const t = on && this.huntTarget(G.huntRange(G.equippedWeapon()) + 14);
+    showHuntButton(on, !t);
+  }
+  hunt() {
+    const S = G.S, H = G.HN(), X = H.text || {};
+    if (!G.huntingOn()) return toast('Camping and Hunting is switched off in Menu > System > AddOns.', '');
+    if (this.cooldown > 0 || UI.busy() || this.swimming || this.sailing || this.flying || G.inDungeon() || G.underwater()) return;
+    const w = G.equippedWeapon(), range = G.huntRange(w), hb = document.getElementById('btnHunt'); if (hb) { hb.classList.remove('go'); void hb.offsetWidth; hb.classList.add('go'); }
+    const near = this.huntTarget(320);
+    if (!near) { this.cooldown = 250; return this.float(S.pos.x, S.pos.y - 44, X.none || 'Nothing to hunt nearby.', '#ddd'); }
+    if (near.d > range) { this.cooldown = 250; return this.float(S.pos.x, S.pos.y - 44, X.far || 'Too far.', '#ddd'); }
+    const a = near.a, clean = this.time.now > (a.alertUntil || 0), ranged = !!w.ranged;
+    this.cooldown = Math.max(w.cooldown, H.cooldownMin || 380); this.player.setFlipX(a.x < S.pos.x);
+    const sx = S.pos.x, sy = S.pos.y - 14, ex = a.x, ey = a.y - 12;
+    if (ranged) {
+      this.float(sx, sy - 22, X.shoot || 'Shoot', '#e8c898');
+      const ar = this.add.image(sx, sy, 'hunt_arrow').setDepth(S.pos.y + 40).setRotation(Math.atan2(ey - sy, ex - sx)), dur = Math.max(90, Math.hypot(ex - sx, ey - sy) / 0.95);
+      this.tweens.add({ targets: ar, x: ex, y: ey, duration: dur, ease: 'Linear', onComplete: () => { ar.destroy(); this.huntHit(a, clean, 'shoot'); } });
+    } else {
+      this.float(sx, sy - 22, X.slash || 'Slash', '#ffffff');
+      const g = this.add.graphics().setDepth(a.y + 60), ang = Math.atan2(ey - sy, ex - sx); g.lineStyle(4, 0xffffff, 0.95); g.beginPath(); g.arc(ex, ey, 22, ang - 1.1, ang + 1.1, false); g.strokePath(); g.lineStyle(2, 0xffe08a, 0.9); g.beginPath(); g.arc(ex, ey, 15, ang - 0.8, ang + 0.8, false); g.strokePath();
+      this.tweens.add({ targets: g, alpha: 0, scale: 1.25, duration: 220, onComplete: () => g.destroy() });
+      this.time.delayedCall(90, () => this.huntHit(a, clean, 'slash'));
+    }
+  }
+  huntHit(a, clean, how) {
+    if (!a.s?.active || a.hp <= 0 || !this.fauna.includes(a)) return; const S = G.S, X = G.HN().text || {};
+    const hit = G.huntDamage(clean); a.hp -= hit.dmg; a.alertUntil = this.time.now + 4000;
+    this.float(a.x, a.y - 30, clean && G.huntPerk('cleanMult', 'max', 1) > 1 ? `${X.clean || 'Clean shot!'} -${hit.dmg}` : '-' + hit.dmg, clean && G.huntPerk('cleanMult', 'max', 1) > 1 ? '#ffe08a' : '#fff');
+    a.s.setTintFill(0xffffff); this.time.delayedCall(90, () => a.s.active && a.s.clearTint());
+    if (a.hp > 0) return;
+    const i = this.fauna.indexOf(a); if (i >= 0) this.fauna.splice(i, 1);
+    this.tweens.add({ targets: a.s, alpha: 0, scaleY: 0.2, duration: 240, onComplete: () => a.s.destroy() });
+    const lv = G.skillLevel('hunting'), drops = G.huntDrops(a.kind, clean); this.float(a.x, a.y - 44, drops.map(d => `+${d.n} ${G.item(d.item).name}`).join(', ') || 'nothing', '#ffe08a');
+    if (a.def.stink) this.float(S.pos.x, S.pos.y - 52, 'phew', '#9fe86a');
+    if (G.skillLevel('hunting') > lv) { const pk = G.HN().perks.find(p => p.level === G.skillLevel('hunting')); toast(`Hunting level ${G.skillLevel('hunting')}${pk ? '. New perk: ' + pk.name : ''}`, 'gold big'); }
+    refreshHud();
+  }
   updateRodButton() {   // v0.43.3: a Fish button next to the Magic button: with a rod, at the water's edge or swimming (fishing is not an Act option while you swim)
     const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T); let near = this.swimming || this.sailing;
     if (!near) for (let y = cy - 1; y <= cy + 1 && !near; y++) for (let x = cx - 1; x <= cx + 1; x++) if (G.tileAt(x, y) === '~') { near = true; break; }
@@ -634,7 +684,7 @@ export class WorldScene extends Phaser.Scene {
       a.hidden = !!(a.zone.hours && !G.inHours(G.hourNow(), a.zone.hours));   // v0.24.5: desert animals keep to their own hours
       const near = !a.hidden && a.x > vis.x - 80 && a.x < vis.right + 80 && a.y > vis.y - 80 && a.y < vis.bottom + 80; a.s.setVisible(near); if (!near) continue;
       const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); let vx = 0, vy = 0, sp = a.def.speed;
-      if (a.def.kind === 'wild' && d < (a.def.flee || 80)) { const an = Math.atan2(a.y - S.pos.y, a.x - S.pos.x); vx = Math.cos(an); vy = Math.sin(an); sp *= 2.4; }
+      if (a.def.kind === 'wild' && d < (a.def.flee || 80) * G.huntFleeMult()) { a.alertUntil = time + 1800; const an = Math.atan2(a.y - S.pos.y, a.x - S.pos.x); vx = Math.cos(an); vy = Math.sin(an); sp *= 2.4; }
       else if (time < a.pause) { /* standing */ }
       else { if (time > a.turn) { a.turn = time + 1200 + Math.random() * 2600; if (Math.random() < 0.4) { a.pause = time + 800 + Math.random() * 2400; } a.dir = Math.random() * 6.28; }
         if (time >= a.pause) { vx = Math.cos(a.dir); vy = Math.sin(a.dir); } }
@@ -659,6 +709,7 @@ export class WorldScene extends Phaser.Scene {
       const r = G.tendAnimal(a.uid, a.kind);
       this.float(a.x, a.y - 40, r?.item ? `+${r.n} ${G.item(r.item).name}` : a.def.tend.verb === 'Pet' ? '♥' : 'nothing today', r?.item ? '#a9e08f' : '#ff9db4'); refreshHud(); return;
     }
+    if (G.huntingOn()) { this.float(a.x, a.y - 40, 'Hunt button (H)', '#e8c898'); return; }   // v0.44: hunting has its own button now
     const w = G.equippedWeapon(), hit = G.weaponDamage(Math.random, { hunt: true }); this.cooldown = w.cooldown; this.player.setFlipX(a.x < S.pos.x);
     a.hp -= hit.dmg; this.float(a.x, a.y - 30, '-' + hit.dmg, '#fff'); a.s.setTintFill(0xffffff); this.time.delayedCall(90, () => a.s.active && a.s.clearTint());
     if (a.hp <= 0) {
@@ -1210,7 +1261,7 @@ export class WorldScene extends Phaser.Scene {
     }
     if (!this.swimming) { const bt = G.bathAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (bt) consider({ kind: 'bathexit', ref: bt, label: 'Leave' }, dist(bt.exit[0] * T + 16, bt.exit[1] * T + 16), 56); }   // v0.43.2
     if (!this.swimming) for (const sp of G.springList()) if (sp.drinkTile) consider({ kind: 'spring', ref: sp, label: 'Spring' }, dist(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16), 40);   // v0.43.1
-    for (const a of this.fauna) if (!a.hidden) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
+    for (const a of this.fauna) if (!a.hidden && !(a.def.kind === 'wild' && G.huntingOn())) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
     if (G.underwater() && !this.sailing) for (const sp of this.deepSpots || []) consider({ kind: 'deepspot', ref: sp, label: 'Search' }, dist(sp.x * T + 16, sp.y * T + 20), 44);   // v0.34.2
     for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
     if (this.sailing) { if (!best && this.landSpot()) best = { kind: 'land', label: 'Land', d: 0 }; }
@@ -2853,6 +2904,48 @@ export class WorldScene extends Phaser.Scene {
       o.destroy(); const r = b.radius || 70, ring = this.add.circle(t.x, t.y, 8, b.color || 0xffd36a, 0.55).setDepth(7000).setStrokeStyle(2, 0xffffff); this.tweens.add({ targets: ring, scale: r / 8, alpha: 0, duration: 420, onComplete: () => ring.destroy() }); this.cameras.main.shake(90, 0.003);
       this.hitSrc = 'ranged'; for (const sl of this.slimes) if (sl.hp > 0 && !sl.cfg?.dboss && Math.hypot(sl.x - t.x, sl.y - t.y) <= r && this.allyHostile(sl, ctx)) this.hurtSlime(sl, Math.max(2, Math.round(b.dmg + G.followerDamage(n.id).dmg * 0.5)), (sl.x - t.x) * 0.15, (sl.y - t.y) * 0.15, 'ranged', []); this.hitSrc = 'other'; } });
   }
+  // ---------- v0.44 portable camping: the campsite, its fire and cabin, and the camp menu ----------
+  refreshCamp() {
+    const c = G.S?.camp, J = this.campObj ||= {};
+    if (!c) { for (const k of ['fire', 'glow', 'cabin']) if (J[k]) { J[k].destroy(); J[k] = null; } this.campKey = ''; return; }
+    const key = `${c.x},${c.y},${c.cabin || ''}`; if (key === this.campKey && J.fire?.active) return; this.campKey = key;
+    for (const k of ['fire', 'glow', 'cabin']) if (J[k]) { J[k].destroy(); J[k] = null; }
+    const x = c.x * T + 16, y = c.y * T + 26;
+    J.glow = this.add.circle(x, y - 6, 54, 0xffb04a, 0.16).setDepth(y - 2); this.tweens.add({ targets: J.glow, alpha: { from: 0.1, to: 0.22 }, scale: { from: 0.94, to: 1.06 }, duration: 520, yoyo: true, repeat: -1 });
+    J.fire = this.add.image(x, y, 'campfire').setOrigin(0.5, 0.9).setDepth(y); this.tweens.add({ targets: J.fire, scaleY: { from: 0.97, to: 1.06 }, scaleX: { from: 1, to: 0.96 }, duration: 210, yoyo: true, repeat: -1 });
+    if (c.cabin) { const tex = c.cabin === 'stone' ? 'camp_cabin_stone' : 'camp_cabin_wood'; J.cabin = this.add.image(x - 54, y - 16, tex).setOrigin(0.5, 0.92).setDepth(y - 18); }
+  }
+  campGiftNote() {   // Jon's gift, shown once on the next login
+    const S = G.S; if (S && (S.flags.campGiftSeen || !G.hasCampKit() || !G.campingOn())) return;
+    if (!S || UI.busy() || this.swimming || this.sailing || G.inDungeon()) { this.campGiftTries = (this.campGiftTries || 0) + 1; if (this.campGiftTries < 40) this.time.delayedCall(2500, () => this.campGiftNote()); return; }   // wait for a quiet moment
+    S.flags.campGiftSeen = true; G.autosave();
+    dialog((G.CP().gift || []).map(l => [l[0], l[1]]), () => { toast("Jon's Thumb Drive 18 is in your bag. Fireplace button, top left.", 'gold big'); refreshHud(); });
+  }
+  campMenu() {
+    const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T), c = S.camp, CP = G.CP();
+    if (!G.campingOn()) return toast(CP.why.off, ''); if (!G.hasCampKit()) return toast(CP.why.drive, '');
+    if (UI.busy()) return; if (this.sailing || this.swimming || this.flying) return toast('Not while you are on the water or in the air.', '');
+    const dirName = (dx, dy) => (Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'east' : 'west') : (dy > 0 ? 'south' : 'north'));
+    if (!c) { const why = G.campWhy(tx, ty);
+      return choose('Camp', why || "Plug in Jon's thumb drive and a campfire appears on this spot. You can cook, rest, and add a cabin.", [...(why ? [] : [{ id: 'set', label: 'Set up a campfire here' }]), { id: 'x', label: 'Not now' }], id => { if (id === 'set') { const r = G.campSet(tx, ty); toast(r.msg, r.ok ? 'good big' : ''); refreshHud(); } }); }
+    const dist = Math.round(G.campDist(S.pos.x, S.pos.y));
+    if (!G.campNear()) {
+      const dx = c.x - tx, dy = c.y - ty, why = G.campWhy(tx, ty), can = !why || why === CP.why.have;
+      return choose('Camp', `Your camp is ${dist} tiles away, to the ${dirName(dx, dy)}.${why && why !== CP.why.have ? ' ' + why : ''}`, [...(why && why !== CP.why.have ? [] : [{ id: 'move', label: 'Move the camp here' }]), { id: 'x', label: 'Leave it' }], id => { if (id !== 'move') return; if (c.cabin) G.give(CP.cabins[c.cabin].item, 1); S.camp = null; const r = G.campSet(tx, ty); toast(r.ok ? 'You carry the camp here and set it up again.' : r.msg, r.ok ? 'good big' : ''); G.emit?.('camp'); refreshHud(); });
+    }
+    const opts = [{ id: 'cook', label: 'Cook at the campfire' }, { id: 'rest', label: 'Rest by the fire (an hour)' }];
+    if (c.cabin) opts.push({ id: 'sleep', label: c.cabin === 'stone' ? 'Sleep in the lodge' : 'Sleep in the cabin' });
+    else for (const k of Object.keys(CP.cabins)) { const d = CP.cabins[k]; opts.push(S.inv[d.item] > 0 ? { id: 'place_' + k, label: `Place the ${d.name.toLowerCase()}` } : { id: 'craft_' + k, label: `Build a ${d.name.toLowerCase()}` }); }
+    opts.push({ id: 'pack', label: 'Pack up camp' }, { id: 'x', label: 'Not now' });
+    choose('Camp', c.cabin ? `Your ${c.cabin === 'stone' ? 'stone lodge' : 'wooden cabin'} and campfire.` : 'Your campfire. Add a cabin to sleep through the night.', opts, id => {
+      if (id === 'cook') return openShopTab('camp_fire', 'craft-hearth');
+      if (id === 'rest') return this.sleep(false);
+      if (id === 'sleep') { this.sleep(true); this.time.delayedCall(2200, () => { const b = G.campRested(); if (b) toast('You wake Rested: health comes back faster for a while.', 'good'); }); return; }
+      if (id === 'pack') { const r = G.campPack(); toast(r.msg, r.ok ? 'good' : ''); return refreshHud(); }
+      if (id.startsWith('craft_')) { const k = id.slice(6), d = CP.cabins[k]; return choose(d.name, `${Object.entries(d.needs).map(([i, n]) => `${n} ${G.item(i).name} (you have ${S.inv[i] || 0})`).join(', ')}. ${d.blurb}`, [{ id: 'yes', label: 'Build it' }, { id: 'x', label: 'Not now' }], a => { if (a === 'yes') { const r = G.campCraft(k); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); } }); }
+      if (id.startsWith('place_')) { const r = G.campPlaceCabin(id.slice(6)); toast(r.msg, r.ok ? 'good big' : ''); refreshHud(); }
+    });
+  }
   // ---------- v0.43.2 the bathhouses: go in, change, soak, swim, leave ----------
   bathDoor(b) {
     const bath = G.bathFor(b.id); choose(b.name, `${b.name}. A door to the baths, and a counter for towels and robes.`, [{ id: 'in', label: 'Go in to the pools' }, { id: 'counter', label: 'The counter' }, { id: 'x', label: 'Not now' }], id => { if (id === 'in') this.enterBath(bath); else if (id === 'counter') openShop(b.id); });
@@ -3056,6 +3149,7 @@ export class WorldScene extends Phaser.Scene {
     if (type === 'contract') toast(`Dawn: Hilde paid ${info.gold} gold for ${info.ale} ale.`, 'gold big');
     if (type === 'quest-done') this.updateQuestNpcs();
     if (type === 'follower-life') this.followerLifeEvent(info);
+    if (type === 'camp') this.refreshCamp();
     if (type === 'deep-gate') toast('The Deep Gate to Hammerdeep is open', '');
     if (type === 'look') this.applyLook();
     if (type === 'lumenform') this.syncLumen();

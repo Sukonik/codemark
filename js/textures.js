@@ -726,6 +726,27 @@ export function makeBase(scene, b, kind = {}) {
 }
 
 // Camp props for Wayfarers' Rest: a campfire and tents (colour per tent).
+// v0.44 portable camping: a small wooden cabin and a small stone lodge (drawn in code; the campfire is the existing 'campfire' picture)
+export function makeCampKit(scene) {
+  canvas(scene, 'hunt_arrow', 30, 8, (ctx) => {   // the brown hunting arrow (points right)
+    ctx.fillStyle = '#8a5a2c'; ctx.fillRect(3, 3, 21, 2); ctx.fillStyle = '#a8763c'; ctx.fillRect(3, 3, 21, 1);
+    ctx.fillStyle = '#d9d2c4'; ctx.beginPath(); ctx.moveTo(30, 4); ctx.lineTo(23, 0.500); ctx.lineTo(23, 7.500); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#b8483a'; ctx.beginPath(); ctx.moveTo(0, 0.500); ctx.lineTo(6, 3); ctx.lineTo(6, 5); ctx.lineTo(0, 7.500); ctx.lineTo(2, 4); ctx.closePath(); ctx.fill();
+  });
+  canvas(scene, 'camp_cabin_wood', 76, 66, (ctx) => {
+    ellipse(ctx, 38, 60, 32, 6, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#6a4a2c'; ctx.fillRect(10, 28, 56, 30); for (let y = 31; y < 58; y += 7) { ctx.fillStyle = y % 14 === 3 ? '#7a5634' : '#8a6038'; ctx.fillRect(10, y, 56, 6); ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(10, y + 6, 56, 1); }
+    ctx.fillStyle = '#4a2f1c'; ctx.beginPath(); ctx.moveTo(4, 30); ctx.lineTo(38, 4); ctx.lineTo(72, 30); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#6a4326'; ctx.beginPath(); ctx.moveTo(10, 29); ctx.lineTo(38, 8); ctx.lineTo(66, 29); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#2a1a10'; ctx.fillRect(30, 38, 16, 20); ctx.fillStyle = '#f0c870'; ctx.fillRect(14, 36, 9, 9); ctx.fillStyle = '#5a3a22'; ctx.fillRect(18, 36, 1, 9); ctx.fillRect(14, 40, 9, 1); ctx.fillStyle = '#e8c15a'; ctx.fillRect(43, 49, 2, 2);
+  });
+  canvas(scene, 'camp_cabin_stone', 84, 70, (ctx) => {
+    ellipse(ctx, 42, 64, 36, 6, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#6a665e'; ctx.fillRect(8, 28, 68, 34); for (let y = 30; y < 62; y += 8) for (let x = 8 + (y % 16 ? 0 : 8); x < 76; x += 16) { ctx.fillStyle = (x + y) % 3 ? '#8d8a80' : '#9a968a'; ctx.fillRect(x, y, 14, 6); }
+    ctx.fillStyle = '#3a4252'; ctx.beginPath(); ctx.moveTo(2, 30); ctx.lineTo(42, 4); ctx.lineTo(82, 30); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#4e5a70'; ctx.beginPath(); ctx.moveTo(9, 29); ctx.lineTo(42, 8); ctx.lineTo(75, 29); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#6a665e'; ctx.fillRect(58, 8, 8, 18); ctx.fillStyle = '#4a463e'; ctx.fillRect(57, 6, 10, 4);
+    ctx.fillStyle = '#2a1a10'; ctx.fillRect(34, 40, 16, 22); ctx.fillStyle = '#6a4326'; ctx.fillRect(36, 42, 12, 20); ctx.fillStyle = '#f0c870'; ctx.fillRect(14, 38, 10, 10); ctx.fillStyle = '#4a463e'; ctx.fillRect(18, 38, 2, 10); ctx.fillRect(14, 42, 10, 2);
+  });
+}
 export function makeCamp(scene, tents) {
   canvas(scene, 'campfire', 40, 36, (ctx) => {
     ellipse(ctx, 20, 30, 15, 5, 'rgba(0,0,0,.3)');

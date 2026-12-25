@@ -30,7 +30,7 @@ export function setData(d) {
 export function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 export function emit(type, info) { for (const fn of listeners) fn(type, info); }
 export function setState(s) {
-  S = migrate(s); dirty(); recalcMaxHp();
+  S = migrate(s); dirty(); recalcMaxHp(); campGift();   // v0.44: every player gets Jon's Thumb Drive 18 on their next login
   syncCrestBox(S);
   S.magic.cooldownUntil = {};   // cooldowns are per session, never carried between devices
   const last = S.log[S.log.length - 1];
@@ -77,6 +77,7 @@ function defaults() {
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     slept: {},
     springs: { found: {}, dips: {}, drank: {}, buff: null, soaks: 0, soakDay: 0, soaked: {}, inHot: false, tooWarm: false },   // v0.43.1: the Spring Log
+    camp: null,   // v0.44: the campsite { x, y, cabin: null | 'wood' | 'stone', day }
     pelts: [],   // v0.43: gifts of fur waiting for a follower who finds something on the road
     jeweler: { n: 0, given: [], text: '' },   // v0.42.6: Ilsa Brightvein's gifts
     stageAt: {},   // v0.42.6: the day a repeating stage (stage.every) last ran
@@ -126,7 +127,7 @@ function defaults() {
     buffs: {},
     crowns: { claimed: false, title: '', favor: { yuhold: 0, houses: {} } },   // v0.25.4.1: The Three Crowns. Only the reward is stored here; rescued/eligible/recruited/housed are read from rescues, followers and waiting
     compass: { guide: null, waypoint: null, show: true, mode: 'classic' },   // v0.25.3.2: what the Quest Compass tracks, your own waypoint, and whether the arrow shows; mode is minimal, classic or detailed (v0.25.3.6)
-    prefs: { difficulty: 'normal', compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, transportButton: true, fishPets: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false, cabinet: 'open', royalStyle: 'papercraft' },
+    prefs: { difficulty: 'normal', compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, transportButton: true, campButton: true, huntButton: true, fishPets: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false, cabinet: 'open', royalStyle: 'papercraft' },
     subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },
     ventures: {},
@@ -276,6 +277,7 @@ export function newState(house, hero, crest, city = '', look = null) {
   if (look) st.look = { ...st.look, ...look };   // v0.28: Found Your House picks the starting character
   st.profile.originCity = cleanCity(city);
   st.inv.compass = 1;   // v0.25.3.5: the Wayfinder's Compass is in every new bag
+  st.inv.jons_thumb_drive_18 = 1; st.flags.campGift = true;   // v0.44: Jon Saphir's gift to every player
   st.log.push({ at: st.created, day: 1, text: `House ${house} founded by ${hero}` });
   return st;
 }
@@ -2557,10 +2559,36 @@ export function tendAnimal(uid, species) {
   if (t.item && (t.chance === undefined || Math.random() < t.chance)) { give(t.item, t.n); got = { item: t.item, n: t.n }; logEvent(`Tended a ${a.name.toLowerCase()}: +${t.n} ${item(t.item)?.name || t.item}`); }
   emit('inv'); checkDeeds(); autosave(); return got || { item: null, n: 0 };
 }
-export function huntDrops(species) {
-  const a = animalDef(species), out = [];
-  for (const dr of a?.drops || []) if (dr.chance === undefined || Math.random() < dr.chance) { give(dr.item, dr.n); out.push({ item: dr.item, n: dr.n }); }
-  S.stats.kills[species] = (S.stats.kills[species] || 0) + 1; addXp('melee', 2);
+// ---------- v0.44 Hunting (data/hunting.json): the Hunt button, the Hunting skill and its perks ----------
+export const HN = () => D.hunting || { perks: [], text: {}, xp: {} };
+export const huntingOn = () => campingOn();   // the Camping and Hunting add-on; off = the old Act-button hunt
+export const huntPerks = () => { const lv = skillLevel('hunting'); return HN().perks.filter(p => lv >= p.level); };
+export const huntPerkNext = () => { const lv = skillLevel('hunting'); return HN().perks.find(p => p.level > lv) || null; };
+export const huntPerk = (field, how = 'sum', base = 0) => { const v = huntPerks().map(p => p[field]).filter(x => x !== undefined); return !v.length ? base : how === 'min' ? Math.min(...v) : how === 'max' ? Math.max(...v) : v.reduce((a, b) => a + b, 0); };
+export const huntFleeMult = () => huntingOn() ? huntPerk('fleeMult', 'min', 1) : 1;
+export const huntRange = w => w.ranged ? w.reach + (huntingOn() ? huntPerk('rangeBonus') : 0) : (HN().rangeMelee || 58);
+export function huntDamage(clean) {   // one hunting hit: your weapon's damage, plus perks when the add-on is on
+  const hit = weaponDamage(Math.random, { hunt: true }); let d = hit.dmg;
+  if (huntingOn()) { d *= 1 + huntPerk('dmgMult'); if (clean) d *= huntPerk('cleanMult', 'max', 1); }
+  return { dmg: Math.max(1, Math.round(d)), crit: !!hit.crit };
+}
+export function huntPerkLine() {
+  const n = huntPerkNext(), got = huntPerks();
+  return (got.length ? 'Perks: ' + got.map(p => p.name).join(', ') + '. ' : 'No perks yet. ') + (n ? `Next at level ${n.level}: ${n.name}, ${n.text.toLowerCase()}` : 'Every perk earned.');
+}
+export function huntDrops(species, clean = false) {
+  const a = animalDef(species), out = [], on = huntingOn();
+  for (const dr of a?.drops || []) {
+    let ch = dr.chance; if (on && ch !== undefined && ch <= 0.5) ch = Math.min(1, ch * huntPerk('rareMult', 'max', 1));
+    if (ch === undefined || Math.random() < ch) {
+      let n = dr.n; if (on && /^(hide|[a-z_]*pelt)$/.test(dr.item)) n += huntPerk('hideBonus');
+      if (on && /^(venison|rabbit_meat|raw_meat)$/.test(dr.item) && Math.random() < huntPerk('meatChance')) n += 1;
+      give(dr.item, n); out.push({ item: dr.item, n });
+    }
+  }
+  S.stats.kills[species] = (S.stats.kills[species] || 0) + 1;
+  if (on) { const x = HN().xp || {}, before = skillLevel('hunting'); addXp('hunting', Math.round((x.base || 5) + (a?.hp || 1) * (x.perHp || 1.5) + (clean ? x.cleanBonus || 0 : 0))); if (skillLevel('hunting') > before) { const pk = HN().perks.find(p => p.level === skillLevel('hunting')); logEvent(`Hunting level ${skillLevel('hunting')}${pk ? ': ' + pk.name : ''}`); emit('huntlevel', pk); } }
+  else addXp('melee', 2);
   if (out.length) logEvent(`Hunted a ${a.name.toLowerCase()}`);
   emit('inv'); checkDeeds(); autosave(); return out;
 }
@@ -4316,6 +4344,45 @@ export function drinkSpring(id) {
   return { ok: true, msg: `${s.drink || 'Cool and clean.'}${e.buff ? ' ' + (e.buff.text || '') : ''}`, spring: s };
 }
 export const springBuffLeft = () => { const b = S.springs?.buff; return b && nowMin() < b.until ? { ...b, minutes: b.until - nowMin(), name: b.label || springDef(b.spring)?.name } : null; };
+// ---------- v0.44 Portable camping (data/camping.json): Jon's Thumb Drive 18, a campfire to cook at, a cabin or lodge to sleep in ----------
+export const CP = () => D.camping || {};
+export const campingOn = () => !!S && getAddonStatus(CP().addon || 'camping-and-hunting').eligible;
+export const hasCampKit = () => !!S?.inv?.[CP().drive || 'jons_thumb_drive_18'];
+export function campGift() {   // the gift arrives once, on the next login of any save (and in every new game)
+  if (!S || S.flags.campGift) return false; S.flags.campGift = true; give(CP().drive || 'jons_thumb_drive_18', 1); logEvent("Jon Saphir sent Jon's Thumb Drive 18 (portable camping)"); emit('inv'); return true;
+}
+export function campWhy(tx, ty) {   // why you cannot set up a camp on this tile, or '' when you can
+  const W = CP().why || {}; if (!campingOn()) return W.off; if (!hasCampKit()) return W.drive;
+  if (inDungeon() || bathAtTile(tx, ty) || homeAt(tx, ty)) return W.inside;
+  if (townOfTile(tx, ty)) return W.town;
+  const c = tileAt(tx, ty); if (c === '~') return W.wet; if (!CP().allowedTiles?.includes(c)) return W.ground;
+  if ((D.world.buildings || []).some(b => tx >= b.x - 3 && tx <= b.x + b.w + 3 && ty >= b.y - 3 && ty <= b.y + b.h + 4) || (D.land?.plots || []).some(p => tx >= p.rect[0] - 2 && tx <= p.rect[0] + p.rect[2] + 2 && ty >= p.rect[1] - 2 && ty <= p.rect[1] + p.rect[3] + 3)) return W.near;
+  if ((D.world.dungeons || []).some(d => Math.hypot(tx - d.entrance[0], ty - d.entrance[1]) < 7)) return W.near;
+  return '';
+}
+export const campDist = (px, py) => S.camp ? Math.hypot(px / 32 - (S.camp.x + 0.5), py / 32 - (S.camp.y + 0.5)) : Infinity;
+export const campNear = () => !!S?.camp && campDist(S.pos.x, S.pos.y) <= (CP().fireRadius || 8);
+export function campSet(tx, ty) {
+  if (S.camp) return { ok: false, msg: CP().why.have }; const why = campWhy(tx, ty); if (why) return { ok: false, msg: why };
+  S.camp = { x: tx, y: ty, cabin: null, day: S.time.day }; logEvent('Set up a camp'); emit('camp'); autosave(); return { ok: true, msg: 'The fire catches. Your camp is set.' };
+}
+export function campPack() {   // the cabin folds back into your bag
+  if (!S.camp) return { ok: false, msg: 'There is no camp to pack up.' }; if (!campNear()) return { ok: false, msg: 'Go back to your camp to pack it up.' };
+  const c = S.camp; if (c.cabin) give(CP().cabins[c.cabin].item, 1); S.camp = null; logEvent('Packed up camp'); emit('camp'); emit('inv'); autosave(); return { ok: true, msg: c.cabin ? 'Camp packed. The cabin folds back into your bag.' : 'Camp packed. The fire is out.' };
+}
+export function campCraft(kind) {   // build a cabin from materials (it is kept as an item you can place and pack)
+  const d = CP().cabins?.[kind]; if (!d) return { ok: false, msg: 'No such cabin.' }; if (S.inv[d.item] > 0 || S.camp?.cabin === kind) return { ok: false, msg: `You already have the ${d.name.toLowerCase()}.` };
+  for (const [k, n] of Object.entries(d.needs)) if ((S.inv[k] || 0) < n) return { ok: false, msg: `You need ${n} ${item(k)?.name || k} (you have ${S.inv[k] || 0}).` };
+  for (const [k, n] of Object.entries(d.needs)) take(k, n); give(d.item, 1); addXp('construction', kind === 'stone' ? 40 : 25); logEvent(`Built the ${d.name}`); emit('inv'); autosave(); return { ok: true, msg: `You build the ${d.name.toLowerCase()}. It folds into your bag.` };
+}
+export function campPlaceCabin(kind) {
+  const d = CP().cabins?.[kind]; if (!S.camp) return { ok: false, msg: 'Set up a camp first.' }; if (!campNear()) return { ok: false, msg: 'Go back to your camp.' }; if (S.camp.cabin) return { ok: false, msg: 'Your camp already has a cabin. Pack it up to swap.' };
+  if (!d || !(S.inv[d.item] > 0)) return { ok: false, msg: 'You do not have that cabin yet.' }; take(d.item, 1); S.camp.cabin = kind; logEvent(`Placed the ${d.name}`); emit('camp'); emit('inv'); autosave(); return { ok: true, msg: `The ${d.name.toLowerCase()} unfolds beside the fire.` };
+}
+export function campRested() {   // waking in the stone lodge
+  const b = CP().restedBuff; if (S.camp?.cabin !== 'stone' || !b) return null; setSpringBuff(b.kind, b.pct, b.minutes, b.label, null); return b;
+}
+
 // ---------- v0.43.2 Hot springs and bathhouses: soaking, steam, and indoor pools (data/springs.json baths) ----------
 export const bathList = () => D.springs?.baths || [];
 export const bathFor = buildingId => bathList().find(b => b.building === buildingId) || null;

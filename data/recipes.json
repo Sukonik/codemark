@@ -6,17 +6,18 @@
    "skill": "cooking",
    "blurb": "A warm fire and a keeper who lets you use it.",
    "shops": [
-    "saltby_tavern",
-    "tavern",
     "cairn_canteen",
     "cairn_inn",
-    "marisol_inn",
-    "gateway_inn",
-    "dunmore_inn",
-    "kingsreach_inn",
-    "cs_warung_arus",
+    "camp_fire",
+    "cs_anemone_inn",
     "cs_thatch_inn",
-    "cs_anemone_inn"
+    "cs_warung_arus",
+    "dunmore_inn",
+    "gateway_inn",
+    "kingsreach_inn",
+    "marisol_inn",
+    "saltby_tavern",
+    "tavern"
    ]
   },
   "anvil": {
@@ -955,6 +956,47 @@
     "spring_tea": 2
    },
    "xp": 14
+  },
+  {
+   "id": "r_camp_skewers",
+   "station": "hearth",
+   "name": "Camp skewers",
+   "level": 1,
+   "needs": {
+    "raw_meat": 2
+   },
+   "makes": {
+    "camp_skewer": 2
+   },
+   "xp": 8
+  },
+  {
+   "id": "r_campfire_fish",
+   "station": "hearth",
+   "name": "Campfire fish",
+   "level": 1,
+   "needs": {
+    "mackerel": 1,
+    "sea_salt": 1
+   },
+   "makes": {
+    "campfire_fish": 1
+   },
+   "xp": 8
+  },
+  {
+   "id": "r_baked_apples",
+   "station": "hearth",
+   "name": "Baked apples",
+   "level": 1,
+   "needs": {
+    "apple": 2,
+    "honey": 1
+   },
+   "makes": {
+    "baked_apples": 2
+   },
+   "xp": 9
   }
  ]
 }

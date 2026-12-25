@@ -39,7 +39,10 @@
    "number": 4,
    "name": "Real Battles III: Enemy Intelligence",
    "description": "Optional land enemy personalities: aggressive, defensive, cowardly, protective, territorial and tactical. Ranged enemies use their own weapon range; existing Urulok tactics are retained. Independent of difficulty.",
-   "instructions": ["Turn ON outside combat to enable enemy personalities. Trolls charge, wounded bandits retreat, hirelings advance cautiously and wolves flank. Discover enemies to read their tactics in the Bestiary.", "Turn OFF to retain classic movement. Enemy health, damage, rewards and save progression are unchanged by this toggle."],
+   "instructions": [
+    "Turn ON outside combat to enable enemy personalities. Trolls charge, wounded bandits retreat, hirelings advance cautiously and wolves flank. Discover enemies to read their tactics in the Bestiary.",
+    "Turn OFF to retain classic movement. Enemy health, damage, rewards and save progression are unchanged by this toggle."
+   ],
    "version": "0.40",
    "defaultEnabled": false,
    "implemented": true,
@@ -64,6 +67,17 @@
     "Press F to manage your party, see available slots and track Kinship and Romance XP.",
     "For everyday travel, four followers are recommended. Larger parties are optional."
    ]
+  },
+  {
+   "id": "camping-and-hunting",
+   "number": 6,
+   "name": "Camping and Hunting",
+   "description": "Portable camping from Jon Saphir's Thumb Drive 18 (campfire, cooking, a wooden cabin or stone lodge, a camp button at the top left) and a better way to hunt: a Hunt button (key H) that shoots a brown arrow or slashes, a Hunting skill with perks. Switch it off for the plain game; nothing you own is lost.",
+   "version": "0.44",
+   "defaultEnabled": true,
+   "implemented": true,
+   "dependencies": [],
+   "conflicts": []
   }
  ]
 }
