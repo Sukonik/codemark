@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.43.2",
+   "name": "Hot Springs",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Hot springs arrive, outdoors and indoors, with swimming. Six outdoor hot springs steam softly while you are near, and five bathhouses (Cinder Steam Baths, Moonsteam Hot Spring, Coastal Spa, Whisper Spring Baths and Tidewater Baths) are now walk-in, each with an indoor pool you can swim in. Stand still in hot water for half a minute to soak: you are healed, mana returns and your followers warm to you once a day. Leaving a hot spring gives Steamed, leaving a cool one gives Crisp. Swimming is half XP in hot water and about six minutes in it makes you slow, never hurt. Spa robes, towel wraps and towel and trunks are new Wardrobe styles sold at the counters, and the keeper offers to dress everyone.",
+   "highlights": [
+    "6 outdoor hot springs with milky warm water and steam (off with battery saver or reduced motion)",
+    "5 walk-in bathhouses with indoor pools you can swim in, benches, lanterns and their own door",
+    "Soaking: 30 quiet seconds in hot water gives Soaked (strong regen for an hour, mana back, followers warm to you once a day)",
+    "Steamed after hot springs, Crisp after cool springs; half swimming XP and a too-warm slowdown in hot water",
+    "Spa robe, towel wrap and towel and trunks in the Wardrobe, sold at the five counters",
+    "Door menu: go in to the pools, or the counter; keeper offers robes, swimwear or as we are; leave and change back",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "moonsteam-pool.png",
+    "soaked.png",
+    "bath-dialog.png",
+    "bath-swim.png",
+    "phone-soaked.png",
+    "phone-bath-swim.png"
+   ]
+  },
+  {
    "version": "v0.43.1.1",
    "name": "The Bleach Six",
    "date": "2026-12-25",
