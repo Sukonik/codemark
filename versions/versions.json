@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.44.5",
+   "name": "Rescue Pass",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "A follower pass over the raider rescue. The kidnapped follower is now actually there at the hideout, sitting by the fire between the tents with a name tag. Beating the last captor opens the way, and you walk up and press Free to untie them; they say a reunion line and rejoin you. The reward grows with how far you travelled, and Lumen reminds you every few days if someone is still missing.",
+   "highlights": [
+    "The captive follower is shown at the hideout with a name tag",
+    "Beating the captors no longer frees them on the spot: walk up and press Free",
+    "Four reunion lines; reward is 40 gold plus half a gold per tile of the trip, a trade good and affection",
+    "Quest Compass says 'Free <name>' once the captors are down",
+    "Lumen reminds you every 3 days while a follower is missing",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "hideout.png",
+    "captors-down.png",
+    "free-prompt.png",
+    "reunion.png",
+    "phone-free-prompt.png",
+    "phone-reunion.png"
+   ]
+  },
+  {
    "version": "v0.44.4",
    "name": "Rare Game",
    "date": "2026-12-25",

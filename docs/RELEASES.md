@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.44.5 Rescue Pass** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.44.5/) · [guide](release-guides.md#rescue-pass-v0445)) 2026-12-25. v0.44.5: Rescue Pass.
+
 **v0.44.4 Rare Game** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.44.4/) · [guide](release-guides.md#rare-game-v0444)) 2026-12-25. v0.44.4: Rare Game.
 
 **v0.44.3 Raiders** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.44.3/) · [guide](release-guides.md#raiders-v0443)) 2026-12-25. v0.44.3: Raiders.
@@ -848,7 +850,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.44.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.44.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.44.5** Rescue Pass | 2026-12-25 | Rescue Pass: captive at the hideout, untie prompt, reunion lines, distance reward, reminders | [Play](https://sukonik.github.io/codemark/versions/v0.44.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.5/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.44.4** Rare Game | 2026-12-25 | Rare Game: five unique animals, tracks, trophies, Hunting Journal, Master Hunter | [Play](https://sukonik.github.io/codemark/versions/v0.44.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.4/m/) | [source](https://github.com/Sukonik/codemark/commit/87029ce) |
 | **v0.44.3** Raiders | 2026-12-25 | Raiders: a radiant kidnap and rescue tied to camping, with Compass guidance | [Play](https://sukonik.github.io/codemark/versions/v0.44.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.3/m/) | [source](https://github.com/Sukonik/codemark/commit/b79f2d1) |
 | **v0.44.2** Camp Upgrades | 2026-12-25 | Camp Upgrades: furniture, chest, springside camps, camp life and the night watch | [Play](https://sukonik.github.io/codemark/versions/v0.44.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.2/m/) | [source](https://github.com/Sukonik/codemark/commit/cbc14fd) |
