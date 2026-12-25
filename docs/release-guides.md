@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Wanderers Redesigned (v0.40.9.7.1)
+
+Wanderers redesigned.
+
 ## Boss Sizes and Wanderers (v0.40.9.7)
 
 Boss sizes and Wanderers.
