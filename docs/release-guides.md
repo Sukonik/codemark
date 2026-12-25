@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Deepstone Castle Fort (v0.42.6)
+
+Deepstone Castle Fort.
+
 ## Adapted Mobs (v0.42.5)
 
 Adapted Mobs.

@@ -1374,6 +1374,144 @@
    "member": "mya_thalia_storm",
    "blurb": "Mya's signature ring. +21 health. A band of storm-grey iron. +4 damage and +6 defense, and a pulse in your chest. DRAFT.",
    "defense": 6
+  },
+  {
+   "id": "ilsa_emberheart_ring",
+   "name": "Emberheart Ring",
+   "slot": "ring",
+   "tier": "super",
+   "color": "#e0602a",
+   "stat": {
+    "damage": 1
+   },
+   "buff": {
+    "kind": "lifesteal",
+    "base": 10,
+    "step": 3
+   },
+   "unique": true,
+   "blurb": "A ring of dull red gold. It drinks a little of every blow you land, and gives it back."
+  },
+  {
+   "id": "ilsa_deepwater_pendant",
+   "name": "Deepwater Pendant",
+   "slot": "jewelry",
+   "tier": "super",
+   "color": "#4a9ac0",
+   "stat": {
+    "waterResist": 20
+   },
+   "buff": {
+    "kind": "resist",
+    "base": 8,
+    "step": 2
+   },
+   "unique": true,
+   "blurb": "A blue stone from the deep lake, set in silver. It turns a little of every hit aside, and keeps you steady in water."
+  },
+  {
+   "id": "ilsa_lanternstone_circlet",
+   "name": "Lanternstone Circlet",
+   "slot": "crown",
+   "tier": "super",
+   "color": "#f0d060",
+   "stat": {
+    "light": 30
+   },
+   "buff": {
+    "kind": "luck",
+    "base": 12,
+    "step": 4
+   },
+   "unique": true,
+   "blurb": "A slim circlet with a stone that holds light. Dark places look kinder, and so do drop tables."
+  },
+  {
+   "id": "ilsa_hammerheart_brooch",
+   "name": "Hammerheart Brooch",
+   "slot": "neck",
+   "tier": "super",
+   "color": "#c0c8d0",
+   "stat": {
+    "maxHp": 12
+   },
+   "buff": {
+    "kind": "thorns",
+    "base": 20,
+    "step": 5
+   },
+   "unique": true,
+   "blurb": "A brooch shaped like a small hammer. Whoever hurts you feels it a little, and you feel sturdier."
+  },
+  {
+   "id": "ilsa_veinglass_bracelet",
+   "name": "Veinglass Bracelet",
+   "slot": "wrist",
+   "tier": "super",
+   "color": "#a060d0",
+   "stat": {
+    "speed": 6
+   },
+   "buff": {
+    "kind": "stun",
+    "base": 5,
+    "step": 1
+   },
+   "unique": true,
+   "blurb": "A bracelet of purple glass threaded with silver. It can stun a foe on a hit, and your feet feel light."
+  },
+  {
+   "id": "ilsa_mendstone_ring",
+   "name": "Mendstone Ring",
+   "slot": "ring",
+   "tier": "super",
+   "color": "#60c080",
+   "stat": {
+    "maxHp": 8
+   },
+   "buff": {
+    "kind": "heal",
+    "base": 2,
+    "step": 1
+   },
+   "unique": true,
+   "blurb": "A green ring that mends a little on every hit. Ilsa made it for a miner who never came back for it."
+  },
+  {
+   "id": "ilsa_kings_thanks_pendant",
+   "name": "King's Thanks Pendant",
+   "slot": "jewelry",
+   "tier": "super",
+   "color": "#e0b040",
+   "stat": {
+    "maxHp": 15,
+    "damage": 1
+   },
+   "buff": {
+    "kind": "oathWard",
+    "base": 15,
+    "step": 5
+   },
+   "unique": true,
+   "blurb": "Made from the king's own gold, cut for the one who kept his jeweler's contract. Take less damage from every foe."
+  },
+  {
+   "id": "ilsa_deepsong_ring",
+   "name": "Deepsong Ring",
+   "slot": "ring",
+   "tier": "super",
+   "color": "#f0f0ff",
+   "stat": {
+    "light": 20,
+    "damage": 1
+   },
+   "buff": {
+    "kind": "sporeWard",
+    "base": 30,
+    "step": 5
+   },
+   "unique": true,
+   "blurb": "A pale ring that hums in the dark and keeps spore air and poison from biting so hard."
   }
  ],
  "slots": [

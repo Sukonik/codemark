@@ -4626,6 +4626,94 @@
      ]
     }
    ]
+  },
+  {
+   "id": "ilsa_manor",
+   "title": "The Street of Stones",
+   "giver": "ilsa_brightvein",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "hammerdeepOpen"
+    }
+   ],
+   "hint": "Ilsa Brightvein, the dwarven jeweler in Deepstone, wants you to buy the empty manor across the street.",
+   "done": [
+    [
+     "Ilsa Brightvein",
+     "Now it is a proper street. Come by whenever you like. I never run out of ideas, and I will not let you leave empty-handed."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "hdJewelerSet": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Ilsa Brightvein out, at Brightvein Jewelers.",
+     "dialog": [
+      [
+       "Ilsa Brightvein",
+       "That manor across the street has been empty for years. A street without neighbors is a street without customers. My royal contract with King Borin ends this winter, and he will not renew it for a quiet street."
+      ],
+      [
+       "Ilsa Brightvein",
+       "You look like someone with gold and good taste. Buy the Deepstone Castle Fort, live in it, or do not, I do not mind. It pays you rent from my trade every morning, and I will make something for you now and then. You will like it."
+      ]
+     ]
+    },
+    {
+     "text": "Buy the Deepstone Castle Fort across the street.",
+     "wait": {
+      "flag": "hdManorBought"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        180,
+        618
+       ],
+       "name": "Deepstone Castle Fort"
+      }
+     ],
+     "again": [
+      [
+       "Ilsa Brightvein",
+       "The fort is just across the street. The deed is there, and I am told it takes about three thousand two hundred gold. A great deal. A fair deal."
+      ]
+     ]
+    },
+    {
+     "text": "King Borin wants to thank you. Visit him in the Deepstone Hall.",
+     "wait": {
+      "flag": "ilsaContractExtended"
+     },
+     "mapTargets": [
+      {
+       "npc": "borin_deepstone"
+      }
+     ],
+     "again": [
+      [
+       "Ilsa Brightvein",
+       "Go and see Borin. He will thank you, and he will pretend it was his idea."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Ilsa the news.",
+     "dialog": [
+      [
+       "Ilsa Brightvein",
+       "He extended my contract? Ten years? Oh. Oh, that is good. Here, please, wait there. I have something for you."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }
