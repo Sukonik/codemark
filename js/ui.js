@@ -700,6 +700,47 @@ function renderPack(id) {
     <p><b>${p.gold} gold</b> in the pack. You have ${S.gold}. <button class="ghost" data-a="pgold" data-id="${id}" data-n="10">Give 10</button><button class="ghost" data-a="pgold" data-id="${id}" data-n="-10">Take 10</button></p>
     <h3 class="section">In the pack</h3><ul class="list">${theirs || '<li class="row"><small>Nothing but the weapon.</small></li>'}</ul><h3 class="section">From your backpack</h3><ul class="list">${mine || '<li class="row"><small>Your backpack is empty.</small></li>'}</ul>`;
 }
+// ---------- v0.42.1 Wardrobe: one tab for your outfits and your followers' outfits ----------
+let wdPerson = 'you', wdSet = null, wdPick = null;
+const WD_SWATCH = c => `<button class="ghost wdsw" data-w="color" data-v="${c}" style="background:${c};width:26px;height:26px;border-radius:50%;padding:0;border:2px solid #fff6" aria-label="${c}"></button>`;
+function renderWardrobe() {
+  const people = G.wardrobePeople(); if (!people.includes(wdPerson)) wdPerson = 'you';
+  const worn = G.wornSet(wdPerson), set = wdSet || worn, sets = G.WD().sets, setDef = sets.find(s => s.id === set) || sets[0];
+  let h = `<p class="fmeta">Dress yourself and your followers. Outfits are cosmetic. Swimwear can be worn anywhere, and its swimming XP bonus counts only while the wearer swims (+${G.WD().bonus.swimHeroPct}% for you, +${G.WD().bonus.swimFollowerPct}% for each follower in swimwear, up to +${G.WD().bonus.swimCapPct}%). Right now: <b>+${G.swimBonusPct()}%</b>.</p>`;
+  h += `<div class="btns">${people.map(id => `<button class="${id === wdPerson ? 'primary' : 'ghost'}" data-w="person" data-v="${id}">${esc(id === 'you' ? 'You' : G.wardrobeName(id).split(' ')[0])}${G.wornSet(id) !== 'everyday' ? ' · ' + esc(sets.find(s => s.id === G.wornSet(id))?.name || '') : ''}</button>`).join('')}</div>`;
+  h += `<h3 class="section">${esc(G.wardrobeName(wdPerson))} is wearing: ${esc(sets.find(s => s.id === worn)?.name || 'Everyday')}</h3>`;
+  h += `<div class="btns">${sets.map(s => `<button class="${s.id === set ? 'primary' : 'ghost'}" data-w="set" data-v="${s.id}">${esc(s.name)}${s.id === worn ? ' ✓' : ''}</button>`).join('')}</div><small>${esc(setDef.blurb)}</small>`;
+  if (set === 'everyday') {
+    const own = wdPerson !== 'you' && G.followerWardrobeAvailable(wdPerson), chosen = own ? G.followerWardrobe(wdPerson) : null;
+    h += `<div class="btns" style="margin-top:8px"><button class="${worn === 'everyday' ? 'primary' : 'ghost'}" data-w="wear" data-v="everyday">Wear everyday clothes</button></div>`;
+    if (own) h += `<div class="fquest"><b>Clothing colors</b><div class="btns"><button class="${!chosen ? 'primary' : 'ghost'}" data-w="ecolor" data-v="original">Original</button>${G.WARDROBE_PRESETS.map(p => `<button class="${chosen?.id === p.id ? 'primary' : 'ghost'}" data-w="ecolor" data-v="${p.id}">${p.name}</button>`).join('')}<label class="ghost" style="padding:6px 10px">Custom <input type="color" data-w="ecustom" value="${chosen?.color || '#42634f'}"></label></div></div>`;
+    else h += `<p class="fmeta">Your everyday look comes from your crest colors and your gear.</p>`;
+  } else {
+    const styles = G.wardrobeStyles(set).filter(st => G.styleFits(st, wdPerson)), cur = G.S.wardrobe.sets?.[wdPerson]?.[set], sel = wdPick && styles.some(s => s.id === wdPick) ? wdPick : (cur?.style || styles.find(G.styleOwned)?.id || styles[0]?.id);
+    wdPick = sel;
+    h += `<ul class="list wdgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:0;list-style:none">` + styles.map(st => { const own = G.styleOwned(st);
+      return `<li class="r-card" style="padding:8px;text-align:center;${st.id === sel ? 'outline:2px solid var(--gold,#e8c15a)' : ''}"><canvas data-prev="${st.id}" width="96" height="96" style="width:96px;height:96px"></canvas><div><b>${esc(st.name)}</b></div><small>${esc(st.blurb)}</small><div class="btns" style="justify-content:center;margin-top:6px">${own ? `<button class="${st.id === sel ? 'primary' : 'ghost'}" data-w="style" data-v="${st.id}">${G.outfitChoice(wdPerson)?.style.id === st.id && worn === set ? 'Wearing' : 'Wear'}</button>` : `<span class="tag-planned">${st.price} gold at coastal markets and resorts</span>`}</div></li>`; }).join('') + '</ul>';
+    if (styles.length) h += `<div class="fquest"><b>Color</b><div class="btns">${G.WD().colors.map(WD_SWATCH).join('')}<label class="ghost" style="padding:6px 10px">Custom <input type="color" data-w="ccustom" value="${cur?.color || G.WD().colors[0]}"></label></div></div>`;
+    if (styles.some(G.styleOwned)) h += `<div class="btns" style="margin-top:8px"><button class="ghost" data-w="all">Dress me and my party like this</button></div>`;
+  }
+  return h;
+}
+function bindWardrobe(body) {
+  const draw = () => body.querySelectorAll('canvas[data-prev]').forEach(cv => { const st = G.WD().styles.find(s => s.id === cv.dataset.prev), rec = st && G.outfitPreview(wdPerson, st, G.S.wardrobe.sets?.[wdPerson]?.[st.set]?.color || null); if (!rec) return; try { const f = v6frame(rec, 'idle', 0), c = cv.getContext('2d'); c.clearRect(0, 0, 96, 96); c.drawImage(f, 0, 0, 96, 96); } catch (e) { /* no preview */ } });
+  draw();
+  body.onchange = e => { const t = e.target; if (t.matches('[data-w="ecustom"]')) { G.setFollowerWardrobe(wdPerson, 'custom', t.value); renderSheet(); } else if (t.matches('[data-w="ccustom"]')) { const set = wdSet || G.wornSet(wdPerson); if (wdPick) G.setOutfit(wdPerson, set, wdPick, t.value); renderSheet(); } };
+  body.onclick = e => {
+    const b = e.target.closest('[data-w]'); if (!b) return; const a = b.dataset.w, v = b.dataset.v, set = wdSet || G.wornSet(wdPerson);
+    if (a === 'person') { wdPerson = v; wdSet = null; wdPick = null; }
+    else if (a === 'set') { wdSet = v; wdPick = null; if (v === 'everyday') { /* browse only; Wear everyday clothes puts them on */ } }
+    else if (a === 'wear') G.setWornSet(wdPerson, v);
+    else if (a === 'ecolor') G.setFollowerWardrobe(wdPerson, v);
+    else if (a === 'style') { wdPick = v; if (G.setOutfit(wdPerson, set, v)) toast(`${G.wardrobeName(wdPerson).split(' ')[0]} puts on the ${G.WD().styles.find(s => s.id === v).name.toLowerCase()}.`, 'good'); }
+    else if (a === 'color') { if (wdPick && G.setOutfit(wdPerson, set, wdPick, v)) { /* recolored */ } }
+    else if (a === 'all') { const n = G.dressEveryone(set, wdPick, G.S.wardrobe.sets?.[wdPerson]?.[set]?.color); toast(n ? `Dressed ${n} ${n === 1 ? 'person' : 'people'}.` : 'That outfit does not fit everyone yet.', n ? 'good' : ''); }
+    renderSheet();
+  };
+}
 function renderFollowers() {
   if (packSel && G.partyIds().includes(packSel)) return renderPack(packSel); packSel = null;
   const S = G.S, F = G.D.followers, party = G.partyIds(), dests = G.destinations();
@@ -1073,7 +1114,7 @@ const MENU = [
   { id: 'world', label: 'World', pages: ['worldmap', 'guide', 'map', 'land', 'farm', 'guilds', 'teaparty', 'houses', 'bestiary', 'adapt', 'log'] },
   { id: 'property', label: 'Property', pages: ['property'] },
   { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures', 'estates'] },
-  { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook', 'rings'] },
+  { id: 'people', label: 'People', pages: ['followers', 'wardrobe', 'companions', 'staff', 'horse', 'vehicle', 'markbook', 'rings'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
   { id: 'save', label: 'Save', pages: ['save'] },
   { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons', 'difficulty'] },
@@ -1112,6 +1153,7 @@ export function openMenu(active) {
     { id: 'adapt', label: 'Adaptations', render: renderAdaptations },
     { id: 'log', label: 'Log', render: renderLog },
     { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
+    { id: 'wardrobe', label: 'Wardrobe', render: renderWardrobe, bind: bindWardrobe, on: true },   // v0.42.1
     { id: 'horse', label: 'Horse', render: renderHorse, bind: bindHorse, on: !!G.horse() },
     { id: 'vehicle', label: 'Vehicle', render: renderVehicle, bind: bindVehicle, on: G.vehOwned().length > 0 },
     { id: 'staff', label: 'Staff', render: renderStaff, bind: bindStaff, on: G.S.crew.length > 0 || Object.keys(G.S.rescues || {}).length > 0 },

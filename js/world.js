@@ -2110,10 +2110,10 @@ export class WorldScene extends Phaser.Scene {
   // Keep one generated wardrobe texture per person; discard old idle/walk frames after switching.
   applyFollowerWardrobe(n) {
     if (!n || n.lazyArt || !n.s?.anims || n.id === 'annastasia') return;
-    const pick = G.followerWardrobe(n.id), signature = pick?.color || '', base = 'v6_' + n.id;
+    const pick = G.followerWardrobe(n.id), op = G.outfitPatch(n.id), signature = (pick?.color || '') + (op ? '|' + op.outfit + op.primary : ''), base = 'v6_' + n.id;
     if ((n.wardrobeSignature || '') === signature) return;
     let next = base;
-    if (pick) {
+    if (pick || op) {
       const slot = n.wardrobeSlot === 1 ? 0 : 1;
       next = registerPerson(this, 'wardrobe_' + n.id + '_' + slot, G.followerWardrobeRecipe(n.id), G.D.sprites.px || 96);
       if (!next) return;
@@ -2122,7 +2122,7 @@ export class WorldScene extends Phaser.Scene {
     if (!this.textures.exists(next)) return;
     const old = n.wardrobeKey;
     n.s.stop(); n.s.setTexture(next, 'idle_0'); n.s.play(next + ':idle');
-    this.v6[n.id] = next; n.wardrobeSignature = signature; n.wardrobeKey = pick ? next : null;
+    this.v6[n.id] = next; n.wardrobeSignature = signature; n.wardrobeKey = (pick || op) ? next : null;
     if (n.w) n.w.tx = null;
     if (old && old !== next) {
       for (const a of ['idle','walk']) if (this.anims.exists(old + ':' + a)) this.anims.remove(old + ':' + a);
