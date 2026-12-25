@@ -12024,11 +12024,11 @@
    {
     "name": "Lisa Friedman",
     "where": "The Builders' Hall",
-    "who": "Human. Court administrator of Yuhold, age 28.",
-    "unique": "Court administrator of Yuhold. Perk: Earns 15 percent more Stewardship XP while she is with you.",
+    "who": "Human. Court administrator and swordswoman of Yuhold, age 28.",
+    "unique": "Court administrator and swordswoman of Yuhold. Perk: Earns 15 percent more Stewardship XP and hits 1 harder while she is with you. Give her a mink or fox pelt and she finds you a new weapon on the road.",
     "design": {
-     "appearance": "Long hair, coat.",
-     "signature": "scroll",
+     "appearance": "Ponytail hair, custom.",
+     "signature": "sword",
      "hook": "The 42."
     },
     "setting": "The 42",
@@ -12037,11 +12037,11 @@
    {
     "name": "Jean Light",
     "where": "The Jewel Enchanters' Hall",
-    "who": "Human. Lamp-keeper of Thalassor, age 26.",
-    "unique": "Lamp-keeper of Thalassor. Perk: A warm light: 3 percent better luck while she is with you.",
+    "who": "Human. Armored lamp-warden of Thalassor, age 26.",
+    "unique": "Armored lamp-warden of Thalassor. Perk: You take 2 percent less damage, get 2 percent better luck and earn 5 percent more swimming XP while she is with you.",
     "design": {
-     "appearance": "Long hair, custom.",
-     "signature": "wand",
+     "appearance": "Ponytail hair, armor.",
+     "signature": "sword",
      "hook": "The 42."
     },
     "setting": "The 42",
@@ -12098,6 +12098,32 @@
     },
     "setting": "The 42",
     "proposed": true
+   },
+   {
+    "name": "Alice Guardian",
+    "where": "The Lamplit Cup",
+    "who": "Dark elf. Protector and swordswoman, age 30.",
+    "unique": "Protector and swordswoman. Perk: Protector: you take 3 percent less damage and she hits 1 harder with a sword while she is with you. She charges often. Romance her and she listens more.",
+    "design": {
+     "appearance": "Ponytail hair, custom.",
+     "signature": "sword",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   },
+   {
+    "name": "June Tide",
+    "where": "Harbor Watch",
+    "who": "Human. Harbor official and singer, age 20.",
+    "unique": "Harbor official and singer. Perk: Sails 10 percent faster, earns 5 percent more swimming XP and 15 percent more Music XP while she is with you. She sings as you travel, and teaches you songs.",
+    "design": {
+     "appearance": "Long hair, custom.",
+     "signature": "lute",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
    }
   ],
   "Deepstone (proposed)": [
@@ -12132,8 +12158,8 @@
    {
     "name": "Ellen Juniper",
     "where": "The Black Sand Garden",
-    "who": "Human. Archivist and quartermaster, age 27.",
-    "unique": "Archivist and quartermaster. Perk: Keeps the books: 12 percent more stewardship and commerce XP while she is with you.",
+    "who": "Human. Archivist, mage and quartermaster, age 41.",
+    "unique": "Archivist, mage and quartermaster. Perk: Keeps the books: 12 percent more stewardship and commerce XP while she is with you.",
     "design": {
      "appearance": "Long hair, custom.",
      "signature": "staff",

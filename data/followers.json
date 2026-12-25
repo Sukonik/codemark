@@ -10387,21 +10387,22 @@
   {
    "id": "lisa_friedman",
    "perk": {
-    "xp_stewardship": 15
+    "xp_stewardship": 15,
+    "meleeDmg": 1
    },
-   "perkText": "Earns 15 percent more Stewardship XP while she is with you.",
+   "perkText": "Earns 15 percent more Stewardship XP and hits 1 harder while she is with you. Give her a mink or fox pelt and she finds you a new weapon on the road.",
    "role": "combat",
-   "roleLabel": "Court administrator",
-   "weapon": "staff",
-   "hit": 4,
-   "everyMs": 1150,
-   "join": "Lisa Friedman, court administrator. I keep the forge city's ledgers, and so far the ledgers have kept me.",
+   "roleLabel": "Court swordswoman",
+   "weapon": "sword",
+   "hit": 6,
+   "everyMs": 900,
+   "join": "Lisa Friedman, court administrator of Yuhold. Ledgers by morning, short sword by afternoon, and I am very good at both.",
    "advice": [],
    "buffName": "Lisa's Way",
-   "buffText": "Earns 15 percent more Stewardship XP while she is with you.",
+   "buffText": "Earns 15 percent more Stewardship XP and hits 1 harder while she is with you. Give her a mink or fox pelt and she finds you a new weapon on the road.",
    "talk": {
     "join": [
-     "Lisa Friedman, court administrator. I keep the forge city's ledgers, and so far the ledgers have kept me.",
+     "Lisa Friedman, court administrator of Yuhold. Ledgers by morning, short sword by afternoon, and I am very good at both.",
      "A task done is a worry gone. Let us go find some.",
      "I keep a ledger. If it helps, I will note what you do and keep score for you.",
      "Do not be alarmed if I check the road ahead twice. I check everything twice. I am delightful about it.",
@@ -10446,8 +10447,8 @@
        "towns": 3
       },
       "say": [
-       "Three towns' worth of paperwork, and all of it fascinating.",
-       "A very well-kept ledger. It is also a good paperweight."
+       "Three towns' worth of paperwork, and all of it fascinating. Also three towns' worth of people who needed a good swordswoman.",
+       "A little something from the Yuhold treasury. Strictly for expenses."
       ],
       "gift": {
        "gold": 120
@@ -10459,21 +10460,206 @@
   {
    "id": "jean_light",
    "perk": {
-    "luckPct": 3
+    "defense": 2,
+    "swimXpPct": 5,
+    "luckPct": 2
    },
-   "perkText": "A warm light: 3 percent better luck while she is with you.",
+   "perkText": "You take 2 percent less damage, get 2 percent better luck and earn 5 percent more swimming XP while she is with you.",
    "role": "combat",
-   "roleLabel": "Lamp-keeper",
+   "roleLabel": "Lamp-warden",
+   "weapon": "greatsword",
+   "hit": 7,
+   "everyMs": 1100,
+   "join": "Jean Light, lamp-warden! Silver armor, big sword, bigger smile. Every lighthouse on the coast has a little of my work in it.",
+   "advice": [],
+   "buffName": "Jean's Way",
+   "buffText": "You take 2 percent less damage, get 2 percent better luck and earn 5 percent more swimming XP while she is with you.",
+   "talk": {
+    "join": [
+     "Jean Light, lamp-warden! Silver armor, big sword, bigger smile. Every lighthouse on the coast has a little of my work in it.",
+     "I fight best beside people who know their jobs. Find me an archer, a mage, a blade. We will make a good team.",
+     "Steady now. Count the enemies, count the exits, then count your friends. The last number should be bigger.",
+     "I will take the front. Do not argue. I like the front.",
+     "If I shout 'down', go down. I have never been wrong about down.",
+     "I trained for years to stand in the way of things. I would like to do it for you.",
+     "Do not let me chase a fight for its own sake. Pull my sleeve.",
+     "Right. Lead on. If anything bites, I am your answer."
+    ],
+    "kinship": [
+     "You watch the flanks without being told. That is what a team is.",
+     "I do not trust easily. You made it easy.",
+     "My old unit is gone. Standing next to you feels like the first day of a new one.",
+     "I will always step in front of you. Please do not let that make you reckless."
+    ],
+    "romance": [
+     "I have fought a lot of enemies. None of them made my heart race like you walking into a room.",
+     "I am not good with words. I am good with showing up. I will always show up.",
+     "Stand next to me. Not behind. I want to see your face when we win.",
+     "I would carry you out of a fire and then tell you off for walking into it. Both are love.",
+     "I have never lost a fight I really cared about. I am not losing this one either.",
+     "Tell me when you are ready to rest. I will keep the watch and think of you the whole time."
+    ],
+    "later": {
+     "any": [
+      "We have not been attacked in two days. I find it suspicious. I am reading the hedges.",
+      "My shield is polished. The road is not. That is a metaphor, I think."
+     ],
+     "kinship": [
+      "I picked the camp spot because you like the east wind. It is nothing."
+     ],
+     "romance": [
+      "I held the first watch so you could sleep. You smiled in your sleep. I noticed."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Swim together",
+      "when": {
+       "swim": 1
+      },
+      "say": [
+       "Water! The armor is in the bag and I am a very happy lamp-warden.",
+       "A blade my father kept by the lamp. It is yours to carry now."
+      ],
+      "gift": {
+       "classes": [
+        "sword",
+        "greatsword"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "alice_guardian",
+   "perk": {
+    "defense": 3,
+    "swordDmg": 1
+   },
+   "perkText": "Protector: you take 3 percent less damage and she hits 1 harder with a sword while she is with you. She charges often. Romance her and she listens more.",
+   "role": "combat",
+   "roleLabel": "Protector",
+   "weapon": "greatsword",
+   "hit": 8,
+   "everyMs": 1100,
+   "join": "Alice Guardian. Dark elf, and a distant cousin of Peri Vel'Shara, so be nice. I am the one who stands in front of people. It is my favourite thing.",
+   "advice": [],
+   "buffName": "Alice's Way",
+   "buffText": "Protector: you take 3 percent less damage and she hits 1 harder with a sword while she is with you. She charges often. Romance her and she listens more.",
+   "talk": {
+    "join": [
+     "Alice Guardian. Dark elf, and a distant cousin of Peri Vel'Shara, so be nice. I am the one who stands in front of people. It is my favourite thing.",
+     "I fight best beside people who know their jobs. Find me an archer, a mage, a blade. We will make a good team.",
+     "Steady now. Count the enemies, count the exits, then count your friends. The last number should be bigger.",
+     "I will take the front. Do not argue. I like the front.",
+     "If I shout 'down', go down. I have never been wrong about down.",
+     "I trained for years to stand in the way of things. I would like to do it for you.",
+     "Do not let me chase a fight for its own sake. Pull my sleeve.",
+     "Right. Lead on. If anything bites, I am your answer."
+    ],
+    "kinship": [
+     "You watch the flanks without being told. That is what a team is.",
+     "I do not trust easily. You made it easy.",
+     "My old unit is gone. Standing next to you feels like the first day of a new one.",
+     "I will always step in front of you. Please do not let that make you reckless."
+    ],
+    "romance": [
+     "You are the first person I have wanted to protect on purpose. Usually it is a job. With you it is a wish.",
+     "I used to rush into everything. Then you asked me to wait, and I waited, and I liked it. Do not tell anyone.",
+     "I will listen to you more from now on. Every order, every plan, every sigh. I mean it, truly.",
+     "If a blade comes for you, it finds me. If a heartbreak comes for you, it finds me too, and I will fight that as well.",
+     "Kiss me before the next fight. For luck. Mostly for luck.",
+     "I promise to hold the line, and to listen. In that order, now. You come first."
+    ],
+    "later": {
+     "any": [
+      "We have not been attacked in two days. I find it suspicious. I am reading the hedges.",
+      "My shield is polished. The road is not. That is a metaphor, I think."
+     ],
+     "kinship": [
+      "I picked the camp spot because you like the east wind. It is nothing."
+     ],
+     "romance": [
+      "I held the first watch so you could sleep. You smiled in your sleep. I noticed. I always listen, even then."
+     ]
+    }
+   },
+   "kinFrom": 3,
+   "romFrom": 8,
+   "charge": {
+    "minFoes": 1,
+    "goblins": 1,
+    "cooldownMs": 24000,
+    "ms": 3000,
+    "mult": 1.8,
+    "listenMult": 2.4,
+    "ask": [
+     "Someone is about to bother you. May I charge them? I would be happy to charge them.",
+     "A foe! Permission to put myself between you and it!",
+     "Stay behind me. Charging in three, two..."
+    ],
+    "askRomance": [
+     "Love, may I charge? I promised I would ask, and I am asking nicely.",
+     "There are a few of them. With your leave, I will take the front. I always listen now, you know.",
+     "Shall I go first? You said to check with you. I am checking."
+    ],
+    "callBack": [
+     "Ah! A little help, please! I may have charged a bit far!",
+     "Back up! I did not think they would bite back so hard!",
+     "Now would be a lovely time to help me. Not that I need it. Help me."
+    ],
+    "callBackRomance": [
+     "You said to stay close, and I did not, and I am sorry! Help me, please!",
+     "I listened this time, I promise. It was a bigger group than it looked.",
+     "Your turn, love! They are all yours!"
+    ]
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Travel together for 3 days",
+      "when": {
+       "days": 3
+      },
+      "say": [
+       "Three days, and nobody has touched you. I am counting that as a personal success.",
+       "A heavy blade I carried through a hard winter. It likes you already."
+      ],
+      "gift": {
+       "classes": [
+        "sword",
+        "greatsword"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "june_tide",
+   "perk": {
+    "sailPct": 10,
+    "swimXpPct": 5,
+    "xp_music": 15
+   },
+   "perkText": "Sails 10 percent faster, earns 5 percent more swimming XP and 15 percent more Music XP while she is with you. She sings as you travel, and teaches you songs.",
+   "role": "combat",
+   "roleLabel": "Harbor singer",
    "weapon": "wand",
    "hit": 4,
    "everyMs": 1100,
-   "join": "Jean Light, lamp-keeper. Every lighthouse on the coast has a little of my work in it, and a little of my bad jokes.",
+   "join": "June Tide, harbor official! I keep the Saltby harbor orderly and I keep it singing. The singing is unofficial.",
    "advice": [],
-   "buffName": "Jean's Way",
-   "buffText": "A warm light: 3 percent better luck while she is with you.",
+   "buffName": "June's Way",
+   "buffText": "Sails 10 percent faster, earns 5 percent more swimming XP and 15 percent more Music XP while she is with you. She sings as you travel, and teaches you songs.",
    "talk": {
     "join": [
-     "Jean Light, lamp-keeper. Every lighthouse on the coast has a little of my work in it, and a little of my bad jokes.",
+     "June Tide, harbor official! I keep the Saltby harbor orderly and I keep it singing. The singing is unofficial.",
      "I know a hundred tales and three songs. The songs are better.",
      "If you sleep, I will tell you a story. If you do not sleep, I will tell you a longer one.",
      "Every road remembers someone. Let us give this one something good to remember.",
@@ -10509,23 +10695,63 @@
      ]
     }
    },
+   "sing": [
+    "Oh the tide comes in and the tide goes out, and I sail along with the gulls about...",
+    "Heave, ho, the harbor bell, the morning light is doing well...",
+    "Silver on the water, sapphire in the foam, I will sing you all the way back home...",
+    "Sing a little louder, the whales are listening! I have it on good authority!",
+    "La la la, the quest goes on, and the road is long, but so is this song!",
+    "Join a bards guild, the pay is sea shanties and the hours are lovely, la la la..."
+   ],
    "life": {
     "milestones": [
      {
-      "id": "m1",
-      "task": "Reach the Kingdom of Wisdom's Sacred Forest",
+      "id": "s1",
+      "task": "Learn Saltlight Lullaby",
       "when": {
-       "places": [
-        "ws_forest"
-       ]
+       "days": 2
       },
+      "song": "saltlight_lullaby",
       "say": [
-       "A forest older than any lamp. I will remember it.",
-       "A small lamp I made. It never goes out."
-      ],
-      "gift": {
-       "gold": 130
-      }
+       "I hummed this at the harbor every night. Here, I will teach you. It is called Saltlight Lullaby. It makes boats faster.",
+       "A song is better with friends. Maybe join a bards guild and sing it for others."
+      ]
+     },
+     {
+      "id": "s2",
+      "task": "Learn Sapphire Shanty",
+      "when": {
+       "towns": 2
+      },
+      "song": "sapphire_shanty",
+      "say": [
+       "Two towns, and still not tired of the sea. Let me teach you Sapphire Shanty. It makes you learn faster, like a good tune does.",
+       "My mother thinks I sing too much. She says it kindly."
+      ]
+     },
+     {
+      "id": "s3",
+      "task": "Learn Morning Swimsong",
+      "when": {
+       "swim": 1
+      },
+      "song": "morning_swimsong",
+      "say": [
+       "You swim! Of course you swim. Here is Morning Swimsong. It makes you quick in the water, and cheerful about it.",
+       "The bards guilds would love this one."
+      ]
+     },
+     {
+      "id": "s4",
+      "task": "Learn Tidewalker Chorus",
+      "when": {
+       "days": 6
+      },
+      "song": "tidewalker_chorus",
+      "say": [
+       "Six days together. This one is a good one. Tidewalker Chorus, for mending up after a hard road.",
+       "Now you know four of my songs. I have forty-one. Bring snacks."
+      ]
      }
     ]
    }
@@ -11103,6 +11329,48 @@
      [
       "Onette",
       "A very small prayer for a very large rush. Quite fitting. Say it anyway."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "ellen_juniper",
+   "b": "june_tide",
+   "talks": [
+    [
+     [
+      "Ellen",
+      "June. You are here. Of course you are here. Did you pack a scarf?"
+     ],
+     [
+      "June",
+      "Mother! I packed three. Also a lute, a sandwich and a tiny sapphire I may have borrowed."
+     ],
+     [
+      "Ellen",
+      "The sapphire is on your necklace. I know. I gave it to you."
+     ],
+     [
+      "June",
+      "Then I did not borrow it. Thank you for letting us travel together, captain."
+     ]
+    ],
+    [
+     [
+      "June",
+      "Mother, listen. Saltlight Lullaby, in two verses. Verse one: the tide comes in..."
+     ],
+     [
+      "Ellen",
+      "It is a lovely tune. The key wanders, but it is lovely."
+     ],
+     [
+      "June",
+      "That is the point. It wanders like the sea."
+     ],
+     [
+      "Ellen",
+      "Fair enough. Carry on, my dear. Quietly."
      ]
     ]
    ]

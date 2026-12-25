@@ -125,6 +125,50 @@
     "pct": 15
    },
    "text": "+15% skill XP for two hours"
+  },
+  {
+   "id": "saltlight_lullaby",
+   "name": "Saltlight Lullaby",
+   "level": 1,
+   "minutes": 120,
+   "buff": {
+    "kind": "sailSpeed",
+    "pct": 15
+   },
+   "text": "+15% boat speed for two hours"
+  },
+  {
+   "id": "sapphire_shanty",
+   "name": "Sapphire Shanty",
+   "level": 2,
+   "minutes": 120,
+   "buff": {
+    "kind": "xp",
+    "pct": 8
+   },
+   "text": "+8% skill XP for two hours"
+  },
+  {
+   "id": "morning_swimsong",
+   "name": "Morning Swimsong",
+   "level": 2,
+   "minutes": 120,
+   "buff": {
+    "kind": "swimSpeed",
+    "pct": 12
+   },
+   "text": "+12% swimming speed for two hours"
+  },
+  {
+   "id": "tidewalker_chorus",
+   "name": "Tidewalker Chorus",
+   "level": 3,
+   "minutes": 120,
+   "buff": {
+    "kind": "regen",
+    "pct": 40
+   },
+   "text": "Health comes back 40% faster for two hours"
   }
  ],
  "bards": [
