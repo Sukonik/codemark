@@ -12212,7 +12212,7 @@
    {
     "name": "Cleo Petra",
     "where": "Driftwood Spring",
-    "who": "Dogfolk. Gold-flourish mage, age 24.",
+    "who": "Human. Gold-flourish mage, age 24.",
     "unique": "Gold-flourish mage. Perk: She hits 2 harder with ranged attacks and you earn 8 percent more swimming XP while she is with you. She has her own quests.",
     "design": {
      "appearance": "Waves hair, custom.",
@@ -12229,6 +12229,86 @@
     "unique": "Shooting-star mage. Perk: Shooting stars: +3 damage after dark and +1 ranged damage while she is with you. She throws an odd explosive when foes crowd you.",
     "design": {
      "appearance": "Ponytail hair, custom.",
+     "signature": "none",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   }
+  ],
+  "Extra followers: the Bleach six (proposed)": [
+   {
+    "name": "Ichi Saki",
+    "where": "Sam's Weapons",
+    "who": "Human. Wandering blade, age 20.",
+    "unique": "Wandering blade. Perk: Stubborn: +2 melee damage and 1 percent less damage taken while he is with you. His slow, heavy crescent waves hit hard.",
+    "design": {
+     "appearance": "Spiky hair, custom.",
+     "signature": "sword",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   },
+   {
+    "name": "Yoru Hoina",
+    "where": "The Deep Seam Inn",
+    "who": "Human. Flash-step scout, age 30.",
+    "unique": "Flash-step scout. Perk: Flash step: +2 ranged damage and +1 damage after dark while she is with you. Her flashes come very fast.",
+    "design": {
+     "appearance": "Bob hair, custom.",
+     "signature": "none",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   },
+   {
+    "name": "Rangi Moto",
+    "where": "The Briny Cup",
+    "who": "Human. Ash-cloud lieutenant, age 29.",
+    "unique": "Ash-cloud lieutenant. Perk: Lucky and fond of a drink: 3 percent better luck and 12 percent more Brewing XP while she is with you. Her ash cloud hits groups.",
+    "design": {
+     "appearance": "Waves hair, custom.",
+     "signature": "none",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   },
+   {
+    "name": "Ori Ino",
+    "where": "The Free Clinic",
+    "who": "Human. Hairpin healer, age 22.",
+    "unique": "Hairpin healer. Perk: She mends you now and then and clears poison, and she adds 1 percent defense and 12 percent more Cooking XP while with you. Her hairpin shield bolts are gentle.",
+    "design": {
+     "appearance": "Long hair, custom.",
+     "signature": "none",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   },
+   {
+    "name": "Rei Jaba",
+    "where": "Deepfire Forge",
+    "who": "Human. Chain-whip brawler, age 27.",
+    "unique": "Chain-whip brawler. Perk: Chain-whip brawler: +2 melee damage and 1 percent less damage taken while he is with you. His whip comes back every time.",
+    "design": {
+     "appearance": "Swept hair, custom.",
+     "signature": "none",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   },
+   {
+    "name": "Toshi Gaya",
+    "where": "The Climbers' Lodge",
+    "who": "Human. Frost-shard captain, age 23.",
+    "unique": "Frost-shard captain. Perk: Clear head: +1 ranged damage and 1 percent less damage taken while he is with you. Frost shards fly quickly and an ice burst clears crowds.",
+    "design": {
+     "appearance": "Spiky hair, custom.",
      "signature": "none",
      "hook": "The 42."
     },

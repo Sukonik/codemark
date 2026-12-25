@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Bleach Six (v0.43.1.1)
+
+The Bleach Six.
+
 ## Natural Springs (v0.43.1)
 
 Natural Springs.

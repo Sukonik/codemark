@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.43.1.1",
+   "name": "The Bleach Six",
+   "date": "2026-12-25",
+   "commit": "92f1ffc",
+   "summary": "Cleo Petra is now a tanned human NPC with black hair and purple strands. Six new follower characters join early towns, each with a different ranged attack: Ichi Saki (Emberwell, slow heavy crescent waves), Yoru Hoina (Cairn, very fast flash darts), Rangi Moto (Saltby, ash cloud grenades and an ash burst), Ori Ino (Lyceria, hairpin bolts and healing), Rei Jaba (Cairn, a returning chain whip) and Toshi Gaya (Yuhold, frost stars and an ice burst). Inspirations are recorded in docs only.",
+   "highlights": [
+    "Cleo Petra is a tanned human now, with black hair and purple strands",
+    "Ichi Saki, Yoru Hoina, Rangi Moto, Ori Ino, Rei Jaba and Toshi Gaya, each with a unique outfit, perk, voice and ranged attack",
+    "Six different attack styles: heavy crescent wave, fast darts, ash grenade, gentle orb with healing, boomerang chain, frost stars",
+    "Rangi and Toshi throw area bursts, Ori heals and cures poison",
+    "All six live in early towns; inspirations in docs/plans/bleach-six.md only",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "sheet.png"
+   ]
+  },
+  {
    "version": "v0.43.1",
    "name": "Natural Springs",
    "date": "2026-12-25",
