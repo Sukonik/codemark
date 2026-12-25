@@ -14,7 +14,7 @@ const T = 32;
 const hex = s => parseInt(s.replace('#', ''), 16);
 
 export function setupDungeons(sc) {
-  makeBossArt(sc, G.D.jon && G.D.jon.recipe, { ...(G.D.jon && G.D.jon.duels), k7alex: G.D.k7story ? { npc: 'alex_oriomark', def: G.D.k7story.alex.def } : null }, G.D.sprites && G.D.sprites.people);
+  makeBossArt(sc, G.D.jon && G.D.jon.recipe, { ...(G.D.jon && G.D.jon.duels), k7alex: G.D.k7story ? { npc: 'alex_oriomark', def: G.D.k7story.alex.def } : null, purslane: { npc: 'purslane', def: G.bossDef('purslane') } }, G.D.sprites && G.D.sprites.people);
   makeDragonArt(sc);
   const ds = G.dungeonDefs();
   sc.dun = { defs: ds, torches: [], blades: [], lava: [], glyphs: [], lights: [], boss: null, intro: {}, coolUntil: 0, valves: [], doors: [], exits: [] };
@@ -77,10 +77,10 @@ export function useDungeonTarget(sc, t) {
     S.pos.x = d.entrance[0] * T + 16; S.pos.y = (d.entrance[1] + 2) * T; sc.cameras.main.flash(250, 240, 230, 200); sc.trail.length = 0; sc.refollow(); G.autosave();
   } else if (t.kind === 'cell') {
     const k = t.ref, c = k.c;
-    if (!(S.inv[c.key] > 0)) return dialog([['Bryn', 'Psst. Over here. The Ape Tyrant has the key on his belt. He is much too big for a small cell, so he put me in the large one.'], ['Bryn', 'If you win, I will wait. I am very good at waiting. I am terrible at it, but I am good at pretending.']]);
+    if (!(S.inv[c.key] > 0)) return dialog([['Borook', 'Psst. Over here. The Ape Tyrant has the key on his belt. He is much too big for a small cell, so he put me in the large one.'], ['Borook', 'If you win, I will wait. I am very good at waiting. I am terrible at it, but I am good at pretending.']]);
     const r = G.freeBryn(); for (const b of k.bars) b.destroy(); const [bx, y0, y1] = c.bars; for (let y = y0; y <= y1; y++) sc.solid[(y + sc.oy) * sc.cols + bx] = 0;
     sc.tweens.add({ targets: k.pr, alpha: 0, y: k.pr.y - 30, duration: 700, onComplete: () => k.pr.destroy() }); sc.dun.cell = null; sc.cameras.main.flash(300, 255, 230, 160);
-    dialog([['', 'The key turns with a heavy clunk. The bars swing wide, and a small blue and yellow dragon explodes out of the cell in a whirl of wings.'], ['Bryn', 'FREE! Oh, thank you, thank you. I counted the bricks forty times and the last count was wrong.'], ['Bryn', r.joined ? 'I am coming with you. If you want to fly, find me and say so. I can carry you over the sea, and I can breathe fire at things.' : 'Your party is full, so I will wait at the Dragon\'s Refuge with Tia. When you have a space, ask me to join. I can carry you over the sea, and I can breathe fire.']], () => { toast(r.joined ? 'Bryn joins you! Ride him from the Act button.' : 'Bryn waits at the Dragon\'s Refuge.', 'gold big'); refreshHud(); sc.updateQuestNpcs?.(); });
+    dialog([['', 'The key turns with a heavy clunk. The bars swing wide, and a small blue and yellow dragon explodes out of the cell in a whirl of wings.'], ['Borook', 'FREE! Oh, thank you, thank you. I counted the bricks forty times and the last count was wrong.'], ['Borook', r.joined ? 'I am coming with you. If you want to fly, find me and say so. I can carry you over the sea, and I can breathe fire at things.' : 'Your party is full, so I will wait at the Dragon\'s Refuge with Tia. When you have a space, ask me to join. I can carry you over the sea, and I can breathe fire.']], () => { toast(r.joined ? 'Borook joins you! Ride him from the Act button.' : 'Borook waits at the Dragon\'s Refuge.', 'gold big'); refreshHud(); sc.updateQuestNpcs?.(); });
   } else if (t.kind === 'valve') {
     if (sc.time.now < sc.dun.coolUntil) return toast('The lava is already cooled.');
     sc.dun.coolUntil = sc.time.now + 120000; toast('Water floods the channels. The lava cools to stone for two minutes.', 'good big'); sc.cameras.main.flash(300, 160, 200, 255);

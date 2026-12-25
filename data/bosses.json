@@ -843,9 +843,11 @@
    "meleeMult": 0.4,
    "mechanic": "duel",
    "art": "purslane",
+   "paper": true,
+   "npc": "purslane",
    "size": [
-    46,
-    66
+    44,
+    62
    ],
    "duel": {
     "waveEvery": 3600,

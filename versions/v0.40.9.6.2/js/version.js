@@ -1,0 +1,6 @@
+// Which build this is. tools/snapshot_version.py rewrites this file inside
+// each archived copy in versions/<v>/ (ARCHIVE = true, VERSIONS_URL = '../').
+export const VERSION = 'v0.40.9.6.2';
+export const VERSION_NAME = 'Borook';
+export const ARCHIVE = true;
+export const VERSIONS_URL = '../';

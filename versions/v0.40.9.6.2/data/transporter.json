@@ -1,0 +1,335 @@
+{
+ "_note": "v0.39.3 (DRAFT). The Transporter: given when you reach Kingdom 4 (Yuhold). It takes you to an inn in any town you have visited, in any kingdom you have reached. Inns in towns you have not visited show greyed. Kingdoms you have not reached show locked. Add an inn here, not in code. Each kingdom has a clue for how to reach it. Towns you have not visited in a reached kingdom show how far away they are and can be guided to. Two rare wild drops add tabs: the Digital Bio-Based Watch (Markets) and the 8 Digit Calculator Resin Watch (one favorite spot).",
+ "item": "inn_transporter",
+ "grantWhenDiscovered": "yuhold",
+ "minutes": 30,
+ "regions": [
+  {
+   "id": "frontier",
+   "name": "The Frontier",
+   "seat": null,
+   "inns": [
+    {
+     "shop": "tavern",
+     "town": "Emberwell",
+     "place": "emberwell"
+    },
+    {
+     "shop": "saltby_tavern",
+     "town": "Saltby",
+     "place": "saltby"
+    },
+    {
+     "shop": "cairn_inn",
+     "town": "Cairn",
+     "place": "cairn"
+    },
+    {
+     "shop": "marisol_inn",
+     "town": "Port Marisol",
+     "place": "port_marisol"
+    },
+    {
+     "shop": "teahaven_teahouse",
+     "town": "Teahaven",
+     "place": "teahaven"
+    }
+   ],
+   "clue": ""
+  },
+  {
+   "id": "k1",
+   "name": "Kingdom 1: Aldermark",
+   "seat": "kingsreach",
+   "inns": [
+    {
+     "shop": "gateway_inn",
+     "town": "The Gateway",
+     "place": "gateway"
+    },
+    {
+     "shop": "dunmore_inn",
+     "town": "Fort Dunmore",
+     "place": "fort_dunmore"
+    },
+    {
+     "shop": "kingsreach_inn",
+     "town": "Kingsreach",
+     "place": "kingsreach"
+    }
+   ],
+   "clue": "Speak with Captain Voss at the Aldermark Gate, south of the frontier towns."
+  },
+  {
+   "id": "k2",
+   "name": "Kingdom 2: Lyceria",
+   "seat": "lyceria",
+   "inns": [
+    {
+     "shop": "windfall_inn",
+     "town": "Applewick",
+     "place": "applewick"
+    },
+    {
+     "shop": "lamplit_cup",
+     "town": "Lyceria",
+     "place": "lyceria"
+    },
+    {
+     "shop": "hawk_updraft",
+     "town": "Hawkfall",
+     "place": "hawkfall"
+    },
+    {
+     "shop": "fox_lanternburrow",
+     "town": "Foxhollow",
+     "place": "foxhollow"
+    }
+   ],
+   "clue": "Captain Kofi Mensah at the Lyceria Gate wants proof you help people: free someone in need first."
+  },
+  {
+   "id": "k3",
+   "name": "Kingdom 3: Voltgard",
+   "seat": "voltgard",
+   "inns": [
+    {
+     "shop": "vg_inn",
+     "town": "Voltgard",
+     "place": "voltgard"
+    },
+    {
+     "shop": "br_oasis_inn",
+     "town": "The Barren Reach",
+     "place": "barren_reach"
+    }
+   ],
+   "clue": "Warden Ilse Werner at the Ward Gate runs a ward check on every visitor. Lyceria's road leads south to it."
+  },
+  {
+   "id": "k4",
+   "name": "Kingdom 4: Yuhold",
+   "seat": "yuhold",
+   "inns": [
+    {
+     "shop": "yh_baths",
+     "town": "Yuhold",
+     "place": "yuhold"
+    }
+   ],
+   "clue": "Forge Warden Ragnar Holt decides who goes down the stair into Yuhold, in the Reach's southern rock."
+  },
+  {
+   "id": "k5",
+   "name": "Kingdom 5: The Tidegate",
+   "seat": "tidegate",
+   "inns": [
+    {
+     "shop": "mv_lagoon_inn",
+     "town": "Maravel",
+     "place": "maravel"
+    },
+    {
+     "shop": "ti_reef_cafe",
+     "town": "The Twelve Isles",
+     "place": "ti_bodu"
+    },
+    {
+     "shop": "lh_egg_coffee",
+     "town": "Lienhoa",
+     "place": "lienhoa"
+    },
+    {
+     "shop": "tg_inn",
+     "town": "The Tidegate",
+     "place": "tidegate"
+    },
+    {
+     "shop": "tir_inn",
+     "town": "Tirtana",
+     "place": "tirtana"
+    }
+   ],
+   "clue": "Sail east from Yuhold across the Twelve Isles. At the Tidegate, Wayan Suryadi explains the Writ of the Tides: the envoy Dewi Anggraini wants three lagoon pearls or one black pearl."
+  },
+  {
+   "id": "k6",
+   "name": "Kingdom 6: Shademere",
+   "seat": "kawayan",
+   "inns": [
+    {
+     "shop": "kw_inn",
+     "town": "Kawayan",
+     "place": "kawayan"
+    },
+    {
+     "shop": "lm_inn",
+     "town": "Lumot",
+     "place": "lumot"
+    }
+   ],
+   "clue": "Once you are through the Tidegate, follow the dotted road north out of Tirtana."
+  },
+  {
+   "id": "k7",
+   "name": "Kingdom 7: The Unlit Road",
+   "seat": "merienda",
+   "inns": [
+    {
+     "shop": "tp_inn",
+     "town": "Merienda Green",
+     "place": "merienda"
+    },
+    {
+     "shop": "ot_redshore_tidewatch",
+     "town": "Redshore",
+     "place": "redshore"
+    },
+    {
+     "shop": "ot_ironbark_barklodge",
+     "town": "Ironbark",
+     "place": "ironbark"
+    },
+    {
+     "shop": "ot_wattle_hollowinn",
+     "town": "Wattle",
+     "place": "wattle"
+    },
+    {
+     "shop": "rr_inn",
+     "town": "Rimrock Outpost",
+     "place": "rimrock_outpost"
+    }
+   ],
+   "clue": "Kapitan Ramon Abiad in Lumot starts the Unlit Road. Warden Pia Lacson at the north gate of Merienda Green opens it for the guides' blessing and the Lamplit Folio."
+  },
+  {
+   "id": "k8",
+   "name": "Kingdom 8: The Jade Sea",
+   "seat": "nanhai",
+   "hideUntilReached": true,
+   "clue": "Beyond the Eighth Signal Gate.",
+   "inns": []
+  }
+ ],
+ "markets": [
+  {
+   "shop": "store",
+   "town": "Emberwell",
+   "place": "emberwell",
+   "region": "frontier"
+  },
+  {
+   "shop": "saltby_market",
+   "town": "Saltby",
+   "place": "saltby",
+   "region": "frontier"
+  },
+  {
+   "shop": "saltby_fish",
+   "town": "Saltby",
+   "place": "saltby",
+   "region": "frontier"
+  },
+  {
+   "shop": "kingsreach_market",
+   "town": "Kingsreach",
+   "place": "kingsreach",
+   "region": "k1"
+  },
+  {
+   "shop": "applewick_market",
+   "town": "Applewick",
+   "place": "applewick",
+   "region": "k2"
+  },
+  {
+   "shop": "lantern_market",
+   "town": "Lyceria",
+   "place": "lyceria",
+   "region": "k2"
+  },
+  {
+   "shop": "hd_market",
+   "town": "Hammerdeep",
+   "place": "hammerdeep",
+   "region": "k4"
+  },
+  {
+   "shop": "ap_spice",
+   "town": "Yuhold",
+   "place": "yuhold",
+   "region": "k4"
+  },
+  {
+   "shop": "yh_fishmarket",
+   "town": "Yuhold",
+   "place": "yuhold",
+   "region": "k4"
+  },
+  {
+   "shop": "mv_spice_market",
+   "town": "Maravel",
+   "place": "maravel",
+   "region": "k5"
+  },
+  {
+   "shop": "lh_market_hall",
+   "town": "Lienhoa",
+   "place": "lienhoa",
+   "region": "k5"
+  },
+  {
+   "shop": "tg_customs",
+   "town": "The Tidegate",
+   "place": "tidegate",
+   "region": "k5"
+  },
+  {
+   "shop": "tir_spice_exchange",
+   "town": "Tirtana",
+   "place": "tirtana",
+   "region": "k5"
+  },
+  {
+   "shop": "lm_post",
+   "town": "Lumot",
+   "place": "lumot",
+   "region": "k6"
+  },
+  {
+   "shop": "tp_market",
+   "town": "Merienda Green",
+   "place": "merienda",
+   "region": "k7"
+  },
+  {
+   "shop": "ot_bluepier_pierhall",
+   "town": "Bluepier",
+   "place": "bluepier",
+   "region": "k7"
+  },
+  {
+   "shop": "nh_forum",
+   "town": "Nanhai",
+   "place": "nanhai",
+   "region": "k8"
+  }
+ ],
+ "watches": {
+  "market": {
+   "item": "bio_watch"
+  },
+  "favorite": {
+   "item": "calc_watch"
+  },
+  "dropOdds": 260,
+  "pity": 700,
+  "tierMult": {
+   "weak": 1,
+   "common": 1,
+   "epic": 3,
+   "super": 6
+  }
+ }
+}

@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Borook (v0.40.9.6.2)
+
+Borook.
+
 ## Purslane at Follower Size (v0.40.9.6.1)
 
 Purslane at follower size.

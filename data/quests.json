@@ -4235,7 +4235,7 @@
      "id": "dragonFordOpen"
     }
    ],
-   "hint": "Tia Clar at the Dragon's Refuge needs the young dragon Bryn freed from the Ape Lair in the west cliff. Beat the Ape Tyrant, take his key and open the large cell.",
+   "hint": "Tia Clar at the Dragon's Refuge needs the young dragon Borook freed from the Ape Lair in the west cliff. Beat the Ape Tyrant, take his key and open the large cell.",
    "done": [
     [
      "Tia Clar",
@@ -4297,7 +4297,7 @@
      ]
     },
     {
-     "text": "Open the large cell and free Bryn.",
+     "text": "Open the large cell and free Borook.",
      "wait": {
       "flag": "brynFreed"
      },
@@ -4322,7 +4322,7 @@
      "dialog": [
       [
        "Tia Clar",
-       "Bryn told me everything. You ought to know: he has decided you are his. Dragons do that."
+       "Borook told me everything. You ought to know: he has decided you are his. Dragons do that."
       ]
      ]
     }
