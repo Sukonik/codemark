@@ -126,7 +126,7 @@ export class WorldScene extends Phaser.Scene {
     this.nudgePlayerOut();
 
     // buildings, lamps, shrine
-    W.buildings.forEach(b => this.add.image(b.x * T - 4, b.y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((b.y + b.h) * T));
+    W.buildings.forEach(b => { this.add.image(b.x * T - 4, b.y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((b.y + b.h) * T); if (b.crest === 'lion') this.add.image((b.door[0] + 0.5) * T + 38, (b.y + b.h) * T - 42, 'crest_lion').setDepth((b.y + b.h) * T + 1).setScale(0.78); });   // v0.40.9.6: the Lion's Mane Inn and the Lionheart Guild wear the lion crest
     this.lamps = W.lamps.map(([x, y]) => {
       this.add.image(x * T + 16, y * T + 30, 'lamp').setOrigin(0.5, 1).setDepth(y * T + 30);
       return this.add.image(x * T + 16, y * T + 6, 'glow').setBlendMode('ADD').setScale(0.6).setDepth(5000).setAlpha(0);

@@ -65,6 +65,7 @@ export function useDungeonTarget(sc, t) {
   const S = G.S;
   if (t.kind === 'dungeon') {
     const d = t.ref, b = G.bossOf(d.id); if (!G.dungeonDef(d.id)) return;
+    if (d.needsPartyTag && !G.partyHasTag(d.needsPartyTag)) return dialog([['', d.needsPartyText || 'You should not go in alone. Someone from the guild must come with you.']]);   // v0.40.9.6
     if (S.pets.dungeon === 'wait') for (const k of ['dog', 'cat', 'eagle']) if (G.petOutId(k)) { const dp = UI.dogPos && UI.dogPos(k); G.petWait(k, dp ? dp.x : S.pos.x, dp ? dp.y : S.pos.y, true); }
     S.pos.x = d.enter[0] * T + 16; S.pos.y = d.enter[1] * T + 4; S.dungeons.entered[d.id] = true;
     sc.cameras.main.flash(250, 10, 8, 6); sc.trail.length = 0; sc.refollow(); G.logEvent(`Entered ${d.name}`);
@@ -339,7 +340,7 @@ function bossDown(sc, sl) {
   dialog(lines, () => {
     if (res.gold) toast(`+${res.gold} gold`, 'gold');
     for (const l of res.loot) toast(l.dup ? `${l.name} (again): gold instead` : `Got the ${l.name}`, 'gold big');
-    if (res.pledged) toast(res.joined ? `${G.npcInfo(def.pledge.npc).name} joins you. Menu > People > Followers.` : `${G.npcInfo(def.pledge.npc).name} waits for you on the Saltby docks.`, 'good big');
+    if (res.pledged) toast(res.joined ? `${G.npcInfo(def.pledge.npc).name} joins you. Menu > People > Followers.` : `${G.npcInfo(def.pledge.npc).name} ${def.pledge.waitText || 'waits for you on the Saltby docks.'}`, 'good big');
     refreshHud(); sc.updateQuestNpcs();
     if (def.jonAfter) sc.time.delayedCall(700, () => jonAfterBoss(sc));   // v0.36.8: Jon Saphir steps out after the Bakunawa
   });

@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Kingdom of Wisdom (v0.40.9.6)
+
+Kingdom of Wisdom.
+
 ## Dragon's Reach (v0.40.9.5)
 
 Dragon's Reach.

@@ -339,6 +339,12 @@
    "icon": "palm",
    "kind": "island",
    "major": true
+  },
+  {
+   "id": "wisdom_isle",
+   "icon": "book",
+   "kind": "island",
+   "major": true
   }
  ],
  "kingdoms": [
@@ -801,6 +807,19 @@
    "lines": [
     "Look at the horizon. There is an island out here, thick with trees, and a plume of warm air above its northern peak.",
     "I would bet a month of tea there are dragons. The compass will show you the pier on its south side."
+   ]
+  },
+  {
+   "id": "wisdom_isle_rumor",
+   "x": 490,
+   "y": 100,
+   "r": 90,
+   "flag": "wisdomIsleHeard",
+   "needsFlag": "k8Open",
+   "title": "A Gold Lion on the Horizon",
+   "lines": [
+    "There is an island out on the Jade Sea, and I can see a tower of books from here. Honestly, a tower of books.",
+    "A guild there calls itself the Lionheart Guild. They say they are going to become gods. Possibly they are joking. Possibly they have a very good reason."
    ]
   }
  ]

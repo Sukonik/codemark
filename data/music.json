@@ -416,7 +416,14 @@
     "dr_jungle",
     "dr_burrows",
     "dr_refuge_place",
-    "dr_resort_place"
+    "dr_resort_place",
+    "wisdom_isle",
+    "ws_city",
+    "ws_lexicon",
+    "ws_tally_hill",
+    "ws_crown",
+    "ws_forest",
+    "ws_sanctum_place"
    ],
    "bpm": 134,
    "mode": "mixolydian",
