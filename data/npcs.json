@@ -16504,6 +16504,414 @@
     "dragon_fruit"
    ],
    "tags": "original fantasy RPG dragon companion"
+  },
+  {
+   "id": "mel_lionheart",
+   "name": "Mel Lionheart",
+   "x": 477,
+   "y": 123,
+   "cloak": "#d8a030",
+   "skin": "#f0d4bc",
+   "role": "Captain of the Lionheart Guild and keeper of the Lion's Mane Inn",
+   "where": "The Lion's Mane Inn",
+   "lines": [
+    "Mel Lionheart. Captain, innkeeper, and the shortest member of the guild by a head. Do not say that out loud, I will hear it.",
+    "Welcome to the Lion's Mane Inn. The rooms are warm, the stew is honest, and the ale is mostly legal.",
+    "We are the Lionheart Guild. We are going to become gods. I know how it sounds. Please do not laugh until I have finished the sentence."
+   ],
+   "doing": [
+    "Captain, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Captain of the Lionheart Guild and keeper of the Lion's Mane Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character Lionheart Guild",
+   "quest": "become_a_god"
+  },
+  {
+   "id": "eliza_lionheart",
+   "name": "Eliza Lionheart",
+   "x": 481,
+   "y": 123,
+   "cloak": "#e8e0f0",
+   "skin": "#f0d4bc",
+   "role": "Healer and waitress of the Lion's Mane Inn",
+   "where": "The Lion's Mane Inn",
+   "lines": [
+    "Eliza Lionheart. I wait tables, mend wounds and, when the captain forgets, remember what day it is.",
+    "I have silver hair and a very good memory. I remember everyone who has ever left a tip, and everyone who has not.",
+    "Yes, I am a royal in a waitress apron. It is a long story with a short, embarrassing ending."
+   ],
+   "doing": [
+    "Healer and waitress, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Healer and waitress of the Lion's Mane Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character Lionheart Guild",
+   "quest": "become_a_god"
+  },
+  {
+   "id": "dee_lionheart",
+   "name": "Dee Lionheart",
+   "x": 477,
+   "y": 132,
+   "cloak": "#6a8ab8",
+   "skin": "#e0b090",
+   "role": "Gentle giant of the Lionheart Guild",
+   "where": "The Lionheart Guild",
+   "lines": [
+    "Dee Lionheart. I am a head and a half taller than everyone in this room. I try to compensate by being very small in my manners.",
+    "My hammer is the size of a door. It has never hurt anyone who did not have it coming.",
+    "I found Mel when she was a very small girl who punched a bandit three times her size. We have been friends ever since."
+   ],
+   "doing": [
+    "Gentle giant, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Giant-folk. Gentle giant of the Lionheart Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character Lionheart Guild",
+   "quest": "become_a_god"
+  },
+  {
+   "id": "bax_rook",
+   "name": "Bax Rook",
+   "x": 481,
+   "y": 132,
+   "cloak": "#7a2a2a",
+   "skin": "#e0b090",
+   "role": "Wandering rogue of the Lionheart Guild",
+   "where": "The Lionheart Guild",
+   "lines": [
+    "Bax Rook. Silver hair, two scars and no obvious prospects. I am in the guild for the free soup.",
+    "I have lost a hand, a leg, and a bet. I have gotten them all back. Except the bet.",
+    "If there is a lock, I will open it. If there is a drink, I will open that too."
+   ],
+   "doing": [
+    "Wandering rogue, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Wandering rogue of the Lionheart Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character Lionheart Guild",
+   "quest": "become_a_god"
+  },
+  {
+   "id": "gwen_quill",
+   "name": "Gwen Quill",
+   "x": 474,
+   "y": 132,
+   "cloak": "#8a5ac8",
+   "skin": "#f0d4bc",
+   "role": "Guild scholar and mage",
+   "where": "The Lionheart Guild",
+   "lines": [
+    "Gwen Quill, mage, scholar and unrepentant experimenter. Do not worry, I wrote the warning label myself.",
+    "I study how gods work. So far the answer is: not very well. I have a notebook.",
+    "I am told my manner is blunt. I do not see why that matters when I am right."
+   ],
+   "doing": [
+    "Guild scholar and mage, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Guild scholar and mage. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character Lionheart Guild",
+   "quest": "become_a_god"
+  },
+  {
+   "id": "min_ashvale",
+   "name": "Min Ashvale",
+   "x": 484,
+   "y": 128,
+   "cloak": "#1a1a2a",
+   "skin": "#e8dcd0",
+   "role": "Veteran mage of the Lionheart Guild",
+   "where": "The Lionheart Guild",
+   "lines": [
+    "Min Ashvale. Mage. Black hair, a very long coat and a very short temper for anyone who wastes my afternoon.",
+    "I knew Gabriel, once. He taught me that the stars were built to be learned, not feared.",
+    "The captain says I am the elegant one. The captain is generous."
+   ],
+   "doing": [
+    "Veteran mage, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Veteran mage of the Lionheart Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character Lionheart Guild",
+   "quest": "become_a_god"
+  },
+  {
+   "id": "noon_ash",
+   "name": "Noon Ash",
+   "x": 484,
+   "y": 131,
+   "cloak": "#e8a030",
+   "skin": "#e0b090",
+   "role": "The Noonday Knight of the Lionheart Guild",
+   "where": "The Lionheart Guild",
+   "lines": [
+    "Noon Ash. At dawn I am a thin, polite clerk. At noon I am the strongest knight in the kingdom. After sunset I am a thin, polite clerk again.",
+    "Do not ask me to fight at midnight. I will help you carry the bags.",
+    "I would be happier if people did not ask me to say my name very loudly. It is, however, a good name."
+   ],
+   "doing": [
+    "The Noonday Knight, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. The Noonday Knight of the Lionheart Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character Lionheart Guild",
+   "quest": "become_a_god"
+  },
+  {
+   "id": "kei_lionheart",
+   "name": "Kei Lionheart",
+   "x": 461,
+   "y": 107,
+   "cloak": "#e8a0c8",
+   "skin": "#f0d4bc",
+   "role": "Fairy of the Sacred Forest and guild member",
+   "where": "The Fairy Fountain",
+   "lines": [
+    "Kei Lionheart. Fairy of the Sacred Forest. I am very old, very shy, and very good with a spear when nobody is watching.",
+    "The fountain remembers every wish ever made over it. Most are small. Most are lovely.",
+    "Please do not count the lights. They do not like it. They are, however, very proud."
+   ],
+   "doing": [
+    "Fairy, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Fairy-folk. Fairy of the Sacred Forest and guild member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character Lionheart Guild",
+   "quest": "become_a_god"
+  },
+  {
+   "id": "pru_chamberlain",
+   "name": "Pru",
+   "x": 506,
+   "y": 106,
+   "cloak": "#7a5aa8",
+   "skin": "#e0b090",
+   "role": "Chamberlain of the Royal Castle",
+   "where": "The Royal Castle",
+   "lines": [
+    "Chamberlain Pru. I keep the kingdom's calendar, its seals and its complaints, in that order of difficulty.",
+    "The Word side and the Number side of the court argue every morning. By lunch they have usually agreed on soup.",
+    "The Lionheart Guild is allowed to say they will become gods because the law forbids exactly nothing about it. I checked."
+   ],
+   "doing": [
+    "Chamberlain, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Chamberlain of the Royal Castle. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character"
+  },
+  {
+   "id": "tilly_inkwell",
+   "name": "Tilly Inkwell",
+   "x": 460,
+   "y": 123,
+   "cloak": "#c8803a",
+   "skin": "#e0b090",
+   "role": "Stall keeper of the Word Market",
+   "where": "The Word Market",
+   "lines": [
+    "Tilly Inkwell. I sell words by the syllable and phrases by the string. This one is on sale: Good morning.",
+    "Try the adjective in the glass case. It is very rare. It is also very much overpriced.",
+    "Do not haggle over punctuation. A comma is a comma."
+   ],
+   "doing": [
+    "Stall keeper, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Stall keeper of the Word Market. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character"
+  },
+  {
+   "id": "sibyl_archive",
+   "name": "Sibyl Archive",
+   "x": 460,
+   "y": 132,
+   "cloak": "#6a7aa8",
+   "skin": "#f0d4bc",
+   "role": "Head librarian of the Grand Library",
+   "where": "The Grand Library",
+   "lines": [
+    "Sibyl Archive, head librarian. We keep every word ever said in the kingdom. Please say something worth keeping.",
+    "Gabriel's adventures are on the third floor, behind the forest of ladders. Do not climb the ladder that does not end.",
+    "The archive suspects something is off with the gods. It will not say what, but the books have been whispering."
+   ],
+   "doing": [
+    "Head librarian, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Head librarian of the Grand Library. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character"
+  },
+  {
+   "id": "semi_cook",
+   "name": "Semi Cook",
+   "x": 459,
+   "y": 140,
+   "cloak": "#8a4a2a",
+   "skin": "#d8a878",
+   "role": "Cook of the Inkwell Kitchen",
+   "where": "The Inkwell Kitchen",
+   "lines": [
+    "Semi Cook. I serve soup in alphabetical order. Today it is Almond, Barley, Cabbage and Dill. You are in luck.",
+    "Every plate comes with a card of the day's special words. If you eat the card too, I charge extra.",
+    "Ask the guild how they like their stew. They will say loudly. They are always loud."
+   ],
+   "doing": [
+    "Cook, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Cook of the Inkwell Kitchen. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character"
+  },
+  {
+   "id": "jeri_dawnshield",
+   "name": "Jeri Dawnshield",
+   "x": 477,
+   "y": 140,
+   "cloak": "#3a6a9a",
+   "skin": "#e0b090",
+   "role": "Captain of the Dawnshield Knights",
+   "where": "Dawnshield Hall",
+   "lines": [
+    "Jeri Dawnshield, captain of the Dawnshield Knights. We keep the royal peace. The Lionheart Guild keeps the royal peace, with more noise.",
+    "A guild of rough folk who plan to become gods. I have asked the king what to do about this. The king said: sit down and have some soup.",
+    "I do not dislike them. I would just prefer they asked before borrowing the royal carriage."
+   ],
+   "doing": [
+    "Captain, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Captain of the Dawnshield Knights. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character"
+  },
+  {
+   "id": "numa_tally",
+   "name": "Numa Tally",
+   "x": 496,
+   "y": 123,
+   "cloak": "#4a8a6a",
+   "skin": "#e0b090",
+   "role": "Warden of Tally Hall",
+   "where": "Tally Hall",
+   "lines": [
+    "Numa Tally, warden of Tally Hall. Everything in this hall is exactly the right size, and one door is the wrong number.",
+    "The Number District runs on ledgers. If your sums do not agree, we will wait politely until they do.",
+    "The mines are closed for the survey. Come back after a patch. I mean that literally."
+   ],
+   "doing": [
+    "Warden, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Warden of Tally Hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character"
+  },
+  {
+   "id": "dot_clerk",
+   "name": "Dot Clerk",
+   "x": 496,
+   "y": 132,
+   "cloak": "#6a6a3a",
+   "skin": "#f0d4bc",
+   "role": "Clerk of the Counting House",
+   "where": "The Counting House",
+   "lines": [
+    "Dot Clerk, Counting House. I add the whole kingdom up every night, and some days it comes out even.",
+    "A note: the sum of your day includes the stew. I am sorry. The stew is always included.",
+    "Gabriel's ledger is in the archive. It balances. It is the only one that does."
+   ],
+   "doing": [
+    "Clerk, hard at work."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Clerk of the Counting House. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character"
+  },
+  {
+   "id": "purslane",
+   "name": "Purslane",
+   "x": 482,
+   "y": 106,
+   "cloak": "#2ac878",
+   "skin": "#e8c0a0",
+   "role": "Goddess of green light, Ethina's sister",
+   "where": "The Green Light Sanctum",
+   "needsFlag": "purslaneSlain",
+   "lines": [
+    "Purslane! Long green hair, a short emerald cape and a very long list of things my sister will not forgive me for.",
+    "She is the serious one. I am the fun one. Somebody has to be.",
+    "Do you think my sister knows I lost? She does. She always knows. Let us not tell her where we are going."
+   ],
+   "doing": [
+    "Brushing her hair, which does not need it."
+   ],
+   "proposed": true,
+   "bio": "Goddess. Sister of Ethina. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom of Wisdom character Lionheart Guild"
   }
  ]
 }

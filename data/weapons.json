@@ -6175,6 +6175,35 @@
     "hint": "Bryn the little dragon, freed from the Ape Lair"
    },
    "blurb": "Red fire bolts that fly as far as an arrow and burn on the way. Bryn's own. DRAFT."
+  },
+  {
+   "id": "green_light_chakram",
+   "name": "Green Light Chakram",
+   "type": "Green chakram",
+   "damage": 7,
+   "cooldown": 500,
+   "reach": 260,
+   "color": "#5fe08a",
+   "shot": "boomerang",
+   "thrown": true,
+   "ranged": true,
+   "tier": "super",
+   "rarity": "legendary",
+   "unique": true,
+   "source": {
+    "kind": "boss",
+    "hint": "Purslane, in the Green Light Sanctum"
+   },
+   "buff": [
+    "heal",
+    "luck"
+   ],
+   "fx": {
+    "return": {
+     "pct": 0.85
+    }
+   },
+   "blurb": "A ring of green light that flies as far as a great bow, comes back, and mends you a little each time. Lucky, too. DRAFT."
   }
  ],
  "guilds": [

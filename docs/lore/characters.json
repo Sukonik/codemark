@@ -11534,6 +11534,216 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Kingdom of Wisdom (proposed)": [
+      {
+        "name": "Mel Lionheart",
+        "where": "The Lion's Mane Inn",
+        "who": "Human. Captain of the Lionheart Guild and keeper of the Lion's Mane Inn, age 27.",
+        "unique": "Captain of the Lionheart Guild and keeper of the Lion's Mane Inn.",
+        "design": {
+          "appearance": "Short hair, apron.",
+          "signature": "ladle",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Eliza Lionheart",
+        "where": "The Lion's Mane Inn",
+        "who": "Human. Healer and waitress of the Lion's Mane Inn, age 24.",
+        "unique": "Healer and waitress of the Lion's Mane Inn.",
+        "design": {
+          "appearance": "Long hair, dress.",
+          "signature": "tray",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Dee Lionheart",
+        "where": "The Lionheart Guild",
+        "who": "Giant-folk. Gentle giant of the Lionheart Guild, age 29.",
+        "unique": "Gentle giant of the Lionheart Guild.",
+        "design": {
+          "appearance": "Long hair, robe.",
+          "signature": "hammer",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Bax Rook",
+        "where": "The Lionheart Guild",
+        "who": "Human. Wandering rogue of the Lionheart Guild, age 31.",
+        "unique": "Wandering rogue of the Lionheart Guild.",
+        "design": {
+          "appearance": "Swept hair, coat.",
+          "signature": "dagger",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Gwen Quill",
+        "where": "The Lionheart Guild",
+        "who": "Human. Guild scholar and mage, age 28.",
+        "unique": "Guild scholar and mage.",
+        "design": {
+          "appearance": "Bob hair, robe.",
+          "signature": "wand",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Min Ashvale",
+        "where": "The Lionheart Guild",
+        "who": "Human. Veteran mage of the Lionheart Guild, age 33.",
+        "unique": "Veteran mage of the Lionheart Guild.",
+        "design": {
+          "appearance": "Long hair, robe.",
+          "signature": "staff",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Noon Ash",
+        "where": "The Lionheart Guild",
+        "who": "Human. The Noonday Knight of the Lionheart Guild, age 30.",
+        "unique": "The Noonday Knight of the Lionheart Guild.",
+        "design": {
+          "appearance": "Swept hair, battle.",
+          "signature": "greatsword",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Kei Lionheart",
+        "where": "The Fairy Fountain",
+        "who": "Fairy-folk. Fairy of the Sacred Forest and guild member, age 120.",
+        "unique": "Fairy of the Sacred Forest and guild member.",
+        "design": {
+          "appearance": "Ponytail hair, dress.",
+          "signature": "wand",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Pru",
+        "where": "The Royal Castle",
+        "who": "Human. Chamberlain of the Royal Castle, age 52.",
+        "unique": "Chamberlain of the Royal Castle.",
+        "design": {
+          "appearance": "Bun hair, coat.",
+          "signature": "scroll",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Tilly Inkwell",
+        "where": "The Word Market",
+        "who": "Human. Stall keeper of the Word Market, age 36.",
+        "unique": "Stall keeper of the Word Market.",
+        "design": {
+          "appearance": "Braid hair, apron.",
+          "signature": "scroll",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Sibyl Archive",
+        "where": "The Grand Library",
+        "who": "Human. Head librarian of the Grand Library, age 44.",
+        "unique": "Head librarian of the Grand Library.",
+        "design": {
+          "appearance": "Bun hair, robe.",
+          "signature": "book",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Semi Cook",
+        "where": "The Inkwell Kitchen",
+        "who": "Human. Cook of the Inkwell Kitchen, age 34.",
+        "unique": "Cook of the Inkwell Kitchen.",
+        "design": {
+          "appearance": "Ponytail hair, apron.",
+          "signature": "ladle",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Jeri Dawnshield",
+        "where": "Dawnshield Hall",
+        "who": "Human. Captain of the Dawnshield Knights, age 35.",
+        "unique": "Captain of the Dawnshield Knights.",
+        "design": {
+          "appearance": "Long hair, battle.",
+          "signature": "sword",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Numa Tally",
+        "where": "Tally Hall",
+        "who": "Human. Warden of Tally Hall, age 48.",
+        "unique": "Warden of Tally Hall.",
+        "design": {
+          "appearance": "Bun hair, coat.",
+          "signature": "scroll",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Dot Clerk",
+        "where": "The Counting House",
+        "who": "Human. Clerk of the Counting House, age 29.",
+        "unique": "Clerk of the Counting House.",
+        "design": {
+          "appearance": "Ponytail hair, coat.",
+          "signature": "scroll",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      },
+      {
+        "name": "Purslane",
+        "where": "The Green Light Sanctum",
+        "who": "Goddess of green light, Ethina's younger sister, age about thirty.",
+        "unique": "A boss and then a follower; heals and brings luck; long green hair.",
+        "design": {
+          "appearance": "Very long green hair, an emerald cape, bare shoulders and a sash of light.",
+          "signature": "The Green Light Chakram",
+          "hook": "Kingdom of Wisdom."
+        },
+        "setting": "Kingdom of Wisdom",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

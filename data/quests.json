@@ -4327,6 +4327,104 @@
      ]
     }
    ]
+  },
+  {
+   "id": "become_a_god",
+   "title": "To Become a God!!!",
+   "giver": "mel_lionheart",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "wisdom_isle"
+    }
+   ],
+   "hint": "Any member of the Lionheart Guild at the Lion's Mane Inn will tell you the plan. Take one of them with you to the Green Light Sanctum outside Sagewell.",
+   "done": [
+    [
+     "Mel Lionheart",
+     "A goddess's sister, beaten, and wearing a very smug grin. I think we are on the right path. Come back to the inn. Stew is on me."
+    ]
+   ],
+   "reward": {
+    "gold": 600,
+    "flags": {
+     "becomeAGodDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear the Lionheart Guild's plan at the Lion's Mane Inn.",
+     "dialog": [
+      [
+       "Mel Lionheart",
+       "We are the Lionheart Guild. Our plan is to become gods. Not to rule anyone, only to stand level with them."
+      ],
+      [
+       "Mel Lionheart",
+       "The gods are changing. There is a rift in their power. Some of us have met Ethina, and she did not seem like herself."
+      ],
+      [
+       "Mel Lionheart",
+       "We carry on the mission of Gabriel, who wanted to know why the sky answers the way it does. Come with one of us to a place outside town. It hums green."
+      ]
+     ]
+    },
+    {
+     "text": "Travel with a member of the Lionheart Guild.",
+     "wait": {
+      "flag": "lionheartJoined"
+     },
+     "mapTargets": [
+      {
+       "npc": "mel_lionheart"
+      },
+      {
+       "npc": "eliza_lionheart"
+      },
+      {
+       "npc": "dee_lionheart"
+      }
+     ],
+     "again": [
+      [
+       "Mel Lionheart",
+       "Any of us will do. Ask them to join you. Talk to them and pick Follow me."
+      ]
+     ]
+    },
+    {
+     "text": "Enter the Green Light Sanctum with a guild member and defeat Purslane.",
+     "wait": {
+      "flag": "purslaneSlain"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        484,
+        106
+       ],
+       "name": "The Green Light Sanctum"
+      }
+     ],
+     "again": [
+      [
+       "Mel Lionheart",
+       "The door hums green, but it only opens when one of us is with you. Purslane is waiting."
+      ]
+     ]
+    },
+    {
+     "text": "Return to the Lion's Mane Inn.",
+     "dialog": [
+      [
+       "Mel Lionheart",
+       "You beat Ethina's sister. That is the first step to being a god, or at least to being very annoying to one."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

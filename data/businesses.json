@@ -8231,6 +8231,194 @@
      }
     }
    ]
+  },
+  "ws_inn": {
+   "keeper": "Mel Lionheart",
+   "greeting": "Come in out of the road. There is food on the table and a bed upstairs.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_honey_tea",
+     "name": "Honey tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "buy_fruit_plate",
+     "name": "Fruit plate",
+     "price": 15,
+     "give": {
+      "fruit_plate": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "destination": "hotel",
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room upstairs",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ],
+   "proposed": true
+  },
+  "ws_kitchen": {
+   "keeper": "Semi Cook",
+   "greeting": "Sit anywhere. The kitchen is warm and the plates are full.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_honey_tea",
+     "name": "Honey tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "buy_fruit_plate",
+     "name": "Fruit plate",
+     "price": 15,
+     "give": {
+      "fruit_plate": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 25,
+     "give": {
+      "herbal_tonic": 1
+     }
+    }
+   ],
+   "destination": "restaurant",
+   "proposed": true
+  },
+  "ws_wordmarket": {
+   "keeper": "Tilly Inkwell",
+   "greeting": "Every word you will ever need, and a few you will not.",
+   "proposed": true,
+   "buys": [
+    "logs",
+    "plank"
+   ],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_honey_tea",
+     "name": "Honey tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "buy_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 25,
+     "give": {
+      "herbal_tonic": 1
+     }
+    }
+   ]
+  },
+  "ws_counting": {
+   "keeper": "Dot Clerk",
+   "greeting": "Exact change, exactly counted.",
+   "proposed": true,
+   "buys": [
+    "logs",
+    "plank"
+   ],
+   "sells": [
+    {
+     "id": "buy_fruit_plate",
+     "name": "Fruit plate",
+     "price": 15,
+     "give": {
+      "fruit_plate": 1
+     }
+    },
+    {
+     "id": "buy_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 25,
+     "give": {
+      "herbal_tonic": 1
+     }
+    }
+   ]
+  },
+  "ws_stalls": {
+   "keeper": "The stall keeper",
+   "greeting": "Numbers in every size. The sevens are fresh today.",
+   "proposed": true,
+   "buys": [
+    "logs",
+    "plank"
+   ],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_honey_tea",
+     "name": "Honey tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "buy_fruit_plate",
+     "name": "Fruit plate",
+     "price": 15,
+     "give": {
+      "fruit_plate": 1
+     }
+    }
+   ]
   }
  },
  "investments": [

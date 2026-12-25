@@ -8174,6 +8174,653 @@
      }
     ]
    }
+  },
+  {
+   "id": "mel_lionheart",
+   "tag": "lionheart",
+   "role": "combat",
+   "roleLabel": "Guild captain",
+   "weapon": "sword",
+   "hit": 6,
+   "everyMs": 1000,
+   "join": "Mel Lionheart. Captain, innkeeper, and the shortest member of the guild by a head. Do not say that out loud, I will hear it.",
+   "advice": [],
+   "buffName": "Mel's Way",
+   "talk": {
+    "join": [
+     "Mel Lionheart. Captain, innkeeper, and the shortest member of the guild by a head. Do not say that out loud, I will hear it.",
+     "I fight best beside people who know their jobs. Find me an archer, a mage, a blade. We will make a good team.",
+     "Steady now. Count the enemies, count the exits, then count your friends. The last number should be bigger.",
+     "I will take the front. Do not argue. I like the front.",
+     "If I shout 'down', go down. I have never been wrong about down.",
+     "I trained for years to stand in the way of things. I would like to do it for you.",
+     "Do not let me chase a fight for its own sake. Pull my sleeve.",
+     "Right. Lead on. If anything bites, I am your answer."
+    ],
+    "kinship": [
+     "You watch the flanks without being told. That is what a team is.",
+     "I do not trust easily. You made it easy.",
+     "My old unit is gone. Standing next to you feels like the first day of a new one.",
+     "I will always step in front of you. Please do not let that make you reckless."
+    ],
+    "romance": [
+     "I have fought a lot of enemies. None of them made my heart race like you walking into a room.",
+     "I am not good with words. I am good with showing up. I will always show up.",
+     "Stand next to me. Not behind. I want to see your face when we win.",
+     "I would carry you out of a fire and then tell you off for walking into it. Both are love.",
+     "I have never lost a fight I really cared about. I am not losing this one either.",
+     "Tell me when you are ready to rest. I will keep the watch and think of you the whole time."
+    ],
+    "later": {
+     "any": [
+      "We have not been attacked in two days. I find it suspicious. I am reading the hedges.",
+      "My shield is polished. The road is not. That is a metaphor, I think."
+     ],
+     "kinship": [
+      "I picked the camp spot because you like the east wind. It is nothing."
+     ],
+     "romance": [
+      "I held the first watch so you could sleep. You smiled in your sleep. I noticed."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Reach the Green Light Sanctum",
+      "when": {
+       "places": [
+        "ws_sanctum_place"
+       ]
+      },
+      "say": [
+       "That green light is not a normal green light. I have a feeling about it. A good feeling. Mostly.",
+       "Take this. Every captain carries a spare for the person who keeps up."
+      ],
+      "gift": {
+       "classes": [
+        "sword",
+        "dagger"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "eliza_lionheart",
+   "tag": "lionheart",
+   "role": "medic",
+   "roleLabel": "Guild healer",
+   "hit": 3,
+   "everyMs": 2400,
+   "join": "Eliza Lionheart. I wait tables, mend wounds and, when the captain forgets, remember what day it is.",
+   "advice": [],
+   "buffName": "Eliza's Way",
+   "talk": {
+    "join": [
+     "Eliza Lionheart. I wait tables, mend wounds and, when the captain forgets, remember what day it is.",
+     "If something looks dangerous, I will say so. If it is dangerous and you walk toward it anyway, I will say so louder.",
+     "I carry bandages, honey, a very small saw, and no opinion about your decisions. That last one is a lie.",
+     "Do not be brave on my account. Be smart on yours.",
+     "I notice cuts before you do. It is a gift and also an occupational hazard.",
+     "Eat something. Drink something. Then we will talk about the thing you are pretending is fine.",
+     "I will always know where the exits are. It is the first rule of my training.",
+     "Lead on. I will stay one step behind you and ten steps ahead of trouble."
+    ],
+    "kinship": [
+     "You tell me when you hurt. Most people lie. You do not. I am grateful.",
+     "You thank me every time. It does not go unnoticed. It does go to my head.",
+     "A healer rarely has someone who checks on her back. You check. That is why I stay.",
+     "Whatever comes next, you will be on your feet. I will see to it."
+    ],
+    "romance": [
+     "I know the sound of your heartbeat when you are resting. I did not mean to learn it. I did.",
+     "Be careful. I mean it more than a healer should.",
+     "I stitched a cut once and wanted to hold the hand afterwards. I was very professional and also very late for supper.",
+     "Sit. Let me look at you. Not for injuries. Just to look.",
+     "I stay for the patients. I also stay for you. Those are different lists.",
+     "If I ask to walk beside you, it is not a tactical decision."
+    ],
+    "later": {
+     "any": [
+      "I counted your breaths in the night. Strictly clinical. You are fine.",
+      "That tea is for you. Drink it. It is not a request."
+     ],
+     "kinship": [
+      "I saved the best bandage for you. It matches your cloak."
+     ],
+     "romance": [
+      "I am a terrible patient and a worse friend. Sit with me."
+     ]
+    }
+   },
+   "heal": 3,
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Reach the Kingdom of Wisdom's Sacred Forest",
+      "when": {
+       "places": [
+        "ws_forest"
+       ]
+      },
+      "say": [
+       "I like it here. It is the only forest that has ever apologized to me after it rained.",
+       "Take this. It is a quiet kind of luck."
+      ],
+      "gift": {
+       "gold": 120
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "dee_lionheart",
+   "tag": "lionheart",
+   "role": "combat",
+   "roleLabel": "Gentle giant",
+   "weapon": "hammer",
+   "hit": 8,
+   "everyMs": 1500,
+   "join": "Dee Lionheart. I am a head and a half taller than everyone in this room. I try to compensate by being very small in my manners.",
+   "advice": [],
+   "buffName": "Dee's Way",
+   "talk": {
+    "join": [
+     "Dee Lionheart. I am a head and a half taller than everyone in this room. I try to compensate by being very small in my manners.",
+     "I am best at noticing. People, weather, who is fibbing, who is hungry. It is my entire hobby.",
+     "I will comment on everyone we meet. Gently. Mostly gently.",
+     "Do not mind me. I narrate things. It keeps my head company.",
+     "If we meet someone interesting, I will have thoughts. If we meet someone boring, I will have more.",
+     "I make friends faster than I can pack. It is both a gift and a luggage problem.",
+     "I like a long road. It gives me room.",
+     "Let us go. I have a hundred opinions and the day is young."
+    ],
+    "kinship": [
+     "You let me finish my sentences. I did not know that was an option.",
+     "I can tell when you are tired. You go quiet in a very specific way. I will talk less. A little.",
+     "I talk because I am happy. I hope you know that.",
+     "A friend is someone who listens and also tells you when your boots are untied. You do both."
+    ],
+    "romance": [
+     "I have lots to say about you and it is all good, and I have never been so quiet at the right time.",
+     "I practiced a speech. I got to the second line and my brain said, why are you talking, just look at them.",
+     "Every time you laugh I want to remember what I said and say it again.",
+     "I like it when you walk beside me. I like it when you walk behind me. I like it, mostly, in general.",
+     "It turns out I do not have an opinion about everything. I have none about leaving.",
+     "If you are about to say something sweet, please wait. I want to enjoy the moment before it ends."
+    ],
+    "later": {
+     "any": [
+      "Did you see that? I did. I have thoughts.",
+      "Not a single bore on the road today. I am delighted."
+     ],
+     "kinship": [
+      "I will not comment on your hat. I will merely look at it very hard."
+     ],
+     "romance": [
+      "I stopped mid-sentence just now because you smiled. Carry on, as you were."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Defeat Purslane",
+      "when": {
+       "flag": "purslaneSlain"
+      },
+      "say": [
+       "You beat a goddess's sister. I will remember this when I am very, very old.",
+       "Take this. It was too heavy for anyone but me, so I thought of you."
+      ],
+      "gift": {
+       "classes": [
+        "hammer",
+        "axe"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "bax_rook",
+   "tag": "lionheart",
+   "role": "combat",
+   "roleLabel": "Guild rogue",
+   "weapon": "dagger",
+   "hit": 5,
+   "everyMs": 850,
+   "join": "Bax Rook. Silver hair, two scars and no obvious prospects. I am in the guild for the free soup.",
+   "advice": [],
+   "buffName": "Bax's Way",
+   "talk": {
+    "join": [
+     "Bax Rook. Silver hair, two scars and no obvious prospects. I am in the guild for the free soup.",
+     "I am best at noticing. People, weather, who is fibbing, who is hungry. It is my entire hobby.",
+     "I will comment on everyone we meet. Gently. Mostly gently.",
+     "Do not mind me. I narrate things. It keeps my head company.",
+     "If we meet someone interesting, I will have thoughts. If we meet someone boring, I will have more.",
+     "I make friends faster than I can pack. It is both a gift and a luggage problem.",
+     "I like a long road. It gives me room.",
+     "Let us go. I have a hundred opinions and the day is young."
+    ],
+    "kinship": [
+     "You let me finish my sentences. I did not know that was an option.",
+     "I can tell when you are tired. You go quiet in a very specific way. I will talk less. A little.",
+     "I talk because I am happy. I hope you know that.",
+     "A friend is someone who listens and also tells you when your boots are untied. You do both."
+    ],
+    "romance": [
+     "I have lots to say about you and it is all good, and I have never been so quiet at the right time.",
+     "I practiced a speech. I got to the second line and my brain said, why are you talking, just look at them.",
+     "Every time you laugh I want to remember what I said and say it again.",
+     "I like it when you walk beside me. I like it when you walk behind me. I like it, mostly, in general.",
+     "It turns out I do not have an opinion about everything. I have none about leaving.",
+     "If you are about to say something sweet, please wait. I want to enjoy the moment before it ends."
+    ],
+    "later": {
+     "any": [
+      "Did you see that? I did. I have thoughts.",
+      "Not a single bore on the road today. I am delighted."
+     ],
+     "kinship": [
+      "I will not comment on your hat. I will merely look at it very hard."
+     ],
+     "romance": [
+      "I stopped mid-sentence just now because you smiled. Carry on, as you were."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Mine 20 rocks together",
+      "when": {
+       "mined": 20
+      },
+      "say": [
+       "You swing a pick like you mean it. I respect that, and I am going to steal your lunch to say thank you.",
+       "Here. Taken from a very surprised dragon. Fine, an unattended chest."
+      ],
+      "gift": {
+       "classes": [
+        "dagger",
+        "sword"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "gwen_quill",
+   "tag": "lionheart",
+   "role": "combat",
+   "roleLabel": "Guild scholar",
+   "weapon": "wand",
+   "hit": 5,
+   "everyMs": 1050,
+   "join": "Gwen Quill, mage, scholar and unrepentant experimenter. Do not worry, I wrote the warning label myself.",
+   "advice": [],
+   "buffName": "Gwen's Way",
+   "talk": {
+    "join": [
+     "Gwen Quill, mage, scholar and unrepentant experimenter. Do not worry, I wrote the warning label myself.",
+     "A task done is a worry gone. Let us go find some.",
+     "I keep a ledger. If it helps, I will note what you do and keep score for you.",
+     "Do not be alarmed if I check the road ahead twice. I check everything twice. I am delightful about it.",
+     "We will visit towns, see islands, find what there is to find. In that order, give or take.",
+     "Write down your goals. I will tell you how far you are from them. Gently.",
+     "The best plan has a small mistake built in. It makes the day interesting.",
+     "Ready. Let us start with the easy things and work up to the heroic ones."
+    ],
+    "kinship": [
+     "You finish what you start. That is rarer than courage.",
+     "I never had a partner for the long lists. You make them shorter.",
+     "Nothing on my list says friend. It should. I am adding it.",
+     "You never rush me. Plans take time. You understand."
+    ],
+    "romance": [
+     "There is one line on my list I never meant to write. It has your name.",
+     "I scheduled a quiet evening. I am only telling you because I would like you to be in it.",
+     "I crossed off a goal today and felt nothing. Then you smiled and I felt everything. Add that to the ledger.",
+     "If we have a future, I would like to plan it with you. If we do not, I would still like to plan it with you.",
+     "I do not like surprises. I like you. Please keep being both.",
+     "Take my hand. It is the first thing on my new list."
+    ],
+    "later": {
+     "any": [
+      "Two towns, an island and a soup. A good day by any ledger.",
+      "I updated the plan while you were asleep. Nothing alarming. Mostly snacks."
+     ],
+     "kinship": [
+      "I wrote down your birthday. I will not tell you how I found it."
+     ],
+     "romance": [
+      "I moved something on my schedule. I will not say what. It was important and you are more."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Travel with a healer, a swordsman and an archer",
+      "when": {
+       "party": [
+        "healer",
+        "swordsman",
+        "archer"
+       ]
+      },
+      "say": [
+       "A balanced party! I wrote a whole chapter on this. It ended with someone on fire. Not today, though.",
+       "Take this. I made it. It is only mostly safe."
+      ],
+      "gift": {
+       "classes": [
+        "wand",
+        "staff"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "min_ashvale",
+   "tag": "lionheart",
+   "role": "combat",
+   "roleLabel": "Veteran mage",
+   "weapon": "staff",
+   "hit": 6,
+   "everyMs": 1100,
+   "join": "Min Ashvale. Mage. Black hair, a very long coat and a very short temper for anyone who wastes my afternoon.",
+   "advice": [],
+   "buffName": "Min's Way",
+   "talk": {
+    "join": [
+     "Min Ashvale. Mage. Black hair, a very long coat and a very short temper for anyone who wastes my afternoon.",
+     "A task done is a worry gone. Let us go find some.",
+     "I keep a ledger. If it helps, I will note what you do and keep score for you.",
+     "Do not be alarmed if I check the road ahead twice. I check everything twice. I am delightful about it.",
+     "We will visit towns, see islands, find what there is to find. In that order, give or take.",
+     "Write down your goals. I will tell you how far you are from them. Gently.",
+     "The best plan has a small mistake built in. It makes the day interesting.",
+     "Ready. Let us start with the easy things and work up to the heroic ones."
+    ],
+    "kinship": [
+     "You finish what you start. That is rarer than courage.",
+     "I never had a partner for the long lists. You make them shorter.",
+     "Nothing on my list says friend. It should. I am adding it.",
+     "You never rush me. Plans take time. You understand."
+    ],
+    "romance": [
+     "There is one line on my list I never meant to write. It has your name.",
+     "I scheduled a quiet evening. I am only telling you because I would like you to be in it.",
+     "I crossed off a goal today and felt nothing. Then you smiled and I felt everything. Add that to the ledger.",
+     "If we have a future, I would like to plan it with you. If we do not, I would still like to plan it with you.",
+     "I do not like surprises. I like you. Please keep being both.",
+     "Take my hand. It is the first thing on my new list."
+    ],
+    "later": {
+     "any": [
+      "Two towns, an island and a soup. A good day by any ledger.",
+      "I updated the plan while you were asleep. Nothing alarming. Mostly snacks."
+     ],
+     "kinship": [
+      "I wrote down your birthday. I will not tell you how I found it."
+     ],
+     "romance": [
+      "I moved something on my schedule. I will not say what. It was important and you are more."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "See 3 towns together",
+      "when": {
+       "towns": 3
+      },
+      "say": [
+       "Good. You walk like someone who wants to know what is over the next hill. Gabriel walked like that.",
+       "Take this. It was his school's. I think he would approve."
+      ],
+      "gift": {
+       "classes": [
+        "staff",
+        "wand"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "noon_ash",
+   "tag": "lionheart",
+   "role": "combat",
+   "roleLabel": "Noonday knight",
+   "weapon": "greatsword",
+   "hit": 10,
+   "everyMs": 1400,
+   "join": "Noon Ash. At dawn I am a thin, polite clerk. At noon I am the strongest knight in the kingdom. After sunset I am a thin, polite clerk again.",
+   "advice": [],
+   "buffName": "Noon's Way",
+   "talk": {
+    "join": [
+     "Noon Ash. At dawn I am a thin, polite clerk. At noon I am the strongest knight in the kingdom. After sunset I am a thin, polite clerk again.",
+     "I fight best beside people who know their jobs. Find me an archer, a mage, a blade. We will make a good team.",
+     "Steady now. Count the enemies, count the exits, then count your friends. The last number should be bigger.",
+     "I will take the front. Do not argue. I like the front.",
+     "If I shout 'down', go down. I have never been wrong about down.",
+     "I trained for years to stand in the way of things. I would like to do it for you.",
+     "Do not let me chase a fight for its own sake. Pull my sleeve.",
+     "Right. Lead on. If anything bites, I am your answer."
+    ],
+    "kinship": [
+     "You watch the flanks without being told. That is what a team is.",
+     "I do not trust easily. You made it easy.",
+     "My old unit is gone. Standing next to you feels like the first day of a new one.",
+     "I will always step in front of you. Please do not let that make you reckless."
+    ],
+    "romance": [
+     "I have fought a lot of enemies. None of them made my heart race like you walking into a room.",
+     "I am not good with words. I am good with showing up. I will always show up.",
+     "Stand next to me. Not behind. I want to see your face when we win.",
+     "I would carry you out of a fire and then tell you off for walking into it. Both are love.",
+     "I have never lost a fight I really cared about. I am not losing this one either.",
+     "Tell me when you are ready to rest. I will keep the watch and think of you the whole time."
+    ],
+    "later": {
+     "any": [
+      "We have not been attacked in two days. I find it suspicious. I am reading the hedges.",
+      "My shield is polished. The road is not. That is a metaphor, I think."
+     ],
+     "kinship": [
+      "I picked the camp spot because you like the east wind. It is nothing."
+     ],
+     "romance": [
+      "I held the first watch so you could sleep. You smiled in your sleep. I noticed."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Travel together for 3 days",
+      "when": {
+       "days": 3
+      },
+      "say": [
+       "Three sunrises. It gets easier, my friend. I even enjoy the mornings now.",
+       "Take this. It shines best at noon."
+      ],
+      "gift": {
+       "classes": [
+        "greatsword",
+        "sword"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "kei_lionheart",
+   "tag": "lionheart",
+   "role": "combat",
+   "roleLabel": "Forest fairy",
+   "weapon": "spear",
+   "hit": 5,
+   "everyMs": 1100,
+   "join": "Kei Lionheart. Fairy of the Sacred Forest. I am very old, very shy, and very good with a spear when nobody is watching.",
+   "advice": [],
+   "buffName": "Kei's Way",
+   "talk": {
+    "join": [
+     "Kei Lionheart. Fairy of the Sacred Forest. I am very old, very shy, and very good with a spear when nobody is watching.",
+     "I know a hundred tales and three songs. The songs are better.",
+     "If you sleep, I will tell you a story. If you do not sleep, I will tell you a longer one.",
+     "Every road remembers someone. Let us give this one something good to remember.",
+     "Stories are lanterns. You carry them to the dark places and they hold the shape of the room.",
+     "If I stop talking, check that I am alive. If I start talking again, check that I am still me.",
+     "The Adventures of Gabriel were told to me by a very old woman and a very young dog. Both had good timing.",
+     "Ready when you are. The best part of any trip is the second night."
+    ],
+    "kinship": [
+     "You listen when I talk. It is the only thing I ever wanted from a friend.",
+     "I made up a verse about you. It rhymes badly. I think that means it is true.",
+     "Whatever else happens, the story will say you were kind. I will make sure.",
+     "A bard without an audience is just a person muttering. Thank you for being my audience."
+    ],
+    "romance": [
+     "I have three words for how I feel and none of them rhyme. That is a first.",
+     "I wrote you a song and then threw it in a fire because it was too honest. I remember every word.",
+     "Stay with me tonight. I will tell you a story and then I will stop talking. That is how you know it is serious.",
+     "If this were a ballad, this is the verse where the listeners lean forward.",
+     "You make silence feel like a gift instead of a gap. That is my entire trade and you are better at it.",
+     "I could tell you a thousand stories. I would like to live one."
+    ],
+    "later": {
+     "any": [
+      "The last chapter I told you is still true. I checked.",
+      "A traveler once told me that the sea has no bedtime. I am skeptical but I will keep watch."
+     ],
+     "kinship": [
+      "I saved a good ending for tomorrow. It is yours."
+     ],
+     "romance": [
+      "I wrote a lullaby. It is only for you."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Gather 20 logs together",
+      "when": {
+       "chopped": 20
+      },
+      "say": [
+       "It is easier to speak when we are working. Thank you for working with me.",
+       "Take this. The forest made it. It would like you to have it."
+      ],
+      "gift": {
+       "classes": [
+        "spear",
+        "bow"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "purslane",
+   "tag": "lionheart",
+   "role": "combat",
+   "roleLabel": "Goddess of green light: heals and brings luck",
+   "weapon": "green_light_chakram",
+   "hit": 7,
+   "everyMs": 900,
+   "join": "I lost, I am bored, and your party seems to be having fun. May I?",
+   "advice": [
+    {
+     "on": "night",
+     "text": "The night is my sister's favorite. She does hate it when I steal her stars."
+    }
+   ],
+   "buffName": "Green light",
+   "buffText": "a ring of green light that heals and brings luck",
+   "talk": {
+    "join": [
+     "I will come with you. My sister would call it a bad idea, which is why I will enjoy it.",
+     "I am a goddess of green light. It is mostly for show. The healing is the part I am proud of.",
+     "Do not call me Ethina by mistake. She is the tall serious one. I am the one who laughs. You will know the difference quickly.",
+     "Ethina and I have an arrangement: she scolds me, and I wave. It works for us.",
+     "Let me tell you the family secret: my sister lost a staring contest to a goat. She does not know I know.",
+     "I will heal you when you are hurt and heckle you when you are not. That is the deal.",
+     "Please keep me away from her temple. She will look at me. I hate it when she looks at me.",
+     "I am a goddess, a mage and a very good dancer. In that order, and only the last one is true."
+    ],
+    "kinship": [
+     "Back home I was always 'Ethina's sister'. With you I am just Purslane. It is nice. Do not tell her.",
+     "My sister has a very long list of rules. I have a very short list of fun. You are on the short list.",
+     "If my sister ever finds you, tell her I have been very responsible. Then run.",
+     "I used to think being a goddess was about power. It turns out it is mostly about snacks."
+    ],
+    "romance": [
+     "I flirt with everyone. It does not mean anything. Except with you, which I find alarming and rather lovely.",
+     "My sister says falling for a mortal is a poor idea. That is exactly how I knew it was a good one.",
+     "Hold my hand. The green light is warmer when you do.",
+     "If my sister asks, we are just friends. If she does not ask, we are just friends. If I ask, we are not.",
+     "I have been a goddess for a long time. I have never had a favorite mortal before. It is very inconvenient.",
+     "Come closer. The stars are less bright than your face, and they know it."
+    ],
+    "later": {
+     "any": [
+      "My sister tried to turn me into a hedge once. I turned her into a larger hedge. She has not forgiven me.",
+      "I wonder what Ethina is doing. Probably frowning at a map."
+     ],
+     "kinship": [
+      "I saved you the good seat. Do not tell my sister it was the one by the fire."
+     ],
+     "romance": [
+      "You are my favorite human. Do not tell my sister. Actually, do. I want to watch."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "islands",
+      "task": "See 2 islands together",
+      "when": {
+       "islands": 2
+      },
+      "say": [
+       "Islands look like pearls from the sky. My sister keeps them in a jar. I like them better here.",
+       "Here. A little green light in a bottle. It is my best one."
+      ],
+      "gift": {
+       "gold": 160
+      }
+     }
+    ]
+   }
   }
  ],
  "dance": {

@@ -207,6 +207,24 @@ export function makeBossArt(scene, recipe, duels, people) {
     c.strokeStyle = '#2a1a12'; c.lineWidth = 3; c.beginPath(); c.moveTo(106, 84); c.quadraticCurveTo(120, 92, 134, 84); c.stroke(); dot(c, 112, 72, 2, '#2a1a12'); dot(c, 128, 72, 2, '#2a1a12');
     for (let i = 0; i < 7; i++) { const a = -2.6 + i * 0.36; leaf(c, 120 + Math.cos(a) * 34, 40 + Math.sin(a) * 30, 20, 6, a, '#3aa04a', 'rgba(10,50,10,.5)'); }   // crown of leaves
   });
+  cv(scene, 'boss_purslane', 200, 280, (c) => {   // v0.40.9.6: Purslane, a green-haired goddess mage (paper-cut)
+    ell(c, 100, 270, 60, 8, 'rgba(10,14,24,.35)');
+    const hair = (x0, w, col, lift) => cut(c, g => { g.moveTo(100 + x0, 40); g.bezierCurveTo(100 + x0 + w, 80, 100 + x0 + w * 1.2, 190, 100 + x0 + w * .4, 262); g.bezierCurveTo(100 + x0 - 10, 220, 100 + x0 - w * .8, 130, 100 + x0 - w * .6, 70); g.closePath(); }, col, lift);
+    hair(-26, -34, '#1e9a58', .8); hair(26, 34, '#1e9a58', .8);                                                                                              // long green hair behind
+    cut(c, g => { g.moveTo(66, 100); g.bezierCurveTo(40, 160, 36, 220, 52, 262); g.lineTo(148, 262); g.bezierCurveTo(164, 220, 160, 160, 134, 100); g.closePath(); }, '#12a860', 1.2);   // emerald cape
+    cut(c, g => { g.moveTo(80, 112); g.lineTo(120, 112); g.lineTo(126, 188); g.lineTo(74, 188); g.closePath(); }, '#f0e8c0', .9);                              // light bodice and sash
+    cut(c, g => { g.moveTo(74, 188); g.lineTo(126, 188); g.lineTo(150, 252); g.lineTo(50, 252); g.closePath(); }, '#2ac878', 1);                              // skirt of light
+    cut(c, g => { g.ellipse(100, 140, 14, 10, 0, 0, 7); }, '#e8c0a0', .4);                                                                                    // bare midriff
+    cut(c, g => { g.ellipse(100, 82, 22, 24, 0, 0, 7); }, '#e8c0a0', 1);                                                                                      // face
+    cut(c, g => { g.ellipse(100, 62, 28, 22, 0, 0, 7); }, '#3ad878', 1);                                                                                      // hair on top
+    dot(c, 92, 84, 3, '#1a3a2a'); dot(c, 108, 84, 3, '#1a3a2a'); c.strokeStyle = '#9a3a3a'; c.lineWidth = 2; c.beginPath(); c.moveTo(92, 95); c.quadraticCurveTo(100, 100, 109, 94); c.stroke();   // eyes and smirk
+    cut(c, g => { g.moveTo(74, 118); g.lineTo(34, 190); g.lineTo(46, 196); g.lineTo(84, 130); g.closePath(); }, '#e8c0a0', .6);                              // left arm
+    cut(c, g => { g.moveTo(126, 118); g.lineTo(168, 96); g.lineTo(172, 108); g.lineTo(130, 134); g.closePath(); }, '#e8c0a0', .6);                              // raised right arm
+    c.strokeStyle = '#7a5a2a'; c.lineWidth = 5; c.beginPath(); c.moveTo(38, 170); c.lineTo(38, 264); c.stroke();                                              // staff
+    const gl = c.createRadialGradient(168, 100, 2, 168, 100, 28); gl.addColorStop(0, '#ffffff'); gl.addColorStop(.35, '#7af0a0'); gl.addColorStop(1, 'rgba(60,220,120,0)'); c.fillStyle = gl; c.fillRect(138, 70, 60, 60);
+    c.strokeStyle = '#a8ffc8'; c.lineWidth = 5; c.beginPath(); c.arc(168, 100, 14, 0, 7); c.stroke();                                                        // a ring of green light
+    for (const [x, y] of [[40, 60], [160, 40], [30, 130], [176, 170]]) { c.fillStyle = 'rgba(160,255,200,.8)'; c.beginPath(); c.arc(x, y, 3, 0, 7); c.fill(); }
+  });
   cv(scene, 'boss_kapre', 240, 280, (c) => {
     ell(c, 120, 268, 96, 10, 'rgba(10,14,24,.4)');
     for (const x of [30, 70, 150, 190]) cut(c, g => { g.moveTo(x, 268); g.bezierCurveTo(x - 20, 240, x + 4, 220, x + 18, 214); g.lineTo(x + 30, 226); g.bezierCurveTo(x + 22, 250, x + 36, 262, x + 40, 268); g.closePath(); }, '#4a3a22', .8);   // balete roots

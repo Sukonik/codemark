@@ -302,6 +302,7 @@ export function questWaitCheck() {
   let moved = false;
   retroForge(S);   // v0.40.7
   followerLifeCheck();   // v0.40.9.3
+  if (partyHasTag('lionheart')) S.flags.lionheartJoined = true;   // v0.40.9.6
   for (const id of ['nanhai', 'sunmere', 'kjade']) if (S.discovered?.includes(id)) S.flags['disc_' + id] = true;
   if (S.flags.k8Open) S.flags.k8GateFound = true; if (S.flags.disc_nanhai || S.discovered?.some(p => p.startsWith('jh_'))) S.flags.k8LandingSeen = true;   // v0.39.8: places you have already found count for The Eighth Signal, even from old saves
   for (const q of D.quests?.quests || []) {
@@ -1200,6 +1201,7 @@ export function destinationGuide() {
 
 // ---------- v0.40.9.5 Bryn the little dragon: freed from the Ape Lair, then a follower with red fire bolts that you can also ride through the air ----------
 export const brynInParty = () => partyIds().includes('bryn');
+export const partyHasTag = tag => partyIds().some(id => followerDef(id)?.tag === tag);   // v0.40.9.6: e.g. a member of the Lionheart Guild travelling with you
 export const FLIGHT_ZONE = [330, 0, 690, 330];   // tiles: the Jade Sea and its islands (not Kingdom 7's land, not the far kingdoms)
 export function freeBryn() {
   S.flags.brynFreed = true; take('ape_lair_key', 1); meet('bryn');
@@ -1265,7 +1267,7 @@ export const asBuff = x => typeof x === 'string' ? { kind: x } : x;
 // Every buff active right now: from the weapon, the armor and the jewelry you wear.
 export function activeBuffs() {
   const out = [], w = equippedWeapon();
-  if (w.buff) { const b = asBuff(w.buff), lv = enchantLevel(w.id); out.push({ from: w.name, ...b, level: lv, v: buffValue(b, lv), name: buffName(b), text: buffText(b, lv) }); }
+  if (w.buff) for (const bb of [].concat(w.buff)) { const b = asBuff(bb), lv = enchantLevel(w.id); out.push({ from: w.name, ...b, level: lv, v: buffValue(b, lv), name: buffName(b), text: buffText(b, lv) }); }   // v0.40.9.6: a weapon may carry two buffs (the Green Light Chakram heals and brings luck)
   for (const slot of Object.keys(S.gear)) {
     const id = S.gear[slot], g = id && gearDef(id), b = id && S.buffs[id]; if (!g || !b) continue;
     const lv = enchantLevel(id); out.push({ from: g.name, ...b, level: lv, v: buffValue(b, lv), name: buffName(b), text: buffText(b, lv) });
@@ -2803,7 +2805,7 @@ export function bossWon(id) {
     if (d.weapon) { if (d.once && S.weapons.includes(d.weapon)) continue; const r = giveWeapon(d.weapon, 'found'); res.loot.push({ kind: 'weapon', id: d.weapon, name: weaponDef(d.weapon)?.name, dup: !!r.dup }); }
   }
   if (b.pledge && bossLive(b.pledge, VERSION) && first) {
-    S.flags.saltKnightPledged = true; meet(b.pledge.npc); res.pledged = true; res.joined = joinParty(b.pledge.npc);
+    S.flags[b.pledge.flag || 'saltKnightPledged'] = true; meet(b.pledge.npc); res.pledged = true; res.joined = joinParty(b.pledge.npc);
   }
   logEvent(`Defeated ${b.name}`); checkDeeds(); autosave();
   return res;
