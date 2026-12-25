@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.43.2 Hot Springs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.43.2/) · [guide](release-guides.md#hot-springs-v0432)) 2026-12-25. v0.43.2: Hot Springs.
+
 **v0.43.1.1 The Bleach Six** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.43.1.1/) · [guide](release-guides.md#the-bleach-six-v04311)) 2026-12-25. v0.43.1.1: The Bleach Six.
 
 **v0.43.1 Natural Springs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.43.1/) · [guide](release-guides.md#natural-springs-v0431)) 2026-12-25. v0.43.1: Natural Springs.
@@ -836,7 +838,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.43.1.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.43.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.43.2** Hot Springs | 2026-12-25 | Hot Springs: six outdoor hot springs, five walk-in bathhouses with indoor pools, soaking and spa robes | [Play](https://sukonik.github.io/codemark/versions/v0.43.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.43.2/m/) | [source](https://github.com/Sukonik/codemark/commit/147e3c8) |
 | **v0.43.1.1** The Bleach Six | 2026-12-25 | The Bleach Six: six followers with six ranged attacks, and Cleo as a human | [Play](https://sukonik.github.io/codemark/versions/v0.43.1.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.43.1.1/m/) | [source](https://github.com/Sukonik/codemark/commit/92f1ffc) |
 | **v0.43.1** Natural Springs | 2026-12-25 | Natural Springs: 20 springs, the Spring Log, drinking and swimming, and four followers with their own swimsuits | [Play](https://sukonik.github.io/codemark/versions/v0.43.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.43.1/m/) | [source](https://github.com/Sukonik/codemark/commit/1f3f033) |
 | **v0.43.0.1** Roadmap to v0.47 | 2026-12-25 | Roadmap to v0.47: springs, camping, Kingdoms 8 to 10 (planning only) | [Play](https://sukonik.github.io/codemark/versions/v0.43.0.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.43.0.1/m/) | [source](https://github.com/Sukonik/codemark/commit/9e66cfe) |

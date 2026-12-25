@@ -512,6 +512,45 @@
      "trim": "#f0d060"
     }
    }
+  },
+  {
+   "id": "spa_robe",
+   "set": "swim",
+   "name": "Spa robe",
+   "outfit": "swim_wrap",
+   "gender": "any",
+   "item": "wd_spa_robe",
+   "price": 40,
+   "color": "#f4f0e8",
+   "accent": "#7ab8d8",
+   "blurb": "A thick spa robe, for the baths. Counts as swimwear for the swim bonus.",
+   "spa": true
+  },
+  {
+   "id": "towel_wrap",
+   "set": "swim",
+   "name": "Towel wrap",
+   "outfit": "swim_sarong",
+   "gender": "female",
+   "item": "wd_towel_wrap",
+   "price": 30,
+   "color": "#f4f0e8",
+   "accent": "#7ab8d8",
+   "blurb": "A soft towel wrap for the baths.",
+   "spa": true
+  },
+  {
+   "id": "towel_trunks",
+   "set": "swim",
+   "name": "Towel and trunks",
+   "outfit": "swim_trunks",
+   "gender": "male",
+   "item": "wd_towel_trunks",
+   "price": 25,
+   "color": "#f4f0e8",
+   "accent": "#7ab8d8",
+   "blurb": "White trunks and a towel, for the baths.",
+   "spa": true
   }
  ],
  "shops": {

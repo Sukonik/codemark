@@ -3749,6 +3749,33 @@
    "icon": "gem",
    "cat": "cosmetic",
    "blurb": "Wilma Portia's alternate outfit: blue and white with a bare waist. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_spa_robe",
+   "name": "Spa robe",
+   "value": 0,
+   "color": "#f4f0e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A thick white spa robe with a blue sash. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_towel_wrap",
+   "name": "Towel wrap",
+   "value": 0,
+   "color": "#f4f0e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A soft towel wrap, tied at the chest. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_towel_trunks",
+   "name": "Towel and trunks",
+   "value": 0,
+   "color": "#f4f0e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "White trunks and a towel over the shoulder. Open the Wardrobe tab to wear it. Never used up. DRAFT."
   }
  ],
  "fishing": {

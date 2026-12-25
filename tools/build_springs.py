@@ -45,6 +45,13 @@ SPR = [
  ("kawayan_bamboo", "Bamboo Spring", "Shademere", "kawayan", (812, 432), "long stream", ["swim", "drink", "forage"], dict(hp=6, buff=dict(kind="regen", pct=30, minutes=30, text="Green-fresh: health comes back faster for a while.")), "Light and green, with a bamboo creak.", "A long stream pool through a stand of bamboo."),
  ("oriomark_lantern", "Lantern Spring", "Oriomark", "wattle", (760, -9), "crescent", ["swim", "drink", "night"], dict(hp=6, buff=dict(kind="damage", flat=1, minutes=30, text="Lantern-bright: +1 weapon damage for a while.")), "Warm for a spring, and lit from somewhere underneath.", "A crescent pool along the Unlit Road that the travelers keep lit with lanterns."),
  ("bluepier_cove", "Bluepier Cove Spring", "Oriomark", "bluepier", (872, 38), "oval", ["swim", "drink", "beach"], dict(hp=6, buff=dict(kind="swimSpeed", pct=10, minutes=30, text="Salt-fresh: you swim faster for a while.")), "Cold and sweet, right beside the salt.", "A freshwater oval just back from the Bluepier beach."),
+ # v0.43.2 outdoor hot springs (kind hot): soak in them for the Soaked buff; swimming in them earns half XP
+ ("yuhold_cinder_pools", "Cinder Hot Pools", "Yuhold", "yuhold", (200, 545), "tiny", ["swim", "drink", "hot", "soak", "view"], dict(hp=10, mana=15, buff=dict(kind="regen", pct=40, minutes=30, text="Warmed through: health comes back faster for a while.")), "Hot enough to be a little rude about it.", "Warm pools on the quiet south shore of the Cinder Bridge, heated by the mountain."),
+ ("hammerdeep_ember", "Emberstone Pool", "Yuhold", "hammerdeep", (232, 626), "round", ["swim", "drink", "hot", "soak", "quiet"], dict(hp=10, mana=20, buff=dict(kind="damage", flat=1, minutes=30, text="Ember-warm: +1 weapon damage for a while.")), "Mineral and hot, with a taste of struck flint.", "A hot pool in Deepstone's quiet southeast, lit from below by something that glows."),
+ ("teahaven_moonsteam", "Moonsteam Pool", "The Frontier", "teahaven_gardens", (70, -26), "tiny", ["swim", "drink", "hot", "soak", "lore"], dict(hp=8, mana=20, buff=dict(kind="xp", pct=6, minutes=30, text="Moonlit calm: you learn a little faster for a while.")), "Soft, warm, and faintly sweet, like tea that has given up.", "A small hot pool in the Teahaven gardens, where the steam hangs about until moonrise."),
+ ("ironbark_steam", "Ironbark Steam Pool", "Oriomark", "ironbark", (724, -4), "tiny", ["swim", "drink", "hot", "soak"], dict(hp=10, buff=dict(kind="regen", pct=40, minutes=30, text="Warmed through: health comes back faster for a while.")), "Hot, with a hint of eucalyptus from the bark.", "A steaming oval pool at the foot of the ironbark trees."),
+ ("voltgard_boiler", "Boilerworks Pool", "Voltgard", "voltgard", (122, 496), "tiny", ["swim", "drink", "hot", "soak"], dict(hp=8, buff=dict(kind="damage", flat=1, minutes=30, text="Charged: +1 weapon damage for a while.")), "Hot, with a faint buzz you can feel in your fillings.", "A small hot pool beside the old Voltgard boilerworks. The engineers leave it alone and so should loud people."),
+ ("jade_mistwood_hot", "Mistwood Hot Spring", "Kingdom 8", "sunmere_mistwood", (355, 230), "small round", ["swim", "drink", "hot", "soak", "quiet"], dict(hp=8, mana=20, buff=dict(kind="xp", pct=6, minutes=30, text="Hush: you learn a little faster for a while.")), "Warm and quiet, like being told a secret.", "A small hot pool in the Sunmere mistwood, where the steam and the mist are not on speaking terms."),
 ]
 # --- exclusions
 def inbox(x, y, x0, y0, x1, y1, m): return x0 - m <= x <= x1 + m and y0 - m <= y <= y1 + m
@@ -57,18 +64,20 @@ def okc(x, y, place):
 RED = 0   # tight pass: shrink the margins around buildings and people by one tile (crowded harbor towns)
 def blocked(x, y):
     return any(inbox(x, y, a, b, c, d, max(0, m - RED)) for a, b, c, d, m in blk) or any(abs(x - px) < max(1, m - RED) and abs(y - py) < max(1, m - RED) for px, py, m in pts)
+GAP = {"voltgard_boiler": 9}
 taken = []; stamped = []; out = []; fails = []
 for sid, name, kingdom, place, (ax, ay), shape, uses, effect, drink, blurb in SPR:
     mask = SHAPES[shape](); best = None
     P = next(q["rect"] for q in W["places"] if q["id"] == place); pc = ((P[0] + P[2]) // 2, (P[1] + P[3]) // 2)
-    for (bx, by, rmax, red) in ((ax, ay, 22, 0), (pc[0], pc[1], max(P[2] - P[0], P[3] - P[1]) // 2 + 6, 0), (pc[0], pc[1], max(P[2] - P[0], P[3] - P[1]) // 2 + 6, 1)):   # near the anchor, then anywhere in the place, then a tight pass
+    for (bx, by, rmax, red) in ((ax, ay, 22, 0), (pc[0], pc[1], max(P[2] - P[0], P[3] - P[1]) // 2 + 6, 0), (pc[0], pc[1], max(P[2] - P[0], P[3] - P[1]) // 2 + 6, 1), (pc[0], pc[1], max(P[2] - P[0], P[3] - P[1]) // 2 + 6, 2), (pc[0], pc[1], max(P[2] - P[0], P[3] - P[1]) // 2 + 6, 3)):   # near the anchor, then anywhere in the place, then a tight pass
         globals()["RED"] = red
         for r in range(0, rmax):
             for dx in range(-r, r + 1):
                 for dy in range(-r, r + 1):
                     if max(abs(dx), abs(dy)) != r: continue
                     cx, cy = bx + dx, by + dy
-                    if any(math.hypot(cx - tx, cy - ty) < 14 for tx, ty in taken): continue
+                    if any(math.hypot(cx - tx, cy - ty) < GAP.get(sid, 14) for tx, ty in taken): continue
+                    if not (P[0] <= cx <= P[2] and P[1] <= cy <= P[3]) and bx == pc[0] and by == pc[1] and "hot" in uses: continue   # the place-wide passes of the hot springs stay inside the place
                     tiles = {(cx + a, cy + b) for a, b in mask}; ring = {(x + i, y + j) for x, y in tiles for i in (-1, 0, 1) for j in (-1, 0, 1)}
                     if all(okc(x, y, place) and not blocked(x, y) and not (142 <= x <= 258 and 450 <= y <= 509) for x, y in ring): best = (cx, cy, tiles); break
                 if best: break
@@ -83,10 +92,10 @@ for sid, name, kingdom, place, (ax, ay), shape, uses, effect, drink, blurb in SP
     # the drinking stone: a dry tile next to the water, nearest the anchor
     cands = [(x, y) for x, y in {(x + i, y + j) for x, y in tiles for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))} if (x, y) not in tiles and okc(x, y, place) and not blocked(x, y)]
     cands.sort(key=lambda t: math.hypot(t[0] - ax, t[1] - ay)); dt = list(cands[0])
-    out.append(dict(id=sid, name=name, kingdom=kingdom, place=place, shape={"tiny": "small pool"}.get(shape, shape), box=box, drinkTile=dt, uses=uses, effect=effect, drink=drink, blurb=blurb, tiles=len(tiles)))
+    out.append(dict(id=sid, name=name, kingdom=kingdom, place=place, hot="hot" in uses, kind="hot" if "hot" in uses else "cool", shape={"tiny": "small pool"}.get(shape, shape), box=box, drinkTile=dt, uses=uses, effect=effect, drink=drink, blurb=blurb, tiles=len(tiles)))
     print(sid, cx, cy, shape, len(tiles), "stone", dt)
 W["rows"] = ["".join(r) for r in rows[N0:]]; W["north"]["rows"] = ["".join(r) for r in rows[:N0]]; save("data/world.json", W)
-save("data/springs.json", {"note": "v0.43.1 Natural Springs (DRAFT). Each spring is a small pond of water tiles with a drinking stone. effect.buff kinds reuse the song buff kinds (regen, xp, damage, sailSpeed, swimSpeed). dipXp is swimming XP for the first swim in each spring.", "dipXp": 8, "stamped": stamped, "springs": out})
+save("data/springs.json", {"note": "v0.43.1 Natural Springs (DRAFT). Each spring is a small pond of water tiles with a drinking stone. effect.buff kinds reuse the song buff kinds (regen, xp, damage, sailSpeed, swimSpeed). dipXp is swimming XP for the first swim in each spring.", "dipXp": 8, "soak": {"pct": 60, "minutes": 60, "mana": 20, "bond": 2, "stillMs": 30000, "tooWarmMs": 360000}, "exit": {"hot": {"kind": "regen", "pct": 40, "minutes": 20, "label": "Steamed"}, "cool": {"kind": "swimSpeed", "pct": 10, "minutes": 20, "label": "Crisp"}}, "baths": prev.get("baths", []), "stamped": stamped, "springs": out})
 # --- items: spring water and the exclusive swimwear
 IJ = load("data/items.json"); items = IJ["items"]
 def up(o):

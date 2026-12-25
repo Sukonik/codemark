@@ -1,6 +1,377 @@
 {
  "note": "v0.43.1 Natural Springs (DRAFT). Each spring is a small pond of water tiles with a drinking stone. effect.buff kinds reuse the song buff kinds (regen, xp, damage, sailSpeed, swimSpeed). dipXp is swimming XP for the first swim in each spring.",
  "dipXp": 8,
+ "soak": {
+  "pct": 60,
+  "minutes": 60,
+  "mana": 20,
+  "bond": 2,
+  "stillMs": 30000,
+  "tooWarmMs": 360000
+ },
+ "exit": {
+  "hot": {
+   "kind": "regen",
+   "pct": 40,
+   "minutes": 20,
+   "label": "Steamed"
+  },
+  "cool": {
+   "kind": "swimSpeed",
+   "pct": 10,
+   "minutes": 20,
+   "label": "Crisp"
+  }
+ },
+ "baths": [
+  {
+   "id": "bath_cinder",
+   "name": "Cinder Steam Baths",
+   "building": "yh_baths",
+   "kind": "hot",
+   "hot": true,
+   "origin": [
+    112,
+    560
+   ],
+   "size": [
+    24,
+    16
+   ],
+   "enter": [
+    124,
+    573
+   ],
+   "exit": [
+    124,
+    574
+   ],
+   "out": [
+    207,
+    559
+   ],
+   "pool": [
+    118,
+    563,
+    129,
+    568
+   ],
+   "poolRects": [
+    [
+     118,
+     563,
+     129,
+     568
+    ]
+   ],
+   "benches": [
+    [
+     114,
+     562,
+     3
+    ],
+    [
+     114,
+     572,
+     3
+    ],
+    [
+     131,
+     572,
+     3
+    ],
+    [
+     131,
+     562,
+     3
+    ]
+   ],
+   "lines": [
+    "Steam rolls off a long pool the mountain keeps warm.",
+    "The keeper nods: 'Rinse first. Then do whatever you like, as long as it is slowly.'"
+   ]
+  },
+  {
+   "id": "bath_moonsteam",
+   "name": "Moonsteam Hot Spring",
+   "building": "th_onsen",
+   "kind": "hot",
+   "hot": true,
+   "origin": [
+    112,
+    578
+   ],
+   "size": [
+    24,
+    16
+   ],
+   "enter": [
+    124,
+    591
+   ],
+   "exit": [
+    124,
+    592
+   ],
+   "out": [
+    69,
+    -25
+   ],
+   "pool": [
+    116,
+    581,
+    131,
+    587
+   ],
+   "poolRects": [
+    [
+     116,
+     581,
+     122,
+     587
+    ],
+    [
+     125,
+     581,
+     131,
+     587
+    ]
+   ],
+   "benches": [
+    [
+     114,
+     580,
+     3
+    ],
+    [
+     114,
+     590,
+     3
+    ],
+    [
+     131,
+     590,
+     3
+    ],
+    [
+     131,
+     580,
+     3
+    ]
+   ],
+   "lines": [
+    "Two pools under paper lanterns, one for talking and one for not.",
+    "Mizu Steamwick says, 'The left one is warmer. The right one is for people who have opinions about the left one.'"
+   ]
+  },
+  {
+   "id": "bath_coastal",
+   "name": "Coastal Spa",
+   "building": "nh_spa",
+   "kind": "hot",
+   "hot": true,
+   "origin": [
+    112,
+    596
+   ],
+   "size": [
+    24,
+    16
+   ],
+   "enter": [
+    124,
+    609
+   ],
+   "exit": [
+    124,
+    610
+   ],
+   "out": [
+    532,
+    240
+   ],
+   "pool": [
+    117,
+    600,
+    130,
+    605
+   ],
+   "poolRects": [
+    [
+     117,
+     600,
+     130,
+     605
+    ]
+   ],
+   "benches": [
+    [
+     114,
+     598,
+     3
+    ],
+    [
+     114,
+     608,
+     3
+    ],
+    [
+     131,
+     608,
+     3
+    ],
+    [
+     131,
+     598,
+     3
+    ]
+   ],
+   "lines": [
+    "A long, clean pool with a view of a painted sea.",
+    "The keeper says, 'The water is hot and the towels are clean. Take your time.'"
+   ]
+  },
+  {
+   "id": "bath_whisper",
+   "name": "Whisper Spring Baths",
+   "building": "jh_onsen",
+   "kind": "hot",
+   "hot": true,
+   "origin": [
+    112,
+    614
+   ],
+   "size": [
+    24,
+    16
+   ],
+   "enter": [
+    124,
+    627
+   ],
+   "exit": [
+    124,
+    628
+   ],
+   "out": [
+    540,
+    275
+   ],
+   "pool": [
+    120,
+    617,
+    127,
+    624
+   ],
+   "poolRects": [
+    [
+     120,
+     617,
+     127,
+     624
+    ]
+   ],
+   "benches": [
+    [
+     114,
+     616,
+     3
+    ],
+    [
+     114,
+     626,
+     3
+    ],
+    [
+     131,
+     626,
+     3
+    ],
+    [
+     131,
+     616,
+     3
+    ]
+   ],
+   "lines": [
+    "A round pool, very quiet, with the faintest ring of steam.",
+    "The spring keeper holds a finger to their lips and smiles."
+   ]
+  },
+  {
+   "id": "bath_tidewater",
+   "name": "Tidewater Baths",
+   "building": "saltby_baths",
+   "kind": "hot",
+   "hot": true,
+   "origin": [
+    112,
+    632
+   ],
+   "size": [
+    24,
+    16
+   ],
+   "enter": [
+    124,
+    645
+   ],
+   "exit": [
+    124,
+    646
+   ],
+   "out": [
+    112,
+    18
+   ],
+   "pool": [
+    115,
+    635,
+    132,
+    643
+   ],
+   "poolRects": [
+    [
+     115,
+     635,
+     121,
+     640
+    ],
+    [
+     124,
+     638,
+     132,
+     643
+    ]
+   ],
+   "benches": [
+    [
+     114,
+     634,
+     3
+    ],
+    [
+     114,
+     644,
+     3
+    ],
+    [
+     131,
+     644,
+     3
+    ],
+    [
+     131,
+     634,
+     3
+    ]
+   ],
+   "lines": [
+    "A big pool and a small one, both warm, both a little salty.",
+    "Pell says, 'Salt scrub is extra, and by that I mean mandatory.'"
+   ]
+  }
+ ],
  "stamped": [
   [
    45,
@@ -5051,6 +5422,966 @@
    879,
    53,
    "."
+  ],
+  [
+   244,
+   515,
+   "%"
+  ],
+  [
+   247,
+   514,
+   "%"
+  ],
+  [
+   247,
+   517,
+   "%"
+  ],
+  [
+   245,
+   516,
+   "%"
+  ],
+  [
+   246,
+   515,
+   "%"
+  ],
+  [
+   246,
+   518,
+   "%"
+  ],
+  [
+   248,
+   515,
+   "%"
+  ],
+  [
+   244,
+   517,
+   "%"
+  ],
+  [
+   247,
+   516,
+   "%"
+  ],
+  [
+   246,
+   514,
+   "%"
+  ],
+  [
+   245,
+   517,
+   "%"
+  ],
+  [
+   245,
+   518,
+   "%"
+  ],
+  [
+   246,
+   517,
+   "%"
+  ],
+  [
+   245,
+   515,
+   "%"
+  ],
+  [
+   248,
+   517,
+   "%"
+  ],
+  [
+   244,
+   516,
+   "%"
+  ],
+  [
+   247,
+   515,
+   "%"
+  ],
+  [
+   247,
+   518,
+   "%"
+  ],
+  [
+   246,
+   516,
+   "%"
+  ],
+  [
+   245,
+   514,
+   "%"
+  ],
+  [
+   248,
+   516,
+   "%"
+  ],
+  [
+   222,
+   622,
+   "%"
+  ],
+  [
+   222,
+   628,
+   "%"
+  ],
+  [
+   225,
+   624,
+   "%"
+  ],
+  [
+   225,
+   627,
+   "%"
+  ],
+  [
+   218,
+   624,
+   "%"
+  ],
+  [
+   221,
+   623,
+   "%"
+  ],
+  [
+   221,
+   626,
+   "%"
+  ],
+  [
+   223,
+   623,
+   "%"
+  ],
+  [
+   224,
+   622,
+   "%"
+  ],
+  [
+   221,
+   629,
+   "%"
+  ],
+  [
+   223,
+   626,
+   "%"
+  ],
+  [
+   226,
+   625,
+   "%"
+  ],
+  [
+   224,
+   625,
+   "%"
+  ],
+  [
+   224,
+   628,
+   "%"
+  ],
+  [
+   223,
+   629,
+   "%"
+  ],
+  [
+   219,
+   625,
+   "%"
+  ],
+  [
+   220,
+   624,
+   "%"
+  ],
+  [
+   219,
+   622,
+   "%"
+  ],
+  [
+   219,
+   628,
+   "%"
+  ],
+  [
+   222,
+   621,
+   "%"
+  ],
+  [
+   220,
+   627,
+   "%"
+  ],
+  [
+   222,
+   624,
+   "%"
+  ],
+  [
+   225,
+   623,
+   "%"
+  ],
+  [
+   222,
+   625,
+   "%"
+  ],
+  [
+   222,
+   627,
+   "%"
+  ],
+  [
+   225,
+   626,
+   "%"
+  ],
+  [
+   218,
+   626,
+   "%"
+  ],
+  [
+   221,
+   625,
+   "%"
+  ],
+  [
+   221,
+   622,
+   "%"
+  ],
+  [
+   221,
+   628,
+   "%"
+  ],
+  [
+   223,
+   625,
+   "%"
+  ],
+  [
+   224,
+   624,
+   "%"
+  ],
+  [
+   223,
+   622,
+   "%"
+  ],
+  [
+   223,
+   628,
+   "%"
+  ],
+  [
+   224,
+   627,
+   "%"
+  ],
+  [
+   226,
+   624,
+   "%"
+  ],
+  [
+   220,
+   623,
+   "%"
+  ],
+  [
+   219,
+   627,
+   "%"
+  ],
+  [
+   220,
+   626,
+   "%"
+  ],
+  [
+   222,
+   623,
+   "%"
+  ],
+  [
+   219,
+   624,
+   "%"
+  ],
+  [
+   222,
+   626,
+   "%"
+  ],
+  [
+   225,
+   622,
+   "%"
+  ],
+  [
+   225,
+   628,
+   "%"
+  ],
+  [
+   222,
+   629,
+   "%"
+  ],
+  [
+   225,
+   625,
+   "%"
+  ],
+  [
+   218,
+   625,
+   "%"
+  ],
+  [
+   221,
+   621,
+   "%"
+  ],
+  [
+   221,
+   624,
+   "%"
+  ],
+  [
+   224,
+   623,
+   "%"
+  ],
+  [
+   223,
+   621,
+   "%"
+  ],
+  [
+   224,
+   626,
+   "%"
+  ],
+  [
+   221,
+   627,
+   "%"
+  ],
+  [
+   223,
+   624,
+   "%"
+  ],
+  [
+   223,
+   627,
+   "%"
+  ],
+  [
+   226,
+   626,
+   "%"
+  ],
+  [
+   220,
+   625,
+   "%"
+  ],
+  [
+   219,
+   623,
+   "%"
+  ],
+  [
+   220,
+   622,
+   "%"
+  ],
+  [
+   220,
+   628,
+   "%"
+  ],
+  [
+   219,
+   626,
+   "%"
+  ],
+  [
+   81,
+   -37,
+   "e"
+  ],
+  [
+   82,
+   -35,
+   "d"
+  ],
+  [
+   82,
+   -36,
+   "e"
+  ],
+  [
+   81,
+   -38,
+   "d"
+  ],
+  [
+   81,
+   -32,
+   "e"
+  ],
+  [
+   82,
+   -33,
+   "d"
+  ],
+  [
+   82,
+   -34,
+   "e"
+  ],
+  [
+   82,
+   -37,
+   "d"
+  ],
+  [
+   81,
+   -33,
+   "e"
+  ],
+  [
+   81,
+   -34,
+   "c"
+  ],
+  [
+   77,
+   -35,
+   "."
+  ],
+  [
+   78,
+   -36,
+   "."
+  ],
+  [
+   78,
+   -33,
+   "."
+  ],
+  [
+   80,
+   -36,
+   "."
+  ],
+  [
+   80,
+   -33,
+   "."
+  ],
+  [
+   81,
+   -35,
+   "a"
+  ],
+  [
+   79,
+   -35,
+   "."
+  ],
+  [
+   78,
+   -37,
+   "."
+  ],
+  [
+   78,
+   -34,
+   "."
+  ],
+  [
+   80,
+   -37,
+   "."
+  ],
+  [
+   77,
+   -36,
+   "."
+  ],
+  [
+   80,
+   -34,
+   "."
+  ],
+  [
+   79,
+   -36,
+   "."
+  ],
+  [
+   79,
+   -33,
+   "."
+  ],
+  [
+   81,
+   -36,
+   "d"
+  ],
+  [
+   77,
+   -34,
+   "."
+  ],
+  [
+   78,
+   -35,
+   "."
+  ],
+  [
+   80,
+   -35,
+   "."
+  ],
+  [
+   79,
+   -37,
+   "d"
+  ],
+  [
+   79,
+   -34,
+   "."
+  ],
+  [
+   717,
+   3,
+   "n"
+  ],
+  [
+   719,
+   3,
+   "n"
+  ],
+  [
+   716,
+   4,
+   "n"
+  ],
+  [
+   718,
+   1,
+   "n"
+  ],
+  [
+   718,
+   4,
+   "n"
+  ],
+  [
+   720,
+   4,
+   "n"
+  ],
+  [
+   716,
+   3,
+   "n"
+  ],
+  [
+   717,
+   2,
+   "n"
+  ],
+  [
+   719,
+   5,
+   "n"
+  ],
+  [
+   717,
+   5,
+   "n"
+  ],
+  [
+   719,
+   2,
+   "n"
+  ],
+  [
+   718,
+   3,
+   "n"
+  ],
+  [
+   720,
+   3,
+   "n"
+  ],
+  [
+   717,
+   1,
+   "n"
+  ],
+  [
+   717,
+   4,
+   "n"
+  ],
+  [
+   719,
+   1,
+   "n"
+  ],
+  [
+   716,
+   2,
+   "n"
+  ],
+  [
+   719,
+   4,
+   "n"
+  ],
+  [
+   718,
+   2,
+   "n"
+  ],
+  [
+   718,
+   5,
+   "n"
+  ],
+  [
+   720,
+   2,
+   "n"
+  ],
+  [
+   100,
+   480,
+   "."
+  ],
+  [
+   98,
+   479,
+   "."
+  ],
+  [
+   99,
+   478,
+   "."
+  ],
+  [
+   99,
+   481,
+   "."
+  ],
+  [
+   101,
+   478,
+   "."
+  ],
+  [
+   97,
+   480,
+   "."
+  ],
+  [
+   100,
+   479,
+   "."
+  ],
+  [
+   99,
+   477,
+   "."
+  ],
+  [
+   99,
+   480,
+   "."
+  ],
+  [
+   98,
+   478,
+   "."
+  ],
+  [
+   101,
+   480,
+   "."
+  ],
+  [
+   98,
+   481,
+   "."
+  ],
+  [
+   97,
+   479,
+   "."
+  ],
+  [
+   100,
+   478,
+   "."
+  ],
+  [
+   100,
+   481,
+   "."
+  ],
+  [
+   98,
+   477,
+   "."
+  ],
+  [
+   98,
+   480,
+   "."
+  ],
+  [
+   101,
+   479,
+   "."
+  ],
+  [
+   99,
+   479,
+   "."
+  ],
+  [
+   97,
+   478,
+   "."
+  ],
+  [
+   100,
+   477,
+   "."
+  ],
+  [
+   375,
+   238,
+   "m"
+  ],
+  [
+   376,
+   241,
+   "."
+  ],
+  [
+   375,
+   239,
+   ","
+  ],
+  [
+   375,
+   245,
+   ","
+  ],
+  [
+   377,
+   242,
+   "."
+  ],
+  [
+   376,
+   244,
+   "."
+  ],
+  [
+   378,
+   241,
+   "."
+  ],
+  [
+   375,
+   242,
+   "."
+  ],
+  [
+   372,
+   243,
+   "."
+  ],
+  [
+   374,
+   240,
+   ","
+  ],
+  [
+   374,
+   243,
+   "."
+  ],
+  [
+   373,
+   241,
+   "."
+  ],
+  [
+   373,
+   244,
+   "."
+  ],
+  [
+   376,
+   243,
+   "."
+  ],
+  [
+   375,
+   241,
+   "."
+  ],
+  [
+   376,
+   240,
+   "."
+  ],
+  [
+   375,
+   244,
+   "."
+  ],
+  [
+   378,
+   243,
+   "."
+  ],
+  [
+   377,
+   241,
+   "."
+  ],
+  [
+   377,
+   244,
+   "."
+  ],
+  [
+   373,
+   240,
+   "."
+  ],
+  [
+   372,
+   242,
+   "."
+  ],
+  [
+   374,
+   239,
+   "."
+  ],
+  [
+   374,
+   245,
+   ","
+  ],
+  [
+   373,
+   243,
+   "."
+  ],
+  [
+   374,
+   242,
+   "."
+  ],
+  [
+   375,
+   240,
+   "."
+  ],
+  [
+   376,
+   239,
+   "."
+  ],
+  [
+   375,
+   243,
+   ","
+  ],
+  [
+   377,
+   240,
+   "."
+  ],
+  [
+   376,
+   242,
+   "."
+  ],
+  [
+   377,
+   243,
+   "."
+  ],
+  [
+   376,
+   245,
+   "."
+  ],
+  [
+   378,
+   242,
+   "."
+  ],
+  [
+   372,
+   241,
+   "."
+  ],
+  [
+   373,
+   242,
+   "."
+  ],
+  [
+   374,
+   241,
+   "."
+  ],
+  [
+   374,
+   244,
+   ","
   ]
  ],
  "springs": [
@@ -5059,6 +6390,8 @@
    "name": "Millrace Seep",
    "kingdom": "The Frontier",
    "place": "emberwell",
+   "hot": false,
+   "kind": "cool",
    "shape": "oval",
    "box": [
     43,
@@ -5093,6 +6426,8 @@
    "name": "Driftwood Spring",
    "kingdom": "The Frontier",
    "place": "saltby",
+   "hot": false,
+   "kind": "cool",
    "shape": "lagoon",
    "box": [
     84,
@@ -5128,6 +6463,8 @@
    "name": "Deep Seam Pool",
    "kingdom": "The Frontier",
    "place": "cairn",
+   "hot": false,
+   "kind": "cool",
    "shape": "small pool",
    "box": [
     112,
@@ -5162,6 +6499,8 @@
    "name": "Heron Spring",
    "kingdom": "The Frontier",
    "place": "teahaven",
+   "hot": false,
+   "kind": "cool",
    "shape": "kidney",
    "box": [
     44,
@@ -5198,6 +6537,8 @@
    "name": "Marches Mirror",
    "kingdom": "Aldermark",
    "place": "marches",
+   "hot": false,
+   "kind": "cool",
    "shape": "round",
    "box": [
     89,
@@ -5234,6 +6575,8 @@
    "name": "Ashcombe Runnel",
    "kingdom": "Aldermark",
    "place": "ashcombe_fields",
+   "hot": false,
+   "kind": "cool",
    "shape": "stream",
    "box": [
     133,
@@ -5268,6 +6611,8 @@
    "name": "Cider Spring",
    "kingdom": "Aldermark",
    "place": "applewick",
+   "hot": false,
+   "kind": "cool",
    "shape": "square",
    "box": [
     110,
@@ -5302,6 +6647,8 @@
    "name": "Kingsreach Rill",
    "kingdom": "Aldermark",
    "place": "kingsreach",
+   "hot": false,
+   "kind": "cool",
    "shape": "terraced",
    "box": [
     78,
@@ -5336,6 +6683,8 @@
    "name": "Lantern Pool",
    "kingdom": "Lyceria",
    "place": "lyceria",
+   "hot": false,
+   "kind": "cool",
    "shape": "oval",
    "box": [
     76,
@@ -5371,6 +6720,8 @@
    "name": "Foxhollow Seep",
    "kingdom": "Lyceria",
    "place": "foxhollow",
+   "hot": false,
+   "kind": "cool",
    "shape": "small round",
    "box": [
     32,
@@ -5405,6 +6756,8 @@
    "name": "Starfall Basin",
    "kingdom": "Voltgard",
    "place": "voltgard",
+   "hot": false,
+   "kind": "cool",
    "shape": "small pool",
    "box": [
     111,
@@ -5441,6 +6794,8 @@
    "name": "Copper Spring",
    "kingdom": "Voltgard",
    "place": "voltgard",
+   "hot": false,
+   "kind": "cool",
    "shape": "small pool",
    "box": [
     72,
@@ -5475,6 +6830,8 @@
    "name": "Snowmelt Tarn",
    "kingdom": "Yuhold",
    "place": "yuhold",
+   "hot": false,
+   "kind": "cool",
    "shape": "small round",
    "box": [
     163,
@@ -5509,6 +6866,8 @@
    "name": "Deepstone Drip Pool",
    "kingdom": "Yuhold",
    "place": "hammerdeep",
+   "hot": false,
+   "kind": "cool",
    "shape": "small round",
    "box": [
     167,
@@ -5544,6 +6903,8 @@
    "name": "Lotus Spring",
    "kingdom": "Thalassor",
    "place": "lienhoa",
+   "hot": false,
+   "kind": "cool",
    "shape": "small pool",
    "box": [
     543,
@@ -5579,6 +6940,8 @@
    "name": "Cliff Steps Spring",
    "kingdom": "Thalassor",
    "place": "tirtana",
+   "hot": false,
+   "kind": "cool",
    "shape": "small pool",
    "box": [
     763,
@@ -5613,6 +6976,8 @@
    "name": "Mirror Mere",
    "kingdom": "Shademere",
    "place": "lumot",
+   "hot": false,
+   "kind": "cool",
    "shape": "kidney",
    "box": [
     778,
@@ -5648,6 +7013,8 @@
    "name": "Bamboo Spring",
    "kingdom": "Shademere",
    "place": "kawayan",
+   "hot": false,
+   "kind": "cool",
    "shape": "long stream",
    "box": [
     839,
@@ -5682,6 +7049,8 @@
    "name": "Lantern Spring",
    "kingdom": "Oriomark",
    "place": "wattle",
+   "hot": false,
+   "kind": "cool",
    "shape": "crescent",
    "box": [
     740,
@@ -5716,6 +7085,8 @@
    "name": "Bluepier Cove Spring",
    "kingdom": "Oriomark",
    "place": "bluepier",
+   "hot": false,
+   "kind": "cool",
    "shape": "oval",
    "box": [
     878,
@@ -5744,6 +7115,236 @@
    "drink": "Cold and sweet, right beside the salt.",
    "blurb": "A freshwater oval just back from the Bluepier beach.",
    "tiles": 61
+  },
+  {
+   "id": "yuhold_cinder_pools",
+   "name": "Cinder Hot Pools",
+   "kingdom": "Yuhold",
+   "place": "yuhold",
+   "hot": true,
+   "kind": "hot",
+   "shape": "small pool",
+   "box": [
+    244,
+    514,
+    248,
+    518
+   ],
+   "drinkTile": [
+    243,
+    517
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "hot",
+    "soak",
+    "view"
+   ],
+   "effect": {
+    "hp": 10,
+    "mana": 15,
+    "buff": {
+     "kind": "regen",
+     "pct": 40,
+     "minutes": 30,
+     "text": "Warmed through: health comes back faster for a while."
+    }
+   },
+   "drink": "Hot enough to be a little rude about it.",
+   "blurb": "Warm pools on the quiet south shore of the Cinder Bridge, heated by the mountain.",
+   "tiles": 21
+  },
+  {
+   "id": "hammerdeep_ember",
+   "name": "Emberstone Pool",
+   "kingdom": "Yuhold",
+   "place": "hammerdeep",
+   "hot": true,
+   "kind": "hot",
+   "shape": "round",
+   "box": [
+    218,
+    621,
+    226,
+    629
+   ],
+   "drinkTile": [
+    227,
+    626
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "hot",
+    "soak",
+    "quiet"
+   ],
+   "effect": {
+    "hp": 10,
+    "mana": 20,
+    "buff": {
+     "kind": "damage",
+     "flat": 1,
+     "minutes": 30,
+     "text": "Ember-warm: +1 weapon damage for a while."
+    }
+   },
+   "drink": "Mineral and hot, with a taste of struck flint.",
+   "blurb": "A hot pool in Deepstone's quiet southeast, lit from below by something that glows.",
+   "tiles": 61
+  },
+  {
+   "id": "teahaven_moonsteam",
+   "name": "Moonsteam Pool",
+   "kingdom": "The Frontier",
+   "place": "teahaven_gardens",
+   "hot": true,
+   "kind": "hot",
+   "shape": "small pool",
+   "box": [
+    77,
+    -37,
+    81,
+    -33
+   ],
+   "drinkTile": [
+    77,
+    -33
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "hot",
+    "soak",
+    "lore"
+   ],
+   "effect": {
+    "hp": 8,
+    "mana": 20,
+    "buff": {
+     "kind": "xp",
+     "pct": 6,
+     "minutes": 30,
+     "text": "Moonlit calm: you learn a little faster for a while."
+    }
+   },
+   "drink": "Soft, warm, and faintly sweet, like tea that has given up.",
+   "blurb": "A small hot pool in the Teahaven gardens, where the steam hangs about until moonrise.",
+   "tiles": 21
+  },
+  {
+   "id": "ironbark_steam",
+   "name": "Ironbark Steam Pool",
+   "kingdom": "Oriomark",
+   "place": "ironbark",
+   "hot": true,
+   "kind": "hot",
+   "shape": "small pool",
+   "box": [
+    716,
+    1,
+    720,
+    5
+   ],
+   "drinkTile": [
+    719,
+    0
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "hot",
+    "soak"
+   ],
+   "effect": {
+    "hp": 10,
+    "buff": {
+     "kind": "regen",
+     "pct": 40,
+     "minutes": 30,
+     "text": "Warmed through: health comes back faster for a while."
+    }
+   },
+   "drink": "Hot, with a hint of eucalyptus from the bark.",
+   "blurb": "A steaming oval pool at the foot of the ironbark trees.",
+   "tiles": 21
+  },
+  {
+   "id": "voltgard_boiler",
+   "name": "Boilerworks Pool",
+   "kingdom": "Voltgard",
+   "place": "voltgard",
+   "hot": true,
+   "kind": "hot",
+   "shape": "small pool",
+   "box": [
+    97,
+    477,
+    101,
+    481
+   ],
+   "drinkTile": [
+    102,
+    480
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "hot",
+    "soak"
+   ],
+   "effect": {
+    "hp": 8,
+    "buff": {
+     "kind": "damage",
+     "flat": 1,
+     "minutes": 30,
+     "text": "Charged: +1 weapon damage for a while."
+    }
+   },
+   "drink": "Hot, with a faint buzz you can feel in your fillings.",
+   "blurb": "A small hot pool beside the old Voltgard boilerworks. The engineers leave it alone and so should loud people.",
+   "tiles": 21
+  },
+  {
+   "id": "jade_mistwood_hot",
+   "name": "Mistwood Hot Spring",
+   "kingdom": "Kingdom 8",
+   "place": "sunmere_mistwood",
+   "hot": true,
+   "kind": "hot",
+   "shape": "small round",
+   "box": [
+    372,
+    239,
+    378,
+    245
+   ],
+   "drinkTile": [
+    371,
+    241
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "hot",
+    "soak",
+    "quiet"
+   ],
+   "effect": {
+    "hp": 8,
+    "mana": 20,
+    "buff": {
+     "kind": "xp",
+     "pct": 6,
+     "minutes": 30,
+     "text": "Hush: you learn a little faster for a while."
+    }
+   },
+   "drink": "Warm and quiet, like being told a secret.",
+   "blurb": "A small hot pool in the Sunmere mistwood, where the steam and the mist are not on speaking terms.",
+   "tiles": 37
   }
  ]
 }
