@@ -4,7 +4,7 @@
    "version": "v0.44.3",
    "name": "Raiders",
    "date": "2026-12-25",
-   "commit": "pending",
+   "commit": "b79f2d1",
    "summary": "Camping gets teeth. About one night in five at camp, raiders strike and carry off a follower from your party. The Followers tab marks them as removed (missing) with how far away they are, and the Quest Compass points to the hideout, 80 to 240 tiles from your camp and never gated. Beat the bandits or raiders holding them and your follower is free and rejoins you. It is a radiant rescue: no timers, and you never lose anything.",
    "highlights": [
     "Radiant kidnap: about 20 percent of nights slept at camp with a party follower",
