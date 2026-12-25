@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Yuhold Looks (v0.42.9)
+
+Yuhold Looks.
+
 ## The Three of Yuhold (v0.42.8)
 
 The Three of Yuhold.

@@ -17,11 +17,11 @@ waves:'M-18 9 Q-26 0 -21 -9 Q-24 -20 -13 -22 Q-8 -30 3 -26 Q17 -31 20 -19 Q28 -1
 function held(c,prop,col,r){const {p,e}=pen(c); // Local origin is the exact grasp point. Hand overlays the handle.
 if(prop==='none')return;
 if(['sword','dagger','spear'].includes(prop)){const n=prop==='dagger'?18:prop==='spear'?39:30;p('M-2 7 H2 V-4 H-2Z',W);p('M-6 -5 H6 V-2 H-6Z',G);p('M-3 -5 L-3 -'+n+' 0 -'+(n+6)+' 3 -'+n+' 3 -5Z',M);p('M0 -'+(n+3)+' V-6',null,'#f5f0e2',1);}
-else if(['staff','axe','hammer'].includes(prop)){p('M-2 13 H2 V-32 H-2Z',W);if(prop==='staff')p('M0 -42 L8 -33 0 -24 -8 -33Z',col);else p(prop==='axe'?'M-3 -34 Q12 -42 18 -29 L10 -17 -3 -24Z':'M-11 -37 H12 V-25 H-11Z',M);}
+else if(['staff','axe','hammer'].includes(prop)){const PC=(r&&/^#[0-9a-f]{6}$/i.test(r.propColor||''))?r.propColor:null;p('M-2 13 H2 V-32 H-2Z',PC||W);if(PC&&prop==='staff')p('M-1 -4 H1 M-1 -11 H1 M-1 -18 H1 M-1 -25 H1',null,'#d8ecff',1.1);if(prop==='staff')p('M0 -42 L8 -33 0 -24 -8 -33Z',col);else p(prop==='axe'?'M-3 -34 Q12 -42 18 -29 L10 -17 -3 -24Z':'M-11 -37 H12 V-25 H-11Z',M);}
 else if(prop==='bow'){p('M-1 -24 Q23 0 -1 25',null,(r&&/^#[0-9a-f]{6}$/i.test(r.propColor||''))?r.propColor:W,4);p('M-1 -24 L-1 25',null,'#ede5d0',1.3);}
 else if(prop==='shield'){p('M-11 -13 Q0 -18 11 -13 L10 3 Q4 11 0 14 L-10 3Z',col);p('M0 -10 L5 0 0 8 -5 0Z',G);}
 else if(prop==='estoc'){p('M-2 7 H2 V-3 H-2Z',W);p('M-7 -4 Q0 -9 7 -4 L5 -1 Q0 -4 -5 -1Z',G);p('M-1.2 -4 L-1 -40 0 -45 1 -40 1.2 -4Z',M);p('M0 -42 V-6',null,'#f5f0e2',.8);}
-else if(prop==='wand'){p('M-1.6 9 H1.6 V-18 H-1.6Z',W);p('M0 -27 L4 -20 0 -14 -4 -20Z',col);e(0,-20,1.4,1.4,'#fff',null);p('M-1.8 -2 H1.8',null,G,1.6);}
+else if(prop==='wand'){const PC=(r&&/^#[0-9a-f]{6}$/i.test(r.propColor||''))?r.propColor:null;p('M-1.6 9 H1.6 V-18 H-1.6Z',PC||W);if(PC)p('M-1 4 H1 M-1 -3 H1 M-1 -10 H1',null,'#d8ecff',1);p('M0 -27 L4 -20 0 -14 -4 -20Z',col);e(0,-20,1.4,1.4,'#fff',null);p('M-1.8 -2 H1.8',null,G,1.6);}
 else if(prop==='herb'){p('M0 9 V-18',null,'#466d51',3);p('M0 -6 Q-15 -22 -13 -7 L0 0 M0 -9 Q15 -24 13 -9 L0 -2',col);}
 else if(prop==='lute'){e(0,6,10,13,W);e(0,5,3.5,4,I);p('M-2 2 H2 V-25 H-2Z',W);}
 else if(prop==='fish'){p('M-4 -7 Q10 -15 15 -4 L23 -11 V6 L15 0 Q4 10 -4 2Z',col);e(0,-3,1.3,1.3,I);}
@@ -97,7 +97,7 @@ export function drawPerson(c,r,a,f,n){
  if(r.headwear==='crown')p('M-15 -19 L-18 -29 -7 -24 0 -33 8 -24 18 -29 15 -19Z',G);
  if(r.headwear==='circlet')p('M-15 -10 Q0 -15 15 -10 L3 -11 0 -7 -3 -11Z',G);
  if(r.headwear==='hat')p('M-22 -16 Q0 -12 22 -16 L15 -20 10 -28 -10 -28 -15 -20Z',base);
- if(r.headwear==='glasses'){e(-7.5,1,5.7,5,null,G,1.3);e(7.5,1,5.7,5,null,G,1.3);p('M-2 0 H2',null,G,1.3);}
+ if(r.headwear==='glasses'){const GC=/^#[0-9a-f]{6}$/i.test(r.glassColor||'')?r.glassColor:G;e(-7.5,1,5.7,5,null,GC,1.3);e(7.5,1,5.7,5,null,GC,1.3);p('M-2 0 H2',null,GC,1.3);}
  if(CO&&CO.head)CO.head(X);
  c.restore();
  if(r.flow==='scarf'&&!(CO&&CO.noScarf))p('M-10 '+neck+' Q0 '+(neck+6)+' 10 '+neck+' L12 '+(neck+7)+' Q0 '+(neck+12)+' -12 '+(neck+7)+'Z',t);

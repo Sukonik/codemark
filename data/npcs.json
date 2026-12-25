@@ -17644,7 +17644,7 @@
    "name": "Colette Vision",
    "x": 237,
    "y": 539,
-   "cloak": "#2f7a8a",
+   "cloak": "#2f6a7a",
    "skin": "#d8a888",
    "role": "Seer of the Magma Study",
    "where": "The Magma Study",
@@ -17669,13 +17669,13 @@
    "name": "Ellen Juniper",
    "x": 214,
    "y": 559,
-   "cloak": "#3a6a4a",
+   "cloak": "#8ac0f0",
    "skin": "#e8c8a8",
    "role": "Archivist and quartermaster",
    "where": "The Black Sand Garden",
    "lines": [
     "Ellen Juniper, archivist and quartermaster. If it is in a ledger, I know where. If it is not, I know who forgot.",
-    "I garden on the side. A tidy garden is a tidy mind, and a tidy mind finds the missing crate.",
+    "I keep a garden and a ledger and a few quiet spells for both. A tidy mind finds the missing crate.",
     "Take me with you and your pack will always be in order. Nobody has ever thanked me for that, but I keep trying."
    ],
    "doing": [
@@ -17694,7 +17694,7 @@
    "name": "Tom Jeanchamp",
    "x": 170,
    "y": 539,
-   "cloak": "#2a3a8a",
+   "cloak": "#2a56b8",
    "skin": "#e0b090",
    "role": "Wandering swordsman",
    "where": "Hammer Row Forge",
