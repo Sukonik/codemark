@@ -188,5 +188,43 @@
   "textWatched": "Something stirred in the dark. {n} was on watch and drove it off. It dropped {loot}.",
   "textUnwatched": "Something rummaged around camp in the night. You wake Shaken, a little less rested. Nothing was lost.",
   "textLantern": "The lantern pole kept it at a distance."
+ },
+ "kidnap": {
+  "_note": "v0.44.3 (DRAFT). A radiant rescue: about one night in five at camp, raiders carry off a follower who is in your party. Their hideout is 80 to 240 tiles from the camp, never gated. Beat the captors and the follower is free and rejoins you.",
+  "chance": 0.2,
+  "minDist": 80,
+  "maxDist": 240,
+  "maxMissing": 2,
+  "groups": [
+   {
+    "id": "bandits",
+    "name": "Bandit hideout",
+    "enemy": "bandit",
+    "n": [
+     3,
+     4
+    ],
+    "who": "bandits"
+   },
+   {
+    "id": "raiders",
+    "name": "Raider camp",
+    "enemy": "hireling",
+    "n": [
+     3,
+     4
+    ],
+    "who": "raiders"
+   }
+  ],
+  "text": {
+   "taken": "In the night, {who} hit the camp and carried off {name}! The Quest Compass points to their hideout, about {d} tiles {dir}.",
+   "freed": "{name} is free! \"Thank you. I knew you would come.\" {name} rejoins you.",
+   "freedWait": "{name} is free and waits at {where}, since your party is full.",
+   "left": "{n} captor(s) left at the {camp}.",
+   "none": "The captors are down. Go and free {name}.",
+   "status": "Held captive by {who}, about {d} tiles {dir}",
+   "why": "Held captive. Free them first."
+  }
  }
 }
