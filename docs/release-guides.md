@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Rare Game (v0.44.4)
+
+Rare Game.
+
 ## Raiders (v0.44.3)
 
 Raiders.
