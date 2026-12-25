@@ -16371,7 +16371,7 @@
      "lines": [
       "Tia Clar sits on the rim of the Refuge and does not look up. 'He is a young dragon. Blue back, yellow belly, a bit too curious for his own safety.'",
       "'The Ape Lair is in the west cliff, north of the river. The Tyrant keeps him in a large cell at the back. He has the key, and he will not give it up.'",
-      "'Hit the stone on his chest, then hit him. Bring Bryn back.'"
+      "'Hit the stone on his chest, then hit him. Bring Borook back.'"
      ],
      "toast": "A dragon in a cage"
     }
@@ -16479,7 +16479,7 @@
   },
   {
    "id": "bryn",
-   "name": "Bryn",
+   "name": "Borook",
    "x": 639,
    "y": 82,
    "cloak": "#3a78d6",
@@ -16492,7 +16492,7 @@
    "proposed": true,
    "still": true,
    "lines": [
-    "Bryn here! Blue on top, yellow underneath, and very good at being rescued. Not that I have much practice.",
+    "Borook here! Blue on top, yellow underneath, and very good at being rescued. Not that I have much practice.",
     "I can carry you and I can breathe fire. The fire is for the bad things. Mostly.",
     "Tia always says my wings are too big for my head. She is wrong. My head is the right size for exactly the right amount of cleverness."
    ],

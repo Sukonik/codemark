@@ -1,4 +1,4 @@
-// v0.40.9.5 Bryn the little dragon (DRAFT art, drawn in code in the same torn-paper style as the bosses): blue back, yellow belly and wings, about 90 px long.
+// v0.40.9.5 Borook the little dragon (DRAFT art, drawn in code in the same torn-paper style as the bosses): blue back, yellow belly and wings, about 90 px long.
 // Textures: npc_bryn (the follower picture), dragon_bryn (the same, used when you ride him), dragon_bolt (the red fire bolt).
 const cut = (c, path, fill, lift = 1) => {
   c.save(); c.translate(2.5 * lift, 4 * lift); c.fillStyle = 'rgba(12,14,24,.30)'; c.beginPath(); path(c); c.fill(); c.restore();
@@ -32,7 +32,7 @@ export function drawBryn(c) {   // facing right, 2x resolution (220 x 170)
   c.strokeStyle = 'rgba(20,50,110,.5)'; c.lineWidth = 2; for (const [x, y] of [[150, 34], [134, 48], [120, 64]]) { c.beginPath(); c.moveTo(100, 82); c.lineTo(x, y); c.stroke(); }
 }
 export function makeDragonArt(scene) {
-  if (scene._dragonArt) return; scene._dragonArt = true;   // once per scene, before the first picture of Bryn is placed
+  if (scene._dragonArt) return; scene._dragonArt = true;   // once per scene, before the first picture of Borook is placed
   canvasTex(scene, 'dun_bars', 32, 32, c => { c.fillStyle = 'rgba(20,16,12,.55)'; c.fillRect(0, 0, 32, 32); for (const x of [4, 12, 20, 28]) { c.fillStyle = '#6a6a72'; c.fillRect(x - 2, 0, 4, 32); c.fillStyle = '#9a9aa4'; c.fillRect(x - 2, 0, 1.5, 32); } c.fillStyle = '#4a4a52'; c.fillRect(0, 4, 32, 3); c.fillRect(0, 24, 32, 3); });
   canvasTex(scene, 'crest_lion', 56, 64, c => {   // v0.40.9.6: the Lionheart Guild's lion crest, a gold lion's head with a flowing mane on a red shield
     cut(c, g => { g.moveTo(6, 4); g.lineTo(50, 4); g.lineTo(50, 36); g.bezierCurveTo(50, 52, 34, 58, 28, 62); g.bezierCurveTo(22, 58, 6, 52, 6, 36); g.closePath(); }, '#a82a22', .6);
@@ -40,7 +40,9 @@ export function makeDragonArt(scene) {
     dot(c, 28, 31, 12, '#f4d070'); dot(c, 23, 28, 2, '#3a1a10'); dot(c, 33, 28, 2, '#3a1a10');
     c.fillStyle = '#7a3a1a'; c.beginPath(); c.moveTo(25, 34); c.lineTo(31, 34); c.lineTo(28, 38); c.closePath(); c.fill(); c.strokeStyle = '#7a3a1a'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(28, 38); c.quadraticCurveTo(24, 42, 21, 40); c.moveTo(28, 38); c.quadraticCurveTo(32, 42, 35, 40); c.stroke();
   });
-  for (const key of ['npc_bryn', 'dragon_bryn']) canvasTex(scene, key, 220, 170, c => drawBryn(c));
+  for (const key of ['npc_bryn', 'dragon_bryn']) canvasTex(scene, key, 240, 160, c => drawBryn(c));
+  // v0.40.9.6.2: Borook's finished papercraft picture (art/borook.png) replaces the code-drawn stand-in as soon as it loads, on the same textures, so nothing already placed breaks
+  const im = new Image(); im.onload = () => { for (const key of ['npc_bryn', 'dragon_bryn']) { const t = scene.textures.get(key); if (!t?.getSourceImage) continue; const c = t.getSourceImage().getContext('2d'); c.clearRect(0, 0, 240, 160); c.drawImage(im, 0, 0, 240, 160); t.refresh(); } }; im.src = 'art/borook.png';
   canvasTex(scene, 'dragon_bolt', 40, 24, c => {   // a red fire bolt, pointing right
     const g = c.createRadialGradient(24, 12, 1, 24, 12, 12); g.addColorStop(0, '#fff6c0'); g.addColorStop(.45, '#ff8a2a'); g.addColorStop(1, 'rgba(220,40,10,0)'); c.fillStyle = g; c.beginPath(); c.arc(24, 12, 12, 0, 7); c.fill();
     c.fillStyle = 'rgba(255,90,30,.55)'; c.beginPath(); c.moveTo(0, 12); c.quadraticCurveTo(14, 2, 28, 7); c.lineTo(28, 17); c.quadraticCurveTo(14, 22, 0, 12); c.fill();

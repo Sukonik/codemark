@@ -58,7 +58,7 @@ export class WorldScene extends Phaser.Scene {
     this.v6recipe = id => D.sprites.people?.[id] || D.sprites.outfits?.[id];
     // v0.12.3: paper-cut people from Sprite Studio v6, with the old sprite as the fallback
     D.npcs.npcs.forEach(n => n.goblin ? makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }) : makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
-    makeDragonArt(this);   // v0.40.9.5: Bryn's picture replaces the person picture the loop above made for him
+    makeDragonArt(this);   // v0.40.9.5: Borook's picture replaces the person picture the loop above made for him
     G.weaponsOfTier('ok', false, true).forEach(w => makeWeapon(this, w));
     makeCamp(this, W.tents || []);
     W.buildings.forEach(b => b.kind === 'base' ? makeBase(this, b, G.baseKind(b.base)) : makeBuilding(this, b));
@@ -313,7 +313,7 @@ export class WorldScene extends Phaser.Scene {
   get sailing() { return !!G.S?.boat?.using; }
   get flying() { return !!G.S?.dragon?.riding; }
   moveBody(o, dx, dy) {
-    if (o === G.S.pos && this.flying) {   // v0.40.9.5: on Bryn's back you fly over water and land alike, inside the Jade Sea zone
+    if (o === G.S.pos && this.flying) {   // v0.40.9.5: on Borook's back you fly over water and land alike, inside the Jade Sea zone
       const Z = G.FLIGHT_ZONE, inZ = (x, y) => x >= Z[0] * T && x <= (Z[2] + 1) * T && y >= Z[1] * T && y <= (Z[3] + 1) * T;
       if (dx && inZ(o.x + dx, o.y)) o.x += dx; if (dy && inZ(o.x, o.y + dy)) o.y += dy; return;
     }
@@ -457,7 +457,7 @@ export class WorldScene extends Phaser.Scene {
       const spd = SPEED * (this.flying ? 1.6 : 1) * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1) * (G.underwater() ? 1 + 0.06 * G.diveUpgrades() : 1);
       if (this.time.now >= this.webUntil && this.time.now >= this.stunUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
-      this.aimX = vx; this.aimY = vy;   // the way you last flew or walked: where Bryn's fire goes
+      this.aimX = vx; this.aimY = vy;   // the way you last flew or walked: where Borook's fire goes
     }
     if (this.heroKey && this.player.anims) { const want = this.moving ? 'walk' : 'idle', cur = this.player.anims.currentAnim?.key; if (cur !== this.heroKey + ':' + want) this.player.play(this.heroKey + ':' + want, true); }
 
@@ -646,7 +646,7 @@ export class WorldScene extends Phaser.Scene {
     const riding = !!((S.mounts.riding && S.mounts.horse) || G.vehRiding()) && !this.sailing;
     this.player.setPosition(S.pos.x, S.pos.y - bob - (riding ? (G.vehRiding() ? 9 : 13) : 0)).setDepth(S.pos.y + (riding ? 1 : 0));
     this.seatRider(riding, bob);
-    if (this.flying) this.player.setPosition(S.pos.x + (this.player.flipX ? 4 : -4), S.pos.y - 36 - bob * 0.3).setDepth(S.pos.y + 3);   // v0.40.9.5: sitting on Bryn's back   // v0.38.20: riders sit in the saddle instead of standing on the ride
+    if (this.flying) this.player.setPosition(S.pos.x + (this.player.flipX ? 4 : -4), S.pos.y - 36 - bob * 0.3).setDepth(S.pos.y + 3);   // v0.40.9.5: sitting on Borook's back   // v0.38.20: riders sit in the saddle instead of standing on the ride
     const lg = G.followerGap('lumen') - 17, lsh = G.compShown('lumen');   // v0.14.5: Lumen's follow distance (13 to 47 px) and show/hide
     let tx = S.pos.x + (this.player.flipX ? 13 + lg : -13 - lg), ty = S.pos.y - 36 + Math.sin(time / 380) * 3;   // hovers close at the shoulder
     if (this.lumenH) {                                                   // human form: walks beside you, with the glow above their head
@@ -1113,7 +1113,7 @@ export class WorldScene extends Phaser.Scene {
     let best = null;
     const consider = (t, d, max) => { if (this.flying && t.kind !== 'dragon') return; if (d <= max && (!best || d < best.d)) best = { ...t, d }; };
     if (this.flying) consider({ kind: 'dragon', label: 'Land' }, 0, 99);
-    else if (G.brynInParty()) { const bn = this.npcs.find(x => x.id === 'bryn'); if (bn?.s?.visible) consider({ kind: 'dragon', label: 'Ride Bryn' }, dist(bn.s.x, bn.s.y), 80); }
+    else if (G.brynInParty()) { const bn = this.npcs.find(x => x.id === 'bryn'); if (bn?.s?.visible) consider({ kind: 'dragon', label: 'Ride Borook' }, dist(bn.s.x, bn.s.y), 80); }
     for (const ht of homeTargets(this)) consider({ kind: 'homeFeat', ref: ht, label: ht.f.label }, dist(ht.x, ht.y), 44);   // v0.38.15
     { const ca = G.D.k7story?.cache; if (ca && S.flags.k7Refused) consider({ kind: 'k7cache', label: S.flags.k7CacheOpened ? 'Look' : 'Open' }, dist(ca.x * T + 16, ca.y * T + 16), 46); }   // v0.38.17
     for (const c of this.chests) if (!S.chests[c.id]) consider({ kind: 'chest', ref: c, label: 'Open' }, dist(c.x * T + 16, c.y * T + 16), 46);
@@ -1453,20 +1453,20 @@ export class WorldScene extends Phaser.Scene {
     if (!inReach.length) { this.float(S.pos.x, S.pos.y - 40, w.ranged ? 'no target' : 'swish', '#ddd'); return; }
     if (w.hitAll) inReach.forEach(o => this.attack(o.sl)); else this.attack(inReach[0].sl);
   }
-  toggleDragon() {   // v0.40.9.5: climb onto Bryn, or land
+  toggleDragon() {   // v0.40.9.5: climb onto Borook, or land
     const S = G.S;
     if (this.flying) {
       let spot = null; const T0 = Math.floor(S.pos.x / T), T1 = Math.floor(S.pos.y / T);
       for (let r = 0; r <= 8 && !spot; r++) for (let dy = -r; dy <= r && !spot; dy++) for (let dx = -r; dx <= r && !spot; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; const x = (T0 + dx) * T + 16, y = (T1 + dy) * T + 16; if (this.free(x, y, 8, 6) && !this.isDeadSpot(x, y)) spot = [x, y]; }
       if (!spot) return toast('No place to land here. Fly to a beach, a dock or a clearing.', '');
-      S.pos.x = spot[0]; S.pos.y = spot[1]; G.setDragonRiding(false); this.trail.length = 0; this.refollow?.(); this.cameras.main.flash(200, 200, 230, 255); toast('You land. Bryn shakes out his wings.', 'good'); return;
+      S.pos.x = spot[0]; S.pos.y = spot[1]; G.setDragonRiding(false); this.trail.length = 0; this.refollow?.(); this.cameras.main.flash(200, 200, 230, 255); toast('You land. Borook shakes out his wings.', 'good'); return;
     }
     const why = G.rideWhy(); if (why) return toast(why, '');
     G.setDragonRiding(true); this.cameras.main.flash(260, 255, 230, 160);
     toast('Hold on! Move to fly. Press attack to breathe fire. Act lands you.', 'gold big');
   }
   isDeadSpot(x, y) { const ch = G.D.world.rows[Math.floor(y / T)]?.[Math.floor(x / T)]; return ch === '~' || ch === 'H'; }
-  dragonFire() {   // v0.40.9.5: you steer, Bryn breathes. A red bolt flies the way you are heading (it leans toward a foe close to that line).
+  dragonFire() {   // v0.40.9.5: you steer, Borook breathes. A red bolt flies the way you are heading (it leans toward a foe close to that line).
     const S = G.S; this.cooldown = 430;
     let dx = this.aimX || 0, dy = this.aimY || 0; const m = Math.hypot(dx, dy); if (m < 0.1) { dx = this.player.flipX ? -1 : 1; dy = 0; } else { dx /= m; dy /= m; }
     let best = null, bd = 9999;
@@ -2216,7 +2216,7 @@ export class WorldScene extends Phaser.Scene {
     this.time.delayedCall(3600, () => dialog([[G.petName(id), seen.length ? 'I flew a loop. I can see: ' + seen.map(o => `${o.name}, ${Math.round(o.d)} steps ${dir(o)}`).join('; ') + '.' : 'I flew a loop and saw nothing but open country.']]));
   }
   toggleRide() {
-    if (this.flying || (!G.S.mounts.horse && !G.vehRiding() && G.brynInParty())) return this.toggleDragon();   // v0.40.9.5: the Ride key lands you on Bryn, or climbs on when you have no horse
+    if (this.flying || (!G.S.mounts.horse && !G.vehRiding() && G.brynInParty())) return this.toggleDragon();   // v0.40.9.5: the Ride key lands you on Borook, or climbs on when you have no horse
     const S = G.S;
     if (G.vehRiding()) { const r = G.vehDismount(); toast(r.msg, 'good'); refreshHud(); return; }   // the R key gets you off a vehicle too
     if (!G.horse()) return toast('You have no horse yet. Adopt one at Hartfield Ranch.');

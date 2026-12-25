@@ -1199,23 +1199,23 @@ export function destinationGuide() {
   return out;
 }
 
-// ---------- v0.40.9.5 Bryn the little dragon: freed from the Ape Lair, then a follower with red fire bolts that you can also ride through the air ----------
+// ---------- v0.40.9.5 Borook the little dragon: freed from the Ape Lair, then a follower with red fire bolts that you can also ride through the air ----------
 export const brynInParty = () => partyIds().includes('bryn');
 export const partyHasTag = tag => partyIds().some(id => followerDef(id)?.tag === tag);   // v0.40.9.6: e.g. a member of the Lionheart Guild travelling with you
 export const FLIGHT_ZONE = [330, 0, 690, 330];   // tiles: the Jade Sea and its islands (not Kingdom 7's land, not the far kingdoms)
 export function freeBryn() {
   S.flags.brynFreed = true; take('ape_lair_key', 1); meet('bryn');
-  logEvent('Freed Bryn from the Ape Lair'); const joined = followersOn() && joinParty('bryn'); emit('quest'); autosave(); return { joined };
+  logEvent('Freed Borook from the Ape Lair'); const joined = followersOn() && joinParty('bryn'); emit('quest'); autosave(); return { joined };
 }
 export function rideWhy() {
-  if (!S.flags.brynFreed) return 'Free Bryn first';
-  if (!brynInParty()) return 'Bryn is not with you. Ask him to join your party';
+  if (!S.flags.brynFreed) return 'Free Borook first';
+  if (!brynInParty()) return 'Borook is not with you. Ask him to join your party';
   if (inDungeon()) return 'There is no room to fly in here';
-  const x = S.pos.x / 32, y = S.pos.y / 32; if (x < FLIGHT_ZONE[0] || x > FLIGHT_ZONE[2] || y < FLIGHT_ZONE[1] || y > FLIGHT_ZONE[3]) return 'Bryn only flies over the Jade Sea and its islands';
+  const x = S.pos.x / 32, y = S.pos.y / 32; if (x < FLIGHT_ZONE[0] || x > FLIGHT_ZONE[2] || y < FLIGHT_ZONE[1] || y > FLIGHT_ZONE[3]) return 'Borook only flies over the Jade Sea and its islands';
   if (S.boat?.using) return 'Land your boat first';
   return '';
 }
-export function setDragonRiding(on) { (S.dragon ||= { riding: false }).riding = !!on; logEvent(on ? 'Took to the air on Bryn' : 'Landed'); emit('dragon'); }
+export function setDragonRiding(on) { (S.dragon ||= { riding: false }).riding = !!on; logEvent(on ? 'Took to the air on Borook' : 'Landed'); emit('dragon'); }
 export const WHEEL_MAX = 8;
 export const wheelChosen = () => S.favorites.filter(i => S.weapons.includes(i)).slice(0, WHEEL_MAX);   // v0.40.9.4: the weapons you picked for your wheel, in slot order
 export const wheelSlot = id => wheelChosen().indexOf(id);
