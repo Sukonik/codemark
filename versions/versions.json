@@ -4,7 +4,7 @@
    "version": "v0.43.0.1",
    "name": "Roadmap to v0.47",
    "date": "2026-12-25",
-   "commit": "pending",
+   "commit": "9e66cfe",
    "summary": "A planning release with no game changes. The new roadmap fleshes out Natural Springs (v0.43.1), Hot Springs outdoor and indoor with swimming (v0.43.2), Springs III (v0.43.3), Portable Camping (v0.44.1 and v0.44.2), Kingdom 8 (v0.45), Kingdom 9 and the two islands (v0.46) and Kingdom 10 Markmel (v0.47), each with scope, data, state, tests and risks.",
    "highlights": [
     "Springs: natural, hot (outdoor and indoor, swimming) and mineral, with a Spring Log, springkeepers and private springs",
