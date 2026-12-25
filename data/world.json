@@ -8149,6 +8149,462 @@
     "A round stone basin in the middle of the old forest, with water that is clear enough to read through. Tiny lights drift over it and do not like being counted.",
     "The fountain is older than the kingdom. Some of the guild say it is older than the gods."
    ]
+  },
+  {
+   "id": "cl_kingsreach_cloth",
+   "name": "The Crest and Cloth Tailor",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 111,
+   "y": 224,
+   "w": 7,
+   "h": 4,
+   "roof": "#a8486a",
+   "door": [
+    114,
+    228
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "The Crest and Cloth Tailor. Outfits and swimwear for Aldermark, and a few things you will not find anywhere else."
+   ]
+  },
+  {
+   "id": "cl_kingsreach_swim",
+   "name": "Kingsreach Riverside Swim",
+   "kind": "shop",
+   "look": "teahouse",
+   "x": 101,
+   "y": 224,
+   "w": 7,
+   "h": 4,
+   "roof": "#2a8ac8",
+   "door": [
+    104,
+    228
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Kingsreach Riverside Swim. Swimwear for every shape and every shore in Aldermark, with a rack of local specials."
+   ]
+  },
+  {
+   "id": "cl_lyceria_cloth",
+   "name": "Arcane Threads",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 97,
+   "y": 386,
+   "w": 7,
+   "h": 4,
+   "roof": "#a8486a",
+   "door": [
+    100,
+    390
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Arcane Threads. Outfits and swimwear for Lyceria, and a few things you will not find anywhere else."
+   ]
+  },
+  {
+   "id": "cl_lyceria_swim",
+   "name": "The Lyceria Lido Shop",
+   "kind": "shop",
+   "look": "teahouse",
+   "x": 106,
+   "y": 430,
+   "w": 7,
+   "h": 4,
+   "roof": "#2a8ac8",
+   "door": [
+    109,
+    434
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "The Lyceria Lido Shop. Swimwear for every shape and every shore in Lyceria, with a rack of local specials."
+   ]
+  },
+  {
+   "id": "cl_voltgard_cloth",
+   "name": "Neon Needle",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 116,
+   "y": 466,
+   "w": 7,
+   "h": 4,
+   "roof": "#a8486a",
+   "door": [
+    119,
+    470
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Neon Needle. Outfits and swimwear for Voltgard, and a few things you will not find anywhere else."
+   ]
+  },
+  {
+   "id": "cl_voltgard_swim",
+   "name": "Glow Tide Swim Shop",
+   "kind": "shop",
+   "look": "teahouse",
+   "x": 143,
+   "y": 466,
+   "w": 7,
+   "h": 4,
+   "roof": "#2a8ac8",
+   "door": [
+    146,
+    470
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Glow Tide Swim Shop. Swimwear for every shape and every shore in Voltgard, with a rack of local specials."
+   ]
+  },
+  {
+   "id": "cl_yuhold_cloth",
+   "name": "The Hammered Hem",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 215,
+   "y": 563,
+   "w": 7,
+   "h": 4,
+   "roof": "#a8486a",
+   "door": [
+    218,
+    567
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "The Hammered Hem. Outfits and swimwear for Yuhold, and a few things you will not find anywhere else."
+   ]
+  },
+  {
+   "id": "cl_yuhold_swim",
+   "name": "Hotspring Swim Shop",
+   "kind": "shop",
+   "look": "teahouse",
+   "x": 173,
+   "y": 566,
+   "w": 7,
+   "h": 4,
+   "roof": "#2a8ac8",
+   "door": [
+    176,
+    570
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Hotspring Swim Shop. Swimwear for every shape and every shore in Yuhold, with a rack of local specials."
+   ]
+  },
+  {
+   "id": "cl_tirtana_cloth",
+   "name": "Batik and Brine",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 754,
+   "y": 574,
+   "w": 7,
+   "h": 4,
+   "roof": "#a8486a",
+   "door": [
+    757,
+    578
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Batik and Brine. Outfits and swimwear for Thalassor, and a few things you will not find anywhere else."
+   ]
+  },
+  {
+   "id": "cl_tirtana_swim",
+   "name": "Pearl Coast Swim Shop",
+   "kind": "shop",
+   "look": "teahouse",
+   "x": 686,
+   "y": 603,
+   "w": 5,
+   "h": 4,
+   "roof": "#2a8ac8",
+   "door": [
+    688,
+    607
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Pearl Coast Swim Shop. Swimwear for every shape and every shore in Thalassor, with a rack of local specials."
+   ]
+  },
+  {
+   "id": "cl_lumot_cloth",
+   "name": "Silk and Fen",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 822,
+   "y": 321,
+   "w": 7,
+   "h": 4,
+   "roof": "#a8486a",
+   "door": [
+    825,
+    325
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Silk and Fen. Outfits and swimwear for Shademere, and a few things you will not find anywhere else."
+   ]
+  },
+  {
+   "id": "cl_lumot_swim",
+   "name": "The Bright Edge Swim Shop",
+   "kind": "shop",
+   "look": "teahouse",
+   "x": 817,
+   "y": 332,
+   "w": 7,
+   "h": 4,
+   "roof": "#2a8ac8",
+   "door": [
+    820,
+    336
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "The Bright Edge Swim Shop. Swimwear for every shape and every shore in Shademere, with a rack of local specials."
+   ]
+  },
+  {
+   "id": "cl_bluepier_cloth",
+   "name": "First Mark Tailors",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 876,
+   "y": 28,
+   "w": 7,
+   "h": 4,
+   "roof": "#a8486a",
+   "door": [
+    879,
+    32
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "First Mark Tailors. Outfits and swimwear for Oriomark, and a few things you will not find anywhere else."
+   ]
+  },
+  {
+   "id": "cl_bluepier_swim",
+   "name": "Bluepier Swimwear",
+   "kind": "shop",
+   "look": "teahouse",
+   "x": 861,
+   "y": 28,
+   "w": 7,
+   "h": 4,
+   "roof": "#2a8ac8",
+   "door": [
+    864,
+    32
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Bluepier Swimwear. Swimwear for every shape and every shore in Oriomark, with a rack of local specials."
+   ]
+  },
+  {
+   "id": "cl_nanhai_cloth",
+   "name": "Nanhai Silks and Tailoring",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 497,
+   "y": 221,
+   "w": 7,
+   "h": 4,
+   "roof": "#a8486a",
+   "door": [
+    500,
+    225
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Nanhai Silks and Tailoring. Outfits and swimwear for Kingdom 8, and a few things you will not find anywhere else."
+   ]
+  },
+  {
+   "id": "cl_nanhai_swim",
+   "name": "Nanhai Beach and Surf",
+   "kind": "shop",
+   "look": "teahouse",
+   "x": 502,
+   "y": 243,
+   "w": 7,
+   "h": 4,
+   "roof": "#2a8ac8",
+   "door": [
+    505,
+    247
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Nanhai Beach and Surf. Swimwear for every shape and every shore in Kingdom 8, with a rack of local specials."
+   ]
+  },
+  {
+   "id": "cl_dr_tangelo_cloth",
+   "name": "Tangelo Fashions",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 621,
+   "y": 124,
+   "w": 7,
+   "h": 4,
+   "roof": "#a8486a",
+   "door": [
+    624,
+    128
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Tangelo Fashions. Outfits and swimwear for Dragon's Reach, and a few things you will not find anywhere else."
+   ]
+  },
+  {
+   "id": "cl_dr_tangelo_swim",
+   "name": "Tangelo Surf Shack",
+   "kind": "shop",
+   "look": "teahouse",
+   "x": 611,
+   "y": 124,
+   "w": 7,
+   "h": 4,
+   "roof": "#2a8ac8",
+   "door": [
+    614,
+    128
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Tangelo Surf Shack. Swimwear for every shape and every shore in Dragon's Reach, with a rack of local specials."
+   ]
+  },
+  {
+   "id": "cl_ws_city_cloth",
+   "name": "The Wordweave Tailor",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 489,
+   "y": 143,
+   "w": 7,
+   "h": 4,
+   "roof": "#a8486a",
+   "door": [
+    492,
+    147
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "The Wordweave Tailor. Outfits and swimwear for the Kingdom of Wisdom, and a few things you will not find anywhere else."
+   ]
+  },
+  {
+   "id": "cl_ws_city_swim",
+   "name": "Sagewell Bath and Swim",
+   "kind": "shop",
+   "look": "teahouse",
+   "x": 510,
+   "y": 119,
+   "w": 7,
+   "h": 4,
+   "roof": "#2a8ac8",
+   "door": [
+    513,
+    123
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Sagewell Bath and Swim. Swimwear for every shape and every shore in the Kingdom of Wisdom, with a rack of local specials."
+   ]
+  },
+  {
+   "id": "cl_saltby_cloth",
+   "name": "Saltby Outfitters",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 100,
+   "y": 6,
+   "w": 7,
+   "h": 4,
+   "roof": "#a8486a",
+   "door": [
+    103,
+    10
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Saltby Outfitters. Outfits and swimwear for the frontier, and a few things you will not find anywhere else."
+   ]
+  },
+  {
+   "id": "cl_saltby_swim",
+   "name": "Saltby Surf and Sun",
+   "kind": "shop",
+   "look": "teahouse",
+   "x": 110,
+   "y": 4,
+   "w": 7,
+   "h": 4,
+   "roof": "#2a8ac8",
+   "door": [
+    113,
+    8
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Saltby Surf and Sun. Swimwear for every shape and every shore in the frontier, with a rack of local specials."
+   ]
+  },
+  {
+   "id": "cl_cairn_cloth",
+   "name": "Cairn Tailors",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 101,
+   "y": 36,
+   "w": 7,
+   "h": 4,
+   "roof": "#a8486a",
+   "door": [
+    104,
+    40
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Cairn Tailors. Outfits and swimwear for the frontier, and a few things you will not find anywhere else."
+   ]
+  },
+  {
+   "id": "cl_cairn_swim",
+   "name": "Cairn Quay Swim",
+   "kind": "shop",
+   "look": "teahouse",
+   "x": 56,
+   "y": 36,
+   "w": 5,
+   "h": 4,
+   "roof": "#2a8ac8",
+   "door": [
+    58,
+    40
+   ],
+   "keeper": "The owner",
+   "lines": [
+    "Cairn Quay Swim. Swimwear for every shape and every shore in the frontier, with a rack of local specials."
+   ]
   }
  ],
  "pois": [
@@ -13054,10 +13510,6 @@
    372
   ],
   [
-   103,
-   390
-  ],
-  [
    106,
    390
   ],
@@ -13334,10 +13786,6 @@
    470
   ],
   [
-   116,
-   470
-  ],
-  [
    124,
    470
   ],
@@ -13427,10 +13875,6 @@
   ],
   [
    206,
-   563
-  ],
-  [
-   218,
    563
   ],
   [
@@ -14116,10 +14560,6 @@
   [
    817,
    330
-  ],
-  [
-   817,
-   336
   ],
   [
    817,

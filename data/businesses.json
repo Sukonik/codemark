@@ -9707,6 +9707,2726 @@
      }
     }
    ]
+  },
+  "cl_kingsreach_cloth": {
+   "keeper": "The owner",
+   "greeting": "Try anything on. The mirror is honest, and so am I. Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal_tabard",
+     "name": "Knight's tabard (wardrobe)",
+     "price": 160,
+     "give": {
+      "wd_formal_tabard": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    },
+    {
+     "id": "bundle_casual",
+     "name": "Casual capsule: all five everyday looks",
+     "price": 190,
+     "give": {
+      "wd_casual_tee": 1,
+      "wd_casual_flannel": 1,
+      "wd_casual_sporty": 1,
+      "wd_casual_leather": 1,
+      "wd_casual_tank": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_kingsreach_swim": {
+   "keeper": "The owner",
+   "greeting": "Sun is up, water is warm. What are we swimming in today? Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "bundle_her_beach",
+     "name": "Her beach bundle: one-piece, two-piece and sport set",
+     "price": 100,
+     "give": {
+      "wd_swim_onepiece": 1,
+      "wd_swim_twopiece": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "bundle_his_beach",
+     "name": "His beach bundle: trunks, board shorts and sport set",
+     "price": 90,
+     "give": {
+      "wd_swim_trunks": 1,
+      "wd_swim_board": 1,
+      "wd_swim_sport": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_lyceria_cloth": {
+   "keeper": "The owner",
+   "greeting": "Try anything on. The mirror is honest, and so am I. Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal_scholar",
+     "name": "Arcanum scholar robe (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal_scholar": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    },
+    {
+     "id": "bundle_casual",
+     "name": "Casual capsule: all five everyday looks",
+     "price": 190,
+     "give": {
+      "wd_casual_tee": 1,
+      "wd_casual_flannel": 1,
+      "wd_casual_sporty": 1,
+      "wd_casual_leather": 1,
+      "wd_casual_tank": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_lyceria_swim": {
+   "keeper": "The owner",
+   "greeting": "Sun is up, water is warm. What are we swimming in today? Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "bundle_her_beach",
+     "name": "Her beach bundle: one-piece, two-piece and sport set",
+     "price": 100,
+     "give": {
+      "wd_swim_onepiece": 1,
+      "wd_swim_twopiece": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "bundle_his_beach",
+     "name": "His beach bundle: trunks, board shorts and sport set",
+     "price": 90,
+     "give": {
+      "wd_swim_trunks": 1,
+      "wd_swim_board": 1,
+      "wd_swim_sport": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_voltgard_cloth": {
+   "keeper": "The owner",
+   "greeting": "Try anything on. The mirror is honest, and so am I. Deal of the day: 15 percent off the local special.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_neon",
+     "name": "Neon trim jacket (wardrobe)",
+     "price": 81,
+     "give": {
+      "wd_casual_neon": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_voltgard_swim": {
+   "keeper": "The owner",
+   "greeting": "Sun is up, water is warm. What are we swimming in today? Deal of the day: 20 percent off the first three racks.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 36,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 44,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 32,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_yuhold_cloth": {
+   "keeper": "The owner",
+   "greeting": "Try anything on. The mirror is honest, and so am I. Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_forge",
+     "name": "Forge apron look (wardrobe)",
+     "price": 70,
+     "give": {
+      "wd_casual_forge": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    },
+    {
+     "id": "bundle_casual",
+     "name": "Casual capsule: all five everyday looks",
+     "price": 190,
+     "give": {
+      "wd_casual_tee": 1,
+      "wd_casual_flannel": 1,
+      "wd_casual_sporty": 1,
+      "wd_casual_leather": 1,
+      "wd_casual_tank": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_yuhold_swim": {
+   "keeper": "The owner",
+   "greeting": "Sun is up, water is warm. What are we swimming in today? Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "bundle_her_beach",
+     "name": "Her beach bundle: one-piece, two-piece and sport set",
+     "price": 100,
+     "give": {
+      "wd_swim_onepiece": 1,
+      "wd_swim_twopiece": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "bundle_his_beach",
+     "name": "His beach bundle: trunks, board shorts and sport set",
+     "price": 90,
+     "give": {
+      "wd_swim_trunks": 1,
+      "wd_swim_board": 1,
+      "wd_swim_sport": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_tirtana_cloth": {
+   "keeper": "The owner",
+   "greeting": "Try anything on. The mirror is honest, and so am I. Deal of the day: 20 percent off the first three racks.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 32,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 44,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_tirtana_swim": {
+   "keeper": "The owner",
+   "greeting": "Sun is up, water is warm. What are we swimming in today? Deal of the day: 15 percent off the local special.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_pearl",
+     "name": "Pearl sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_pearl": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_pearlshorts",
+     "name": "Pearl-trim trunks (wardrobe)",
+     "price": 47,
+     "give": {
+      "wd_swim_pearlshorts": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_lumot_cloth": {
+   "keeper": "The owner",
+   "greeting": "Try anything on. The mirror is honest, and so am I. Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_night_silk",
+     "name": "Swamp-silk robe (wardrobe)",
+     "price": 90,
+     "give": {
+      "wd_night_silk": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    },
+    {
+     "id": "bundle_casual",
+     "name": "Casual capsule: all five everyday looks",
+     "price": 190,
+     "give": {
+      "wd_casual_tee": 1,
+      "wd_casual_flannel": 1,
+      "wd_casual_sporty": 1,
+      "wd_casual_leather": 1,
+      "wd_casual_tank": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_lumot_swim": {
+   "keeper": "The owner",
+   "greeting": "Sun is up, water is warm. What are we swimming in today? Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "bundle_her_beach",
+     "name": "Her beach bundle: one-piece, two-piece and sport set",
+     "price": 100,
+     "give": {
+      "wd_swim_onepiece": 1,
+      "wd_swim_twopiece": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "bundle_his_beach",
+     "name": "His beach bundle: trunks, board shorts and sport set",
+     "price": 90,
+     "give": {
+      "wd_swim_trunks": 1,
+      "wd_swim_board": 1,
+      "wd_swim_sport": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_bluepier_cloth": {
+   "keeper": "The owner",
+   "greeting": "Try anything on. The mirror is honest, and so am I. Deal of the day: 15 percent off the local special.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal_cloak",
+     "name": "Court cloak (wardrobe)",
+     "price": 170,
+     "give": {
+      "wd_formal_cloak": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_bluepier_swim": {
+   "keeper": "The owner",
+   "greeting": "Sun is up, water is warm. What are we swimming in today? Deal of the day: 20 percent off the first three racks.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 36,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 44,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 32,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_nanhai_cloth": {
+   "keeper": "The owner",
+   "greeting": "Try anything on. The mirror is honest, and so am I. Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal_jade",
+     "name": "Jade court dress (wardrobe)",
+     "price": 170,
+     "give": {
+      "wd_formal_jade": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    },
+    {
+     "id": "bundle_casual",
+     "name": "Casual capsule: all five everyday looks",
+     "price": 190,
+     "give": {
+      "wd_casual_tee": 1,
+      "wd_casual_flannel": 1,
+      "wd_casual_sporty": 1,
+      "wd_casual_leather": 1,
+      "wd_casual_tank": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_nanhai_swim": {
+   "keeper": "The owner",
+   "greeting": "Sun is up, water is warm. What are we swimming in today? Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "bundle_her_beach",
+     "name": "Her beach bundle: one-piece, two-piece and sport set",
+     "price": 100,
+     "give": {
+      "wd_swim_onepiece": 1,
+      "wd_swim_twopiece": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "bundle_his_beach",
+     "name": "His beach bundle: trunks, board shorts and sport set",
+     "price": 90,
+     "give": {
+      "wd_swim_trunks": 1,
+      "wd_swim_board": 1,
+      "wd_swim_sport": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_dr_tangelo_cloth": {
+   "keeper": "The owner",
+   "greeting": "Try anything on. The mirror is honest, and so am I. Deal of the day: 20 percent off the first three racks.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 32,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 44,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_dr_tangelo_swim": {
+   "keeper": "The owner",
+   "greeting": "Sun is up, water is warm. What are we swimming in today? Deal of the day: 15 percent off the local special.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_drake",
+     "name": "Drake-scale suit (wardrobe)",
+     "price": 64,
+     "give": {
+      "wd_swim_drake": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_drakeshorts",
+     "name": "Drake-scale jammers (wardrobe)",
+     "price": 51,
+     "give": {
+      "wd_swim_drakeshorts": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_ws_city_cloth": {
+   "keeper": "The owner",
+   "greeting": "Try anything on. The mirror is honest, and so am I. Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    },
+    {
+     "id": "bundle_casual",
+     "name": "Casual capsule: all five everyday looks",
+     "price": 190,
+     "give": {
+      "wd_casual_tee": 1,
+      "wd_casual_flannel": 1,
+      "wd_casual_sporty": 1,
+      "wd_casual_leather": 1,
+      "wd_casual_tank": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_ws_city_swim": {
+   "keeper": "The owner",
+   "greeting": "Sun is up, water is warm. What are we swimming in today? Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wrap",
+     "name": "Open robe cover-up (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_wrap": 1
+     }
+    },
+    {
+     "id": "bundle_her_beach",
+     "name": "Her beach bundle: one-piece, two-piece and sport set",
+     "price": 100,
+     "give": {
+      "wd_swim_onepiece": 1,
+      "wd_swim_twopiece": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "bundle_his_beach",
+     "name": "His beach bundle: trunks, board shorts and sport set",
+     "price": 90,
+     "give": {
+      "wd_swim_trunks": 1,
+      "wd_swim_board": 1,
+      "wd_swim_sport": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_saltby_cloth": {
+   "keeper": "The owner",
+   "greeting": "Try anything on. The mirror is honest, and so am I. Deal of the day: 20 percent off the first three racks.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 32,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 44,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_saltby_swim": {
+   "keeper": "The owner",
+   "greeting": "Sun is up, water is warm. What are we swimming in today? Deal of the day: 20 percent off the first three racks.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 36,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 44,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 32,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_cairn_cloth": {
+   "keeper": "The owner",
+   "greeting": "Try anything on. The mirror is honest, and so am I. Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    },
+    {
+     "id": "bundle_casual",
+     "name": "Casual capsule: all five everyday looks",
+     "price": 190,
+     "give": {
+      "wd_casual_tee": 1,
+      "wd_casual_flannel": 1,
+      "wd_casual_sporty": 1,
+      "wd_casual_leather": 1,
+      "wd_casual_tank": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "cl_cairn_swim": {
+   "keeper": "The owner",
+   "greeting": "Sun is up, water is warm. What are we swimming in today? Deal of the day: ask about the bundles, three looks for the price of two.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "bundle_her_beach",
+     "name": "Her beach bundle: one-piece, two-piece and sport set",
+     "price": 100,
+     "give": {
+      "wd_swim_onepiece": 1,
+      "wd_swim_twopiece": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "bundle_his_beach",
+     "name": "His beach bundle: trunks, board shorts and sport set",
+     "price": 90,
+     "give": {
+      "wd_swim_trunks": 1,
+      "wd_swim_board": 1,
+      "wd_swim_sport": 1
+     }
+    }
+   ],
+   "proposed": true
   }
  },
  "investments": [

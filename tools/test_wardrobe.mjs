@@ -7,12 +7,12 @@ G.setData(Object.fromEntries(fs.readdirSync(new URL('../data/', import.meta.url)
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const fresh = g => { G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] })); G.S.followers.cap = 6; if (g) G.S.look.gender = g; return G.S; };
 const D = G.D, W = D.wardrobe, swim = W.styles.filter(s => s.set === 'swim');
-assert.equal(swim.length, 17); assert.equal(swim.filter(s => s.gender === 'female').length, 8); assert.equal(swim.filter(s => s.gender === 'male').length, 8); assert.equal(swim.filter(s => s.gender === 'any').length, 1);
+assert.equal(swim.length, 22); assert.equal(swim.filter(s => s.gender === 'female').length, 10); assert.equal(swim.filter(s => s.gender === 'male').length, 10); assert.equal(swim.filter(s => s.gender === 'any').length, 2);
 assert.deepEqual(W.sets.map(s => s.id), ['everyday', 'casual', 'swim', 'night', 'formal']);
-const casual = W.styles.filter(s => s.set === 'casual'); assert.deepEqual(casual.map(s => s.id), ['casual_tee', 'casual_flannel', 'casual_sporty', 'casual_leather', 'casual_tank']); assert.ok(casual.every(s => s.gender === 'any'), 'casual looks fit everyone');
+const casual = W.styles.filter(s => s.set === 'casual'); assert.deepEqual(casual.map(s => s.id), ['casual_tee', 'casual_flannel', 'casual_sporty', 'casual_leather', 'casual_tank', 'casual_neon', 'casual_forge']); assert.ok(casual.every(s => s.gender === 'any'), 'casual looks fit everyone');
 const OUT = fs.readFileSync(new URL('../sprite-studio/versions/v9/engine.js', import.meta.url), 'utf8');
 for (const st of W.styles) { assert.ok(OUT.includes(`'${st.outfit}'`), st.outfit + ' is a V9 outfit'); if (st.item) { assert.ok(D.items.items.find(i => i.id === st.item), st.item + ' item'); assert.ok(Object.values(D.biz.shops).some(sh => (sh.sells || []).some(o => o.give?.[st.item])), st.id + ' is sold somewhere'); } assert.ok(!/\u2014/.test(JSON.stringify(st))); }
-for (const id of [...W.shops.swim, ...W.shops.formal, ...W.shops.casual]) assert.ok(D.biz.shops[id], 'shop ' + id);
+for (const id of [...W.shops.swim, ...W.shops.formal, ...W.shops.casual, ...W.shops.clothing, ...W.shops.swimshop]) assert.ok(D.biz.shops[id], 'shop ' + id);
 // ownership and fit
 let S = fresh('female'); const one = W.styles.find(s => s.id === 'swim_onepiece'), trunks = W.styles.find(s => s.id === 'swim_trunks'), pj = W.styles.find(s => s.id === 'night_sleep');
 assert.ok(!G.styleOwned(one) && G.styleOwned(pj), 'bought styles start locked, pajamas are free'); assert.ok(G.styleFits(one, 'you') && !G.styleFits(trunks, 'you'), 'feminine and masculine cuts');
@@ -29,4 +29,4 @@ G.setWornSet('you', 'everyday'); for (const id of ['onette_ursula', 'nila_dawnfl
 G.give('wd_swim_sport', 1); assert.ok(G.dressEveryone('swim', 'swim_sport', '#2aa890') >= 6); const names = G.wardrobePeople(); assert.ok(names[0] === 'you' && names.includes('onette_ursula'));
 assert.ok(G.outfitPreview('tor_kheth', W.styles.find(s => s.id === 'swim_sport'), '#2aa890').outfit === 'swim_sport');
 assert.deepEqual(fresh().wardrobe, { worn: {}, sets: {} }, 'a new game has an empty wardrobe');
-console.log('Wardrobe tests passed: 17 swim styles, 5 casual looks, sets, ownership, XP bonus, shops.');
+console.log('Wardrobe tests passed: 22 swim styles, 7 casual looks, sets, ownership, XP bonus, shops.');

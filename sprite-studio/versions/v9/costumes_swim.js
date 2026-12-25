@@ -183,3 +183,45 @@ Object.assign(SWIM, {
   casual_leather: casualCut({ shirt: 'leather', pants: 'navy', shoes: 'boot' }),
   casual_tank: casualCut({ shirt: 'tank', pants: 'shorts', shoes: 'sandal' }),
 });
+
+// ---------- v0.42.2 unique outfits and swimwear for the regional shops ----------
+// casual specials (Voltgard neon jacket, Yuhold forge apron) reuse casualCut with two new shirts; long garments come from longCut
+const baseCasual = casualCut;
+const neon = (() => { const c = baseCasual({ shirt: 'leather', pants: 'tight', shoes: 'sneaker' }), t0 = c.torso; c.torso = X => { t0(X); const { p, shoulder, top, waist, t } = X; p(`M-${shoulder - 1} ${top + 4} L-${waist + 4} 80 M${shoulder - 1} ${top + 4} L${waist + 4} 80 M-9 ${top + 10} H-3 M3 ${top + 10} H9`, null, t, 1.8); p(`M0 ${top + 6} V82`, null, t, 1.6); }; return c; })();
+const forge = (() => { const c = baseCasual({ shirt: 'tee', pants: 'jeans', shoes: 'boot' }), t0 = c.torso; c.torso = X => { t0(X); const { p, e, top, waist, shoulder } = X; p(`M-8 ${top + 8} L8 ${top + 8} L${waist + 5} 84 L-${waist + 5} 84Z`, '#6a4524'); p(`M-8 ${top + 8} L-${shoulder - 4} ${top} M8 ${top + 8} L${shoulder - 4} ${top} M-${waist + 4} 76 H${waist + 4}`, null, '#4a2e14', 1.6); p(`M-5 ${top + 18} H5 V${top + 28} H-5Z`, null, '#3a2410', 1); e(0, top + 13, 1.6, 1.6, '#d8b050', null); }; return c; })();
+function longCut(o) {   // o.type: tabard | scholar | jade | silk
+  const L = { tabard: 112, scholar: 124, jade: 116, silk: 126 }[o.type];
+  return { shade: '#cfc8d4', noSash: true,
+    back(X) { const { p, top, flow, s } = X; if (o.type === 'tabard') p(`M-15 ${top} Q-24 76 ${-23 + flow} 116 Q0 122 ${23 + flow} 116 Q22 76 15 ${top}Z`, s); },
+    leg(X) { const { p, k } = X; p('M-7.6 -5 H7.8 L8.4 36 -8.4 36Z', o.type === 'silk' ? X.t : '#2a2a34'); p('M-7 37 H6 L7 49 Q15 51 12 56 H-9 Q-12 54 -8 47Z', o.type === 'silk' ? k : '#1a1a22'); },
+    skirt(X) { const { p, hip, waist, flow, base, t } = X, hem = L, sp = o.type === 'scholar' || o.type === 'silk' ? 14 : 10;
+      p(`M-${waist + 1} 74 Q-${hip + 6} 92 -${hip + sp} ${hem} Q0 ${hem + 5} ${hip + sp + flow * .3} ${hem} Q${hip + 6} 92 ${waist + 1} 74Z`, base);
+      p(`M-${hip + sp - 1} ${hem - 4} Q0 ${hem + 1} ${hip + sp - 1 + flow * .3} ${hem - 4}`, null, t, 2.2);
+      if (o.type === 'jade') { p(`M${hip - 2} 90 L${hip + 4} ${hem - 4}`, null, t, 1.2); p(`M-${hip - 2} 90 L-${hip + 4} ${hem - 4}`, null, t, 1.2); }
+      if (o.type === 'tabard') { p('M-7 78 L7 78 L8.4 ' + (hem - 2) + ' L0 ' + (hem + 4) + ' -8.4 ' + (hem - 2) + 'Z', t); p('M0 90 L3 97 0 104 -3 97Z', base, null); } },
+    torso(X) { const { p, e, shoulder, top, waist, base, t, k } = X;
+      const body = c => p(`M-${shoulder} ${top + 2} Q-13 ${top - 3} -6 ${top} L6 ${top} Q13 ${top - 3} ${shoulder} ${top + 2} L${waist + 4} 82 L-${waist + 4} 82Z`, c);
+      if (o.type === 'tabard') { body('#9aa4b4'); p(`M-9 ${top} L9 ${top} L${waist + 3} 82 L-${waist + 3} 82Z`, t); e(0, top + 14, 4.4, 4.4, base, '#252c3a', 1); p(`M0 ${top + 9} L1.4 ${top + 13} 5.6 ${top + 13} 2.2 ${top + 16} 3.4 ${top + 20} 0 ${top + 17.6} -3.4 ${top + 20} -2.2 ${top + 16} -5.6 ${top + 13} -1.4 ${top + 13}Z`, '#fff3c8', null); }
+      else if (o.type === 'scholar') { body(base); p(`M-4 ${top} L0 ${top + 12} 4 ${top}`, null, t, 2); p(`M-${waist + 4} 72 Q0 76 ${waist + 4} 72 L${waist + 3} 78 Q0 82 -${waist + 3} 78Z`, t); for (let j = 0; j < 4; j++) e(-8 + j * 5.4, top + 6 + (j % 2) * 3, 1.3, 1.3, t, null); }
+      else if (o.type === 'jade') { body(base); p(`M-7 ${top} L7 ${top} L7 ${top + 5} Q0 ${top + 9} -7 ${top + 5}Z`, t); p(`M-3 ${top + 6} L${waist + 2} 60 M0 ${top + 8} L${waist + 3} 70`, null, t, 1.4); for (let j = 0; j < 4; j++) e(-5 + j * 3.4, top + 10 + j * 8, 1.6, 1.6, t, null); }
+      else { body(base); p(`M-${waist + 4} 76 Q0 80 ${waist + 4} 76`, null, t, 2); p(`M-3 ${top} L0 ${top + 14} 3 ${top}`, null, X.s, 1.2); } },
+    belt(X) { const { p, e, waist, t } = X; p(`M-${waist + 1} 75 Q0 78 ${waist + 1} 75 V82 Q0 85 -${waist + 1} 82Z`, o.type === 'silk' ? X.base : t); if (o.type !== 'silk') e(0, 78.6, 3.2, 3.2, X.base, '#252c3a', 1); },
+    arm(X, side) { const { p, k, base, t } = X, back = side < 0, w = o.type === 'scholar' || o.type === 'silk';
+      p(back ? 'M-6 -4 Q-10 0 -10 10 L-8 25 Q-3 30 3 25 L5 9 5 -3Z' : 'M-5 -4 Q5 -7 8 2 L10 17 Q7 25 0 25 L-5 16Z', k);
+      p(back ? (w ? 'M-12 -3 L5.4 -4 L5 30 Q-4 34 -11 30Z' : 'M-10.4 -3 L5.4 -4 L5 24 Q-3 29 -8.4 24Z') : (w ? 'M-5.4 -4 L10 -7 L14 29 Q6 34 -3 28Z' : 'M-5.4 -4 L9 -7 L10.6 18 Q7 26 0 26 L-5.4 17Z'), o.type === 'tabard' ? '#9aa4b4' : base);
+      p(back ? 'M-8.6 21 Q-2 25 4.8 21' : 'M-4.8 18 Q2 22 10 17', null, t, 1.6); },
+    head(X) { },
+  };
+}
+Object.assign(SWIM, {
+  casual_neon: neon, casual_forge: forge,
+  formal_tabard: longCut({ type: 'tabard' }), formal_scholar: longCut({ type: 'scholar' }), formal_jade: longCut({ type: 'jade' }), night_silk: longCut({ type: 'silk' }),
+  // formal cloak: the court formal outfit with a long cloak behind
+  formal_cloak: { ...SWIM.formal, back(X) { const { p, top, flow } = X; p(`M-17 ${top} Q-30 80 ${-30 + flow} 134 Q-10 126 0 136 Q10 126 ${30 + flow} 134 Q30 78 17 ${top}Z`, X.s); p(`M${-29 + flow} 130 Q-10 124 0 134 Q10 124 ${30 + flow} 130`, null, X.t, 1.6); } },
+  // swim specials: pearl-trimmed and scale-pattern cuts, and a robe cover-up for anyone
+  swim_pearl: (() => { const c = swimCut({ top: 'halter', bottom: 'sarong', arms: 'bare' }), t0 = c.torso; c.torso = X => { t0(X); for (let j = 0; j < 5; j++) X.e(-8 + j * 4, X.top + 22 + Math.sin(j * 1.2) * 1.6, 1.3, 1.3, '#fff8f0', '#8a8a98', .4); }; return c; })(),
+  swim_pearlshorts: (() => { const c = swimCut({ top: 'bare', bottom: 'trunks', arms: 'bare' }), b0 = c.belt; c.belt = X => { b0(X); for (let j = 0; j < 4; j++) X.e(-6 + j * 4, 84, 1.3, 1.3, '#fff8f0', '#8a8a98', .4); }; return c; })(),
+  swim_drake: (() => { const c = swimCut({ top: 'racer', bottom: 'onepiece', arms: 'bare' }), t0 = c.torso; c.torso = X => { t0(X); for (let j = 0; j < 12; j++) X.p(`M${-9 + (j % 4) * 6} ${X.top + 16 + Math.floor(j / 4) * 10} l3 3 3 -3`, null, X.t, 1); }; return c; })(),
+  swim_drakeshorts: (() => { const c = swimCut({ top: 'bare', bottom: 'suit', legs: 'jammer', arms: 'bare' }), b0 = c.belt; c.belt = X => { b0(X); for (let j = 0; j < 9; j++) X.p(`M${-9 + (j % 3) * 7} ${82 + Math.floor(j / 3) * 6} l2.6 2.6 2.6 -2.6`, null, X.t, 1); }; return c; })(),
+  swim_wrap: (() => { const c = swimCut({ top: 'bare', bottom: 'trunks', arms: 'open' }), t0 = c.torso, a0 = c.arm; c.torso = X => { t0(X); const { p, shoulder, top, waist, t } = X; p(`M-${shoulder} ${top + 2} Q-13 ${top - 3} -8 ${top} L-3 ${top + 5} L-5 100 L-${waist + 10} 100Z`, t); p(`M${shoulder} ${top + 2} Q13 ${top - 3} 8 ${top} L3 ${top + 5} L5 100 L${waist + 10} 100Z`, t); p(`M-${waist + 6} 80 Q0 84 ${waist + 6} 80`, null, X.base, 3); }; return c; })(),
+});
