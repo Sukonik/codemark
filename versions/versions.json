@@ -1,6 +1,33 @@
 {
  "versions": [
   {
+   "version": "v0.45.3",
+   "name": "Island of Platinum",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Kingdom 9 begins. The Heron Passage now opens through a quest of its own: Bo Vesper at the Maritime Guild sends you to hear Oro Haji's tea rumor and Lian Quill's money rumor, then stamps the Heron Passage Charter and lifts the chain. Beyond it lies the Shared Sea and the Island of Platinum: about 4,800 tiles of land in seven districts, with highland tea forests, a central plaza, orchards and fields, lakes and a stream, and long orchid-coast beaches, all joined by roads. Northern Platinum Harbor has a pier, a harbor office, customs house, arcade, tea house and a guest hall, with four people to meet.",
+   "highlights": [
+    "Unique access: the quest Across the Shared Sea (two rumors, then the Heron Passage Charter) is the only thing that opens the Heron Passage",
+    "The Shared Sea: a calm sea basin west of the Jade Sea",
+    "The Island of Platinum: seven districts (Harbor, Jade Highlands, Central Imperial, Eastern Emerald Coast, Western Prosperity Plains, Moonwater, Southern Orchid Coast) with their own plants and terrain",
+    "Roads and a pier; everything is reachable on foot",
+    "Northern Platinum Harbor: five buildings and four proposed people",
+    "World map markers and discovery toasts for the island and its districts",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "closed-gate.png",
+    "shared-sea-pier.png",
+    "harbor.png",
+    "harbor-plaza.png",
+    "highlands.png",
+    "moonwater.png",
+    "orchid-coast.png",
+    "phone-harbor-plaza.png",
+    "phone-orchid-coast.png"
+   ]
+  },
+  {
    "version": "v0.45.2",
    "name": "The Old Paper",
    "date": "2026-12-25",

@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.45.3 Island of Platinum** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.45.3/) · [guide](release-guides.md#island-of-platinum-v0453)) 2026-12-25. v0.45.3: Island of Platinum.
+
 **v0.45.2 The Old Paper** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.45.2/) · [guide](release-guides.md#the-old-paper-v0452)) 2026-12-25. v0.45.2: The Old Paper.
 
 **v0.45.1 Sea and Passage** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.45.1/) · [guide](release-guides.md#sea-and-passage-v0451)) 2026-12-25. v0.45.1: Sea and Passage.
@@ -860,7 +862,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.45.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.45.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.45.3** Island of Platinum | 2026-12-25 | Island of Platinum: Kingdom 9 access quest, the Shared Sea, the island and its harbor | [Play](https://sukonik.github.io/codemark/versions/v0.45.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.3/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.45.2** The Old Paper | 2026-12-25 | The Old Paper: Bank Owner quest line, Jade Landing Counting House, simulated Jade banks | [Play](https://sukonik.github.io/codemark/versions/v0.45.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.2/m/) | [source](https://github.com/Sukonik/codemark/commit/d9551e2) |
 | **v0.45.1** Sea and Passage | 2026-12-25 | Sea and Passage: Jade Sea sailing hazards and the Heron Passage gate toward Kingdom 9 | [Play](https://sukonik.github.io/codemark/versions/v0.45.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.1/m/) | [source](https://github.com/Sukonik/codemark/commit/e0fabfc) |
 | **v0.44.8** Save Polish | 2026-12-25 | Save Polish: House card with stats, paged Log tab, save health notes, key cap fix | [Play](https://sukonik.github.io/codemark/versions/v0.44.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.8/m/) | [source](https://github.com/Sukonik/codemark/commit/0cfed47) |
