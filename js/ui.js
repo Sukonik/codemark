@@ -773,13 +773,14 @@ function renderFollowers() {
   const cards = G.followerList().map(def => {
     const n = G.npcInfo(def.id), m = S.markbook.met[def.id], act = party.includes(def.id), wait = G.waitingAt(def.id);
     const d = G.relDays(def.id), kind = G.bondKind(def.id), why = G.recruitWhy(def.id), st = G.questState(def.id);
-    const where = act ? 'Traveling with you' : wait ? 'Waiting at ' + (dests.find(x => x.id === wait)?.name || 'home') : m ? `At home in ${n.where}` : `In ${n.where}, not met yet`;
+    const miss = G.missingInfo(def.id), where = act ? 'Traveling with you' : miss ? 'Missing: ' + G.missingStatus(def.id) : wait ? 'Waiting at ' + (dests.find(x => x.id === wait)?.name || 'home') : m ? `At home in ${n.where}` : `In ${n.where}, not met yet`;
     const badge = kind === 'romance' ? '<span class="r-badge love">Romance</span>' : kind === 'kinship' ? '<span class="r-badge kin">Kinship</span>' : '';
     let h = `<li class="r-card fcard" data-f="${def.id}"><div class="fhead"><span class="fport" style="--c:${n.cloak};--s:${n.skin}">${esc(n.name[0])}</span><span class="grow"><b>${esc(n.name)}</b> ${badge}<small>${esc(def.roleLabel)}${def.guild ? ' · ' + esc(G.guildDef(def.guild).name) : ''}<br>${esc(where)}${m ? ` · affection ${m.affection}%` : ''}</small></span></div>`;
     if (!m) return h + '</li>';
     const bonus = kind === 'romance' ? F.romance.bonus : kind === 'kinship' ? F.kinship.bonus : 0;
     h += `<p class="fmeta">Days together: <b>${d.actual}</b> · Kinship ${kind ? 'bonded' : Math.min(d.kin, def.kinFrom ?? F.kinship.from) + '/' + (def.kinFrom ?? F.kinship.from) + ' days'} · Romance ${kind === 'romance' ? 'bonded' : Math.min(d.rom, F.romance.from) + '/' + F.romance.from + ' days'}${bonus ? ` · morning XP +${bonus}%` : ''}${(def.weapons || []).length > 1 ? ` · wielding <b>${esc(G.followerWeapon(def.id).name)}</b> (${G.followerWeapon(def.id).ranged ? 'ranged' : 'close up'})` : ''}</p>`;
     { const tasks = G.lifeTasks(def.id); if (tasks.length) h += `<details class="fplans"><summary><b>${esc(n.name.split(' ')[0])}'s plans</b> · ${tasks.filter(t => t.done).length} of ${tasks.length} done</summary><ul class="list">${tasks.map(t => `<li class="row"><span class="grow"><b>${t.done ? '✓ ' : ''}${esc(t.task)}</b><small>${t.done ? 'Done' : esc(t.progress)}${!t.done && !act ? ' · travel with them to make progress' : ''}</small></span></li>`).join('')}</ul></details>`; }
+    if (miss) h += `<p class="fmeta"><b>Party status: removed (missing).</b> ${esc(G.missingStatus(def.id))}. ${G.kidnapLeft(def.id)} captor(s) left.</p><div class="btns"><button class="primary" data-a="findmissing" data-id="${def.id}">Show on compass</button></div>`;
     h += '<div class="btns">';
     h += act ? `<button class="ghost" disabled>In your party</button>` : `<button class="primary" data-a="join" data-id="${def.id}" ${why ? 'disabled' : ''}>Join Party</button>`;
     h += `<select class="r-input" data-dest="${def.id}" aria-label="Property for ${esc(n.name)}" ${act ? '' : 'disabled'}>${dests.filter(x => !x.only || x.only === def.id).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="ghost" data-a="send" data-id="${def.id}" ${act ? '' : 'disabled'}>Send to Property</button>`;
@@ -856,6 +857,7 @@ function bindFollowers(body) {
     if (a === 'pgold' || a === 'ptake' || a === 'pgive' || a === 'pbuy' || a === 'psell') { const it = b.dataset.item, nn = +b.dataset.n || 0;
       const r = a === 'pgold' ? (nn > 0 ? G.packGive(id, 'gold', nn) : G.packTake(id, 'gold', -nn)) : a === 'ptake' ? G.packTake(id, it) : a === 'pgive' ? G.packGive(id, it) : a === 'pbuy' ? G.packBuy(id, it) : G.packSell(id, it);
       toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); return; }
+    if (a === 'findmissing') { G.S.compass.guide = { kind: 'objective', id: 'rescue:kidnap_' + id }; G.S.compass.show = true; G.autosave(); toast(G.missingStatus(id), 'gold'); refreshHud(); }
     if (a === 'join') { if (G.joinParty(id)) toast(G.followerDef(id).join, 'good'); }
     else if (a === 'send') { const dest = body.querySelector(`[data-dest="${id}"]`).value; G.sendToProperty(id, dest); toast(`${name} will wait outside. Join Party when you are back.`); }
     else if (a === 'outfit') { const L = G.annaOutfits(), i = L.findIndex(o => o.id === G.S.anna.outfit); G.setAnnaOutfit(L[(i + 1) % L.length].id); toast(`Annastasia changes into the ${L[(i + 1) % L.length].name.toLowerCase()}.`, 'good'); renderSheet(); return; }

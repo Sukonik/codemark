@@ -8,7 +8,7 @@ globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const fresh = () => { G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] })); G.S.followers.cap = 6; return G.S; };
 const D = G.D;
 const W = D.world, N0 = W.north.rows.length, rows = [...W.north.rows, ...W.rows], t = (x, y) => rows[y + N0][x];
-const S = fresh(); const F = G.CP().furniture; assert.equal(Object.keys(F).length, 5);
+const S = fresh(); G.CP().kidnap.chance = 0; const F = G.CP().furniture; assert.equal(Object.keys(F).length, 5);
 // a spot beside a spring and one far from any
 let near = null, far = null; for (const sp of G.springList()) { if (near) break; const [x0, y0, x1, y1] = sp.box; for (let y = y0 - 5; y <= y1 + 5 && !near; y++) for (let x = x0 - 5; x <= x1 + 5; x++) if (!G.campWhy(x, y)) { S.camp = { x, y, cabin: null, day: 1 }; const hit = G.campSpring(); S.camp = null; if (hit) { near = [x, y]; break; } } }
 for (let y = 30; y < 700 && !far; y += 7) for (let x = 20; x < 900; x += 7) if (t(x, y) === '.' && !G.campWhy(x, y)) { S.camp = { x, y, cabin: null, day: 1 }; if (!G.campSpring()) far = [x, y]; S.camp = null; if (far) break; }

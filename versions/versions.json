@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.44.3",
+   "name": "Raiders",
+   "date": "2026-12-25",
+   "commit": "b79f2d1",
+   "summary": "Camping gets teeth. About one night in five at camp, raiders strike and carry off a follower from your party. The Followers tab marks them as removed (missing) with how far away they are, and the Quest Compass points to the hideout, 80 to 240 tiles from your camp and never gated. Beat the bandits or raiders holding them and your follower is free and rejoins you. It is a radiant rescue: no timers, and you never lose anything.",
+   "highlights": [
+    "Radiant kidnap: about 20 percent of nights slept at camp with a party follower",
+    "Followers tab: party status removed (missing), distance, direction and a Show on compass button",
+    "Quest Compass lists and guides to 'Rescue <name>' automatically",
+    "Hideout 80 to 240 tiles away on open ground, never gated; bandit hideout or raider camp with 3 or 4 captors",
+    "Beat the captors: the follower is freed, rejoins you (or waits at your Hall if the party is full) and thanks you with gold and a trade good",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "hideout.png",
+    "followers-missing.png",
+    "freed.png",
+    "phone-hideout.png",
+    "phone-followers-missing.png",
+    "phone-freed.png"
+   ]
+  },
+  {
    "version": "v0.44.2",
    "name": "Camp Upgrades",
    "date": "2026-12-25",

@@ -1,0 +1,939 @@
+{
+ "note": "The Golden Society (DRAFT, proposed characters). Original CODEMARK personalities. Looks are art-direction targets, not measurements. Slice 1 is data and art only; followers, estates and income come later (docs/plans/golden-society.md).",
+ "rules": {
+  "recruit": "Normal recruitment, no romance needed. Grants a deed to a furnished, habitable estate.",
+  "income": "Estates earn daily gold even while the follower travels or lives elsewhere.",
+  "partyLimit": 4,
+  "kinshipDay": 10,
+  "kinshipBonus": "10% morning EXP, Silver Kin Necklace 40 gold",
+  "romanceDay": 20,
+  "romanceBonus": "20% morning EXP, Gold Union Ring 100 gold",
+  "crests": [
+   {
+    "id": "golden_society",
+    "name": "Golden Society Crest",
+    "when": "First member recruited and first commercial estate acquired"
+   },
+   {
+    "id": "golden_sovereign",
+    "name": "Golden Sovereign Crest",
+    "when": "All 16 members recruited and all 16 estates acquired"
+   }
+  ]
+ },
+ "groups": {
+  "The Golden Voices": [
+   "bella_kingsley",
+   "mya_thalia_storm",
+   "madi_bellrose",
+   "dara_lyravale"
+  ],
+  "The Kingswell sisters": [
+   "kira_kingswell",
+   "klea_kingswell",
+   "kora_kingswell"
+  ],
+  "The Highgarden sisters": [
+   "vera_highgarden",
+   "stella_highgarden"
+  ],
+  "The Iron Roses": [
+   "gina_castellan",
+   "gala_goldshield"
+  ]
+ },
+ "kingdom7": {
+  "ban": "Alex has barred the Golden Society from Kingdom 7. Politics shape dialogue, quests and reactions, never recruitment, Kinship or Romance.",
+  "outcomes": {
+   "alex_wins": "Ban remains unless the player negotiates it away.",
+   "jon_wins": "Restrictions may be lifted.",
+   "peace": "Commercial freedoms can join the settlement.",
+   "sovereign": "The player decides the Society's future in Kingdom 7.",
+   "alex_kingdom5": "The Kingswell sisters get unique lines about his new home.",
+   "alex_banished": "The Kingswell sisters are disappointed but stay recruitable."
+  }
+ },
+ "members": [
+  {
+   "id": "gia_rosavelle",
+   "name": "Gia Rosavelle",
+   "prof": "Luxury fashion & jewelry",
+   "kingdom": 3,
+   "gold": [
+    40,
+    65
+   ],
+   "estate": "Rosegold Manor",
+   "estateText": "A Mediterranean-inspired mansion with fountains, flowering gardens, a jewelry showroom, luxury bedroom and private dressing room.",
+   "personality": "Glamorous, confident, affectionate and commercially ambitious.",
+   "wardrobe": "A fitted dark grey top, a short emerald skirt, ivory and gold accents, elaborate jewelry, luxurious handbags and fashionable footwear.",
+   "physical": "Long, thick, nearly black brunette hair, straight with a center part or in a sleek ponytail. Warm olive complexion, dark brown almond eyes, thick arched eyebrows, prominent cheekbones, full lips. Medium height, curvy hourglass figure, athletic legs.",
+   "look": {
+    "skin": "#d2a070",
+    "hair": "#1a1311",
+    "root": null,
+    "hs": "long",
+    "len": 500,
+    "vol": 8,
+    "wave": 0,
+    "part": "center",
+    "eye": "#3a2416",
+    "eshape": "almond",
+    "brow": 6,
+    "face": [
+     76,
+     98,
+     34
+    ],
+    "lip": "#a8404a",
+    "smile": 0,
+    "fit": [
+     "#3a3d44",
+     "#0f6b52",
+     "#d8b04a"
+    ],
+    "neck": "scoop",
+    "acc": [
+     "drops",
+     "layered"
+    ],
+    "sh": 1.0,
+    "h": 0.85,
+    "build": "Curvy hourglass"
+   },
+   "props": [
+    "#0f6b52",
+    "#d8b04a"
+   ],
+   "proposed": true,
+   "family": null,
+   "politics": "Independent or neutral unless developed through future quests."
+  },
+  {
+   "id": "bella_kingsley",
+   "name": "Bella Kingsley",
+   "prof": "Music & entertainment",
+   "kingdom": 6,
+   "gold": [
+    75,
+    110
+   ],
+   "estate": "Golden Crown Palace",
+   "estateText": "A grand musical estate featuring a performance hall, recording chamber, musical academy, royal bedroom and guest accommodations.",
+   "personality": "Regal, disciplined, charismatic and commanding.",
+   "wardrobe": "Gold, white and royal purple fitted gowns, jeweled bodices, ornamental crowns and elaborate performance accessories.",
+   "physical": "Warm golden-brown complexion, long voluminous honey-blonde hair with darker roots, brown eyes, oval face, high cheekbones, softly arched eyebrows, full lips. Medium-tall, shapely hourglass, strong dancer's physique.",
+   "look": {
+    "skin": "#b8844f",
+    "hair": "#d9a95a",
+    "root": "#6a4526",
+    "hs": "long",
+    "len": 480,
+    "vol": 30,
+    "wave": 1,
+    "part": "center",
+    "eye": "#5a3414",
+    "eshape": "almond",
+    "brow": 4,
+    "face": [
+     74,
+     100,
+     30
+    ],
+    "lip": "#9c3a46",
+    "smile": 0,
+    "fit": [
+     "#6a2f9a",
+     "#f6efe0",
+     "#e0b84a"
+    ],
+    "neck": "v",
+    "acc": [
+     "crown",
+     "drops"
+    ],
+    "sh": 1.0,
+    "h": 0.9,
+    "build": "Hourglass dancer"
+   },
+   "props": [
+    "#6a2f9a",
+    "#e0b84a"
+   ],
+   "proposed": true,
+   "family": null,
+   "politics": "Opposes Alex's restrictions on the Golden Society."
+  },
+  {
+   "id": "jenna_larkwood",
+   "name": "Jenna Larkwood",
+   "prof": "Theatre & entertainment",
+   "kingdom": 2,
+   "gold": [
+    25,
+    45
+   ],
+   "estate": "Larkwood Estate",
+   "estateText": "A comfortable woodland manor with a small theatre, library, fireplace, spacious bedroom and surrounding forest gardens.",
+   "personality": "Humorous, approachable, adventurous and outspoken. Friendly with Jon.",
+   "wardrobe": "Blue, cream and forest-green dresses, comfortable boots, casual adventuring clothes and understated jewelry.",
+   "physical": "Long light blonde hair with darker roots, worn loose in natural waves. Fair complexion, pale blue eyes with slightly hooded lids, softly rounded face, prominent cheeks, full lips. Medium-tall, naturally curvy and athletic.",
+   "look": {
+    "skin": "#f0d2bb",
+    "hair": "#e7d092",
+    "root": "#a88a52",
+    "hs": "long",
+    "len": 440,
+    "vol": 14,
+    "wave": 1,
+    "part": "side",
+    "eye": "#7fb1d6",
+    "eshape": "hooded",
+    "brow": 3,
+    "face": [
+     87,
+     96,
+     44
+    ],
+    "lip": "#c46a6a",
+    "smile": 1,
+    "fit": [
+     "#3f7aa8",
+     "#f4ecd8",
+     "#2f6a45"
+    ],
+    "neck": "scoop",
+    "acc": [
+     "pendant"
+    ],
+    "sh": 1.0,
+    "h": 0.9,
+    "build": "Athletic and curvy"
+   },
+   "props": [
+    "#3f7aa8",
+    "#2f6a45"
+   ],
+   "proposed": true,
+   "family": null,
+   "politics": "Personally friendly with Jon."
+  },
+  {
+   "id": "rena_hartwell",
+   "name": "Rena Hartwell",
+   "prof": "Theatre & hospitality",
+   "kingdom": 2,
+   "gold": [
+    35,
+    55
+   ],
+   "estate": "Hartwell Grand Inn",
+   "estateText": "An upscale inn with a restaurant, comedy theatre, private owner suite and commercially rentable guest rooms.",
+   "personality": "Witty, welcoming, socially intelligent and independent.",
+   "wardrobe": "Burgundy, black and gold evening dresses, refined earrings, decorative shawls and elegant theatrical garments.",
+   "physical": "Rich warm-brown complexion, glossy black hair shoulder-length or longer, expressive dark brown almond eyes, high cheekbones, softly elongated oval face, full lips and a distinctive wide smile. Medium height, graceful, slender yet shapely.",
+   "look": {
+    "skin": "#8b583a",
+    "hair": "#14100f",
+    "root": null,
+    "hs": "shoulder",
+    "len": 372,
+    "vol": 10,
+    "wave": 0,
+    "part": "side",
+    "eye": "#2e1a10",
+    "eshape": "almond",
+    "brow": 5,
+    "face": [
+     67,
+     104,
+     28
+    ],
+    "lip": "#8a2c3c",
+    "smile": 2,
+    "fit": [
+     "#7a1f35",
+     "#1a1416",
+     "#d8b04a"
+    ],
+    "neck": "scoop",
+    "acc": [
+     "drops",
+     "shawl"
+    ],
+    "sh": 0.95,
+    "h": 0.85,
+    "build": "Graceful and slender"
+   },
+   "props": [
+    "#7a1f35",
+    "#d8b04a"
+   ],
+   "proposed": true,
+   "family": null,
+   "politics": "Independent or neutral unless developed through future quests."
+  },
+  {
+   "id": "cora_kestrel",
+   "name": "Cora Kestrel",
+   "prof": "Collectibles & merchandise",
+   "kingdom": 1,
+   "gold": [
+    25,
+    45
+   ],
+   "estate": "Kestrel House",
+   "estateText": "A fashionable townhouse with a collectibles shop, rare-item display room, private bedroom and decorative rooftop terrace.",
+   "personality": "Playful, entrepreneurial, sociable and occasionally mischievous.",
+   "wardrobe": "Lavender, pink, white and black fashionable fitted outfits, short fantasy dresses, decorative boots and collectible accessories.",
+   "physical": "Very long straight golden-blonde hair with darker roots, pale blue eyes, fair lightly tanned complexion, softly oval face, small nose, prominent cheekbones, full lips. Petite to medium height, distinctly curvy.",
+   "look": {
+    "skin": "#ecc8a6",
+    "hair": "#e4ba5e",
+    "root": "#8a6a38",
+    "hs": "long",
+    "len": 520,
+    "vol": 2,
+    "wave": 0,
+    "part": "center",
+    "eye": "#8ab8dc",
+    "eshape": "round",
+    "brow": 3,
+    "face": [
+     72,
+     96,
+     34
+    ],
+    "lip": "#d0707a",
+    "smile": 1,
+    "fit": [
+     "#a98ad8",
+     "#f8f0f4",
+     "#1c1820"
+    ],
+    "neck": "scoop",
+    "acc": [
+     "bow",
+     "pins"
+    ],
+    "sh": 0.92,
+    "h": 0.78,
+    "build": "Petite and curvy"
+   },
+   "props": [
+    "#a98ad8",
+    "#f2a0c0"
+   ],
+   "proposed": true,
+   "family": null,
+   "politics": "Independent or neutral unless developed through future quests."
+  },
+  {
+   "id": "mya_thalia_storm",
+   "name": "Mya Thalia Storm",
+   "prof": "Music & performance",
+   "kingdom": 6,
+   "gold": [
+    50,
+    80
+   ],
+   "estate": "Stormhall Mansion",
+   "estateText": "A luxurious entertainment residence featuring a dance hall, outdoor stage, rehearsal chamber, private suite and celebratory bonfires.",
+   "personality": "Energetic, fearless, competitive and expressive.",
+   "wardrobe": "Crimson, black and gold fitted performance attire, thigh-high boots, ornamental belts and bold jewelry.",
+   "physical": "Very tall, rich golden-brown complexion, long flowing jet-black hair, dark brown almond eyes, pronounced cheekbones, full lips and sharply defined eyebrows. Powerful, voluptuous hourglass with long athletic legs.",
+   "look": {
+    "skin": "#a8703f",
+    "hair": "#0c0a0e",
+    "root": null,
+    "hs": "long",
+    "len": 520,
+    "vol": 22,
+    "wave": 1,
+    "part": "center",
+    "eye": "#2a160c",
+    "eshape": "almond",
+    "brow": 6,
+    "face": [
+     74,
+     104,
+     28
+    ],
+    "lip": "#b0283c",
+    "smile": 0,
+    "fit": [
+     "#a3162e",
+     "#15101a",
+     "#e0b040"
+    ],
+    "neck": "v",
+    "acc": [
+     "hoops",
+     "choker"
+    ],
+    "sh": 1.05,
+    "h": 1.0,
+    "build": "Powerful, very tall"
+   },
+   "props": [
+    "#a3162e",
+    "#e0b040"
+   ],
+   "proposed": true,
+   "family": null,
+   "politics": "Independent or neutral unless developed through future quests."
+  },
+  {
+   "id": "vera_highgarden",
+   "name": "Vera Highgarden",
+   "prof": "Music & enchanted fashion",
+   "kingdom": 2,
+   "gold": [
+    30,
+    50
+   ],
+   "estate": "Moonflower Villa",
+   "estateText": "An enchanted residence with a music chamber, moonlit garden, magical clothing boutique, cozy bedroom and outdoor relaxation area.",
+   "personality": "Artistic, affectionate, free-spirited and curious. Friendly with Jon.",
+   "wardrobe": "Deep purple, midnight blue and burgundy bohemian dresses, flowing skirts, layered necklaces, floral jewelry and enchanted accessories.",
+   "physical": "Thick, long, dark brown to black hair in loose waves. Warm golden-tan complexion, large dark brown almond eyes, thick eyebrows, rounded cheeks, softly heart-shaped face, full lips. Short, petite, compact and naturally curvy.",
+   "look": {
+    "skin": "#c89466",
+    "hair": "#1f1512",
+    "root": null,
+    "hs": "long",
+    "len": 470,
+    "vol": 30,
+    "wave": 2,
+    "part": "center",
+    "eye": "#3a2014",
+    "eshape": "big",
+    "brow": 7,
+    "face": [
+     85,
+     92,
+     40
+    ],
+    "lip": "#9a3a50",
+    "smile": 1,
+    "fit": [
+     "#4b2a7a",
+     "#1b2250",
+     "#7a1f35"
+    ],
+    "neck": "scoop",
+    "acc": [
+     "flowers",
+     "layered"
+    ],
+    "sh": 0.9,
+    "h": 0.75,
+    "build": "Petite and compact"
+   },
+   "props": [
+    "#4b2a7a",
+    "#1b2250"
+   ],
+   "proposed": true,
+   "family": "The Highgarden sisters",
+   "politics": "Warm friendship with Jon."
+  },
+  {
+   "id": "stella_highgarden",
+   "name": "Stella Highgarden",
+   "prof": "Beauty & accessories",
+   "kingdom": 2,
+   "gold": [
+    20,
+    40
+   ],
+   "estate": "Starflower House",
+   "estateText": "A charming luxury cottage with a beauty boutique, accessories workshop, private bedroom and flower-filled courtyard.",
+   "personality": "Cheerful, fashionable, friendly and imaginative. Vera's younger adult sister. Also friendly with Jon.",
+   "wardrobe": "Mostly white and silver fitted clothing with touches of light blue and red, fashionable handbags, decorative jewelry and contemporary fantasy accessories.",
+   "physical": "Long thick chocolate-brown hair, straight or softly waved with a center part. Warm tan complexion, dark brown almond eyes, prominent eyebrows, full lips, oval-to-heart face. Petite to medium height, shapely. Clearly resembles her older sister.",
+   "look": {
+    "skin": "#c58c60",
+    "hair": "#4a2c1c",
+    "root": null,
+    "hs": "long",
+    "len": 450,
+    "vol": 10,
+    "wave": 1,
+    "part": "center",
+    "eye": "#3a2014",
+    "eshape": "almond",
+    "brow": 5,
+    "face": [
+     78,
+     96,
+     36
+    ],
+    "lip": "#c0506a",
+    "smile": 1,
+    "fit": [
+     "#f4f6fa",
+     "#c4ccd8",
+     "#9ac0e8"
+    ],
+    "neck": "scoop",
+    "acc": [
+     "star",
+     "drops"
+    ],
+    "sh": 0.92,
+    "h": 0.8,
+    "build": "Shapely, petite to medium"
+   },
+   "props": [
+    "#c4ccd8",
+    "#9ac0e8"
+   ],
+   "proposed": true,
+   "family": "The Highgarden sisters",
+   "politics": "Friendly with Jon."
+  },
+  {
+   "id": "gina_castellan",
+   "name": "Gina Castellan",
+   "prof": "Combat equipment & training",
+   "kingdom": 4,
+   "gold": [
+    35,
+    60
+   ],
+   "estate": "Ironheart Keep",
+   "combat": true,
+   "estateText": "A fortified manor featuring a private combat arena, equipment forge, weapons showroom, sleeping quarters and defensive walls.",
+   "personality": "Protective, courageous, competitive and straightforward.",
+   "wardrobe": "Black leather, silver armor, crimson accents, sleeveless training garments, combat boots and reinforced gloves.",
+   "physical": "Long thick dark brown hair, deep brown eyes, lightly tanned complexion, broad oval face, strong jawline, prominent cheeks, full lips. Medium-tall, broad shoulders, muscular arms, powerful legs. Formidable, not a slender swordswoman. Combat eligible: close range, grappling and heavy strikes.",
+   "look": {
+    "skin": "#d0a074",
+    "hair": "#3a2418",
+    "root": null,
+    "hs": "long",
+    "len": 470,
+    "vol": 16,
+    "wave": 0,
+    "part": "center",
+    "eye": "#2e1a0e",
+    "eshape": "almond",
+    "brow": 6,
+    "face": [
+     92,
+     98,
+     30
+    ],
+    "lip": "#a8484c",
+    "smile": 0,
+    "fit": [
+     "#17141a",
+     "#a9adb8",
+     "#b3202e"
+    ],
+    "neck": "high",
+    "acc": [
+     "pauldron"
+    ],
+    "sh": 1.18,
+    "h": 0.9,
+    "build": "Muscular, powerful"
+   },
+   "props": [
+    "#17141a",
+    "#b3202e"
+   ],
+   "proposed": true,
+   "family": "The Iron Roses",
+   "politics": "Independent or neutral unless developed through future quests."
+  },
+  {
+   "id": "priya_chandara",
+   "name": "Priya Chandara",
+   "prof": "Luxury textiles & perfumes",
+   "kingdom": 5,
+   "gold": [
+    50,
+    85
+   ],
+   "estate": "Chandara Silk Palace",
+   "estateText": "An ornate palace with textile workshops, a perfume laboratory, botanical gardens, shaded courtyards and luxurious private chambers.",
+   "personality": "Sophisticated, diplomatic, intelligent and ambitious.",
+   "wardrobe": "Teal, ruby, saffron and gold silk garments, ornate embroidery, elaborate gemstone jewelry and flowing ceremonial attire.",
+   "physical": "Long voluminous dark brown hair in sweeping waves. Rich golden-brown complexion, large dark brown almond eyes, thick eyebrows, sculpted oval face, prominent cheekbones, full lips. Medium height, elegant, curvy hourglass.",
+   "look": {
+    "skin": "#b07a4c",
+    "hair": "#2a1812",
+    "root": null,
+    "hs": "long",
+    "len": 490,
+    "vol": 34,
+    "wave": 2,
+    "part": "center",
+    "eye": "#2a160c",
+    "eshape": "big",
+    "brow": 7,
+    "face": [
+     75,
+     100,
+     32
+    ],
+    "lip": "#a02848",
+    "smile": 0,
+    "fit": [
+     "#0e7c86",
+     "#b3243e",
+     "#e8b83a"
+    ],
+    "neck": "scoop",
+    "acc": [
+     "jewel",
+     "drops",
+     "layered"
+    ],
+    "sh": 1.0,
+    "h": 0.85,
+    "build": "Elegant hourglass"
+   },
+   "props": [
+    "#0e7c86",
+    "#b3243e"
+   ],
+   "proposed": true,
+   "family": null,
+   "politics": "Independent or neutral unless developed through future quests."
+  },
+  {
+   "id": "kira_kingswell",
+   "name": "Kira Kingswell",
+   "prof": "Luxury fashion empire",
+   "kingdom": 3,
+   "gold": [
+    80,
+    120
+   ],
+   "estate": "Kingswell Grand Estate",
+   "estateText": "A magnificent mansion with luxury fashion headquarters, multiple bedroom suites, private pools, gardens and an exclusive clothing showroom.",
+   "personality": "Ambitious, calculating, charismatic and highly business-oriented.",
+   "wardrobe": "Ivory, beige, black and gold fitted luxury garments, sophisticated jewelry, form-fitting gowns and fashionable boots.",
+   "physical": "Very long sleek jet-black hair with a precise center part. Warm olive complexion, dark brown almond eyes, thick sculpted eyebrows, sharply contoured oval face, prominent cheekbones, refined nose, full lips. Short to medium, pronounced hourglass silhouette.",
+   "look": {
+    "skin": "#d4a375",
+    "hair": "#0b0908",
+    "root": null,
+    "hs": "long",
+    "len": 525,
+    "vol": 0,
+    "wave": 0,
+    "part": "center",
+    "eye": "#2a160c",
+    "eshape": "almond",
+    "brow": 6,
+    "face": [
+     69,
+     100,
+     24
+    ],
+    "lip": "#9c2c3c",
+    "smile": 0,
+    "fit": [
+     "#efe3c8",
+     "#1a1517",
+     "#d6aa44"
+    ],
+    "neck": "v",
+    "acc": [
+     "drops",
+     "layered"
+    ],
+    "sh": 0.95,
+    "h": 0.8,
+    "build": "Pronounced hourglass"
+   },
+   "props": [
+    "#efe3c8",
+    "#d6aa44"
+   ],
+   "proposed": true,
+   "family": "The Kingswell sisters",
+   "politics": "Admires Alex's rebellious personality; dislikes Jon."
+  },
+  {
+   "id": "klea_kingswell",
+   "name": "Klea Kingswell",
+   "prof": "Fitness & wellness",
+   "kingdom": 3,
+   "gold": [
+    40,
+    65
+   ],
+   "estate": "Golden Strength Manor",
+   "estateText": "An upscale wellness estate with training facilities, exercise equipment, private baths, garden paths and spacious sleeping quarters.",
+   "personality": "Outspoken, loyal, humorous and competitive. Likes Alex; distrusts Jon.",
+   "wardrobe": "Bronze, cream and black fitted athletic clothing, fashionable training attire, elegant dresses and gold accessories.",
+   "physical": "Tall, noticeably taller than both her sisters. Long thick honey-blonde to platinum hair with darker roots, hazel-green eyes, warm lightly tanned complexion, high cheekbones, full lips, more elongated face. Long legs, toned waist, curvy athletic hourglass.",
+   "look": {
+    "skin": "#dcae82",
+    "hair": "#e8cf8a",
+    "root": "#8a6a3a",
+    "hs": "ponytail",
+    "len": 470,
+    "vol": 6,
+    "wave": 0,
+    "part": "center",
+    "eye": "#7a9a52",
+    "eshape": "almond",
+    "brow": 4,
+    "face": [
+     63,
+     108,
+     24
+    ],
+    "lip": "#bc6058",
+    "smile": 1,
+    "fit": [
+     "#b4793a",
+     "#f2e8d2",
+     "#1a1514"
+    ],
+    "neck": "scoop",
+    "acc": [
+     "headband",
+     "hoops"
+    ],
+    "sh": 1.05,
+    "h": 0.97,
+    "build": "Tall, toned"
+   },
+   "props": [
+    "#b4793a",
+    "#e0b848"
+   ],
+   "proposed": true,
+   "family": "The Kingswell sisters",
+   "politics": "Likes Alex's bad-boy personality; distrusts Jon."
+  },
+  {
+   "id": "kora_kingswell",
+   "name": "Kora Kingswell",
+   "prof": "Herbal wellness & luxury food",
+   "kingdom": 3,
+   "gold": [
+    40,
+    70
+   ],
+   "estate": "Emerald Sanctuary",
+   "estateText": "A luxurious botanical retreat with private hot springs, herbal gardens, organic food production, an alchemy workshop and peaceful sleeping chambers.",
+   "personality": "Independent, selective, relaxed and devoted to wellness. Intrigued by Alex; dislikes Jon.",
+   "wardrobe": "Dark green, black and cream garments, fitted dresses, botanical accessories and understated luxury jewelry.",
+   "physical": "Glossy straight jet-black hair, long and center-parted, with an optional shoulder-length look. Warm olive complexion, dark brown almond eyes, thick eyebrows, defined cheeks, full lips. The shortest of the sisters, compact, petite and naturally curvy.",
+   "look": {
+    "skin": "#d0a072",
+    "hair": "#0e0c0c",
+    "root": null,
+    "hs": "shoulder",
+    "len": 395,
+    "vol": 6,
+    "wave": 0,
+    "part": "center",
+    "eye": "#2e1a10",
+    "eshape": "almond",
+    "brow": 6,
+    "face": [
+     80,
+     92,
+     34
+    ],
+    "lip": "#a04a48",
+    "smile": 0,
+    "fit": [
+     "#1f5a3a",
+     "#15110f",
+     "#f0e6cc"
+    ],
+    "neck": "scoop",
+    "acc": [
+     "leaf",
+     "studs"
+    ],
+    "sh": 0.88,
+    "h": 0.74,
+    "build": "Compact and petite"
+   },
+   "props": [
+    "#1f5a3a",
+    "#f0e6cc"
+   ],
+   "proposed": true,
+   "family": "The Kingswell sisters",
+   "politics": "Finds Alex intriguing despite his policies; Jon left a bad impression."
+  },
+  {
+   "id": "madi_bellrose",
+   "name": "Madi Bellrose",
+   "prof": "Music & cosmetics",
+   "kingdom": 1,
+   "gold": [
+    25,
+    50
+   ],
+   "estate": "Bellrose Villa",
+   "estateText": "An artistic villa featuring a music studio, cosmetics boutique, rose garden, private bedroom and intimate performance space.",
+   "personality": "Creative, charming, introspective and expressive.",
+   "wardrobe": "Rose pink, black, white and silver fitted performance clothing, fashionable short dresses, elegant boots and delicate jewelry.",
+   "physical": "Very long thick chocolate-brown hair with a center part and soft waves. Light olive complexion, striking hazel-green eyes with slightly upturned outer corners, thick dark eyebrows, heart-shaped face, small refined nose, full lips. Medium height, slender but shapely, narrow waist.",
+   "look": {
+    "skin": "#e2bc92",
+    "hair": "#4b2c1c",
+    "root": null,
+    "hs": "long",
+    "len": 510,
+    "vol": 18,
+    "wave": 1,
+    "part": "center",
+    "eye": "#7f9a50",
+    "eshape": "upturned",
+    "brow": 6,
+    "face": [
+     74,
+     96,
+     38
+    ],
+    "lip": "#c4586c",
+    "smile": 0,
+    "fit": [
+     "#e87aa0",
+     "#17131a",
+     "#d6dae4"
+    ],
+    "neck": "scoop",
+    "acc": [
+     "chain",
+     "studs"
+    ],
+    "sh": 0.95,
+    "h": 0.85,
+    "build": "Slender, narrow waist"
+   },
+   "props": [
+    "#e87aa0",
+    "#d6dae4"
+   ],
+   "proposed": true,
+   "family": null,
+   "politics": "Independent or neutral unless developed through future quests."
+  },
+  {
+   "id": "gala_goldshield",
+   "name": "Gala Goldshield",
+   "prof": "Fine armor & equestrian goods",
+   "kingdom": 4,
+   "gold": [
+    45,
+    75
+   ],
+   "estate": "Sunshield Citadel",
+   "combat": true,
+   "estateText": "A fortified luxury estate with horse stables, an equestrian arena, fine armor workshops, ornamental gardens and private royal chambers.",
+   "personality": "Noble, composed, courageous and diplomatic.",
+   "wardrobe": "White, gold and burgundy ceremonial armor, fitted warrior garments, elegant capes, ornamental shields and equestrian attire.",
+   "physical": "Tall and statuesque, with long dark brunette hair, warm olive complexion, dark brown almond eyes, naturally thick eyebrows, elongated oval face, prominent cheekbones, defined jawline and a distinctive broad smile. Slender athletic physique, long legs, toned shoulders. Combat eligible: swordsmanship, shields and defense.",
+   "look": {
+    "skin": "#d3a272",
+    "hair": "#3a2216",
+    "root": null,
+    "hs": "long",
+    "len": 490,
+    "vol": 4,
+    "wave": 1,
+    "part": "side",
+    "eye": "#2e1a0e",
+    "eshape": "almond",
+    "brow": 6,
+    "face": [
+     63,
+     110,
+     22
+    ],
+    "lip": "#a8444a",
+    "smile": 2,
+    "fit": [
+     "#f4eddc",
+     "#c9a03c",
+     "#7a1f35"
+    ],
+    "neck": "high",
+    "acc": [
+     "cape",
+     "pauldron2"
+    ],
+    "sh": 1.0,
+    "h": 0.96,
+    "build": "Tall, lean, statuesque"
+   },
+   "props": [
+    "#f4eddc",
+    "#c9a03c"
+   ],
+   "proposed": true,
+   "family": "The Iron Roses",
+   "politics": "Independent or neutral unless developed through future quests."
+  },
+  {
+   "id": "dara_lyravale",
+   "name": "Dara Lyravale",
+   "prof": "Music & international fashion",
+   "kingdom": 6,
+   "gold": [
+    55,
+    85
+   ],
+   "estate": "Azure Rhythm Estate",
+   "estateText": "A glamorous coastal residence with a musical pavilion, international fashion boutique, ocean-view bedrooms and outdoor entertainment facilities.",
+   "personality": "Adventurous, sophisticated, independent and socially confident.",
+   "wardrobe": "Cobalt blue, black and silver fitted performance attire, fashionable boots, metallic jewelry and celestial accessories.",
+   "physical": "Long straight dark brown to nearly black hair, usually center-parted, with an optional deep burgundy look. Light olive complexion, brown eyes, exceptionally thick dark eyebrows, prominent cheekbones, defined jawline, oval face, full lips. Tall, long-legged, slender athletic, model-like posture.",
+   "look": {
+    "skin": "#dfb68c",
+    "hair": "#1a1214",
+    "root": null,
+    "hs": "long",
+    "len": 515,
+    "vol": 2,
+    "wave": 0,
+    "part": "center",
+    "eye": "#4a2c14",
+    "eshape": "almond",
+    "brow": 8,
+    "face": [
+     70,
+     104,
+     22
+    ],
+    "lip": "#a8384a",
+    "smile": 0,
+    "fit": [
+     "#1d4fa8",
+     "#14121a",
+     "#c8ccd8"
+    ],
+    "neck": "v",
+    "acc": [
+     "stars",
+     "choker"
+    ],
+    "sh": 0.98,
+    "h": 0.95,
+    "build": "Tall and slender"
+   },
+   "props": [
+    "#1d4fa8",
+    "#c8ccd8"
+   ],
+   "proposed": true,
+   "family": null,
+   "politics": "Independent or neutral unless developed through future quests."
+  }
+ ]
+}

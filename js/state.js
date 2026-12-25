@@ -88,7 +88,7 @@ function defaults() {
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {}, slots: [null, null, null, null] },   // v0.12.8: four quick-cast slots
     markbook: { met: {}, lore: [] },   // v0.29.3: lore = ids of knowledge entries you have unlocked
-    followers: { cap: 4, wardrobe: {}, packs: {}, pairSaid: {}, party: [], waiting: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {}, lives: { done: {}, story: {}, warned: {}, reactDay: {}, said: {} } },   // v0.40.9.3: personal milestones, stories told, mob warnings given, chatter days
+    followers: { cap: 4, wardrobe: {}, packs: {}, pairSaid: {}, party: [], waiting: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {}, lives: { done: {}, story: {}, warned: {}, reactDay: {}, said: {} } , missing: {} },   // v0.40.9.3: personal milestones, stories told, mob warnings given, chatter days
     land: { plots: {} },
     yuhold: { parties: 0, lastParty: -99 },
     guilds: {},
@@ -487,6 +487,7 @@ export function relDays(id) {                // effective days: real days plus g
 }
 export function recruitWhy(id) {             // why this person cannot join right now, or ''
   const f = followerDef(id), n = npcInfo(id);
+  if (S.followers.missing?.[id]) return CP().kidnap?.text?.why || 'Held captive. Free them first.';   // v0.44.3
   if (!followersOn()) return 'Followers is switched off in AddOns';
   if (!f || !n) return 'Not a follower';
   if (f.duel && !S.flags['duel_' + f.duel]) return `Win ${npcInfo(id).name.split(' ')[0]}'s duel on Merienda Green first`;   // v0.36.6: the Tea Party Guild joins after a fair duel, not a quest
@@ -4422,6 +4423,8 @@ export function campWake(full) {
   const sp = campSpring(); if (sp) { const b = CP().springside.buff; setSpringBuff(b.kind, b.pct, b.minutes, CP().springside.label, sp.id); out.push(`Springside: the water by ${sp.name} makes this a better rest.`); }
   const med = partyIds().map(followerDef).find(f => f?.role === 'medic'); if (med && L.medic) { setSpringBuff(L.medic.buff.kind, L.medic.buff.pct, L.medic.buff.minutes, L.medic.buff.label, null); if (L.medic.cure) curePoison(); out.push(L.medic.text.replace('{n}', med.name)); }
   const bard = partyIds().map(followerDef).find(f => f?.sing); if (bard && L.sing) { S.mana = Math.min(D.magic?.mana?.max ?? 100, (S.mana || 0) + L.sing.mana); out.push(L.sing.text.replace('{n}', bard.name)); }
+  if (full) { const K = KD(), p = partyIds(); if (p.length && missingIds().length < K.maxMissing && Math.random() < K.chance) {   // v0.44.3: about one night in five, raiders carry off a follower
+      const id = p[Math.floor(Math.random() * p.length)], r = kidnapFollower(id); if (r) { out.push(K.text.taken.replace('{who}', r.who).replace('{name}', npcInfo(id).name).replace('{d}', r.d).replace('{dir}', r.dir)); campRested(); emit('inv'); emit('gold'); autosave(); return out; } } }
   if (full) { const A = CP().ambush, w = campWatchers(), lan = campHas('lantern_pole') ? CP().furniture.lantern_pole.ambush : 0;
     const p = Math.max(A.min, A.base - A.perWatcher * w.length - (A.cabin[c.cabin] || 0) - lan);
     if (Math.random() < p) {
@@ -4429,6 +4432,46 @@ export function campWake(full) {
       else { S.hp = Math.max(1, Math.ceil(S.maxHp * A.shakenHp)); out.push(A.textUnwatched); logEvent('Something rummaged around camp'); }
     } }
   campRested(); emit('inv'); emit('gold'); autosave(); return out;
+}
+// ---------- v0.44.3 raiders: a radiant rescue. Raiders take a follower from the camp; their hideout is 80 to 240 tiles away; beat them and the follower rejoins ----------
+export const KD = () => CP().kidnap || { groups: [], text: {} };
+export const missingIds = () => Object.keys(S.followers?.missing || {});
+export const missingInfo = id => S.followers?.missing?.[id] || null;
+const dirOf = (dx, dy) => (dy < -Math.abs(dx) * .5 ? 'north' : dy > Math.abs(dx) * .5 ? 'south' : '') + (dx > Math.abs(dy) * .5 ? 'east' : dx < -Math.abs(dy) * .5 ? 'west' : '');
+export function missingWhere(id) {   // how far and which way the captive is
+  const k = missingInfo(id); if (!k) return null; const dx = k.x + .5 - S.pos.x / 32, dy = k.y + .5 - S.pos.y / 32;
+  return { d: Math.round(Math.hypot(dx, dy)), dir: dirOf(dx, dy) || 'close by', where: k.name, who: k.who };
+}
+export const missingStatus = id => { const w = missingWhere(id); return w && KD().text.status.replace('{who}', w.who).replace('{d}', w.d).replace('{dir}', w.dir); };
+function hideoutSpot(cx, cy) {
+  const K = KD(), W = D.world, top = -(W.north?.rows?.length || 0);
+  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < 700; i++) {
+    const a = Math.random() * Math.PI * 2, r = (pass ? K.minDist / 2 : K.minDist) + Math.random() * (K.maxDist - (pass ? K.minDist / 2 : K.minDist));
+    const x = Math.round(cx + Math.cos(a) * r), y = Math.round(cy + Math.sin(a) * r); if (x < 8 || x >= W.width - 8 || y < top + 8 || y >= W.height - 8) continue;
+    if (!campWhy(x, y) && !campWhy(x + 1, y) && !campWhy(x - 1, y + 2)) return [x, y];
+  }
+  return null;
+}
+export function kidnapFollower(id) {
+  const K = KD(); if (!partyIds().includes(id)) return null; const g = K.groups[Math.floor(Math.random() * K.groups.length)], spot = hideoutSpot(S.camp ? S.camp.x : Math.floor(S.pos.x / 32), S.camp ? S.camp.y : Math.floor(S.pos.y / 32)); if (!spot) return null;
+  const n = g.n[0] + Math.floor(Math.random() * (g.n[1] - g.n[0] + 1)); leaveParty(id);
+  S.followers.missing[id] = { x: spot[0], y: spot[1], day: S.time.day, name: g.name, who: g.who, enemy: g.enemy, n, kills: 0 };
+  S.compass.guide = { kind: 'objective', id: 'rescue:kidnap_' + id }; S.compass.show = true;   // the Quest Compass leads you there
+  logEvent(`${npcInfo(id).name} was taken by ${g.who}`); emit('followers'); emit('quest'); autosave(); return { id, ...missingWhere(id) };
+}
+export const kidnapLeft = id => { const k = missingInfo(id); return k ? Math.max(0, k.n - k.kills) : 0; };
+export function kidnapKill(id) {
+  const k = missingInfo(id); if (!k) return { freed: false }; k.kills++;
+  if (kidnapLeft(id) > 0) { emit('quest'); autosave(); return { freed: false, left: kidnapLeft(id) }; }
+  return kidnapFree(id);
+}
+export function kidnapFree(id) {
+  const k = missingInfo(id); if (!k) return { freed: false }; delete S.followers.missing[id]; let wait = '';
+  if (partyIds().length < followerCap()) { S.followers.party.push(id); delete S.followers.waiting[id]; rel(id); }
+  else { const d = destinations()[0]; S.followers.waiting[id] = d.id; wait = d.name; }
+  const m = S.markbook?.met?.[id]; if (m) m.affection = Math.min(100, (m.affection || 0) + 5);
+  if (S.compass?.guide?.id === 'rescue:kidnap_' + id) S.compass.guide = null; S.gold += 40; give('trade_goods', 1);
+  logEvent(`Freed ${npcInfo(id).name} from ${k.who}`); emit('followers'); emit('quest'); emit('gold'); emit('inv'); autosave(); return { freed: true, wait, name: npcInfo(id).name };
 }
 export function campRested() {   // waking in the stone lodge
   const b = CP().restedBuff; if (S.camp?.cabin !== 'stone' || !b) return null; setSpringBuff(b.kind, b.pct, b.minutes, b.label, null); return b;

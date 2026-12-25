@@ -837,6 +837,27 @@ export class WorldScene extends Phaser.Scene {
       this.trySpawn({ enemy, rect: [sx - 3, sy - 3, sx + 3, sy + 3], max: 99, rescue: r.id });
     }
   }
+  // v0.44.3 raiders: the hideout of a kidnapped follower. Garrison and camp show up when you are near; beat them and the captive is free.
+  spawnKidnapGuards() {
+    const S = G.S; for (const id of G.missingIds()) {
+      const k = G.missingInfo(id), dist = Math.hypot(S.pos.x / T - k.x, S.pos.y / T - k.y); if (dist > 30) continue;
+      const alive = this.slimes.filter(m => m.sp?.kidnap === id && !m.leaving).length, left = G.kidnapLeft(id);
+      for (let i = 0; i < left - alive; i++) this.trySpawn({ enemy: k.enemy, rect: [k.x - 4, k.y + 1, k.x + 4, k.y + 4], max: 99, kidnap: id, power: 1 });
+    }
+  }
+  refreshHideouts() {
+    const S = G.S, H = this.hideouts ||= {}, want = {};
+    for (const id of G.missingIds()) { const k = G.missingInfo(id); if (Math.hypot(S.pos.x / T - k.x, S.pos.y / T - k.y) < 45) want[id] = k; }
+    for (const id of Object.keys(H)) if (!want[id]) { H[id].forEach(o => o.destroy()); delete H[id]; }
+    for (const [id, k] of Object.entries(want)) {
+      if (H[id]) continue; const x = k.x * T + 16, y = k.y * T + 26, list = [];
+      list.push(this.add.image(x - 44, y - 6, 'tent_0').setOrigin(0.5, 0.9).setDepth(y - 6), this.add.image(x + 46, y + 2, this.textures.exists('tent_1') ? 'tent_1' : 'tent_0').setOrigin(0.5, 0.9).setDepth(y + 2));
+      const fire = this.add.image(x, y, 'campfire').setOrigin(0.5, 0.9).setDepth(y); this.tweens.add({ targets: fire, scaleY: { from: 0.97, to: 1.06 }, duration: 220, yoyo: true, repeat: -1 }); list.push(fire);
+      const nm = G.npcInfo(id)?.name || id, tag = this.add.text(x, y - 56, `${nm} (captive)`, { fontFamily: 'Inter, sans-serif', fontSize: '12px', color: '#ffe08a', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(y + 80); list.push(tag);
+      const ring = this.add.circle(x + 18, y - 10, 10, 0xffe08a, 0.0).setStrokeStyle(2, 0xffe08a, 0.9).setDepth(y + 1); this.tweens.add({ targets: ring, scale: { from: 0.8, to: 1.35 }, alpha: { from: 1, to: 0.3 }, duration: 800, repeat: -1 }); list.push(ring);
+      H[id] = list;
+    }
+  }
   spawnBaseGuards() {                                                     // v0.20.3: every enemy base keeps its garrison posted outside, whether or not a job is open
     const S = G.S;
     for (const b of G.BS().bases) {
@@ -891,7 +912,7 @@ export class WorldScene extends Phaser.Scene {
       if (sp.near && !cave) { const a = Math.random() * 6.28, r = 220 + Math.random() * (sp.near - 220); x = S.pos.x + Math.cos(a) * r; y = S.pos.y + Math.sin(a) * r; if (x < x0 * T || x > (x1 + 1) * T || y < y0 * T || y > (y1 + 1) * T) continue; }   // jungle mobs appear near you, not across the map
       const far = Phaser.Math.Distance.Between(x, y, S.pos.x, S.pos.y);
       if ((cfg.jungle || cfg.desert) && far > 1100) continue;
-      if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.summon ? 30 : sp.enemy === 'slime' ? 220 : 120) && (sp.base || sp.rescue || sp.summon || !G.townOfTile(Math.floor(x / T), Math.floor(y / T)))) {   // v0.20.3: camps and bases sit inside named lands (the Orchard Road, Lyceria, the flanks), so their guards are exempt from the no-mobs-in-towns rule; this is why the old hostage camps never filled
+      if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.summon ? 30 : sp.enemy === 'slime' ? 220 : 120) && (sp.base || sp.rescue || sp.kidnap || sp.summon || !G.townOfTile(Math.floor(x / T), Math.floor(y / T)))) {   // v0.20.3: camps and bases sit inside named lands (the Orchard Road, Lyceria, the flanks), so their guards are exempt from the no-mobs-in-towns rule; this is why the old hostage camps never filled
         const spawned=this.makeLandMob(sp,cfg,x,y),s=spawned.s,key=cfg.sprite||(sp.enemy==='troll'?'troll':'slime');
         this.applyAdapt(spawned, sp);
         spawned.legend=chooseLegend(spawned,G.intelligenceOn(),this.slimes);
@@ -915,7 +936,7 @@ export class WorldScene extends Phaser.Scene {
     updateNavalEffects(this,intel,navalMode,time);
     const packPeers = intel ? packSnapshot(this.slimes,S.pos.x,S.pos.y,time,G.nowMin()) : null;
     this.spawnAcc += delta;
-    if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); this.spawnBaseGuards(); }
+    if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); this.spawnKidnapGuards(); this.refreshHideouts(); this.spawnBaseGuards(); }
     for (let i = this.slimes.length - 1; i >= 0; i--) {
       const sl = this.slimes[i];if(!sl)continue;const cfg = sl.cfg, sp = sl.sp;
       if(sl.sovereignOwner&&(sl.sovereignOwner.hp<=0||this.dun?.boss!==sl.sovereignOwner||time>=sl.sovereignExpires)){sl.hp=0;this.removeMob(sl);continue;}
@@ -1570,6 +1591,7 @@ export class WorldScene extends Phaser.Scene {
       if(sl.sovereignOwner)return; // transient adds grant no kills, XP, loot or binding
       if (sl.covenant && this.time.now < sl.covenant) { const cv = G.covenantBind(sl.kind, sl.cfg); if (cv.ok) { toast(G.OR().covenant.bound.replace('{name}', cv.name), 'gold big'); } }   // v0.20.2: the Black Covenant
       G.noteMob(sl.kind, 'kills'); if(sl.legend&&G.intelligenceOn())G.noteMob(legendKey(sl.legend),'kills'); G.countWeaponKill(sl.by); if (sl.cfg?.yield) toast(sl.cfg.yield, 'gold big');   // v0.25.4.1: Zevi yields, nobody dies
+      if (sl.sp?.kidnap) { const r = G.kidnapKill(sl.sp.kidnap), T2 = G.KD().text; if (r.freed) { toast((r.wait ? T2.freedWait.replace('{where}', r.wait) : T2.freed).replace(/\{name\}/g, r.name), 'gold big'); this.refreshHideouts(); refreshHud(); } else if (r.left) toast(T2.left.replace('{n}', r.left).replace('{camp}', G.missingInfo(sl.sp.kidnap)?.name.toLowerCase() || 'hideout'), ''); }   // v0.44.3
       if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
       { const bid = sl.sp?.base || G.rescueDef(sl.sp?.rescue || '')?.base;   // v0.20.3: base guards and hostage captors are the same men
         if (bid) { if (sl.sp?.base) for (const r of G.baseLinked(bid)) if (G.rescueState(r.id)?.state === 'active') { G.rescueKill(r.id); if (!G.captorsLeft(r.id)) toast('The captors are down. Go and free the hostage.', 'gold big'); } G.baseKill(bid); } }
