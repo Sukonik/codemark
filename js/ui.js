@@ -1218,7 +1218,7 @@ export function openMenu(active) {
     { id: 'houses', label: 'Houses', render: renderHouses },
     { id: 'bestiary', label: 'Bestiary', render: renderBestiary },
     { id: 'adapt', label: 'Adaptations', render: renderAdaptations },
-    { id: 'log', label: 'Log', render: renderLog },
+    { id: 'log', label: 'Log', render: renderLog, bind: body => { body.onclick = e => { const b = e.target.closest('[data-logmore]'); if (!b) return; logShown = b.dataset.logmore === 'all' ? 1e9 : logShown + 80; renderSheet(); }; } },
     { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
     { id: 'wardrobe', label: 'Wardrobe', render: renderWardrobe, bind: bindWardrobe, on: true },   // v0.42.1
     { id: 'horse', label: 'Horse', render: renderHorse, bind: bindHorse, on: !!G.horse() },
@@ -2027,31 +2027,35 @@ function hint(w) {
   }
   return '';
 }
+let logShown = 80;   // v0.44.8: a long history draws in pages, newest first, so the Log tab stays quick at 400 entries and more
 function renderLog() {
   const log = G.S.log;
   if (!log.length) return '<p class="empty">Nothing yet.</p>';
-  const groups = new Map();
-  for (const e of [...log].reverse()) {
+  const groups = new Map(), shown = Math.min(log.length, logShown);
+  for (const e of [...log].reverse().slice(0, shown)) {
     const d = new Date(e.at), key = d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(`<li class="row logrow"><span class="grow">${esc(e.text)}</span><small>Day ${e.day} · ${d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</small></li>`);
   }
-  return `<p>Your play history, newest first, grouped by the real date. It travels with your save.</p>` +
-    [...groups].map(([k, rows]) => `<h3 class="section">${k}</h3><ul class="list">${rows.join('')}</ul>`).join('');
+  const more = log.length - shown;
+  return `<p>Your play history, newest first, grouped by the real date. It travels with your save. Showing ${G.nfmt(shown)} of ${G.nfmt(log.length)}.</p>` +
+    [...groups].map(([k, rows]) => `<h3 class="section">${k}</h3><ul class="list">${rows.join('')}</ul>`).join('') +
+    (more > 0 ? `<div class="btns" style="margin-top:10px"><button class="ghost" data-logmore="80">Show 80 older (${G.nfmt(more)} left)</button><button class="ghost" data-logmore="all">Show all</button></div>` : '');
 }
-
 function renderSave() {
-  const S = G.S;
+  const S = G.S, h = G.saveHealth(), n = S.log.length, chip = (icon, text) => `<span class="sv-chip"><span aria-hidden="true">${icon}</span>${text}</span>`;
   return `<div class="packet">
-    <div class="r-card savecard"><b>House ${esc(S.house)}</b><small>${esc(S.hero)} · ${esc(G.saveStamp())} · ${S.gold} gold · ${S.log.length} log entries</small>
+    <div class="r-card savecard"><div class="sv-head"><span class="sv-crest" aria-hidden="true">${esc((S.house || '?')[0])}</span><span class="grow"><b>House ${esc(S.house)}</b><small>${esc(S.hero)}</small></span></div>
+      <div class="sv-chips">${chip('📅', esc(G.saveStamp()))}${chip('🪙', G.nfmt(S.gold) + ' gold')}${chip('📜', G.nfmt(n) + (n === 1 ? ' log entry' : ' log entries'))}${chip('💾', h.kb + ' KB')}</div>
       <div class="btns"><button class="primary" id="pNow">Save now</button><button class="ghost" id="pDownload">Download file</button><button class="ghost" id="pSend">Send to my other device</button></div>
-      <p class="note" id="pMsg" role="status">${esc(G.savedAgo())}. The game also saves on its own every 20 seconds.</p></div>
+      <p class="note sv-status${h.failed ? ' bad' : ''}" id="pMsg" role="status">${esc(G.savedAgo())}. The game also saves on its own every 20 seconds.</p>
+      ${h.text ? `<p class="note sv-tip${h.failed || h.big ? ' bad' : ''}">${esc(h.text)}</p>` : ''}</div>
     <h3 class="section">Load</h3>
     <div class="btns"><button class="primary" id="pFile">Load file</button><button class="ghost" id="pLoad">Load pasted save</button></div>
     <textarea id="pText" placeholder="Paste a link, a code, or the text of a save file here." spellcheck="false"></textarea>
     <details class="find"><summary>More ways to move your save</summary>
       <div class="btns"><button class="ghost" id="pLink">Copy link</button><button class="ghost" id="pCode">Copy code</button><button class="ghost" id="pTitle">Title screen</button></div>
-      <p class="note">Your game autosaves in this browser. To move it to another device, send yourself a link by text or email, open it there, and tap Load. The link holds your whole save plus your latest log lines. The file keeps the full log.</p></details>
+      <p class="note">Your game autosaves in this browser. To move it to another device, send yourself a link by text or email, open it there, and tap Load. The link holds your whole save plus your latest 10 log lines. The file keeps the full log.</p></details>
   </div>`;
 }
 function bindSave() {
@@ -2061,7 +2065,10 @@ function bindSave() {
     try { await navigator.clipboard.writeText(text); msg(ok); }
     catch { $('pText').value = text; $('pText').select(); msg('Copy blocked here. The text is in the box below, select it and copy.'); }
   };
-  $('pNow').onclick = () => { const ok = G.autosave(); msg(ok ? 'Saved just now. Your game is safe in this browser.' : 'This browser blocked saving. Use Download file.'); if (ok) { toast('Game saved', 'good'); $('sheetSaved').textContent = G.savedAgo(); } };
+  $('pNow').onclick = () => {
+    const b = $('pNow'), ok = G.autosave(); msg(ok ? 'Saved just now. Your game is safe in this browser.' : 'This browser blocked saving. Use Download file.'); $('pMsg').classList.toggle('bad', !ok);
+    if (ok) { toast('Game saved', 'good'); $('sheetSaved').textContent = G.savedAgo(); b.textContent = '✓ Saved'; b.disabled = true; setTimeout(() => { if (b.isConnected) { b.textContent = 'Save now'; b.disabled = false; } }, 1400); }
+  };
   $('pSend').onclick = async () => {
     const url = await link();
     if (navigator.share) {

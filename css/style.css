@@ -208,7 +208,9 @@ legend{font-size:14px;color:var(--mute);margin-bottom:6px;font-weight:500}
 .huntbtn.idle{opacity:.55}
 .chopbtn{left:calc(26px + 70px + var(--sal))}   /* v0.44.7: the Chop button sits right beside the Hunt button */
 body.lefty .chopbtn{left:auto;right:calc(26px + 70px + var(--sar))}
-.huntbtn::before{content:attr(data-key);position:absolute;top:-5px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:6px;background:#10140fe6;border:1px solid #ffffff66;color:#fff;font:700 10.5px/15px Inter,system-ui,sans-serif;text-align:center;display:none}
+.huntbtn{overflow:visible!important}   /* the key cap sits on the rim, so the circle must not clip it */
+.huntbtn::after{display:none!important}
+.huntbtn::before{content:attr(data-key);position:absolute;z-index:3;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#10140fe6;border:1px solid #ffffff66;color:#fff;font:700 10.5px/16px Inter,system-ui,sans-serif;text-align:center;display:none;pointer-events:none}
 @media(hover:hover) and (pointer:fine){.huntbtn[data-key]::before{display:block}}
 .huntbtn:focus-visible{outline:3px solid var(--gold,#e8c15a);outline-offset:3px}
 .huntbtn.go{animation:castpulse .35s ease-out}
@@ -612,3 +614,14 @@ body[data-royal="papercraft"] .mbface.big{border-radius:8px}
 .fit-card.sel{border-color:var(--gold,#e8c15a);background:rgba(232,193,90,.1);box-shadow:0 0 0 2px rgba(232,193,90,.28)}
 .fit-card canvas{width:72px;height:72px;image-rendering:pixelated}.fit-card b{font-size:12.5px}.fit-card small{opacity:.8}
 .fit-card .btns{justify-content:center}
+
+/* v0.44.8 save polish */
+.savecard{padding:14px}
+.sv-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}.sv-head b{display:block;font-size:17px}.sv-head small{opacity:.8}
+.sv-crest{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:800 20px/1 Cinzel,serif;color:#1a1d18;background:linear-gradient(135deg,#f0d27a,#c9972e);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.sv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.sv-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line,#ffffff22);font-size:12.5px;white-space:nowrap}
+.sv-status{display:flex;gap:6px;align-items:center}.sv-status.bad,.sv-tip.bad{color:#ffb4a8}
+.sv-tip{margin-top:2px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);font-size:12.5px}.sv-tip.bad{background:rgba(180,60,40,.18);border:1px solid #c0503a88}
+#pNow:disabled{opacity:1;background:#2f8f5f;color:#fff}
+@media(max-width:480px){.sv-chip{font-size:12px;padding:4px 8px}.savecard .btns button{flex:1 1 100%}}

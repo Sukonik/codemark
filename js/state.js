@@ -2986,9 +2986,17 @@ export async function parseImport(text) {
   return fromPacket(t);
 }
 let savedAt = 0;
+let saveFailed = false;
 export function autosave() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(toPacket())); savedAt = Date.now(); return true; } catch { return false; }
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(toPacket())); savedAt = Date.now(); saveFailed = false; return true; } catch { saveFailed = true; return false; }
 }
+// v0.44.8: what the Save tab shows. Size is the saved text in KB; a very large save asks for a file backup, and a blocked browser says so.
+export function saveHealth() {
+  let bytes = 0; try { bytes = JSON.stringify(toPacket()).length; } catch { /* ignore */ }
+  const kb = Math.max(1, Math.round(bytes / 1024)), big = kb >= 1500, entries = S.log.length;
+  return { kb, big, entries, failed: saveFailed, text: saveFailed ? 'This browser blocked saving. Use Download file so you do not lose progress.' : big ? 'Your save is getting large. Download a file now and then as a backup.' : entries > 400 ? 'Long history, no problem. Your save is fine; Download file keeps the full log.' : '' };
+}
+export const nfmt = n => Number(n || 0).toLocaleString('en-US');
 // "Saved just now", "Saved 2 min ago": shown in the menu header so you never wonder.
 export function savedAgo() {
   if (!savedAt) return 'Autosave is on';
