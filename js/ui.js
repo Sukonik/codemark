@@ -185,6 +185,7 @@ export function startHud() {
   $('btnAction').onclick = () => UI.onAction && UI.onAction();
   { const c = $('btnCombat'); if (c) { const on = e => { e.preventDefault(); UI.combatHeld = true; UI.onCombat && UI.onCombat(); }, off = () => { UI.combatHeld = false; }; c.addEventListener('pointerdown', on); for (const t of ['pointerup', 'pointercancel', 'pointerleave']) c.addEventListener(t, off); } }   // v0.26.4.1: tap swings, hold keeps swinging
   $('btnCast').onclick = () => UI.onCast && UI.onCast();
+  $('btnRod').onclick = () => UI.handlers.onRod && UI.handlers.onRod();   // v0.43.3: fish from the water, with the fishing rod
   $('btnWeapon').onclick = () => openWheel();
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
   $('btnRide').onclick = () => (UI.onHorse || UI.onRide)();
@@ -506,6 +507,7 @@ export function showBoatButton(on, sailing) {
   boatBtn = { on, sailing }; const b = $('btnBoat'); if (!b) return;
   b.hidden = !on; b.setAttribute('aria-label', sailing ? 'Land the boat' : 'Boat'); b.classList.toggle('sailing', !!sailing);
 }
+export function showRodButton(on) { const b = $('btnRod'); if (b && b.hidden === on) b.hidden = !on; }   // v0.43.3: the Fish button, only with a rod, at the water's edge or while swimming
 // Phone quick menu: the Menu button drops a short list of the places you use most (the full menu is the last row).
 const quickItems = () => {
   const jd = G.hasJumpDrive();
@@ -703,6 +705,12 @@ function renderPack(id) {
 // ---------- v0.42.1 Wardrobe: one tab for your outfits and your followers' outfits ----------
 let wdPerson = 'you', wdSet = null, wdPick = null;
 const WD_SWATCH = c => `<button class="ghost wdsw" data-w="color" data-v="${c}" style="background:${c};width:26px;height:26px;border-radius:50%;padding:0;border:2px solid #fff6" aria-label="${c}"></button>`;
+// v0.43.3: where a style you do not own yet comes from (the label wraps inside its card now)
+function wdWhere(st) {
+  if (st.exclusiveTo) { const who = [].concat(st.exclusiveTo).find(x => x !== 'you'); const nm = who && G.npcInfo(who)?.name; return st.id === 'swim_kou_blue' ? 'A gift from Kou when he joins you' : `Belongs to ${esc(nm || 'one follower')}`; }
+  if (st.spa) return `${st.price} gold · sold at the bathhouse counters`;
+  return `${st.price} gold · ${st.only ? 'sold only in ' + esc(G.D.world.places.find(q => q.id === st.only)?.name || 'one town') : 'sold in clothing stores and swim shops'}`;
+}
 function renderWardrobe() {
   const people = G.wardrobePeople(); if (!people.includes(wdPerson)) wdPerson = 'you';
   const worn = G.wornSet(wdPerson), set = wdSet || worn, sets = G.WD().sets, setDef = sets.find(s => s.id === set) || sets[0];
@@ -719,7 +727,7 @@ function renderWardrobe() {
     const styles = G.wardrobeStyles(set).filter(st => G.styleFits(st, wdPerson)), cur = G.S.wardrobe.sets?.[wdPerson]?.[set], sel = wdPick && styles.some(s => s.id === wdPick) ? wdPick : (cur?.style || styles.find(G.styleOwned)?.id || styles[0]?.id);
     wdPick = sel;
     h += `<ul class="list wdgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:0;list-style:none">` + styles.map(st => { const own = G.styleOwned(st);
-      return `<li class="r-card" style="padding:8px;text-align:center;${st.id === sel ? 'outline:2px solid var(--gold,#e8c15a)' : ''}"><canvas data-prev="${st.id}" width="96" height="96" style="width:96px;height:96px"></canvas><div><b>${esc(st.name)}</b></div><small>${esc(st.blurb)}</small><div class="btns" style="justify-content:center;margin-top:6px">${own ? `<button class="${st.id === sel ? 'primary' : 'ghost'}" data-w="style" data-v="${st.id}">${G.outfitChoice(wdPerson)?.style.id === st.id && worn === set ? 'Wearing' : 'Wear'}</button>` : `<span class="tag-planned">${st.price} gold · ${st.only ? 'sold only in ' + esc(G.D.world.places.find(q => q.id === st.only)?.name || 'one town') : 'sold in clothing stores and swim shops'}</span>`}</div></li>`; }).join('') + '</ul>';
+      return `<li class="r-card" style="padding:8px;text-align:center;${st.id === sel ? 'outline:2px solid var(--gold,#e8c15a)' : ''}"><canvas data-prev="${st.id}" width="96" height="96" style="width:96px;height:96px"></canvas><div><b>${esc(st.name)}</b></div><small>${esc(st.blurb)}</small><div class="btns" style="justify-content:center;margin-top:6px">${own ? `<button class="${st.id === sel ? 'primary' : 'ghost'}" data-w="style" data-v="${st.id}">${G.outfitChoice(wdPerson)?.style.id === st.id && worn === set ? 'Wearing' : 'Wear'}</button>` : `<span class="tag-planned wd-tag">${wdWhere(st)}</span>`}</div></li>`; }).join('') + '</ul>';
     if (styles.length) h += `<div class="fquest"><b>Color</b><div class="btns">${G.WD().colors.map(WD_SWATCH).join('')}<label class="ghost" style="padding:6px 10px">Custom <input type="color" data-w="ccustom" value="${cur?.color || G.WD().colors[0]}"></label></div></div>`;
     if (styles.some(G.styleOwned)) h += `<div class="btns" style="margin-top:8px"><button class="ghost" data-w="all">Dress me and my party like this</button></div>`;
   }
@@ -1916,7 +1924,7 @@ function renderStatus() {
   const order = S.order?.joined ? `<div class="statuscard"><h3 class="section">The BlackBeast Order</h3><ul class="list"><li class="row"><span class="grow"><b>Black Magic status</b><small>${esc(G.orderTitle())}</small></span><span class="num">${G.orderStatus()}</span></li></ul></div>` : '';
   const sl = G.springList(), sb = G.springBuffLeft(), kingdoms = [...new Set(sl.map(s => s.kingdom))];
   const springs = sl.length ? `<div class="statuscard"><h3 class="section">Spring Log</h3><small>${G.springsFound()} of ${sl.length} found · ${G.springsDipped()} swum · ${G.springsDrank()} drunk from${sb ? ` · ${esc(sb.name)}: ${sb.minutes} min left` : ''}</small>
-      <ul class="list">${kingdoms.map(k => { const here = sl.filter(s => s.kingdom === k); return `<li class="row"><span class="grow"><b>${esc(k)}</b><small>${here.map(s => S.springs.found[s.id] ? `${esc(s.name)} (${esc(s.shape)}${S.springs.dips[s.id] ? ', swum' : ''}${S.springs.drank[s.id] ? ', drunk' : ''})` : '???').join(' · ')}</small></span><span class="num">${here.filter(s => S.springs.found[s.id]).length} of ${here.length}</span></li>`; }).join('')}</ul></div>` : '';
+      <ul class="list">${kingdoms.map(k => { const here = sl.filter(s => s.kingdom === k); return `<li class="row"><span class="grow"><b>${esc(k)}</b><small>${here.map(s => S.springs.found[s.id] ? `${esc(s.name)} (${esc(s.shape)}${s.hot ? ', hot' : s.mineral ? ', mineral' : ''}${s.hidden ? ', hidden' : ''}${S.springs.dips[s.id] ? ', swum' : ''}${S.springs.drank[s.id] ? ', drunk' : ''})` : '???').join(' · ')}</small></span><span class="num">${here.filter(s => S.springs.found[s.id]).length} of ${here.length}</span></li>`; }).join('')}</ul></div>` : '';
   const title = [G.dukeTitle(), ...G.landTitles()].filter(Boolean).join(', '), cp = S.flags?.cossackPeace;
   return `<p>Where you stand in each land, and what its gate guard is waiting for.${title ? ` You are ${esc(title)}.` : ''}</p>${cards}${springs}${order}
     <div class="statuscard"><h3 class="section">Everywhere</h3><ul class="list"><li class="row"><span class="grow"><b>People freed or rescued</b></span><span class="num">${G.rescuesDone()}</span></li><li class="row"><span class="grow"><b>Enemy bases cleared</b><small>All clears, counting repeats</small></span><span class="num">${G.basesCleared()}</span></li>${cp ? '<li class="row"><span class="grow"><b>Peace with the cossacks</b><small>The riders stand down at the camps.</small></span><span class="num">Yes</span></li>' : ''}</ul></div>`;

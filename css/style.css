@@ -173,6 +173,7 @@ legend{font-size:14px;color:var(--mute);margin-bottom:6px;font-weight:500}
 /* Emberwell Update: terminal, planned skills, text inputs */
 .textin{flex:1;min-width:0;background:#0e1411;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;color:var(--ink);min-height:44px}
 .tag-planned{flex:none;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.wd-tag{white-space:normal;max-width:100%;text-align:center;border-radius:12px;line-height:1.3;font-size:11px;padding:3px 10px;flex:1 1 auto}
 .row.planned{opacity:.75}
 /* Terminal: Mac window, black surface, neon green text */
 .term-win{border-radius:12px;overflow:hidden;border:1px solid #2a2a2a;background:#000;box-shadow:0 8px 24px rgba(0,0,0,.5);margin-bottom:8px;display:flex;flex-direction:column;flex:1;min-height:0}
@@ -200,6 +201,8 @@ legend{font-size:14px;color:var(--mute);margin-bottom:6px;font-weight:500}
 @media(max-height:560px){.sheet-card.term-on>header{padding:6px 10px 2px 16px}.sheet-card.term-on h2{font-size:18px}.sheet-card.term-on .tabs{padding-bottom:4px}}
 .castbtn{position:absolute;right:calc(34px + var(--sar));bottom:calc(150px + var(--sab));width:56px;height:56px;border-radius:50%;display:grid;place-items:center;align-content:center;background:rgba(20,24,22,.55);border:2px solid #ffffffaa;color:#ffb36a;padding:0;line-height:1}
 .castbtn[hidden]{display:none!important}
+.rodbtn{right:calc(34px + 68px + var(--sar))}   /* v0.43.3: the Fish button sits just left of the Magic button, in the same white-ring style */
+.rodbtn[hidden]{display:none!important}
 .castbtn span{font-size:11px;font-weight:700;color:#fff;margin-top:-2px}
 
 /* Controls tab */
@@ -453,6 +456,7 @@ body.lefty .combatbtn{right:auto;left:calc(var(--ax) + var(--as)*.95 + var(--sal
 body.lefty .locatebtn{right:auto;left:calc(196px + var(--sal))}
 body.lefty .weaponbtn{right:auto;left:calc(128px + var(--sal))}
 body.lefty .castbtn{right:auto;left:calc(34px + var(--sal))}
+body.lefty .rodbtn{right:auto;left:calc(34px + 68px + var(--sal))}
 body.lefty .spellbar{right:calc(12px + var(--sar));left:auto}
 .quest-track{position:absolute;padding-right:26px}
 .qt-x{position:absolute;top:2px;right:3px;width:22px;height:22px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:#9aa39c;font-size:18px;line-height:20px;cursor:pointer}

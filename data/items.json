@@ -3694,8 +3694,8 @@
   },
   {
    "id": "spring_water",
-   "name": "Spring water",
-   "value": 5,
+   "name": "Bottled spring water",
+   "value": 8,
    "color": "#9ad4f0",
    "use": {
     "heal": 6,
@@ -3703,7 +3703,8 @@
    },
    "icon": "mug",
    "cat": "drink",
-   "blurb": "A cold bottle of clean spring water. DRAFT."
+   "heatWard": true,
+   "blurb": "A cold bottle of clean spring water. Keep one in your bag in the Barren Reach and the desert heat cannot hurt you. Drinking it uses it up. DRAFT."
   },
   {
    "id": "wd_swim_sara_red",
@@ -3776,6 +3777,29 @@
    "icon": "gem",
    "cat": "cosmetic",
    "blurb": "White trunks and a towel over the shoulder. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "spring_canteen",
+   "name": "Spring canteen",
+   "value": 220,
+   "color": "#5aa8d0",
+   "icon": "mug",
+   "cat": "gear",
+   "heatWard": true,
+   "blurb": "A brass-banded canteen that never runs dry. Keep it in your bag in the Barren Reach and the desert heat cannot hurt you, and you can carry 40 more water. It is never used up. DRAFT."
+  },
+  {
+   "id": "spring_tea",
+   "name": "Spring tea",
+   "value": 14,
+   "color": "#bfe0a0",
+   "use": {
+    "heal": 14,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink",
+   "blurb": "Tea brewed with spring water. Clearer and sweeter than any other. DRAFT."
   }
  ],
  "fishing": {

@@ -29390,6 +29390,54 @@
      "trim": "#3ac8c8"
     }
    }
+  },
+  "maren_brook": {
+   "version": 6,
+   "category": "npc",
+   "variant": "exp1_springs_maren_brook",
+   "name": "Maren Brook",
+   "seed": 29001,
+   "species": "human",
+   "gender": "female",
+   "body": "athletic",
+   "hairstyle": "ponytail",
+   "headwear": "hat",
+   "face": "mature",
+   "expression": "smile",
+   "outfit": "leather",
+   "prop": "staff",
+   "asymmetry": "none",
+   "pose": "graceful",
+   "flow": "ribbon",
+   "primary": "#4a7a5a",
+   "accent": "#d8c070",
+   "shade": "#2a3a2e",
+   "skin": "#e8c8a8",
+   "hair": "#8a5a2a",
+   "iris": "#3a6a4a",
+   "border": true,
+   "preset": {
+    "preset_name": "game_gilda_deepstone",
+    "canvas_size": "48x48",
+    "perspective": "Top-Down 3/4",
+    "head_to_body_ratio": "1:4",
+    "outline_style": "Selective Colored (Sel-Out)",
+    "palette_max_colors": 20,
+    "shading_technique": "Soft Hue-Shifted",
+    "primary_silhouette_hook": "braid hair, circlet, apron with ribbon",
+    "animation_frames": {
+     "idle": 4,
+     "walk": 6,
+     "action": 5
+    },
+    "release_scope": "expansion",
+    "evolves_from": null,
+    "has_inferred_details": true
+   },
+   "age": 36,
+   "age_group": "Working adult",
+   "age_inferred": true,
+   "kingdom": "The Frontier"
   }
  },
  "mobs": {

@@ -1530,6 +1530,24 @@
    },
    "unique": true,
    "blurb": "A gold ring left over from Cleo Petra's flourish. Better drop luck."
+  },
+  {
+   "id": "springkeeper_pendant",
+   "name": "Springkeeper's Pendant",
+   "slot": "jewelry",
+   "tier": "super",
+   "color": "#5aa8d0",
+   "stat": {
+    "waterResist": 25,
+    "maxHp": 10
+   },
+   "buff": {
+    "kind": "resist",
+    "base": 8,
+    "step": 2
+   },
+   "unique": true,
+   "blurb": "A blue glass drop on a green cord, given to keepers of springs. Take less damage and swim steady."
   }
  ],
  "slots": [

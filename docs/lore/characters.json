@@ -12315,6 +12315,21 @@
     "setting": "The 42",
     "proposed": true
    }
+  ],
+  "Springkeepers (proposed)": [
+   {
+    "name": "Maren Brook",
+    "where": "Millrace Seep, Emberwell",
+    "who": "Springkeeper of the Frontier, age about 36.",
+    "unique": "Teaches the Springkeepers' lore and gives the keeper's canteen and pendant.",
+    "design": {
+     "appearance": "A brown ponytail under a keeper's hat, green leather and a staff.",
+     "signature": "Reed rake",
+     "hook": "The springs."
+    },
+    "setting": "The Frontier",
+    "proposed": true
+   }
   ]
  },
  "combat_guilds": [

@@ -1,6 +1,11 @@
 {
  "note": "v0.43.1 Natural Springs (DRAFT). Each spring is a small pond of water tiles with a drinking stone. effect.buff kinds reuse the song buff kinds (regen, xp, damage, sailSpeed, swimSpeed). dipXp is swimming XP for the first swim in each spring.",
  "dipXp": 8,
+ "festival": {
+  "every": 10,
+  "mult": 1.5,
+  "name": "Lantern Soak"
+ },
  "soak": {
   "pct": 60,
   "minutes": 60,
@@ -6382,6 +6387,1591 @@
    374,
    244,
    ","
+  ],
+  [
+   8,
+   0,
+   "d"
+  ],
+  [
+   0,
+   2,
+   "T"
+  ],
+  [
+   1,
+   -3,
+   "d"
+  ],
+  [
+   2,
+   -4,
+   "a"
+  ],
+  [
+   1,
+   3,
+   "d"
+  ],
+  [
+   7,
+   -2,
+   "e"
+  ],
+  [
+   6,
+   -4,
+   "c"
+  ],
+  [
+   4,
+   -4,
+   "d"
+  ],
+  [
+   0,
+   -1,
+   "T"
+  ],
+  [
+   0,
+   -2,
+   "d"
+  ],
+  [
+   0,
+   1,
+   "d"
+  ],
+  [
+   1,
+   2,
+   "d"
+  ],
+  [
+   7,
+   -3,
+   "a"
+  ],
+  [
+   3,
+   -4,
+   "e"
+  ],
+  [
+   5,
+   -4,
+   "e"
+  ],
+  [
+   8,
+   -2,
+   "a"
+  ],
+  [
+   8,
+   -1,
+   "d"
+  ],
+  [
+   0,
+   0,
+   "T"
+  ],
+  [
+   2,
+   -3,
+   "e"
+  ],
+  [
+   8,
+   1,
+   "d"
+  ],
+  [
+   1,
+   -2,
+   "c"
+  ],
+  [
+   6,
+   -3,
+   "a"
+  ],
+  [
+   4,
+   0,
+   "e"
+  ],
+  [
+   3,
+   -2,
+   "d"
+  ],
+  [
+   3,
+   -1,
+   "a"
+  ],
+  [
+   4,
+   -3,
+   "d"
+  ],
+  [
+   4,
+   3,
+   "."
+  ],
+  [
+   3,
+   1,
+   "T"
+  ],
+  [
+   5,
+   -2,
+   "d"
+  ],
+  [
+   5,
+   -1,
+   "e"
+  ],
+  [
+   5,
+   1,
+   "a"
+  ],
+  [
+   2,
+   2,
+   "."
+  ],
+  [
+   1,
+   0,
+   "a"
+  ],
+  [
+   7,
+   -1,
+   "T"
+  ],
+  [
+   6,
+   2,
+   "."
+  ],
+  [
+   7,
+   1,
+   "e"
+  ],
+  [
+   3,
+   -3,
+   "e"
+  ],
+  [
+   4,
+   2,
+   "."
+  ],
+  [
+   3,
+   0,
+   "c"
+  ],
+  [
+   5,
+   -3,
+   "d"
+  ],
+  [
+   3,
+   3,
+   "."
+  ],
+  [
+   5,
+   0,
+   "d"
+  ],
+  [
+   5,
+   3,
+   "."
+  ],
+  [
+   2,
+   -1,
+   "e"
+  ],
+  [
+   2,
+   -2,
+   "d"
+  ],
+  [
+   2,
+   1,
+   "e"
+  ],
+  [
+   6,
+   1,
+   "d"
+  ],
+  [
+   7,
+   0,
+   "c"
+  ],
+  [
+   6,
+   -2,
+   "a"
+  ],
+  [
+   6,
+   -1,
+   "a"
+  ],
+  [
+   4,
+   -2,
+   "T"
+  ],
+  [
+   4,
+   -1,
+   "e"
+  ],
+  [
+   3,
+   2,
+   "."
+  ],
+  [
+   4,
+   1,
+   "d"
+  ],
+  [
+   5,
+   2,
+   "."
+  ],
+  [
+   1,
+   1,
+   "e"
+  ],
+  [
+   2,
+   0,
+   "d"
+  ],
+  [
+   1,
+   -1,
+   "d"
+  ],
+  [
+   6,
+   0,
+   "e"
+  ],
+  [
+   126,
+   410,
+   "."
+  ],
+  [
+   125,
+   412,
+   "."
+  ],
+  [
+   127,
+   409,
+   "."
+  ],
+  [
+   124,
+   410,
+   "."
+  ],
+  [
+   126,
+   413,
+   "."
+  ],
+  [
+   127,
+   412,
+   "."
+  ],
+  [
+   121,
+   408,
+   "."
+  ],
+  [
+   118,
+   412,
+   "."
+  ],
+  [
+   121,
+   411,
+   "."
+  ],
+  [
+   123,
+   408,
+   "."
+  ],
+  [
+   121,
+   414,
+   "."
+  ],
+  [
+   123,
+   411,
+   "N"
+  ],
+  [
+   122,
+   409,
+   "."
+  ],
+  [
+   123,
+   414,
+   "."
+  ],
+  [
+   122,
+   412,
+   "."
+  ],
+  [
+   119,
+   410,
+   "."
+  ],
+  [
+   128,
+   410,
+   "."
+  ],
+  [
+   120,
+   409,
+   "."
+  ],
+  [
+   119,
+   413,
+   "."
+  ],
+  [
+   120,
+   412,
+   "."
+  ],
+  [
+   125,
+   411,
+   "."
+  ],
+  [
+   124,
+   409,
+   "."
+  ],
+  [
+   125,
+   408,
+   "."
+  ],
+  [
+   125,
+   414,
+   "."
+  ],
+  [
+   127,
+   411,
+   "."
+  ],
+  [
+   126,
+   409,
+   "."
+  ],
+  [
+   124,
+   412,
+   "N"
+  ],
+  [
+   118,
+   411,
+   "."
+  ],
+  [
+   126,
+   412,
+   "."
+  ],
+  [
+   121,
+   413,
+   "."
+  ],
+  [
+   122,
+   408,
+   "."
+  ],
+  [
+   121,
+   410,
+   "."
+  ],
+  [
+   123,
+   413,
+   "."
+  ],
+  [
+   122,
+   411,
+   "."
+  ],
+  [
+   123,
+   410,
+   "."
+  ],
+  [
+   122,
+   414,
+   "."
+  ],
+  [
+   120,
+   411,
+   "."
+  ],
+  [
+   128,
+   412,
+   "."
+  ],
+  [
+   119,
+   409,
+   "."
+  ],
+  [
+   119,
+   412,
+   "."
+  ],
+  [
+   124,
+   408,
+   "."
+  ],
+  [
+   125,
+   413,
+   "."
+  ],
+  [
+   124,
+   411,
+   "."
+  ],
+  [
+   125,
+   410,
+   "."
+  ],
+  [
+   124,
+   414,
+   "."
+  ],
+  [
+   127,
+   413,
+   "."
+  ],
+  [
+   126,
+   411,
+   "."
+  ],
+  [
+   127,
+   410,
+   "."
+  ],
+  [
+   118,
+   410,
+   "."
+  ],
+  [
+   121,
+   409,
+   "."
+  ],
+  [
+   122,
+   410,
+   "."
+  ],
+  [
+   121,
+   412,
+   "."
+  ],
+  [
+   123,
+   409,
+   "."
+  ],
+  [
+   122,
+   413,
+   "."
+  ],
+  [
+   123,
+   412,
+   "."
+  ],
+  [
+   128,
+   411,
+   "."
+  ],
+  [
+   120,
+   413,
+   "."
+  ],
+  [
+   119,
+   411,
+   "."
+  ],
+  [
+   120,
+   410,
+   "."
+  ],
+  [
+   125,
+   409,
+   "."
+  ],
+  [
+   124,
+   413,
+   "."
+  ],
+  [
+   165,
+   228,
+   "."
+  ],
+  [
+   164,
+   226,
+   "."
+  ],
+  [
+   167,
+   225,
+   "."
+  ],
+  [
+   165,
+   225,
+   "."
+  ],
+  [
+   167,
+   228,
+   "."
+  ],
+  [
+   169,
+   225,
+   "."
+  ],
+  [
+   169,
+   228,
+   "."
+  ],
+  [
+   170,
+   227,
+   "."
+  ],
+  [
+   166,
+   226,
+   "."
+  ],
+  [
+   166,
+   229,
+   "."
+  ],
+  [
+   168,
+   226,
+   "."
+  ],
+  [
+   168,
+   229,
+   "."
+  ],
+  [
+   164,
+   228,
+   "."
+  ],
+  [
+   165,
+   227,
+   "."
+  ],
+  [
+   167,
+   224,
+   "."
+  ],
+  [
+   167,
+   230,
+   "."
+  ],
+  [
+   170,
+   226,
+   "."
+  ],
+  [
+   167,
+   227,
+   "."
+  ],
+  [
+   169,
+   227,
+   "."
+  ],
+  [
+   166,
+   228,
+   "."
+  ],
+  [
+   168,
+   225,
+   "."
+  ],
+  [
+   166,
+   225,
+   "."
+  ],
+  [
+   168,
+   228,
+   "."
+  ],
+  [
+   165,
+   226,
+   "."
+  ],
+  [
+   165,
+   229,
+   "."
+  ],
+  [
+   164,
+   227,
+   "."
+  ],
+  [
+   167,
+   226,
+   "."
+  ],
+  [
+   170,
+   228,
+   "."
+  ],
+  [
+   167,
+   229,
+   "."
+  ],
+  [
+   169,
+   226,
+   "."
+  ],
+  [
+   169,
+   229,
+   "."
+  ],
+  [
+   166,
+   224,
+   "."
+  ],
+  [
+   166,
+   230,
+   "."
+  ],
+  [
+   166,
+   227,
+   "."
+  ],
+  [
+   168,
+   224,
+   "."
+  ],
+  [
+   168,
+   230,
+   "."
+  ],
+  [
+   168,
+   227,
+   "."
+  ],
+  [
+   799,
+   304,
+   "."
+  ],
+  [
+   794,
+   299,
+   "n"
+  ],
+  [
+   794,
+   302,
+   "n"
+  ],
+  [
+   796,
+   299,
+   "n"
+  ],
+  [
+   796,
+   302,
+   "n"
+  ],
+  [
+   801,
+   301,
+   "n"
+  ],
+  [
+   802,
+   300,
+   "n"
+  ],
+  [
+   792,
+   301,
+   "n"
+  ],
+  [
+   793,
+   300,
+   "n"
+  ],
+  [
+   795,
+   297,
+   "n"
+  ],
+  [
+   795,
+   303,
+   "."
+  ],
+  [
+   795,
+   300,
+   "n"
+  ],
+  [
+   798,
+   299,
+   "n"
+  ],
+  [
+   797,
+   303,
+   "."
+  ],
+  [
+   799,
+   300,
+   "n"
+  ],
+  [
+   798,
+   302,
+   "n"
+  ],
+  [
+   800,
+   299,
+   "n"
+  ],
+  [
+   797,
+   300,
+   "n"
+  ],
+  [
+   799,
+   303,
+   "."
+  ],
+  [
+   800,
+   302,
+   "n"
+  ],
+  [
+   794,
+   301,
+   "n"
+  ],
+  [
+   796,
+   298,
+   "n"
+  ],
+  [
+   794,
+   298,
+   "n"
+  ],
+  [
+   796,
+   301,
+   "n"
+  ],
+  [
+   801,
+   303,
+   "."
+  ],
+  [
+   802,
+   302,
+   "n"
+  ],
+  [
+   801,
+   300,
+   "n"
+  ],
+  [
+   793,
+   299,
+   "n"
+  ],
+  [
+   793,
+   302,
+   "n"
+  ],
+  [
+   792,
+   300,
+   "n"
+  ],
+  [
+   795,
+   299,
+   "n"
+  ],
+  [
+   795,
+   302,
+   "n"
+  ],
+  [
+   798,
+   301,
+   "n"
+  ],
+  [
+   797,
+   299,
+   "n"
+  ],
+  [
+   798,
+   298,
+   "n"
+  ],
+  [
+   798,
+   304,
+   "."
+  ],
+  [
+   800,
+   301,
+   "n"
+  ],
+  [
+   797,
+   302,
+   "n"
+  ],
+  [
+   799,
+   299,
+   "n"
+  ],
+  [
+   800,
+   298,
+   "n"
+  ],
+  [
+   800,
+   304,
+   "."
+  ],
+  [
+   799,
+   302,
+   "n"
+  ],
+  [
+   794,
+   297,
+   "n"
+  ],
+  [
+   794,
+   303,
+   "n"
+  ],
+  [
+   794,
+   300,
+   "n"
+  ],
+  [
+   796,
+   297,
+   "n"
+  ],
+  [
+   796,
+   303,
+   "."
+  ],
+  [
+   796,
+   300,
+   "n"
+  ],
+  [
+   802,
+   301,
+   "n"
+  ],
+  [
+   801,
+   299,
+   "n"
+  ],
+  [
+   793,
+   301,
+   "n"
+  ],
+  [
+   801,
+   302,
+   "n"
+  ],
+  [
+   792,
+   299,
+   "n"
+  ],
+  [
+   793,
+   298,
+   "n"
+  ],
+  [
+   795,
+   301,
+   "n"
+  ],
+  [
+   797,
+   298,
+   "n"
+  ],
+  [
+   795,
+   298,
+   "n"
+  ],
+  [
+   797,
+   301,
+   "n"
+  ],
+  [
+   799,
+   298,
+   "n"
+  ],
+  [
+   798,
+   300,
+   "n"
+  ],
+  [
+   800,
+   303,
+   "."
+  ],
+  [
+   799,
+   301,
+   "n"
+  ],
+  [
+   798,
+   303,
+   "."
+  ],
+  [
+   800,
+   300,
+   "n"
+  ],
+  [
+   167,
+   412,
+   "z"
+  ],
+  [
+   168,
+   413,
+   "."
+  ],
+  [
+   171,
+   415,
+   "."
+  ],
+  [
+   171,
+   412,
+   "."
+  ],
+  [
+   170,
+   413,
+   "."
+  ],
+  [
+   170,
+   416,
+   "."
+  ],
+  [
+   169,
+   414,
+   "l"
+  ],
+  [
+   172,
+   413,
+   "."
+  ],
+  [
+   168,
+   415,
+   "."
+  ],
+  [
+   171,
+   414,
+   "."
+  ],
+  [
+   170,
+   415,
+   "."
+  ],
+  [
+   169,
+   413,
+   "."
+  ],
+  [
+   170,
+   412,
+   "."
+  ],
+  [
+   172,
+   415,
+   "l"
+  ],
+  [
+   169,
+   416,
+   "."
+  ],
+  [
+   168,
+   414,
+   "."
+  ],
+  [
+   171,
+   413,
+   "."
+  ],
+  [
+   171,
+   416,
+   "."
+  ],
+  [
+   169,
+   412,
+   "p"
+  ],
+  [
+   169,
+   415,
+   "."
+  ],
+  [
+   170,
+   414,
+   "."
+  ],
+  [
+   172,
+   414,
+   "."
+  ],
+  [
+   20,
+   237,
+   "."
+  ],
+  [
+   22,
+   240,
+   "."
+  ],
+  [
+   24,
+   234,
+   "."
+  ],
+  [
+   25,
+   239,
+   "."
+  ],
+  [
+   24,
+   237,
+   "."
+  ],
+  [
+   25,
+   236,
+   "."
+  ],
+  [
+   24,
+   240,
+   "."
+  ],
+  [
+   26,
+   237,
+   "."
+  ],
+  [
+   20,
+   236,
+   "."
+  ],
+  [
+   21,
+   235,
+   "."
+  ],
+  [
+   22,
+   236,
+   "."
+  ],
+  [
+   21,
+   238,
+   "."
+  ],
+  [
+   23,
+   235,
+   "."
+  ],
+  [
+   22,
+   239,
+   "."
+  ],
+  [
+   23,
+   238,
+   "."
+  ],
+  [
+   24,
+   236,
+   "."
+  ],
+  [
+   25,
+   235,
+   "."
+  ],
+  [
+   24,
+   239,
+   "."
+  ],
+  [
+   26,
+   236,
+   "."
+  ],
+  [
+   25,
+   238,
+   "."
+  ],
+  [
+   20,
+   238,
+   "."
+  ],
+  [
+   21,
+   237,
+   "."
+  ],
+  [
+   23,
+   234,
+   "."
+  ],
+  [
+   22,
+   238,
+   "."
+  ],
+  [
+   23,
+   237,
+   "."
+  ],
+  [
+   22,
+   235,
+   "."
+  ],
+  [
+   23,
+   240,
+   "."
+  ],
+  [
+   25,
+   237,
+   "."
+  ],
+  [
+   24,
+   235,
+   "."
+  ],
+  [
+   26,
+   238,
+   "."
+  ],
+  [
+   24,
+   238,
+   "."
+  ],
+  [
+   21,
+   239,
+   "."
+  ],
+  [
+   23,
+   236,
+   "."
+  ],
+  [
+   22,
+   234,
+   "."
+  ],
+  [
+   21,
+   236,
+   "."
+  ],
+  [
+   23,
+   239,
+   "."
+  ],
+  [
+   22,
+   237,
+   "."
+  ],
+  [
+   166,
+   312,
+   "."
+  ],
+  [
+   168,
+   315,
+   "."
+  ],
+  [
+   166,
+   315,
+   "."
+  ],
+  [
+   168,
+   312,
+   "."
+  ],
+  [
+   165,
+   313,
+   "."
+  ],
+  [
+   164,
+   314,
+   "."
+  ],
+  [
+   167,
+   313,
+   "."
+  ],
+  [
+   167,
+   310,
+   "."
+  ],
+  [
+   167,
+   316,
+   "."
+  ],
+  [
+   169,
+   313,
+   "."
+  ],
+  [
+   170,
+   312,
+   "."
+  ],
+  [
+   166,
+   311,
+   "."
+  ],
+  [
+   166,
+   314,
+   "."
+  ],
+  [
+   168,
+   311,
+   "."
+  ],
+  [
+   168,
+   314,
+   "."
+  ],
+  [
+   164,
+   313,
+   "."
+  ],
+  [
+   165,
+   312,
+   "."
+  ],
+  [
+   167,
+   315,
+   "."
+  ],
+  [
+   165,
+   315,
+   "."
+  ],
+  [
+   167,
+   312,
+   "."
+  ],
+  [
+   169,
+   315,
+   "."
+  ],
+  [
+   170,
+   314,
+   "."
+  ],
+  [
+   169,
+   312,
+   "."
+  ],
+  [
+   170,
+   313,
+   "."
+  ],
+  [
+   166,
+   313,
+   "."
+  ],
+  [
+   166,
+   310,
+   "."
+  ],
+  [
+   166,
+   316,
+   "."
+  ],
+  [
+   168,
+   313,
+   "."
+  ],
+  [
+   168,
+   310,
+   "."
+  ],
+  [
+   168,
+   316,
+   "."
+  ],
+  [
+   165,
+   311,
+   "."
+  ],
+  [
+   165,
+   314,
+   "."
+  ],
+  [
+   164,
+   312,
+   "."
+  ],
+  [
+   167,
+   311,
+   "."
+  ],
+  [
+   167,
+   314,
+   "."
+  ],
+  [
+   169,
+   311,
+   "."
+  ],
+  [
+   169,
+   314,
+   "."
   ]
  ],
  "springs": [
@@ -6392,6 +7982,8 @@
    "place": "emberwell",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "oval",
    "box": [
     43,
@@ -6428,6 +8020,8 @@
    "place": "saltby",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "lagoon",
    "box": [
     84,
@@ -6465,6 +8059,8 @@
    "place": "cairn",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "small pool",
    "box": [
     112,
@@ -6501,6 +8097,8 @@
    "place": "teahaven",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "kidney",
    "box": [
     44,
@@ -6539,6 +8137,8 @@
    "place": "marches",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "round",
    "box": [
     89,
@@ -6577,6 +8177,8 @@
    "place": "ashcombe_fields",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "stream",
    "box": [
     133,
@@ -6613,6 +8215,8 @@
    "place": "applewick",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "square",
    "box": [
     110,
@@ -6649,6 +8253,8 @@
    "place": "kingsreach",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "terraced",
    "box": [
     78,
@@ -6685,6 +8291,8 @@
    "place": "lyceria",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "oval",
    "box": [
     76,
@@ -6722,6 +8330,8 @@
    "place": "foxhollow",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "small round",
    "box": [
     32,
@@ -6758,6 +8368,8 @@
    "place": "voltgard",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "small pool",
    "box": [
     111,
@@ -6796,6 +8408,8 @@
    "place": "voltgard",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "small pool",
    "box": [
     72,
@@ -6832,6 +8446,8 @@
    "place": "yuhold",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "small round",
    "box": [
     163,
@@ -6868,6 +8484,8 @@
    "place": "hammerdeep",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "small round",
    "box": [
     167,
@@ -6905,6 +8523,8 @@
    "place": "lienhoa",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "small pool",
    "box": [
     543,
@@ -6942,6 +8562,8 @@
    "place": "tirtana",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "small pool",
    "box": [
     763,
@@ -6978,6 +8600,8 @@
    "place": "lumot",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "kidney",
    "box": [
     778,
@@ -7015,6 +8639,8 @@
    "place": "kawayan",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "long stream",
    "box": [
     839,
@@ -7051,6 +8677,8 @@
    "place": "wattle",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "crescent",
    "box": [
     740,
@@ -7087,6 +8715,8 @@
    "place": "bluepier",
    "hot": false,
    "kind": "cool",
+   "mineral": false,
+   "hidden": false,
    "shape": "oval",
    "box": [
     878,
@@ -7123,6 +8753,8 @@
    "place": "yuhold",
    "hot": true,
    "kind": "hot",
+   "mineral": false,
+   "hidden": false,
    "shape": "small pool",
    "box": [
     244,
@@ -7162,6 +8794,8 @@
    "place": "hammerdeep",
    "hot": true,
    "kind": "hot",
+   "mineral": false,
+   "hidden": false,
    "shape": "round",
    "box": [
     218,
@@ -7201,6 +8835,8 @@
    "place": "teahaven_gardens",
    "hot": true,
    "kind": "hot",
+   "mineral": false,
+   "hidden": false,
    "shape": "small pool",
    "box": [
     77,
@@ -7240,6 +8876,8 @@
    "place": "ironbark",
    "hot": true,
    "kind": "hot",
+   "mineral": false,
+   "hidden": false,
    "shape": "small pool",
    "box": [
     716,
@@ -7277,6 +8915,8 @@
    "place": "voltgard",
    "hot": true,
    "kind": "hot",
+   "mineral": false,
+   "hidden": false,
    "shape": "small pool",
    "box": [
     97,
@@ -7314,6 +8954,8 @@
    "place": "sunmere_mistwood",
    "hot": true,
    "kind": "hot",
+   "mineral": false,
+   "hidden": false,
    "shape": "small round",
    "box": [
     372,
@@ -7344,6 +8986,299 @@
    },
    "drink": "Warm and quiet, like being told a secret.",
    "blurb": "A small hot pool in the Sunmere mistwood, where the steam and the mist are not on speaking terms.",
+   "tiles": 37
+  },
+  {
+   "id": "snagwood_ironwell",
+   "name": "Ironwell",
+   "kingdom": "The Frontier",
+   "place": "emberwell",
+   "hot": false,
+   "kind": "mineral",
+   "mineral": true,
+   "hidden": false,
+   "cure": [
+    "poison"
+   ],
+   "shape": "small round",
+   "box": [
+    1,
+    -3,
+    7,
+    3
+   ],
+   "drinkTile": [
+    5,
+    4
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "mineral",
+    "cure"
+   ],
+   "effect": {
+    "hp": 8,
+    "buff": {
+     "kind": "damage",
+     "flat": 1,
+     "minutes": 30,
+     "text": "Iron-blooded: +1 weapon damage for a while."
+    }
+   },
+   "drink": "Tastes of a rusty nail, and you feel better for it.",
+   "blurb": "A mineral spring in the far northwest meadows of Emberwell that stains the stones red. The miners swear by it for poison.",
+   "tiles": 37
+  },
+  {
+   "id": "lyceria_limewater",
+   "name": "Limewater Pool",
+   "kingdom": "Lyceria",
+   "place": "lyceria",
+   "hot": false,
+   "kind": "mineral",
+   "mineral": true,
+   "hidden": false,
+   "cure": [
+    "poison"
+   ],
+   "shape": "oval",
+   "box": [
+    118,
+    408,
+    128,
+    414
+   ],
+   "drinkTile": [
+    122,
+    415
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "mineral",
+    "cure"
+   ],
+   "effect": {
+    "hp": 8,
+    "buff": {
+     "kind": "regen",
+     "pct": 50,
+     "minutes": 30,
+     "text": "Limewater-bright: health comes back faster for a while."
+    }
+   },
+   "drink": "Chalky, cold and faintly sweet.",
+   "blurb": "A pale blue pool in Lyceria's south, milky with lime. It clears the blood of poison.",
+   "tiles": 61
+  },
+  {
+   "id": "eastern_saltlick",
+   "name": "Saltlick Spring",
+   "kingdom": "Aldermark",
+   "place": "eastern_downs",
+   "hot": false,
+   "kind": "mineral",
+   "mineral": true,
+   "hidden": false,
+   "cure": [
+    "poison"
+   ],
+   "shape": "small round",
+   "box": [
+    164,
+    224,
+    170,
+    230
+   ],
+   "drinkTile": [
+    169,
+    230
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "mineral",
+    "cure"
+   ],
+   "effect": {
+    "hp": 8,
+    "buff": {
+     "kind": "swimSpeed",
+     "pct": 15,
+     "minutes": 30,
+     "text": "Salt-lifted: you swim faster for a while."
+    }
+   },
+   "drink": "Salty enough that a sheep stands guard.",
+   "blurb": "A salty seep on the Eastern Downs that the shepherds' flocks have worn a path to.",
+   "tiles": 37
+  },
+  {
+   "id": "lumot_mosswell",
+   "name": "Mosswell",
+   "kingdom": "Shademere",
+   "place": "lumot",
+   "hot": false,
+   "kind": "mineral",
+   "mineral": true,
+   "hidden": false,
+   "cure": [
+    "poison"
+   ],
+   "shape": "kidney",
+   "box": [
+    792,
+    297,
+    802,
+    304
+   ],
+   "drinkTile": [
+    803,
+    302
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "mineral",
+    "cure"
+   ],
+   "effect": {
+    "hp": 8,
+    "mana": 10,
+    "buff": {
+     "kind": "xp",
+     "pct": 8,
+     "minutes": 30,
+     "text": "Moss-clear: you learn a little faster for a while."
+    }
+   },
+   "drink": "Green, and bitter in a good way.",
+   "blurb": "A mossy spring in the Lumot swamp whose water clears spore sickness and swamp poison.",
+   "tiles": 64
+  },
+  {
+   "id": "hawkfall_sulfur",
+   "name": "Sulfur Hollow",
+   "kingdom": "Lyceria",
+   "place": "sunscar_ridge",
+   "hot": true,
+   "kind": "hot",
+   "mineral": true,
+   "hidden": false,
+   "cure": [
+    "poison"
+   ],
+   "shape": "small pool",
+   "box": [
+    168,
+    412,
+    172,
+    416
+   ],
+   "drinkTile": [
+    168,
+    416
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "hot",
+    "soak",
+    "mineral",
+    "cure"
+   ],
+   "effect": {
+    "hp": 10,
+    "mana": 10,
+    "buff": {
+     "kind": "regen",
+     "pct": 60,
+     "minutes": 30,
+     "text": "Sulfur-warm: health comes back faster for a while."
+    }
+   },
+   "drink": "Hot, eggy and honestly rather good.",
+   "blurb": "A small hot sulfur pool below Hawkfall on the Sunscar Ridge. The smell is terrible and the cure is excellent.",
+   "tiles": 21
+  },
+  {
+   "id": "fells_foxfire",
+   "name": "Foxfire Hollow",
+   "kingdom": "Aldermark",
+   "place": "western_fells",
+   "hot": false,
+   "kind": "cool",
+   "mineral": false,
+   "hidden": true,
+   "foundGold": 80,
+   "shape": "small round",
+   "box": [
+    20,
+    234,
+    26,
+    240
+   ],
+   "drinkTile": [
+    25,
+    234
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "hidden"
+   ],
+   "effect": {
+    "hp": 8,
+    "mana": 15,
+    "buff": {
+     "kind": "xp",
+     "pct": 7,
+     "minutes": 30,
+     "text": "Foxfire-quiet: you learn a little faster for a while."
+    }
+   },
+   "drink": "Cold and a little bit magical, as promised.",
+   "blurb": "A hidden hollow in the Western Fells that you only see when you are nearly in it.",
+   "tiles": 37
+  },
+  {
+   "id": "heath_tarn",
+   "name": "Heathwater Tarn",
+   "kingdom": "Aldermark",
+   "place": "eastern_heath",
+   "hot": false,
+   "kind": "cool",
+   "mineral": false,
+   "hidden": true,
+   "foundGold": 80,
+   "shape": "small round",
+   "box": [
+    164,
+    310,
+    170,
+    316
+   ],
+   "drinkTile": [
+    171,
+    314
+   ],
+   "uses": [
+    "swim",
+    "drink",
+    "hidden"
+   ],
+   "effect": {
+    "hp": 8,
+    "buff": {
+     "kind": "damage",
+     "flat": 1,
+     "minutes": 30,
+     "text": "Tarn-keen: +1 weapon damage for a while."
+    }
+   },
+   "drink": "Black water, clear taste.",
+   "blurb": "A black little tarn tucked in the Eastern Heath, hard to see from the road.",
    "tiles": 37
   }
  ]

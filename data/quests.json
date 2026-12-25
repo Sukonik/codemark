@@ -4703,6 +4703,151 @@
    ]
   },
   {
+   "id": "springkeepers",
+   "title": "The Springkeepers",
+   "giver": "maren_brook",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "springs3Found"
+    }
+   ],
+   "hint": "Maren Brook, springkeeper at Millrace Seep near Emberwell, will make you a keeper if you learn the springs.",
+   "done": [
+    [
+     "Maren Brook",
+     "Keeper. Say it out loud, it sounds good. Here, a canteen and a pendant. Go and keep some springs."
+    ]
+   ],
+   "reward": {
+    "gold": 600,
+    "give": {
+     "spring_canteen": 1
+    },
+    "gear": "springkeeper_pendant",
+    "flags": {
+     "springkeeper": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Maren Brook out at Millrace Seep.",
+     "dialog": [
+      [
+       "Maren Brook",
+       "You have found a few springs, I hear. Good. Springs like being found."
+      ],
+      [
+       "Maren Brook",
+       "A keeper knows three things: what the water cures, what the water warms, and where the water hides. Learn all three."
+      ]
+     ]
+    },
+    {
+     "text": "Drink from three mineral springs, which cure poison.",
+     "wait": {
+      "flag": "minerals3Drunk"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        5,
+        4
+       ],
+       "name": "Ironwell"
+      },
+      {
+       "xy": [
+        169,
+        230
+       ],
+       "name": "Saltlick Spring"
+      },
+      {
+       "xy": [
+        122,
+        415
+       ],
+       "name": "Limewater Pool"
+      }
+     ],
+     "again": [
+      [
+       "Maren Brook",
+       "Ironwell, Saltlick, Limewater, Mosswell, Sulfur Hollow. The mineral ones taste like medicine and work like it. Three, drunk from the stone."
+      ]
+     ]
+    },
+    {
+     "text": "Soak in a hot spring for half a minute.",
+     "wait": {
+      "flag": "firstSoak"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        243,
+        517
+       ],
+       "name": "Cinder Hot Pools"
+      },
+      {
+       "xy": [
+        77,
+        -33
+       ],
+       "name": "Moonsteam Pool"
+      }
+     ],
+     "again": [
+      [
+       "Maren Brook",
+       "Step into hot water and stand still. Thirty seconds. Do not fidget. The water can tell."
+      ]
+     ]
+    },
+    {
+     "text": "Find every spring in one kingdom.",
+     "wait": {
+      "flag": "springsKingdomDone"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        44,
+        24
+       ],
+       "name": "Millrace Seep"
+      },
+      {
+       "xy": [
+        92,
+        9
+       ],
+       "name": "Driftwood Spring"
+      }
+     ],
+     "again": [
+      [
+       "Maren Brook",
+       "Pick a land and find all of its springs. The Frontier has five. Some hide. A friend who senses water, like Kou, will find them for you."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Maren you are ready.",
+     "dialog": [
+      [
+       "Maren Brook",
+       "Three things learned. You are a keeper. I mean it. Come back whenever you like, I will leave the lantern lit."
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "wulff_sisters",
    "title": "The Wulff Sisters",
    "giver": "lasso_davidson",

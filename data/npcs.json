@@ -17177,6 +17177,31 @@
    ]
   },
   {
+   "id": "maren_brook",
+   "name": "Maren Brook",
+   "x": 43,
+   "y": 24,
+   "cloak": "#4a7a5a",
+   "skin": "#e8c8a8",
+   "role": "Springkeeper",
+   "where": "Millrace Seep, Emberwell",
+   "lines": [
+    "Maren Brook, springkeeper. I sweep the reeds, light the lanterns and listen to the water. Mostly the water has opinions about the weather.",
+    "Every spring has a character. The cold ones are honest, the hot ones are generous, and the mineral ones will make you feel terrible about last week and then better.",
+    "A canteen of good spring water is the best thing to carry in a desert. The heat will not touch you if you have one in your pack. That is not a rumor, that is a keeper's promise."
+   ],
+   "doing": [
+    "Raking reeds off the water."
+   ],
+   "quest": "springkeepers",
+   "proposed": true,
+   "bio": "Springkeeper of the Frontier. Proposed character. DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG springs character"
+  },
+  {
    "id": "teo_coronado",
    "name": "Teo Coronado",
    "x": 719,
