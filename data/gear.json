@@ -1512,6 +1512,24 @@
    },
    "unique": true,
    "blurb": "A pale ring that hums in the dark and keeps spore air and poison from biting so hard."
+  },
+  {
+   "id": "cleo_flourish_ring",
+   "name": "Gold Flourish Ring",
+   "slot": "ring",
+   "tier": "super",
+   "color": "#e8c15a",
+   "stat": {
+    "damage": 1,
+    "maxHp": 6
+   },
+   "buff": {
+    "kind": "luck",
+    "base": 12,
+    "step": 4
+   },
+   "unique": true,
+   "blurb": "A gold ring left over from Cleo Petra's flourish. Better drop luck."
   }
  ],
  "slots": [

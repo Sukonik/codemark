@@ -3691,6 +3691,64 @@
    "icon": "gem",
    "cat": "other",
    "blurb": "A cold iron key with a red ribbon. It opens the large cell in the Abyssal Dungeon beneath Deepstone. DRAFT."
+  },
+  {
+   "id": "spring_water",
+   "name": "Spring water",
+   "value": 5,
+   "color": "#9ad4f0",
+   "use": {
+    "heal": 6,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink",
+   "blurb": "A cold bottle of clean spring water. DRAFT."
+  },
+  {
+   "id": "wd_swim_sara_red",
+   "name": "Sara's red one-piece",
+   "value": 0,
+   "color": "#c8322a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A tight red one-piece with a cut-out back. Sara Pulso's own. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_kou_blue",
+   "name": "Kou's blue swim trunks",
+   "value": 0,
+   "color": "#2a6ad0",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Blue swim trunks. Kou Heio gifts you a matching pair when he joins. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_cleo_gold",
+   "name": "Cleo's gold two-piece",
+   "value": 0,
+   "color": "#e0b030",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A gold two-piece bikini. Cleo Petra's beach-day favorite. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_wilma_navy",
+   "name": "Wilma's navy two-piece",
+   "value": 0,
+   "color": "#1a2a5a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A modern navy two-piece. Wilma Portia's own. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_casual_wilma_blue",
+   "name": "Wilma's blue outfit",
+   "value": 0,
+   "color": "#2a5ab8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Wilma Portia's alternate outfit: blue and white with a bare waist. Open the Wardrobe tab to wear it. Never used up. DRAFT."
   }
  ],
  "fishing": {

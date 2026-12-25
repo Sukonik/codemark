@@ -6204,6 +6204,59 @@
     }
    },
    "blurb": "A ring of green light that flies as far as a great bow, comes back, and mends you a little each time. Lucky, too. DRAFT."
+  },
+  {
+   "id": "silver_katana",
+   "name": "Silver Katana",
+   "type": "Katana",
+   "damage": 8,
+   "cooldown": 320,
+   "reach": 54,
+   "color": "#dfe6ee",
+   "double": 0.15,
+   "blurb": "Sara Pulso's thin silver blade. Quick cuts with a chance to strike twice. DRAFT.",
+   "tier": "super",
+   "rarity": "rare",
+   "source": {
+    "kind": "gift"
+   },
+   "family": "katana"
+  },
+  {
+   "id": "gold_flourish",
+   "name": "Gold Flourish",
+   "type": "Spell",
+   "damage": 7,
+   "cooldown": 520,
+   "reach": 160,
+   "color": "#e8c15a",
+   "shot": "orb",
+   "blurb": "Cleo Petra casts without a wand: a bolt of gold with a flourish at the end. DRAFT.",
+   "tier": "super",
+   "rarity": "rare",
+   "source": {
+    "kind": "gift"
+   },
+   "ranged": true,
+   "family": "wand"
+  },
+  {
+   "id": "star_cascade",
+   "name": "Star Cascade",
+   "type": "Spell",
+   "damage": 7,
+   "cooldown": 500,
+   "reach": 170,
+   "color": "#f8f0a0",
+   "shot": "orb",
+   "blurb": "Wilma Portia's shooting star magic: a bright little comet that does not always go where you think. DRAFT.",
+   "tier": "super",
+   "rarity": "rare",
+   "source": {
+    "kind": "gift"
+   },
+   "ranged": true,
+   "family": "wand"
   }
  ],
  "guilds": [

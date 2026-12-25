@@ -32,7 +32,7 @@ else{p('M-8 -7 Q0 -10 8 -7 L10 9 Q0 14 -10 9Z',W);p('M-7 -6 H7 V0 H-7Z',col);}
 }
 export function drawPerson(c,r,a,f,n){
  const {p,e}=pen(c),base=r.primary,t=r.accent,k=r.skin,age=maturity(r.species,r.age),old=age>=4,elder=age===5,fe=r.gender==='female',ma=r.gender==='male',dwarf=r.species==='dwarf',elf=r.species==='elf',beast=!['human','elf','dwarf','spirit'].includes(r.species),cat=['catfolk','tigerfolk','lion'].includes(r.species),dog=['dogfolk','wolffolk'].includes(r.species),mask=['raccoonfolk','tanukifolk'].includes(r.species),bird=r.species==='avian';
- const h=old?mix(r.hair,'#d8d3cb',elder?.68:.38):r.hair,hs=mix(h,'#e9d4bb',.28),s=mix(base,'#263042',.38),hi=mix(base,'#fff0d4',.27),ks=mix(k,'#b56158',.25),fur=cat?(r.species==='tigerfolk'?'#ca8548':r.hair):mask?'#927e70':bird?'#b8a18a':dog?r.hair:'#b49b7d',cream=mix(fur,'#fff1d8',.65);
+ const h=old?mix(r.hair,'#d8d3cb',elder?.68:.38):r.hair,hs=mix(h,'#e9d4bb',.28),s=mix(base,'#263042',.38),hi=mix(base,'#fff0d4',.27),ks=mix(k,'#b56158',.25),fur=cat?(r.species==='tigerfolk'?'#ca8548':r.hair):mask?'#927e70':bird?'#b8a18a':dog?(/^#[0-9a-f]{6}$/i.test(r.fur||'')?r.fur:r.hair):'#b49b7d',cream=mix(fur,'#fff1d8',.65);
  const phase=2*Math.PI*f/n,step=a==='walk'?Math.sin(phase)*.16:0,hit=a==='action'?Math.sin(Math.PI*f/Math.max(1,n-1))*.56:0,bob=a==='idle'?Math.sin(phase)*.7:0,flow=Math.sin(phase)*2+hit*5,ratio=Number(r.preset.head_to_body_ratio.split(':')[1])||4,hsz=ratio<=3?1.03:ratio===4?.94:ratio===5?.86:ratio===6?.80:.75;
  const wide=(r.body==='broad'?4:r.body==='athletic'?2:r.body==='lean'?-2:0)+(ma?4:fe?-3:0)+(dwarf?4:0),shoulder=17+wide,waist=fe?9:14,hip=fe?19:13,hy=31+(dwarf?9:0)+(elder?3:0),neck=hy+14*hsz,top=neck+2,wy=79,foot=143,lean=r.pose==='forward lean'?4:r.pose==='watchful'?-2:fe?2.3:1.0;
  c.save();c.translate(80,bob);if(dwarf){c.translate(0,143*.12);c.scale(1.04,.88);} // Scale about grounded foot.
@@ -72,6 +72,7 @@ export function drawPerson(c,r,a,f,n){
  if(cat||dog||mask){p(cat?'M-17 -6 L-23 -28 -7 -19 -4 -8Z':dog?'M-16 -12 Q-29 -22 -26 0 L-19 8 -9 -8Z':'M-17 -8 Q-27 -27 -12 -23 L-7 -12Z',fur);p(cat?'M17 -6 L23 -28 7 -19 4 -8Z':dog?'M16 -12 Q29 -22 26 0 L19 8 9 -8Z':'M17 -8 Q27 -27 12 -23 L7 -12Z',fur);if(cat){p('M-19 -20 L-10 -16 -16 -10Z',cream,null);p('M19 -20 L10 -16 16 -10Z',cream,null);}}
  else if(bird){p('M-17 -6 L-24 -21 -10 -16 0 -26 11 -16 25 -21 17 -3Z',fur);}
  p('M-17 -14 Q0 -24 17 -14 Q24 -4 18 10 Q9 23 0 22 Q-12 23 -19 10 Q-24 -3 -17 -14Z',fur);
+ if(dog&&r.dogHair){p('M-17 -12 Q0 -27 17 -12 Q22 -2 17 8 L13 -3 Q0 -13 -13 -3 L-17 8 Q-22 -2 -17 -12Z',h);p('M-18 -2 Q-26 14 -21 34 L-12 30 Q-16 14 -13 0Z',h);p('M18 -2 Q26 14 21 34 L12 30 Q16 14 13 0Z',h);if(/^#[0-9a-f]{6}$/i.test(r.hairStreak||'')){p('M-20 4 Q-24 16 -20 30',null,r.hairStreak,2.2);p('M20 4 Q24 16 20 30',null,r.hairStreak,2.2);p('M-8 -17 Q-6 -10 -9 -4',null,r.hairStreak,1.8);p('M6 -18 Q9 -11 7 -5',null,r.hairStreak,1.6);}}   // v0.43.1: dogfolk with long hair (Cleo Petra)
  if(mask){p('M-20 -2 Q-13 -12 -2 -5 L-3 7 Q-14 12 -20 -2Z',I);p('M20 -2 Q13 -12 2 -5 L3 7 Q14 12 20 -2Z',I);}
  if(r.species==='tigerfolk'){p('M-16 -12 L-7 -7 -13 -3Z M16 -12 L7 -7 13 -3Z M-3 -19 L0 -10 4 -19Z',I,null);}
  if(r.species==='lion'){p('M-19 -12 Q-26 -5 -20 15 L-10 23 0 17 10 23 20 15 Q26 -5 19 -12 L16 6 0 16 -16 6Z',mix(fur,I,.32));}
@@ -85,6 +86,7 @@ export function drawPerson(c,r,a,f,n){
  p(hair[r.hairstyle]||hair.swept,h);p('M-13 -16 Q-4 -23 9 -18 L5 -14 Q-6 -18 -12 -11Z',hs,null);
  if(r.hairstyle==='braid')for(let j=0;j<5;j++){e(17+flow*j/7,7+j*4.8,3.8,4.2,h);p('M'+(14+flow*j/7)+' '+(6+j*4.8)+' l4 2',null,hs,1.2);}
  if(r.hairstyle==='waves')for(let j=0;j<3;j++)e(17,5+j*5,4.2,4.2,h);
+ if(/^#[0-9a-f]{6}$/i.test(r.hairStreak||'')){p('M-10 -15 Q-14 -6 -11 5',null,r.hairStreak,2.2);p('M5 -19 Q10 -9 9 1',null,r.hairStreak,1.8);p('M-3 -20 Q-5 -13 -4 -8',null,r.hairStreak,1.4);p('M-19 -4 Q-23 12 -20 30',null,r.hairStreak,2.4);p('M19 -4 Q23 12 20 30',null,r.hairStreak,2.4);p('M-16 0 Q-19 14 -17 26',null,r.hairStreak,1.4);}   // v0.43.1: strands of colour in the hair (Cleo Petra)
  p('M0 3 L-1 7 2 8',null,ks,1.25);
  p(r.expression==='smile'?'M-4 13 Q0 16 4 12':'M-4 13 Q0 12 4 13',null,fe?'#c4485f':'#92524e',fe?2.4:1.35);
  if(dwarf&&ma||ma&&(r.face==='mature'||age>=4)){p('M-11 10 Q-4 7 0 10 Q4 7 11 10 L8 14 0 12 -8 14Z',h);p(dwarf?'M-13 13 Q0 16 13 13 Q15 25 0 33 Q-15 25 -13 13Z':'M-10 16 Q0 20 10 16 L5 23 -5 23Z',h);if(dwarf)p('M-3 22 L0 29 3 22',null,hs,1.5);}else if(ma&&!beast&&age>=2)p('M-15 6 Q-13 20 0 22 Q13 20 15 6 Q10 16 0 16 Q-10 16 -15 6Z',mix(h,I,.3),null);

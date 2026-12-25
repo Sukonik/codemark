@@ -17797,6 +17797,107 @@
    "tags": "original fantasy RPG the 42 character"
   },
   {
+   "id": "sara_pulso",
+   "name": "Sara Pulso",
+   "x": 53,
+   "y": -3,
+   "cloak": "#c8322a",
+   "skin": "#f0d4bc",
+   "role": "Katana duelist",
+   "where": "Heron Spring",
+   "lines": [
+    "Sara Pulso. I practice at the Heron Spring every dawn, because the water keeps the blade honest.",
+    "A katana is a quiet thing. It does not shout. It waits, and then it is very sure.",
+    "Take me with you. I will keep your back safe, and I will want to swim afterwards, in a red swimsuit that I am very proud of."
+   ],
+   "doing": [
+    "Katana duelist, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Katana duelist. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "kou_heio",
+   "name": "Kou Heio",
+   "x": 86,
+   "y": 189,
+   "cloak": "#f4f4f8",
+   "skin": "#f0d4bc",
+   "role": "Spring swimmer",
+   "where": "Marches Mirror",
+   "lines": [
+    "Kou Heio! I swim. That is the whole plan. I am looking for the very best springs, and this one is a strong contender.",
+    "I fight with my fists, because a good swimmer already has the shoulders for it.",
+    "Come with me and I will find you the best water in all seven kingdoms. And here, I will give you a pair of swim trunks to match mine, because I think we will look good together."
+   ],
+   "doing": [
+    "Spring swimmer, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Spring swimmer. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "cleo_petra",
+   "name": "Cleo Petra",
+   "x": 90,
+   "y": 9,
+   "cloak": "#1a1a22",
+   "skin": "#c8946a",
+   "role": "Gold-flourish mage",
+   "where": "Driftwood Spring",
+   "lines": [
+    "Cleo Petra. Mage, beach-lover, and a very good listener when there is a sunset involved.",
+    "I do not need a wand. I just flick my fingers and the gold goes where I am looking. It is a little show-offy. I do not mind.",
+    "I have a few errands that would suit someone who likes springs and sand. Take me along, and I will tell you about them."
+   ],
+   "doing": [
+    "Gold-flourish mage, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Dogfolk. Gold-flourish mage. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character",
+   "quest": "cleo_beach_days"
+  },
+  {
+   "id": "wilma_portia",
+   "name": "Wilma Portia",
+   "x": 111,
+   "y": 472,
+   "cloak": "#f8f4ea",
+   "skin": "#f0d4bc",
+   "role": "Shooting-star mage",
+   "where": "Starfall Basin",
+   "lines": [
+    "Wilma Portia! I do shooting star magic. It is not half bad. Some of it even goes where I aim it.",
+    "I also make explosives. Odd ones. Do not ask what is in them, and do not stand to the left of me.",
+    "Take me along. If anything gets between us and a nice spring, I will turn it into a very bright memory."
+   ],
+   "doing": [
+    "Shooting-star mage, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Shooting-star mage. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
    "id": "vexen_crimsonveil",
    "name": "Lord Vexen Crimsonveil",
    "x": 184,
