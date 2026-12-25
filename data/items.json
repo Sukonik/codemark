@@ -3800,6 +3800,74 @@
    "icon": "mug",
    "cat": "drink",
    "blurb": "Tea brewed with spring water. Clearer and sweeter than any other. DRAFT."
+  },
+  {
+   "id": "jons_thumb_drive_18",
+   "name": "Jon's Thumb Drive 18",
+   "value": 0,
+   "color": "#ffb36a",
+   "quest": true,
+   "icon": "usb",
+   "blurb": "A USB-C thumb drive Jon Saphir copied for every traveler. It carries portable camping: plug it in on open ground and a campfire appears, with a cabin to follow. Use the fireplace button at the top left. DRAFT."
+  },
+  {
+   "id": "camp_cabin_wood",
+   "name": "Wooden camp cabin",
+   "value": 0,
+   "color": "#9a6a3a",
+   "quest": true,
+   "icon": "gem",
+   "cat": "camp",
+   "blurb": "A small wooden cabin that folds into the thumb drive. Place it at your campsite to sleep until morning. Packing up camp gives it back. DRAFT."
+  },
+  {
+   "id": "camp_cabin_stone",
+   "name": "Stone camp lodge",
+   "value": 0,
+   "color": "#8d8a80",
+   "quest": true,
+   "icon": "gem",
+   "cat": "camp",
+   "blurb": "A small stone lodge that folds into the thumb drive. Place it at your campsite to sleep until morning and wake Rested. Packing up camp gives it back. DRAFT."
+  },
+  {
+   "id": "camp_skewer",
+   "name": "Camp skewer",
+   "value": 9,
+   "color": "#c0763a",
+   "use": {
+    "heal": 12,
+    "label": "Eat"
+   },
+   "icon": "mug",
+   "cat": "food",
+   "blurb": "Meat on a stick, over a fire. DRAFT."
+  },
+  {
+   "id": "campfire_fish",
+   "name": "Campfire fish",
+   "value": 12,
+   "color": "#d8a060",
+   "use": {
+    "heal": 14,
+    "label": "Eat"
+   },
+   "icon": "mug",
+   "cat": "food",
+   "blurb": "A fish grilled in the coals with a little salt. DRAFT."
+  },
+  {
+   "id": "baked_apples",
+   "name": "Baked apples",
+   "value": 10,
+   "color": "#c05a3a",
+   "use": {
+    "heal": 12,
+    "label": "Eat"
+   },
+   "icon": "mug",
+   "cat": "food",
+   "blurb": "Apples baked in the embers with a spoon of honey. DRAFT."
   }
  ],
  "fishing": {

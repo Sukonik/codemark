@@ -20,7 +20,8 @@
    "spell4": "Digit4",
    "map": "KeyG",
    "locate": "Digit7",
-   "property": "Digit9"
+   "property": "Digit9",
+   "hunt": "KeyH"
   },
   "slots": {
    "slotK": "terminal",
@@ -37,6 +38,11 @@
    "id": "weapon",
    "label": "Weapon",
    "hint": "Strike the nearest enemy"
+  },
+  {
+   "id": "hunt",
+   "label": "Hunt",
+   "hint": "Shoot or slash the nearest wild animal"
   },
   {
    "id": "build",

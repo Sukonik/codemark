@@ -1,0 +1,57 @@
+{
+ "_note": "v0.44 Portable camping (DRAFT). Jon's Thumb Drive 18 is a gift to every player on their next login. Set up a campfire on open ground (grass, beach or grassland, near forests too) outside towns; add a wooden cabin or stone lodge; cook at the fire; rest. Rules are checked in js/state.js campWhy.",
+ "drive": "jons_thumb_drive_18",
+ "addon": "camping-and-hunting",
+ "allowedTiles": ".,nj",
+ "cabins": {
+  "wood": {
+   "item": "camp_cabin_wood",
+   "name": "Wooden camp cabin",
+   "needs": {
+    "plank": 12,
+    "logs": 6
+   },
+   "blurb": "Sleep until morning."
+  },
+  "stone": {
+   "item": "camp_cabin_stone",
+   "name": "Stone camp lodge",
+   "needs": {
+    "plank": 8,
+    "stone": 16
+   },
+   "blurb": "Sleep until morning and wake Rested."
+  }
+ },
+ "restedBuff": {
+  "kind": "regen",
+  "pct": 50,
+  "minutes": 90,
+  "label": "Rested"
+ },
+ "fireRadius": 8,
+ "gift": [
+  [
+   "Jon Saphir",
+   "Hey! I copied another drive for you. This one is number eighteen: portable camping."
+  ],
+  [
+   "Jon Saphir",
+   "Plug it in on open ground, outside of towns, and a campfire pops up. Grass, beach, grassland, even next to the forest is fine."
+  ],
+  [
+   "Jon Saphir",
+   "Press the little fireplace button at the top left. You can cook, rest by the fire, and build a cabin or a stone lodge. Switch it all off in System settings if you like."
+  ]
+ ],
+ "why": {
+  "off": "Camping is switched off in System settings.",
+  "drive": "You need Jon's Thumb Drive 18.",
+  "have": "You already have a camp. Pack it up first, or move it here.",
+  "town": "You cannot camp inside a town. Step out into the open.",
+  "ground": "The ground here is no good for a camp. Try grass, beach or grassland.",
+  "near": "Too close to a building. Move a few steps away.",
+  "inside": "You cannot camp indoors.",
+  "wet": "Not on the water."
+ }
+}

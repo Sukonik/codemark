@@ -129,7 +129,9 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
 }
 .rb.castbtn{position:relative;right:auto;bottom:auto;color:#fff;border-color:var(--ic,rgba(255,255,255,.55));width:56px;height:56px}
 .rb.castbtn[hidden]{display:none!important}
-.rb.rodbtn{right:auto;left:auto}   /* v0.43.3: in the side column, just before the Magic button */
+.rb.rodbtn{right:auto;left:auto}
+.huntbtn.castbtn{position:absolute;width:60px;height:60px;left:calc(22px + var(--sal));bottom:calc(200px + var(--sab));right:auto}   /* v0.44 */
+body.lefty .huntbtn.castbtn{left:auto;right:calc(22px + var(--sar))}   /* v0.43.3: in the side column, just before the Magic button */
 .rb.castbtn span{font-size:11px;font-weight:700;color:#fff;margin-top:-3px}
 @media(min-width:700px) and (min-height:600px){.rb.castbtn{width:64px;height:64px}}
 

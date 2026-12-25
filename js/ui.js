@@ -185,7 +185,9 @@ export function startHud() {
   $('btnAction').onclick = () => UI.onAction && UI.onAction();
   { const c = $('btnCombat'); if (c) { const on = e => { e.preventDefault(); UI.combatHeld = true; UI.onCombat && UI.onCombat(); }, off = () => { UI.combatHeld = false; }; c.addEventListener('pointerdown', on); for (const t of ['pointerup', 'pointercancel', 'pointerleave']) c.addEventListener(t, off); } }   // v0.26.4.1: tap swings, hold keeps swinging
   $('btnCast').onclick = () => UI.onCast && UI.onCast();
-  $('btnRod').onclick = () => UI.handlers.onRod && UI.handlers.onRod();   // v0.43.3: fish from the water, with the fishing rod
+  $('btnRod').onclick = () => UI.handlers.onRod && UI.handlers.onRod();
+  { const h = $('btnHunt'); if (h) h.onclick = () => UI.handlers.onHunt && UI.handlers.onHunt(); }   // v0.44: the Hunt button
+  $('btnCamp').onclick = () => UI.handlers.onCamp && UI.handlers.onCamp();   // v0.44: the camp button (a fireplace) at the top left   // v0.43.3: fish from the water, with the fishing rod
   $('btnWeapon').onclick = () => openWheel();
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
   $('btnRide').onclick = () => (UI.onHorse || UI.onRide)();
@@ -225,6 +227,7 @@ export function refreshHud() {
   refreshLocateButton();
   { const p = G.S.prefs || {}; $('btnCombat').hidden = !p.combatButton; document.body.classList.toggle('has-combat', !!p.combatButton); document.body.classList.toggle('lefty', !!p.leftHanded); }   // v0.26.4.1
   { const tb = $('btnTransport'); if (tb) tb.hidden = !(G.S.prefs?.transportButton !== false && G.transporterOwned()); }   // v0.39.3
+  { const cb = $('btnCamp'); if (cb) cb.hidden = !(G.campingOn() && G.hasCampKit() && G.S.prefs?.campButton !== false); }   // v0.44
   { const vb = $('btnVehicle'); if (vb) { vb.hidden = !(G.S.prefs?.vehicleButton && G.vehOwned().length); vb.classList.toggle('on', G.vehRiding()); } }
   { const r = $('btnRide'); if (r) { r.hidden = false; r.classList.toggle('on', !!G.S.mounts?.riding); r.setAttribute('aria-pressed', !!G.S.mounts?.riding); }
     for (const [k, id] of [['dog', 'btnDog'], ['cat', 'btnCat'], ['eagle', 'btnEagle'], ['fish', 'btnFish']]) { const d = $(id); if (d) { d.hidden = (k === 'fish' && !G.fishOn()) || G.S.pets?.buttons?.[k] === false || (k !== 'dog' && !G.S.pets?.buttons?.[k]); d.classList.toggle('on', !!G.petOutId(k)); } } }
@@ -507,6 +510,7 @@ export function showBoatButton(on, sailing) {
   boatBtn = { on, sailing }; const b = $('btnBoat'); if (!b) return;
   b.hidden = !on; b.setAttribute('aria-label', sailing ? 'Land the boat' : 'Boat'); b.classList.toggle('sailing', !!sailing);
 }
+export function showHuntButton(on, idle) { const b = $('btnHunt'); if (!b) return; if (b.hidden === on) b.hidden = !on; b.classList.toggle('idle', !!idle); }   // v0.44: shown with Camping and Hunting on
 export function showRodButton(on) { const b = $('btnRod'); if (b && b.hidden === on) b.hidden = !on; }   // v0.43.3: the Fish button, only with a rod, at the water's edge or while swimming
 // Phone quick menu: the Menu button drops a short list of the places you use most (the full menu is the last row).
 const quickItems = () => {
@@ -1558,12 +1562,12 @@ document.addEventListener('keydown', e => {
 
 function renderSkills() {
   const by = {};
-  G.D.skills.skills.filter(s => !s.needsFlag || G.S.flags[s.needsFlag]).forEach(s => (by[s.category] ||= []).push(s));
+  G.D.skills.skills.filter(s => !s.needsFlag || G.S.flags[s.needsFlag]).filter(s => s.id !== 'hunting' || G.huntingOn()).forEach(s => (by[s.category] ||= []).push(s));
   return Object.entries(by).map(([cat, list]) => `<h3 class="section">${cat}</h3><ul class="list">` + list.map(s => {
     if (s.planned) return `<li class="row planned"><span class="lvl">·</span><span class="grow"><b>${s.name}</b><small>${esc(s.blurb)}</small></span><span class="tag-planned">Planned</span></li>`;
     const xp = G.S.skills[s.id], mx = s.maxLevel || G.D.skills.maxLevel, l = G.levelOf(xp, mx), a = G.xpFor(l), b = G.xpFor(l + 1);
     const pct = l >= mx ? 100 : Math.round(100 * (xp - a) / (b - a));
-    return `<li class="row"><span class="lvl">${l}</span><span class="grow"><b>${s.name}</b><small>${s.blurb} · ${xp} xp${s.id === 'swimming' ? ` · swim speed ${G.swimSpeed()}x` : ''}</small>
+    return `<li class="row"><span class="lvl">${l}</span><span class="grow"><b>${s.name}</b><small>${s.blurb} · ${xp} xp${s.id === 'swimming' ? ` · swim speed ${G.swimSpeed()}x` : ''}${s.id === 'hunting' ? `<br>${esc(G.huntPerkLine())}` : ''}</small>
       <div class="meter"><i style="width:${pct}%;background:${s.color}"></i></div></span></li>`;
   }).join('') + '</ul>').join('') + `<p style="margin-top:14px">No classes. Every skill grows by doing it.</p>`;
 }
@@ -2037,7 +2041,7 @@ export function openShop(kind) {
   if (cfg.destination) G.noteDestination(kind);   // v0.40.9.4
   if (cfg.beast && G.bfGreet(cfg.beast)) toast(`${G.bfTown(cfg.beast).elder} writes your name on the perch board`, 'good');
   if (kind === 'th_pagoda' && G.thGreet()) toast('The Elder writes your name in the ledger', 'good');
-  openSheet(b.name, [...(cfg.destination && G.D.venues?.types?.[cfg.destination] ? [insideTab(kind, cfg, b)] : []), {
+  openSheet(b.name, [...(cfg.destination && G.D.venues?.types?.[cfg.destination] ? [insideTab(kind, cfg, b)] : []), ...(cfg.craftOnly ? [] : [{
     id: 'shop', label: 'Trade',
     render: () => {
       const sellRows = cfg.buys.map(id => {
@@ -2064,7 +2068,7 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.legends ? [legendsTab(cfg.legends)] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.caravan ? [ledgerTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(cfg.beast ? [bfTab(cfg.beast)] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.destination && G.D.venues?.types?.[cfg.destination] ? 'inside' : cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }]), ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.legends ? [legendsTab(cfg.legends)] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.caravan ? [ledgerTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(cfg.beast ? [bfTab(cfg.beast)] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.destination && G.D.venues?.types?.[cfg.destination] ? 'inside' : cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // v0.40.9.4: the Inside tab of a destination, and a way back to a given tab of any shop
 export function openShopTab(kind, tab) { openShop(kind); if (sheet && sheet.tabs.some(t => t.id === tab)) { sheet.active = tab; renderSheet(); } }
@@ -2753,6 +2757,8 @@ function renderSettings() {
     <li class="row"><span class="grow"><b>RAM saver</b><small>Off by default. Turn it on for a smaller drawing size and less memory use; the picture is a little softer. Good for older phones.</small></span><label class="switch"><input type="checkbox" data-pref="ramSaver" ${p.ramSaver ? 'checked' : ''}> ${p.ramSaver ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Spell buttons</b><small>Off by default. Shows your quick-slot spells as buttons on screen. The magic wheel (U) and keys 1 to 4 always work.</small></span><label class="switch"><input type="checkbox" data-pref="spellButtons" ${p.spellButtons ? 'checked' : ''}> ${p.spellButtons ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Reef fish pets 🐠</b><small>Off by default. Turn it on to keep fish companions from the Fish Shop in Coral Square. Aquatic companions swim beside your boat or underwater, never on land. Turning it off hides the fish shop menu, button and companion tab; your fish stay safe.</small></span><label class="switch"><input type="checkbox" data-pref="fishPets" ${p.fishPets === true ? 'checked' : ''}> ${p.fishPets === true ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Hunt button 🦌</b><small>On by default with Camping and Hunting. Adds a deer button on the left of the screen: tap it to shoot (with a bow or other ranged weapon) or slash at the nearest wild animal. The H key does the same, and you can change it under Menu > System > Keys. Act no longer hunts while this add-on is on.</small></span><label class="switch"><input type="checkbox" data-pref="huntButton" ${p.huntButton !== false ? 'checked' : ''}> ${p.huntButton !== false ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Camp button 🔥</b><small>On by default once you have Jon's Thumb Drive 18. Adds a fireplace button at the top left that opens your camp: set up a campfire, cook, rest, build a cabin or lodge, pack up. Camping itself can be switched off under Add-ons.</small></span><label class="switch"><input type="checkbox" data-pref="campButton" ${p.campButton !== false ? 'checked' : ''}> ${p.campButton !== false ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Vehicle button 🛞</b><small>Off by default. Adds a wheel button on screen once you own a vehicle: tap it to pick which bike, motorcycle or car to ride, and tap it again to get off.</small></span><label class="switch"><input type="checkbox" data-pref="vehicleButton" ${p.vehicleButton ? 'checked' : ''}> ${p.vehicleButton ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Intelligent maps 🧭</b><small>Off by default (regular maps). On, your town maps also use what your party and friends know: fighters mark enemy bases, a medic marks rest fires, and Ines and Kaia pencil in what they have found. Ask Ines in Saltby to explain.</small></span><label class="switch"><input type="checkbox" data-pref="intelligentMaps" ${p.intelligentMaps ? 'checked' : ''}> ${p.intelligentMaps ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Battery saver</b><small>Off by default. Caps the game at 30 frames per second and turns off the night glow, so phones stay cooler.</small></span><label class="switch"><input type="checkbox" data-pref="batterySaver" ${p.batterySaver ? 'checked' : ''}> ${p.batterySaver ? 'On' : 'Off'}</label></li></ul>

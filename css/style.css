@@ -203,6 +203,11 @@ legend{font-size:14px;color:var(--mute);margin-bottom:6px;font-weight:500}
 .castbtn[hidden]{display:none!important}
 .rodbtn{right:calc(34px + 68px + var(--sar))}   /* v0.43.3: the Fish button sits just left of the Magic button, in the same white-ring style */
 .rodbtn[hidden]{display:none!important}
+.huntbtn{right:auto;left:calc(26px + var(--sal));bottom:calc(196px + var(--sab));width:60px;height:60px}   /* v0.44: the Hunt button, across the screen from the action button (a deer in the white-ring style) */
+.huntbtn[hidden]{display:none!important}
+.huntbtn.idle{opacity:.55}
+.huntbtn.go{animation:castpulse .35s ease-out}
+body.lefty .huntbtn{left:auto;right:calc(26px + var(--sar))}
 .castbtn span{font-size:11px;font-weight:700;color:#fff;margin-top:-2px}
 
 /* Controls tab */
