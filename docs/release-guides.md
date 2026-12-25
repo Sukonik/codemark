@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Old Paper (v0.45.2)
+
+The Old Paper.
+
 ## Sea and Passage (v0.45.1)
 
 Sea and Passage.

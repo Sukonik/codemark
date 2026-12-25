@@ -1,0 +1,5110 @@
+{
+ "quests": [
+  {
+   "id": "mark_remembers",
+   "title": "The Mark Remembers",
+   "giver": "oren",
+   "appearsWhen": [
+    {
+     "type": "anySkill",
+     "level": 3
+    },
+    {
+     "type": "day",
+     "day": 2
+    }
+   ],
+   "hint": "Someone by the tavern keeps staring at your crest.",
+   "steps": [
+    {
+     "text": "Talk to the traveler by the tavern.",
+     "trigger": {
+      "type": "talk",
+      "npc": "oren"
+     },
+     "dialog": [
+      [
+       "Oren",
+       "Hold on. That {charge} on your crest. Where did House {house} get it?"
+      ],
+      [
+       "Oren",
+       "There's a shrine past the river, older than the kingdoms. Its stones carry the same {charge}."
+      ],
+      [
+       "Oren",
+       "They say the shrine only wakes after dark, and only for the mark it was made for. Go see if it knows you."
+      ]
+     ]
+    },
+    {
+     "text": "Visit the shrine east of the river after dark.",
+     "trigger": {
+      "type": "interact",
+      "target": "shrine",
+      "night": true
+     },
+     "wait": [
+      [
+       "Oren",
+       "The shrine, east past the bridge. After dark, remember."
+      ]
+     ],
+     "dialog": [
+      [
+       "Shrine",
+       "The runes light up one by one until they spell out your {charge}."
+      ],
+      [
+       "Shrine",
+       "A Codemark is the name the world calls you by. This one has been waiting a long time."
+      ],
+      [
+       "",
+       "A sliver of pale stone comes loose in your hand. Lumen hums and burns brighter."
+      ]
+     ],
+     "give": {
+      "shard": 1
+     }
+    },
+    {
+     "text": "Bring the shard back to Oren.",
+     "trigger": {
+      "type": "talk",
+      "npc": "oren"
+     },
+     "wait": [
+      [
+       "Oren",
+       "Did it wake? Bring me whatever it gave you."
+      ]
+     ],
+     "dialog": [
+      [
+       "Oren",
+       "It woke. Then the old houses weren't just stories, and yours was one of them."
+      ],
+      [
+       "Oren",
+       "Keep the shard close. Others carry marks too, and not all of them will be friendly."
+      ],
+      [
+       "Oren",
+       "Take this for the road. I'll be watching where House {house} goes next."
+      ]
+     ],
+     "take": {
+      "shard": 1
+     }
+    }
+   ],
+   "reward": {
+    "gold": 40,
+    "familiar": "radiant"
+   }
+  },
+  {
+   "id": "georgy_arrives",
+   "title": "The Glass Rectangle",
+   "giver": "georgy",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "mark_remembers"
+    },
+    {
+     "type": "anySkill",
+     "level": 3
+    },
+    {
+     "type": "day",
+     "day": 2
+    }
+   ],
+   "hint": "A traveler has made camp east of the shrine, at Wayfarers' Rest.",
+   "steps": [
+    {
+     "text": "Meet the traveler camped east of the shrine.",
+     "dialog": [
+      [
+       "Georgy",
+       "Interesting. Another one carrying a little glass rectangle. Let me guess. No signal?"
+      ],
+      [
+       "Lumen",
+       "Do I know you? My memory appears to be incomplete."
+      ],
+      [
+       "Georgy",
+       "That little light belongs to a man named Jon. Brilliant fellow. Terrible habit of leaving things behind. There is another man, too. Alexander. You'll hear about him eventually."
+      ],
+      [
+       "Georgy",
+       "They came here with tools you don't have. But you have something most people in this world don't: you know how to play the game."
+      ],
+      [
+       "Georgy",
+       "Here. Attach this to your phone. And take some shashlik. Learning magic on an empty stomach is a terrible idea."
+      ],
+      [
+       "",
+       "Georgy gives you a USB-C JumpDrive, three skewers of shashlik and a folded page headed Flamewheel of Emberwell. The drive clicks into your phone and the screen wakes up."
+      ],
+      [
+       "Georgy",
+       "The road east leads to Saltby, a harbor town, then Cairn in the hills. Past those is the Gloomwild, a jungle that bites back, and beyond it seven kingdoms. Start with Saltby. The road is open now, so follow it east."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Georgy",
+     "Eat something. Then open that terminal of yours and learn the page I gave you."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "give": {
+     "jumpdrive": 1,
+     "shashlik": 3
+    },
+    "flags": {
+     "jumpDrive": true,
+     "lumenOrigin": true,
+     "markbookUpgrade": true
+    },
+    "magicEntries": [
+     "red.flamewheel"
+    ]
+   }
+  },
+  {
+   "id": "saltby_welcome",
+   "title": "Salt on the Wind",
+   "giver": "wren",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "georgy_arrives"
+    }
+   ],
+   "hint": "Wren Halloway on the Saltby plaza wants a word.",
+   "steps": [
+    {
+     "text": "Speak with Wren Halloway at the Saltby market plaza.",
+     "dialog": [
+      [
+       "Wren",
+       "You came down the east road? Good. It took a crew a month to clear that washout. I'm Wren Halloway. I used to lead the Wayfinders, until an expedition went somewhere it should not have."
+      ],
+      [
+       "Wren",
+       "Last week a man with a glowing rectangle took a room above the Briny Cup. Paid in coins I had never seen. Asked about the hills and about the jungle, then left before dawn. He kept checking his pocket."
+      ],
+      [
+       "Lumen",
+       "That sounds like someone I should know. I cannot say why."
+      ],
+      [
+       "Wren",
+       "Cairn is in the hills south of the harbor. Take the road past the warehouse. The Stonebound keep it passable now, so go when you are ready. Meet Hamish on the shore, Pell at the water steps, and eat at the Briny Cup first. Sea salt pays well at the market."
+      ],
+      [
+       "",
+       "Wren hands you a small sack of sea salt and a coin purse. Saltby is now on your map."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Wren",
+     "The hills road to Cairn is open now. Edric Stone's lantern posts mark it. Mind the slimes and watch your footing."
+    ]
+   ],
+   "reward": {
+    "gold": 30,
+    "give": {
+     "sea_salt": 4
+    },
+    "flags": {
+     "saltbyWelcome": true,
+     "jonSeenSaltby": true
+    }
+   }
+  },
+  {
+   "id": "hamish_rod",
+   "title": "Listening to the Mackerel",
+   "giver": "hamish",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "georgy_arrives"
+    }
+   ],
+   "hint": "Hamish is fishing at the end of Saltby's shore.",
+   "steps": [
+    {
+     "text": "Talk to Hamish Craig on the Saltby shore.",
+     "dialog": [
+      [
+       "Hamish",
+       "Shh. Hear that? The mackerel say the tide is good. Do not argue with the mackerel."
+      ],
+      [
+       "Hamish",
+       "Stand where the land meets the water and use the action button. Pull in what answers. Take my old rod. It listens better than I do."
+      ],
+      [
+       "",
+       "Hamish hands you a fishing rod. Fishing is now open to you. Mina Calderon buys what you catch, and Dot at the Briny Cup will cook it."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Hamish",
+     "The pier has the best water. Try the end of it."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "give": {
+     "fishing_rod": 1
+    },
+    "flags": {
+     "fishingLesson": true
+    }
+   }
+  },
+  {
+   "id": "pell_mend",
+   "title": "The Gentle Wave",
+   "giver": "pell",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "saltby_welcome"
+    }
+   ],
+   "hint": "Pell Marrow is waiting at the Saltby water steps.",
+   "steps": [
+    {
+     "text": "Speak with Pell Marrow near the water steps.",
+     "dialog": [
+      [
+       "Pell",
+       "So you carry a glass rectangle too. Red magic burns things. It has its uses. White magic mends. In a harbor town you want the second kind."
+      ],
+      [
+       "Pell",
+       "Open the terminal and type: learn white.mend. Then type use white.mend to choose it, and cast it with your magic key. Slowly. The tide does not hurry and neither should you."
+      ],
+      [
+       "",
+       "Pell gives you a terminal entry: Mend of the Tide, a White Magic spell."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Pell",
+     "Type use white.mend in the terminal if your spell key still casts Flamewheel."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "magicEntries": [
+     "white.mend"
+    ],
+    "flags": {
+     "whiteMagicEntry": true
+    }
+   }
+  },
+  {
+   "id": "cairn_charter",
+   "title": "A Mason's Charter",
+   "giver": "orrin",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "saltby_welcome"
+    }
+   ],
+   "hint": "Orrin Slate of the Stonebound waits in Cairn's plaza, south of Saltby.",
+   "steps": [
+    {
+     "text": "Speak with Orrin Slate in Cairn.",
+     "dialog": [
+      [
+       "Orrin",
+       "Cairn. Copper comes out of the ground here and roads go back in. I am Orrin Slate. The Stonebound build what holds."
+      ],
+      [
+       "Orrin",
+       "I built the bridge outside Emberwell. People cross it every day and never thank the bridge. That is the best praise a builder gets."
+      ],
+      [
+       "Orrin",
+       "You want land? Buy it from whoever is selling, no charter needed. The ledger just tells the Stonebound who you are, and opens our guild when you are ready."
+      ],
+      [
+       "",
+       "Orrin hands you a Stonebound builder's charter. Open Construction (C) to see your plots. The charter is your name in our ledger and opens the Stonebound guild. Land never needed it."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Orrin",
+     "Foundation first. Always the foundation. The Yard sells stone and planks."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "give": {
+     "stone": 4,
+     "plank": 2
+    },
+    "flags": {
+     "builderCharter": true
+    }
+   }
+  },
+  {
+   "id": "cairn_brace",
+   "title": "The Faultline Brace",
+   "giver": "gorran",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "saltby_welcome"
+    }
+   ],
+   "hint": "Gorran Flint shores up the upper tunnels in Cairn.",
+   "steps": [
+    {
+     "text": "Speak with Gorran Flint in Cairn.",
+     "dialog": [
+      [
+       "Gorran",
+       "Hm. You carry a glass rectangle. Fine. Earth magic is not for hitting things. It is for stopping tunnels from falling."
+      ],
+      [
+       "Gorran",
+       "Open the terminal. Type: learn red.faultline. Then use red.faultline and cast it. The ground leans in and takes the blow for you."
+      ],
+      [
+       "",
+       "Gorran gives you a terminal entry: Faultline Brace, an Earth spell in Red Magic."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Gorran",
+     "Type use red.faultline if your spell key still casts the flame. Brace before the fight, not during."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "magicEntries": [
+     "red.faultline"
+    ],
+    "flags": {
+     "earthEntry": true
+    }
+   }
+  },
+  {
+   "id": "cairn_axe",
+   "title": "One Swing",
+   "giver": "tova",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "saltby_welcome"
+    }
+   ],
+   "hint": "Tova Grimsdottir of the Red Axe is drilling on the Cairn plaza.",
+   "steps": [
+    {
+     "text": "Speak with Tova Grimsdottir in Cairn.",
+     "dialog": [
+      [
+       "Tova",
+       "Ha! Fresh arms. I am Tova Grimsdottir, head of the Red Axe. We were woodcutters and miners until a Gloomwild beast came down the pass."
+      ],
+      [
+       "Tova",
+       "One swing. That is all it took, and the tool in my hands was a woodcutter's axe. A tool can be a heroic weapon if the hand is honest."
+      ],
+      [
+       "Tova",
+       "Get your melee to level 3, bring ninety gold for the hall dues, and the Red Axe will take you. Trial accepted."
+      ],
+      [
+       "",
+       "Tova marks you for the Red Axe trial. Visit the Red Axe hall when you are ready."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Tova",
+     "Melee three and ninety gold. Then walk into the hall and sign."
+    ]
+   ],
+   "reward": {
+    "gold": 25,
+    "flags": {
+     "redAxeTrial": true
+    }
+   }
+  },
+  {
+   "id": "cairn_seam",
+   "title": "The Sealed Seam",
+   "giver": "esther",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "cairn_charter"
+    }
+   ],
+   "hint": "Esther Flint, a retired mine surveyor, has a map tube and a worried look.",
+   "steps": [
+    {
+     "text": "Speak with Esther Flint in Cairn.",
+     "dialog": [
+      [
+       "Esther",
+       "Forty years surveying and I still count in my sleep. There is a copper seam on my old maps that nobody mines. It was sealed in a hurry."
+      ],
+      [
+       "Esther",
+       "Gorran will not talk about it. Edric will not either. Take this page. It is a copy. Do not show it to the Stonebound before you know why."
+      ],
+      [
+       "",
+       "Esther gives you a copied survey page and 20 gold for your trouble. A later update will follow the seam."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Esther",
+     "Keep the page safe. Some things stay sealed for good reasons, and some for bad ones."
+    ]
+   ],
+   "reward": {
+    "gold": 20,
+    "flags": {
+     "oldSeamLead": true
+    }
+   }
+  },
+  {
+   "id": "gideon_deed",
+   "title": "The Frontier Charter",
+   "giver": "gideon",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "cairn_charter"
+    },
+    {
+     "type": "day",
+     "day": 1
+    }
+   ],
+   "hint": "Lord Gideon Tolland, lord of Emberwell Vale, has been asking after the new builder.",
+   "steps": [
+    {
+     "text": "Speak with Gideon Tolland in Emberwell.",
+     "dialog": [
+      [
+       "Gideon",
+       "So you are the new builder. I am Gideon Tolland. House Tolland holds the Frontier charter, and I sign every deed in the Vale."
+      ],
+      [
+       "Gideon",
+       "My wife Fiona owns the land under the market. She would like the lots south of the brewery kept tidy. Millrow and the Riverside Parcel are yours for the listed price, with or without my blessing. But take my frontier deed anyway: the Vale's crews will build for ten percent less, and I will show you our stall pattern."
+      ],
+      [
+       "Gideon",
+       "Build something with a roof. A deed without a roof is just a rumor."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Gideon",
+     "Millrow and Riverside. The deeds are in your Construction menu."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "tollandDeeds": true
+    }
+   }
+  },
+  {
+   "id": "stolen_harvest",
+   "title": "Stolen Harvest",
+   "giver": "pip_mudsock",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "teahaven"
+    }
+   ],
+   "hint": "Pip Mudsock at the Teahaven terraces says green goobers are raiding the rice paddies.",
+   "steps": [
+    {
+     "text": "Hear Pip Mudsock out at the Teahaven terraces.",
+     "dialog": [
+      [
+       "Pip",
+       "Oh, a tall one! Please, please, listen. Green goobers raided the lower paddies again. Whole sacks of rice, gone overnight."
+      ],
+      [
+       "Pip",
+       "They hauled it up the pass to a camp in Snagwood. Southwest of Emberwell, past the mountain pass. Look for the crooked green flag."
+      ],
+      [
+       "Pip",
+       "I am a farmer. I have a hoe and a very brave hat. Would you take the harvest back?"
+      ],
+      [
+       "",
+       "Pip marks the Snagwood camp for you. Clear it out and come back."
+      ]
+     ]
+    },
+    {
+     "text": "Clear the Goober camp in Snagwood.",
+     "wait": {
+      "flag": "snagwoodCleared"
+     },
+     "again": [
+      [
+       "Pip",
+       "Still green goobers up in Snagwood? Southwest of Emberwell, past the pass. Mind the thicket, it bites."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "base": "snagwood_camp"
+      }
+     ]
+    },
+    {
+     "text": "Tell Pip the harvest is safe.",
+     "dialog": [
+      [
+       "Pip",
+       "The camp is empty? The rice is ours again? Oh, you wonderful tall person. Take these sacks. They were ours anyway."
+      ],
+      [
+       "Moku",
+       "So the goobers lost their cart. Good. Tea calmed us, but it never made us less proud of our rice."
+      ],
+      [
+       "Moku",
+       "Tell your friends in Emberwell that Teahaven pays its debts. We will remember who walked up that pass."
+      ],
+      [
+       "Pip",
+       "And the scarecrow? It ran off with the goobers. I never trusted it."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Pip",
+     "The paddies are quiet and the rice is safe. Say what you like about green goobers, they taught me one thing: a scarecrow is only a scarecrow until it runs away."
+    ]
+   ],
+   "reward": {
+    "gold": 60,
+    "give": {
+     "rice": 6
+    },
+    "flags": {
+     "stolenHarvest": true
+    }
+   }
+  },
+  {
+   "id": "far_chart",
+   "title": "The Far Chart",
+   "giver": "livia_corsini",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "arsenale"
+    }
+   ],
+   "hint": "Livia Corsini at Porto Arsenale wants the far sea charted: six islands nobody has named properly.",
+   "done": [
+    [
+     "Livia",
+     "The chart is on the forum wall. Every island has a name, and every name is already being argued about."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Livia Corsini out at Porto Arsenale.",
+     "dialog": [
+      [
+       "Livia",
+       "East of the old sea there is more sea. We have maps that end in blank blue and a rumour of six islands."
+      ],
+      [
+       "Livia",
+       "Three of any size, three small. Isla Tortuga, Cayo Hueso, Isla Calavera, Cayo Perla, Isla Ron and Roca Negra. Those are the names the old sailors used. Nobody lives on them."
+      ],
+      [
+       "Livia",
+       "Sail out and set foot on each one. The beaches are free to land on, and plots on them are for sale: a house, or a fort. I will sign the deeds."
+      ],
+      [
+       "",
+       "Livia hands you a blank chart. Find all six islands to fill it in."
+      ]
+     ]
+    },
+    {
+     "text": "Find all six far islands.",
+     "wait": {
+      "flag": "farSeaCharted"
+     },
+     "again": [
+      [
+       "Livia",
+       "Six islands, east of the old sea. Keep the sun on your left and watch for the monsters."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "chart": true
+      }
+     ]
+    },
+    {
+     "text": "Show Livia the finished chart.",
+     "dialog": [
+      [
+       "Livia",
+       "All six. The forum will want copies. Take this, and take your pick of the plots, they are yours to buy."
+      ],
+      [
+       "",
+       "The far sea is charted."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 400,
+    "flags": {
+     "farChart": true
+    }
+   }
+  },
+  {
+   "id": "bright_ledger",
+   "title": "The Bright Ledger",
+   "giver": "ingrid_falk",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Ingrid Falk of the Lightguard is chasing marks that do not quite match.",
+   "done": [
+    [
+     "Ingrid",
+     "The ledger is closed. Whatever you chose, you chose it with open eyes. That is more than most of this city can say."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Ingrid Falk out.",
+     "dialog": [
+      [
+       "Ingrid",
+       "Voltgard claims no crime. I write down what I see, and what I see is crates with Kessler marks that are not quite Kessler marks."
+      ],
+      [
+       "Ingrid",
+       "Lio Fenwick gets crates at the lamp works. Ask him, quietly. I need one tag, not a confession."
+      ],
+      [
+       "Ingrid",
+       "Whatever it turns out to be, I will not pretend I did not hear you."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Lio Fenwick at the lamp works about the crate marks.",
+     "wait": {
+      "flag": "ledgerClue"
+     },
+     "again": [
+      [
+       "Ingrid",
+       "Lio Fenwick, at the lamp works. Ask about the marks. Quietly."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "lio_fenwick"
+      }
+     ]
+    },
+    {
+     "text": "Decide who gets the tag: Mila Ehlert at the Radiant Grid, or Saskia Kessler in the back quarter.",
+     "wait": {
+      "flag": "ledgerSettled"
+     },
+     "again": [
+      [
+       "Ingrid",
+       "You have the tag. I will not tell you where it goes. Mila Ehlert would act on it. Saskia Kessler would explain it. Pick one."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "mila_ehlert"
+      },
+      {
+       "npc": "saskia_kessler"
+      }
+     ]
+    },
+    {
+     "text": "Tell Ingrid it is done.",
+     "dialog": [
+      [
+       "Ingrid",
+       "So that is where it went. I will not ask. I do not want to know who is right yet. I want to know first."
+      ],
+      [
+       "Ingrid",
+       "Take this. It is a Lightguard fee, and not a bribe. Probably."
+      ],
+      [
+       "",
+       "The Bright Ledger is closed."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 220,
+    "flags": {
+     "ledgerDone": true
+    }
+   }
+  },
+  {
+   "id": "second_lamp",
+   "title": "A Lamp for Everyone",
+   "giver": "lio_fenwick",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Lio Fenwick wants a lightning lamp ordinary people can afford.",
+   "done": [
+    [
+     "Lio",
+     "The lamp is in a window on the south road. Nobody knows who built it. That is exactly right."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Lio Fenwick out.",
+     "dialog": [
+      [
+       "Lio",
+       "The first lightning lamp took me a year and a lot of eyebrows. The second one should take an afternoon and a bit of copper."
+      ],
+      [
+       "Lio",
+       "Bring me ten copper ore and five slime gel. I will show you the loop, and you will build it with your own hands."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Lio ten copper ore and five slime gel.",
+     "wait": {
+      "flag": "lampBuilt"
+     },
+     "again": [
+      [
+       "Lio",
+       "Ten copper ore and five slime gel. The lamp works sells both if you are short."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "lio_fenwick"
+      }
+     ]
+    },
+    {
+     "text": "Light the lamp with Lio.",
+     "dialog": [
+      [
+       "Lio",
+       "You did it. A stranger built a lamp. Hang it somewhere the street can see."
+      ],
+      [
+       "Lio",
+       "Here is the shop money. And here is a promise: the pattern is yours. Share it, or do not."
+      ],
+      [
+       "",
+       "A Lamp for Everyone is done."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 180,
+    "flags": {
+     "lamplighter": true
+    }
+   }
+  },
+  {
+   "id": "velvet_dinner",
+   "title": "A Place at the Table",
+   "giver": "helga_kessler",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "kesslerInvite"
+    }
+   ],
+   "hint": "Helga Kessler hosts a dinner behind the Velvet Door and wants one bottle brought.",
+   "done": [
+    [
+     "Helga",
+     "Your name is on a card now. A small card, in a drawer, which is where the real power is kept."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Speak with Helga Kessler.",
+     "dialog": [
+      [
+       "Helga",
+       "A dinner is a bottle, a card and a chair. You have the chair, thanks to Henrik. You need a bottle."
+      ],
+      [
+       "Helga",
+       "Bring one bottle of wine. Any wine, as long as it is honest. Then we will see about the card."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Helga a bottle of wine.",
+     "wait": {
+      "flag": "velvetGift"
+     },
+     "again": [
+      [
+       "Helga",
+       "A bottle of wine. Honest, not necessarily expensive. My own cellar sells it at the Velvet Room counter, which I find very funny."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "helga_kessler"
+      }
+     ]
+    },
+    {
+     "text": "Sit at the table.",
+     "dialog": [
+      [
+       "Helga",
+       "Sit. Here, between the lawyer and the engineer. Do not discuss the mills. Do not discuss the rebels. Discuss the weather. It is always lightning."
+      ],
+      [
+       "Helga",
+       "Dinner at the Velvet Room is open to you from now on. Be a kind guest."
+      ],
+      [
+       "",
+       "You are a member of the Velvet Circle."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "velvetMember": true
+    }
+   }
+  },
+  {
+   "id": "jons_relic",
+   "title": "The Dowager's Story",
+   "giver": "ermengarde_pike",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Ermengarde Pike, who is over a hundred, has a story about a traveler.",
+   "done": [
+    [
+     "Ermengarde",
+     "Now you know as much as I do. Which means you know less than you think. That is the best a story can do."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Ermengarde Pike's story.",
+     "dialog": [
+      [
+       "Ermengarde",
+       "Sit. I am over a hundred. Everyone is in a hurry to hear my story, and nobody in a hurry to hear the end."
+      ],
+      [
+       "Ermengarde",
+       "A traveler came through when I was a girl. Dark coat, glyphs sewn in cyan, silver coming into his hair. He fixed one lamp and did not give his name."
+      ],
+      [
+       "Ermengarde",
+       "Konrad keeps something of his. Go to the Quiet Workshop and ask about it. Say Ermengarde sent you. He will pretend not to know what you mean."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Konrad Ehlert at the Quiet Workshop about what the traveler left.",
+     "wait": {
+      "flag": "konradHeard"
+     },
+     "again": [
+      [
+       "Ermengarde",
+       "Konrad, in the quiet workshop south of the plaza. Say I sent you."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "konrad_ehlert"
+      }
+     ]
+    },
+    {
+     "text": "Tell Ermengarde what Konrad said.",
+     "dialog": [
+      [
+       "Ermengarde",
+       "A case with glyphs he cannot read. Yes. That is him. He never wanted to be read."
+      ],
+      [
+       "Ermengarde",
+       "Thank you. Here is something for the walk. And go back to Konrad one day. He will show you the case, if you ask nicely."
+      ],
+      [
+       "",
+       "The Dowager's Story is told."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "flags": {
+     "jonStory": true
+    }
+   }
+  },
+  {
+   "id": "street_sanctuary",
+   "title": "Street Sanctuary",
+   "giver": "greta_ehlert",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Greta Ehlert can ward a whole street, if somebody brings enough sea salt.",
+   "done": [
+    [
+     "Greta",
+     "The street still glows at night. Mila says it is wasteful. Mila has never been scared walking home."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Greta Ehlert out.",
+     "dialog": [
+      [
+       "Greta",
+       "Everyone thinks purification is a spell. It is a recipe. White magic is salt, light and patience, in that order."
+      ],
+      [
+       "Greta",
+       "I can ward a whole street, but I need five measures of sea salt. Good grey salt. Saltby has it, the harbor has it, the Low Tide Inn will not part with it."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Greta five sea salt.",
+     "wait": {
+      "flag": "streetWarded"
+     },
+     "again": [
+      [
+       "Greta",
+       "Five sea salt. From the coast. Do not use table salt, it has no memory of anything."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "greta_ehlert"
+      }
+     ]
+    },
+    {
+     "text": "Walk the warded street with Greta.",
+     "dialog": [
+      [
+       "Greta",
+       "Walk it. Slowly. Feel the lattice on the soles of your feet? That is a street that wants you safe."
+      ],
+      [
+       "Greta",
+       "A reward from the Radiant Grid, and a small promise from me: the next street is yours to choose."
+      ],
+      [
+       "",
+       "Street Sanctuary is complete."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 260,
+    "flags": {
+     "streetSanctuary": true
+    }
+   }
+  },
+  {
+   "id": "puppet_strings",
+   "title": "Puppet Strings",
+   "giver": "caspar_wynn",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Caspar Wynn says someone is paying him to watch you. He would rather tell you who.",
+   "done": [
+    [
+     "Caspar",
+     "A satisfied customer is a customer who forgets I ever said a word. Thank you, House {house}."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Caspar Wynn out.",
+     "dialog": [
+      [
+       "Caspar",
+       "I spy for whoever pays. Lately that is somebody with gold on the cuff. They have asked me about you."
+      ],
+      [
+       "Caspar",
+       "I would sooner sell to you than to them. Go to Lin Sato in the back quarter. Ask about the glowing ink. Come back and I will tell you the rest."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Lin Sato in the back quarter about the glowing ink.",
+     "wait": {
+      "flag": "inkSeen"
+     },
+     "again": [
+      [
+       "Caspar",
+       "Lin Sato, in the back quarter, past the Number Door. The glowing ink. Ask politely."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "lin_sato"
+      }
+     ]
+    },
+    {
+     "text": "Go back to Caspar.",
+     "dialog": [
+      [
+       "Caspar",
+       "Gold spark on the cuff, Kessler ink in the bottle. So my client is a Kessler, and I will not say which. Not because I am loyal. Because I am still being paid."
+      ],
+      [
+       "Caspar",
+       "Take this. It is not a gift. It is the first honest fee I ever sent."
+      ],
+      [
+       "",
+       "Puppet Strings is cut."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 140,
+    "flags": {
+     "puppetKnows": true
+    }
+   }
+  },
+  {
+   "id": "skyframe",
+   "title": "The Skyframe",
+   "giver": "lukas_ehlert",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Prince Lukas Ehlert is building a flying machine and has crashed nine of them.",
+   "done": [
+    [
+     "Lukas",
+     "The tenth is on the roof. The eleventh is in my head. Thank you for the lift."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Lukas Ehlert out.",
+     "dialog": [
+      [
+       "Lukas",
+       "Nine crashes. I counted. The tenth needs a better frame, and a frame needs hands."
+      ],
+      [
+       "Lukas",
+       "Bring me six planks, six copper ore and four slime gel, and we will build the Skyframe together. It will not fly far. It will fly."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Lukas six planks, six copper ore and four slime gel.",
+     "wait": {
+      "flag": "skyBuilt"
+     },
+     "again": [
+      [
+       "Lukas",
+       "Six planks, six copper, four gel. The lamp works sells the ore and the gel. Planks you know where to find."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "lukas_ehlert"
+      }
+     ]
+    },
+    {
+     "text": "Watch the test flight.",
+     "dialog": [
+      [
+       "Lukas",
+       "Stand there. No, further. Okay. Three, two, one."
+      ],
+      [
+       "",
+       "The Skyframe lifts off the roof, wobbles over the plaza for nine seconds, and lands in a hedge to a round of polite applause."
+      ],
+      [
+       "Lukas",
+       "Nine seconds! That is nine seconds more than the ninth one. Take this, and tell no one the hedge was part of the plan."
+      ],
+      [
+       "",
+       "The Skyframe is built."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 300,
+    "flags": {
+     "skyframe": true
+    }
+   }
+  },
+  {
+   "id": "rebel_signal",
+   "title": "The Signal at the Number Door",
+   "giver": "saskia_kessler",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "rebelSide"
+    }
+   ],
+   "hint": "Saskia Kessler wants someone she trusts to carry a signal through the back quarter.",
+   "done": [
+    [
+     "Saskia",
+     "The door knows your knock now. That is the highest honour the back quarter has."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Saskia Kessler out.",
+     "dialog": [
+      [
+       "Saskia",
+       "You kept my tag out of the Lightguard's hands. That makes you the only person I would ask."
+      ],
+      [
+       "Saskia",
+       "I need a signal carried. Mira Tal knows the numbers. Anja knows the room. You walk it through. Do not run. Running looks guilty."
+      ]
+     ]
+    },
+    {
+     "text": "Give Mira Tal the signal.",
+     "wait": {
+      "flag": "signalSent"
+     },
+     "again": [
+      [
+       "Saskia",
+       "Mira Tal first. She walks the south avenue. Give her my mark."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "mira_tal"
+      }
+     ]
+    },
+    {
+     "text": "Take the signal to Anja Ehlert.",
+     "wait": {
+      "flag": "rebelMeeting"
+     },
+     "again": [
+      [
+       "Saskia",
+       "Anja next. She will tell you where the meeting is."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "anja_ehlert"
+      }
+     ]
+    },
+    {
+     "text": "Tell Saskia what you saw at the Number Door.",
+     "dialog": [
+      [
+       "Saskia",
+       "So you saw. No black magic, no ritual. Lamps. Unlicensed lamps. That is what the Grid is afraid of."
+      ],
+      [
+       "Saskia",
+       "You are one of us now, if you want to be. Nobody will ask you to say it out loud."
+      ],
+      [
+       "",
+       "You have joined the rebels of the back quarter."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 320,
+    "flags": {
+     "rebelJoined": true
+    }
+   }
+  },
+  {
+   "id": "lightguard_sweep",
+   "title": "The Sweep of the Back Quarter",
+   "giver": "mila_ehlert",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "orderSide"
+    }
+   ],
+   "hint": "Mila Ehlert wants the back quarter checked for proof, fairly and by the book.",
+   "done": [
+    [
+     "Mila",
+     "A fair sweep. A fair report. I wrote it twice, to be safe. Thank you, House {house}."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Mila Ehlert out.",
+     "dialog": [
+      [
+       "Mila",
+       "A copied mark is a thread. I do not pull threads without a witness. Be my witness."
+      ],
+      [
+       "Mila",
+       "Walk the back quarter with Ingrid Falk, then have Ilse Werner read the wards at the south wall. Report what you saw, not what you hoped."
+      ]
+     ]
+    },
+    {
+     "text": "Walk the back quarter with Ingrid Falk.",
+     "wait": {
+      "flag": "sweepIngrid"
+     },
+     "again": [
+      [
+       "Mila",
+       "Ingrid Falk first. She reads doors better than anyone I know."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "ingrid_falk"
+      }
+     ]
+    },
+    {
+     "text": "Have Ilse Werner read the south wall's wards.",
+     "wait": {
+      "flag": "sweepIlse"
+     },
+     "again": [
+      [
+       "Mila",
+       "Now Ilse. She will tell you what the wall remembers."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "ilse_werner"
+      }
+     ]
+    },
+    {
+     "text": "Report to Mila.",
+     "dialog": [
+      [
+       "Mila",
+       "Thin wards. Clean hinges. A hole someone keeps patching from the inside. That is not black magic. That is somebody caring for a place they are not meant to have."
+      ],
+      [
+       "Mila",
+       "I will record it as it is. A very small matter, and a very large conversation. Thank you."
+      ],
+      [
+       "",
+       "The sweep is done. You stood with the Lightguard."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 320,
+    "flags": {
+     "orderJoined": true
+    }
+   }
+  },
+  {
+   "id": "oasis_routes",
+   "title": "The Dune Riders' Routes",
+   "giver": "tobias_penhallow",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "reachOpen"
+    }
+   ],
+   "hint": "Tobias Penhallow wants two routes across the Barren Reach run and chalked on the board.",
+   "done": [
+    [
+     "Tobias",
+     "Both routes, both times on the board. Captain Kofi will hear about this, whether you like it or not."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Tobias Penhallow out.",
+     "dialog": [
+      [
+       "Tobias",
+       "Two routes. The Oasis Dash is short. The Glass Crags Run is the one riders lie about at the inn."
+      ],
+      [
+       "Tobias",
+       "Run the Dash first. Any time under the limit counts. Step up to the banner and press Start. I will be here with the chalk."
+      ]
+     ]
+    },
+    {
+     "text": "Finish the Oasis Dash in time.",
+     "wait": {
+      "flag": "raceWin_oasis_dash"
+     },
+     "again": [
+      [
+       "Tobias",
+       "Banner out front, Start button, four rings, back to the post. Forty-five seconds is the limit."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "race": "oasis_dash"
+      }
+     ]
+    },
+    {
+     "text": "Hear what Tobias says next.",
+     "dialog": [
+      [
+       "Tobias",
+       "Chalk is up. Now the long one. Out to Darius's camp and back through the crags. Take water. A full skin and a quick horse."
+      ]
+     ]
+    },
+    {
+     "text": "Finish the Glass Crags Run in time.",
+     "wait": {
+      "flag": "raceWin_glass_crags"
+     },
+     "again": [
+      [
+       "Tobias",
+       "Six rings, eighty seconds at the outside. Water first, heroics later."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "race": "glass_crags"
+      }
+     ]
+    },
+    {
+     "text": "Collect the Riders' thanks.",
+     "dialog": [
+      [
+       "Tobias",
+       "That is the board filled. A rider is a person who finishes. House {house}, you finish."
+      ],
+      [
+       "",
+       "The Dune Riders name you one of their own."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 400,
+    "give": {
+     "glass_flask": 1
+    },
+    "flags": {
+     "duneRider": true
+    }
+   }
+  },
+  {
+   "id": "darius_exile",
+   "title": "The Exile's Letter",
+   "giver": "darius_kane",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "reachOpen"
+    }
+   ],
+   "hint": "Darius Kane has a letter for the East Gate and will not say what is in it.",
+   "done": [
+    [
+     "Darius",
+     "I am not exiled. I am stationed. That is a better word, and you gave it to me."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Darius Kane out.",
+     "dialog": [
+      [
+       "Darius",
+       "I will not tell you whose knight I was. I will tell you I wrote a letter. It has been in my pack for six years."
+      ],
+      [
+       "Darius",
+       "Take it to Samira Vale at the East Gate. She will know the hand. Do not read it. Do not look at it as if you want to."
+      ]
+     ]
+    },
+    {
+     "text": "Take Darius's letter to Samira Vale at the East Gate.",
+     "wait": {
+      "flag": "dariusLetter"
+     },
+     "again": [
+      [
+       "Darius",
+       "East Gate, Voltgard. Samira Vale. She counts everyone who goes out and everyone who comes back, and I would like her to count this."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "samira_vale"
+      }
+     ]
+    },
+    {
+     "text": "Bring Samira's answer back to Darius.",
+     "dialog": [
+      [
+       "Darius",
+       "She read it, and then she said something. Tell me."
+      ],
+      [
+       "",
+       "You repeat it: the village drinks, every year, and the gate keeps a bed."
+      ],
+      [
+       "Darius",
+       "...Right. Right. That is more than I deserved."
+      ],
+      [
+       "Darius",
+       "There is a village that still lacks good water. Two glass flasks from Rosa, carried to Samira at the gate, would go on the next caravan. That is the first thing I have sent anyone in years."
+      ]
+     ]
+    },
+    {
+     "text": "Take two glass flasks to Samira Vale at the East Gate.",
+     "wait": {
+      "flag": "dariusFlasks"
+     },
+     "again": [
+      [
+       "Darius",
+       "Rosa Lindqvist at the Dune Glassworks blows them. Two flasks, to Samira at the East Gate. I will pay in advice."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "samira_vale"
+      }
+     ]
+    },
+    {
+     "text": "Hear Darius's decision.",
+     "dialog": [
+      [
+       "Darius",
+       "I will not go back to the gate. I will stay and keep the coals warm. A knight is whoever keeps the one who needs him dry."
+      ],
+      [
+       "",
+       "He pins a small red mark on the lean-to pole."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "flags": {
+     "dariusPardon": true
+    }
+   }
+  },
+  {
+   "id": "ama_water",
+   "title": "The Old Pond",
+   "giver": "ama_owusu",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "reachOpen"
+    }
+   ],
+   "hint": "Ama Owusu says the great oasis is dropping a hand each year, and the pond is older than the road.",
+   "done": [
+    [
+     "Ama",
+     "The pond is full. The secret is out, and I feel lighter for having shared it."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Ama Owusu out.",
+     "dialog": [
+      [
+       "Ama",
+       "The pond drops a hand a year. I have watched it for twelve. Nobody has found where it comes from, and I have stopped asking nicely."
+      ],
+      [
+       "Ama",
+       "I want to see under it. Four pieces of dune glass, melted into a sight-glass by Rosa at the Glassworks, will do it. Take Rosa the glass, then come back to me."
+      ]
+     ]
+    },
+    {
+     "text": "Take four dune glass to Rosa Lindqvist for a sight-glass.",
+     "wait": {
+      "flag": "amaGlass"
+     },
+     "again": [
+      [
+       "Ama",
+       "Four pieces of dune glass to Rosa Lindqvist at the Dune Glassworks. She melts the sight-glass."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "rosa_lindqvist"
+      }
+     ]
+    },
+    {
+     "text": "Hear what Ama saw.",
+     "dialog": [
+      [
+       "Ama",
+       "Old brick, in a ring, with a pipe running west. That is a cistern the Voltgard lamp builders sank when the road was only a rumor. The pipe has a crack."
+      ],
+      [
+       "Ama",
+       "I need a seal, and Tarek at the caravan stop mixes the best. Take him three dune viper scales. They swell wet and hold forever. The vipers hunt the dunes by evening."
+      ]
+     ]
+    },
+    {
+     "text": "Take three dune viper scales to Tarek Basma at the Caravan Stop.",
+     "wait": {
+      "flag": "amaSeal"
+     },
+     "again": [
+      [
+       "Ama",
+       "Three viper scales, to Tarek Basma at the Caravan Stop. The horned vipers hunt the dunes once the sun is low."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "tarek_basma"
+      }
+     ]
+    },
+    {
+     "text": "Hear the pond's old secret.",
+     "dialog": [
+      [
+       "Ama",
+       "Listen. It stopped sinking. The pond was never a spring. It is a cistern, and somebody once cared enough to build one in the middle of nothing."
+      ],
+      [
+       "Ama",
+       "I keep the water. I always did. Now I know why it keeps me. Take my thanks, and take a longer drink than you planned."
+      ],
+      [
+       "",
+       "The oasis will hold twenty more water for you from now on."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 400,
+    "flags": {
+     "oasisSteward": true,
+     "pondSecret": true
+    }
+   }
+  },
+  {
+   "id": "anvil_and_ember",
+   "title": "Anvil and Ember",
+   "giver": "haldor_yun",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "yuholdOpen"
+    }
+   ],
+   "hint": "King Haldor Yun wants twelve blades forged for people who cannot pay.",
+   "done": [
+    [
+     "Haldor",
+     "Twelve blades. Twelve people. Not one invoice. Jin will never admit he is proud, so I will be proud for him."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Haldor Yun out.",
+     "dialog": [
+      [
+       "Haldor",
+       "My son Jin forges blades for commoners for free. I tell him it is a bad business. He tells me it is a good kingdom. He is right and I will deny it."
+      ],
+      [
+       "Haldor",
+       "Take him eight ore and four logs. He will not ask for them. That is why you are bringing them."
+      ]
+     ]
+    },
+    {
+     "text": "Take Jin Yun eight ore and four logs.",
+     "wait": {
+      "flag": "jinOre"
+     },
+     "again": [
+      [
+       "Haldor",
+       "Eight ore, four logs, to Jin at Hammer Row. The ore sells in the market, the logs come off any tree."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "jin_yun"
+      }
+     ]
+    },
+    {
+     "text": "Hear Haldor's thanks.",
+     "dialog": [
+      [
+       "Haldor",
+       "Jin says it was nothing. Jin says that about everything. Here, for the trouble. And House {house}, the forges of Yuhold are open to you."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 600,
+    "flags": {
+     "forgeFriend": true
+    }
+   }
+  },
+  {
+   "id": "ketta_sunlight",
+   "title": "A Little Sunlight",
+   "giver": "ketta_deepstone",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "hammerdeepOpen"
+    }
+   ],
+   "hint": "Ketta Deepstone has never seen the sun and wants a piece of it.",
+   "done": [
+    [
+     "Ketta",
+     "I held it up to the lamp last night and it glowed. I think it remembers."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Ketta Deepstone out.",
+     "dialog": [
+      [
+       "Ketta",
+       "I have heard that dune glass keeps the sun in it, the way a pot keeps soup warm. Is that true? Please say yes."
+      ],
+      [
+       "Ketta",
+       "Three pieces would do it. Rosa Lindqvist blows them in the Barren Reach. I would go myself but I would need the hat."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Ketta Deepstone three dune glass. Dagna Flintvein at the Lens Works sells it.",
+     "wait": {
+      "flag": "kettaGlass"
+     },
+     "again": [
+      [
+       "Ketta",
+       "Three pieces of dune glass. Dagna at the Lens Works keeps a little for her lenses, and she will sell you some. They are warm, I am told."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "dagna_flintvein"
+      },
+      {
+       "npc": "ketta_deepstone"
+      }
+     ]
+    },
+    {
+     "text": "Hear Ketta's thanks.",
+     "dialog": [
+      [
+       "Ketta",
+       "I will keep the sun in a drawer and take it out when the market is quiet. House {house}, the Deep Market will always buy from you at a fair price."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "flags": {
+     "kettaFriend": true
+    }
+   }
+  },
+  {
+   "id": "bad_air",
+   "title": "The Bad Air",
+   "giver": "pavel_deepwell",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "hammerdeepOpen"
+    }
+   ],
+   "hint": "Pavel Deepwell needs filter wool for the Gem Street vents.",
+   "done": [
+    [
+     "Pavel",
+     "The Gem Street air is clean again. Dwarves are breathing deeper and complaining less."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Pavel Deepwell out.",
+     "dialog": [
+      [
+       "Pavel",
+       "The vents on Gem Street clog with soot. I need filter wool, and the best wool comes from ash weasels. They live in the deep mines."
+      ],
+      [
+       "Pavel",
+       "Six ash pelts would do the whole street. Be careful. They are quick, and the mines hold worse things."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Pavel Deepwell six ash pelts. Ash weasels run on the south strip of Deepstone.",
+     "wait": {
+      "flag": "pavelPelts"
+     },
+     "again": [
+      [
+       "Pavel",
+       "Six ash pelts from the ash weasels on the south strip, past the Deep Lake path. They are quick, and more than half of them leave a pelt. Come back when you have six."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "xy": [
+        190,
+        634
+       ],
+       "name": "The ash weasel strip"
+      },
+      {
+       "npc": "pavel_deepwell"
+      }
+     ]
+    },
+    {
+     "text": "Hear Pavel's thanks.",
+     "dialog": [
+      [
+       "Pavel",
+       "Breathe in. That is your work. Take this, for lungs well spent."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 600,
+    "flags": {
+     "pavelFriend": true
+    }
+   }
+  },
+  {
+   "id": "three_crowns",
+   "title": "The Three Crowns of Yuhold",
+   "giver": "ilvane_rook",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "yuholdOpen"
+    }
+   ],
+   "hint": "Three elven princesses have vanished. Ilvane Rook, the envoy of their houses, is asking for help in Yuhold.",
+   "done": [
+    [
+     "Haldor",
+     "The Three Crowns are restored, and so is the sense of humor of at least two houses."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Ilvane Rook out.",
+     "dialog": [
+      [
+       "Ilvane",
+       "Three princesses, three houses, three disappearances. A dark elf, a wood elf and a high elf. I am the only envoy left standing in Yuhold."
+      ],
+      [
+       "Ilvane",
+       "King Haldor Yun has agreed to help us. Go and see him. He will tell you where to start, and the compass in your bag will show you the way."
+      ]
+     ]
+    },
+    {
+     "text": "A Royal Assignment: speak with King Haldor Yun.",
+     "wait": {
+      "flag": "crownsMet"
+     },
+     "again": [
+      [
+       "Ilvane",
+       "King Haldor is at his anvil on Anvil Plaza. Follow your compass."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "haldor_yun"
+      }
+     ]
+    },
+    {
+     "text": "The Emerald Prisoner: free Peri Vel'Shara at Whisperwind Vault.",
+     "wait": {
+      "flag": "crownsPeri"
+     },
+     "again": [
+      [
+       "Ilvane",
+       "Peri is held in Whisperwind Vault, out in the Barren Reach sand."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "base": "whisperwind_vault"
+      }
+     ],
+     "rescue": "crowns_peri"
+    },
+    {
+     "text": "The Silverbough Captive: free Tauri Silverbough at Silverthorn Prison.",
+     "wait": {
+      "flag": "crownsTauri"
+     },
+     "again": [
+      [
+       "Ilvane",
+       "Tauri is in Silverthorn Prison, a hedge-walled pen in the Reach."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "base": "silverthorn_prison"
+      }
+     ],
+     "rescue": "crowns_tauri"
+    },
+    {
+     "text": "The Princess and the Beast: defeat Cerberus and free Elin Dawnflare.",
+     "wait": {
+      "flag": "crownsElin"
+     },
+     "again": [
+      [
+       "Ilvane",
+       "Elin is in Cerberus Hollow. Bring something that can handle three heads."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "base": "cerberus_hollow"
+      }
+     ],
+     "rescue": "crowns_elin"
+    },
+    {
+     "text": "A General's Wounded Pride: defeat Zevi Aetherveil in single combat.",
+     "wait": {
+      "flag": "crownsZevi"
+     },
+     "again": [
+      [
+       "Ilvane",
+       "Zevi is waiting at the Windbreak Court. She wants a fair duel, and she will not send help."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "base": "windbreak_court"
+      }
+     ],
+     "rescue": "crowns_zevi"
+    },
+    {
+     "text": "The Three Crowns Restored: return to King Haldor Yun.",
+     "wait": {
+      "flag": "crownsPaid"
+     },
+     "again": [
+      [
+       "Ilvane",
+       "Haldor is waiting at his court. Nobody has to come with you."
+      ]
+     ],
+     "mapTargets": [
+      {
+       "npc": "haldor_yun"
+      }
+     ],
+     "finish": true
+    }
+   ],
+   "reward": {
+    "flags": {
+     "crownsQuestDone": true
+    }
+   }
+  },
+  {
+   "id": "rough_start",
+   "title": "Rough Start",
+   "giver": "gilda_deepstone",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "hammerdeepOpen"
+    }
+   ],
+   "hint": "Gilda Deepstone will teach gem cutting for three rough amethysts.",
+   "done": [
+    [
+     "Gilda",
+     "The bench is yours whenever the hall is open. Mind the felt."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Gilda Deepstone out.",
+     "dialog": [
+      [
+       "Gilda",
+       "Every apprentice starts with amethyst. It is forgiving, and it is purple, which helps morale."
+      ],
+      [
+       "Gilda",
+       "Mine a stone seam in Hammerdeep with a pick. Rough gems come out of the rock sometimes. Bring me three amethysts."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Gilda Deepstone three rough amethysts. Mine the stone seams in Deepstone's cavern.",
+     "wait": {
+      "flag": "gildaRough"
+     },
+     "mapTargets": [
+      {
+       "npc": "gilda_deepstone"
+      }
+     ],
+     "again": [
+      [
+       "Gilda",
+       "Three rough amethysts. Swing a pick at the stone seams in the cavern."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Gilda's thanks.",
+     "dialog": [
+      [
+       "Gilda",
+       "Welcome to the bench. Take this for your first saw blade, and for the second one, which you will break."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 400,
+    "flags": {
+     "gildaFriend": true
+    }
+   }
+  },
+  {
+   "id": "lake_lamp",
+   "title": "A Lantern for the Lake",
+   "giver": "rolf_emberstone",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "hammerdeepOpen"
+    }
+   ],
+   "hint": "Rolf Emberstone wants a moonscale carp to light the end of the pier.",
+   "done": [
+    [
+     "Rolf",
+     "The lantern is lit. The water has gone silver. I may sit here until morning, whenever that is."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Rolf Emberstone out.",
+     "dialog": [
+      [
+       "Rolf",
+       "The old dock keepers say the lake keeps one fish that shines like a moon. I do not need to catch it, I only want to see it."
+      ],
+      [
+       "Rolf",
+       "Take a rod and cave bait out on the pier. Level six fishing, or luck."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Rolf Emberstone a moonscale carp. Fish off the Deep Lake Dock.",
+     "wait": {
+      "flag": "rolfCarp"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        222,
+        613
+       ],
+       "name": "The Deep Lake Dock"
+      },
+      {
+       "npc": "rolf_emberstone"
+      }
+     ],
+     "again": [
+      [
+       "Rolf",
+       "A moonscale carp, from the deep lake. Rod and cave bait, off the end of the pier. If the fish are shy, the dock keeper has one for a fair price."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Rolf's thanks.",
+     "dialog": [
+      [
+       "Rolf",
+       "Look at that. Take the pier lantern for your house. It is a little silver, a little blue, and entirely yours."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "flags": {
+     "rolfFriend": true
+    }
+   }
+  },
+  {
+   "id": "tidegate_writ",
+   "title": "The Writ of the Tides",
+   "giver": "wayan_suryadi",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "yuholdOpen"
+    }
+   ],
+   "hint": "Wayan Suryadi says the envoy at the Tidegate can open the chain, for a gift of pearls.",
+   "done": [
+    [
+     "Wayan",
+     "The chain is up and the sea road is open. Safe water, and mind the reef at the landing."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Wayan Suryadi out.",
+     "dialog": [
+      [
+       "Wayan",
+       "The chain across the gate is for counting. To cross it, you need the Writ of the Tides from the envoy, Dewi Anggraini. She is in the pavilion on the north street."
+      ],
+      [
+       "Wayan",
+       "The custom is a gift from the isles: three lagoon pearls, or one black pearl. Dive for them in the Twelve Isles, or buy them from the pearl hut. Either is welcome. Nobody asks which."
+      ],
+      [
+       "Wayan",
+       "The pearl dives are at Thila Reef Cay, Faru Ring and Muli Shoal in the Twelve Isles, the green islands in the water band west of here. Sail out from any pier, stand on the shore by the water and press Act to dive. Your World Map marks the spots."
+      ]
+     ]
+    },
+    {
+     "text": "Give Dewi Anggraini three lagoon pearls or one black pearl. Dive for pearls at Thila Reef Cay, Faru Ring or Muli Shoal in the Twelve Isles (sail there, stand on the shore by the water, press Act).",
+     "wait": {
+      "flag": "tidegateOpen"
+     },
+     "mapTargets": [
+      {
+       "npc": "dewi_anggraini"
+      },
+      {
+       "place": "ti_thila"
+      },
+      {
+       "place": "ti_faru"
+      },
+      {
+       "place": "ti_muli"
+      }
+     ],
+     "again": [
+      [
+       "Dewi",
+       "A gift from the isles: three lagoon pearls, or one black pearl. Then I will write your Writ."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Wayan's farewell.",
+     "dialog": [
+      [
+       "Wayan",
+       "The Writ is in, the chain is lifting. Thalassor is on the other side. Go well."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "kingdom5Linked": true
+    }
+   }
+  },
+  {
+   "id": "raja_table",
+   "title": "A Gift for the Raja's Table",
+   "giver": "raden_hartono",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "kingdom5Linked"
+    }
+   ],
+   "hint": "Raden Hartono, steward of the Raja's Pendopo in Tirtana, wants five cloves and three nutmegs for the Raja's tea.",
+   "done": [
+    [
+     "Raden",
+     "The Raja tasted it and said nothing. That is the highest praise this house gives. Welcome to Thalassor."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Raden Hartono out.",
+     "dialog": [
+      [
+       "Raden",
+       "The Raja takes tea in the Pendopo each evening. A gift for the table is the custom for a newcomer: five cloves and three nutmegs, no more and no less."
+      ],
+      [
+       "Raden",
+       "You can buy them at the Spice Exchange here, or at the customs hall at the Tidegate. Either will do. I will not ask which."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Raden Hartono five cloves and three nutmegs.",
+     "wait": {
+      "flag": "rajaTable"
+     },
+     "mapTargets": [
+      {
+       "npc": "raden_hartono"
+      }
+     ],
+     "again": [
+      [
+       "Raden",
+       "Five cloves and three nutmegs, for the Raja's tea. The Spice Exchange sells them, as does the customs hall at the Tidegate."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Raden's thanks.",
+     "dialog": [
+      [
+       "Raden",
+       "Tonight the Raja will taste the tea. I will let you know if there is a word. There will not be. That is how you will know."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "flags": {
+     "tirtanaWelcomed": true
+    }
+   }
+  },
+  {
+   "id": "reef_welcome",
+   "title": "Down to the Reef",
+   "giver": "pak_dimas",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "kingdom5Linked"
+    }
+   ],
+   "hint": "Pak Dimas on the Tirtana shore hands out a diver's set and a key. Dive in, and reach Coral Square through the Coral Gate.",
+   "done": [
+    [
+     "Pak Dimas",
+     "You are in! I knew the reef would like you. Remember: polite, patient, and do not hit the clams."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Talk to Pak Dimas by the Tirtana shore.",
+     "dialog": [
+      [
+       "Pak Dimas",
+       "A whole town under the waves, and it is the friendliest one I know. Do not hit anything first and everything is polite."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Pak Dimas for a diver's set and a reef key, then dive from the Tirtana dive pier on the east shore (it is marked on your World Map and the compass will guide you).",
+     "wait": {
+      "flag": "reefKitGiven"
+     },
+     "mapTargets": [
+      {
+       "npc": "pak_dimas"
+      },
+      {
+       "dive": "tirtana_dive"
+      }
+     ],
+     "again": [
+      [
+       "Pak Dimas",
+       "Talk to me properly and I will hand over a set and a key. Then take the pier to the east, stand at the end and press Dive."
+      ]
+     ]
+    },
+    {
+     "text": "Show the key to Sitti Aminah at the Coral Gate.",
+     "wait": {
+      "flag": "coralSquareOpen"
+     },
+     "mapTargets": [
+      {
+       "npc": "sitti_aminah"
+      }
+     ],
+     "again": [
+      [
+       "Pak Dimas",
+       "The gate is past the wilds, at the far east wall. Sitti Aminah keeps it. A coral key will do."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "reefWelcomed": true
+    }
+   }
+  },
+  {
+   "id": "ketak_missions",
+   "title": "Ketak Missions",
+   "giver": "oren_vale",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "coralSquareOpen"
+    }
+   ],
+   "hint": "Oren Vale at the Ketak Guild sets three missions. Each rank sharpens the Thatch siblings' powers when they travel with you.",
+   "done": [
+    [
+     "Oren Vale",
+     "Survey, Chart and Deep Dive. You are Ketak through and through."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Talk to Oren Vale at the Ketak Guild.",
+     "dialog": [
+      [
+       "Oren Vale",
+       "Three missions. Survey: bring 2 sea fans and 4 coral shards. Chart: bring 2 pearls and 3 sea silk, with the Current-Pilots and Coral-Splicers vouching for you. Deep Dive: bring 3 sulfur crystals and a black pearl, with the Vent-Tappers and Pearl-Wardens vouching."
+      ]
+     ]
+    },
+    {
+     "text": "Survey: bring Oren 2 sea fans and 4 coral shards.",
+     "wait": {
+      "flag": "ketakRank1"
+     },
+     "mapTargets": [
+      {
+       "npc": "oren_vale"
+      }
+     ],
+     "again": [
+      [
+       "Oren Vale",
+       "Two sea fans and four coral shards. Coral trees give shards, and fans turn up now and then."
+      ]
+     ]
+    },
+    {
+     "text": "Chart: befriend the Current-Pilots (Bayu Arus) and Coral-Splicers (Wulan Karang), then bring Oren 2 pearls and 3 sea silk.",
+     "wait": {
+      "flag": "ketakRank2"
+     },
+     "mapTargets": [
+      {
+       "npc": "bayu_arus"
+      },
+      {
+       "npc": "wulan_karang"
+      },
+      {
+       "npc": "oren_vale"
+      }
+     ],
+     "again": [
+      [
+       "Oren Vale",
+       "Get Bayu and Wulan on your side first. Then two pearls and three sea silk."
+      ]
+     ]
+    },
+    {
+     "text": "Deep Dive: befriend the Vent-Tappers (Dewa Bakti) and Pearl-Wardens (Ni Made Sekar), then bring Oren 3 sulfur crystals and a black pearl.",
+     "wait": {
+      "flag": "ketakRank3"
+     },
+     "mapTargets": [
+      {
+       "npc": "dewa_bakti"
+      },
+      {
+       "npc": "ni_made_sekar"
+      },
+      {
+       "npc": "oren_vale"
+      }
+     ],
+     "again": [
+      [
+       "Oren Vale",
+       "Dewa and Ni Made first. Then three sulfur crystals and a black pearl, the rarest of the lot."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 870,
+    "flags": {
+     "ketakMaster": true
+    }
+   }
+  },
+  {
+   "id": "marine_research",
+   "title": "Marine Research",
+   "giver": "joko_prasetyo",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "day",
+     "day": 2
+    }
+   ],
+   "hint": "Joko Prasetyo at Joko's Yard in Tirtana wants reef samples. Each run gives you a diving upgrade.",
+   "done": [
+    [
+     "Joko Prasetyo",
+     "Three runs, three upgrades. The yard owes you a boat, and a good deal of thanks."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Talk to Joko Prasetyo at his yard in Tirtana.",
+     "dialog": [
+      [
+       "Joko Prasetyo",
+       "Three sample runs. First: 3 coral shards and a sea fan. Second: 3 sea silk and a pearl. Third: 2 sulfur crystals and a black pearl. Each one gets you a diving upgrade."
+      ]
+     ]
+    },
+    {
+     "text": "Run 1: bring Joko 3 coral shards and a sea fan.",
+     "wait": {
+      "flag": "marineRank1"
+     },
+     "mapTargets": [
+      {
+       "npc": "joko_prasetyo"
+      }
+     ],
+     "again": [
+      [
+       "Joko Prasetyo",
+       "Three coral shards and a sea fan. The reef off the Coral Wilds has plenty."
+      ]
+     ]
+    },
+    {
+     "text": "Run 2: bring Joko 3 sea silk and a pearl.",
+     "wait": {
+      "flag": "marineRank2"
+     },
+     "mapTargets": [
+      {
+       "npc": "joko_prasetyo"
+      }
+     ],
+     "again": [
+      [
+       "Joko Prasetyo",
+       "Three sea silk and a pearl. The Floating Market is a good place to ask."
+      ]
+     ]
+    },
+    {
+     "text": "Run 3: bring Joko 2 sulfur crystals and a black pearl.",
+     "wait": {
+      "flag": "marineRank3"
+     },
+     "mapTargets": [
+      {
+       "npc": "joko_prasetyo"
+      }
+     ],
+     "again": [
+      [
+       "Joko Prasetyo",
+       "Two sulfur crystals and a black pearl. Both live deep, near the vents."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 700,
+    "flags": {
+     "marineMaster": true
+    }
+   }
+  },
+  {
+   "id": "lit_lamp",
+   "title": "Oil for the Lit Lamp",
+   "giver": "tala_mangubat",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "day",
+     "day": 2
+    }
+   ],
+   "hint": "Tala Mangubat, keeper of the Lit Lamp in Kawayan, needs four coconuts and a piece of sea glass to keep the lamp burning.",
+   "done": [
+    [
+     "Tala",
+     "The lamp is brighter and the shelves are warmer. You are welcome in the Archive any hour. Welcome to Shademere."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Tala Mangubat out.",
+     "dialog": [
+      [
+       "Tala",
+       "The lamp in this house has not been out since before my grandmother. It burns coconut oil, and the lens behind it is a piece of sea glass. Both are wearing thin."
+      ],
+      [
+       "Tala",
+       "Four coconuts and one piece of sea glass. The Palengke sells the coconuts and Tirtana's jewel hall sells the glass. Either way, I will not ask where you got them."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Tala Mangubat four coconuts and a piece of sea glass.",
+     "wait": {
+      "flag": "litLampFed"
+     },
+     "mapTargets": [
+      {
+       "npc": "tala_mangubat"
+      }
+     ],
+     "again": [
+      [
+       "Tala",
+       "Four coconuts and a piece of sea glass for the lamp. The Palengke sells coconuts, and the jewel hall in Tirtana sells the glass."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Tala's thanks.",
+     "dialog": [
+      [
+       "Tala",
+       "Look at that. Brighter than it has been in years. A kingdom is a lot of people keeping small things lit. Thank you for keeping one."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 220,
+    "flags": {
+     "kawayanWelcomed": true
+    }
+   }
+  },
+  {
+   "id": "rope_terraces",
+   "title": "Rope for the Terraces",
+   "giver": "berting_ocampo",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "day",
+     "day": 2
+    }
+   ],
+   "hint": "Berting Ocampo, keeper of the Rice Granary in Lumot, needs six lengths of abaca rope to re-lash the rice terraces. Kawayan's Palengke sells it.",
+   "done": [
+    [
+     "Berting",
+     "The lower steps are lashed and the rice is dry. Lumot owes you a bowl and a bed."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Berting Ocampo out.",
+     "dialog": [
+      [
+       "Berting",
+       "The terraces are held together by rope and a great deal of hope. The lashings are fraying. Six lengths of abaca rope will do it."
+      ],
+      [
+       "Berting",
+       "The Palengke in Kawayan sells it, and so does Doray at the Trading Post here. Either way is fine."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Berting Ocampo six lengths of abaca rope.",
+     "wait": {
+      "flag": "terraceRoped"
+     },
+     "mapTargets": [
+      {
+       "npc": "berting_ocampo"
+      }
+     ],
+     "again": [
+      [
+       "Berting",
+       "Six lengths of abaca rope. The Palengke in Kawayan sells it, and Doray's Trading Post up here does too."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Berting's thanks.",
+     "dialog": [
+      [
+       "Berting",
+       "Look at those steps. Tight as a drum. It will hold until the next big rain, and then we will do it again. That is farming."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 260,
+    "flags": {
+     "lumotWelcomed": true
+    }
+   }
+  },
+  {
+   "id": "two_halves",
+   "title": "The Two Halves",
+   "giver": "sising_lacsamana",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "litLampFed"
+    },
+    {
+     "type": "flag",
+     "id": "urulokSlain"
+    }
+   ],
+   "hint": "Sising Lacsamana in Lumot wants to join the Scriptorium's wet pages with the dry ones the Lit Lamp keeps in Kawayan.",
+   "done": [
+    [
+     "Sising",
+     "A note arrived while we were reading. One word and a signature. 'Both. J.' I think he has known since the hill road. I choose to find that charming."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Sising Lacsamana out.",
+     "dialog": [
+      [
+       "Sising",
+       "Jon Saphir wrote to say he wanted the old books. I told him the lamp in Kawayan keeps the dry half and I keep the wet half. He wrote back one word. 'Both.' I have been thinking about that word."
+      ],
+      [
+       "Sising",
+       "You fed the lamp and you felled the beast that nobody could. Tala will give you the dry pages for that, and only for that. Ask her, then bring them here and we will see what the two halves say."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Tala Mangubat for the dry half.",
+     "wait": {
+      "flag": "dryHalfGot"
+     },
+     "mapTargets": [
+      {
+       "npc": "tala_mangubat"
+      }
+     ],
+     "again": [
+      [
+       "Tala",
+       "The dry pages are for someone who fed the lamp and walked out of a dragon's hill. Come back when you have done both."
+      ]
+     ]
+    },
+    {
+     "text": "Bring the dry folio to Sising in Lumot.",
+     "wait": {
+      "flag": "halvesJoined"
+     },
+     "mapTargets": [
+      {
+       "npc": "sising_lacsamana"
+      }
+     ],
+     "again": [
+      [
+       "Sising",
+       "Bring me the dry folio from Kawayan. I will hold the wet pages flat."
+      ]
+     ]
+    },
+    {
+     "text": "Read the Lamplit Folio.",
+     "dialog": [
+      [
+       "Sising",
+       "Keep it. It is yours to carry, and it is only paper if nobody is reading it. If you ever stand next to a lamp again, open it."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 600,
+    "flags": {
+     "lampTrailDone": true
+    }
+   },
+   "requiresAll": true
+  },
+  {
+   "id": "unlit_road",
+   "title": "The Unlit Road",
+   "giver": "ramon_abiad",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lampTrailDone"
+    }
+   ],
+   "hint": "Kapitan Ramon Abiad in Lumot knows what the Lamplit Folio points to: the Unlit Road, north of Merienda Green. The way to Kingdom 7.",
+   "done": [
+    [
+     "Ramon",
+     "Past the gate already? Good. Lumot will keep the lamp. You go and find out what is at the end of the road."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Show Kapitan Ramon Abiad the Lamplit Folio.",
+     "dialog": [
+      [
+       "Ramon",
+       "The Lamplit Folio. Sising wrote to me about it. It points to a road of lamps that the old guides cut, north of the Tea Party green. Nobody has lit them in my lifetime."
+      ],
+      [
+       "Ramon",
+       "The gate at the top of Merienda Green is shut. Warden Pia Lacson has the bar. Bring her the folio, six coconuts for lamp oil and two lengths of abaca rope for the line. I will tell her you are coming."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Pia Lacson the folio, six coconuts and two lengths of abaca rope at the north gate of Merienda Green.",
+     "wait": {
+      "flag": "k7RoadOpen"
+     },
+     "mapTargets": [
+      {
+       "npc": "pia_lacson"
+      }
+     ],
+     "again": [
+      [
+       "Ramon",
+       "Pia keeps the gate at the north edge of Merienda Green. The folio, six coconuts, two lengths of rope. The Palengke in Kawayan sells the rope and the coconuts."
+      ]
+     ]
+    },
+    {
+     "text": "Look north.",
+     "dialog": [
+      [
+       "Pia",
+       "There it is. The Unlit Road. It runs north into a dry, wide country, and past that it is a story. It is DRAFT, so write your own."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 800,
+    "flags": {
+     "unlitRoadDone": true
+    }
+   }
+  },
+  {
+   "id": "last_harvest_golden_pineapple",
+   "title": "The Last Harvest: Golden Pineapple Estate",
+   "giver": "mo_golden_pineapple",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_golden_pineapple"
+    }
+   ],
+   "hint": "Kaimana Reyes-Hale would like one last harvest before retiring from Golden Pineapple Estate. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Kaimana Reyes-Hale",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_golden_pineapple": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Kaimana Reyes-Hale out about one last harvest.",
+     "dialog": [
+      [
+       "Kaimana Reyes-Hale",
+       "Every year I bring in the pineapple rows and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Kaimana Reyes-Hale",
+       "Bring me six baskets of pineapple and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Kaimana Reyes-Hale six pineapple for the last harvest.",
+     "wait": {
+      "flag": "lhDone_golden_pineapple"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_golden_pineapple"
+      }
+     ],
+     "again": [
+      [
+       "Kaimana Reyes-Hale",
+       "Six baskets of pineapple. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_passion_valley",
+   "title": "The Last Harvest: Passion Valley Manor",
+   "giver": "mo_passion_valley",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_passion_valley"
+    }
+   ],
+   "hint": "Dalu Okpara-Wen would like one last harvest before retiring from Passion Valley Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Dalu Okpara-Wen",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_passion_valley": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Dalu Okpara-Wen out about one last harvest.",
+     "dialog": [
+      [
+       "Dalu Okpara-Wen",
+       "Every year I bring in the passion vines and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Dalu Okpara-Wen",
+       "Bring me six baskets of passion fruit and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Dalu Okpara-Wen six passion fruit for the last harvest.",
+     "wait": {
+      "flag": "lhDone_passion_valley"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_passion_valley"
+      }
+     ],
+     "again": [
+      [
+       "Dalu Okpara-Wen",
+       "Six baskets of passion fruit. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_crimson_hibiscus",
+   "title": "The Last Harvest: Crimson Hibiscus Manor",
+   "giver": "mo_crimson_hibiscus",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_crimson_hibiscus"
+    }
+   ],
+   "hint": "Lehua Quan would like one last harvest before retiring from Crimson Hibiscus Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Lehua Quan",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_crimson_hibiscus": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Lehua Quan out about one last harvest.",
+     "dialog": [
+      [
+       "Lehua Quan",
+       "Every year I bring in the hibiscus hedges and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Lehua Quan",
+       "Bring me six baskets of hibiscus flowers and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Lehua Quan six hibiscus flowers for the last harvest.",
+     "wait": {
+      "flag": "lhDone_crimson_hibiscus"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_crimson_hibiscus"
+      }
+     ],
+     "again": [
+      [
+       "Lehua Quan",
+       "Six baskets of hibiscus flowers. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_sunset_winery",
+   "title": "The Last Harvest: Sunset Coast Winery",
+   "giver": "mo_sunset_winery",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_sunset_winery"
+    }
+   ],
+   "hint": "Captain Raul Pemberton would like one last harvest before retiring from Sunset Coast Winery. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Captain Raul Pemberton",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_sunset_winery": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Captain Raul Pemberton out about one last harvest.",
+     "dialog": [
+      [
+       "Captain Raul Pemberton",
+       "Every year I bring in the sunset terraces and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Captain Raul Pemberton",
+       "Bring me six baskets of pineapple and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Captain Raul Pemberton six pineapple for the last harvest.",
+     "wait": {
+      "flag": "lhDone_sunset_winery"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_sunset_winery"
+      }
+     ],
+     "again": [
+      [
+       "Captain Raul Pemberton",
+       "Six baskets of pineapple. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_mandarin_coast",
+   "title": "The Last Harvest: Mandarin Coast Estate",
+   "giver": "mo_mandarin_coast",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_mandarin_coast"
+    }
+   ],
+   "hint": "Bao Tideman would like one last harvest before retiring from Mandarin Coast Estate. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Bao Tideman",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_mandarin_coast": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Bao Tideman out about one last harvest.",
+     "dialog": [
+      [
+       "Bao Tideman",
+       "Every year I bring in the mandarin terraces and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Bao Tideman",
+       "Bring me six baskets of mandarins and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Bao Tideman six mandarins for the last harvest.",
+     "wait": {
+      "flag": "lhDone_mandarin_coast"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_mandarin_coast"
+      }
+     ],
+     "again": [
+      [
+       "Bao Tideman",
+       "Six baskets of mandarins. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_crimson_flower_winery",
+   "title": "The Last Harvest: Crimson Flower Winery",
+   "giver": "mo_crimson_flower_winery",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_crimson_flower_winery"
+    }
+   ],
+   "hint": "Dame Hibiki Alvarado would like one last harvest before retiring from Crimson Flower Winery. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Dame Hibiki Alvarado",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_crimson_flower_winery": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Dame Hibiki Alvarado out about one last harvest.",
+     "dialog": [
+      [
+       "Dame Hibiki Alvarado",
+       "Every year I bring in the flower presses and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Dame Hibiki Alvarado",
+       "Bring me six baskets of passion fruit and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Dame Hibiki Alvarado six passion fruit for the last harvest.",
+     "wait": {
+      "flag": "lhDone_crimson_flower_winery"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_crimson_flower_winery"
+      }
+     ],
+     "again": [
+      [
+       "Dame Hibiki Alvarado",
+       "Six baskets of passion fruit. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_tropical_honey",
+   "title": "The Last Harvest: Tropical Honey Farm",
+   "giver": "mo_tropical_honey",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_tropical_honey"
+    }
+   ],
+   "hint": "Uncle Maka Dellacroix would like one last harvest before retiring from Tropical Honey Farm. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Uncle Maka Dellacroix",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_tropical_honey": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Uncle Maka Dellacroix out about one last harvest.",
+     "dialog": [
+      [
+       "Uncle Maka Dellacroix",
+       "Every year I bring in the tropical hives and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Uncle Maka Dellacroix",
+       "Bring me six jars of hibiscus honey and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Uncle Maka Dellacroix six hibiscus honey for the last harvest.",
+     "wait": {
+      "flag": "lhDone_tropical_honey"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_tropical_honey"
+      }
+     ],
+     "again": [
+      [
+       "Uncle Maka Dellacroix",
+       "Six jars of hibiscus honey. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_highland_cattle",
+   "title": "The Last Harvest: Highland Cattle Manor",
+   "giver": "mo_highland_cattle",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_highland_cattle"
+    }
+   ],
+   "hint": "Old Hamish Strand would like one last harvest before retiring from Highland Cattle Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Old Hamish Strand",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_highland_cattle": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Old Hamish Strand out about one last harvest.",
+     "dialog": [
+      [
+       "Old Hamish Strand",
+       "Every year I bring in the highland pastures and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Old Hamish Strand",
+       "Bring me six pails of premium highland milk and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Old Hamish Strand six premium highland milk for the last harvest.",
+     "wait": {
+      "flag": "lhDone_highland_cattle"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_highland_cattle"
+      }
+     ],
+     "again": [
+      [
+       "Old Hamish Strand",
+       "Six pails of premium highland milk. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_jadeleaf",
+   "title": "The Last Harvest: Jadeleaf Manor",
+   "giver": "mo_jadeleaf",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_jadeleaf"
+    }
+   ],
+   "hint": "Master Liang Tao would like one last harvest before retiring from Jadeleaf Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Master Liang Tao",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_jadeleaf": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Master Liang Tao out about one last harvest.",
+     "dialog": [
+      [
+       "Master Liang Tao",
+       "Every year I bring in the tea terraces and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Master Liang Tao",
+       "Bring me six baskets of green tea and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Master Liang Tao six green tea for the last harvest.",
+     "wait": {
+      "flag": "lhDone_jadeleaf"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_jadeleaf"
+      }
+     ],
+     "again": [
+      [
+       "Master Liang Tao",
+       "Six baskets of green tea. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_silver_blossom",
+   "title": "The Last Harvest: Silver Blossom Manor",
+   "giver": "mo_silver_blossom",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_silver_blossom"
+    }
+   ],
+   "hint": "Madame Ilse Quan would like one last harvest before retiring from Silver Blossom Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Madame Ilse Quan",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_silver_blossom": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Madame Ilse Quan out about one last harvest.",
+     "dialog": [
+      [
+       "Madame Ilse Quan",
+       "Every year I bring in the blossom orchards and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Madame Ilse Quan",
+       "Bring me six baskets of asian pears and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Madame Ilse Quan six asian pears for the last harvest.",
+     "wait": {
+      "flag": "lhDone_silver_blossom"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_silver_blossom"
+      }
+     ],
+     "again": [
+      [
+       "Madame Ilse Quan",
+       "Six baskets of asian pears. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_imperial_rice_winery",
+   "title": "The Last Harvest: Imperial Rice Winery",
+   "giver": "mo_imperial_rice_winery",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_imperial_rice_winery"
+    }
+   ],
+   "hint": "Elder Takumi Reyes would like one last harvest before retiring from Imperial Rice Winery. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Elder Takumi Reyes",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_imperial_rice_winery": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Elder Takumi Reyes out about one last harvest.",
+     "dialog": [
+      [
+       "Elder Takumi Reyes",
+       "Every year I bring in the rice cellars and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Elder Takumi Reyes",
+       "Bring me six baskets of rice and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Elder Takumi Reyes six rice for the last harvest.",
+     "wait": {
+      "flag": "lhDone_imperial_rice_winery"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_imperial_rice_winery"
+      }
+     ],
+     "again": [
+      [
+       "Elder Takumi Reyes",
+       "Six baskets of rice. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_green_valley_ranch",
+   "title": "The Last Harvest: Green Valley Cattle Ranch",
+   "giver": "mo_green_valley_ranch",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_green_valley_ranch"
+    }
+   ],
+   "hint": "Rancher Gudrun Alder would like one last harvest before retiring from Green Valley Cattle Ranch. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Rancher Gudrun Alder",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_green_valley_ranch": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Rancher Gudrun Alder out about one last harvest.",
+     "dialog": [
+      [
+       "Rancher Gudrun Alder",
+       "Every year I bring in the green pastures and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Rancher Gudrun Alder",
+       "Bring me six pails of milk and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Rancher Gudrun Alder six milk for the last harvest.",
+     "wait": {
+      "flag": "lhDone_green_valley_ranch"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_green_valley_ranch"
+      }
+     ],
+     "again": [
+      [
+       "Rancher Gudrun Alder",
+       "Six pails of milk. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_golden_harvest",
+   "title": "The Last Harvest: Golden Harvest Manor",
+   "giver": "mo_golden_harvest",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_golden_harvest"
+    }
+   ],
+   "hint": "Dowager Suyin Hale would like one last harvest before retiring from Golden Harvest Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Dowager Suyin Hale",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_golden_harvest": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Dowager Suyin Hale out about one last harvest.",
+     "dialog": [
+      [
+       "Dowager Suyin Hale",
+       "Every year I bring in the rice paddies and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Dowager Suyin Hale",
+       "Bring me six baskets of rice and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Dowager Suyin Hale six rice for the last harvest.",
+     "wait": {
+      "flag": "lhDone_golden_harvest"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_golden_harvest"
+      }
+     ],
+     "again": [
+      [
+       "Dowager Suyin Hale",
+       "Six baskets of rice. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_emerald_fields",
+   "title": "The Last Harvest: Emerald Fields Manor",
+   "giver": "mo_emerald_fields",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_emerald_fields"
+    }
+   ],
+   "hint": "Old Teo Abara would like one last harvest before retiring from Emerald Fields Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Old Teo Abara",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_emerald_fields": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Old Teo Abara out about one last harvest.",
+     "dialog": [
+      [
+       "Old Teo Abara",
+       "Every year I bring in the bean fields and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Old Teo Abara",
+       "Bring me six baskets of soybeans and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Old Teo Abara six soybeans for the last harvest.",
+     "wait": {
+      "flag": "lhDone_emerald_fields"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_emerald_fields"
+      }
+     ],
+     "again": [
+      [
+       "Old Teo Abara",
+       "Six baskets of soybeans. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_silver_orchard_winery",
+   "title": "The Last Harvest: Silver Orchard Winery",
+   "giver": "mo_silver_orchard_winery",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_silver_orchard_winery"
+    }
+   ],
+   "hint": "Madame Calla Brightwater would like one last harvest before retiring from Silver Orchard Winery. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Madame Calla Brightwater",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_silver_orchard_winery": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Madame Calla Brightwater out about one last harvest.",
+     "dialog": [
+      [
+       "Madame Calla Brightwater",
+       "Every year I bring in the orchard casks and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Madame Calla Brightwater",
+       "Bring me six baskets of asian pears and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Madame Calla Brightwater six asian pears for the last harvest.",
+     "wait": {
+      "flag": "lhDone_silver_orchard_winery"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_silver_orchard_winery"
+      }
+     ],
+     "again": [
+      [
+       "Madame Calla Brightwater",
+       "Six baskets of asian pears. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_golden_blossom_apiary",
+   "title": "The Last Harvest: Golden Blossom Apiary",
+   "giver": "mo_golden_blossom_apiary",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_golden_blossom_apiary"
+    }
+   ],
+   "hint": "Auntie Fenmei Rook would like one last harvest before retiring from Golden Blossom Apiary. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Auntie Fenmei Rook",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_golden_blossom_apiary": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Auntie Fenmei Rook out about one last harvest.",
+     "dialog": [
+      [
+       "Auntie Fenmei Rook",
+       "Every year I bring in the blossom hives and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Auntie Fenmei Rook",
+       "Bring me six jars of floral honey and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Auntie Fenmei Rook six floral honey for the last harvest.",
+     "wait": {
+      "flag": "lhDone_golden_blossom_apiary"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_golden_blossom_apiary"
+      }
+     ],
+     "again": [
+      [
+       "Auntie Fenmei Rook",
+       "Six jars of floral honey. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whispers_western_wall",
+   "title": "Whispers Beyond the Western Wall",
+   "giver": "tobias_merrin",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "k7RoadOpen"
+    },
+    {
+     "type": "notFlag",
+     "id": "k8Open"
+    }
+   ],
+   "requiresAll": true,
+   "hint": "Tobias Merrin at the Hollow Inn or Josephine Tarrant at the Ironbark Lodge have heard talk of a sea behind the Western Wall. A second way through the Eighth Signal Gate, for anyone who never found the Unclaimed Fortune.",
+   "done": [
+    [
+     "Shchit Vanya",
+     "The gate is open. The sea is waiting at the end of the tunnel."
+    ]
+   ],
+   "reward": {
+    "gold": 350,
+    "flags": {
+     "wbDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear the rumors of the western sea.",
+     "dialog": [
+      [
+       "Rumors",
+       "Folk at the inn and the lodge keep returning to the same story: a sea behind the Western Wall, a signal nobody answers, and a gate in the rock that has never opened."
+      ],
+      [
+       "Rumors",
+       "The old survey is in the Seed Library. Start there. The Hollow Inn and the Ironbark Lodge are happy to point you."
+      ]
+     ]
+    },
+    {
+     "text": "Visit Thessaly Brook at the Seed Library to learn about the old western coastline.",
+     "wait": {
+      "flag": "wbSurvey"
+     },
+     "mapTargets": [
+      {
+       "npc": "thessaly_brook"
+      }
+     ],
+     "again": [
+      [
+       "Thessaly Brook",
+       "The Forgotten Survey is on the bottom shelf. Ask, and I will find it."
+      ]
+     ]
+    },
+    {
+     "text": "Investigate the unanswered signal with Mayak Zhenya, Shchit Vanya or Felix Orrow.",
+     "wait": {
+      "flag": "wbSignal"
+     },
+     "mapTargets": [
+      {
+       "npc": "mayak_zhenya"
+      },
+      {
+       "npc": "shchit_vanya"
+      },
+      {
+       "npc": "felix_orrow"
+      }
+     ],
+     "again": [
+      [
+       "Rumors",
+       "The beacon house at Wattle Hollow, the Watch House at Ironbark Rest and the hauler Felix Orrow all hear the west wall at night. Any of them will talk."
+      ]
+     ]
+    },
+    {
+     "text": "Repair the beacon: bring Mayak Zhenya four ore and four logs.",
+     "wait": {
+      "flag": "wbPass"
+     },
+     "mapTargets": [
+      {
+       "npc": "mayak_zhenya"
+      }
+     ],
+     "again": [
+      [
+       "Mayak Zhenya",
+       "Four ore and four logs rebuild the lower coil. Then the mast can answer."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Shchit Vanya the pass is ready, and the Eighth Signal Gate opens.",
+     "wait": {
+      "flag": "k8Open"
+     },
+     "mapTargets": [
+      {
+       "npc": "shchit_vanya"
+      },
+      {
+       "xy": [
+        708,
+        41
+       ],
+       "name": "The Eighth Signal Gate"
+      }
+     ],
+     "again": [
+      [
+       "Shchit Vanya",
+       "Say the word, and I will open the gate."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eighth_signal",
+   "title": "The Eighth Signal",
+   "giver": "tobias_merrin",
+   "kind": "chain",
+   "mapPin": true,
+   "auto": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "eighthSignalHeard"
+    }
+   ],
+   "hint": "Follow the road to the sea: the Eighth Signal Gate, the landing, Nanhai Island and the Kingdom of Jade.",
+   "done": [
+    [
+     "Lumen",
+     "You crossed the whole Jade Sea. Nanhai, Sunmere and the Kingdom of Jade are all yours to wander."
+    ]
+   ],
+   "reward": {
+    "gold": 300,
+    "flags": {
+     "eighthSignalDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "A new road.",
+     "dialog": [
+      [
+       "Lumen",
+       "A road to the sea."
+      ]
+     ]
+    },
+    {
+     "text": "Find the Eighth Signal Gate in the west wall of Kingdom 7.",
+     "wait": {
+      "flag": "k8GateFound"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        708,
+        41
+       ],
+       "name": "The Eighth Signal Gate"
+      }
+     ],
+     "again": [
+      [
+       "Lumen",
+       "The gate is in the west rock wall, a short way from the end of the Unlit Road. Follow the gold marker."
+      ]
+     ]
+    },
+    {
+     "text": "Open the Eighth Signal Gate: claim the Unclaimed Fortune in Alex's Lair, or follow the Whispers Beyond the Western Wall.",
+     "wait": {
+      "flag": "k8Open"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        708,
+        41
+       ],
+       "name": "The Eighth Signal Gate"
+      },
+      {
+       "npc": "tobias_merrin"
+      },
+      {
+       "npc": "josephine_tarrant"
+      },
+      {
+       "xy": [
+        815,
+        -33
+       ],
+       "name": "Alex's Lair"
+      }
+     ],
+     "again": [
+      [
+       "Lumen",
+       "Two ways to open it: the hidden cache in Alex's Lair if you turned down the reward, or the whispers the Hollow Inn and the Ironbark Lodge have heard."
+      ]
+     ]
+    },
+    {
+     "text": "Reach Eighth Signal Landing, where a boat can launch into the Jade Sea.",
+     "wait": {
+      "flag": "k8LandingSeen"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        686,
+        41
+       ],
+       "name": "Eighth Signal Landing"
+      }
+     ],
+     "again": [
+      [
+       "Lumen",
+       "Through the tunnel and down the stair. The landing is where you can launch a boat."
+      ]
+     ]
+    },
+    {
+     "text": "Cross the Jade Sea to Nanhai Island.",
+     "wait": {
+      "flag": "disc_nanhai"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        510,
+        256
+       ],
+       "name": "Nanhai Harbor"
+      }
+     ],
+     "again": [
+      [
+       "Lumen",
+       "Sail south and west across the Jade Sea. Nanhai Island has the harbor town."
+      ]
+     ]
+    },
+    {
+     "text": "Discover the Kingdom of Jade on the mainland. (Sunmere Isle, the big tropical island, is worth a visit on the way.)",
+     "wait": {
+      "flag": "disc_kjade"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        484,
+        298
+       ],
+       "name": "Jade Landing"
+      },
+      {
+       "xy": [
+        459,
+        223
+       ],
+       "name": "Sunmere Harbor (optional)"
+      }
+     ],
+     "again": [
+      [
+       "Lumen",
+       "The Kingdom of Jade is the mainland to the south of Nanhai. The landing is at the north end of its central road."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "caiman_crossing",
+   "title": "Crossing the Caiman River",
+   "giver": "elo_lift",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "dragons_reach"
+    }
+   ],
+   "hint": "Elo Lift, at the Tangelo harbor, has three clever ways to cross the Caiman River. Bring what she needs: six logs, three dragon fruit, or four planks and two logs.",
+   "done": [
+    [
+     "Elo Lift",
+     "Dry boots, no teeth marks, and a very good story. That is the best kind of crossing."
+    ]
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "crossingDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Elo Lift's three ideas for the river.",
+     "dialog": [
+      [
+       "Elo Lift",
+       "The Caiman River is two tiles wide and about forty crocodiles deep. Nobody swims it. I have three ideas, and you only need one."
+      ],
+      [
+       "Elo Lift",
+       "A raft: six logs. A lure: three dragon fruit. A rope bridge: four planks and two logs. Bring me any of them."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Elo Lift six logs, three dragon fruit, or four planks and two logs.",
+     "wait": {
+      "flag": "caimanCrossed"
+     },
+     "mapTargets": [
+      {
+       "npc": "elo_lift"
+      },
+      {
+       "xy": [
+        619,
+        105
+       ],
+       "name": "The Caiman Ford"
+      }
+     ],
+     "again": [
+      [
+       "Elo Lift",
+       "Six logs, three dragon fruit, or four planks and two logs. Any one will do."
+      ]
+     ]
+    },
+    {
+     "text": "Cross the river.",
+     "dialog": [
+      [
+       "Elo Lift",
+       "That is how you cross a river with teeth. The north is yours now: the jungle, Hopfield, the Refuge and the Ape Lair."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dragon_in_a_cage",
+   "title": "A Dragon in a Cage",
+   "giver": "tia_clar",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "dragonFordOpen"
+    }
+   ],
+   "hint": "Tia Clar at the Dragon's Refuge needs the young dragon Borook freed from the Ape Lair in the west cliff. Beat the Ape Tyrant, take his key and open the large cell.",
+   "done": [
+    [
+     "Tia Clar",
+     "He is home, and he is flying. You gave him back the sky."
+    ]
+   ],
+   "reward": {
+    "gold": 300,
+    "flags": {
+     "brynHomeDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Tia Clar's story.",
+     "dialog": [
+      [
+       "Tia Clar",
+       "The Ape Tyrant took our youngest. You are the first who has come with a plan."
+      ]
+     ]
+    },
+    {
+     "text": "Speak with Tia Clar at the Dragon's Refuge.",
+     "wait": {
+      "flag": "tiaTold"
+     },
+     "mapTargets": [
+      {
+       "npc": "tia_clar"
+      }
+     ],
+     "again": [
+      [
+       "Tia Clar",
+       "The west cliff. The Ape Lair. Please hurry."
+      ]
+     ]
+    },
+    {
+     "text": "Defeat the Ape Tyrant in the Ape Lair (the west cliff). He drops the key.",
+     "wait": {
+      "flag": "apeTyrantSlain"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        590,
+        99
+       ],
+       "name": "The Ape Lair"
+      }
+     ],
+     "again": [
+      [
+       "Yu Nocturne",
+       "Hit the glowing stone on his chest with something ranged. Then hit him while he kneels."
+      ]
+     ]
+    },
+    {
+     "text": "Open the large cell and free Borook.",
+     "wait": {
+      "flag": "brynFreed"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        590,
+        99
+       ],
+       "name": "The Ape Lair"
+      }
+     ],
+     "again": [
+      [
+       "Tia Clar",
+       "The key opens the large cell at the back of the lair. He is waiting."
+      ]
+     ]
+    },
+    {
+     "text": "Return to Tia Clar at the Refuge.",
+     "dialog": [
+      [
+       "Tia Clar",
+       "Borook told me everything. You ought to know: he has decided you are his. Dragons do that."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "become_a_god",
+   "title": "To Become a God!!!",
+   "giver": "mel_lionheart",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "wisdom_isle"
+    }
+   ],
+   "hint": "Any member of the Lionheart Guild at the Lion's Mane Inn will tell you the plan. Take one of them with you to the Green Light Sanctum outside Sagewell.",
+   "done": [
+    [
+     "Mel Lionheart",
+     "A goddess's sister, beaten, and wearing a very smug grin. I think we are on the right path. Come back to the inn. Stew is on me."
+    ]
+   ],
+   "reward": {
+    "gold": 600,
+    "flags": {
+     "becomeAGodDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear the Lionheart Guild's plan at the Lion's Mane Inn.",
+     "dialog": [
+      [
+       "Mel Lionheart",
+       "We are the Lionheart Guild. Our plan is to become gods. Not to rule anyone, only to stand level with them."
+      ],
+      [
+       "Mel Lionheart",
+       "The gods are changing. There is a rift in their power. Some of us have met Ethina, and she did not seem like herself."
+      ],
+      [
+       "Mel Lionheart",
+       "We carry on the mission of Gabriel, who wanted to know why the sky answers the way it does. Come with one of us to a place outside town. It hums green."
+      ]
+     ]
+    },
+    {
+     "text": "Travel with a member of the Lionheart Guild.",
+     "wait": {
+      "flag": "lionheartJoined"
+     },
+     "mapTargets": [
+      {
+       "npc": "mel_lionheart"
+      },
+      {
+       "npc": "eliza_lionheart"
+      },
+      {
+       "npc": "dee_lionheart"
+      }
+     ],
+     "again": [
+      [
+       "Mel Lionheart",
+       "Any of us will do. Ask them to join you. Talk to them and pick Follow me."
+      ]
+     ]
+    },
+    {
+     "text": "Enter the Green Light Sanctum with a guild member and defeat Purslane.",
+     "wait": {
+      "flag": "purslaneSlain"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        484,
+        106
+       ],
+       "name": "The Green Light Sanctum"
+      }
+     ],
+     "again": [
+      [
+       "Mel Lionheart",
+       "The door hums green, but it only opens when one of us is with you. Purslane is waiting."
+      ]
+     ]
+    },
+    {
+     "text": "Return to the Lion's Mane Inn.",
+     "dialog": [
+      [
+       "Mel Lionheart",
+       "You beat Ethina's sister. That is the first step to being a god, or at least to being very annoying to one."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ilsa_manor",
+   "title": "The Street of Stones",
+   "giver": "ilsa_brightvein",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "hammerdeepOpen"
+    }
+   ],
+   "hint": "Ilsa Brightvein, the dwarven jeweler in Deepstone, wants you to buy the empty manor across the street.",
+   "done": [
+    [
+     "Ilsa Brightvein",
+     "Now it is a proper street. Come by whenever you like. I never run out of ideas, and I will not let you leave empty-handed."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "hdJewelerSet": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Ilsa Brightvein out, at Brightvein Jewelers.",
+     "dialog": [
+      [
+       "Ilsa Brightvein",
+       "That manor across the street has been empty for years. A street without neighbors is a street without customers. My royal contract with King Borin ends this winter, and he will not renew it for a quiet street."
+      ],
+      [
+       "Ilsa Brightvein",
+       "You look like someone with gold and good taste. Buy the Deepstone Castle, live in it, or do not, I do not mind. It pays you rent from my trade every morning, and I will make something for you now and then. You will like it."
+      ]
+     ]
+    },
+    {
+     "text": "Buy the Deepstone Castle across the street.",
+     "wait": {
+      "flag": "hdManorBought"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        180,
+        618
+       ],
+       "name": "Deepstone Castle"
+      }
+     ],
+     "again": [
+      [
+       "Ilsa Brightvein",
+       "The fort is just across the street. The deed is there, and I am told it takes six thousand four hundred gold. A great deal. A fair deal."
+      ]
+     ]
+    },
+    {
+     "text": "King Borin wants to thank you. Visit him in the Deepstone Hall.",
+     "wait": {
+      "flag": "ilsaContractExtended"
+     },
+     "mapTargets": [
+      {
+       "npc": "borin_deepstone"
+      }
+     ],
+     "again": [
+      [
+       "Ilsa Brightvein",
+       "Go and see Borin. He will thank you, and he will pretend it was his idea."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Ilsa the news.",
+     "dialog": [
+      [
+       "Ilsa Brightvein",
+       "He extended my contract? Ten years? Oh. Oh, that is good."
+      ],
+      [
+       "Ilsa Brightvein",
+       "You should know whose castle you hold. The last Lord of Deepstone was Brannoch Stonevale. He drove off the invaders who came down the stair in my grandmother's time, and he held the gate for a whole winter."
+      ],
+      [
+       "Ilsa Brightvein",
+       "Then the vampires came, pale things out of the dark under the old mines. Brannoch stood in the great hall and fought them until the doors held. He did not walk out of it. The castle has been empty ever since, and the title with it."
+      ],
+      [
+       "Ilsa Brightvein",
+       "Now it is yours, and so is his name, Lord of Deepstone. Wear it better than the king's ministers wear theirs. Wait there, I have something for you."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cleo_beach_days",
+   "title": "Cleo's Beach Days",
+   "giver": "cleo_petra",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "saltby"
+    }
+   ],
+   "hint": "Cleo Petra, at the Driftwood Spring near Saltby, wants a proper tour of the springs.",
+   "done": [
+    [
+     "Cleo Petra",
+     "Five springs, five tastes. That is the recipe, as far as I can tell. Take this ring. I made it from the leftover flourish."
+    ]
+   ],
+   "reward": {
+    "gold": 800,
+    "gear": "cleo_flourish_ring",
+    "flags": {
+     "cleoBeachDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Cleo Petra out at the Driftwood Spring.",
+     "dialog": [
+      [
+       "Cleo Petra",
+       "I am keeping a list of every spring worth a beach day. Every kingdom has a few, tucked away. I have only seen four."
+      ],
+      [
+       "Cleo Petra",
+       "Find three springs for me. You do not even have to drink. Just find them. Your Spring Log will keep count."
+      ]
+     ]
+    },
+    {
+     "text": "Find three springs.",
+     "wait": {
+      "flag": "springs3Found"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        44,
+        24
+       ],
+       "name": "Millrace Seep"
+      },
+      {
+       "xy": [
+        88,
+        190
+       ],
+       "name": "Marches Mirror"
+      },
+      {
+       "xy": [
+        55,
+        -6
+       ],
+       "name": "Heron Spring"
+      }
+     ],
+     "again": [
+      [
+       "Cleo Petra",
+       "Walk near one and it will turn up. The Spring Log on the Kingdom Status tab keeps count. Springs love the quiet places, so try the edges of towns."
+      ]
+     ]
+    },
+    {
+     "text": "Swim in three springs.",
+     "wait": {
+      "flag": "springs3Dipped"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        92,
+        9
+       ],
+       "name": "Driftwood Spring"
+      },
+      {
+       "xy": [
+        44,
+        24
+       ],
+       "name": "Millrace Seep"
+      }
+     ],
+     "again": [
+      [
+       "Cleo Petra",
+       "Finding is half of it. Step into the water and swim. A spring is not met until you have been in it."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Cleo how it went.",
+     "dialog": [
+      [
+       "Cleo Petra",
+       "Three springs found and three swum. You are a natural."
+      ],
+      [
+       "Cleo Petra",
+       "Now the real errand. My gold flourish does not come from nowhere. Years ago I drank from a spring and the gold came after. I want to know which one, or if it is all of them."
+      ],
+      [
+       "Cleo Petra",
+       "Drink from five different springs. Each spring only lets you sip once a day, so take your time."
+      ]
+     ]
+    },
+    {
+     "text": "Drink from five springs.",
+     "wait": {
+      "flag": "springs5Drank"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        44,
+        24
+       ],
+       "name": "Millrace Seep"
+      },
+      {
+       "xy": [
+        92,
+        9
+       ],
+       "name": "Driftwood Spring"
+      }
+     ],
+     "again": [
+      [
+       "Cleo Petra",
+       "Walk up to the flat stone at a spring and press the action button. Five different ones, mind."
+      ]
+     ]
+    },
+    {
+     "text": "Show Cleo what you learned.",
+     "dialog": [
+      [
+       "Cleo Petra",
+       "You drank from five. And the gold is coming back in my fingers just hearing about it."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "springkeepers",
+   "title": "The Springkeepers",
+   "giver": "maren_brook",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "springs3Found"
+    }
+   ],
+   "hint": "Maren Brook, springkeeper at Millrace Seep near Emberwell, will make you a keeper if you learn the springs.",
+   "done": [
+    [
+     "Maren Brook",
+     "Keeper. Say it out loud, it sounds good. Here, a canteen and a pendant. Go and keep some springs."
+    ]
+   ],
+   "reward": {
+    "gold": 600,
+    "give": {
+     "spring_canteen": 1
+    },
+    "gear": "springkeeper_pendant",
+    "flags": {
+     "springkeeper": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Maren Brook out at Millrace Seep.",
+     "dialog": [
+      [
+       "Maren Brook",
+       "You have found a few springs, I hear. Good. Springs like being found."
+      ],
+      [
+       "Maren Brook",
+       "A keeper knows three things: what the water cures, what the water warms, and where the water hides. Learn all three."
+      ]
+     ]
+    },
+    {
+     "text": "Drink from three mineral springs, which cure poison.",
+     "wait": {
+      "flag": "minerals3Drunk"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        5,
+        4
+       ],
+       "name": "Ironwell"
+      },
+      {
+       "xy": [
+        169,
+        230
+       ],
+       "name": "Saltlick Spring"
+      },
+      {
+       "xy": [
+        122,
+        415
+       ],
+       "name": "Limewater Pool"
+      }
+     ],
+     "again": [
+      [
+       "Maren Brook",
+       "Ironwell, Saltlick, Limewater, Mosswell, Sulfur Hollow. The mineral ones taste like medicine and work like it. Three, drunk from the stone."
+      ]
+     ]
+    },
+    {
+     "text": "Soak in a hot spring for half a minute.",
+     "wait": {
+      "flag": "firstSoak"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        243,
+        517
+       ],
+       "name": "Cinder Hot Pools"
+      },
+      {
+       "xy": [
+        77,
+        -33
+       ],
+       "name": "Moonsteam Pool"
+      }
+     ],
+     "again": [
+      [
+       "Maren Brook",
+       "Step into hot water and stand still. Thirty seconds. Do not fidget. The water can tell."
+      ]
+     ]
+    },
+    {
+     "text": "Find every spring in one kingdom.",
+     "wait": {
+      "flag": "springsKingdomDone"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        44,
+        24
+       ],
+       "name": "Millrace Seep"
+      },
+      {
+       "xy": [
+        92,
+        9
+       ],
+       "name": "Driftwood Spring"
+      }
+     ],
+     "again": [
+      [
+       "Maren Brook",
+       "Pick a land and find all of its springs. The Frontier has five. Some hide. A friend who senses water, like Kou, will find them for you."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Maren you are ready.",
+     "dialog": [
+      [
+       "Maren Brook",
+       "Three things learned. You are a keeper. I mean it. Come back whenever you like, I will leave the lantern lit."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wulff_sisters",
+   "title": "The Wulff Sisters",
+   "giver": "lasso_davidson",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "voltgard"
+    }
+   ],
+   "hint": "Lasso Davidson at the Lightguard Gatehouse in Voltgard fears for Emma and Luna Wulff, two sisters he liked. A vampire lord took them to the Voltguard Dungeon, in the cliff north of Yuhold.",
+   "done": [
+    [
+     "Lasso Davidson",
+     "The girls are safe. I am glad. They were the only two in this city who ever laughed at my jokes. Good work."
+    ]
+   ],
+   "reward": {
+    "gold": 500,
+    "flags": {
+     "wulffSistersDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Lasso Davidson at the Lightguard Gatehouse in Voltgard.",
+     "dialog": [
+      [
+       "Lasso Davidson",
+       "Emma and Luna Wulff used to buy lemon cakes by the gate every morning. They are good girls, both of them. I liked them. They have not been seen for a month."
+      ],
+      [
+       "Lasso Davidson",
+       "A traveler says a vampire lord took two young women to a dungeon in the cliff north of Yuhold. Lord Vexen Crimsonveil. He keeps them in a large cell. I cannot leave my post. Will you go?"
+      ]
+     ]
+    },
+    {
+     "text": "Find the Voltguard Dungeon, north of Yuhold, and defeat Lord Vexen.",
+     "wait": {
+      "flag": "vexenSlain"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        200,
+        513
+       ],
+       "name": "The Voltguard Dungeon"
+      }
+     ],
+     "again": [
+      [
+       "Lasso Davidson",
+       "The dungeon is in the cliff north of Yuhold. Vexen guards behind his cape, so wait for his guard to drop after a dash. He keeps the cell key on his belt."
+      ]
+     ]
+    },
+    {
+     "text": "Open the large cell and free Emma and Luna Wulff.",
+     "wait": {
+      "flag": "wulffSistersFreed"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        200,
+        513
+       ],
+       "name": "The Voltguard Dungeon"
+      }
+     ],
+     "again": [
+      [
+       "Lasso Davidson",
+       "The key opens the cell at the back of the dungeon. They are waiting."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Lasso Davidson the sisters are safe.",
+     "dialog": [
+      [
+       "Lasso Davidson",
+       "Safe, and probably hungry. If they are not with you, look for them at the Crowned Stag in Aldermark. That is where they said they would go."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wulff_mother",
+   "title": "The Wulff Mother",
+   "giver": "emma_wulff",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "wulffSistersFreed"
+    }
+   ],
+   "hint": "Emma and Luna Wulff say their mother Clara is trapped too, in the Abyssal Dungeon in Deepstone, the dwarven town under Yuhold (Kingdom 4). A vampire mage guards her.",
+   "done": [
+    [
+     "Emma Wulff",
+     "She is home. Thank you. I do not have the words, so here are the ones I have: you are family."
+    ]
+   ],
+   "reward": {
+    "gold": 600,
+    "flags": {
+     "wulffMotherDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Emma and Luna Wulff's second plea.",
+     "dialog": [
+      [
+       "Emma Wulff",
+       "Our mother, Clara, is held in a different place. We found it: Deepstone, the dwarven town in Hammerdeep under Yuhold. There is a dungeon in its west wall, the Abyssal Dungeon."
+      ],
+      [
+       "Luna Wulff",
+       "A vampire mage keeps her in a large cell, and her dogs are black as ink. We cannot beat her. Please, will you help us once more?"
+      ]
+     ]
+    },
+    {
+     "text": "Find the Abyssal Dungeon in Deepstone's west wall, and defeat Vesra Nightthorn.",
+     "wait": {
+      "flag": "vesraSlain"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        158,
+        580
+       ],
+       "name": "The Abyssal Dungeon"
+      }
+     ],
+     "again": [
+      [
+       "Luna Wulff",
+       "Deepstone is under Yuhold, through Hammerdeep. The dungeon door is in the west wall. She keeps the cell key on her belt, and she shoots purple arrows, so keep moving."
+      ]
+     ]
+    },
+    {
+     "text": "Open the large cell and free Clara Wulff.",
+     "wait": {
+      "flag": "claraFreed"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        158,
+        580
+       ],
+       "name": "The Abyssal Dungeon"
+      }
+     ],
+     "again": [
+      [
+       "Emma Wulff",
+       "The key opens the cell at the back of the dungeon. Please hurry."
+      ]
+     ]
+    },
+    {
+     "text": "Return to Emma and Luna Wulff.",
+     "dialog": [
+      [
+       "Luna Wulff",
+       "Mother is safe. She is either at your side or resting at the inn in Deepstone. We will never forget this."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bank_owner",
+   "title": "The Old Paper",
+   "giver": "lian_quill",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "nanhaiBankSeen"
+    }
+   ],
+   "hint": "Lian Quill at the Nanhai Exchange Bank recognized your Banknote Stack and Equity Statement. She wants a word.",
+   "done": [
+    [
+     "Lian Quill",
+     "Welcome to the business, Owner. Open the ledger any time you stand in either house. Keep the figures honest and the tea hot."
+    ]
+   ],
+   "reward": {
+    "gold": 1500,
+    "flags": {
+     "bankOwnerDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Return to Lian Quill at the Nanhai Exchange Bank.",
+     "dialog": [
+      [
+       "Lian Quill",
+       "I looked up your papers in the old register. Controlling shares in two Jade banking houses. That is not a rumor, that is a fact with a very good seal."
+      ],
+      [
+       "Lian Quill",
+       "The second house is the Counting House at Jade Landing, on the mainland shore. Tai Ledgewood runs it. Show Tai your papers."
+      ]
+     ]
+    },
+    {
+     "text": "Show your papers to Tai Ledgewood at the Jade Landing Counting House.",
+     "wait": {
+      "flag": "bankVerified"
+     },
+     "mapTargets": [
+      {
+       "npc": "tai_ledgewood"
+      }
+     ],
+     "again": [
+      [
+       "Lian Quill",
+       "Jade Landing, on the mainland shore. Take the Banknote Stack and the Equity Statement. Tai will want to see both."
+      ]
+     ]
+    },
+    {
+     "text": "Go back to Lian Quill and take over the banks.",
+     "wait": {
+      "flag": "bankOwned"
+     },
+     "mapTargets": [
+      {
+       "npc": "lian_quill"
+      }
+     ],
+     "again": [
+      [
+       "Lian Quill",
+       "Tai has written to me. Come and take the ledgers. You will choose how the banks are run."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
