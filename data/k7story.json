@@ -201,7 +201,8 @@
     "shockDmg": 6,
     "shockWindup": 650
    },
-   "story": "jon"
+   "story": "jon",
+   "human": true
   }
  },
  "fight": {

@@ -1,5 +1,6 @@
 // v0.23.3: the first encounter with Jon Saphir, in the manner of a rival: a courier warns you, then he finds you in the city centre,
 // asks for a friendly bout (now, or at a time you pick), fights like a boss, and either way offers friendship. Data: data/jon.json.
+import { bossDisplaySize } from './bossart.js';
 import * as G from './state.js';
 import { UI, dialog, ask, choose, toast, refreshHud } from './ui.js';
 import { newBoss } from './boss.js';
@@ -39,7 +40,7 @@ function appear(sc, mode) {                 // he walks up to you from a few til
   const S = G.S, C = G.D.jon, def = C.def, from = spot(S.pos, 8) || spot(S.pos, 5), to = spot(S.pos, 2) || { x: S.pos.x + 40, y: S.pos.y };
   if (!from) return;
   busy = true;
-  const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, def.art === 'jon_saphir' ? 0.88 : 0.92).setDisplaySize(def.size[0], def.size[1]).setDepth(from.y).setAlpha(0);
+  const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, def.art === 'jon_saphir' ? 0.88 : 0.92).setDisplaySize(...bossDisplaySize(sc, def)).setDepth(from.y).setAlpha(0);
   sc.tweens.add({ targets: s, alpha: 1, duration: 500 });
   sc.tweens.add({ targets: s, x: to.x, y: to.y, duration: 1700, onUpdate: () => { s.setDepth(s.y); s.setFlipX(s.x > S.pos.x); }, onComplete: () => talk(sc, s, mode) });
 }
@@ -60,7 +61,7 @@ function talk(sc, s, mode) {
 export function startFight(sc, s, def = G.D.jon.def) {
   const S = G.S, x = s.x, y = s.y;
   const cfg = { name: def.name, tier: 'boss', hp: def.hp, damage: def.damage, speed: def.speed, xp: def.xp, hitMs: def.hitMs, big: true, dboss: def };
-  const sl = { kind: def.id, cfg, sp: { dboss: true, rect: [0, 0, 0, 0] }, x, y, s, hp: def.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: 1, bst: newBoss(def, sc.time.now), noted: true, w: def.size[0], h: def.size[1] };
+  const sl = { kind: def.id, cfg, sp: { dboss: true, rect: [0, 0, 0, 0] }, x, y, s, hp: def.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: 1, bst: newBoss(def, sc.time.now), noted: true, w: bossDisplaySize(sc, def)[0], h: bossDisplaySize(sc, def)[1] };
   sc.slimes.push(sl); sc.jonFight = sl; busy = false;
 }
 export function stopFight(sc) { const sl = sc.jonFight; if (!sl) return null; const i = sc.slimes.indexOf(sl); if (i >= 0) sc.slimes.splice(i, 1); sc.tweens.killTweensOf(sl.s); sc.jonFight = null; sl.s.clearTint(); sl.s.setAlpha(1); return sl; }
@@ -93,7 +94,7 @@ export function duelTalk(sc, n) {           // returns true when it took over th
   ask(n.name, C.ask, () => dialog(lines(C.start, n.name), () => {
     const from = spot(G.S.pos, 2) || { x: G.S.pos.x + 60, y: G.S.pos.y }, def = C.def;
     n.s.setVisible(false); sc.duelNpc = n;
-    const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, def.art === 'jon_saphir' ? 0.88 : 0.92).setDisplaySize(def.size[0], def.size[1]).setDepth(from.y);
+    const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, def.art === 'jon_saphir' ? 0.88 : 0.92).setDisplaySize(...bossDisplaySize(sc, def)).setDepth(from.y);
     startFight(sc, s, def);
   }), () => {}, C.yes, C.no);
   return true;
@@ -114,7 +115,7 @@ export function jonAfterBoss(sc) {
   const S = G.S, K = G.D.jon?.k6, C = G.D.jon; if (!K || S.flags.jonK6 || busy) return;
   const def = C.def, from = spot(S.pos, 6) || spot(S.pos, 4) || spot(S.pos, 3) || { x: S.pos.x + 3 * T, y: S.pos.y }, to = spot(S.pos, 2) || { x: S.pos.x + 40, y: S.pos.y };
   busy = true;
-  const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, 0.88).setDisplaySize(def.size[0], def.size[1]).setDepth(from.y).setAlpha(0);
+  const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, 0.88).setDisplaySize(...bossDisplaySize(sc, def)).setDepth(from.y).setAlpha(0);
   const name = K.name, finish = (sayLines, toastMsg, beside) => dialog(lines(sayLines, name), () => { if (toastMsg) toast(toastMsg, 'good big'); if (beside) sc.float(s.x, s.y - 90, beside, '#ffe9a0'); refreshHud(); sc.updateQuestNpcs?.(); sc.tweens.add({ targets: s, alpha: 0, duration: 1200, delay: beside ? 1400 : 0, onComplete: () => s.destroy() }); busy = false; });
   const team = () => dialog(lines(K.kit || [], name), () => choose(name, K.ask, K.options, id => { const r = G.jonK6Team(id); if (r === 'yes') finish(K.yes, K.toastYes, K.yesBeside); else if (r === 'yesFull') finish(K.yesFull); else if (r === 'maybe') finish(K.maybe, K.toastMaybe); else finish(K.no); }));
   const gift = () => { const g = G.jonK6Gift(); dialog(lines(g.weapon ? K.gift : K.giftNone, name), () => { toast(g.weapon ? `Jon gives you the ${g.weapon.name}` : `+${g.gold} gold`, 'gold big'); refreshHud(); const show = g.weapon && K.giftShow ? [['', K.giftShow.replace('{weapon}', g.weapon.name).replace('{family}', g.weapon.family).replace('{buff}', g.weapon.buff || 'something odd')]] : []; dialog(show.length ? show : lines(['Take care of it.'], name), team); }); };

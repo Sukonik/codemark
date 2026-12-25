@@ -11744,6 +11744,112 @@
         "setting": "Kingdom of Wisdom",
         "proposed": true
       }
+    ],
+    "Wanderers (proposed)": [
+      {
+        "name": "Nila Dawnflare",
+        "where": "The Fairy Fountain",
+        "who": "High elf. High elf archer, age 118.",
+        "unique": "High elf archer.",
+        "design": {
+          "appearance": "Ponytail hair, leather.",
+          "signature": "bow",
+          "hook": "Wanderers."
+        },
+        "setting": "Wanderers",
+        "proposed": true
+      },
+      {
+        "name": "Onette Ursula",
+        "where": "Dawnshield Hall",
+        "who": "Human. Knight of the old school, age 26.",
+        "unique": "Knight of the old school.",
+        "design": {
+          "appearance": "Waves hair, battle.",
+          "signature": "sword",
+          "hook": "Wanderers."
+        },
+        "setting": "Wanderers",
+        "proposed": true
+      },
+      {
+        "name": "Mina Pearl",
+        "where": "The Adventurers' Hall",
+        "who": "Human. Young priestess, age 20.",
+        "unique": "Young priestess.",
+        "design": {
+          "appearance": "Braid hair, robe.",
+          "signature": "staff",
+          "hook": "Wanderers."
+        },
+        "setting": "Wanderers",
+        "proposed": true
+      },
+      {
+        "name": "Cora Field",
+        "where": "The Digit Stalls",
+        "who": "Human. Farm girl turned adventurer, age 23.",
+        "unique": "Farm girl turned adventurer.",
+        "design": {
+          "appearance": "Braid hair, apron.",
+          "signature": "ladle",
+          "hook": "Wanderers."
+        },
+        "setting": "Wanderers",
+        "proposed": true
+      },
+      {
+        "name": "Wyn Hex",
+        "where": "The Grand Library",
+        "who": "Human. Witch for hire, age 29.",
+        "unique": "Witch for hire.",
+        "design": {
+          "appearance": "Long hair, robe.",
+          "signature": "wand",
+          "hook": "Wanderers."
+        },
+        "setting": "Wanderers",
+        "proposed": true
+      },
+      {
+        "name": "Gwyn Ledger",
+        "where": "The Adventurers' Hall",
+        "who": "Human. Guild clerk, former, age 26.",
+        "unique": "Guild clerk, former.",
+        "design": {
+          "appearance": "Bun hair, coat.",
+          "signature": "scroll",
+          "hook": "Wanderers."
+        },
+        "setting": "Wanderers",
+        "proposed": true
+      },
+      {
+        "name": "Dorra Stoneblow",
+        "where": "Brightmetal Forge",
+        "who": "Dwarf. Dwarf shaman, age 61.",
+        "unique": "Dwarf shaman.",
+        "design": {
+          "appearance": "Braid hair, robe.",
+          "signature": "staff",
+          "hook": "Wanderers."
+        },
+        "setting": "Wanderers",
+        "proposed": true
+      },
+      {
+        "name": "Tor Kheth",
+        "where": "Tangelo Harbor Office",
+        "who": "Lizard-folk. Lizard-folk priest, age 34.",
+        "unique": "Lizard-folk priest.",
+        "design": {
+          "appearance": "None hair, robe.",
+          "signature": "staff",
+          "hook": "Wanderers."
+        },
+        "setting": "Wanderers",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

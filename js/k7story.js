@@ -1,5 +1,6 @@
 // v0.38.6 Alex and Jon in Alex's Lair (data/k7story.json, DRAFT lines). The meeting and its choices; the fights, follower and
 // banish choices, prizes and the Sovereign path are added by later slices. State: S.k7story.stage ('start', 'refused', 'join', 'help', 'sovereign').
+import { bossDisplaySize } from './bossart.js';
 import * as G from './state.js';
 import { UI, dialog, ask, choose, toast, refreshHud } from './ui.js';
 import { startFight, stopFight } from './jon.js';
@@ -47,7 +48,7 @@ function k7Fight(sc, who) {
   busy = true;
   ask(P.name, who === 'alex' ? F.askAlex : F.askJon, () => dialog(lines(who === 'alex' ? F.startAlex : F.startJon, P.name), () => {
     sc.ensureNpcArt(n.id); const def = P.def, x = n.s.x, y = n.s.y; n.s.setVisible(false); sc.storyNpc = n;
-    const s = sc.add.image(x, y, 'boss_' + def.art).setOrigin(0.5, def.art === 'jon_saphir' ? 0.88 : 0.92).setDisplaySize(def.size[0], def.size[1]).setDepth(y);
+    const s = sc.add.image(x, y, 'boss_' + def.art).setOrigin(0.5, def.art === 'jon_saphir' ? 0.88 : 0.92).setDisplaySize(...bossDisplaySize(sc, def)).setDepth(y);
     busy = false; startFight(sc, s, def);
   }), () => { busy = false; }, F.go, F.wait);
 }
