@@ -21,7 +21,8 @@
    "map": "KeyG",
    "locate": "Digit7",
    "property": "Digit9",
-   "hunt": "KeyH"
+   "hunt": "KeyH",
+   "chop": "KeyT"
   },
   "slots": {
    "slotK": "terminal",
@@ -43,6 +44,11 @@
    "id": "hunt",
    "label": "Hunt",
    "hint": "Shoot or slash the nearest wild animal"
+  },
+  {
+   "id": "chop",
+   "label": "Chop",
+   "hint": "Chop the nearest tree"
   },
   {
    "id": "build",
