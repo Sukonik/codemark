@@ -6830,7 +6830,8 @@
     "A grey stone hall with brass shutters and a very quiet door. The Exchange Bank keeps the Jade Sea's coin honest.",
     "A brass plaque: Deposits by day, deeds by appointment, rumours never.",
     "Behind the glass, a ledger the size of a door sits open to a page that has never been blotted."
-   ]
+   ],
+   "bank": "nanhai"
   },
   {
    "id": "nh_tea",
@@ -8645,6 +8646,28 @@
    "lines": [
     "The Deepstone Rest. Stone beds, wool blankets and a hearth that has not gone out in three hundred years.",
     "Travelers from Yuhold say the quiet down here is the best part. The dwarves say the soup is."
+   ]
+  },
+  {
+   "id": "jb_counting",
+   "name": "Jade Landing Counting House",
+   "kind": "hall",
+   "look": "wardhall",
+   "bank": "landing",
+   "x": 489,
+   "y": 305,
+   "w": 6,
+   "h": 4,
+   "roof": "#2f5a52",
+   "door": [
+    492,
+    309
+   ],
+   "keeper": "Jade Landing Counting House",
+   "lines": [
+    "A narrow stone counting house by the landing, with green shutters and a brass scale over the door.",
+    "A brass plaque: Jade Landing Counting House. Exchange, deposits and deeds. Tea at the second bell.",
+    "Through the glass, two clerks bow over ledgers without once looking up."
    ]
   }
  ],

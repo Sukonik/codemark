@@ -511,6 +511,26 @@ export function showBoatButton(on, sailing) {
   boatBtn = { on, sailing }; const b = $('btnBoat'); if (!b) return;
   b.hidden = !on; b.setAttribute('aria-label', sailing ? 'Land the boat' : 'Boat'); b.classList.toggle('sailing', !!sailing);
 }
+// v0.45.2: the Jade bank ledger. Reserves move between branches for free; profit builds in the drawer (self-run) or arrives at dawn (managers).
+const BNKS = id => G.bankBranch(id)?.short || id;
+export function openBank(focus) {
+  openSheet('The Jade banks', [{ id: 'ledger', label: 'Ledger',
+    render: () => {
+      const B = G.S.bank, V = G.bankView(), M = G.BNK().modes, P = G.BNK().params, n = G.nfmt, drawer = V.reduce((a, b) => a + b.drawer, 0);
+      const cards = V.map(b => `<div class="r-card bk-card${b.id === focus ? ' sel' : ''}"><b>${esc(b.name)}</b><div class="sv-chips">${[['Deposits', b.deposits], ['Loans', b.loans], ['Reserves', b.reserves], ['Last day', (b.last >= 0 ? '+' : '') + b.last], ['Lifetime profit', b.profit]].map(([k, v]) => `<span class="sv-chip">${k} <b>${typeof v === 'number' ? n(v) : v}</b></span>`).join('')}</div><small>Reserves needed: ${n(b.need)} (a quarter of deposits). Free to move: ${n(b.free)}.</small></div>`).join('');
+      const moves = V.length === 2 ? `<div class="btns">${V.map((b, i) => `<button class="ghost" data-bmove="${b.id}" data-to="${V[1 - i].id}" ${b.free >= 1 ? '' : 'disabled'}>Move ${n(Math.min(P.moveStep, b.free))} reserves: ${esc(BNKS(b.id))} to ${esc(BNKS(V[1 - i].id))}</button>`).join('')}</div><small>Moving reserves between your two branches costs nothing.</small>` : '';
+      return `<p class="note">Mode: <b>${esc(M[B.mode]?.name || '')}</b>${B.pending ? ` (changing to ${esc(M[B.pending.mode].name.toLowerCase())} on day ${B.pending.day})` : ''}. ${esc(M[B.mode]?.blurb || '')}</p>${cards}
+        ${B.mode === 'self' ? `<div class="btns"><button class="primary" data-bcollect="1" ${drawer > 0 ? '' : 'disabled'}>Collect ${n(drawer)} gold from the drawers</button></div>` : ''}
+        ${moves}<h3 class="section">Management</h3><div class="btns">${Object.entries(M).map(([k, m]) => `<button class="${B.mode === k ? 'primary' : 'ghost'}" data-bmode="${k}" ${B.mode === k || B.pending ? 'disabled' : ''}>${esc(m.name)}</button>`).join('')}</div><small>Changing takes ${P.switchDays} days to hand over. Income comes from loans and fees, minus salaries, and a bad loan now and then. Lifetime profit ${n(B.lifetime)} gold.</small>`;
+    },
+    bind: body => body.onclick = e => {
+      const c = e.target.closest('[data-bcollect]'), m = e.target.closest('[data-bmove]'), md = e.target.closest('[data-bmode]');
+      if (c) { const g = G.bankCollect(); toast(g ? `Collected ${G.nfmt(g)} gold` : 'Nothing in the drawers', g ? 'gold' : ''); refreshHud(); }
+      else if (m) { const g = G.bankMove(m.dataset.bmove, m.dataset.to); toast(g ? `Moved ${G.nfmt(g)} gold of reserves` : 'No free reserves to move', g ? 'good' : ''); }
+      else if (md) { toast(G.bankSwitch(md.dataset.bmode) ? 'Handover begins' : 'Cannot change right now', 'good'); }
+      renderSheet();
+    } }]);
+}
 // v0.44.2: the camp chest. Store from your bag, take back what you left.
 export function openCampChest() {
   openSheet('Camp chest', [{ id: 'chest', label: 'Chest',

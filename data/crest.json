@@ -2158,6 +2158,28 @@
      "type": "estates",
      "count": 16
     }
+   },
+   {
+    "id": "story:bank_owner",
+    "category": "story",
+    "name": "Bank Owner",
+    "icon": "key",
+    "description": "You own both Jade banking houses.",
+    "when": {
+     "type": "flag",
+     "id": "bankOwned"
+    }
+   },
+   {
+    "id": "legacy:banking_magnate",
+    "category": "legacy",
+    "name": "Banking Magnate",
+    "icon": "crown",
+    "description": "Your banks have earned 25,000 gold in profit.",
+    "when": {
+     "type": "flag",
+     "id": "bankMagnate"
+    }
    }
   ]
  },
