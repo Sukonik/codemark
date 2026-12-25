@@ -4,27 +4,32 @@
   {
    "id": "everyday",
    "name": "Everyday",
-   "blurb": "Your own look. Followers can change its colors."
+   "blurb": "Your own look. Followers can change its colors.",
+   "icon": "🧥"
   },
   {
    "id": "casual",
    "name": "Casual",
-   "blurb": "Everyday streetwear: jeans, tees, jackets and more."
+   "blurb": "Everyday streetwear: jeans, tees, jackets and more.",
+   "icon": "👕"
   },
   {
    "id": "swim",
    "name": "Swimming",
-   "blurb": "Swimwear. +10% swimming XP while you swim in it."
+   "blurb": "Swimwear. +10% swimming XP while you swim in it.",
+   "icon": "🩱"
   },
   {
    "id": "night",
    "name": "Night",
-   "blurb": "Sleepwear for the inn."
+   "blurb": "Sleepwear for the inn.",
+   "icon": "🌙"
   },
   {
    "id": "formal",
    "name": "Formal",
-   "blurb": "Court and festival wear."
+   "blurb": "Court and festival wear.",
+   "icon": "🎩"
   }
  ],
  "bonus": {

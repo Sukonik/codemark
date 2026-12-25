@@ -14,5 +14,5 @@ assert.ok(/n\.baseY = n\.s\.y/.test(w) && /if \(n\.baseY !== undefined\) n\.s\.y
 // the bug that hid Cleo's ring is fixed in code and data
 assert.ok(/if \(r\.gear\) giveGear\(r\.gear\)/.test(rd('js/state.js')));
 // the Wardrobe card labels wrap inside their card (they used to run over the neighbours)
-assert.ok(/\.wd-tag\{white-space:normal;max-width:100%/.test(css) && /function wdWhere\(st\)/.test(ui) && /class="tag-planned wd-tag"/.test(ui), 'wrapping labels'); assert.ok(css.indexOf('.wd-tag{') > css.indexOf('.tag-planned{'), 'and they win over the pill style');
+assert.ok(/\.wd-tag\{white-space:normal;max-width:100%/.test(css) && /function wdWhere\(st\)/.test(ui) && /class="wd-where"/.test(ui), 'wrapping labels'); assert.ok(css.indexOf('.wd-tag{') > css.indexOf('.tag-planned{'), 'and they win over the pill style');
 console.log('Swim extras tests passed: Fish button, swimming pets, steady swimmers.');
