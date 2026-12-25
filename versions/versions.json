@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.42.4",
+   "name": "The Abyssal Dungeon",
+   "date": "2026-12-25",
+   "commit": "b14fe2b",
+   "summary": "The Wulff story is now two rescues in Kingdom 4. In the Voltguard Dungeon (the cliff north of Yuhold) Lord Vexen Crimsonveil holds Emma and Luna in a large cell, and Lasso Davidson, who liked them, sends you. When freed they join you if you have room, otherwise they wait at the Crowned Stag in Aldermark, and they tell you their mother is trapped too. Part two is the new Abyssal Dungeon in Deepstone, the dwarven town under Yuhold: mobs on the path, then Vesra Nightthorn, a vampire mage at NPC size with purple health-stealing arrows, light regeneration and black akita summons, guarding Clara Wulff, who joins you or rests at the new Deepstone Rest inn. Deepstone's pelt, dune glass and carp errands are also fixed.",
+   "highlights": [
+    "Voltguard Dungeon: Lord Vexen at NPC size, one large cell with Emma and Luna Wulff, mobs on the path",
+    "Lasso Davidson (Voltgard) gives the first rescue and says he liked them both",
+    "Emma and Luna join you or wait at the Crowned Stag, and say their mother is trapped too",
+    "Abyssal Dungeon in Deepstone's west wall, left of the Gem Vault, with mobs on the path",
+    "Vesra Nightthorn: purple arrows that steal health, strikes of 4 to 8, light regeneration, black akita summons (4 damage per bite)",
+    "Clara Wulff joins you or rests at the new Deepstone Rest inn",
+    "Deepstone errands fixed: ash pelts, dune glass at the Lens Works, moonscale carp at the Deep Lake Dock"
+   ],
+   "screenshots": [
+    "voltguard-cell-sisters.png",
+    "abyssal-door-deepstone.png",
+    "abyssal-path-mobs.png",
+    "vesra-fight-akitas.png",
+    "phone-voltguard-cell-sisters.png",
+    "phone-vesra-fight-akitas.png"
+   ]
+  },
+  {
    "version": "v0.42.3",
    "name": "The 42, Batch One",
    "date": "2026-12-25",

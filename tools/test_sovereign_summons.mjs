@@ -6,7 +6,7 @@ const {bosses}=JSON.parse(readFileSync(new URL('../data/bosses.json',import.meta
 const p={enabled:true,rewards:'none',cap:3,cooldownMs:3000,warnMs:700,lifetimeMs:6000,zones:[[0,0,1,1]],waves:[{below:.8,count:2,mobs:['ember_goat']},{below:.4,count:3,mobs:['argali_ram']}]};
 const d={id:'fixture',hp:100,sovereignSummons:p};
 assert.equal(compileSummons(d,enemies),p);
-for(const b of bosses)assert.equal(compileSummons(b,enemies),null,b.id);
+for(const b of bosses.filter(b=>b.id!=='vesra'))assert.equal(compileSummons(b,enemies),null,b.id);   // v0.42.4: only Vesra Nightthorn opts in
 for(const id of ['urulok','veyron'])assert.equal(compileSummons({...d,id},enemies),null);
 for(const bad of [{cap:7},{rewards:'loot'},{waves:[{below:.8,count:7,mobs:['ember_goat']}]},{waves:[{below:.8,count:2,mobs:['unknown']}]},{waves:[{below:.8,count:2,mobs:['mermaid']}]},{zones:[[0,0,2,1]]}])assert.equal(compileSummons({...d,sovereignSummons:{...p,...bad}},enemies),null);
 const cfg=copyAddConfig(enemies.argali_ram);assert.equal(cfg.xp,0);assert.equal(cfg.drop,undefined);assert.equal(cfg.lunge,undefined);assert.equal(cfg.hp,enemies.argali_ram.hp);

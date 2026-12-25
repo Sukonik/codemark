@@ -1,0 +1,544 @@
+{
+ "note": "DRAFT. Paper-cut animals (v0.12.6). Farm animals are tended once a day on your own land; wild animals can be hunted. Art: sprites.json animals (built by tools/build_v6_people.py).",
+ "animals": {
+  "sheep": {
+   "name": "Sheep",
+   "kind": "farm",
+   "speed": 14,
+   "tend": {
+    "item": "wool",
+    "n": 1,
+    "verb": "Shear"
+   }
+  },
+  "cow": {
+   "name": "Cow",
+   "kind": "farm",
+   "speed": 12,
+   "tend": {
+    "item": "milk",
+    "n": 2,
+    "verb": "Milk"
+   }
+  },
+  "pig": {
+   "name": "Pig",
+   "kind": "farm",
+   "speed": 16,
+   "tend": {
+    "item": "truffle",
+    "n": 1,
+    "chance": 0.5,
+    "verb": "Feed"
+   }
+  },
+  "goat": {
+   "name": "Goat",
+   "kind": "farm",
+   "speed": 18,
+   "tend": {
+    "item": "milk",
+    "n": 1,
+    "verb": "Milk"
+   }
+  },
+  "horse": {
+   "name": "Horse",
+   "kind": "farm",
+   "speed": 20,
+   "tend": {
+    "item": null,
+    "n": 0,
+    "verb": "Pet"
+   },
+   "likes": [
+    "carrot",
+    "oats"
+   ]
+  },
+  "hen": {
+   "name": "Hen",
+   "kind": "farm",
+   "speed": 14,
+   "tend": {
+    "item": "egg",
+    "n": 1,
+    "verb": "Gather"
+   }
+  },
+  "rooster": {
+   "name": "Rooster",
+   "kind": "farm",
+   "speed": 16,
+   "tend": {
+    "item": "feather",
+    "n": 1,
+    "verb": "Pet"
+   }
+  },
+  "duck": {
+   "name": "Duck",
+   "kind": "farm",
+   "speed": 14,
+   "tend": {
+    "item": "egg",
+    "n": 1,
+    "verb": "Gather"
+   }
+  },
+  "deer": {
+   "name": "Deer",
+   "kind": "wild",
+   "speed": 22,
+   "flee": 110,
+   "hp": 8,
+   "drops": [
+    {
+     "item": "venison",
+     "n": 2
+    },
+    {
+     "item": "hide",
+     "n": 1
+    },
+    {
+     "item": "antler",
+     "n": 1,
+     "chance": 0.25
+    }
+   ]
+  },
+  "rabbit": {
+   "name": "Rabbit",
+   "kind": "wild",
+   "speed": 26,
+   "flee": 90,
+   "hp": 2,
+   "drops": [
+    {
+     "item": "rabbit_meat",
+     "n": 1
+    },
+    {
+     "item": "rabbit_pelt",
+     "n": 1,
+     "chance": 0.5
+    }
+   ]
+  },
+  "mink": {
+   "name": "Mink",
+   "kind": "wild",
+   "speed": 24,
+   "flee": 80,
+   "hp": 3,
+   "drops": [
+    {
+     "item": "mink_pelt",
+     "n": 1
+    }
+   ]
+  },
+  "skunk": {
+   "name": "Skunk",
+   "kind": "wild",
+   "speed": 14,
+   "flee": 60,
+   "hp": 3,
+   "drops": [
+    {
+     "item": "skunk_pelt",
+     "n": 1,
+     "chance": 0.6
+    }
+   ],
+   "stink": true
+  },
+  "fox": {
+   "name": "Fox",
+   "kind": "wild",
+   "speed": 28,
+   "flee": 100,
+   "hp": 5,
+   "drops": [
+    {
+     "item": "fox_pelt",
+     "n": 1
+    },
+    {
+     "item": "raw_meat",
+     "n": 1,
+     "chance": 0.5
+    }
+   ]
+  },
+  "galah_cockatoo": {
+   "name": "Galah Cockatoo",
+   "kind": "wild",
+   "speed": 30,
+   "flee": 120,
+   "hp": 2,
+   "drops": [
+    {
+     "item": "feather",
+     "n": 2
+    },
+    {
+     "item": "raw_meat",
+     "n": 1,
+     "chance": 0.4
+    }
+   ]
+  },
+  "sahara_frog": {
+   "name": "Sahara Frog",
+   "kind": "wild",
+   "speed": 18,
+   "flee": 70,
+   "hp": 1,
+   "drops": [
+    {
+     "item": "frog_legs",
+     "n": 1
+    }
+   ]
+  },
+  "gazelle": {
+   "name": "Gazelle",
+   "kind": "wild",
+   "speed": 30,
+   "flee": 150,
+   "hp": 9,
+   "drops": [
+    {
+     "item": "venison",
+     "n": 2
+    },
+    {
+     "item": "hide",
+     "n": 1
+    },
+    {
+     "item": "gazelle_horn",
+     "n": 1,
+     "chance": 0.25
+    }
+   ]
+  },
+  "fennec_fox": {
+   "name": "Fennec Fox",
+   "kind": "wild",
+   "speed": 32,
+   "flee": 120,
+   "hp": 5,
+   "drops": [
+    {
+     "item": "fennec_pelt",
+     "n": 1
+    },
+    {
+     "item": "raw_meat",
+     "n": 1,
+     "chance": 0.5
+    }
+   ]
+  },
+  "horned_viper": {
+   "name": "Horned Viper",
+   "kind": "wild",
+   "speed": 20,
+   "flee": 60,
+   "hp": 3,
+   "drops": [
+    {
+     "item": "viper_fang",
+     "n": 1
+    },
+    {
+     "item": "raw_meat",
+     "n": 1,
+     "chance": 0.4
+    }
+   ]
+  },
+  "ibex_male": {
+   "name": "Nubian Ibex (male)",
+   "kind": "wild",
+   "speed": 22,
+   "flee": 110,
+   "hp": 14,
+   "drops": [
+    {
+     "item": "venison",
+     "n": 3
+    },
+    {
+     "item": "hide",
+     "n": 1
+    },
+    {
+     "item": "ibex_horn",
+     "n": 1,
+     "chance": 0.5
+    }
+   ]
+  },
+  "ibex_female": {
+   "name": "Nubian Ibex (female)",
+   "kind": "wild",
+   "speed": 24,
+   "flee": 120,
+   "hp": 10,
+   "drops": [
+    {
+     "item": "venison",
+     "n": 2
+    },
+    {
+     "item": "hide",
+     "n": 1
+    },
+    {
+     "item": "ibex_horn",
+     "n": 1,
+     "chance": 0.2
+    }
+   ]
+  },
+  "ibex_kid": {
+   "name": "Nubian Ibex (kid)",
+   "kind": "wild",
+   "speed": 30,
+   "flee": 130,
+   "hp": 4,
+   "drops": [
+    {
+     "item": "venison",
+     "n": 1
+    }
+   ]
+  }
+ },
+ "tendCooldownDays": 1,
+ "landNeeded": true,
+ "horse": {
+  "adoptCost": 150,
+  "names": [
+   "Biscuit",
+   "Juniper",
+   "Ash",
+   "Clover"
+  ],
+  "likes": [
+   "carrot",
+   "oats"
+  ],
+  "kinBond": 50,
+  "feedBond": 10,
+  "feedPerDay": 3,
+  "rideSpeed": 2,
+  "note": "DRAFT. You adopt a horse at the ranch once you own land. A kin horse (bond 50 or more) follows you when you are on foot.",
+  "coats": [
+   {
+    "id": "bay",
+    "name": "Bay",
+    "primary": "#8a5a3a",
+    "accent": "#2d2320",
+    "price": 150
+   },
+   {
+    "id": "chestnut",
+    "name": "Chestnut",
+    "primary": "#a8532a",
+    "accent": "#6a3418",
+    "price": 170
+   },
+   {
+    "id": "black",
+    "name": "Black",
+    "primary": "#2c2826",
+    "accent": "#14110f",
+    "price": 190
+   },
+   {
+    "id": "grey",
+    "name": "Dapple grey",
+    "primary": "#a2a8ae",
+    "accent": "#6e737a",
+    "price": 200
+   },
+   {
+    "id": "palomino",
+    "name": "Palomino",
+    "primary": "#d9b062",
+    "accent": "#f4ecd8",
+    "price": 220
+   },
+   {
+    "id": "white",
+    "name": "White",
+    "primary": "#f0ebe2",
+    "accent": "#d6cdbf",
+    "price": 240
+   },
+   {
+    "id": "dun",
+    "name": "Dun",
+    "primary": "#b99b6c",
+    "accent": "#46372a",
+    "price": 200
+   },
+   {
+    "id": "roan",
+    "name": "Strawberry roan",
+    "primary": "#a8665c",
+    "accent": "#5a342e",
+    "price": 230
+   },
+   {
+    "id": "pinto",
+    "name": "Pinto",
+    "primary": "#efe7da",
+    "accent": "#5a3a26",
+    "price": 260
+   },
+   {
+    "id": "appaloosa",
+    "name": "Appaloosa",
+    "primary": "#e2d8c6",
+    "accent": "#3a2e26",
+    "price": 280
+   },
+   {
+    "id": "dromedary",
+    "name": "Dromedary camel",
+    "primary": "#c9a068",
+    "accent": "#8a6a3a",
+    "price": 420,
+    "region": "desert",
+    "origin": "Middle East and North Africa",
+    "blurb": "Tall, one-humped and built for heat and speed.",
+    "desert": true
+   },
+   {
+    "id": "bactrian",
+    "name": "Bactrian camel",
+    "primary": "#8a6a48",
+    "accent": "#3a2a20",
+    "price": 460,
+    "region": "desert",
+    "origin": "Gobi and Central Asia",
+    "blurb": "Shaggy and two-humped, made for freezing winters and long marches.",
+    "desert": true
+   },
+   {
+    "id": "przewalski",
+    "name": "Przewalski's horse",
+    "primary": "#b99b6c",
+    "accent": "#3a2a22",
+    "price": 520,
+    "region": "desert",
+    "origin": "Gobi Desert",
+    "blurb": "The only truly wild horse, called the Takhi. Rare, and never quite tame.",
+    "desert": true
+   },
+   {
+    "id": "mongolian",
+    "name": "Mongolian horse",
+    "primary": "#9a7a52",
+    "accent": "#4a3626",
+    "price": 380,
+    "region": "desert",
+    "origin": "Gobi steppe",
+    "blurb": "Compact, semi-feral and tireless on harsh ground.",
+    "desert": true
+   },
+   {
+    "id": "andalusian",
+    "name": "Andalusian",
+    "primary": "#c8c8c8",
+    "accent": "#6e737a",
+    "price": 520,
+    "region": "europe",
+    "origin": "Spain",
+    "blurb": "Agile and athletic, the classic riding horse of Iberia."
+   },
+   {
+    "id": "friesian",
+    "name": "Friesian",
+    "primary": "#1b1816",
+    "accent": "#0a0908",
+    "price": 560,
+    "region": "europe",
+    "origin": "The Netherlands",
+    "blurb": "All black, with a flowing mane and a high-stepping gait."
+   },
+   {
+    "id": "lipizzaner",
+    "name": "Lipizzaner",
+    "primary": "#f4f0e8",
+    "accent": "#d6cdbf",
+    "price": 600,
+    "region": "europe",
+    "origin": "Slovenia and Austria",
+    "blurb": "A white dressage horse famous for classical leaps."
+   },
+   {
+    "id": "shire",
+    "name": "Shire",
+    "primary": "#6a4a32",
+    "accent": "#f0ebe2",
+    "price": 540,
+    "region": "europe",
+    "origin": "England",
+    "blurb": "A massive draft horse bred for hauling heavy loads."
+   },
+   {
+    "id": "criollo",
+    "name": "Criollo",
+    "primary": "#a8663a",
+    "accent": "#4a2a18",
+    "price": 380,
+    "region": "latin",
+    "origin": "Argentina and Uruguay",
+    "blurb": "The rugged gaucho cattle horse with unmatched endurance."
+   },
+   {
+    "id": "paso_fino",
+    "name": "Paso Fino",
+    "primary": "#d9a45a",
+    "accent": "#f4ecd8",
+    "price": 440,
+    "region": "latin",
+    "origin": "Puerto Rico and Colombia",
+    "blurb": "A smooth, four-beat gaited horse for effortless riding."
+   },
+   {
+    "id": "peruvian_paso",
+    "name": "Peruvian Paso",
+    "primary": "#5a3a2a",
+    "accent": "#e8dcc8",
+    "price": 470,
+    "region": "latin",
+    "origin": "Peru",
+    "blurb": "A gliding paso llano horse with an outward sweep of the front legs."
+   },
+   {
+    "id": "mangalarga",
+    "name": "Mangalarga Marchador",
+    "primary": "#b8a07a",
+    "accent": "#5a4a3a",
+    "price": 430,
+    "region": "latin",
+    "origin": "Brazil",
+    "blurb": "A stamina-focused trail and ranch horse with a smooth marcha gait."
+   }
+  ],
+  "regions": {
+   "desert": "Desert camels and horses",
+   "europe": "European horses",
+   "latin": "Latin American horses"
+  },
+  "desertWaterCut": 0.4
+ }
+}

@@ -7,6 +7,7 @@ import { makeBossArt, loadPoseArt, bossDisplaySize } from './bossart.js';
 import { makeDragonArt } from './dragonart.js';
 import { jonDown, jonAfterBoss } from './jon.js';
 import { mirageSpawn, popClone, mirageTick, realShadow, poseKey, poseData, clawFan, tailSweep, victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
+import { registerPerson } from './v6people.js';
 import { newBoss, bossHurt, bossStep, exposed, breathSector } from './boss.js';
 import { k7Enter } from './k7story.js';
 
@@ -45,10 +46,13 @@ export function setupDungeons(sc) {
     if (d.cell && !G.S.flags[d.cell.flag]) {   // v0.40.9.5: a large cell with bars, and a small blue and yellow dragon who wants out
       const c = d.cell, [bx, y0, y1] = c.bars, bars = [];
       for (let y = y0; y <= y1; y++) { sc.solid[(y + sc.oy) * sc.cols + bx] = 1; bars.push(sc.add.image(bx * T + 16, y * T + 16, 'dun_bars').setDepth(y * T + 30)); }
-      const pk = c.prisoner || { key: 'dragon_bryn', scale: 0.44, flip: true }, pos = c.prisoner ? c.at : c.dragon;
-      const pr = sc.add.image(pos[0] * T + 16, pos[1] * T + 30, pk.key).setOrigin(0.5, 0.92).setScale(pk.scale).setDepth(pos[1] * T + 12).setFlipX(!!pk.flip);   // v0.41: any prisoner, not only the dragon
-      sc.tweens.add({ targets: pr, y: pr.y - 3, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-      sc.dun.cell = { d, c, bars, pr, x: c.stand[0] * T + 16, y: c.stand[1] * T + 16 };
+      const list = c.prisoners || [{ ...(c.prisoner || { key: 'dragon_bryn', scale: 0.44, flip: true }), at: c.prisoner ? c.at : c.dragon }], prs = [];   // v0.41: any prisoners, one or several
+      list.forEach((pk, i) => { const pos = pk.at; const nid = pk.key.startsWith('npc_') ? pk.key.slice(4) : null, v6k = nid && sc.v6recipe?.(nid) ? (sc.v6[nid] || registerPerson(sc, nid, sc.v6recipe(nid), G.D.sprites.px || 96)) : null;   // an NPC prisoner wears their own V9 art
+          if (v6k) sc.v6[nid] = v6k;
+          const pr = (v6k ? sc.add.sprite(pos[0] * T + 16, pos[1] * T + 32, v6k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(G.D.sprites.size || 52, G.D.sprites.size || 52).setFlipX(!!pk.flip) : sc.add.image(pos[0] * T + 16, pos[1] * T + 30, pk.key).setOrigin(0.5, 0.92).setScale(pk.scale).setFlipX(!!pk.flip)).setDepth(pos[1] * T + 12); prs.push(pr);
+          if (v6k && sc.anims.get(v6k + ':idle')) pr.play(v6k + ':idle');
+        sc.tweens.add({ targets: pr, y: pr.y - 3, duration: 1100 + i * 170, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }); });
+      (sc.dun.cells ||= {})[d.id] = { d, c, bars, prs, pr: prs[0], x: c.stand[0] * T + 16, y: c.stand[1] * T + 16 };   // one cell per dungeon
     }
     for (const [gx, gy] of d.pillarGlyphs || []) { const s = sc.add.image(gx * T + 16, gy * T + 16, 'dun_glyph').setBlendMode('ADD').setAlpha(0.8).setDepth(gy * T + 20); sc.dun.glyphs.push(s); }
   }
@@ -59,7 +63,7 @@ export function dungeonTargets(sc, consider, dist) {
   if (!sc.dun) return;
   for (const o of sc.dun.doors) consider({ kind: 'dungeon', ref: o.d, label: 'Enter' }, dist(o.x, o.y), 40);
   for (const o of sc.dun.exits) consider({ kind: 'dungeonExit', ref: o.d, label: 'Leave' }, dist(o.x, o.y), 44);
-  if (sc.dun.cell && !G.S.flags[sc.dun.cell.c.flag]) consider({ kind: 'cell', ref: sc.dun.cell }, dist(sc.dun.cell.x, sc.dun.cell.y), 56);
+  for (const k of Object.values(sc.dun.cells || {})) if (!G.S.flags[k.c.flag]) consider({ kind: 'cell', ref: k }, dist(k.x, k.y), 56);
   for (const o of sc.dun.valves) consider({ kind: 'valve', ref: o.d, label: sc.time.now < sc.dun.coolUntil ? 'Cooled' : 'Turn valve' }, dist(o.x, o.y), 44);
 }
 export function useDungeonTarget(sc, t) {
@@ -78,15 +82,15 @@ export function useDungeonTarget(sc, t) {
     S.pos.x = d.entrance[0] * T + 16; S.pos.y = (d.entrance[1] + 2) * T; sc.cameras.main.flash(250, 240, 230, 200); sc.trail.length = 0; sc.refollow(); G.autosave();
   } else if (t.kind === 'cell') {
     const k = t.ref, c = k.c;
-    if (c.npc) {   // v0.41: a generic cell (Clara Wulff in the Voltguard Dungeon): the lines come from data
+    if (c.npc || c.npcs) {   // v0.41: a generic cell (the Wulff sisters, Clara Wulff): the lines come from data
       if (!(S.inv[c.key] > 0)) return dialog(c.hintLines);
       const r = G.freeCell(c); for (const b of k.bars) b.destroy(); const [bx, y0, y1] = c.bars; for (let y = y0; y <= y1; y++) sc.solid[(y + sc.oy) * sc.cols + bx] = 0;
-      sc.tweens.add({ targets: k.pr, alpha: 0, y: k.pr.y - 30, duration: 700, onComplete: () => k.pr.destroy() }); sc.dun.cell = null; sc.cameras.main.flash(300, 255, 230, 160);
-      return dialog(c.freeLines, () => toast(r.joined ? `${G.npcInfo(c.npc).name} joins you. Menu > People > Followers.` : `${G.npcInfo(c.npc).name} will wait for you at home.`, 'good big'));
+      for (const pr of k.prs || [k.pr]) sc.tweens.add({ targets: pr, alpha: 0, y: pr.y - 30, duration: 700, onComplete: () => pr.destroy() }); delete sc.dun.cells[k.d.id]; sc.cameras.main.flash(300, 255, 230, 160);
+      return dialog(c.freeLines, () => { const ids = c.npcs || [c.npc], names = ids.map(i => G.npcInfo(i).name.split(' ')[0]); const joined = (r.joinedIds || (r.joined ? ids : [])).map(i => G.npcInfo(i).name.split(' ')[0]), home = names.filter(n => !joined.includes(n)); if (joined.length) toast(`${joined.join(' and ')} join${joined.length > 1 ? '' : 's'} you. Menu > People > Followers.`, 'good big'); if (home.length) toast(`${home.join(' and ')} will wait for you at ${c.homeName || 'home'}.`, 'good big'); });
     }
     if (!(S.inv[c.key] > 0)) return dialog([['Borook', 'Psst. Over here. The Ape Tyrant has the key on his belt. He is much too big for a small cell, so he put me in the large one.'], ['Borook', 'If you win, I will wait. I am very good at waiting. I am terrible at it, but I am good at pretending.']]);
     const r = G.freeBryn(); for (const b of k.bars) b.destroy(); const [bx, y0, y1] = c.bars; for (let y = y0; y <= y1; y++) sc.solid[(y + sc.oy) * sc.cols + bx] = 0;
-    sc.tweens.add({ targets: k.pr, alpha: 0, y: k.pr.y - 30, duration: 700, onComplete: () => k.pr.destroy() }); sc.dun.cell = null; sc.cameras.main.flash(300, 255, 230, 160);
+    sc.tweens.add({ targets: k.pr, alpha: 0, y: k.pr.y - 30, duration: 700, onComplete: () => k.pr.destroy() }); delete sc.dun.cells[k.d.id]; sc.cameras.main.flash(300, 255, 230, 160);
     dialog([['', 'The key turns with a heavy clunk. The bars swing wide, and a small blue and yellow dragon explodes out of the cell in a whirl of wings.'], ['Borook', 'FREE! Oh, thank you, thank you. I counted the bricks forty times and the last count was wrong.'], ['Borook', r.joined ? 'I am coming with you. If you want to fly, find me and say so. I can carry you over the sea, and I can breathe fire at things.' : 'Your party is full, so I will wait at the Dragon\'s Refuge with Tia. When you have a space, ask me to join. I can carry you over the sea, and I can breathe fire.']], () => { toast(r.joined ? 'Borook joins you! Ride him from the Act button.' : 'Borook waits at the Dragon\'s Refuge.', 'gold big'); refreshHud(); sc.updateQuestNpcs?.(); });
   } else if (t.kind === 'valve') {
     if (sc.time.now < sc.dun.coolUntil) return toast('The lava is already cooled.');
@@ -127,7 +131,7 @@ export function updateDungeons(sc, time, delta) {
   const S = G.S, D = sc.dun; if (!D || !D.defs.length) return;
   const here = G.dungeonAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T));
   for (const t of D.torches) t.g.setAlpha(0.5 + 0.18 * Math.sin(time / 130 + t.seed) + 0.08 * Math.sin(time / 47 + t.seed * 2)).setScale(0.95 + 0.07 * Math.sin(time / 170 + t.seed));
-  const cool = time < D.coolUntil;
+  const d0 = D.defs.find(x => x.id === here), cool = time < D.coolUntil;
   for (const l of D.lava) { l.r.setFillStyle(cool ? 0x5d5a55 : 0xff5a1a, cool ? 1 : 0.85); l.gl.setAlpha(cool ? 0 : 0.18 + 0.12 * Math.sin(time / 260 + l.rect[0])); }
   for (const g of D.glyphs) g.setAngle(time / 40 % 360);
   if (D.boss && D.bossDungeon?.id !== here) removeBoss(sc);
@@ -140,6 +144,8 @@ export function updateDungeons(sc, time, delta) {
   }
   // lava burns unless it has been cooled
   if (!cool && time > (D.lavaAt || 0)) for (const l of D.lava) if (l.id === here && inRect(S.pos.x, S.pos.y, l.rect)) { D.lavaAt = time + 600; sc.hitPlayer({ hp: 0, x: S.pos.x, y: S.pos.y, s: sc.player, cfg: {} }, { damage: 2, cause: 'lava' }); break; }
+  // v0.42.4: the mobs on the path before the boss (data: dungeon.mobs). They gather while you are in the dungeon and are not part of the world spawn table.
+  if (d0 && d0.mobs && time > (D.mobAt || 0)) { D.mobAt = time + 2500; for (const m of d0.mobs) sc.trySpawn({ enemy: m.enemy, rect: m.rect, max: m.max, roam: 6 }); }
   // the boss wakes when you step into its arena
   const d = D.defs.find(x => x.id === here);
   if (d && !D.boss && G.bossReady(G.bossOf(d.id)?.id) && inRect(S.pos.x, S.pos.y, arenaOf(d))) spawnBoss(sc, d);
@@ -154,6 +160,7 @@ export function bossTick(sc, sl, time, dt, d) {
   if (def.mirage) return mirageTick(sc, sl, time, dt);   // v0.36.18: a phantom copy
   st.hp = sl.hp;
   const ux = d > 0 ? (S.pos.x - sl.x) / d : 0, uy = d > 0 ? (S.pos.y - sl.y) / d : 0;
+  if (def.duel?.regenPerSec && sl.hp > 0) { sl.hp = Math.min(def.hp, sl.hp + def.duel.regenPerSec * dt); st.hp = sl.hp; }   // v0.42.4: a light regeneration
   if (def.drake && time >= st.stunUntil && st.phase !== 'rear' && sl.hp > 0) sl.hp = Math.min(def.hp, sl.hp + def.drake.regenPerSec * (st.enraged ? 1.5 : 1) * dt);   // Urulok mends faster than you can hurt him; only a stun stops it
   const r = bossStep(def, st, { dist: d, ux, uy, intelligent:G.intelligenceOn() }, time);
   if (r.vx || r.vy) { const sp = def.speed * r.mult * dt; sc.moveBody(sl, r.vx * sp, r.vy * sp); if(def.drake){const a=arenaOf(sc.dun.bossDungeon);sl.x=Math.max(a[0]+16,Math.min(a[2]-16,sl.x));sl.y=Math.max(a[1]+16,Math.min(a[3]-16,sl.y));} sl.s.setFlipX(r.vx < 0); }
@@ -228,6 +235,12 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
     case 'windup': if (!ai) sc.float(sl.x, sl.y - sl.h, 'charging!', '#ffe9a0'); break;
     case 'open': if (!ai) sc.float(sl.x, sl.y - sl.h, 'OPEN', '#9fe8ff'); break;
     case 'enrage': if (ai) ring(sc, sl.x, sl.y, 70, 0x8fffa0, 900); else sc.float(sl.x, sl.y - sl.h - 10, 'enraged', '#ff8f7a'); sc.cameras.main.shake(200, 0.006); break;
+    case 'arrow': {   // v0.42.4 purple arrows that steal your health
+      const dmg = a.min + Math.floor(Math.random() * (a.max - a.min + 1)), tx = S.pos.x, ty = S.pos.y - 10, ang = Math.atan2(ty - (sl.y - 14), tx - sl.x);
+      const c = sc.add.rectangle(sl.x, sl.y - 14, 22, 4, 0xc070ff, 0.95).setStrokeStyle(1, 0xffffff).setRotation(ang).setDepth(7000);
+      sc.tweens.add({ targets: c, x: tx, y: ty, duration: 480, onComplete: () => { c.destroy(); if (Math.hypot(S.pos.x - tx, S.pos.y - 10 - ty) < 30) { sc.hitPlayer(sl, { damage: dmg, cause: 'boss' }); if (a.steal && sl.hp > 0) { sl.hp = Math.min(def.hp, sl.hp + Math.round(dmg * a.steal)); sl.bst.hp = sl.hp; sc.tweens.add({ targets: sl.s, alpha: 0.6, duration: 90, yoyo: true }); } } } });
+      break;
+    }
     case 'wave': {
       const c = sc.add.ellipse(sl.x, sl.y - 14, 26, 12, 0x7fd6ff, 0.8).setStrokeStyle(2, 0xffffff).setDepth(7000), tx = S.pos.x, ty = S.pos.y - 10;
       sc.tweens.add({ targets: c, x: tx, y: ty, duration: 650, onComplete: () => { c.destroy(); if (Math.hypot(S.pos.x - tx, S.pos.y - 10 - ty) < 34) sc.hitPlayer(sl, { damage: Math.max(1, Math.round(a.dmg * water)), cause: 'boss' }); } });

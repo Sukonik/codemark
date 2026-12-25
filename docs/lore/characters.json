@@ -11984,7 +11984,7 @@
       },
       {
         "name": "Emma Wulff",
-        "where": "The Lamplit Cup",
+        "where": "The Crowned Stag",
         "who": "Werewolf. Daughter of the Wulff clan, age 21.",
         "unique": "Daughter of the Wulff clan. Perk: Hits 2 damage harder after dark while she is with you.",
         "design": {
@@ -11997,7 +11997,7 @@
       },
       {
         "name": "Luna Wulff",
-        "where": "The Lamplit Cup",
+        "where": "The Crowned Stag",
         "who": "Werewolf. Daughter of the Wulff clan, age 19.",
         "unique": "Daughter of the Wulff clan. Perk: Your ranged hits do 1 more damage and your luck is 2 percent better while she is with you.",
         "design": {
@@ -12010,7 +12010,7 @@
       },
       {
         "name": "Clara Wulff",
-        "where": "The Crowned Stag",
+        "where": "The Deepstone Rest",
         "who": "Werewolf. Mother of the Wulff clan, age 45.",
         "unique": "Mother of the Wulff clan. Perk: You take 2 percent less damage and hit 1 harder after dark while she is with you.",
         "design": {
@@ -12077,10 +12077,23 @@
         "name": "Lord Vexen Crimsonveil",
         "where": "The Voltguard Dungeon",
         "who": "Vampire lord, age about 140.",
-        "unique": "The boss of the Voltguard Dungeon; holds Clara Wulff.",
+        "unique": "The boss of the Voltguard Dungeon; holds Emma and Luna Wulff.",
         "design": {
           "appearance": "Swept dark hair, a pale face and a crimson-lined court cloak.",
           "signature": "A long cloak",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Vesra Nightthorn",
+        "where": "The Abyssal Dungeon",
+        "who": "Vampire mage, age about 160.",
+        "unique": "The boss of the Abyssal Dungeon under Deepstone; holds Clara Wulff.",
+        "design": {
+          "appearance": "Long flowing black hair, a black and red gown, a red cloak.",
+          "signature": "Purple arrows",
           "hook": "The 42."
         },
         "setting": "The 42",

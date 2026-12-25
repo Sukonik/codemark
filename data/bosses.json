@@ -947,7 +947,7 @@
    "intro": [
     [
      "Lord Vexen",
-     "Visitors. How rare. Do wipe your feet, the dungeon is mine, the cell is mine, and so is the lady in it."
+     "Visitors. How rare. Do wipe your feet, the dungeon is mine, the cell is mine, and so are the two ladies in it."
     ],
     [
      "",
@@ -974,6 +974,119 @@
     {
      "since": "v0.41",
      "item": "voltguard_cell_key",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "vesra",
+   "name": "Vesra Nightthorn, the Vampire Mage",
+   "dungeon": "abyssal_dungeon",
+   "since": "v0.42.4",
+   "flag": "vesraSlain",
+   "hp": 520,
+   "damage": 6,
+   "speed": 58,
+   "xp": 1700,
+   "hitMs": 1500,
+   "meleeMult": 0.9,
+   "mechanic": "duel",
+   "art": "vesra",
+   "paper": true,
+   "npc": "vesra_nightthorn",
+   "size": [
+    44,
+    62
+   ],
+   "duel": {
+    "waveEvery": 3600,
+    "waveRange": 280,
+    "waveMin": 4,
+    "waveMax": 8,
+    "dashEvery": 9999999,
+    "dashRange": 0,
+    "dashWindup": 500,
+    "dashMult": 1,
+    "dashDmg": 0,
+    "guardMs": 0,
+    "openMs": 0,
+    "arrowEvery": 2300,
+    "arrowRange": 340,
+    "arrowMin": 4,
+    "arrowMax": 8,
+    "arrowSteal": 0.5,
+    "keepAway": 130,
+    "regenPerSec": 1.2
+   },
+   "sovereignSummons": {
+    "enabled": true,
+    "rewards": "none",
+    "cap": 3,
+    "cooldownMs": 9000,
+    "warnMs": 1000,
+    "lifetimeMs": 30000,
+    "zones": [
+     [
+      0.05,
+      0.05,
+      0.95,
+      0.95
+     ]
+    ],
+    "waves": [
+     {
+      "below": 0.95,
+      "count": 2,
+      "mobs": [
+       "black_akita"
+      ]
+     },
+     {
+      "below": 0.6,
+      "count": 2,
+      "mobs": [
+       "black_akita"
+      ]
+     },
+     {
+      "below": 0.3,
+      "count": 3,
+      "mobs": [
+       "black_akita"
+      ]
+     }
+    ]
+   },
+   "intro": [
+    [
+     "Vesra",
+     "Oh, a guest, and with such sturdy boots. Do come in. Mind the dogs. They are very fond of boots."
+    ],
+    [
+     "",
+     "A tall woman with black flowing hair and a black and red gown lifts a violin-slim bow. Purple arrows hang in the air beside her."
+    ],
+    [
+     "",
+     "She strikes from range with spells and arrows that drink your health, and she mends a little as she fights. Her black akitas come in waves. Close in and cut her down."
+    ]
+   ],
+   "defeat": [
+    [
+     "Vesra",
+     "Well. That was unkind. And rather good. Take the key, and give Clara my regards. Tell her the soup was not my fault."
+    ],
+    [
+     "",
+     "Vesra fades into a drift of red petals, and the cell key rings on the stone."
+    ]
+   ],
+   "gold": 450,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.42.4",
+     "item": "abyssal_cell_key",
      "n": 1
     }
    ]

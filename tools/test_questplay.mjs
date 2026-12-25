@@ -14,7 +14,7 @@ const OTHER = {
   snagwoodCleared: S => { const b = D.bases.bases.find(b => b.id === 'snagwood_camp'); S.flags.snagwoodCleared = true; },
   farSeaCharted: S => { for (const id of D.sea.charting.islands) G.discover(id); },
   ...Object.fromEntries(['crowns_peri', 'crowns_tauri', 'crowns_elin', 'crowns_zevi'].map(rid => [D.rescues.rescues.find(r => r.id === rid).flag, S => { if (!G.rescueState(rid)) G.acceptRescue(rid); for (let i = 0, t = G.captorTotal(rid); i < t; i++) G.rescueKill(rid); G.resolveRescue(rid, { role: 'send' }); }])),   // v0.25.4.1: the Three Crowns rescues
-  vexenSlain: S => { S.flags.vexenSlain = true; }, claraFreed: S => { S.flags.claraFreed = true; },   // v0.42.3: set by the boss fight and the cell
+  vexenSlain: S => { S.flags.vexenSlain = true; }, wulffSistersFreed: S => { S.flags.wulffSistersFreed = true; }, vesraSlain: S => { S.flags.vesraSlain = true; }, claraFreed: S => { S.flags.claraFreed = true; },   // v0.42.3: set by the boss fight and the cell
   lionheartJoined: S => { S.flags.lionheartJoined = true; }, purslaneSlain: S => { S.flags.purslaneSlain = true; },   // v0.40.9.6
   apeTyrantSlain: S => { S.flags.apeTyrantSlain = true; }, brynFreed: S => { S.flags.brynFreed = true; },   // v0.40.9.5: set by the boss fight and by the cell, not by a person
   raceWin_oasis_dash: S => { S.flags.raceWin_oasis_dash = true; }, raceWin_glass_crags: S => { S.flags.raceWin_glass_crags = true; },

@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Abyssal Dungeon (v0.42.4)
+
+The Abyssal Dungeon.
+
 ## The 42, Batch One (v0.42.3)
 
 The 42, batch one.

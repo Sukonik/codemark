@@ -17211,7 +17211,8 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG the 42 character"
+   "tags": "original fantasy RPG the 42 character",
+   "quest": "wulff_sisters"
   },
   {
    "id": "modi_spellwright",
@@ -17366,15 +17367,15 @@
   {
    "id": "emma_wulff",
    "name": "Emma Wulff",
-   "x": 93,
-   "y": 373,
+   "x": 91,
+   "y": 239,
    "cloak": "#8a6a4a",
    "skin": "#e8c0a0",
    "role": "Daughter of the Wulff clan",
-   "where": "The Lamplit Cup",
+   "where": "The Crowned Stag",
    "lines": [
     "Emma Wulff. My family are werewolves, but it is a long story and I am hungry. Do you like the stew here? I love the stew here.",
-    "My mother was taken, and Luna and I are not sleeping. Please, if you are a hero, be one now.",
+    "You freed Luna and me from Lord Vexen. I will never forget the sound of that key. But our mother, Clara, is still trapped, deep under Yuhold in Deepstone. Please help us.",
     "I can fight, and I fight better under the moon. Take me with you if you want company."
    ],
    "doing": [
@@ -17387,20 +17388,21 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG the 42 character",
+   "needsFlag": "wulffSistersFreed",
    "quest": "wulff_mother"
   },
   {
    "id": "luna_wulff",
    "name": "Luna Wulff",
-   "x": 87,
-   "y": 365,
+   "x": 91,
+   "y": 246,
    "cloak": "#a89878",
    "skin": "#f0d0b8",
    "role": "Daughter of the Wulff clan",
-   "where": "The Lamplit Cup",
+   "where": "The Crowned Stag",
    "lines": [
     "Luna Wulff. I am the quiet one, which is funny, because my sister talks for both of us.",
-    "Our mother is a prisoner in a dark place, and we cannot go. Can you? Please?",
+    "You saved us from that cold cell, and I can breathe again. Our mother is still a prisoner, in a dark place under Deepstone. Can you save her too?",
     "I am the best shot in the clan, and I can see in the dark. Take me, and I will not miss."
    ],
    "doing": [
@@ -17413,20 +17415,21 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG the 42 character",
+   "needsFlag": "wulffSistersFreed",
    "quest": "wulff_mother"
   },
   {
    "id": "clara_wulff",
    "name": "Clara Wulff",
-   "x": 91,
-   "y": 239,
+   "x": 156,
+   "y": 605,
    "cloak": "#6a4a38",
    "skin": "#e8c0a0",
    "role": "Mother of the Wulff clan",
-   "where": "The Crowned Stag",
+   "where": "The Deepstone Rest",
    "lines": [
     "Clara Wulff. Mother of two, protector of the clan and a very good cook. I will not say which of those is the hard one.",
-    "I was taken by a vampire lord who spoke too much. I will never forget how patient you were.",
+    "I was taken by a vampire mage who talked about soup the whole time. I will never forget how patient you were.",
     "Take me with you, if you want an old wolf who still bites."
    ],
    "doing": [
@@ -17591,6 +17594,26 @@
    ],
    "proposed": true,
    "bio": "A vampire lord who only appears as a boss. DRAFT.",
+   "tags": "original fantasy RPG the 42 boss"
+  },
+  {
+   "id": "vesra_nightthorn",
+   "name": "Vesra Nightthorn",
+   "x": 197,
+   "y": 607,
+   "cloak": "#14101a",
+   "skin": "#ecd8d8",
+   "role": "Vampire mage",
+   "where": "The Abyssal Dungeon",
+   "needsFlag": "vesraNeverShown",
+   "lines": [
+    "..."
+   ],
+   "doing": [
+    "Waiting in the dark."
+   ],
+   "proposed": true,
+   "bio": "A vampire mage who only appears as a boss. DRAFT.",
    "tags": "original fantasy RPG the 42 boss"
   }
  ]
