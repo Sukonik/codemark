@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.40.9.6 Kingdom of Wisdom** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.9.6/) · [guide](release-guides.md#kingdom-of-wisdom-v04096)) 2026-12-25. v0.40.9.6: Kingdom of Wisdom.
+
 **v0.40.9.5 Dragon's Reach** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.9.5/) · [guide](release-guides.md#dragon-s-reach-v04095)) 2026-12-24. v0.40.9.5: Dragon's Reach.
 
 **v0.40.9.4 Interiors, Travel Guide and Weapon Wheel** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.9.4/) · [guide](release-guides.md#interiors-travel-guide-and-weapon-wheel-v04094)) 2026-12-24. v0.40.9.4: Interiors, Travel Guide and Weapon Wheel.
@@ -798,7 +800,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.40.9.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.40.9.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.40.9.6** Kingdom of Wisdom | 2026-12-25 | Kingdom of Wisdom: Sagewell, the Lionheart Guild, Purslane and the Green Light Chakram | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.6/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.40.9.5** Dragon's Reach | 2026-12-24 | Dragon's Reach: a jungle island, the Ape Lair, and Bryn the rideable dragon | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.5/m/) | [source](https://github.com/Sukonik/codemark/commit/638fa28) |
 | **v0.40.9.4** Interiors, Travel Guide and Weapon Wheel | 2026-12-24 | Destination interiors with staff, a Travel Guide, and an easy weapon wheel | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.4/m/) | [source](https://github.com/Sukonik/codemark/commit/185d219) |
 | **v0.40.9.3** Follower Lives | 2026-12-24 | Followers with plans, gifts, stories and warnings; twelve new followers | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.3/m/) | [source](https://github.com/Sukonik/codemark/commit/e1b15ea) |
