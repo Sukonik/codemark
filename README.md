@@ -24,7 +24,7 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.43 · The Realist Hero Five<!--/latest-->
+<!--latest-->v0.43.0.1 · Roadmap to v0.47<!--/latest-->
 
 Hammerdeep's Deep Gate recognises players who already earned it, including on older saves. Recent releases: v0.40.6 The Royal Wardrobe (below), v0.40.5 Sovereign Beasts I, v0.40.4.x Legendary Adversaries and the companion updates. [All release notes](docs/RELEASES.md).
 
@@ -107,7 +107,7 @@ Arkamor and Arka Morven establish the three master artwork standards for V10. Ra
 
 **Now: v0.39.8 and its patches.** v0.39.8 shipped the Kingdom 7 to 8 progression fix and The Eighth Signal. Patches v0.39.8.1 and later cover living wildlife for Sunmere and Jade, and Living Estates II (lime groves, baskets, sorting tables, troughs, fences, upgrades you can see). Real Battles III ([issue #326](https://github.com/Sukonik/codemark/issues/326)) is tracked separately.
 
-**Next: v0.40.** Kingdom 9, the Platinum Society (v0.40.0 to v0.40.12), then the Heraldic Accord (v0.40.10 to v0.40.14).
+**Next (v0.43 and on):** springs v0.43.1 to v0.43.3, portable camping v0.44.1 and v0.44.2, Kingdom 8 v0.45, Kingdom 9 and the two islands v0.46, Kingdom 10 v0.47. [Roadmap](docs/plans/v0.43-v0.47-roadmap.md) · [Kingdom 9](docs/plans/kingdom-9-platinum-society.md) · [Islands and Kingdom 10](docs/plans/k9-islands-k10-plan.md).
 
 **Future, unscheduled: The Twelve Sovereign Beasts.** Twelve legendary dungeon guardians, original Royal Papercraft art, a secret covenant and four replayable late-game Legacies: Equestrian Life, Martial Legends, Tamer and Culinary Kingdoms. [Cole handoff (story spoilers)](docs/plans/twelve-sovereign-beasts.md) · [Tracking issue #340](https://github.com/Sukonik/codemark/issues/340). [PR ladder](docs/plans/remaining-roadmap.md#future-expansion-unscheduled-the-twelve-sovereign-beasts). Not part of the v0.40 daily-build queue.
 
