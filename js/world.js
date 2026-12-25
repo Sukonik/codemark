@@ -629,7 +629,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateWalkers(time, delta);
     this.syncSprites(time);
     this.updateDark();
-    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; WM.tick(); this.huntTracks(); this.deepGlow(); this.checkTips(); this.followerAdvice(); this.updateBoatButton(); this.updateCompassRoute(); refreshCompassGuide(); }
+    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; WM.tick(); { const rm = G.kidnapReminder(); if (rm) lumen(rm); } this.huntTracks(); this.deepGlow(); this.checkTips(); this.followerAdvice(); this.updateBoatButton(); this.updateCompassRoute(); refreshCompassGuide(); }
   }
 
   buildHero() {                                                           // (re)draw the hero from G.heroRecipe(); returns a texture key, or null to keep the old sprite
@@ -856,6 +856,11 @@ export class WorldScene extends Phaser.Scene {
       for (let i = 0; i < left - alive; i++) this.trySpawn({ enemy: k.enemy, rect: [k.x - 4, k.y + 1, k.x + 4, k.y + 4], max: 99, kidnap: id, power: 1 });
     }
   }
+  freeCaptive(id) {
+    const T2 = G.KD().text, nm = G.npcInfo(id)?.name || id, r = G.kidnapFree(id); if (!r.freed) return;
+    this.refreshHideouts(); refreshHud();
+    dialog([[nm, r.line]], () => toast((r.wait ? T2.freedWait.replace('{where}', r.wait) : T2.freed).replace(/\{name\}/g, nm) + ` +${r.gold} gold.`, 'gold big'));
+  }
   refreshHideouts() {
     const S = G.S, H = this.hideouts ||= {}, want = {};
     for (const id of G.missingIds()) { const k = G.missingInfo(id); if (Math.hypot(S.pos.x / T - k.x, S.pos.y / T - k.y) < 45) want[id] = k; }
@@ -864,6 +869,7 @@ export class WorldScene extends Phaser.Scene {
       if (H[id]) continue; const x = k.x * T + 16, y = k.y * T + 26, list = [];
       list.push(this.add.image(x - 44, y - 6, 'tent_0').setOrigin(0.5, 0.9).setDepth(y - 6), this.add.image(x + 46, y + 2, this.textures.exists('tent_1') ? 'tent_1' : 'tent_0').setOrigin(0.5, 0.9).setDepth(y + 2));
       const fire = this.add.image(x, y, 'campfire').setOrigin(0.5, 0.9).setDepth(y); this.tweens.add({ targets: fire, scaleY: { from: 0.97, to: 1.06 }, duration: 220, yoyo: true, repeat: -1 }); list.push(fire);
+      { const rec = G.D.sprites?.people?.[id]; if (rec) { const key = registerActor(this, 'v6_' + id, rec, G.D.sprites.px || 96); if (key) { const cs = this.add.sprite(x + 34, y - 2, key, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(40, 40).setDepth(y + 3); cs.play(key + ':idle'); list.push(cs); } } }
       const nm = G.npcInfo(id)?.name || id, tag = this.add.text(x, y - 56, `${nm} (captive)`, { fontFamily: 'Inter, sans-serif', fontSize: '12px', color: '#ffe08a', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(y + 80); list.push(tag);
       const ring = this.add.circle(x + 18, y - 10, 10, 0xffe08a, 0.0).setStrokeStyle(2, 0xffe08a, 0.9).setDepth(y + 1); this.tweens.add({ targets: ring, scale: { from: 0.8, to: 1.35 }, alpha: { from: 1, to: 0.3 }, duration: 800, repeat: -1 }); list.push(ring);
       H[id] = list;
@@ -1293,6 +1299,7 @@ export class WorldScene extends Phaser.Scene {
     }
     if (!this.swimming) { const bt = G.bathAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (bt) consider({ kind: 'bathexit', ref: bt, label: 'Leave' }, dist(bt.exit[0] * T + 16, bt.exit[1] * T + 16), 56); }   // v0.43.2
     if (!this.swimming) for (const sp of G.springList()) if (sp.drinkTile) consider({ kind: 'spring', ref: sp, label: 'Spring' }, dist(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16), 40);   // v0.43.1
+    for (const id of G.missingIds()) { const k = G.missingInfo(id); if (k.cleared || G.kidnapLeft(id) === 0) consider({ kind: 'captive', ref: id, label: 'Free' }, dist(k.x * T + 34, k.y * T + 16), 54); }   // v0.44.5
     for (const a of this.fauna) if (!a.hidden && !(a.def.kind === 'wild' && G.huntingOn())) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
     if (G.underwater() && !this.sailing) for (const sp of this.deepSpots || []) consider({ kind: 'deepspot', ref: sp, label: 'Search' }, dist(sp.x * T + 16, sp.y * T + 20), 44);   // v0.34.2
     for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
@@ -1366,6 +1373,7 @@ export class WorldScene extends Phaser.Scene {
       const sp = t.ref, can = !this.swimming && !!this.shoreLaunch(), opts = [{ id: 'drink', label: 'Drink' }, ...(can ? [{ id: 'swim', label: 'Swim' }] : []), { id: 'x', label: 'Not now' }];
       return choose(sp.name, sp.blurb, opts, id => { if (id === 'swim') this.startSwim(); else if (id === 'drink') { const r = G.drinkSpring(sp.id); this.splash(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16); toast(r.msg, r.ok ? 'good big' : ''); refreshHud(); } });
     }
+    if (t.kind === 'captive') return this.freeCaptive(t.ref);
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
@@ -1602,7 +1610,7 @@ export class WorldScene extends Phaser.Scene {
       if(sl.sovereignOwner)return; // transient adds grant no kills, XP, loot or binding
       if (sl.covenant && this.time.now < sl.covenant) { const cv = G.covenantBind(sl.kind, sl.cfg); if (cv.ok) { toast(G.OR().covenant.bound.replace('{name}', cv.name), 'gold big'); } }   // v0.20.2: the Black Covenant
       G.noteMob(sl.kind, 'kills'); if(sl.legend&&G.intelligenceOn())G.noteMob(legendKey(sl.legend),'kills'); G.countWeaponKill(sl.by); if (sl.cfg?.yield) toast(sl.cfg.yield, 'gold big');   // v0.25.4.1: Zevi yields, nobody dies
-      if (sl.sp?.kidnap) { const r = G.kidnapKill(sl.sp.kidnap), T2 = G.KD().text; if (r.freed) { toast((r.wait ? T2.freedWait.replace('{where}', r.wait) : T2.freed).replace(/\{name\}/g, r.name), 'gold big'); this.refreshHideouts(); refreshHud(); } else if (r.left) toast(T2.left.replace('{n}', r.left).replace('{camp}', G.missingInfo(sl.sp.kidnap)?.name.toLowerCase() || 'hideout'), ''); }   // v0.44.3
+      if (sl.sp?.kidnap) { const r = G.kidnapKill(sl.sp.kidnap), T2 = G.KD().text; if (r.cleared) toast(T2.none.replace('{name}', G.npcInfo(sl.sp.kidnap)?.name || 'them'), 'gold big'); else if (r.left) toast(T2.left.replace('{n}', r.left).replace('{camp}', G.missingInfo(sl.sp.kidnap)?.name.toLowerCase() || 'hideout'), ''); }   // v0.44.3
       if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
       { const bid = sl.sp?.base || G.rescueDef(sl.sp?.rescue || '')?.base;   // v0.20.3: base guards and hostage captors are the same men
         if (bid) { if (sl.sp?.base) for (const r of G.baseLinked(bid)) if (G.rescueState(r.id)?.state === 'active') { G.rescueKill(r.id); if (!G.captorsLeft(r.id)) toast('The captors are down. Go and free the hostage.', 'gold big'); } G.baseKill(bid); } }

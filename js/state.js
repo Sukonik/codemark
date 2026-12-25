@@ -4466,7 +4466,7 @@ function hideoutSpot(cx, cy) {
 export function kidnapFollower(id) {
   const K = KD(); if (!partyIds().includes(id)) return null; const g = K.groups[Math.floor(Math.random() * K.groups.length)], spot = hideoutSpot(S.camp ? S.camp.x : Math.floor(S.pos.x / 32), S.camp ? S.camp.y : Math.floor(S.pos.y / 32)); if (!spot) return null;
   const n = g.n[0] + Math.floor(Math.random() * (g.n[1] - g.n[0] + 1)); leaveParty(id);
-  S.followers.missing[id] = { x: spot[0], y: spot[1], day: S.time.day, name: g.name, who: g.who, enemy: g.enemy, n, kills: 0 };
+  S.followers.missing[id] = { x: spot[0], y: spot[1], day: S.time.day, name: g.name, who: g.who, enemy: g.enemy, n, kills: 0, dist: Math.round(Math.hypot(spot[0] - (S.camp ? S.camp.x : S.pos.x / 32), spot[1] - (S.camp ? S.camp.y : S.pos.y / 32))), told: S.time.day };
   S.compass.guide = { kind: 'objective', id: 'rescue:kidnap_' + id }; S.compass.show = true;   // the Quest Compass leads you there
   logEvent(`${npcInfo(id).name} was taken by ${g.who}`); emit('followers'); emit('quest'); autosave(); return { id, ...missingWhere(id) };
 }
@@ -4474,15 +4474,19 @@ export const kidnapLeft = id => { const k = missingInfo(id); return k ? Math.max
 export function kidnapKill(id) {
   const k = missingInfo(id); if (!k) return { freed: false }; k.kills++;
   if (kidnapLeft(id) > 0) { emit('quest'); autosave(); return { freed: false, left: kidnapLeft(id) }; }
-  return kidnapFree(id);
+  k.cleared = true; emit('quest'); autosave(); return { freed: false, cleared: true };   // v0.44.5: the captors are down; now walk up and untie them
 }
 export function kidnapFree(id) {
   const k = missingInfo(id); if (!k) return { freed: false }; delete S.followers.missing[id]; let wait = '';
   if (partyIds().length < followerCap()) { S.followers.party.push(id); delete S.followers.waiting[id]; rel(id); }
   else { const d = destinations()[0]; S.followers.waiting[id] = d.id; wait = d.name; }
   const m = S.markbook?.met?.[id]; if (m) m.affection = Math.min(100, (m.affection || 0) + 5);
-  if (S.compass?.guide?.id === 'rescue:kidnap_' + id) S.compass.guide = null; S.gold += 40; give('trade_goods', 1);
-  logEvent(`Freed ${npcInfo(id).name} from ${k.who}`); emit('followers'); emit('quest'); emit('gold'); emit('inv'); autosave(); return { freed: true, wait, name: npcInfo(id).name };
+  if (S.compass?.guide?.id === 'rescue:kidnap_' + id) S.compass.guide = null; S.gold += Math.round((KD().rewardGold || 40) + (k.dist || 0) * (KD().rewardPerTile || 0)); give('trade_goods', 1);
+  const lines = KD().text.reunion; logEvent(`Freed ${npcInfo(id).name} from ${k.who}`); const line = lines[Math.floor(Math.random() * lines.length)]; emit('followers'); emit('quest'); emit('gold'); emit('inv'); autosave(); return { freed: true, wait, name: npcInfo(id).name, line, gold: Math.round((KD().rewardGold || 40) + (k.dist || 0) * (KD().rewardPerTile || 0)) };
+}
+export function kidnapReminder() {   // every few days a missing follower is still missing, say so once
+  for (const id of missingIds()) { const k = missingInfo(id), K = KD(); if (S.time.day - (k.told ?? k.day) < (K.remindEveryDays || 3)) continue; k.told = S.time.day; const w = missingWhere(id); return K.text.remind.replace('{name}', npcInfo(id).name).replace('{who}', w.who).replace('{d}', w.d).replace('{dir}', w.dir); }
+  return null;
 }
 export function campRested() {   // waking in the stone lodge
   const b = CP().restedBuff; if (S.camp?.cabin !== 'stone' || !b) return null; setSpringBuff(b.kind, b.pct, b.minutes, b.label, null); return b;

@@ -222,9 +222,21 @@
    "freed": "{name} is free! \"Thank you. I knew you would come.\" {name} rejoins you.",
    "freedWait": "{name} is free and waits at {where}, since your party is full.",
    "left": "{n} captor(s) left at the {camp}.",
-   "none": "The captors are down. Go and free {name}.",
+   "none": "The captors are down. Walk up to {name} and free them.",
    "status": "Held captive by {who}, about {d} tiles {dir}",
-   "why": "Held captive. Free them first."
-  }
+   "why": "Held captive. Free them first.",
+   "free": "Free",
+   "freeLabel": "Untie {name}",
+   "reunion": [
+    "I knew you would come. I counted the stars and you were still coming.",
+    "Thank you. They were loud and they cooked badly. Let us never speak of it.",
+    "You came all this way for me. I will not forget it.",
+    "That was the longest week of my life, and it was not even a week."
+   ],
+   "remind": "{name} is still held by {who}, about {d} tiles {dir}. The compass can guide you."
+  },
+  "rewardGold": 40,
+  "rewardPerTile": 0.5,
+  "remindEveryDays": 3
  }
 }

@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Rescue Pass (v0.44.5)
+
+Rescue Pass.
+
 ## Rare Game (v0.44.4)
 
 Rare Game.
