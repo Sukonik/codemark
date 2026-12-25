@@ -1914,7 +1914,7 @@ function renderStatus() {
       <li class="row"><span class="grow"><b>Enemy bases cleared</b><small>${esc(k.todo)}</small></span><span class="num">${done} of ${here.length}</span></li></ul>${gate}</div>`;
   }).join('');
   const order = S.order?.joined ? `<div class="statuscard"><h3 class="section">The BlackBeast Order</h3><ul class="list"><li class="row"><span class="grow"><b>Black Magic status</b><small>${esc(G.orderTitle())}</small></span><span class="num">${G.orderStatus()}</span></li></ul></div>` : '';
-  const title = G.dukeTitle(), cp = S.flags?.cossackPeace;
+  const title = [G.dukeTitle(), ...G.landTitles()].filter(Boolean).join(', '), cp = S.flags?.cossackPeace;
   return `<p>Where you stand in each land, and what its gate guard is waiting for.${title ? ` You are ${esc(title)}.` : ''}</p>${cards}${order}
     <div class="statuscard"><h3 class="section">Everywhere</h3><ul class="list"><li class="row"><span class="grow"><b>People freed or rescued</b></span><span class="num">${G.rescuesDone()}</span></li><li class="row"><span class="grow"><b>Enemy bases cleared</b><small>All clears, counting repeats</small></span><span class="num">${G.basesCleared()}</span></li>${cp ? '<li class="row"><span class="grow"><b>Peace with the cossacks</b><small>The riders stand down at the camps.</small></span><span class="num">Yes</span></li>' : ''}</ul></div>`;
 }
