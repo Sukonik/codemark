@@ -4,7 +4,7 @@
    "version": "v0.42",
    "name": "Swimming",
    "date": "2026-12-25",
-   "commit": "pending",
+   "commit": "b55a8b8",
    "summary": "You can swim in any water (sea, rivers, lagoons and springs all work the same). Step in with the Swim prompt and get out like landing a boat. A new Swimming skill raises your swim speed in steps from 1.0x to 2.4x (1.2x at level 5, then 1.4x, 1.6x, 1.8x, 2.0x at level 20, with 2.2x and 2.4x taking much longer). Followers swim beside you, and Lumen jokes about the water.",
    "highlights": [
     "Swimming skill, max level 32, speed steps 1.0x to 2.4x",
