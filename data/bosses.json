@@ -844,8 +844,8 @@
    "mechanic": "duel",
    "art": "purslane",
    "size": [
-    100,
-    140
+    46,
+    66
    ],
    "duel": {
     "waveEvery": 3600,
