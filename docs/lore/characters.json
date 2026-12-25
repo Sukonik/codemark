@@ -12330,6 +12330,21 @@
     "setting": "The Frontier",
     "proposed": true
    }
+  ],
+  "Jade bankers (proposed)": [
+   {
+    "name": "Tai Ledgewood",
+    "where": "Jade Landing, Kingdom 8",
+    "who": "Manager of the Jade Landing Counting House, age about 41.",
+    "unique": "Verifies the Equity Statement in the Bank Owner quest line.",
+    "design": {
+     "appearance": "A dark ponytail, a jade green gown and a brass key at the belt.",
+     "signature": "The brass scale",
+     "hook": "Honest numbers."
+    },
+    "setting": "Kingdom 8",
+    "proposed": true
+   }
   ]
  },
  "combat_guilds": [

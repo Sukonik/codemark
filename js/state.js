@@ -77,6 +77,7 @@ function defaults() {
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     slept: {},
     springs: { found: {}, dips: {}, drank: {}, buff: null, soaks: 0, soakDay: 0, soaked: {}, inHot: false, tooWarm: false },   // v0.43.1: the Spring Log
+    bank: { mode: null, pending: null, branches: {}, lifetime: 0, visit: {} },   // v0.45.2: the Jade banks after the Bank Owner quest
     hunt: { tracked: {}, slain: {} },   // v0.44.4: rare game tracks found and when each was last slain
     campStore: { furn: [], chest: {} },   // v0.44.2: camp furniture and the camp chest (they stay with you when you pack up)
     camp: null,   // v0.44: the campsite { x, y, cabin: null | 'wood' | 'stone', day }
@@ -2361,7 +2362,56 @@ function investIncome() {
   if (!g) return;
   S.gold += g; S.stats.earned += g; emit('invest', { gold: g }); emit('gold');
 }
+// ---------- v0.45.2 the Jade banks (data/bank.json): simulated deposits, loans, reserves, salaries and now and then a bad loan; no free gold ----------
+export const BNK = () => D.bank || { branches: [], params: {}, modes: {}, text: {} };
+export const bankOwned = () => !!S?.flags?.bankOwned;
+export const bankBranch = id => BNK().branches.find(b => b.id === id);
+function bankState(id) {
+  const B = (S.bank ||= { mode: null, pending: null, branches: {}, lifetime: 0, visit: {} }), d = bankBranch(id); if (!B.branches[id]) { const P = BNK().params; B.branches[id] = { deposits: d.deposits0, loans: Math.round(d.deposits0 * P.loanRatio * 0.8), reserves: Math.round(d.deposits0 * P.reserveRatio * 1.2), drawer: 0, profit: 0, last: 0 }; } return B.branches[id];
+}
+export function bankClaim(mode) {   // the choice at the end of the quest line; nothing can be granted twice
+  if (!S.flags.bankVerified || S.flags.bankOwned || !BNK().modes[mode]) return false;
+  S.flags.bankOwned = true; const B = (S.bank ||= { mode: null, pending: null, branches: {}, lifetime: 0, visit: {} }); B.mode = mode; for (const b of BNK().branches) { bankState(b.id); B.visit[b.id] = S.time.day; }
+  { const q = quest('bank_owner'); if (q && !S.quests.bank_owner?.done) completeQuest(q); }   // the quest line ends here, whether or not you took every step in order
+  logEvent(`Took over the Jade banks (${BNK().modes[mode].name.toLowerCase()})`); emit('quest'); checkDeeds(); autosave(); return true;
+}
+export function bankSwitch(mode) {   // the management mode can change, with a short handover
+  const B = S.bank; if (!bankOwned() || !BNK().modes[mode] || B.mode === mode || B.pending) return false; B.pending = { mode, day: S.time.day + BNK().params.switchDays }; logEvent(`Handover to ${BNK().modes[mode].name.toLowerCase()} begins`); autosave(); return true;
+}
+export function bankVisit(id) { if (bankOwned()) { S.bank.visit[id] = S.time.day; autosave(); } }
+export function bankView() {
+  const P = BNK().params, B = S.bank; return BNK().branches.map(b => { const s = bankState(b.id), need = Math.ceil(s.deposits * P.reserveRatio); return { id: b.id, name: b.name, deposits: s.deposits, loans: s.loans, reserves: s.reserves, free: Math.max(0, s.reserves - need), need, drawer: s.drawer, last: s.last, profit: s.profit, visited: B.visit[b.id] || 0 }; });
+}
+export function bankCollect() {
+  if (S.bank.mode !== 'self') return 0; let n = 0; for (const b of BNK().branches) { const s = bankState(b.id); n += s.drawer; s.drawer = 0; } if (n > 0) { S.gold += n; logEvent(`Collected ${n} gold from the Jade banks`); emit('gold'); autosave(); } return n;
+}
+export function bankMove(from, to, amt) {   // moving reserves between your two branches costs nothing
+  const a = bankView().find(v => v.id === from), P = BNK().params; amt = Math.min(amt || P.moveStep, a?.free || 0); if (!a || !(amt > 0) || from === to) return 0;
+  bankState(from).reserves -= amt; bankState(to).reserves += amt; logEvent(`Moved ${amt} gold of reserves between the Jade banks`); autosave(); return amt;
+}
+export function bankDawn() {
+  if (!bankOwned()) return; const P = BNK().params, B = S.bank, out = [];
+  if (B.pending && S.time.day >= B.pending.day) { B.mode = B.pending.mode; logEvent(`The Jade banks now run: ${BNK().modes[B.mode].name.toLowerCase()}`); B.pending = null; }
+  let paid = 0;
+  for (const b of BNK().branches) {
+    const s = bankState(b.id), visited = S.time.day - (B.visit[b.id] || 0) <= P.visitDays, before = s.deposits;
+    s.deposits = Math.round(s.deposits * (1 + b.growth) + b.base); s.reserves += s.deposits - before;   // new deposits arrive as reserves
+    const target = Math.round(s.deposits * P.loanRatio), room = Math.max(0, s.reserves - Math.ceil(s.deposits * P.reserveRatio));
+    const delta = Math.max(-Math.round(s.loans * P.loanMove), Math.min(target - s.loans, Math.round(s.deposits * P.loanMove), room)); s.loans += delta; s.reserves -= delta;   // lending uses reserves, repayments restore them
+    const interest = Math.round(s.loans * P.dailyRate), fees = Math.round(s.deposits * P.feeRate + P.feeBase), pay = P.salary + (B.mode === 'manager' ? P.managerSalary : 0); let loss = 0;
+    if (s.loans > 0 && Math.random() < P.defaultChance) { loss = Math.round(s.loans * (P.defaultMin + Math.random() * (P.defaultMax - P.defaultMin))); s.loans -= loss; out.push(BNK().text.badloan.replace('{branch}', b.name).replace('{n}', loss)); }
+    let net = interest + fees - pay; if (B.mode === 'self' && visited && net > 0) net = Math.round(net * (1 + P.selfBonus));
+    s.last = net - loss; if (net > 0) { s.profit += net; B.lifetime += net; }
+    if (net <= 0) s.reserves = Math.max(0, s.reserves + net);
+    else if (B.mode === 'manager') { const share = Math.round(net * P.managerShare); paid += share; s.reserves += net - share; }
+    else { const cap = Math.round(Math.max(1, interest + fees - pay) * (1 + P.selfBonus) * P.drawerDays); s.drawer = Math.min(cap, s.drawer + net); }
+  }
+  if (paid > 0) { S.gold += paid; logEvent(`The Jade bank managers sent ${paid} gold`); emit('gold'); }
+  for (const t of out) logEvent(t);
+  if (!S.flags.bankMagnate && B.lifetime >= P.magnateAt) { S.flags.bankMagnate = true; logEvent(BNK().text.magnate.replace('{n}', Math.round(B.lifetime))); emit('quest'); checkDeeds(); }
+}
 function dawn() {
+  bankDawn();   // v0.45.2
   if (springFestival()) logEvent('Lantern Soak today: hot springs soak deeper, and the lanterns are lit.');   // v0.43.3
   if (marketOn()) logEvent(`Market Day on ${MK().place || 'the plaza'}: ${Math.round((MK().buy || 0) * 100)}% off at the stalls and ${Math.round((MK().sell || 0) * 100)}% more when you sell`);
   followerDawn(); followerLifeCheck();   // v0.43: a pelt she found on the road, a song learned overnight

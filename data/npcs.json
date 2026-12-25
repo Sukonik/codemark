@@ -12335,7 +12335,9 @@
      ],
      "toast": "The Bank Manager recognized your papers"
     }
-   ]
+   ],
+   "bank": "nanhai",
+   "quest": "bank_owner"
   },
   {
    "id": "oro_haji",
@@ -18111,6 +18113,52 @@
    "proposed": true,
    "bio": "A vampire mage who only appears as a boss. DRAFT.",
    "tags": "original fantasy RPG the 42 boss"
+  },
+  {
+   "id": "tai_ledgewood",
+   "name": "Tai Ledgewood",
+   "x": 495,
+   "y": 309,
+   "cloak": "#2f5a52",
+   "skin": "#c89868",
+   "role": "Manager of the Jade Landing Counting House",
+   "where": "Jade Landing, Kingdom 8",
+   "lines": [
+    "Tai Ledgewood, Counting House. Travellers land here with a trunk of coin and a head full of plans. I help with the coin.",
+    "The Exchange Bank on Nanhai is our sister house. We share a ledger, and a grudge about the ferry fare.",
+    "If you carry old paper from banks that no longer print it, please do not wave it about on the pier."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Manager of the Jade Landing Counting House. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Sea character",
+   "bank": "landing",
+   "stages": [
+    {
+     "has": {
+      "bank_deed": 1,
+      "banknote_stack": 1
+     },
+     "unless": [
+      "bankVerified"
+     ],
+     "if": [
+      "nanhaiBankSeen"
+     ],
+     "set": [
+      "bankVerified"
+     ],
+     "lines": [
+      "Tai Ledgewood reads the Equity Statement twice, then turns the Banknote Stack over to check the twine.",
+      "'Three languages, and the third stamp is one this house has not used in forty years. I have seen enough. These are genuine.'",
+      "'I will write to my sister house at Nanhai. Go back to Lian Quill. She will put both branches in your hands.'"
+     ],
+     "toast": "Tai Ledgewood verified your papers"
+    }
+   ]
   }
  ]
 }

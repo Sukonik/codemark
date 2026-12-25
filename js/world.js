@@ -13,7 +13,7 @@ import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerPerson, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
-import { openCampChest, showChopButton, showSwimButton, showHuntButton, openShopTab, showRodButton, UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { openCampChest, openBank, showChopButton, showSwimButton, showHuntButton, openShopTab, showRodButton, UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import * as WM from './worldmap.js';
 import { makeCampKit, makeTileset, makeFishPets, makeProps, makeEstateProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -1433,6 +1433,7 @@ export class WorldScene extends Phaser.Scene {
       else if (k === 'blacksmith') openForge(t.ref.id);
       else if (k === 'guild') openGuild(t.ref.guild, t.ref);
       else if (k === 'plot') { const hm = G.homeFor(null, t.ref.plot); if (hm) homeDoor(this, hm, { label: 'Home menu', run: () => openPlotHome(t.ref.plot) }); else openPlotHome(t.ref.plot); }
+      else if (k === 'hall' && t.ref.bank && G.bankOwned()) { G.bankVisit(t.ref.bank); openBank(t.ref.bank); }   // v0.45.2: the owner walks in and opens the ledger
       else if (k === 'hall' && t.ref.estate) this.estateDoor(t.ref);
       else if (k === 'vacant') dialog([['Notice', t.ref.line]]);
       else if (k === 'hall') dialog((t.ref.openFlag && G.S.flags[t.ref.openFlag] && t.ref.openLines || t.ref.lines).map(l => [t.ref.keeper || t.ref.name, l]));
@@ -2074,7 +2075,17 @@ export class WorldScene extends Phaser.Scene {
     return this.talkNormal(n);
   }
 
+  // v0.45.2: the Jade bank managers. Verified papers lead to the choice of how the banks are run; owners open the ledger.
+  bankTalk(n, id = n.bank) {
+    const S = G.S, T2 = G.BNK().text;
+    if (!G.bankOwned()) {
+      if (id !== 'nanhai' || !S.flags.bankVerified) return false;
+      return dialog(T2.claim.map(l => [n.name, l.replace(/^Lian Quill [^']*'/, "'")]), () => choose('The Jade banks', 'How should the two banks be run?', [...Object.entries(G.BNK().modes).map(([k, m]) => ({ id: k, label: m.name, sub: m.blurb })), { id: 'x', label: 'Not yet' }], k => { if (k !== 'x' && G.bankClaim(k)) { toast(T2.claimed, 'gold big'); refreshHud(); openBank(id); } })), true;
+    }
+    G.bankVisit(id); dialog([[n.name, id === 'nanhai' ? T2.visit : T2.visit2]], () => openBank(id)); return true;
+  }
   talkNormal(n) {
+    if (n.bank && this.bankTalk(n)) return;
     if (this.mapTalk(n)) return;
     if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
     if (n.rescue && G.rescueState(n.rescue)?.state === 'done' && n.s.visible) { const g = G.rescuedGreet(n.id); if (g) return dialog(g.lines.map(l => [n.name, l]), () => { if (g.gift) toast('A thank-you gift', 'good'); refreshHud && refreshHud(); }); }   // v0.26.6.2

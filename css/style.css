@@ -625,3 +625,6 @@ body[data-royal="papercraft"] .mbface.big{border-radius:8px}
 .sv-tip{margin-top:2px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);font-size:12.5px}.sv-tip.bad{background:rgba(180,60,40,.18);border:1px solid #c0503a88}
 #pNow:disabled{opacity:1;background:#2f8f5f;color:#fff}
 @media(max-width:480px){.sv-chip{font-size:12px;padding:4px 8px}.savecard .btns button{flex:1 1 100%}}
+
+/* v0.45.2 bank ledger */
+.bk-card{padding:12px;margin:0 0 10px}.bk-card.sel{border-color:var(--gold,#e8c15a)}.bk-card b{display:block;margin-bottom:6px;font-size:15px}

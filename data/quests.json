@@ -5030,6 +5030,81 @@
      ]
     }
    ]
+  },
+  {
+   "id": "bank_owner",
+   "title": "The Old Paper",
+   "giver": "lian_quill",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "nanhaiBankSeen"
+    }
+   ],
+   "hint": "Lian Quill at the Nanhai Exchange Bank recognized your Banknote Stack and Equity Statement. She wants a word.",
+   "done": [
+    [
+     "Lian Quill",
+     "Welcome to the business, Owner. Open the ledger any time you stand in either house. Keep the figures honest and the tea hot."
+    ]
+   ],
+   "reward": {
+    "gold": 1500,
+    "flags": {
+     "bankOwnerDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Return to Lian Quill at the Nanhai Exchange Bank.",
+     "dialog": [
+      [
+       "Lian Quill",
+       "I looked up your papers in the old register. Controlling shares in two Jade banking houses. That is not a rumor, that is a fact with a very good seal."
+      ],
+      [
+       "Lian Quill",
+       "The second house is the Counting House at Jade Landing, on the mainland shore. Tai Ledgewood runs it. Show Tai your papers."
+      ]
+     ]
+    },
+    {
+     "text": "Show your papers to Tai Ledgewood at the Jade Landing Counting House.",
+     "wait": {
+      "flag": "bankVerified"
+     },
+     "mapTargets": [
+      {
+       "npc": "tai_ledgewood"
+      }
+     ],
+     "again": [
+      [
+       "Lian Quill",
+       "Jade Landing, on the mainland shore. Take the Banknote Stack and the Equity Statement. Tai will want to see both."
+      ]
+     ]
+    },
+    {
+     "text": "Go back to Lian Quill and take over the banks.",
+     "wait": {
+      "flag": "bankOwned"
+     },
+     "mapTargets": [
+      {
+       "npc": "lian_quill"
+      }
+     ],
+     "again": [
+      [
+       "Lian Quill",
+       "Tai has written to me. Come and take the ledgers. You will choose how the banks are run."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }
