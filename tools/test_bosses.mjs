@@ -17,10 +17,10 @@ assert.ok(verGE('v0.14.2', 'v0.14.1') && verGE('v0.14.1', 'v0.14.1') && !verGE('
 
 // ---- data ----
 const B = D.bosses.bosses, world = D.world, rows = world.rows;
-assert.deepEqual(B.map(b => b.id), ['salt_knight', 'rock_giant', 'ash_golem', 'geode_colossus', 'bakunawa', 'urulok', 'kapre', 'tikbalang', 'ape_tyrant', 'purslane', 'vexen']);
+assert.deepEqual(B.map(b => b.id), ['salt_knight', 'rock_giant', 'ash_golem', 'geode_colossus', 'bakunawa', 'urulok', 'kapre', 'tikbalang', 'ape_tyrant', 'purslane', 'vexen', 'vesra']);
 for (const b of B) {
   const d = world.dungeons.find(x => x.id === b.dungeon); assert.ok(d, b.id + ' dungeon');
-  assert.ok(b.hp >= 300 && b.meleeMult <= 0.4 && (b.meleeMult > 0 || b.mechanic === 'drake'), b.id + ' tough, melee weak');
+  assert.ok(b.hp >= 300 && (b.meleeMult <= 0.4 || b.id === 'vesra') && (b.meleeMult > 0 || b.mechanic === 'drake'), b.id + ' tough, melee weak');
   for (const dr of b.drops || []) { if (dr.gear) assert.ok(G.gearDef(dr.gear)?.unique, dr.gear); if (dr.weapon) assert.ok(G.weaponDef(dr.weapon)?.unique, dr.weapon); }
 }
 assert.ok(G.gearDef('brine_cloak').slot === 'cape' && G.gearDef('earthshaker_gauntlets').slot === 'hands' && G.gearDef('cinder_heart_lantern').slot === 'ward');

@@ -3681,7 +3681,16 @@
    "color": "#c85a5a",
    "icon": "gem",
    "cat": "other",
-   "blurb": "A cold iron key with a red ribbon. It opens the large cell in the Voltguard Dungeon. DRAFT."
+   "blurb": "A cold iron key with a red ribbon. It opens the large cell in the Voltguard Dungeon, north of Yuhold. DRAFT."
+  },
+  {
+   "id": "abyssal_cell_key",
+   "name": "Abyssal cell key",
+   "value": 0,
+   "color": "#c85a5a",
+   "icon": "gem",
+   "cat": "other",
+   "blurb": "A cold iron key with a red ribbon. It opens the large cell in the Abyssal Dungeon beneath Deepstone. DRAFT."
   }
  ],
  "fishing": {
@@ -6281,7 +6290,7 @@
     ]
    },
    "drop": "ash_pelt",
-   "dropChance": 0.55,
+   "dropChance": 0.7,
    "desert": true,
    "erratic": 0.8,
    "pilfer": [
@@ -7466,6 +7475,26 @@
    "drop": "venison",
    "dropChance": 0.7,
    "tip": "A Mist Deer of the Jade Heartland. It never starts a fight, and it is fast when scared. Venison and the odd antler, if you hunt it."
+  },
+  "black_akita": {
+   "name": "Black Akita",
+   "sprite": "black_akita",
+   "tier": "epic",
+   "hp": 14,
+   "damage": 4,
+   "speed": 80,
+   "xp": 0,
+   "aggro": 220,
+   "hitMs": 1000,
+   "drops": {
+    "every": 99,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 100
+     }
+    ]
+   }
   }
  },
  "enemyTiers": {

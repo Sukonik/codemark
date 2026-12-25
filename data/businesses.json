@@ -3675,6 +3675,14 @@
      "give": {
       "fishing_rod": 1
      }
+    },
+    {
+     "id": "buy_moonscale_carp",
+     "name": "Moonscale carp",
+     "price": 80,
+     "give": {
+      "moonscale_carp": 1
+     }
     }
    ]
   },
@@ -12423,6 +12431,75 @@
       "wd_swim_trunks": 1,
       "wd_swim_board": 1,
       "wd_swim_sport": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "hd_inn": {
+   "keeper": "Brenna Hearthstone",
+   "greeting": "Come in out of the road. There is food on the table and a bed upstairs.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_honey_tea",
+     "name": "Honey tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 25,
+     "give": {
+      "herbal_tonic": 1
+     }
+    }
+   ],
+   "destination": "hotel",
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room upstairs",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ],
+   "proposed": true
+  },
+  "lens_works": {
+   "keeper": "Dagna Flintvein",
+   "greeting": "A lens wants glass, and glass wants sand, and sand wants the Barren Reach. I keep a little spare. Take some.",
+   "buys": [
+    "dune_glass",
+    "ash_pelt"
+   ],
+   "sells": [
+    {
+     "id": "buy_dune_glass",
+     "name": "Dune glass",
+     "price": 55,
+     "give": {
+      "dune_glass": 1
      }
     }
    ],

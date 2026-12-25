@@ -80,6 +80,8 @@ export function bossStep(def, st, ctx, now) {
     const d = def.duel;
     if (st.phase === 'chase') {
       chase(42); bite(48, def.damage);
+      if (d.keepAway && dist < d.keepAway) { out.vx = -ux; out.vy = -uy; out.mult = 0.9; }   // v0.42.4: a caster backs away from you
+      if (d.arrowEvery && dist > 70 && dist < (d.arrowRange || 330) && now >= (st.nextArrow || (st.nextArrow = now + d.arrowEvery))) { st.nextArrow = now + d.arrowEvery / rage; out.acts.push({ t: 'arrow', min: d.arrowMin, max: d.arrowMax, steal: d.arrowSteal || 0, ux, uy }); }
       if (d.shockEvery && dist < d.shockRadius + 20 && now >= (st.nextShock || (st.nextShock = now + d.shockEvery))) { st.nextShock = now + d.shockEvery / rage; out.acts.push({ t: 'shock', dmg: d.shockDmg, radius: d.shockRadius, ms: d.shockWindup }); }
       const preferWave=ctx.intelligent&&def.id==='salt_knight'&&dist>145&&dist<d.waveRange&&now>=st.nextWave&&!st.tacticalWave;
       if (dist < d.dashRange && dist > 70 && now >= st.nextDash && !preferWave) { st.tacticalWave=false; st.dashDir = [ux, uy]; st.nextDash = now + d.dashEvery / rage; setPhase(st, 'windup', now); out.acts.push({ t: 'windup', ms: d.dashWindup }); }
@@ -89,7 +91,7 @@ export function bossStep(def, st, ctx, now) {
       }
       else if (d.solarEvery && dist > 100 && dist < d.solarRange && now >= (st.nextSolar || (st.nextSolar = now + d.solarEvery))) { st.nextSolar = now + d.solarEvery / rage; out.acts.push({ t: 'solar', dmg: d.solarDmg, ux, uy, range: d.solarRange }); }
       else if ((st.enraged || d.stormAlways) && d.stormEvery && dist > 90 && dist < d.waveRange && now >= (st.nextStorm || 0)) { st.nextStorm = now + d.stormEvery; out.acts.push({ t: 'storm', dmg: d.stormDmg, ux, uy }); }
-      else if (dist > 110 && dist < d.waveRange && now >= st.nextWave) { if(preferWave)st.tacticalWave=true; st.nextWave = now + d.waveEvery / rage; out.acts.push({ t: 'wave', dmg: d.waveDmg, range: d.waveRange, ux, uy }); }
+      else if (dist > 110 && dist < d.waveRange && now >= st.nextWave) { if(preferWave)st.tacticalWave=true; st.nextWave = now + d.waveEvery / rage; out.acts.push({ t: 'wave', dmg: d.waveMin ? d.waveMin + Math.floor(Math.random() * (d.waveMax - d.waveMin + 1)) : d.waveDmg, range: d.waveRange, ux, uy }); }
     } else if (st.phase === 'windup') {
       if (el >= d.dashWindup) setPhase(st, 'dash', now);
     } else if (st.phase === 'dash') {

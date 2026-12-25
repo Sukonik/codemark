@@ -1880,17 +1880,20 @@
      ]
     },
     {
-     "text": "Bring Ketta Deepstone three dune glass.",
+     "text": "Bring Ketta Deepstone three dune glass. Dagna Flintvein at the Lens Works sells it.",
      "wait": {
       "flag": "kettaGlass"
      },
      "again": [
       [
        "Ketta",
-       "Three pieces of dune glass, from Rosa Lindqvist in the Barren Reach. They are warm, I am told."
+       "Three pieces of dune glass. Dagna at the Lens Works keeps a little for her lenses, and she will sell you some. They are warm, I am told."
       ]
      ],
      "mapTargets": [
+      {
+       "npc": "dagna_flintvein"
+      },
       {
        "npc": "ketta_deepstone"
       }
@@ -1946,17 +1949,24 @@
      ]
     },
     {
-     "text": "Bring Pavel Deepwell six ash pelts.",
+     "text": "Bring Pavel Deepwell six ash pelts. Ash weasels run on the south strip of Deepstone.",
      "wait": {
       "flag": "pavelPelts"
      },
      "again": [
       [
        "Pavel",
-       "Six ash pelts from the ash weasels in the deep mines, south of the Gem Street."
+       "Six ash pelts from the ash weasels on the south strip, past the Deep Lake path. They are quick, and more than half of them leave a pelt. Come back when you have six."
       ]
      ],
      "mapTargets": [
+      {
+       "xy": [
+        190,
+        634
+       ],
+       "name": "The ash weasel strip"
+      },
       {
        "npc": "pavel_deepwell"
       }
@@ -2158,7 +2168,7 @@
      ]
     },
     {
-     "text": "Bring Gilda Deepstone three rough amethysts.",
+     "text": "Bring Gilda Deepstone three rough amethysts. Mine the stone seams in Deepstone's cavern.",
      "wait": {
       "flag": "gildaRough"
      },
@@ -2224,11 +2234,18 @@
      ]
     },
     {
-     "text": "Bring Rolf Emberstone a moonscale carp.",
+     "text": "Bring Rolf Emberstone a moonscale carp. Fish off the Deep Lake Dock.",
      "wait": {
       "flag": "rolfCarp"
      },
      "mapTargets": [
+      {
+       "xy": [
+        222,
+        613
+       ],
+       "name": "The Deep Lake Dock"
+      },
       {
        "npc": "rolf_emberstone"
       }
@@ -2236,7 +2253,7 @@
      "again": [
       [
        "Rolf",
-       "A moonscale carp, from the deep lake. Rod and cave bait, off the end of the pier."
+       "A moonscale carp, from the deep lake. Rod and cave bait, off the end of the pier. If the fish are shy, the dock keeper has one for a fair price."
       ]
      ]
     },
@@ -4427,41 +4444,41 @@
    ]
   },
   {
-   "id": "wulff_mother",
-   "title": "The Wulff Mother",
-   "giver": "emma_wulff",
+   "id": "wulff_sisters",
+   "title": "The Wulff Sisters",
+   "giver": "lasso_davidson",
    "kind": "chain",
    "mapPin": true,
    "appearsWhen": [
     {
      "type": "discovered",
-     "id": "lyceria"
+     "id": "voltgard"
     }
    ],
-   "hint": "Emma and Luna Wulff, at the Lamplit Cup in Lyceria, beg you to rescue their mother from the Voltguard Dungeon in Yuhold (Kingdom 4). A vampire lord guards her.",
+   "hint": "Lasso Davidson at the Lightguard Gatehouse in Voltgard fears for Emma and Luna Wulff, two sisters he liked. A vampire lord took them to the Voltguard Dungeon, in the cliff north of Yuhold.",
    "done": [
     [
-     "Emma Wulff",
-     "She is home. Thank you. I do not have the words, so here are the ones I have: you are family."
+     "Lasso Davidson",
+     "The girls are safe. I am glad. They were the only two in this city who ever laughed at my jokes. Good work."
     ]
    ],
    "reward": {
     "gold": 500,
     "flags": {
-     "wulffMotherDone": true
+     "wulffSistersDone": true
     }
    },
    "steps": [
     {
-     "text": "Hear Emma and Luna Wulff's plea at the Lamplit Cup.",
+     "text": "Hear Lasso Davidson at the Lightguard Gatehouse in Voltgard.",
      "dialog": [
       [
-       "Emma Wulff",
-       "Our mother, Clara, was taken weeks ago. We tracked her to a dungeon under Yuhold, the Voltguard Dungeon, in Kingdom 4."
+       "Lasso Davidson",
+       "Emma and Luna Wulff used to buy lemon cakes by the gate every morning. They are good girls, both of them. I liked them. They have not been seen for a month."
       ],
       [
-       "Luna Wulff",
-       "A vampire lord keeps her in a large cell. We cannot beat him. We cannot even get past his door. Please, will you help us?"
+       "Lasso Davidson",
+       "A traveler says a vampire lord took two young women to a dungeon in the cliff north of Yuhold. Lord Vexen Crimsonveil. He keeps them in a large cell. I cannot leave my post. Will you go?"
       ]
      ]
     },
@@ -4481,15 +4498,15 @@
      ],
      "again": [
       [
-       "Luna Wulff",
-       "The dungeon is in the cliff north of Yuhold. He keeps the cell key on his belt. Be careful of his cape."
+       "Lasso Davidson",
+       "The dungeon is in the cliff north of Yuhold. Vexen guards behind his cape, so wait for his guard to drop after a dash. He keeps the cell key on his belt."
       ]
      ]
     },
     {
-     "text": "Open the large cell and free Clara Wulff.",
+     "text": "Open the large cell and free Emma and Luna Wulff.",
      "wait": {
-      "flag": "claraFreed"
+      "flag": "wulffSistersFreed"
      },
      "mapTargets": [
       {
@@ -4502,17 +4519,109 @@
      ],
      "again": [
       [
+       "Lasso Davidson",
+       "The key opens the cell at the back of the dungeon. They are waiting."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Lasso Davidson the sisters are safe.",
+     "dialog": [
+      [
+       "Lasso Davidson",
+       "Safe, and probably hungry. If they are not with you, look for them at the Crowned Stag in Aldermark. That is where they said they would go."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wulff_mother",
+   "title": "The Wulff Mother",
+   "giver": "emma_wulff",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "wulffSistersFreed"
+    }
+   ],
+   "hint": "Emma and Luna Wulff say their mother Clara is trapped too, in the Abyssal Dungeon in Deepstone, the dwarven town under Yuhold (Kingdom 4). A vampire mage guards her.",
+   "done": [
+    [
+     "Emma Wulff",
+     "She is home. Thank you. I do not have the words, so here are the ones I have: you are family."
+    ]
+   ],
+   "reward": {
+    "gold": 600,
+    "flags": {
+     "wulffMotherDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Emma and Luna Wulff's second plea.",
+     "dialog": [
+      [
+       "Emma Wulff",
+       "Our mother, Clara, is held in a different place. We found it: Deepstone, the dwarven town in Hammerdeep under Yuhold. There is a dungeon in its west wall, the Abyssal Dungeon."
+      ],
+      [
+       "Luna Wulff",
+       "A vampire mage keeps her in a large cell, and her dogs are black as ink. We cannot beat her. Please, will you help us once more?"
+      ]
+     ]
+    },
+    {
+     "text": "Find the Abyssal Dungeon in Deepstone's west wall, and defeat Vesra Nightthorn.",
+     "wait": {
+      "flag": "vesraSlain"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        158,
+        580
+       ],
+       "name": "The Abyssal Dungeon"
+      }
+     ],
+     "again": [
+      [
+       "Luna Wulff",
+       "Deepstone is under Yuhold, through Hammerdeep. The dungeon door is in the west wall. She keeps the cell key on her belt, and she shoots purple arrows, so keep moving."
+      ]
+     ]
+    },
+    {
+     "text": "Open the large cell and free Clara Wulff.",
+     "wait": {
+      "flag": "claraFreed"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        158,
+        580
+       ],
+       "name": "The Abyssal Dungeon"
+      }
+     ],
+     "again": [
+      [
        "Emma Wulff",
        "The key opens the cell at the back of the dungeon. Please hurry."
       ]
      ]
     },
     {
-     "text": "Return to Emma and Luna Wulff at the Lamplit Cup.",
+     "text": "Return to Emma and Luna Wulff.",
      "dialog": [
       [
        "Luna Wulff",
-       "Mother sent word from Aldermark. She is safe. We will never forget this."
+       "Mother is safe. She is either at your side or resting at the inn in Deepstone. We will never forget this."
       ]
      ]
     }

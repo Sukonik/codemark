@@ -1220,9 +1220,10 @@ export function freeBryn() {
   S.flags.brynFreed = true; take('ape_lair_key', 1); meet('bryn');
   logEvent('Freed Borook from the Ape Lair'); const joined = followersOn() && joinParty('bryn'); emit('quest'); autosave(); return { joined };
 }
-export function freeCell(c) {   // v0.41: free a prisoner held in a dungeon cell (data: dungeon.cell)
-  S.flags[c.flag] = true; take(c.key, 1); meet(c.npc); logEvent(c.log || `Freed ${npcInfo(c.npc)?.name || c.npc}`);
-  const joined = !!c.joins && followersOn() && joinParty(c.npc); emit('quest'); autosave(); return { joined };
+export function freeCell(c) {   // v0.41: free the prisoner or prisoners in a dungeon cell (data: dungeon.cell). With `joins` they join at once if there is room, otherwise they go home.
+  const ids = c.npcs || [c.npc]; S.flags[c.flag] = true; take(c.key, 1); for (const id of ids) meet(id); logEvent(c.log || `Freed ${ids.map(i => npcInfo(i)?.name || i).join(' and ')}`);
+  const joinedIds = []; if (c.joins && followersOn()) for (const id of ids) if (partyIds().length < followerCap() && joinParty(id)) joinedIds.push(id);
+  emit('quest'); autosave(); return { joined: joinedIds.length === ids.length, joinedIds };
 }
 export function rideWhy() {
   if (!S.flags.brynFreed) return 'Free Borook first';
