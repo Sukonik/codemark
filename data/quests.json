@@ -4425,6 +4425,98 @@
      ]
     }
    ]
+  },
+  {
+   "id": "wulff_mother",
+   "title": "The Wulff Mother",
+   "giver": "emma_wulff",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "lyceria"
+    }
+   ],
+   "hint": "Emma and Luna Wulff, at the Lamplit Cup in Lyceria, beg you to rescue their mother from the Voltguard Dungeon in Yuhold (Kingdom 4). A vampire lord guards her.",
+   "done": [
+    [
+     "Emma Wulff",
+     "She is home. Thank you. I do not have the words, so here are the ones I have: you are family."
+    ]
+   ],
+   "reward": {
+    "gold": 500,
+    "flags": {
+     "wulffMotherDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Emma and Luna Wulff's plea at the Lamplit Cup.",
+     "dialog": [
+      [
+       "Emma Wulff",
+       "Our mother, Clara, was taken weeks ago. We tracked her to a dungeon under Yuhold, the Voltguard Dungeon, in Kingdom 4."
+      ],
+      [
+       "Luna Wulff",
+       "A vampire lord keeps her in a large cell. We cannot beat him. We cannot even get past his door. Please, will you help us?"
+      ]
+     ]
+    },
+    {
+     "text": "Find the Voltguard Dungeon, north of Yuhold, and defeat Lord Vexen.",
+     "wait": {
+      "flag": "vexenSlain"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        200,
+        513
+       ],
+       "name": "The Voltguard Dungeon"
+      }
+     ],
+     "again": [
+      [
+       "Luna Wulff",
+       "The dungeon is in the cliff north of Yuhold. He keeps the cell key on his belt. Be careful of his cape."
+      ]
+     ]
+    },
+    {
+     "text": "Open the large cell and free Clara Wulff.",
+     "wait": {
+      "flag": "claraFreed"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        200,
+        513
+       ],
+       "name": "The Voltguard Dungeon"
+      }
+     ],
+     "again": [
+      [
+       "Emma Wulff",
+       "The key opens the cell at the back of the dungeon. Please hurry."
+      ]
+     ]
+    },
+    {
+     "text": "Return to Emma and Luna Wulff at the Lamplit Cup.",
+     "dialog": [
+      [
+       "Luna Wulff",
+       "Mother sent word from Aldermark. She is safe. We will never forget this."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

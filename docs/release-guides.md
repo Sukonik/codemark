@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The 42, Batch One (v0.42.3)
+
+The 42, batch one.
+
 ## Clothing Stores and Swim Shops (v0.42.2)
 
 Clothing stores and swim shops.

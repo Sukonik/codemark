@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.42.3 The 42, Batch One** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.42.3/) · [guide](release-guides.md#the-42-batch-one-v0423)) 2026-12-25. v0.42.3: The 42, Batch One.
+
 **v0.42.2 Clothing Stores and Swim Shops** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.42.2/) · [guide](release-guides.md#clothing-stores-and-swim-shops-v0422)) 2026-12-25. v0.42.2: clothing stores, swim shops and regional outfits.
 
 **v0.42.1 Wardrobe and Swimwear** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.42.1/) · [guide](release-guides.md#wardrobe-and-swimwear-v0421)) 2026-12-25. v0.42.1: the Wardrobe tab, swimwear and casual outfits.
@@ -814,7 +816,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.42.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.42.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.42.3** The 42, Batch One | 2026-12-25 | The 42, batch one: 17 characters with perks, the Wulff rescue and the Voltguard Dungeon | [Play](https://sukonik.github.io/codemark/versions/v0.42.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.3/m/) | [source](https://github.com/Sukonik/codemark/commit/f9edac1) |
 | **v0.42.2** Clothing Stores and Swim Shops | 2026-12-25 | Clothing stores and swim shops in every kingdom hub, with regional specials and deals | [Play](https://sukonik.github.io/codemark/versions/v0.42.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.2/m/) | [source](https://github.com/Sukonik/codemark/commit/a27e84f) |
 | **v0.42.1** Wardrobe and Swimwear | 2026-12-25 | Wardrobe tab, 17 swimwear styles, 5 casual looks and new outfits | [Play](https://sukonik.github.io/codemark/versions/v0.42.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.1/m/) | [source](https://github.com/Sukonik/codemark/commit/f84168b) |
 | **v0.42** Swimming | 2026-12-25 | Swimming: the Swimming skill, 1.0x to 2.4x speed steps, and swim chat | [Play](https://sukonik.github.io/codemark/versions/v0.42/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42/m/) | [source](https://github.com/Sukonik/codemark/commit/b55a8b8) |

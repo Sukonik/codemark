@@ -14,7 +14,7 @@ const T = 32;
 const hex = s => parseInt(s.replace('#', ''), 16);
 
 export function setupDungeons(sc) {
-  makeBossArt(sc, G.D.jon && G.D.jon.recipe, { ...(G.D.jon && G.D.jon.duels), k7alex: G.D.k7story ? { npc: 'alex_oriomark', def: G.D.k7story.alex.def } : null, purslane: { npc: 'purslane', def: G.bossDef('purslane') } }, G.D.sprites && G.D.sprites.people);
+  makeBossArt(sc, G.D.jon && G.D.jon.recipe, { ...(G.D.jon && G.D.jon.duels), k7alex: G.D.k7story ? { npc: 'alex_oriomark', def: G.D.k7story.alex.def } : null, ...Object.fromEntries(G.bossDefs().filter(b => b.paper === true && b.npc).map(b => [b.id, { npc: b.npc, def: b }])) }, G.D.sprites && G.D.sprites.people);
   makeDragonArt(sc);
   const ds = G.dungeonDefs();
   sc.dun = { defs: ds, torches: [], blades: [], lava: [], glyphs: [], lights: [], boss: null, intro: {}, coolUntil: 0, valves: [], doors: [], exits: [] };
@@ -45,7 +45,8 @@ export function setupDungeons(sc) {
     if (d.cell && !G.S.flags[d.cell.flag]) {   // v0.40.9.5: a large cell with bars, and a small blue and yellow dragon who wants out
       const c = d.cell, [bx, y0, y1] = c.bars, bars = [];
       for (let y = y0; y <= y1; y++) { sc.solid[(y + sc.oy) * sc.cols + bx] = 1; bars.push(sc.add.image(bx * T + 16, y * T + 16, 'dun_bars').setDepth(y * T + 30)); }
-      const pr = sc.add.image(c.dragon[0] * T + 16, c.dragon[1] * T + 30, 'dragon_bryn').setOrigin(0.5, 0.92).setScale(0.44).setDepth(c.dragon[1] * T + 12).setFlipX(true);
+      const pk = c.prisoner || { key: 'dragon_bryn', scale: 0.44, flip: true }, pos = c.prisoner ? c.at : c.dragon;
+      const pr = sc.add.image(pos[0] * T + 16, pos[1] * T + 30, pk.key).setOrigin(0.5, 0.92).setScale(pk.scale).setDepth(pos[1] * T + 12).setFlipX(!!pk.flip);   // v0.41: any prisoner, not only the dragon
       sc.tweens.add({ targets: pr, y: pr.y - 3, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       sc.dun.cell = { d, c, bars, pr, x: c.stand[0] * T + 16, y: c.stand[1] * T + 16 };
     }
@@ -77,6 +78,12 @@ export function useDungeonTarget(sc, t) {
     S.pos.x = d.entrance[0] * T + 16; S.pos.y = (d.entrance[1] + 2) * T; sc.cameras.main.flash(250, 240, 230, 200); sc.trail.length = 0; sc.refollow(); G.autosave();
   } else if (t.kind === 'cell') {
     const k = t.ref, c = k.c;
+    if (c.npc) {   // v0.41: a generic cell (Clara Wulff in the Voltguard Dungeon): the lines come from data
+      if (!(S.inv[c.key] > 0)) return dialog(c.hintLines);
+      const r = G.freeCell(c); for (const b of k.bars) b.destroy(); const [bx, y0, y1] = c.bars; for (let y = y0; y <= y1; y++) sc.solid[(y + sc.oy) * sc.cols + bx] = 0;
+      sc.tweens.add({ targets: k.pr, alpha: 0, y: k.pr.y - 30, duration: 700, onComplete: () => k.pr.destroy() }); sc.dun.cell = null; sc.cameras.main.flash(300, 255, 230, 160);
+      return dialog(c.freeLines, () => toast(r.joined ? `${G.npcInfo(c.npc).name} joins you. Menu > People > Followers.` : `${G.npcInfo(c.npc).name} will wait for you at home.`, 'good big'));
+    }
     if (!(S.inv[c.key] > 0)) return dialog([['Borook', 'Psst. Over here. The Ape Tyrant has the key on his belt. He is much too big for a small cell, so he put me in the large one.'], ['Borook', 'If you win, I will wait. I am very good at waiting. I am terrible at it, but I am good at pretending.']]);
     const r = G.freeBryn(); for (const b of k.bars) b.destroy(); const [bx, y0, y1] = c.bars; for (let y = y0; y <= y1; y++) sc.solid[(y + sc.oy) * sc.cols + bx] = 0;
     sc.tweens.add({ targets: k.pr, alpha: 0, y: k.pr.y - 30, duration: 700, onComplete: () => k.pr.destroy() }); sc.dun.cell = null; sc.cameras.main.flash(300, 255, 230, 160);

@@ -778,6 +778,7 @@ function renderFollowers() {
     }
     if (kind === 'romance') {
       h += `<p class="note"><b>${esc(def.buffName)}:</b> ${esc(def.buffText)}</p>`;
+      if (def.perkText) h += `<p class="note"><b>Perk while with you:</b> ${esc(def.perkText)}</p>`;   // v0.41
       if (def.id === 'ines') h += `<div class="btns"><button class="ghost" data-a="route" data-id="ines" ${act ? '' : 'disabled'}>Ask Ines for a route hint</button></div>`;
       const q = def.quest;
       if (st && q) {

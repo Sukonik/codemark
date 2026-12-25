@@ -911,6 +911,72 @@
      "once": true
     }
    ]
+  },
+  {
+   "id": "vexen",
+   "name": "Lord Vexen Crimsonveil",
+   "dungeon": "voltguard_dungeon",
+   "since": "v0.41",
+   "flag": "vexenSlain",
+   "hp": 640,
+   "damage": 8,
+   "speed": 66,
+   "xp": 1700,
+   "hitMs": 1300,
+   "meleeMult": 0.4,
+   "mechanic": "duel",
+   "art": "vexen",
+   "paper": true,
+   "npc": "vexen_crimsonveil",
+   "size": [
+    44,
+    62
+   ],
+   "duel": {
+    "waveEvery": 3600,
+    "waveRange": 240,
+    "waveDmg": 5,
+    "dashEvery": 5200,
+    "dashRange": 230,
+    "dashWindup": 520,
+    "dashMult": 3.2,
+    "dashDmg": 9,
+    "guardMs": 1500,
+    "openMs": 2100
+   },
+   "intro": [
+    [
+     "Lord Vexen",
+     "Visitors. How rare. Do wipe your feet, the dungeon is mine, the cell is mine, and so is the lady in it."
+    ],
+    [
+     "",
+     "A pale lord in a crimson-lined cape steps out of the dark, smiling with very sharp teeth."
+    ],
+    [
+     "",
+     "He guards behind his cape and sends red waves. After a dash his guard drops. Strike then."
+    ]
+   ],
+   "defeat": [
+    [
+     "Lord Vexen",
+     "Hm. Unexpected. Take the key, then, and mind the stairs. I am told they are steep."
+    ],
+    [
+     "",
+     "Lord Vexen dissolves into a drift of red mist and the cell key drops to the stone."
+    ]
+   ],
+   "gold": 450,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.41",
+     "item": "voltguard_cell_key",
+     "n": 1
+    }
+   ]
   }
  ]
 }

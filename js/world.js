@@ -336,6 +336,18 @@ export class WorldScene extends Phaser.Scene {
     const to = r.to; this.cameras.main.fadeOut(250, 10, 30, 50);
     this.time.delayedCall(300, () => { G.S.pos.x = (to.rect[0] + 1) * T + 16; G.S.pos.y = (to.rect[1] + (to.rect[3] - to.rect[1]) / 2) * T + 16; this.trail.length = 0; this.cameras.main.fadeIn(350, 10, 30, 50); toast(`The ferry puts you off at ${to.name}. -${r.fare} gold`, 'good'); refreshHud(); });
   }
+  // v0.41 daily schedules: a person with `sched` in data/npcs.json stands in one place by day and another at night (until they join you)
+  updateSchedules(time) {
+    if (time < (this.nextSched || 0)) return; this.nextSched = time + 1500;
+    const hr = G.hourNow(), party = G.partyIds(), wait = G.S.followers.waiting || {};
+    for (const n of this.npcs) {
+      if (!n.sched || party.includes(n.id) || wait[n.id]) continue;
+      const e = n.sched.find(q => q.from < q.to ? hr >= q.from && hr < q.to : hr >= q.from || hr < q.to); if (!e || n.schedKey === e.where) continue;
+      n.schedKey = e.where; n.x = e.x; n.y = e.y; n.where = e.where; n.rx = undefined; n.ry = undefined;
+      const d = G.D.npcs.npcs.find(q => q.id === n.id); if (d) { d.x = e.x; d.y = e.y; d.where = e.where; }
+      if (n.s) n.s.setPosition(e.x * T + 16, e.y * T + 28).setDepth(e.y * T + 28);
+    }
+  }
   // ---------- v0.42 swimming: sea, rivers, lagoons and springs all work the same way; enter and leave like a boat ----------
   startSwim() {
     const S = G.S; if (this.swimming || this.sailing) return;
@@ -521,7 +533,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.moving) setCompassHeading(Math.atan2(vx, -vy) * 180 / Math.PI);   // v0.25.3.5: the compass ribbon follows the way you walk
     tickCompassRibbon(time);
     if (this.moving) {
-      const spd = SPEED * (this.flying ? 1.6 : 1) * (this.swimming ? G.swimSpeed() : 1) * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1) * (G.underwater() ? 1 + 0.06 * G.diveUpgrades() : 1);
+      const spd = SPEED * (this.flying ? 1.6 : 1) * (this.swimming ? G.swimSpeed() : 1) * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) * (1 + G.partyPerk('sailPct') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1) * (G.underwater() ? 1 + 0.06 * G.diveUpgrades() : 1);
       if (this.time.now >= this.webUntil && this.time.now >= this.stunUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
       this.aimX = vx; this.aimY = vy;   // the way you last flew or walked: where Borook's fire goes
@@ -546,7 +558,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateResources(time);
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); this.updateBolts(dt); this.workBob(time); this.warnMobs(time); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
-    this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time); this.updateGiftedCompanions();
+    this.updateFollowers(time); this.updateSchedules(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time); this.updateGiftedCompanions();
     updateHomeArt(this); cacheArt(this); updateElemental(this, time); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.updateWalkers(time, delta);
     this.syncSprites(time);

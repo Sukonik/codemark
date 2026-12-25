@@ -978,6 +978,7 @@ export function addXp(id, amt) {
   if (id === 'music') amt = Math.round(amt * (1 + guildPerk('musicXp')));
   if (id === 'brewing') amt = Math.round(amt * (1 + guildPerk('brewXp')));
   if (id === 'cooking') amt = Math.round(amt * (1 + guildPerk('cookXp')));   // v0.21.6: the Saffron Table
+  const px = partyPerk('xp_' + id); if (px && amt > 0) amt = Math.max(amt + 1, Math.round(amt * (1 + px / 100)));   // v0.41: a character who is good at it
   const sx = songBuff('xp'); if (sx && amt > 0) amt = Math.max(amt + 1, Math.round(amt * (1 + sx / 100)));
   const before = skillLevel(id);
   S.skills[id] = (S.skills[id] || 0) + amt;
@@ -1219,6 +1220,10 @@ export function freeBryn() {
   S.flags.brynFreed = true; take('ape_lair_key', 1); meet('bryn');
   logEvent('Freed Borook from the Ape Lair'); const joined = followersOn() && joinParty('bryn'); emit('quest'); autosave(); return { joined };
 }
+export function freeCell(c) {   // v0.41: free a prisoner held in a dungeon cell (data: dungeon.cell)
+  S.flags[c.flag] = true; take(c.key, 1); meet(c.npc); logEvent(c.log || `Freed ${npcInfo(c.npc)?.name || c.npc}`);
+  const joined = !!c.joins && followersOn() && joinParty(c.npc); emit('quest'); autosave(); return { joined };
+}
 export function rideWhy() {
   if (!S.flags.brynFreed) return 'Free Borook first';
   if (!brynInParty()) return 'Borook is not with you. Ask him to join your party';
@@ -1261,7 +1266,7 @@ export const isNewWeapon = id => !(S.seenWeapons || []).includes(id) && S.weapon
 // Melee damage for one hit: weapon base (enchants included), a little from melee level, a 50% bonus point, perks and gear.
 export function weaponDamage(rnd = Math.random, opts = {}) {
   const w = equippedWeapon();
-  let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage') + gearStat('damage') + mealStat('might') + songBuff('damage') + (bondBuff('tova') && w.family === 'axe' ? 1 : 0);
+  let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage') + gearStat('damage') + mealStat('might') + songBuff('damage') + (bondBuff('tova') && w.family === 'axe' ? 1 : 0) + perkDamage(w);
   let crit = false;
   if (w.fists) d = Math.round(d * (1 + w.fists));                                          // v0.27.5: the Gantry Gauntlets, +30% for fighting without a weapon
   if (w.crit && rnd() < w.crit) { d *= 2; crit = true; }
@@ -1288,7 +1293,7 @@ export function activeBuffs() {
 }
 export function buffTotal(kind) { let t = 0; for (const b of activeBuffs()) if (b.kind === kind) t += b.v; return t; }
 export const stunChance = () => { const b = activeBuffs().find(x => x.kind === 'stun'); return b ? (b.chance ?? BK('stun').chance ?? 20) / 100 : 0; };
-export const luckBonus = () => buffTotal('luck') / 100 + perkVal('fortune', 'luck', 0);
+export const luckBonus = () => buffTotal('luck') / 100 + perkVal('fortune', 'luck', 0) + partyPerk('luckPct') / 100;
 export const damageTakenFactor = () => (1 - armorDefense() / 100) * (1 - (buffTotal('resist') + buffTotal('oathWard')) / 100);
 
 // ----- gear (armor and jewelry) -----
@@ -1327,7 +1332,7 @@ export function unequipGear(slot) { const was = gearDef(S.gear[slot]); S.gear[sl
 // Armor adds up across everything worn that has a defense number; jewelry stats add up the same way.
 export function armorDefense() {
   let t = 0; for (const id of wornIds()) { const g = gearDef(id); if (g?.defense) t += g.defense + enchantLevel(id) * (D.enchant?.per?.armor?.defense || 3); }
-  return Math.min(80, t + mealStat('guard'));
+  return Math.min(80, t + mealStat('guard') + partyPerk('defense'));   // v0.41: Becky and friends
 }
 export function gearStat(stat) {
   let t = 0; for (const id of wornIds()) { const g = gearDef(id); if (g?.stat?.[stat]) t += g.stat[stat] + enchantLevel(id) * (D.enchant?.per?.jewelry?.stat || 1); }
@@ -4277,7 +4282,22 @@ export function dressEveryone(set, styleId, color) { let n = 0; for (const id of
 export function swimBonusPct() {   // +10 percent for you in swimwear, +10 for each follower in swimwear beside you, up to the cap; counted only while swimming
   const b = WD().bonus || {}; let p = wornSet('you') === 'swim' ? (b.swimHeroPct || 10) : 0;
   for (const id of partyIds()) if (followerWardrobeAvailable(id) && wornSet(id) === 'swim') p += b.swimFollowerPct || 10;
-  return Math.min(b.swimCapPct || 40, p);
+  return Math.min(b.swimCapPct || 40, p) + partyPerk('swimXpPct');   // v0.41: swimmers who love the water add their own bonus
 }
 export function outfitPreview(id, style, color) { const base = id === 'you' ? heroRecipeRaw() : D.sprites?.people?.[id]; if (!base) return null; const r = { ...base, ...outfitFor(id, style, color) }; delete r.costume; return r; }
 export const wardrobeName = id => id === 'you' ? (S.hero || 'You') : (npcInfo(id)?.name || id);
+
+// ---------- v0.41 follower perks: every character brings one unique bonus while traveling with you (data/followers.json `perk`, shown on their card) ----------
+// kinds: swordDmg, meleeDmg, unarmedDmg (fists and glove weapons), rangedDmg, nightDmg (after dark), defense (percent points), luckPct, sailPct, swimXpPct, xp_<skill> (percent)
+export const partyPerk = kind => { let t = 0; for (const id of partyIds()) t += followerDef(id)?.perk?.[kind] || 0; return t; };
+export const isSwordWeapon = w => /sword/i.test(`${w?.family || ''} ${w?.id || ''} ${w?.type || ''}`);
+export const isUnarmedWeapon = w => !!w && (w.id === 'fists' || !!w.fists || /gauntlet|glove/i.test(`${w.family || ''} ${w.id || ''}`));
+export function perkDamage(w = equippedWeapon()) {   // the flat damage a party perk adds to your swing
+  if (!S?.followers?.party?.length) return 0; let d = 0;
+  if (!w?.ranged) d += partyPerk('meleeDmg'); else d += partyPerk('rangedDmg');
+  if (isSwordWeapon(w)) d += partyPerk('swordDmg');
+  if (isUnarmedWeapon(w)) d += partyPerk('unarmedDmg');
+  if (darkness() > 0.6) d += partyPerk('nightDmg');
+  return d;
+}
+export const perkLines = id => { const f = followerDef(id); return f?.perkText ? [f.perkText] : []; };
