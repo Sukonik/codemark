@@ -1336,7 +1336,7 @@
   },
   {
    "id": "hd_deepstone_manor",
-   "name": "Deepstone Castle Fort",
+   "name": "Deepstone Castle",
    "place": "hammerdeep",
    "rect": [
     174,
@@ -1345,18 +1345,20 @@
     6
    ],
    "size": "estate",
-   "price": 3200,
+   "price": 6400,
    "seller": "Ilsa Brightvein",
    "prebuilt": "deepstone_manor",
    "showBuilt": true,
    "onBuy": [
-    "hdManorBought"
+    "hdManorBought",
+    "lordOfDeepstone"
    ],
+   "title": "Lord of Deepstone",
    "requires": {
     "flag": "hammerdeepOpen",
     "hint": "Deepstone must be open to you first."
    },
-   "blurb": "A large dwarven castle fort of whitewashed stone, across the street from Brightvein Jewelers. Ilsa Brightvein holds the lease and wants it lived in. It pays rent, and the king will be pleased."
+   "blurb": "A large dwarven castle of whitewashed stone, across the street from Brightvein Jewelers. Ilsa Brightvein holds the lease and wants it lived in. It pays rent, the king will be pleased, and the deed makes you the Lord of Deepstone."
   }
  ],
  "blueprints": [
@@ -2827,7 +2829,7 @@
   },
   {
    "id": "deepstone_manor",
-   "name": "Deepstone Castle Fort",
+   "name": "Deepstone Castle",
    "sizes": [
     "estate"
    ],
@@ -2838,7 +2840,7 @@
     "hammerdeep"
    ],
    "income": 70,
-   "blurb": "A large dwarven castle fort in the Albanian stone-tower style, whitewashed above a heavy cut-stone base, with narrow windows and a copper door. Rest and sleep here, and shelter people you rescue. Ilsa Brightvein's jewelry trade across the street pays you rent every morning.",
+   "blurb": "A large dwarven castle in the Albanian stone-tower style, whitewashed above a heavy cut-stone base, with narrow windows and a copper door. Whoever holds it is known as the Lord of Deepstone. Rest and sleep here, and shelter people you rescue. Ilsa Brightvein's jewelry trade across the street pays you rent every morning.",
    "stages": [
     {
      "name": "Finished house",

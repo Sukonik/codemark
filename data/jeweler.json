@@ -1,5 +1,5 @@
 {
- "_note": "v0.42.6 (DRAFT): Ilsa Brightvein gifts these in order, one every `everyDays` days once the Deepstone Castle Fort is yours and the king has thanked you. After the last she gives a purse of gold. Each piece carries its own enchantment (data/gear.json: buff, stat).",
+ "_note": "v0.42.6 (DRAFT): Ilsa Brightvein gifts these in order, one every `everyDays` days once the Deepstone Castle is yours and the king has thanked you. After the last she gives a purse of gold. Each piece carries its own enchantment (data/gear.json: buff, stat).",
  "npc": "ilsa_brightvein",
  "plot": "hd_deepstone_manor",
  "everyDays": 6,

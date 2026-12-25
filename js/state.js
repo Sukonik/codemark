@@ -2464,7 +2464,8 @@ export function crestStory() {
 }
 export const stageLines = st => [...st.lines, ...(st.history ? crestStory() : [])].map(l => Array.isArray(l) ? [l[0], fillName(l[1])] : fillName(l));   // v0.25.4.1: a line can be [speaker, text]
 export const standing = () => S.kingdom?.standing || 0;
-export const standingTitle = () => S?.crowns?.claimed && S.crowns.title ? `${standingTitleBase()}, ${S.crowns.title}` : standingTitleBase();
+export const landTitles = () => (D.land?.plots || []).filter(p => p.title && S?.land?.plots?.[p.id]).map(p => p.title);   // v0.42.7: a deed can grant a title (Lord of Deepstone)
+export const standingTitle = () => [S?.crowns?.claimed && S.crowns.title ? `${standingTitleBase()}, ${S.crowns.title}` : standingTitleBase(), ...landTitles()].join(', ');
 const standingTitleBase = () => dukeTitle() ? dukeTitle() : S.flags?.knighted ? 'Knight of the Oath' : (D.archive?.titles || []).find(([min]) => standing() >= min)?.[1] || 'Stranger to Aldermark';
 // v0.42.6: Ilsa Brightvein gifts a piece of jewelry with its own enchantment every few days (data: jeweler.json). When all are given she cuts you a gem purse instead.
 export function jewelerGift() {

@@ -7241,12 +7241,12 @@
      "standing": 1,
      "lines": [
       "Borin Deepstone peers at you over a stack of letters.",
-      "So it is you who bought the Deepstone Castle Fort. Ilsa came to me in tears of joy, which is rare for a dwarf and a jeweler.",
+      "So it is you who bought the Deepstone Castle. Then you are the Lord of Deepstone, the first since Brannoch Stonevale fell. Ilsa came to me in tears of joy, which is rare for a dwarf and a jeweler.",
       "Her royal contract was ending this winter. A lived-in street keeps her shop alive, and I could not ask a better neighbor for her. I have extended her contract. The deep thanks you.",
       "Take this. It is not payment. It is a king being embarrassed that he did not think of it himself."
      ],
      "toast": "The king thanks you",
-     "log": "King Borin thanked me for buying Deepstone Castle Fort"
+     "log": "King Borin thanked me for buying Deepstone Castle"
     }
    ]
   },
@@ -17137,6 +17137,46 @@
    "tags": "original fantasy RPG Wanderers character"
   },
   {
+   "id": "ilsa_brightvein",
+   "name": "Ilsa Brightvein",
+   "x": 180,
+   "y": 609,
+   "cloak": "#9a6ac0",
+   "skin": "#e8c8b0",
+   "role": "Dwarven jeweler",
+   "where": "Brightvein Jewelers, Hammerdeep",
+   "lines": [
+    "Ilsa Brightvein. I set stones for the king's table, and I have never once lost one. Do not make me start.",
+    "The window is large on purpose. A jeweler in a mountain has to make her own daylight.",
+    "A good stone is the same as a good friend. It is patient, and it costs more than it should.",
+    "The castle across the way belonged to Lord Brannoch Stonevale. He expelled the invaders, then died holding the hall against vampires. Dwarves still go quiet when they walk past it."
+   ],
+   "bio": "Dwarven jeweler under the king's royal contract. Proposed character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "quest": "ilsa_manor",
+   "proposed": true,
+   "tags": "original fantasy RPG Hammerdeep character",
+   "stages": [
+    {
+     "if": [
+      "hdJewelerSet"
+     ],
+     "every": {
+      "key": "ilsaGift",
+      "days": 6
+     },
+     "jeweler": true,
+     "lines": [
+      "You are back. Good. I have been working on something, and it came out better than I expected.",
+      "Here. Wear it in good health. And come again, I never run dry of ideas."
+     ],
+     "log": "Visited Ilsa Brightvein"
+    }
+   ]
+  },
+  {
    "id": "teo_coronado",
    "name": "Teo Coronado",
    "x": 719,
@@ -17638,45 +17678,6 @@
    "proposed": true,
    "bio": "A vampire mage who only appears as a boss. DRAFT.",
    "tags": "original fantasy RPG the 42 boss"
-  },
-  {
-   "id": "ilsa_brightvein",
-   "name": "Ilsa Brightvein",
-   "x": 180,
-   "y": 609,
-   "cloak": "#9a6ac0",
-   "skin": "#e8c8b0",
-   "role": "Dwarven jeweler",
-   "where": "Brightvein Jewelers, Hammerdeep",
-   "lines": [
-    "Ilsa Brightvein. I set stones for the king's table, and I have never once lost one. Do not make me start.",
-    "The window is large on purpose. A jeweler in a mountain has to make her own daylight.",
-    "A good stone is the same as a good friend. It is patient, and it costs more than it should."
-   ],
-   "bio": "Dwarven jeweler under the king's royal contract. Proposed character. DRAFT lines.",
-   "likes": [
-    "bread"
-   ],
-   "quest": "ilsa_manor",
-   "proposed": true,
-   "tags": "original fantasy RPG Hammerdeep character",
-   "stages": [
-    {
-     "if": [
-      "hdJewelerSet"
-     ],
-     "every": {
-      "key": "ilsaGift",
-      "days": 6
-     },
-     "jeweler": true,
-     "lines": [
-      "You are back. Good. I have been working on something, and it came out better than I expected.",
-      "Here. Wear it in good health. And come again, I never run dry of ideas."
-     ],
-     "log": "Visited Ilsa Brightvein"
-    }
-   ]
   }
  ]
 }
