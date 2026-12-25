@@ -1,0 +1,555 @@
+{
+ "_note": "v0.45.4 (DRAFT). Kingdom 9 planning data. The sixteen Platinum Society estate sites are staked out and empty; the members, manors, staff and gold per day are proposed and are built in later slices. Names are our own proposals. Edit here, not in code.",
+ "sites": [
+  {
+   "id": "01",
+   "member": "jon_timber",
+   "name": "Jon Timber",
+   "district": "central",
+   "manor": "Timberlake Grand Manor",
+   "staff": 5,
+   "gold": [
+    120,
+    180
+   ],
+   "rect": [
+    246,
+    158,
+    255,
+    164
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "02",
+   "member": "sean_carnival",
+   "name": "Sean Carnival",
+   "district": "harbor",
+   "manor": "Carnival Grand Palace",
+   "staff": 8,
+   "gold": [
+    200,
+    300
+   ],
+   "rect": [
+    224,
+    146,
+    233,
+    152
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "03",
+   "member": "pat_fishman",
+   "name": "Pat Fishman",
+   "district": "orchid",
+   "manor": "Fishman Bay Resort",
+   "staff": 6,
+   "gold": [
+    130,
+    200
+   ],
+   "rect": [
+    226,
+    224,
+    235,
+    230
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "04",
+   "member": "gene_bowman",
+   "name": "Gene Bowman",
+   "district": "highlands",
+   "manor": "Bowman Highland Estate",
+   "staff": 4,
+   "gold": [
+    90,
+    140
+   ],
+   "rect": [
+    228,
+    182,
+    237,
+    188
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "05",
+   "member": "nako_gold",
+   "name": "Nako Gold",
+   "district": "moonwater",
+   "manor": "Goldhaven Grand Estate",
+   "staff": 6,
+   "gold": [
+    180,
+    260
+   ],
+   "rect": [
+    257,
+    212,
+    266,
+    218
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "06",
+   "member": "hank_bushman",
+   "name": "Hank Bushman",
+   "district": "plains",
+   "manor": "Bushman Wilderness Lodge",
+   "staff": 4,
+   "gold": [
+    85,
+    130
+   ],
+   "rect": [
+    207,
+    192,
+    216,
+    198
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "07",
+   "member": "harold_scoot",
+   "name": "Harold Scoot",
+   "district": "emerald",
+   "manor": "Thunderwave Palace",
+   "staff": 7,
+   "gold": [
+    160,
+    240
+   ],
+   "rect": [
+    268,
+    164,
+    277,
+    170
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "08",
+   "member": "benji_goldman",
+   "name": "Benji Goldman",
+   "district": "moonwater",
+   "manor": "Goldsound Villa",
+   "staff": 4,
+   "gold": [
+    100,
+    160
+   ],
+   "rect": [
+    251,
+    190,
+    260,
+    196
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "09",
+   "member": "willow_moonvale",
+   "name": "Willow Moonvale",
+   "district": "highlands",
+   "manor": "Moonvale Sanctuary",
+   "staff": 3,
+   "gold": [
+    80,
+    120
+   ],
+   "rect": [
+    210,
+    166,
+    219,
+    172
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "10",
+   "member": "amy_zandy",
+   "name": "Amy Zandy",
+   "district": "central",
+   "manor": "Velvet Theatre Palace",
+   "staff": 6,
+   "gold": [
+    150,
+    220
+   ],
+   "rect": [
+    254,
+    174,
+    263,
+    180
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "11",
+   "member": "dia_valentine",
+   "name": "Dia Valentine",
+   "district": "harbor",
+   "manor": "Diamond Court Estate",
+   "staff": 6,
+   "gold": [
+    160,
+    240
+   ],
+   "rect": [
+    254,
+    146,
+    263,
+    152
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "12",
+   "member": "alice_lucky",
+   "name": "Alice Lucky",
+   "district": "central",
+   "manor": "Lucky Gold Palace",
+   "staff": 7,
+   "gold": [
+    170,
+    250
+   ],
+   "rect": [
+    258,
+    158,
+    267,
+    164
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "13",
+   "member": "ruby_rose",
+   "name": "Ruby Rose",
+   "district": "emerald",
+   "manor": "Ruby Crown Villa",
+   "staff": 5,
+   "gold": [
+    120,
+    180
+   ],
+   "rect": [
+    268,
+    198,
+    277,
+    204
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "14",
+   "member": "jade_ash",
+   "name": "Jade Ash",
+   "district": "orchid",
+   "manor": "Emerald Caribbean Palace",
+   "staff": 5,
+   "gold": [
+    130,
+    200
+   ],
+   "rect": [
+    246,
+    236,
+    255,
+    242
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "15",
+   "member": "ashley_luna",
+   "name": "Ashley Luna",
+   "district": "orchid",
+   "manor": "Moonlight Caribbean Estate",
+   "staff": 4,
+   "gold": [
+    110,
+    175
+   ],
+   "rect": [
+    215,
+    244,
+    224,
+    250
+   ],
+   "built": false,
+   "proposed": true
+  },
+  {
+   "id": "16",
+   "member": "shani_lee",
+   "name": "Shani Lee",
+   "district": "orchid",
+   "manor": "Golden Orchid Palace",
+   "staff": 5,
+   "gold": [
+    150,
+    225
+   ],
+   "rect": [
+    264,
+    244,
+    273,
+    250
+   ],
+   "built": false,
+   "proposed": true
+  }
+ ],
+ "signs": [
+  {
+   "id": "sign_site_01",
+   "x": 255,
+   "y": 165,
+   "title": "Estate site 01 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 01. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_02",
+   "x": 233,
+   "y": 153,
+   "title": "Estate site 02 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 02. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_03",
+   "x": 235,
+   "y": 231,
+   "title": "Estate site 03 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 03. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_04",
+   "x": 237,
+   "y": 189,
+   "title": "Estate site 04 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 04. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_05",
+   "x": 266,
+   "y": 219,
+   "title": "Estate site 05 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 05. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_06",
+   "x": 216,
+   "y": 199,
+   "title": "Estate site 06 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 06. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_07",
+   "x": 277,
+   "y": 171,
+   "title": "Estate site 07 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 07. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_08",
+   "x": 260,
+   "y": 197,
+   "title": "Estate site 08 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 08. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_09",
+   "x": 219,
+   "y": 173,
+   "title": "Estate site 09 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 09. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_10",
+   "x": 263,
+   "y": 181,
+   "title": "Estate site 10 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 10. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_11",
+   "x": 263,
+   "y": 153,
+   "title": "Estate site 11 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 11. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_12",
+   "x": 267,
+   "y": 165,
+   "title": "Estate site 12 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 12. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_13",
+   "x": 277,
+   "y": 205,
+   "title": "Estate site 13 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 13. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_14",
+   "x": 255,
+   "y": 243,
+   "title": "Estate site 14 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 14. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_15",
+   "x": 224,
+   "y": 251,
+   "title": "Estate site 15 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 15. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_site_16",
+   "x": 273,
+   "y": 251,
+   "title": "Estate site 16 of 16",
+   "lines": [
+    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 16. Surveyors have been and gone.",
+    "Nothing is built here yet. Whoever will live here has not arrived."
+   ]
+  },
+  {
+   "id": "sign_jungle_w",
+   "x": 223,
+   "y": 252,
+   "title": "The Southern Jungle",
+   "lines": [
+    "A weathered board: The Southern Jungle. The trail bends. Keep to it.",
+    "Someone has scratched underneath: it ends somewhere. Look closer."
+   ]
+  },
+  {
+   "id": "sign_jungle_e",
+   "x": 265,
+   "y": 252,
+   "title": "The Southern Jungle",
+   "lines": [
+    "A weathered board: The Southern Jungle. The trail bends. Keep to it.",
+    "Someone has scratched underneath: the other trail has the same joke."
+   ]
+  },
+  {
+   "id": "sign_village",
+   "x": 249,
+   "y": 285,
+   "title": "Kagemori Village",
+   "lines": [
+    "A small board at the village edge: Kagemori. Quiet feet.",
+    "You did not hear anyone behind you. You are fairly sure someone is there."
+   ]
+  }
+ ],
+ "stones": [
+  {
+   "id": "hidden_stone",
+   "x": 245,
+   "y": 264,
+   "flag": "k9StoneMoved",
+   "toast": "The stone grinds aside. A path runs on into the jungle.",
+   "hint": "A grey stone sits in the wall of jungle, too neat to be an accident. Behind it, faintly, you can see a path."
+  }
+ ],
+ "jungle": {
+  "entrances": [
+   {
+    "id": "west",
+    "x": 224,
+    "y": 252,
+    "estate": "15"
+   },
+   {
+    "id": "east",
+    "x": 263,
+    "y": 252,
+    "estate": "16"
+   }
+  ],
+  "glade": [
+   243,
+   257,
+   248,
+   263
+  ],
+  "village": [
+   224,
+   279,
+   266,
+   295
+  ]
+ }
+}
