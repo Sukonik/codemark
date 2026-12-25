@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.42.8",
+   "name": "The Three of Yuhold",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Colette Vision, Ellen Juniper and Tom Jeanchamp (characters 15, 37 and 42 of the 42) now live in Yuhold, each in a different part of town and each a follower with a unique V9 outfit, perk, voice and follower milestone. Colette is a seer at the Magma Study, Ellen an archivist and quartermaster at the Black Sand Garden, Tom a wandering swordsman at Hammer Row Forge. A plan doc restates who they are based on, for planning only.",
+   "highlights": [
+    "Colette Vision, seer at the Magma Study: 5 percent better drop luck, +1 ranged damage",
+    "Ellen Juniper, archivist and quartermaster at the Black Sand Garden: +12 percent stewardship and commerce XP",
+    "Tom Jeanchamp, wandering swordsman at Hammer Row Forge: +2 melee damage, +10 percent melee XP",
+    "Each has a unique V9 custom outfit, own lines, follower talk banks and a gift milestone",
+    "Inspirations recorded in docs/plans/yuhold-three.md: Coleen Messala, Excel Walter, Trunks Briefs (planning only)",
+    "Registry group The 42, Yuhold three (proposed); old saves load untouched"
+   ],
+   "screenshots": [
+    "sheet.png",
+    "yuhold-colette.png",
+    "yuhold-ellen.png",
+    "yuhold-tom.png",
+    "phone-yuhold-colette.png",
+    "phone-yuhold-tom.png"
+   ]
+  },
+  {
    "version": "v0.42.7",
    "name": "Deepstone Castle",
    "date": "2026-12-25",

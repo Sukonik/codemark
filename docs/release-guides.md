@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Three of Yuhold (v0.42.8)
+
+The Three of Yuhold.
+
 ## Deepstone Castle (v0.42.7)
 
 Deepstone Castle.
