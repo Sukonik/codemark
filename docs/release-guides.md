@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Realist Hero Five (v0.43)
+
+The Realist Hero Five.
+
 ## Yuhold Looks (v0.42.9)
 
 Yuhold Looks.
