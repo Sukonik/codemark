@@ -2,6 +2,7 @@
 // (back hair and cloaks, legs, skirt, arms, torso, belt, neck, head), so every piece moves with the body in
 // idle, walk and action frames. Used by the Three Crowns of Yuhold: battle (Elin), vestal (Peri), warden (Tauri), aether (Zevi).
 import { WANDERERS } from './costumes_wanderers.js';
+import { SWIM } from './costumes_swim.js';
 const gold = '#e0b43c';
 const arc = (x0, x1, y, n, up) => { let d = ''; const w = (x1 - x0) / n; for (let i = 0; i < n; i++) d += ` Q${x0 + w * (i + .5)} ${y + up} ${x0 + w * (i + 1)} ${y}`; return d; };
 const hemPath = (x0, x1, y, n, bump, top0, top1) => `M${x0} ${top0} L${x0} ${y}${arc(x0, x1, y, n, bump)} L${x1} ${top1}Z`;
@@ -122,7 +123,7 @@ export const COSTUMES = {
   },
 };
 
-Object.assign(COSTUMES, WANDERERS);   // v0.40.9.7.1: silverknight, ranger, lantern, pasture, hexweave, inkcoat, hearthhide, sunscale
+Object.assign(COSTUMES, WANDERERS, SWIM);   // v0.40.9.7.1: silverknight, ranger, lantern, pasture, hexweave, inkcoat, hearthhide, sunscale
 
 // ---------- v9 custom outfits: any outfit from a small spec, or from a written description ----------
 const mixc = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');

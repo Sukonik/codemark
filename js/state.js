@@ -88,7 +88,7 @@ function defaults() {
     guilds: {},
     weapons: [],
     equipped: null,
-    favorites: [], wheelNote: null, destinations: { seen: {} }, dragon: { riding: false }, swim: { on: false, tiles: 0, acc: 0 },   // v0.40.9.4: destinations you have walked into
+    favorites: [], wheelNote: null, destinations: { seen: {} }, dragon: { riding: false }, swim: { on: false, tiles: 0, acc: 0 }, wardrobe: { worn: {}, sets: {} },   // v0.40.9.4: destinations you have walked into
    
     weaponsFound: [],
     seenWeapons: [],
@@ -432,7 +432,7 @@ export function followerWardrobeAvailable(id) {
   return id !== 'annastasia' && !!npc && !npc.goblin && !!followerDef(id) && !!recipe && ['npc','male','female'].includes(recipe.category);
 }
 export function followerWardrobe(id) { return followerWardrobeAvailable(id) ? wardrobeChoice(S?.followers?.wardrobe?.[id]) : null; }
-export function followerWardrobeRecipe(id) { return wardrobeRecipe(D.sprites?.people?.[id], followerWardrobe(id)); }
+export function followerWardrobeRecipe(id) { let r = wardrobeRecipe(D.sprites?.people?.[id], followerWardrobe(id)); const o = outfitPatch(id); if (r && o) { r = { ...r, ...o }; delete r.costume; } return r; }   // v0.42.1: sets on top of the color choice
 export function setFollowerWardrobe(id, choice, color) {
   if (!S || !followerWardrobeAvailable(id) || !S.markbook.met[id]) return false;
   const next = choice === 'original' ? null : wardrobeChoice({id:choice,color});
@@ -2482,7 +2482,8 @@ export function heroRecipeFor(look, crest, name) {
   r.primary = crest?.c1 || r.primary; r.accent = crest?.c2 && crest.c2 !== crest.c1 ? crest.c2 : r.accent; r.name = name || 'Hero'; r.prop = 'none';
   return r;
 }
-export function heroRecipe() {
+export function heroRecipe() { const r = heroRecipeRaw(); if (!r) return r; const o = outfitPatch('you'); if (o) { Object.assign(r, o); delete r.costume; } return r; }   // v0.42.1: the worn outfit set
+export function heroRecipeRaw() {
   const base = D.sprites?.hero?.[S.look?.gender === 'female' ? 'female' : 'male']; if (!base) return null;
   const r = JSON.parse(JSON.stringify(base)), L = S.look || {};
   for (const k of ['hairstyle', 'hair', 'skin', 'body', 'headwear']) if (L[k]) r[k] = L[k];
@@ -4240,7 +4241,43 @@ export function setSwimming(on) { (S.swim ||= { on: false, tiles: 0, acc: 0 }).o
 // tiles swum since the last call: about one XP per `tilesPerXp`, more in open sea. Returns the new speed if a step was reached.
 export function noteSwim(tiles, open = false) {
   const w = (S.swim ||= { on: false, tiles: 0, acc: 0 }), per = D.swimming?.tilesPerXp || 12, before = swimSpeed();
-  w.tiles += tiles; w.acc += tiles * (open ? (D.swimming?.openSeaBonus || 1) : 1);
+  w.tiles += tiles; w.acc += tiles * (open ? (D.swimming?.openSeaBonus || 1) : 1) * (1 + swimBonusPct() / 100);   // v0.42.1: swimwear
   while (w.acc >= per) { w.acc -= per; addXp('swimming', 1); }
   const after = swimSpeed(); return after > before ? after : 0;
 }
+
+// ---------- v0.42.1 Wardrobe: outfit sets for you and your followers (data/wardrobe.json). Swimwear can be worn anywhere; its XP bonus counts only while the wearer swims ----------
+export const WD = () => D.wardrobe || { sets: [], styles: [], colors: [], bonus: {} };
+export const wardrobeStyles = set => WD().styles.filter(s => s.set === set);
+export const styleOwned = st => !!st && (!!st.free || (!!st.item && (S.inv[st.item] || 0) > 0));
+export function wardrobeBody(id) { const g = id === 'you' ? S.look?.gender : D.sprites?.people?.[id]?.gender; return g === 'female' ? 'female' : g === 'male' ? 'male' : 'any'; }
+export const styleFits = (st, id) => st.gender === 'any' || wardrobeBody(id) === 'any' || st.gender === wardrobeBody(id);
+export const wardrobePeople = () => ['you', ...D.followers.followers.map(f => f.id).filter(id => followerWardrobeAvailable(id) && (partyIds().includes(id) || S.markbook?.met?.[id]))];
+export const wornSet = id => S.wardrobe?.worn?.[id] || 'everyday';
+export function outfitChoice(id) {
+  const set = wornSet(id); if (set === 'everyday') return null;
+  const styles = wardrobeStyles(set).filter(st => styleFits(st, id) && styleOwned(st)), c = S.wardrobe.sets?.[id]?.[set];
+  const st = styles.find(x => x.id === c?.style) || styles[0]; return st ? { style: st, color: /^#[0-9a-f]{6}$/i.test(c?.color || '') ? c.color : null } : null;
+}
+const lum = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
+export function outfitFor(id, style, color) {   // the recipe fields an outfit sets; the same function drives the previews
+  const col = color || style.color || (id === 'you' ? (S.crest?.c1 || WD().colors[0]) : WD().colors[0]);
+  const accent = style.set === 'formal' ? '#e8c040' : style.set === 'night' ? '#f0e8a0' : lum(col) > 0.6 ? '#243a68' : '#f4f0e8';
+  return { outfit: style.outfit, primary: col, accent, asymmetry: 'none' };
+}
+export function outfitPatch(id) { const c = outfitChoice(id); return c ? outfitFor(id, c.style, c.color) : null; }
+const refreshWardrobe = id => { emit(id === 'you' ? 'look' : 'follower-wardrobe', { id }); emit('wardrobe', { id }); autosave(); };
+export function setWornSet(id, set) { if (!WD().sets.some(s => s.id === set)) return false; (S.wardrobe ||= { worn: {}, sets: {} }).worn[id] = set; refreshWardrobe(id); return true; }
+export function setOutfit(id, set, styleId, color) {
+  const st = WD().styles.find(s => s.id === styleId && s.set === set); if (!st || !styleFits(st, id) || !styleOwned(st)) return false;
+  const w = (S.wardrobe ||= { worn: {}, sets: {} }); (w.sets[id] ||= {})[set] = { style: styleId, color: /^#[0-9a-f]{6}$/i.test(color || '') ? color.toLowerCase() : (w.sets[id]?.[set]?.color || null) };
+  w.worn[id] = set; refreshWardrobe(id); return true;
+}
+export function dressEveryone(set, styleId, color) { let n = 0; for (const id of ['you', ...partyIds()]) if (id === 'you' || followerWardrobeAvailable(id)) if (setOutfit(id, set, styleId, color)) n++; return n; }
+export function swimBonusPct() {   // +10 percent for you in swimwear, +10 for each follower in swimwear beside you, up to the cap; counted only while swimming
+  const b = WD().bonus || {}; let p = wornSet('you') === 'swim' ? (b.swimHeroPct || 10) : 0;
+  for (const id of partyIds()) if (followerWardrobeAvailable(id) && wornSet(id) === 'swim') p += b.swimFollowerPct || 10;
+  return Math.min(b.swimCapPct || 40, p);
+}
+export function outfitPreview(id, style, color) { const base = id === 'you' ? heroRecipeRaw() : D.sprites?.people?.[id]; if (!base) return null; const r = { ...base, ...outfitFor(id, style, color) }; delete r.costume; return r; }
+export const wardrobeName = id => id === 'you' ? (S.hero || 'You') : (npcInfo(id)?.name || id);

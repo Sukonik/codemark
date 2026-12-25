@@ -3358,6 +3358,213 @@
    "icon": "gem",
    "cat": "other",
    "blurb": "A heavy brass key on a loop of vine. It opens the large cell at the back of the Ape Lair. DRAFT."
+  },
+  {
+   "id": "wd_swim_onepiece",
+   "name": "Halter one-piece",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A sporty one-piece with a halter neck. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_twopiece",
+   "name": "Athletic two-piece",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A bandeau top and fitted bottoms. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_sport",
+   "name": "Sport rash top and shorts",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A rash top and fitted board shorts, for anyone. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_trunks",
+   "name": "Swim trunks",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Classic trunks. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_board",
+   "name": "Board shorts and open shirt",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Long board shorts and a loose open shirt. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_formal",
+   "name": "Court formal",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A court gown, or a court suit on masculine bodies. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_halter",
+   "name": "Halter two-piece",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A halter top with fitted bottoms. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_retro",
+   "name": "Retro high-neck",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A classic high-neck one-piece. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_sarong",
+   "name": "Sarong set",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A halter top, bottoms and a wrap sarong. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_racer",
+   "name": "Racerback suit",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A racerback one-piece for serious swimmers. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_ruffle",
+   "name": "Ruffle top and high waist",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A frilled top with high-waisted bottoms. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_surf",
+   "name": "Surf shorty",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A short wetsuit with short sleeves. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_jammer",
+   "name": "Racing jammers",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Knee-length racing jammers. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_brief",
+   "name": "Racing brief",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A small, fast racing brief. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_longrash",
+   "name": "Long-sleeve rash guard",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A long-sleeve rash guard and trunks. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_wetsuit",
+   "name": "Surf shorty",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A short wetsuit with short sleeves. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_floral",
+   "name": "Floral open shirt",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A floral open shirt over trunks. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_cargo",
+   "name": "Cargo shorts and tank",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Cargo swim shorts and a tank top. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_casual_tee",
+   "name": "Jeans and tee",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A plain tee with blue jeans and sneakers. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_casual_flannel",
+   "name": "Ripped jeans and flannel",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A flannel shirt with rolled sleeves over ripped jeans and boots. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_casual_sporty",
+   "name": "Tight sporty look",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A fitted sports top with tight leggings and sneakers. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_casual_leather",
+   "name": "Leather jacket and navy jeans",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A leather jacket over a light tee with dark navy jeans and boots. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_casual_tank",
+   "name": "Tank, shorts and sandals",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A tank top with khaki shorts and sandals. Open the Wardrobe tab to wear it. Never used up. DRAFT."
   }
  ],
  "fishing": {
