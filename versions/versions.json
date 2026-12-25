@@ -4,7 +4,7 @@
    "version": "v0.44.5",
    "name": "Rescue Pass",
    "date": "2026-12-25",
-   "commit": "pending",
+   "commit": "5504cb1",
    "summary": "A follower pass over the raider rescue. The kidnapped follower is now actually there at the hideout, sitting by the fire between the tents with a name tag. Beating the last captor opens the way, and you walk up and press Free to untie them; they say a reunion line and rejoin you. The reward grows with how far you travelled, and Lumen reminds you every few days if someone is still missing.",
    "highlights": [
     "The captive follower is shown at the hideout with a name tag",
