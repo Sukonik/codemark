@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.40.9.6.1",
+   "name": "Purslane at Follower Size",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Purslane is now NPC follower size instead of boss size, with her own look: long pale mint hair, a cracked bone circlet, a white and black dress with green sashes and an emerald half-cape.",
+   "highlights": [
+    "Purslane's boss fight at follower size",
+    "New original outfit and hair"
+   ],
+   "screenshots": [
+    "purslane-boss.jpg",
+    "purslane-defeated.jpg",
+    "phone-purslane-boss.jpg"
+   ]
+  },
+  {
    "version": "v0.40.9.6",
    "name": "Kingdom of Wisdom",
    "date": "2026-12-25",

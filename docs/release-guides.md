@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Purslane at Follower Size (v0.40.9.6.1)
+
+Purslane at follower size.
+
 ## Kingdom of Wisdom (v0.40.9.6)
 
 Kingdom of Wisdom.
