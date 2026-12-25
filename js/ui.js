@@ -729,40 +729,71 @@ function wdWhere(st) {
   if (st.spa) return `${st.price} gold · sold at the bathhouse counters`;
   return `${st.price} gold · ${st.only ? 'sold only in ' + esc(G.D.world.places.find(q => q.id === st.only)?.name || 'one town') : 'sold in clothing stores and swim shops'}`;
 }
+// v0.44.6: clothing and swim shops get a fitting mirror. Click a style to see it on you or a follower before you buy it.
+const shopTry = { style: null, person: 'you' };
+function fitRoomData(cfg) {
+  const offers = (cfg.sells || []).map(o => ({ o, st: Object.keys(o.give || {}).map(k => G.WD().styles.find(s => s.item === k)).find(Boolean) })).filter(x => x.st);
+  return offers.length ? { offers } : null;
+}
+function fitRoomHtml(kind, fit) {
+  const people = G.wardrobePeople(); if (!people.includes(shopTry.person)) shopTry.person = 'you';
+  const cur = fit.offers.find(x => x.st.id === shopTry.style) || fit.offers.find(x => G.styleFits(x.st, shopTry.person)) || fit.offers[0]; shopTry.style = cur.st.id;
+  const first = id => id === 'you' ? 'You' : G.wardrobeName(id).split(' ')[0], price = o => G.stallDeal(o.price, kind), fits = G.styleFits(cur.st, shopTry.person), own = G.styleOwned(cur.st);
+  return `<div class="fit-room r-card" style="padding:12px"><b>Fitting mirror</b><small> Tap a look to see it on ${shopTry.person === 'you' ? 'you' : esc(first(shopTry.person))} before you buy.</small>
+    <div class="fit-people">${people.map(id => `<button class="${id === shopTry.person ? 'primary' : 'ghost'}" data-fitperson="${id}">${esc(first(id))}</button>`).join('')}</div>
+    <div class="wd-mirror" style="margin:6px 0"><canvas class="wd-big" data-fitbig="${cur.st.id}" width="128" height="128" aria-label="${esc(first(shopTry.person))} in the ${esc(cur.st.name)}"></canvas><div class="wd-mirror-info"><span class="r-badge ${own ? 'kin' : ''}">${own ? 'Owned' : 'Trying on'}</span><h3>${esc(cur.st.name)}</h3><p>${esc(cur.st.blurb)}</p>${fits ? '' : `<p class="wd-where">This one does not fit ${esc(first(shopTry.person))}. Pick another look.</p>`}
+      <div class="btns">${own ? `<button class="primary" data-fitwear="${cur.st.id}" ${fits ? '' : 'disabled'}>Wear it now</button>` : `<button class="primary" data-buy="${cur.o.id}" ${G.S.gold >= price(cur.o) && fits ? '' : 'disabled'}>Buy for ${price(cur.o)} gold</button>`}</div></div></div>
+    <ul class="fit-grid">${fit.offers.map(({ o, st }) => `<li><div class="fit-card${st.id === cur.st.id ? ' sel' : ''}" data-try="${st.id}" role="button" tabindex="0" aria-pressed="${st.id === cur.st.id}"><canvas data-fitprev="${st.id}" width="72" height="72"></canvas><b>${esc(st.name)}</b><small>${G.styleOwned(st) ? 'Owned' : price(o) + ' gold'}</small></div></li>`).join('')}</ul></div>`;
+}
+function drawFitRoom(body) {
+  const big = body.querySelector('canvas[data-fitbig]'); if (big) wdDrawTo(big, shopTry.person, G.WD().styles.find(s => s.id === big.dataset.fitbig), null);
+  body.querySelectorAll('canvas[data-fitprev]').forEach(cv => wdDrawTo(cv, shopTry.person, G.WD().styles.find(s => s.id === cv.dataset.fitprev), null));
+}
+// v0.44.6: the Wardrobe is a fitting room. A mirror shows the person in the style you are looking at (owned or not), portraits pick who,
+// icon tabs pick the set, filters split what you own from what is for sale, and every card says Wearing, Owned or its price.
+let wdFilter = 'all', wdTry = null;
+function wdDrawTo(cv, person, st, color) {
+  if (!cv || !st) return; const rec = G.outfitPreview(person, st, color || null); if (!rec) return;
+  try { const f = v6frame(rec, 'idle', 0), c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height); c.imageSmoothingEnabled = false; c.drawImage(f, 0, 0, cv.width, cv.height); } catch (e) { /* no preview */ }
+}
 function renderWardrobe() {
   const people = G.wardrobePeople(); if (!people.includes(wdPerson)) wdPerson = 'you';
-  const worn = G.wornSet(wdPerson), set = wdSet || worn, sets = G.WD().sets, setDef = sets.find(s => s.id === set) || sets[0];
-  let h = `<p class="fmeta">Dress yourself and your followers. Outfits are cosmetic. Swimwear can be worn anywhere, and its swimming XP bonus counts only while the wearer swims (+${G.WD().bonus.swimHeroPct}% for you, +${G.WD().bonus.swimFollowerPct}% for each follower in swimwear, up to +${G.WD().bonus.swimCapPct}%). Right now: <b>+${G.swimBonusPct()}%</b>.</p>`;
-  h += `<div class="btns">${people.map(id => `<button class="${id === wdPerson ? 'primary' : 'ghost'}" data-w="person" data-v="${id}">${esc(id === 'you' ? 'You' : G.wardrobeName(id).split(' ')[0])}${G.wornSet(id) !== 'everyday' ? ' · ' + esc(sets.find(s => s.id === G.wornSet(id))?.name || '') : ''}</button>`).join('')}</div>`;
-  h += `<h3 class="section">${esc(G.wardrobeName(wdPerson))} is wearing: ${esc(sets.find(s => s.id === worn)?.name || 'Everyday')}</h3>`;
-  h += `<div class="btns">${sets.map(s => `<button class="${s.id === set ? 'primary' : 'ghost'}" data-w="set" data-v="${s.id}">${esc(s.name)}${s.id === worn ? ' ✓' : ''}</button>`).join('')}</div><small>${esc(setDef.blurb)}</small>`;
+  const worn = G.wornSet(wdPerson), set = wdSet || worn, sets = G.WD().sets, setDef = sets.find(s => s.id === set) || sets[0], first = id => id === 'you' ? 'You' : G.wardrobeName(id).split(' ')[0];
+  let h = `<p class="fmeta">Outfits are cosmetic. Swimwear can be worn anywhere; its swimming XP bonus counts only while the wearer swims (+${G.WD().bonus.swimHeroPct}% for you, +${G.WD().bonus.swimFollowerPct}% for each follower in swimwear, up to +${G.WD().bonus.swimCapPct}%). Right now: <b>+${G.swimBonusPct()}%</b>.</p>`;
+  h += `<div class="wd-people" role="tablist" aria-label="Who to dress">${people.map(id => `<button class="wd-person${id === wdPerson ? ' on' : ''}" role="tab" aria-selected="${id === wdPerson}" data-w="person" data-v="${id}"><span class="wd-face" style="--c:${id === 'you' ? '#3a6ab0' : G.npcInfo(id)?.cloak || '#556'}">${esc(first(id)[0])}</span><b>${esc(first(id))}</b><small>${esc(sets.find(s => s.id === G.wornSet(id))?.name || 'Everyday')}</small></button>`).join('')}</div>`;
+  h += `<div class="wd-sets" role="tablist" aria-label="Outfit sets">${sets.map(s => `<button class="wd-set${s.id === set ? ' on' : ''}" role="tab" aria-selected="${s.id === set}" data-w="set" data-v="${s.id}"><span aria-hidden="true">${s.icon || ''}</span><b>${esc(s.name)}</b>${s.id === worn ? '<i>worn</i>' : ''}</button>`).join('')}</div><p class="fmeta wd-blurb">${esc(setDef.blurb)}</p>`;
   if (set === 'everyday') {
     const own = wdPerson !== 'you' && G.followerWardrobeAvailable(wdPerson), chosen = own ? G.followerWardrobe(wdPerson) : null;
-    h += `<div class="btns" style="margin-top:8px"><button class="${worn === 'everyday' ? 'primary' : 'ghost'}" data-w="wear" data-v="everyday">Wear everyday clothes</button></div>`;
-    if (own) h += `<div class="fquest"><b>Clothing colors</b><div class="btns"><button class="${!chosen ? 'primary' : 'ghost'}" data-w="ecolor" data-v="original">Original</button>${G.WARDROBE_PRESETS.map(p => `<button class="${chosen?.id === p.id ? 'primary' : 'ghost'}" data-w="ecolor" data-v="${p.id}">${p.name}</button>`).join('')}<label class="ghost" style="padding:6px 10px">Custom <input type="color" data-w="ecustom" value="${chosen?.color || '#42634f'}"></label></div></div>`;
+    h += `<div class="btns" style="margin-top:8px"><button class="${worn === 'everyday' ? 'primary' : 'ghost'}" data-w="wear" data-v="everyday">${worn === 'everyday' ? 'Wearing everyday clothes' : 'Wear everyday clothes'}</button></div>`;
+    if (own) h += `<div class="fquest"><b>Clothing colors</b><div class="btns"><button class="${!chosen ? 'primary' : 'ghost'}" data-w="ecolor" data-v="original">Original</button>${G.WARDROBE_PRESETS.map(p => `<button class="${chosen?.id === p.id ? 'primary' : 'ghost'}" data-w="ecolor" data-v="${p.id}">${p.name}</button>`).join('')}<label class="ghost" style="padding:6px 10px">Custom <input type="color" data-w="ecustom" value="${chosen?.color || G.D.sprites.people[wdPerson].primary}"></label></div></div>`;
     else h += `<p class="fmeta">Your everyday look comes from your crest colors and your gear.</p>`;
-  } else {
-    const styles = G.wardrobeStyles(set).filter(st => G.styleFits(st, wdPerson)), cur = G.S.wardrobe.sets?.[wdPerson]?.[set], sel = wdPick && styles.some(s => s.id === wdPick) ? wdPick : (cur?.style || styles.find(G.styleOwned)?.id || styles[0]?.id);
-    wdPick = sel;
-    h += `<ul class="list wdgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:0;list-style:none">` + styles.map(st => { const own = G.styleOwned(st);
-      return `<li class="r-card" style="padding:8px;text-align:center;${st.id === sel ? 'outline:2px solid var(--gold,#e8c15a)' : ''}"><canvas data-prev="${st.id}" width="96" height="96" style="width:96px;height:96px"></canvas><div><b>${esc(st.name)}</b></div><small>${esc(st.blurb)}</small><div class="btns" style="justify-content:center;margin-top:6px">${own ? `<button class="${st.id === sel ? 'primary' : 'ghost'}" data-w="style" data-v="${st.id}">${G.outfitChoice(wdPerson)?.style.id === st.id && worn === set ? 'Wearing' : 'Wear'}</button>` : `<span class="tag-planned wd-tag">${wdWhere(st)}</span>`}</div></li>`; }).join('') + '</ul>';
-    if (styles.length) h += `<div class="fquest"><b>Color</b><div class="btns">${G.WD().colors.map(WD_SWATCH).join('')}<label class="ghost" style="padding:6px 10px">Custom <input type="color" data-w="ccustom" value="${cur?.color || G.WD().colors[0]}"></label></div></div>`;
-    if (styles.some(G.styleOwned)) h += `<div class="btns" style="margin-top:8px"><button class="ghost" data-w="all">Dress me and my party like this</button></div>`;
+    return h;
   }
+  const all = G.wardrobeStyles(set).filter(st => G.styleFits(st, wdPerson)), cur = G.S.wardrobe.sets?.[wdPerson]?.[set], wearing = G.outfitChoice(wdPerson)?.style.id;
+  const styles = all.filter(st => wdFilter === 'all' || (wdFilter === 'owned') === G.styleOwned(st));
+  const sel = wdPick && all.some(s => s.id === wdPick) ? wdPick : (cur?.style || all.find(G.styleOwned)?.id || all[0]?.id); wdPick = sel;
+  const selSt = all.find(s => s.id === sel), selOwn = selSt && G.styleOwned(selSt), isOn = selSt && wearing === sel && worn === set, color = wdTry || cur?.color || G.WD().colors[0];
+  if (selSt) h += `<div class="wd-mirror r-card"><canvas class="wd-big" data-big="1" width="128" height="128" aria-label="${esc(first(wdPerson))} in the ${esc(selSt.name)}"></canvas><div class="wd-mirror-info"><span class="r-badge ${isOn ? 'love' : selOwn ? 'kin' : ''}">${isOn ? 'Wearing' : selOwn ? 'Owned' : 'Trying on'}</span><h3>${esc(selSt.name)}</h3><p>${esc(selSt.blurb)}</p>${selOwn ? '' : `<p class="wd-where">${wdWhere(selSt)}</p>`}<div class="btns">${selOwn ? `<button class="${isOn ? 'ghost' : 'primary'}" data-w="style" data-v="${selSt.id}" ${isOn ? 'disabled' : ''}>${isOn ? 'Wearing it' : 'Wear ' + (wdPerson === 'you' ? 'it' : 'on ' + esc(first(wdPerson)))}</button>` : '<button class="ghost" disabled>Not owned yet</button>'}${styles.some(G.styleOwned) ? '<button class="ghost" data-w="all">Dress my party like this</button>' : ''}</div></div></div>`;
+  h += `<div class="fquest"><b>Color</b><div class="btns wd-colors">${G.WD().colors.map(c => `<button class="ghost wdsw${c.toLowerCase() === String(color).toLowerCase() ? ' on' : ''}" data-w="color" data-v="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<label class="ghost" style="padding:6px 10px">Custom <input type="color" data-w="ccustom" value="${color}"></label></div></div>`;
+  h += `<div class="wd-filters" role="group" aria-label="Show">${[['all', 'All'], ['owned', 'Owned'], ['shop', 'To buy']].map(([k, l]) => `<button class="${wdFilter === k ? 'primary' : 'ghost'}" data-w="filter" data-v="${k}">${l}${k === 'all' ? ` (${all.length})` : k === 'owned' ? ` (${all.filter(G.styleOwned).length})` : ` (${all.filter(s => !G.styleOwned(s)).length})`}</button>`).join('')}</div>`;
+  h += `<ul class="wd-grid">` + (styles.length ? styles.map(st => { const own = G.styleOwned(st), on = wearing === st.id && worn === set;
+    return `<li><button class="wd-card${st.id === sel ? ' sel' : ''}${on ? ' worn' : ''}" data-w="pick" data-v="${st.id}" aria-pressed="${st.id === sel}"><canvas data-prev="${st.id}" width="96" height="96"></canvas><b>${esc(st.name)}</b><span class="wd-state ${on ? 'on' : own ? 'own' : 'buy'}">${on ? 'Wearing' : own ? 'Owned' : st.exclusiveTo ? 'Follower gift' : st.price + ' gold'}</span></button></li>`; }).join('') : `<li class="empty">Nothing here.</li>`) + '</ul>';
   return h;
 }
 function bindWardrobe(body) {
-  const draw = () => body.querySelectorAll('canvas[data-prev]').forEach(cv => { const st = G.WD().styles.find(s => s.id === cv.dataset.prev), rec = st && G.outfitPreview(wdPerson, st, G.S.wardrobe.sets?.[wdPerson]?.[st.set]?.color || null); if (!rec) return; try { const f = v6frame(rec, 'idle', 0), c = cv.getContext('2d'); c.clearRect(0, 0, 96, 96); c.drawImage(f, 0, 0, 96, 96); } catch (e) { /* no preview */ } });
+  const draw = () => { const set = wdSet || G.wornSet(wdPerson), sets = G.S.wardrobe.sets?.[wdPerson] || {}, big = body.querySelector('canvas[data-big]'), ps = G.WD().styles.find(s => s.id === wdPick); if (big && ps) wdDrawTo(big, wdPerson, ps, wdTry || sets[set]?.color || null); body.querySelectorAll('canvas[data-prev]').forEach(cv => { const st = G.WD().styles.find(s => s.id === cv.dataset.prev); wdDrawTo(cv, wdPerson, st, wdTry || sets[st?.set]?.color || null); }); };
   draw();
-  body.onchange = e => { const t = e.target; if (t.matches('[data-w="ecustom"]')) { G.setFollowerWardrobe(wdPerson, 'custom', t.value); renderSheet(); } else if (t.matches('[data-w="ccustom"]')) { const set = wdSet || G.wornSet(wdPerson); if (wdPick) G.setOutfit(wdPerson, set, wdPick, t.value); renderSheet(); } };
+  body.onchange = e => { const t = e.target; if (t.matches('[data-w="ecustom"]')) { G.setFollowerWardrobe(wdPerson, 'custom', t.value); renderSheet(); } else if (t.matches('[data-w="ccustom"]')) { const set = wdSet || G.wornSet(wdPerson); wdTry = t.value; if (wdPick) G.setOutfit(wdPerson, set, wdPick, t.value); renderSheet(); } };
   body.onclick = e => {
     const b = e.target.closest('[data-w]'); if (!b) return; const a = b.dataset.w, v = b.dataset.v, set = wdSet || G.wornSet(wdPerson);
-    if (a === 'person') { wdPerson = v; wdSet = null; wdPick = null; }
-    else if (a === 'set') { wdSet = v; wdPick = null; if (v === 'everyday') { /* browse only; Wear everyday clothes puts them on */ } }
+    if (a === 'person') { wdPerson = v; wdSet = null; wdPick = null; wdTry = null; }
+    else if (a === 'pick') { wdPick = v; }
+    else if (a === 'filter') { wdFilter = v; }
+    else if (a === 'set') { wdSet = v; wdPick = null; wdTry = null; if (v === 'everyday') { /* browse only; Wear everyday clothes puts them on */ } }
     else if (a === 'wear') G.setWornSet(wdPerson, v);
     else if (a === 'ecolor') G.setFollowerWardrobe(wdPerson, v);
     else if (a === 'style') { wdPick = v; if (G.setOutfit(wdPerson, set, v)) toast(`${G.wardrobeName(wdPerson).split(' ')[0]} puts on the ${G.WD().styles.find(s => s.id === v).name.toLowerCase()}.`, 'good'); }
-    else if (a === 'color') { if (wdPick && G.setOutfit(wdPerson, set, wdPick, v)) { /* recolored */ } }
+    else if (a === 'color') { wdTry = v; if (wdPick) G.setOutfit(wdPerson, set, wdPick, v); }   // preview the color; recolor it too when you own it
     else if (a === 'all') { const n = G.dressEveryone(set, wdPick, G.S.wardrobe.sets?.[wdPerson]?.[set]?.color); toast(n ? `Dressed ${n} ${n === 1 ? 'person' : 'people'}.` : 'That outfit does not fit everyone yet.', n ? 'good' : ''); }
     renderSheet();
   };
@@ -2072,11 +2103,15 @@ export function openShop(kind) {
       }).join('');
       const rel = G.innOffers(kind).map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold · ${o.blurb}</small></span><button data-offer="${o.item}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
       const mkt = G.marketOn() && G.marketShop(kind);
-      const buyRows = cfg.sells.map(o => { const lock = G.thStandWhy(o), pr = G.stallDeal(o.price, kind); return `<li class="row"><span class="grow"><b>${o.name}</b><small>${pr} gold${mkt ? ' (Market Day)' : pr < o.price ? ' (Valcrest discount)' : ''}${lock ? ' · ' + esc(lock) : ''}</small></span><button data-buy="${o.id}" ${G.S.gold >= pr && !lock ? '' : 'disabled'}>Buy</button></li>`; }).join('');
-      return `${G.marketShop(kind) ? `<p class="note"><b>${G.marketOn() ? 'Market Day today!' : 'Market Day in ' + G.marketDaysLeft() + ' day' + (G.marketDaysLeft() === 1 ? '' : 's') + '.'}</b> ${G.marketOn() ? 'Stalls are cheaper and pay more.' : 'Every ' + G.MK().every + ' days the plaza stalls sell cheaper and pay more.'}</p>` : ''}<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${rel ? `<h3 class="section">Gifts for your companions</h3><ul class="list">${rel}</ul>` : ''}${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
+      const fit = fitRoomData(cfg), fitHtml = fit ? fitRoomHtml(kind, fit) : '';
+      const buyRows = cfg.sells.filter(o => !fit?.offers.some(x => x.o === o)).map(o => { const lock = G.thStandWhy(o), pr = G.stallDeal(o.price, kind); return `<li class="row"><span class="grow"><b>${o.name}</b><small>${pr} gold${mkt ? ' (Market Day)' : pr < o.price ? ' (Valcrest discount)' : ''}${lock ? ' · ' + esc(lock) : ''}</small></span><button data-buy="${o.id}" ${G.S.gold >= pr && !lock ? '' : 'disabled'}>Buy</button></li>`; }).join('');
+      return `${fitHtml}${G.marketShop(kind) ? `<p class="note"><b>${G.marketOn() ? 'Market Day today!' : 'Market Day in ' + G.marketDaysLeft() + ' day' + (G.marketDaysLeft() === 1 ? '' : 's') + '.'}</b> ${G.marketOn() ? 'Stalls are cheaper and pay more.' : 'Every ' + G.MK().every + ' days the plaza stalls sell cheaper and pay more.'}</p>` : ''}<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${rel ? `<h3 class="section">Gifts for your companions</h3><ul class="list">${rel}</ul>` : ''}${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
         ${cfg.buys.length ? `<p style="margin-top:12px">Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to what you get.</p>` : ''}`;
     },
-    bind: body => body.onclick = e => {
+    bind: body => { drawFitRoom(body); body.onclick = e => {
+      { const tr = e.target.closest('[data-try]'), fp = e.target.closest('[data-fitperson]'), fw = e.target.closest('[data-fitwear]');
+        if (tr) { shopTry.style = tr.dataset.try; renderSheet(); return; } if (fp) { shopTry.person = fp.dataset.fitperson; renderSheet(); return; }
+        if (fw) { const st = G.WD().styles.find(x => x.id === fw.dataset.fitwear); if (st && G.setOutfit(shopTry.person, st.set, st.id)) toast(`${G.wardrobeName(shopTry.person).split(' ')[0]} puts on the ${st.name.toLowerCase()}.`, 'good'); renderSheet(); return; } }
       const s = e.target.closest('[data-sell]'), bb = e.target.closest('[data-buy]'), of = e.target.closest('[data-offer]');
       if (of && G.buyOffer(kind, of.dataset.offer)) { toast(`Bought ${G.item(of.dataset.offer).name}`, 'good'); refreshHud(); renderSheet(); }
       if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const g = G.sell(id, n, kind); if (g) { toast(`+${g} gold`, 'gold'); if (cfg.teahaven || cfg.perk || cfg.beast) renderSheet(); } G.checkDeeds(); }
@@ -2088,7 +2123,7 @@ export function openShop(kind) {
           refreshHud(); renderSheet();
         }
       }
-    },
+    } },
   }]), ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.legends ? [legendsTab(cfg.legends)] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.caravan ? [ledgerTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(cfg.beast ? [bfTab(cfg.beast)] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.destination && G.D.venues?.types?.[cfg.destination] ? 'inside' : cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // v0.40.9.4: the Inside tab of a destination, and a way back to a given tab of any shop
