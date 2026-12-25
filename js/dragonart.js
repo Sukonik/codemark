@@ -40,6 +40,7 @@ export function makeDragonArt(scene) {
     dot(c, 28, 31, 12, '#f4d070'); dot(c, 23, 28, 2, '#3a1a10'); dot(c, 33, 28, 2, '#3a1a10');
     c.fillStyle = '#7a3a1a'; c.beginPath(); c.moveTo(25, 34); c.lineTo(31, 34); c.lineTo(28, 38); c.closePath(); c.fill(); c.strokeStyle = '#7a3a1a'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(28, 38); c.quadraticCurveTo(24, 42, 21, 40); c.moveTo(28, 38); c.quadraticCurveTo(32, 42, 35, 40); c.stroke();
   });
+  canvasTex(scene, 'swim_ring', 64, 28, c => { c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 2.4; c.beginPath(); c.ellipse(32, 14, 26, 9, 0, 0, 7); c.stroke(); c.strokeStyle = 'rgba(120,200,240,.6)'; c.lineWidth = 2; c.beginPath(); c.ellipse(32, 14, 18, 6, 0, 0, 7); c.stroke(); });   // v0.42: the ring of water around a swimmer
   for (const key of ['npc_bryn', 'dragon_bryn']) canvasTex(scene, key, 240, 160, c => drawBryn(c));
   // v0.40.9.6.2: Borook's finished papercraft picture (art/borook.png) replaces the code-drawn stand-in as soon as it loads, on the same textures, so nothing already placed breaks
   const im = new Image(); im.onload = () => { for (const key of ['npc_bryn', 'dragon_bryn']) { const t = scene.textures.get(key); if (!t?.getSourceImage) continue; const c = t.getSourceImage().getContext('2d'); c.clearRect(0, 0, 240, 160); c.drawImage(im, 0, 0, 240, 160); t.refresh(); } }; im.src = 'art/borook.png';

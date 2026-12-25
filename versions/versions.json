@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.42",
+   "name": "Swimming",
+   "date": "2026-12-25",
+   "commit": "b55a8b8",
+   "summary": "You can swim in any water (sea, rivers, lagoons and springs all work the same). Step in with the Swim prompt and get out like landing a boat. A new Swimming skill raises your swim speed in steps from 1.0x to 2.4x (1.2x at level 5, then 1.4x, 1.6x, 1.8x, 2.0x at level 20, with 2.2x and 2.4x taking much longer). Followers swim beside you, and Lumen jokes about the water.",
+   "highlights": [
+    "Swimming skill, max level 32, speed steps 1.0x to 2.4x",
+    "Swim prompt and Get out, the same flow as sailing",
+    "A front crawl, treading water, a dive-in bob, a V wake and a dolphin leap at 2.0x",
+    "Followers swim in their own styles and chat; Lumen makes water jokes",
+    "Gates and tolls stop swimmers like boats"
+   ],
+   "screenshots": [
+    "shore-swim-prompt.jpg",
+    "swim-enter-1.jpg",
+    "swimming.jpg",
+    "swimming-fast.jpg",
+    "swim-chat.jpg",
+    "phone-swimming.jpg"
+   ]
+  },
+  {
    "version": "v0.40.9.7.1",
    "name": "Wanderers Redesigned",
    "date": "2026-12-25",

@@ -312,12 +312,13 @@ export class WorldScene extends Phaser.Scene {
   }
   get sailing() { return !!G.S?.boat?.using; }
   get flying() { return !!G.S?.dragon?.riding; }
+  get swimming() { return !!G.S?.swim?.on; }   // v0.42
   moveBody(o, dx, dy) {
     if (o === G.S.pos && this.flying) {   // v0.40.9.5: on Borook's back you fly over water and land alike, inside the Jade Sea zone
       const Z = G.FLIGHT_ZONE, inZ = (x, y) => x >= Z[0] * T && x <= (Z[2] + 1) * T && y >= Z[1] * T && y <= (Z[3] + 1) * T;
       if (dx && inZ(o.x + dx, o.y)) o.x += dx; if (dy && inZ(o.x, o.y + dy)) o.y += dy; return;
     }
-    const sea = o.sea || (o === G.S.pos && this.sailing), ok = (x, y) => sea ? this.freeWater(x, y, o.sea ? 10 : 7, o.sea ? 8 : 5) : this.free(x, y);
+    const sea = o.sea || (o === G.S.pos && (this.sailing || this.swimming)), ok = (x, y) => sea ? this.freeWater(x, y, o.sea ? 10 : 7, o.sea ? 8 : 5) : this.free(x, y);
     if (dx && ok(o.x + dx, o.y)) o.x += dx;
     if (dy && ok(o.x, o.y + dy)) o.y += dy;
   }
@@ -334,6 +335,71 @@ export class WorldScene extends Phaser.Scene {
     const r = G.ferryRide(dock.id, toId); if (!r.ok) return toast(r.msg);
     const to = r.to; this.cameras.main.fadeOut(250, 10, 30, 50);
     this.time.delayedCall(300, () => { G.S.pos.x = (to.rect[0] + 1) * T + 16; G.S.pos.y = (to.rect[1] + (to.rect[3] - to.rect[1]) / 2) * T + 16; this.trail.length = 0; this.cameras.main.fadeIn(350, 10, 30, 50); toast(`The ferry puts you off at ${to.name}. -${r.fare} gold`, 'good'); refreshHud(); });
+  }
+  // ---------- v0.42 swimming: sea, rivers, lagoons and springs all work the same way; enter and leave like a boat ----------
+  startSwim() {
+    const S = G.S; if (this.swimming || this.sailing) return;
+    if ((S.mounts.riding && S.mounts.horse) || G.vehRiding()) return toast('Get off your mount before you swim.');
+    const l = this.shoreLaunch(); if (!l) return toast('Stand next to open water to swim.');
+    S.pos.x = l[0] * T + 16; S.pos.y = l[1] * T + 16; G.setSwimming(true); this.trail.length = 0; this.swimAcc = { x: S.pos.x, y: S.pos.y }; this.cooldown = 300;
+    this.splash(S.pos.x, S.pos.y); this.swimEnterAt = this.time.now; this.nextSwimChat = this.time.now + 5000; { const C = G.D.swimming?.chat; if (C?.start?.length) this.time.delayedCall(900, () => lumen(C.start[Math.floor(Math.random() * C.start.length)].replace(/^Lumen: /, ''), 6000)); } toast(`You wade in. You swim ${G.swimSpeed()}x as fast as you walk. Press the action button next to land to get out.`, 'good');
+  }
+  endSwim(silent = false) {
+    const S = G.S; if (!this.swimming) return;
+    if (!silent) { const sp = this.landSpot(); if (!sp) return toast('No shore close enough. Swim up to the land.'); S.pos.x = sp[0] * T + 16; S.pos.y = sp[1] * T + 16; this.trail.length = 0; this.cooldown = 400; this.splash(S.pos.x, S.pos.y); toast('You climb out of the water.', 'good'); }
+    G.setSwimming(false); this.swimRing?.setVisible(false); this.clearSwimCrop();
+  }
+  // v0.42 creative swimming: a stroke cycle, arm splashes, a V wake when fast, a dolphin leap at 2.0x, treading water and bubbles when still, and followers who each swim in their own style
+  swimStyle(time) {
+    const S = G.S, sp = G.swimSpeed(), mv = this.moving, ph = time / (mv ? 260 / Math.min(1.8, sp) : 900);
+    // the hero lies out in a front crawl while moving (head leads, a rolling stroke) and treads water upright when still; the pivot moves to the middle of the body so the roll is natural
+    const pl = this.player, dispH = pl.displayHeight || 42, flip = pl.flipX, lie = mv ? Math.min(1, ((time - (this.lieAt ||= time)) / 220)) : 0; if (!mv) this.lieAt = 0;
+    if (!this.swimPivot) { this.swimPivot = true; this.baseOrigY = pl.originY; this.baseSc = [pl.scaleX, pl.scaleY]; pl.setOrigin(0.5, 0.45); }
+    const bs = this.baseSc || [1, 1];
+    pl.y -= (this.baseOrigY - 0.45) * dispH;
+    pl.setAngle(mv ? (flip ? -1 : 1) * (62 * lie + Math.sin(ph) * 7) : Math.sin(ph) * 3);
+    pl.y += Math.sin(time / (mv ? 130 : 520)) * (mv ? 1.8 : 2.2);
+    const t0 = time - (this.swimEnterAt || 0); if (t0 < 1400) { const k = Math.exp(-t0 / 420); pl.y += Math.sin(t0 / 105) * 9 * k; pl.setScale(bs[0] * (1 + Math.sin(t0 / 105 + 1.2) * 0.07 * k), bs[1] * (1 - Math.sin(t0 / 105 + 1.2) * 0.07 * k)); if (!this.enterRipples && t0 > 120) { this.enterRipples = true; for (let i = 0; i < 3; i++) this.time.delayedCall(i * 220, () => { const r = this.add.image(S.pos.x, S.pos.y + 7, 'swim_ring').setDepth(S.pos.y + 5).setAlpha(.8).setScale(.6); this.tweens.add({ targets: r, scale: 2.2, alpha: 0, duration: 900, onComplete: () => r.destroy() }); }); } } else { this.enterRipples = false; pl.setScale(bs[0], bs[1]); }   // a dip and a few bobs on entering, with rings spreading
+    if (mv && time > (this.nextStroke || 0)) { this.nextStroke = time + 480 / Math.min(1.8, sp); const side = (this.strokeSide = -(this.strokeSide || 1)); this.arc(S.pos.x + side * 12, S.pos.y - 2, side); }
+    if (mv && sp >= 1.6 && time > (this.nextV || 0)) { this.nextV = time + 240; for (const sd of [-1, 1]) { const l = this.add.rectangle(S.pos.x + sd * 8, S.pos.y + 9, 14, 2, 0xffffff, .65).setDepth(S.pos.y + 4).setAngle(sd * (22 + sp * 4)); this.tweens.add({ targets: l, x: l.x + sd * 22, y: l.y + 8, alpha: 0, scaleX: 1.8, duration: 520, onComplete: () => l.destroy() }); } }   // a V wake once you are quick
+    if (mv && sp >= 2.0 && time > (this.nextLeap || 0)) { this.nextLeap = time + 6500; this.leapUntil = time + 600; this.splash(S.pos.x, S.pos.y); this.tweens.add({ targets: this.player, angle: { from: -16, to: 14 }, duration: 600 }); }
+    if (time < (this.leapUntil || 0)) this.player.y -= Math.sin((1 - (this.leapUntil - time) / 600) * Math.PI) * 16;                                       // a dolphin leap
+    if (!mv && time > (this.nextBubble || 0)) { this.nextBubble = time + 900; const b = this.add.circle(S.pos.x + (Math.random() - .5) * 10, S.pos.y + 2, 2 + Math.random() * 1.5, 0xe8f8ff, .7).setDepth(S.pos.y + 7); this.tweens.add({ targets: b, y: b.y - 26, alpha: 0, duration: 1100, onComplete: () => b.destroy() }); }
+    const party = G.partyIds(); let i = 0;
+    for (const n of this.npcs) { if (!party.includes(n.id) || !n.s?.visible) continue; const k = i++ % 4, w = time / 520 + i;
+      const crawl = mv && (k === 0 || k === 3), sd = this.player.flipX ? -1 : 1;
+      if (n.baseOY === undefined) { n.baseOY = n.s.originY; }
+      if (crawl) { n.s.setOrigin(n.s.originX, 0.45); n.s.y -= (n.baseOY - 0.45) * (n.s.displayHeight || 36); n.s.setAngle(sd * (58 + Math.sin(w * 3) * 7)); n.s.y += Math.sin(w * 2) * 1.4; }
+      else { n.s.setOrigin(n.s.originX, n.baseOY); n.s.setAngle(k === 0 ? Math.sin(w) * 6 : k === 1 ? (mv ? sd * 74 : Math.sin(w * .6) * 14) : k === 2 ? -Math.abs(Math.sin(w * .8)) * 9 : Math.sin(w * 1.6) * 4);   // paddler, floater on the back, kicker, quick strokes
+        n.s.y += k === 1 ? Math.sin(w * .7) * 2.4 : k === 2 ? -Math.abs(Math.sin(w * 1.1)) * 2.4 : Math.sin(w) * 1.2; } }
+  }
+  arc(x, y, side) { const c = this.add.circle(x, y, 3, 0xffffff, .85).setDepth(G.S.pos.y + 8); this.tweens.add({ targets: c, x: x + side * 10, y: y - 10, alpha: 0, scale: 0.4, duration: 360, onComplete: () => c.destroy() }); }
+  swimChat(time) {
+    const C = G.D.swimming?.chat; if (!C || G.S.flags.noBanter || G.followerTalk() !== 'often') return;
+    if (!this.nextSwimChat) this.nextSwimChat = time + 9000;
+    if (time < this.nextSwimChat) return;
+    const [lo, hi] = C.everyMs || [24000, 42000]; this.nextSwimChat = time + lo + Math.random() * (hi - lo);
+    const pick = a => a[Math.floor(Math.random() * a.length)], party = G.partyIds().filter(id => G.npcInfo(id)), who = party.length ? pick(party) : null;
+    if (!who || Math.random() < 0.4) return lumen(pick(C.lumen), 6500);
+    const pool = [...(C.byId?.[who] || []), ...(C.byId?.[who] ? [] : C.any)];
+    subtitle(G.npcInfo(who).name.split(' ')[0], pick(pool), { kind: G.subKind(who) });
+  }
+  splash(x, y) { for (let i = 0; i < 6; i++) { const c = this.add.circle(x + (Math.random() - .5) * 20, y - 4, 2.6, 0xdff4ff, .9).setDepth(y + 20); this.tweens.add({ targets: c, y: y - 18 - Math.random() * 12, x: c.x + (Math.random() - .5) * 18, alpha: 0, duration: 420, onComplete: () => c.destroy() }); } }
+  clearSwimCrop() { if (this.swimCropped) { this.player.setCrop(); this.player.setAngle(0); if (this.swimPivot) { if (this.baseSc) this.player.setScale(this.baseSc[0], this.baseSc[1]); this.player.setOrigin(0.5, this.baseOrigY); this.swimPivot = false; } for (const n of this.npcs) if (n.swimCropped) { n.s.setCrop(); n.s.setAngle(0); if (n.baseOY !== undefined) n.s.setOrigin(n.s.originX, n.baseOY); n.swimCropped = false; } this.swimCropped = false; } }
+  updateSwim(time, dt) {   // v0.42
+    const S = G.S;
+    if (!this.swimming) { if (this.swimRing?.visible) this.swimRing.setVisible(false); this.clearSwimCrop(); return; }
+    if (this.sailing || this.flying || G.inDungeon() || !this.water[(Math.floor(S.pos.y / T) + this.oy) * this.cols + Math.floor(S.pos.x / T)]) { this.endSwim(true); return; }   // saved in the water, teleported, or a boat or dragon took over
+    this.swimRing ||= this.add.image(0, 0, 'swim_ring');
+    this.swimChat(time); this.swimStyle(time);
+    this.swimRing.setVisible(true).setPosition(S.pos.x, S.pos.y + 6).setDepth(S.pos.y + 6).setAlpha(0.6 + Math.sin(time / 260) * 0.2).setScale(1 + Math.sin(time / 300) * 0.06);
+    const fw = this.player.frame?.realWidth || this.player.width, fh = this.player.frame?.realHeight || this.player.height; this.player.setCrop(0, 0, fw, Math.round(fh * 0.66)); this.swimCropped = true; this.player.y += 8;   // only the head and shoulders show above the water
+    for (const n of this.npcs) if (G.partyIds().includes(n.id) && n.s?.visible && n.s.setCrop) { const w = n.s.frame?.realWidth || n.s.width, h = n.s.frame?.realHeight || n.s.height; n.s.setCrop(0, 0, w, Math.round(h * 0.66)); n.swimCropped = true; }
+    const a = this.swimAcc || (this.swimAcc = { x: S.pos.x, y: S.pos.y }), d = Math.hypot(S.pos.x - a.x, S.pos.y - a.y);
+    if (d > 0.5) {
+      a.x = S.pos.x; a.y = S.pos.y; if (d < 40) { const up = G.noteSwim(d / T, S.pos.x > 120 * T || S.pos.y > 300 * T); if (up) { toast(`Your swimming improved. You now swim ${up}x as fast.`, 'gold big'); this.splash(S.pos.x, S.pos.y); } }
+      if (time > (this.nextWake || 0)) { this.nextWake = time + 330; const r = this.add.image(S.pos.x, S.pos.y + 7, 'swim_ring').setDepth(S.pos.y + 5).setAlpha(.55).setScale(.7); this.tweens.add({ targets: r, scale: 1.7, alpha: 0, duration: 760, onComplete: () => r.destroy() }); }
+    }
   }
   landBoat(silent = false) { cancelNaval(this); G.S.boat.using = null; this.boatImg.setVisible(false); if (!silent) toast('You step ashore. The boat is back in your bag.', 'good'); }
   landSpot() {                                                  // a free land tile next to you, docks first
@@ -358,6 +424,7 @@ export class WorldScene extends Phaser.Scene {
   }
   updateBoatButton() { showBoatButton(this.sailing || !!this.shoreLaunch(), this.sailing); }
   boatButton() {
+    if (this.swimming) return toast('Get out of the water first. Press the action button next to land.');
     if (this.sailing) return this.land();
     const l = this.shoreLaunch(); if (!l) return toast('Stand next to the water to launch a boat.');
     openDock({ id: 'shore', name: 'The Shore', launch: l, shore: true }, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d) });
@@ -454,7 +521,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.moving) setCompassHeading(Math.atan2(vx, -vy) * 180 / Math.PI);   // v0.25.3.5: the compass ribbon follows the way you walk
     tickCompassRibbon(time);
     if (this.moving) {
-      const spd = SPEED * (this.flying ? 1.6 : 1) * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1) * (G.underwater() ? 1 + 0.06 * G.diveUpgrades() : 1);
+      const spd = SPEED * (this.flying ? 1.6 : 1) * (this.swimming ? G.swimSpeed() : 1) * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1) * (G.underwater() ? 1 + 0.06 * G.diveUpgrades() : 1);
       if (this.time.now >= this.webUntil && this.time.now >= this.stunUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
       this.aimX = vx; this.aimY = vy;   // the way you last flew or walked: where Borook's fire goes
@@ -659,7 +726,8 @@ export class WorldScene extends Phaser.Scene {
     if (!Number.isFinite(tx + ty) || !Number.isFinite(this.lumenOrb.x + this.lumenOrb.y)) { tx = S.pos.x - 13; ty = S.pos.y - 36; this.lumenOrb.x = tx; this.lumenOrb.y = ty; }   // never let the light fall to the map corner
     if (Math.hypot(this.lumenOrb.x - tx, this.lumenOrb.y - ty) > 40) { this.lumenOrb.x = tx; this.lumenOrb.y = ty; }
     if (this.bubbles) for (const bb of this.bubbles) bb.t.setPosition(bb.n.s.x, bb.n.s.y - 58);
-    if (this.sailing) this.checkToll(); this.checkGate();   // v0.31: the Tidegate chain stops boats too
+    if (this.sailing || this.swimming) this.checkToll(); this.checkGate();   // v0.31: the Tidegate chain stops boats too; v0.42: and swimmers
+    this.updateSwim(time, 0);
     if (this.sailing) { const rock = Math.sin(time / 420) * 1.5; this.boatImg.setPosition(S.pos.x, S.pos.y + 8 + rock).setDepth(S.pos.y - 1); this.player.y -= 4 - rock * 0.3; }
     const ns = G.nearestSecret(S.pos.x, S.pos.y, 170);                  // Lumen pulses purple when a secret box is close (stronger the nearer it is)
     if (ns) this.pulse.setPosition(this.lumenOrb.x, this.lumenOrb.y).setAlpha((1 - ns.d / 170) * (0.45 + 0.35 * Math.sin(time / (140 + ns.d)))).setScale(0.35 + 0.25 * (1 - ns.d / 170));
@@ -772,7 +840,7 @@ export class WorldScene extends Phaser.Scene {
     updateElementalEffects(this,time,intel);
     const legendsOn=intel&&!this.sailing&&!G.underwater();
     updateLegends(this,time,legendsOn,S.pos);
-    const navalMode=intel?(this.sailing?'boat':G.underwater()?'dive':null):null;
+    const navalMode=intel?(this.sailing||this.swimming?'boat':G.underwater()?'dive':null):null;
     updateNavalEffects(this,intel,navalMode,time);
     const packPeers = intel ? packSnapshot(this.slimes,S.pos.x,S.pos.y,time,G.nowMin()) : null;
     this.spawnAcc += delta;
@@ -1089,6 +1157,7 @@ export class WorldScene extends Phaser.Scene {
     const pct = cause === 'mermaid' ? 0.3 : 0.1, lost = Math.floor(S.gold * pct);
     S.gold -= lost; S.hp = S.maxHp;
     if (this.sailing) this.landBoat(true);
+    if (this.swimming) this.endSwim(true);
     const x = rs ? rs.x : home.door[0], y = rs ? rs.y : home.door[1] + 1;
     S.pos.x = x * T + 16; S.pos.y = y * T + 10;
     const food = cause === 'bear' ? G.loseFood() : 0;
@@ -1125,6 +1194,8 @@ export class WorldScene extends Phaser.Scene {
     if (G.underwater() && !this.sailing) for (const sp of this.deepSpots || []) consider({ kind: 'deepspot', ref: sp, label: 'Search' }, dist(sp.x * T + 16, sp.y * T + 20), 44);   // v0.34.2
     for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
     if (this.sailing) { if (!best && this.landSpot()) best = { kind: 'land', label: 'Land', d: 0 }; }
+    else if (this.swimming) { if (!best && this.landSpot()) best = { kind: 'getout', label: 'Get out', d: 0 }; }   // v0.42: like landing a boat
+    else if (!best && !this.flying && !G.inDungeon() && this.shoreLaunch()) best = { kind: 'swim', label: 'Swim', d: 0 };   // v0.42: step into any water
     // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
     const party = G.partyIds();   // followers trail you, so they never block a door, a sign or a tree
     if (!best) for (const n of this.npcs) if (n.s.visible && !party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
@@ -1184,6 +1255,8 @@ export class WorldScene extends Phaser.Scene {
     const t = this.target;
     this.cooldown = 380;
     if (t.kind === 'slime') { this.cooldown = G.equippedWeapon().cooldown; return this.swing2(t.ref); }
+    if (t.kind === 'swim') return this.startSwim();
+    if (t.kind === 'getout') return this.endSwim();
     if (t.kind === 'dragon') return this.toggleDragon();
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
@@ -2493,7 +2566,7 @@ export class WorldScene extends Phaser.Scene {
     }
     return tr[0] || { x: G.S.pos.x, y: G.S.pos.y };
   }
-  allyContext() { return {now:G.nowMin(),hour:G.hourNow(),mode:this.sailing?'boat':G.underwater()?'dive':'land',extra:m=>!(m.cfg.keyHunt&&!m.provoked&&!(G.S.inv.coral_key>0||G.S.inv.scarlet_key>0))&&!(m.cfg.jungle&&m.cfg.tier==='common'&&G.songBuff('calmJungle')>0)&&!(!m.provoked&&!m.cfg.dboss&&G.hasPerk('calm')&&(G.RP().calm.tiers||[]).includes(m.cfg.tier))}; }
+  allyContext() { return {now:G.nowMin(),hour:G.hourNow(),mode:this.sailing||this.swimming?'boat':G.underwater()?'dive':'land',extra:m=>!(m.cfg.keyHunt&&!m.provoked&&!(G.S.inv.coral_key>0||G.S.inv.scarlet_key>0))&&!(m.cfg.jungle&&m.cfg.tier==='common'&&G.songBuff('calmJungle')>0)&&!(!m.provoked&&!m.cfg.dboss&&G.hasPerk('calm')&&(G.RP().calm.tiers||[]).includes(m.cfg.tier))}; }
   allyHostile(m,ctx=this.allyContext()) { return hostileTarget(m,ctx); }
   updateFollowers(time) {
     const S = G.S, tr = this.trail, last = tr[tr.length - 1], dt = Math.min(0.05, (time - (this.lastFt || time)) / 1000); this.lastFt = time;
@@ -2505,9 +2578,9 @@ export class WorldScene extends Phaser.Scene {
       if (idx >= 0) {
         n.fstate = 'party';
         if (n.id === 'bryn' && this.flying) { n.fx = S.pos.x; n.fy = S.pos.y; n.walking = 0; n.s.setPosition(S.pos.x, S.pos.y + 6 + Math.sin(time / 170) * 3).setDepth(S.pos.y + 1).setVisible(true).setFlipX(this.player.flipX).setAlpha(1); continue; }   // v0.40.9.5
-        if (this.sailing) {                                                      // they ride along in the boat
-          n.fx = S.pos.x + (idx - 1) * 12; n.fy = S.pos.y + 2 + (idx % 2) * 3; n.walking = 0;
-          n.s.setPosition(n.fx, n.fy - 10 + Math.sin(time / 420 + idx) * 1.5).setDepth(S.pos.y + 1 + idx).setVisible(true);
+        if (this.sailing || this.swimming) {                                     // they ride along in the boat, or swim beside you
+          const sw = this.swimming; n.fx = sw ? S.pos.x + (idx % 2 ? 1 : -1) * (20 + 14 * Math.floor(idx / 2)) : S.pos.x + (idx - 1) * 12; n.fy = S.pos.y + (sw ? 8 + (idx % 2) * 3 : 2 + (idx % 2) * 3); n.walking = 0;
+          n.s.setPosition(n.fx, n.fy - (sw ? 4 : 10) + Math.sin(time / 420 + idx) * 1.5).setDepth(S.pos.y + 1 + idx).setVisible(true);
           if (n.wpn) n.wpn.setPosition(n.s.x + 15, n.s.y - 6).setDepth(n.s.y + 1).setVisible(true);
           if (def.role === 'combat') this.followerFight(n, def, time,ctx);
           continue;

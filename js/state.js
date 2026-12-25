@@ -88,7 +88,7 @@ function defaults() {
     guilds: {},
     weapons: [],
     equipped: null,
-    favorites: [], wheelNote: null, destinations: { seen: {} }, dragon: { riding: false },   // v0.40.9.4: destinations you have walked into
+    favorites: [], wheelNote: null, destinations: { seen: {} }, dragon: { riding: false }, swim: { on: false, tiles: 0, acc: 0 },   // v0.40.9.4: destinations you have walked into
    
     weaponsFound: [],
     seenWeapons: [],
@@ -966,12 +966,13 @@ export function preferAudio(key, value) {
 
 // ---------- skills ----------
 export function xpFor(level) { return Math.floor(40 * Math.pow(level - 1, 1.7)); }
-export function levelOf(xp) {
-  const max = D.skills.maxLevel; let l = 1;
+export function levelOf(xp, max = D.skills.maxLevel) {   // v0.42: a skill may set its own maxLevel (Swimming goes to 32)
+  let l = 1;
   while (l < max && xp >= xpFor(l + 1)) l++;
   return l;
 }
-export function skillLevel(id) { return levelOf(S.skills[id] || 0); }
+export const skillMax = id => D.skills.skills.find(s => s.id === id)?.maxLevel || D.skills.maxLevel;
+export function skillLevel(id) { return levelOf(S.skills[id] || 0, skillMax(id)); }
 export function addXp(id, amt) {
   const bp = bonusPercent(); if (bp > 0 && amt > 0) amt = Math.max(amt + 1, Math.round(amt * (1 + bp / 100)));   // the morning bonus
   if (id === 'music') amt = Math.round(amt * (1 + guildPerk('musicXp')));
@@ -4229,3 +4230,17 @@ export const difficultyMode=()=>normalizeDifficulty(S?.prefs?.difficulty);
 export const enemyDamageMultiplier=cause=>damageMultiplier(difficultyMode(),cause);
 export const intelligenceOn=()=>!!S&&getAddonStatus('enemy-intelligence').eligible;
 export function setDifficulty(mode,locked=false){if(!S||locked||!['normal','hard','extreme'].includes(mode))return false;S.prefs.difficulty=mode;emit('prefs',{k:'difficulty',v:mode});autosave();return true;}
+
+// ---------- v0.42 Swimming: one skill, one speed table, the same for sea, rivers, lagoons and springs (data/swimming.json) ----------
+export const swimSteps = () => D.swimming?.speeds || [{ level: 1, mult: 1 }];
+export function swimSpeed() { const lv = skillLevel('swimming'); let m = 1; for (const s of swimSteps()) if (lv >= s.level) m = s.mult; return m; }
+export const swimNext = () => { const lv = skillLevel('swimming'); return swimSteps().find(s => s.level > lv) || null; };
+export const isSwimming = () => !!S?.swim?.on;
+export function setSwimming(on) { (S.swim ||= { on: false, tiles: 0, acc: 0 }).on = !!on; if (on) logEvent('Went for a swim'); emit('swim'); }
+// tiles swum since the last call: about one XP per `tilesPerXp`, more in open sea. Returns the new speed if a step was reached.
+export function noteSwim(tiles, open = false) {
+  const w = (S.swim ||= { on: false, tiles: 0, acc: 0 }), per = D.swimming?.tilesPerXp || 12, before = swimSpeed();
+  w.tiles += tiles; w.acc += tiles * (open ? (D.swimming?.openSeaBonus || 1) : 1);
+  while (w.acc >= per) { w.acc -= per; addXp('swimming', 1); }
+  const after = swimSpeed(); return after > before ? after : 0;
+}

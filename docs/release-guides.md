@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Swimming (v0.42)
+
+Swimming.
+
 ## Wanderers Redesigned (v0.40.9.7.1)
 
 Wanderers redesigned.

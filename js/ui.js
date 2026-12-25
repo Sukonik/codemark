@@ -1510,9 +1510,9 @@ function renderSkills() {
   G.D.skills.skills.filter(s => !s.needsFlag || G.S.flags[s.needsFlag]).forEach(s => (by[s.category] ||= []).push(s));
   return Object.entries(by).map(([cat, list]) => `<h3 class="section">${cat}</h3><ul class="list">` + list.map(s => {
     if (s.planned) return `<li class="row planned"><span class="lvl">·</span><span class="grow"><b>${s.name}</b><small>${esc(s.blurb)}</small></span><span class="tag-planned">Planned</span></li>`;
-    const xp = G.S.skills[s.id], l = G.levelOf(xp), a = G.xpFor(l), b = G.xpFor(l + 1);
-    const pct = l >= G.D.skills.maxLevel ? 100 : Math.round(100 * (xp - a) / (b - a));
-    return `<li class="row"><span class="lvl">${l}</span><span class="grow"><b>${s.name}</b><small>${s.blurb} · ${xp} xp</small>
+    const xp = G.S.skills[s.id], mx = s.maxLevel || G.D.skills.maxLevel, l = G.levelOf(xp, mx), a = G.xpFor(l), b = G.xpFor(l + 1);
+    const pct = l >= mx ? 100 : Math.round(100 * (xp - a) / (b - a));
+    return `<li class="row"><span class="lvl">${l}</span><span class="grow"><b>${s.name}</b><small>${s.blurb} · ${xp} xp${s.id === 'swimming' ? ` · swim speed ${G.swimSpeed()}x` : ''}</small>
       <div class="meter"><i style="width:${pct}%;background:${s.color}"></i></div></span></li>`;
   }).join('') + '</ul>').join('') + `<p style="margin-top:14px">No classes. Every skill grows by doing it.</p>`;
 }
