@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.44.2",
+   "name": "Camp Upgrades",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Your camp becomes a small home on the road. Build a camp chest, a drying rack, a cook pot, a lantern pole and (beside a spring) a bath barrel; they stay with you when you pack up. Camps within five tiles of a spring give a Springside rest. Medic and singing followers help at camp, and sleeping out can bring a small night ambush that followers on watch, a cabin and the lantern pole all keep away. You can lose nothing to it.",
+   "highlights": [
+    "Camp chest with 40 kinds of storage that follows you when you pack up",
+    "Drying rack smokes raw meat overnight; cook pot sometimes makes an extra portion",
+    "Lantern pole lights the camp and lowers ambush odds",
+    "Springside camps: a better rest, plus a bath barrel with a free soak each day",
+    "Medics tend you and singers refill mana at camp",
+    "Night watch: followers on watch drive ambushers off for loot; alone you wake Shaken, never robbed",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "camp-furnished.png",
+    "furniture-menu.png",
+    "camp-chest.png",
+    "phone-camp-furnished.png",
+    "phone-furniture-menu.png",
+    "phone-camp-chest.png"
+   ]
+  },
+  {
    "version": "v0.44",
    "name": "Camping and Hunting",
    "date": "2026-12-25",

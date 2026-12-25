@@ -1,0 +1,192 @@
+{
+ "_note": "v0.44 Portable camping (DRAFT). Jon's Thumb Drive 18 is a gift to every player on their next login. Set up a campfire on open ground (grass, beach or grassland, near forests too) outside towns; add a wooden cabin or stone lodge; cook at the fire; rest. Rules are checked in js/state.js campWhy.",
+ "drive": "jons_thumb_drive_18",
+ "addon": "camping-and-hunting",
+ "allowedTiles": ".,nj",
+ "cabins": {
+  "wood": {
+   "item": "camp_cabin_wood",
+   "name": "Wooden camp cabin",
+   "needs": {
+    "plank": 12,
+    "logs": 6
+   },
+   "blurb": "Sleep until morning."
+  },
+  "stone": {
+   "item": "camp_cabin_stone",
+   "name": "Stone camp lodge",
+   "needs": {
+    "plank": 8,
+    "stone": 16
+   },
+   "blurb": "Sleep until morning and wake Rested."
+  }
+ },
+ "restedBuff": {
+  "kind": "regen",
+  "pct": 50,
+  "minutes": 90,
+  "label": "Rested"
+ },
+ "fireRadius": 8,
+ "gift": [
+  [
+   "Jon Saphir",
+   "Hey! I copied another drive for you. This one is number eighteen: portable camping."
+  ],
+  [
+   "Jon Saphir",
+   "Plug it in on open ground, outside of towns, and a campfire pops up. Grass, beach, grassland, even next to the forest is fine."
+  ],
+  [
+   "Jon Saphir",
+   "Press the little fireplace button at the top left. You can cook, rest by the fire, and build a cabin or a stone lodge. Switch it all off in System settings if you like."
+  ]
+ ],
+ "why": {
+  "off": "Camping is switched off in System settings.",
+  "drive": "You need Jon's Thumb Drive 18.",
+  "have": "You already have a camp. Pack it up first, or move it here.",
+  "town": "You cannot camp inside a town. Step out into the open.",
+  "ground": "The ground here is no good for a camp. Try grass, beach or grassland.",
+  "near": "Too close to a building. Move a few steps away.",
+  "inside": "You cannot camp indoors.",
+  "wet": "Not on the water."
+ },
+ "furniture": {
+  "camp_chest": {
+   "name": "Camp chest",
+   "needs": {
+    "plank": 6,
+    "logs": 2
+   },
+   "blurb": "Keeps up to 40 kinds of things at camp. It stays with you when you pack up.",
+   "slots": 40,
+   "at": [
+    46,
+    -4
+   ],
+   "order": 1
+  },
+  "drying_rack": {
+   "name": "Drying rack",
+   "needs": {
+    "plank": 4,
+    "logs": 2
+   },
+   "blurb": "Smokes up to 4 raw meat into smoked meat each night you sleep at camp.",
+   "perPack": 4,
+   "at": [
+    -34,
+    -30
+   ],
+   "order": 2
+  },
+  "cook_pot": {
+   "name": "Cook pot",
+   "needs": {
+    "plank": 2,
+    "ore": 4
+   },
+   "blurb": "A big iron pot. A quarter of the time, campfire cooking makes one more portion.",
+   "chance": 0.25,
+   "at": [
+    22,
+    -30
+   ],
+   "order": 3
+  },
+  "lantern_pole": {
+   "name": "Lantern pole",
+   "needs": {
+    "plank": 3,
+    "logs": 1,
+    "ore": 1
+   },
+   "blurb": "A light on a pole. Lowers night ambush odds and warms the camp after dark.",
+   "ambush": 0.08,
+   "at": [
+    -56,
+    10
+   ],
+   "order": 4
+  },
+  "bath_barrel": {
+   "name": "Bath barrel",
+   "needs": {
+    "plank": 8,
+    "logs": 2,
+    "ore": 2
+   },
+   "blurb": "A portable bath. Only works when the camp is within five tiles of a spring. A free soak once a day.",
+   "springside": true,
+   "at": [
+    58,
+    -34
+   ],
+   "order": 5
+  }
+ },
+ "springside": {
+  "range": 5,
+  "label": "Springside",
+  "buff": {
+   "kind": "regen",
+   "pct": 40,
+   "minutes": 60
+  },
+  "soakLabel": "Soaked (camp barrel)",
+  "note": "Camps within five tiles of a spring give a free Springside buff on every rest."
+ },
+ "life": {
+  "medic": {
+   "buff": {
+    "kind": "regen",
+    "pct": 30,
+    "minutes": 60,
+    "label": "Tended"
+   },
+   "cure": true,
+   "text": "{n} tends your aches. You wake Tended."
+  },
+  "sing": {
+   "mana": 40,
+   "text": "{n} sings by the fire. Your mana comes back."
+  },
+  "watchDefaultCap": 3
+ },
+ "ambush": {
+  "base": 0.25,
+  "perWatcher": 0.07,
+  "cabin": {
+   "wood": 0.05,
+   "stone": 0.1
+  },
+  "min": 0.03,
+  "shakenHp": 0.6,
+  "loot": {
+   "gold": [
+    20,
+    50
+   ],
+   "items": [
+    [
+     "hide",
+     1
+    ],
+    [
+     "logs",
+     2
+    ],
+    [
+     "raw_meat",
+     1
+    ]
+   ]
+  },
+  "textWatched": "Something stirred in the dark. {n} was on watch and drove it off. It dropped {loot}.",
+  "textUnwatched": "Something rummaged around camp in the night. You wake Shaken, a little less rested. Nothing was lost.",
+  "textLantern": "The lantern pole kept it at a distance."
+ }
+}
