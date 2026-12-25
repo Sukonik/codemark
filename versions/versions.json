@@ -4,7 +4,7 @@
    "version": "v0.42.5",
    "name": "Adapted Mobs",
    "date": "2026-12-25",
-   "commit": "pending",
+   "commit": "be55846",
    "summary": "Adapted and mutated mobs are readable again, the way they first were: a colour filter on the mob itself, one colour per element, mutation or unique. All the floating adaptation text is gone (no labels, no weak, dodged, shield or calls kin popups), and the per-frame identity loop is removed so it is lighter than before. Far-off adapted mobs now cost nothing. The rules are unchanged. This release also records the Kingdom 9, two islands and Kingdom 10 plan.",
    "highlights": [
     "Adapted mobs wear a colour filter again, one colour per element, mutation or unique",
