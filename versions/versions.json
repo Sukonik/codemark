@@ -1,6 +1,31 @@
 {
  "versions": [
   {
+   "version": "v0.43.1",
+   "name": "Natural Springs",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Twenty natural springs now dot the seven kingdoms and the Frontier, in ten shapes (oval, lagoon, kidney, round, stream, long stream, square, terraced, crescent, small pool) and with different uses. You can swim in every one, drink at its flat stone once a day for a short buff, and the Spring Log on the Kingdom Status tab tracks what you found, swam and drank. Four new followers each live at their own spring and each has an exclusive swimsuit you can have them change into: Sara Pulso (red one-piece, silver katana), Kou Heio (blue trunks and a matching pair for you, fists, senses springs), Cleo Petra (dogfolk mage, gold bikini, her own quest and ring) and Wilma Portia (navy two-piece, blue alternate outfit, shooting star magic and odd explosives).",
+   "highlights": [
+    "20 springs in 10 shapes across the Frontier and Kingdoms 1 to 7, new land cleared where needed",
+    "Drink once a day for a health and buff, swim in any spring (first dip gives swimming XP), Spring Log on the Status tab",
+    "Sara Pulso at Heron Spring (Teahaven): silver katana, red one-piece",
+    "Kou Heio at Marches Mirror (Aldermark): fists, senses springs from further away, gifts you matching blue trunks",
+    "Cleo Petra at Driftwood Spring (Saltby): dogfolk mage, gold flourish bolts, gold bikini, Cleo's Beach Days quest and a unique ring",
+    "Wilma Portia at Starfall Basin (Voltgard): shooting star magic, throws odd explosives, navy two-piece and a blue alternate outfit",
+    "V9 art: dogfolk hair with strands of colour, a fur colour option; Wardrobe styles can belong to one follower",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "sheet.png",
+    "heron-spring-sara.png",
+    "swim-marches-mirror.png",
+    "spring-log.png",
+    "phone-heron-spring-sara.png",
+    "phone-swim-marches-mirror.png"
+   ]
+  },
+  {
    "version": "v0.43.0.1",
    "name": "Roadmap to v0.47",
    "date": "2026-12-25",
