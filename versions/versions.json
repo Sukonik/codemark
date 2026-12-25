@@ -4,7 +4,7 @@
    "version": "v0.40.9.7",
    "name": "Boss Sizes and Wanderers",
    "date": "2026-12-25",
-   "commit": "pending",
+   "commit": "255d8ce",
    "summary": "Humans in boss fights (Jon Saphir, the Tea Party Guild, Vera, Alex, Purslane and the Salt-Knight) are now drawn at NPC size instead of random bigger boxes. Eight new Wanderers can join you: Nila Dawnflare (high elf archer, cousin of Elin, who talk when together), Onette Ursula (haughty knight who warms fast, asks to charge groups of foes and goblins, then calls for help), and six more.",
    "highlights": [
     "Boss size pass for human bosses",
