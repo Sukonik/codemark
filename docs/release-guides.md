@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Raiders (v0.44.3)
+
+Raiders.
+
 ## Camp Upgrades (v0.44.2)
 
 Camp Upgrades.
