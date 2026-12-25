@@ -4,7 +4,7 @@
    "version": "v0.44.6",
    "name": "Fitting Room",
    "date": "2026-12-25",
-   "commit": "pending",
+   "commit": "e269e53",
    "summary": "The Wardrobe is now a fitting room. A big mirror shows who you are dressing in the look you are viewing, owned or not, with where to buy it. Portrait chips pick the person, icon tabs pick the set, filters split Owned from To buy, and every card says Wearing, Owned or its price. Clothing and swim shops get a fitting mirror too: tap a look to see it on you or any follower before you buy it.",
    "highlights": [
     "Wardrobe mirror: see any style on any follower before owning it, with a Wear button when you own it",
