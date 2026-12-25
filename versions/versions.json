@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.42.6",
+   "name": "Deepstone Castle Fort",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Deepstone has a large buyable property: the Deepstone Castle Fort, a whitewashed Albanian stone-tower fort across the street from the new Brightvein Jewelers. Ilsa Brightvein, a dwarven jeweler, asks you to buy it because her royal contract with King Borin depends on a lived-in street. The fort pays rent every morning from her trade, King Borin thanks you and extends her contract, and from then on Ilsa gifts a unique piece of jewelry with its own enchantment every six days, eight in all, then a purse of gold.",
+   "highlights": [
+    "Deepstone Castle Fort: a large estate in the Albanian stone-tower style, sleeps and shelters people, pays 70 gold rent each morning",
+    "Brightvein Jewelers across the street, with Ilsa Brightvein (proposed character, V9 art), buying cut gems and pearls",
+    "The Street of Stones quest: Ilsa asks, you buy, King Borin thanks you, Ilsa thanks you",
+    "Eight unique enchanted jewelry pieces from Ilsa, one every six days, each with its own enchantment",
+    "Repeating dialog stages (stage.every), fixed gear enchantments, and deed flags are new data options",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "manor-street.png",
+    "manor-bought.png",
+    "ilsa-gift-equip.png",
+    "phone-manor-bought.png",
+    "phone-ilsa-gift-equip.png"
+   ]
+  },
+  {
    "version": "v0.42.5",
    "name": "Adapted Mobs",
    "date": "2026-12-25",

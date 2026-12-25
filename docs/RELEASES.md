@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.42.6 Deepstone Castle Fort** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.42.6/) · [guide](release-guides.md#deepstone-castle-fort-v0426)) 2026-12-25. v0.42.6: Deepstone Castle Fort.
+
 **v0.42.5 Adapted Mobs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.42.5/) · [guide](release-guides.md#adapted-mobs-v0425)) 2026-12-25. v0.42.5: Adapted Mobs.
 
 **v0.42.4 The Abyssal Dungeon** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.42.4/) · [guide](release-guides.md#the-abyssal-dungeon-v0424)) 2026-12-25. v0.42.4: The Abyssal Dungeon.
@@ -820,7 +822,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.42.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.42.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.42.6** Deepstone Castle Fort | 2026-12-25 | Deepstone Castle Fort: a buyable Albanian castle fort, Ilsa Brightvein, rent and eight unique jewelry gifts | [Play](https://sukonik.github.io/codemark/versions/v0.42.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.6/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.42.5** Adapted Mobs | 2026-12-25 | Adapted Mobs: colour-filter look restored, no floating text, lighter | [Play](https://sukonik.github.io/codemark/versions/v0.42.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.5/m/) | [source](https://github.com/Sukonik/codemark/commit/be55846) |
 | **v0.42.4** The Abyssal Dungeon | 2026-12-25 | The Abyssal Dungeon: the two-part Wulff rescue, Vesra Nightthorn and the Deepstone errand fixes | [Play](https://sukonik.github.io/codemark/versions/v0.42.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.4/m/) | [source](https://github.com/Sukonik/codemark/commit/b14fe2b) |
 | **v0.42.3** The 42, Batch One | 2026-12-25 | The 42, batch one: 17 characters with perks, the Wulff rescue and the Voltguard Dungeon | [Play](https://sukonik.github.io/codemark/versions/v0.42.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.3/m/) | [source](https://github.com/Sukonik/codemark/commit/f9edac1) |
