@@ -17512,46 +17512,128 @@
    "name": "Lisa Friedman",
    "x": 223,
    "y": 539,
-   "cloak": "#2a5a8a",
+   "cloak": "#b82a34",
    "skin": "#f0d4bc",
-   "role": "Court administrator of Yuhold",
+   "role": "Court administrator and swordswoman of Yuhold",
    "where": "The Builders' Hall",
    "lines": [
-    "Lisa Friedman, court administrator. I keep the forge city's ledgers, and so far the ledgers have kept me.",
-    "Nobody thinks of the clerk until the roof leaks. Then it is always the clerk.",
-    "I would like to see how the rest of the world keeps its books. May I come?"
+    "Lisa Friedman, court administrator of Yuhold. Ledgers by morning, short sword by afternoon, and I am very good at both.",
+    "A fox or mink pelt makes my whole week, I will admit it. Hand me one and I will find you something sharp on the road. It is a very good trade.",
+    "Take me with you. I can balance a budget and a duel, and sometimes in the same hour."
    ],
    "doing": [
-    "Court administrator, going about the day."
+    "Court administrator and swordswoman, going about the day."
    ],
    "proposed": true,
    "still": true,
-   "bio": "Human. Court administrator of Yuhold. PROPOSED character, DRAFT lines.",
+   "bio": "Human. Court administrator and swordswoman of Yuhold. PROPOSED character, DRAFT lines.",
    "likes": [
-    "green_tea"
+    "mink_pelt",
+    "fox_pelt"
    ],
-   "tags": "original fantasy RPG the 42 character"
+   "tags": "original fantasy RPG the 42 character",
+   "pelts": {
+    "mink_pelt": {
+     "classes": [
+      "sword",
+      "greatsword"
+     ],
+     "odds": {
+      "epic": 55,
+      "super": 45
+     },
+     "say": [
+      "Mink! Oh, you remembered. I found this on the road and I could not stop thinking of you.",
+      "Mink always finds me a better blade. Here. Do not tell the armory."
+     ]
+    },
+    "fox_pelt": {
+     "classes": [
+      "sword",
+      "greatsword"
+     ],
+     "odds": {
+      "ok": 40,
+      "epic": 50,
+      "super": 10
+     },
+     "say": [
+      "A fox pelt! Lovely. I did a little looking around on the road, and look what turned up.",
+      "Fox is lucky. Take this. It found me, not the other way around."
+     ]
+    }
+   }
   },
   {
    "id": "jean_light",
    "name": "Jean Light",
    "x": 732,
    "y": 614,
-   "cloak": "#f8f0c0",
+   "cloak": "#b8c0cc",
    "skin": "#f4dcc8",
-   "role": "Lamp-keeper of Thalassor",
+   "role": "Armored lamp-warden of Thalassor",
    "where": "The Jewel Enchanters' Hall",
    "lines": [
-    "Jean Light, lamp-keeper. Every lighthouse on the coast has a little of my work in it, and a little of my bad jokes.",
-    "I believe in lamps, tea and second chances, in that order.",
-    "Take me with you. A dark road is just a road nobody has lit yet."
+    "Jean Light, lamp-warden! Silver armor, big sword, bigger smile. Every lighthouse on the coast has a little of my work in it.",
+    "I believe in lamps, tea, second chances and swimming, in that order. Armor off, of course. It sinks.",
+    "Take me with you! A dark road is just a road nobody has lit yet, and a big sword helps."
    ],
    "doing": [
-    "Lamp-keeper, going about the day."
+    "Armored lamp-warden, going about the day."
    ],
    "proposed": true,
    "still": true,
-   "bio": "Human. Lamp-keeper of Thalassor. PROPOSED character, DRAFT lines.",
+   "bio": "Human. Armored lamp-warden of Thalassor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "alice_guardian",
+   "name": "Alice Guardian",
+   "x": 93,
+   "y": 373,
+   "cloak": "#a82a2a",
+   "skin": "#6e4a3a",
+   "role": "Protector and swordswoman",
+   "where": "The Lamplit Cup",
+   "lines": [
+    "Alice Guardian. Dark elf, and a distant cousin of Peri Vel'Shara, so be nice. I am the one who stands in front of people. It is my favourite thing.",
+    "If something is going to hit you, I would like it to hit me first. That is not a joke. Well, a little.",
+    "Take me along. I will guard you, I will charge things, and I will be very, very hard to get rid of."
+   ],
+   "doing": [
+    "Protector and swordswoman, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Dark elf. Protector and swordswoman. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "june_tide",
+   "name": "June Tide",
+   "x": 97,
+   "y": 30,
+   "cloak": "#f4f6fa",
+   "skin": "#f0d4bc",
+   "role": "Harbor official and singer",
+   "where": "Harbor Watch",
+   "lines": [
+    "June Tide, harbor official! I keep the Saltby harbor orderly and I keep it singing. The singing is unofficial.",
+    "My mother is Ellen Juniper, the mage. She taught me to read tides and spells. I taught myself the songs. You should join a bards guild, truly. Everyone should.",
+    "Take me with you! I love the sea, I love swimming and I know a great many songs. You will have a few of them stuck in your head by tomorrow."
+   ],
+   "doing": [
+    "Harbor official and singer, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Harbor official and singer. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -17671,19 +17753,19 @@
    "y": 559,
    "cloak": "#8ac0f0",
    "skin": "#e8c8a8",
-   "role": "Archivist and quartermaster",
+   "role": "Archivist, mage and quartermaster",
    "where": "The Black Sand Garden",
    "lines": [
     "Ellen Juniper, archivist and quartermaster. If it is in a ledger, I know where. If it is not, I know who forgot.",
-    "I keep a garden and a ledger and a few quiet spells for both. A tidy mind finds the missing crate.",
-    "Take me with you and your pack will always be in order. Nobody has ever thanked me for that, but I keep trying."
+    "I keep a garden and a ledger and a few quiet spells for both. A tidy mind finds the missing crate. My daughter June sings at the Saltby harbor, and she says I am too tidy.",
+    "Take me with you and your pack will always be in order. And if you meet June, tell her to wear a scarf. She will not listen. She never does."
    ],
    "doing": [
-    "Archivist and quartermaster, going about the day."
+    "Archivist, mage and quartermaster, going about the day."
    ],
    "proposed": true,
    "still": true,
-   "bio": "Human. Archivist and quartermaster. PROPOSED character, DRAFT lines.",
+   "bio": "Human. Archivist, mage and quartermaster. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],

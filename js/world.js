@@ -2746,17 +2746,18 @@ export class WorldScene extends Phaser.Scene {
     const c = def.charge, S = G.S; if (!c || !followerAuto(S.followers.settings) || n.downUntil || !G.compShown(n.id)) return;
     if (n.charge) {
       const t = n.charge.target;
-      if (time > n.charge.until || t.hp <= 0) { const t0 = n.charge; n.charge = null; this.float(n.s.x, n.s.y - 50, 'help!', '#ffd36a'); subtitle(n.name.split(' ')[0], c.callBack[Math.floor(Math.random() * c.callBack.length)], { kind: G.subKind(n.id) }); return; }
+      if (time > n.charge.until || t.hp <= 0) { const t0 = n.charge; n.charge = null; this.float(n.s.x, n.s.y - 50, 'help!', '#ffd36a'); subtitle(n.name.split(' ')[0], (n.chargeRom && c.callBackRomance ? c.callBackRomance : c.callBack)[Math.floor(Math.random() * c.callBack.length)], { kind: G.subKind(n.id) }); return; }
       if (time > n.charge.hitAt && Math.hypot(t.x - n.fx, t.y - n.fy) < 46) { n.charge.hitAt = time + 450; this.hitSrc = 'melee'; const h = G.followerDamage(n.id); t.by = null; this.hurtSlime(t, Math.max(2, Math.round(h.dmg * (c.mult || 1.6))), (t.x - n.fx) * 0.2, (t.y - n.fy) * 0.2, 'melee', []); this.tweens.add({ targets: n.s, angle: n.s.flipX ? -14 : 14, duration: 90, yoyo: true }); }
       return;
     }
+    const rom = !!S.markbook?.met?.[n.id]?.bond?.romance;   // v0.43: Alice Guardian listens more once romanced
     if (time < (n.chargeCd || 0) || time < (this.chargeLook || 0)) return; this.chargeLook = time + 1200;
     const foes = this.slimes.filter(sl => sl.hp > 0 && !sl.cfg?.dboss && Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 280 && this.allyHostile(sl, ctx));
     const gob = foes.filter(sl => /goblin|goober/i.test((sl.kind || '') + ' ' + (sl.cfg?.name || ''))).length;
     if (foes.length < (c.minFoes || 3) && gob < (c.goblins || 2)) return;
     foes.sort((a, b) => Math.hypot(a.x - n.fx, a.y - n.fy) - Math.hypot(b.x - n.fx, b.y - n.fy));
-    n.charge = { target: foes[0], until: time + (c.ms || 3200), hitAt: time }; n.chargeCd = time + (c.cooldownMs || 45000);
-    subtitle(n.name.split(' ')[0], (gob >= (c.goblins || 2) && c.askGoblins ? c.askGoblins : c.ask)[Math.floor(Math.random() * 3) % (gob >= (c.goblins || 2) && c.askGoblins ? c.askGoblins : c.ask).length], { kind: G.subKind(n.id) });
+    n.charge = { target: foes[0], until: time + (c.ms || 3200), hitAt: time }; n.chargeCd = time + (c.cooldownMs || 45000) * (rom ? c.listenMult || 1 : 1); n.chargeRom = rom;
+    subtitle(n.name.split(' ')[0], (rom && c.askRomance ? c.askRomance : gob >= (c.goblins || 2) && c.askGoblins ? c.askGoblins : c.ask)[Math.floor(Math.random() * 3) % (gob >= (c.goblins || 2) && c.askGoblins ? c.askGoblins : c.ask).length], { kind: G.subKind(n.id) });
   }
   pairBanter(time) {   // two followers who know each other talk once in a while (data: followers.json pairs)
     const [lo, hi] = G.D.followers.banterEveryMs || [60000, 110000];
@@ -2770,6 +2771,7 @@ export class WorldScene extends Phaser.Scene {
     if (!n.nextBanter) n.nextBanter = time + lo + Math.random() * (hi - lo);
     if (time < n.nextBanter || G.S.flags.noBanter || G.followerTalk(n.id) !== 'often') return;
     n.nextBanter = time + lo + Math.random() * (hi - lo);
+    if (def.sing?.length && Math.random() < 0.6) return subtitle(n.name.split(' ')[0], '\u266a ' + def.sing[Math.floor(Math.random() * def.sing.length)] + ' \u266a', { kind: G.subKind(n.id) });   // v0.43: June Tide sings as you quest
     const line = G.followerLine(n.id); if (!line) return;
     subtitle(n.name.split(' ')[0], line, { kind: G.subKind(n.id) });   // v0.21.1: movie-style subtitle instead of a grey bubble
   }

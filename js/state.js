@@ -76,6 +76,7 @@ function defaults() {
     quests: {},
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     slept: {},
+    pelts: [],   // v0.43: gifts of fur waiting for a follower who finds something on the road
     jeweler: { n: 0, given: [], text: '' },   // v0.42.6: Ilsa Brightvein's gifts
     stageAt: {},   // v0.42.6: the day a repeating stage (stage.every) last ran
     manors: {},   // v0.39.4: per estate, the retired owner's tea days (S.manors[estate] = { tea: lastDay, teas: n, gifts: [3, 7] })
@@ -411,6 +412,7 @@ export function giveGift(npcId, itemId) {
   if (m.today >= DAILY_CAP) return { ok: false, msg: `${n.name} has had enough kindness for one day.` };
   const liked = (n.likes || []).includes(itemId);
   take(itemId, 1);
+  if (n.pelts?.[itemId]) (S.pelts ||= []).push({ npc: npcId, item: itemId, day: S.time.day });   // v0.43: Lisa Friedman finds a weapon for a pelt, on the road
   const gain = bump(m, (liked ? 8 : 2) + thAffection(npcId)); m.last = S.time.day;
   logEvent(`Gave ${it.name} to ${n.name}`); emit('markbook', { id: npcId }); autosave();
   return { ok: true, liked, gain, msg: liked ? `${n.name} loves the ${it.name}. +${gain}` : `${n.name} thanks you for the ${it.name}. +${gain}` };
@@ -526,9 +528,14 @@ function pickGift(g, f) {
 }
 export function followerLifeCheck() {
   if (!S?.followers || !followersOn()) return null; const pr = lifeProgress(), d = lives().done;
+  for (const c of [...(S.pelts || [])]) if (c.day < S.time.day && partyIds().includes(c.npc)) {   // v0.43: she found it while you travelled
+    S.pelts.splice(S.pelts.indexOf(c), 1); const cfg = npcInfo(c.npc)?.pelts?.[c.item]; if (!cfg) continue; const gift = pickGift({ classes: cfg.classes, odds: cfg.odds }, followerDef(c.npc));
+    logEvent(`${npcInfo(c.npc).name} found a weapon for the ${item(c.item)?.name || 'pelt'}`); emit('follower-life', { id: c.npc, say: cfg.say || [], gift }); autosave(); return { id: c.npc, gift };
+  }
   for (const id of partyIds()) for (const m of followerDef(id)?.life?.milestones || []) {
     const key = id + ':' + m.id; if (d[key] || !whenMet(m.when, pr)) continue;
     d[key] = S.time.day; const gift = m.gift ? pickGift(m.gift, followerDef(id)) : null;
+    if (m.song && !S.bards.songs.includes(m.song)) { S.bards.songs.push(m.song); logEvent(`${npcInfo(id).name} taught you ${D.bards?.songs?.find(x => x.id === m.song)?.name || m.song}`); }   // v0.43: June Tide teaches songs
     logEvent(`${npcInfo(id).name}: ${m.task || m.id}`); emit('follower-life', { id, say: m.say || [], gift }); autosave(); return { id, m, gift };
   }
   return null;
@@ -696,7 +703,8 @@ export function offerWhy(id, kind) {         // why the necklace or ring cannot 
     return '';
   }
   if (m.bond.romance) return 'Already sealed';
-  if (d.rom < f.romance.from) return `Romance opens at ${f.romance.from} days together (${d.rom} so far)`;
+  const rf = followerDef(id)?.romFrom ?? f.romance.from;   // v0.43: some people are quicker to romance (data: romFrom)
+  if (d.rom < rf) return `Romance opens at ${rf} days together (${d.rom} so far)`;
   if (!(S.inv[f.romance.item] > 0)) return 'You need a Gold Union Ring (Cairn onward)';
   return '';
 }
@@ -2338,7 +2346,7 @@ function investIncome() {
 }
 function dawn() {
   if (marketOn()) logEvent(`Market Day on ${MK().place || 'the plaza'}: ${Math.round((MK().buy || 0) * 100)}% off at the stalls and ${Math.round((MK().sell || 0) * 100)}% more when you sell`);
-  followerDawn();
+  followerDawn(); followerLifeCheck();   // v0.43: a pelt she found on the road, a song learned overnight
   estateDawn(); occDawn(); eventDawn(); ringDawn();
   stallIncome();
   lodgeGives(); upgradeDawn();
@@ -4256,7 +4264,7 @@ export function setDifficulty(mode,locked=false){if(!S||locked||!['normal','hard
 
 // ---------- v0.42 Swimming: one skill, one speed table, the same for sea, rivers, lagoons and springs (data/swimming.json) ----------
 export const swimSteps = () => D.swimming?.speeds || [{ level: 1, mult: 1 }];
-export function swimSpeed() { const lv = skillLevel('swimming'); let m = 1; for (const s of swimSteps()) if (lv >= s.level) m = s.mult; return m; }
+export function swimSpeed() { const lv = skillLevel('swimming'); let m = 1; for (const s of swimSteps()) if (lv >= s.level) m = s.mult; return m * (1 + songBuff('swimSpeed') / 100); }   // v0.43: Morning Swimsong
 export const swimNext = () => { const lv = skillLevel('swimming'); return swimSteps().find(s => s.level > lv) || null; };
 export const isSwimming = () => !!S?.swim?.on;
 export function setSwimming(on) { (S.swim ||= { on: false, tiles: 0, acc: 0 }).on = !!on; if (on) logEvent('Went for a swim'); emit('swim'); }

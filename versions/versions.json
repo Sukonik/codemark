@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.43",
+   "name": "The Realist Hero Five",
+   "date": "2026-12-25",
+   "commit": "45dbc6c",
+   "summary": "Lisa Friedman, Alice Guardian, June Tide, Jean Light and Ellen Juniper are finished, and everyone now appears early. Lisa (Yuhold) is a blond short-sword fighter in tight red royal clothes with fur-lined booties; give her mink or fox pelts and she finds you new weapons on the road. Alice (Lyceria, moved from Kingdom 8) is a lilac-ponytailed dark elf protector with a greatsword who charges often; romance her and she listens more. June (Saltby harbor, moved from Kingdom 8) is Ellen's daughter, a singer who sings as you quest, teaches four songs and loves sailing and swimming. Jean (Thalassor) is now a happy blonde in bulky silver armor with a large blade who likes swimming.",
+   "highlights": [
+    "Lisa Friedman: blond, red royal outfit with fur booties, short sword, +15% stewardship XP, +1 melee; mink and fox pelts make her find weapons",
+    "Alice Guardian: dark elf, lilac ponytail, red and brown leather with steel plates, greatsword, charges into combat, quicker romance, listens more after romance",
+    "June Tide: white and blue dress, sapphire necklace, lute; sails 10% faster, swim and music XP; sings as you quest; teaches four new songs",
+    "New songs: Saltlight Lullaby, Sapphire Shanty, Morning Swimsong (swim speed), Tidewalker Chorus",
+    "Jean Light: silver armor, ponytail, large blade, +2% defense, swimming XP",
+    "Ellen Juniper is now June's mother (age 41) and they talk when together",
+    "Alice and June moved from Kingdom 8 to Lyceria and the Saltby harbor so players meet them sooner",
+    "Inspirations in docs/plans/realist-hero-five.md (planning only); old saves load untouched"
+   ],
+   "screenshots": [
+    "sheet.png",
+    "at-home-alice.png",
+    "at-home-june.png",
+    "at-home-lisa.png",
+    "phone-at-home-june.png"
+   ]
+  },
+  {
    "version": "v0.42.9",
    "name": "Yuhold Looks",
    "date": "2026-12-25",
