@@ -12345,6 +12345,60 @@
     "setting": "Kingdom 8",
     "proposed": true
    }
+  ],
+  "Platinum Harbor (proposed)": [
+   {
+    "name": "Ning Marlowe",
+    "where": "Northern Platinum Harbor, Kingdom 9",
+    "who": "Harbormaster of Northern Platinum Harbor.",
+    "unique": "Welcomes visitors to the Island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Harbor manners",
+     "hook": "The sixteen houses."
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Wen Halloran",
+    "where": "Northern Platinum Harbor, Kingdom 9",
+    "who": "Customs clerk.",
+    "unique": "Welcomes visitors to the Island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Harbor manners",
+     "hook": "The sixteen houses."
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Suyin Plumlane",
+    "where": "Northern Platinum Harbor, Kingdom 9",
+    "who": "Keeper of the Moon Gate Tea House.",
+    "unique": "Welcomes visitors to the Island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Harbor manners",
+     "hook": "The sixteen houses."
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Orla Sterling",
+    "where": "Northern Platinum Harbor, Kingdom 9",
+    "who": "Greeter of the Society Guest Hall.",
+    "unique": "Welcomes visitors to the Island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Harbor manners",
+     "hook": "The sixteen houses."
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   }
   ]
  },
  "combat_guilds": [

@@ -3918,6 +3918,16 @@
    "icon": "gem",
    "cat": "trophy",
    "blurb": "The Master Hunter's horn. You found every one of the rare game. DRAFT."
+  },
+  {
+   "id": "heron_charter",
+   "name": "Heron Passage Charter",
+   "value": 0,
+   "color": "#c9a43a",
+   "quest": true,
+   "icon": "gem",
+   "cat": "trophy",
+   "blurb": "A Maritime Guild charter stamped for the Heron Passage. It lets you pass the iron chain into the Shared Sea. DRAFT."
   }
  ],
  "fishing": {

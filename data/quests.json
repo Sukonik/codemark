@@ -5105,6 +5105,98 @@
      ]
     }
    ]
+  },
+  {
+   "id": "across_shared_sea",
+   "title": "Across the Shared Sea",
+   "giver": "bo_vesper",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "nanhai"
+    }
+   ],
+   "hint": "Bo Vesper at the Maritime Guild on Nanhai has heard talk of a lane west of the Third Sea.",
+   "done": [
+    [
+     "Bo Vesper",
+     "Charter stamped, chain unhooked. The Heron Passage is yours. Mind the buoys, and remember you are a guest."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "give": {
+     "heron_charter": 1
+    },
+    "flags": {
+     "k9Open": true,
+     "k9AcrossSeaDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Ask the Tea Master, Oro Haji, about the island people whisper about.",
+     "dialog": [
+      [
+       "Bo Vesper",
+       "There is a chained lane off the Third Sea. The Guild keeps the key, and I keep the forms. The forms want a reason."
+      ],
+      [
+       "Bo Vesper",
+       "Whispers say there is a land to the west. Ask Oro Haji at the Tea Gardens. The tea has been talking."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Oro Haji's rumor at the Tea Gardens on Nanhai.",
+     "wait": {
+      "flag": "k9RumorA"
+     },
+     "mapTargets": [
+      {
+       "npc": "oro_haji"
+      }
+     ],
+     "again": [
+      [
+       "Bo Vesper",
+       "The Tea Gardens. Oro Haji. Do sit for a cup, it is how the rumors are paid."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Lian Quill's side of it at the Exchange Bank.",
+     "wait": {
+      "flag": "k9RumorB"
+     },
+     "mapTargets": [
+      {
+       "npc": "lian_quill"
+      }
+     ],
+     "again": [
+      [
+       "Bo Vesper",
+       "The Exchange Bank, Lian Quill. Money has a better memory than tea."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Bo Vesper what you heard and take the charter.",
+     "dialog": [
+      [
+       "Bo Vesper",
+       "Tea and money agree. That is rare enough that I will stamp it."
+      ],
+      [
+       "Bo Vesper",
+       "The Heron Passage Charter. The chain is lifted for you. Sail the Third Sea to its west end and keep going."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

@@ -12334,6 +12334,22 @@
       "'Not this bank, not yet. But the Jade banking houses will want a word. Keep the papers close. Come back when you are ready to talk about it properly.'"
      ],
      "toast": "The Bank Manager recognized your papers"
+    },
+    {
+     "if": [
+      "k9RumorA"
+     ],
+     "unless": [
+      "k9RumorB"
+     ],
+     "set": [
+      "k9RumorB"
+     ],
+     "lines": [
+      "Lian Quill lowers her voice. 'Platinum. Yes. Half the large deposits in my vault come from houses on that island, and not one of their owners has ever walked through my door.'",
+      "'There is a lane west of the Third Sea, the Heron Passage. The Maritime Guild keeps it chained. The Guild clerk, Bo Vesper, can tell you what they want before they will unchain it.'"
+     ],
+     "toast": "Rumor: the Heron Passage is chained by the Maritime Guild"
     }
    ],
    "bank": "nanhai",
@@ -12359,7 +12375,26 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Jade Sea character"
+   "tags": "original fantasy RPG Jade Sea character",
+   "stages": [
+    {
+     "if": [
+      "k8LandingSeen"
+     ],
+     "unless": [
+      "k9RumorA"
+     ],
+     "set": [
+      "k9RumorA"
+     ],
+     "lines": [
+      "Oro Haji leans closer over the teapot. 'Between us, the oolong in my third row did not come from this sea.'",
+      "'A trader brought a sack from an island west of the Third Sea. Hillsides of tea, rivers of money, sixteen great houses. She called it Platinum. I called her a liar. The tea said otherwise.'",
+      "'Ask at the Exchange Bank. Lian Quill hears everything that has a price.'"
+     ],
+     "toast": "Rumor: a tea island west of the Third Sea"
+    }
+   ]
   },
   {
    "id": "bo_vesper",
@@ -12381,7 +12416,8 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Jade Sea character"
+   "tags": "original fantasy RPG Jade Sea character",
+   "quest": "across_shared_sea"
   },
   {
    "id": "sun_ae_marrow",
@@ -18159,6 +18195,94 @@
      "toast": "Tai Ledgewood verified your papers"
     }
    ]
+  },
+  {
+   "id": "ning_marlowe",
+   "name": "Ning Marlowe",
+   "x": 233,
+   "y": 135,
+   "cloak": "#9a3a2a",
+   "skin": "#d8a878",
+   "role": "Harbormaster of Northern Platinum Harbor",
+   "where": "Northern Platinum Harbor, Kingdom 9",
+   "lines": [
+    "Ning Marlowe, Harbormaster. You came through the Heron Passage? Then you can read a chart and you are not afraid of a long quiet lane. Good.",
+    "The island is called Platinum, and the people on it will tell you it is not a metaphor.",
+    "Sixteen houses of influence keep their manors here. They will want to meet you. They will want you to pay for tea."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Harbormaster of Northern Platinum Harbor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "wen_halloran",
+   "name": "Wen Halloran",
+   "x": 241,
+   "y": 135,
+   "cloak": "#3a4a6a",
+   "skin": "#d8a878",
+   "role": "Customs clerk",
+   "where": "Northern Platinum Harbor, Kingdom 9",
+   "lines": [
+    "Wen Halloran, Customs. Anything to declare? Gifts? Spices? A bad mood?",
+    "I stamp the papers and the harbor stays honest. The Jade Sea captains stamp back, usually with their elbows.",
+    "If you carry a charter from the Maritime Guild, I will stamp it twice. For luck."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Customs clerk. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "suyin_plumlane",
+   "name": "Suyin Plumlane",
+   "x": 257,
+   "y": 135,
+   "cloak": "#4a7a5a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Moon Gate Tea House",
+   "where": "Northern Platinum Harbor, Kingdom 9",
+   "lines": [
+    "Suyin Plumlane. The first cup is the island saying hello. The second is for the road. The third is for the people who talk about you when you leave.",
+    "The highlands grow the oolong, the plains grow the pears, and the harbor grows the opinions.",
+    "Sit. The sixteen houses can wait. They are good at it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Moon Gate Tea House. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "orla_sterling",
+   "name": "Orla Sterling",
+   "x": 245,
+   "y": 146,
+   "cloak": "#c9a43a",
+   "skin": "#d8a878",
+   "role": "Greeter of the Society Guest Hall",
+   "where": "Northern Platinum Harbor, Kingdom 9",
+   "lines": [
+    "Orla Sterling, Guest Hall. Welcome to the island of Platinum. Please mind the floor; it is polished by people who are paid to be proud of it.",
+    "The Society does not hold a door open for just anyone. It holds it open for someone who has been seen. You are being seen.",
+    "Come back when you have walked the island. There is a list of names under that cloth. I am not allowed to say a word about it, so I will say fourteen."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Greeter of the Society Guest Hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
   }
  ]
 }

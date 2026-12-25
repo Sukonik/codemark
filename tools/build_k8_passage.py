@@ -8,7 +8,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 load = lambda p: json.loads((R / p).read_text()); save = lambda p, o, ind=1: (R / p).write_text(json.dumps(o, indent=ind, ensure_ascii=False) + "\n")
 LANE = [290, 143, 316, 147]   # x0, y0, x1, y1: carved into the rock west of the Third Sea
 GATE = {"id": "k9_passage", "name": "The Heron Passage gate", "rect": [296, 143, 297, 147], "back": [304, 145], "flag": "k9Open",
-        "msg": "Chains of black iron hang across the Heron Passage and the water beyond is still. A signal buoy blinks once and goes dark. This lane is closed for now. Something to the west is not ready yet."}
+        "msg": "Chains of black iron hang across the Heron Passage and the water beyond is still. A Maritime Guild tag reads: Closed by charter. Ask Bo Vesper at the Guild on Nanhai."}
 WJ = load("data/world.json"); rows = WJ["rows"]
 for y in range(LANE[1], LANE[3] + 1):
     r = list(rows[y])
@@ -31,7 +31,7 @@ H = {
 for z in Z:
     if z["id"] in H: z["hazards"] = H[z["id"]]
 PASS = {"id": "sz_jade_passage", "name": "The Heron Passage", "rect": [LANE[0], LANE[1], LANE[2], LANE[3]], "level": 2,
-        "blurb": "A narrow lane cut west out of the Third Sea. A black iron chain closes it for now. The water inside is calm.", "hazards": [{"kind": "current", "dx": 1, "dy": 0, "px": 12, "text": "The still water of the passage pushes you back toward the Third Sea."}]}
+        "blurb": "A narrow lane cut west out of the Third Sea. The Maritime Guild keeps a black iron chain across it, lifted only for charter holders.", "hazards": [{"kind": "current", "dx": 1, "dy": 0, "px": 12, "text": "The still water of the passage pushes you back toward the Third Sea."}]}
 for i, z in enumerate(Z):
     if z["id"] == PASS["id"]: Z[i] = PASS; break
 else: Z.insert(0, PASS)   # first match wins, and this small rect sits inside the Third Sea
