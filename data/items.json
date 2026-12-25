@@ -3673,6 +3673,15 @@
    "icon": "gem",
    "cat": "cosmetic",
    "blurb": "A light open robe over trunks, from the Kingdom of Wisdom. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "voltguard_cell_key",
+   "name": "Voltguard cell key",
+   "value": 0,
+   "color": "#c85a5a",
+   "icon": "gem",
+   "cat": "other",
+   "blurb": "A cold iron key with a red ribbon. It opens the large cell in the Voltguard Dungeon. DRAFT."
   }
  ],
  "fishing": {

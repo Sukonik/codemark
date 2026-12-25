@@ -11850,6 +11850,242 @@
         "setting": "Wanderers",
         "proposed": true
       }
+    ],
+    "The 42, batch one (proposed)": [
+      {
+        "name": "Teo Coronado",
+        "where": "Tirtana Harbor House",
+        "who": "Human. Sea lord of Great Blue, age 33.",
+        "unique": "Sea lord of Great Blue. Perk: Sails 10 percent faster in a boat while he is with you.",
+        "design": {
+          "appearance": "Swept hair, coat.",
+          "signature": "sword",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Silvia Melas",
+        "where": "The Oathhall",
+        "who": "Human. Lady of the Rainbow House, age 29.",
+        "unique": "Lady of the Rainbow House. Perk: A little extra luck: 3 percent better drops and finds while she is with you.",
+        "design": {
+          "appearance": "Ponytail hair, custom.",
+          "signature": "wand",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Ayela Vesper",
+        "where": "The Drowned Scriptorium",
+        "who": "Human. Swamp priestess, the Demon Goddess, age 31.",
+        "unique": "Swamp priestess, the Demon Goddess. Perk: Hits 3 damage harder after dark while she is with you.",
+        "design": {
+          "appearance": "Long hair, custom.",
+          "signature": "staff",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Lasso Davidson",
+        "where": "Lightguard Gatehouse",
+        "who": "Human. Captain of the Lion Watch, age 38.",
+        "unique": "Captain of the Lion Watch. Perk: Your melee hits for 1 more and you take 1 percent less damage while he is with you.",
+        "design": {
+          "appearance": "Waves hair, armor.",
+          "signature": "sword",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Modi Spellwright",
+        "where": "The Arcanum",
+        "who": "Human. Master of Great Magic, age 52.",
+        "unique": "Master of Great Magic. Perk: Earns 15 percent more Stewardship XP while he is with you.",
+        "design": {
+          "appearance": "Swept hair, robe.",
+          "signature": "staff",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Marina Duskwater",
+        "where": "The Swamp Guides' Lodge",
+        "who": "Human. Night guide of the swamp, age 27.",
+        "unique": "Night guide of the swamp. Perk: Hits 2 damage harder after dark and takes 1 percent less damage while she is with you.",
+        "design": {
+          "appearance": "Waves hair, custom.",
+          "signature": "dagger",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Lex Magnor",
+        "where": "The Strazh Post",
+        "who": "Human. Hero of the First Mark, age 35.",
+        "unique": "Hero of the First Mark. Perk: Your melee hits for 1 more and you take 1 percent less damage while he is with you.",
+        "design": {
+          "appearance": "Swept hair, armor.",
+          "signature": "sword",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Margi Cinderwheel",
+        "where": "The High Forge",
+        "who": "Human. Spiral-flame forger, age 34.",
+        "unique": "Spiral-flame forger. Perk: Earns 15 percent more Smithing XP while she is with you.",
+        "design": {
+          "appearance": "Ponytail hair, apron.",
+          "signature": "hammer",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Lau Truehand",
+        "where": "The Oathhall",
+        "who": "Human. Squire, very loyal, age 22.",
+        "unique": "Squire, very loyal. Perk: You take 2 percent less damage while she is with you.",
+        "design": {
+          "appearance": "Bob hair, leather.",
+          "signature": "shield",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Jake Goldsworth",
+        "where": "The Spice Exchange",
+        "who": "Human. The great merchant, age 41.",
+        "unique": "The great merchant. Perk: Earns 15 percent more Commerce XP and finds 2 percent better luck while he is with you.",
+        "design": {
+          "appearance": "Swept hair, coat.",
+          "signature": "satchel",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Emma Wulff",
+        "where": "The Lamplit Cup",
+        "who": "Werewolf. Daughter of the Wulff clan, age 21.",
+        "unique": "Daughter of the Wulff clan. Perk: Hits 2 damage harder after dark while she is with you.",
+        "design": {
+          "appearance": "Waves hair, custom.",
+          "signature": "dagger",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Luna Wulff",
+        "where": "The Lamplit Cup",
+        "who": "Werewolf. Daughter of the Wulff clan, age 19.",
+        "unique": "Daughter of the Wulff clan. Perk: Your ranged hits do 1 more damage and your luck is 2 percent better while she is with you.",
+        "design": {
+          "appearance": "Braid hair, custom.",
+          "signature": "bow",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Clara Wulff",
+        "where": "The Crowned Stag",
+        "who": "Werewolf. Mother of the Wulff clan, age 45.",
+        "unique": "Mother of the Wulff clan. Perk: You take 2 percent less damage and hit 1 harder after dark while she is with you.",
+        "design": {
+          "appearance": "Long hair, custom.",
+          "signature": "spear",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Lisa Friedman",
+        "where": "The Builders' Hall",
+        "who": "Human. Court administrator of Yuhold, age 28.",
+        "unique": "Court administrator of Yuhold. Perk: Earns 15 percent more Stewardship XP while she is with you.",
+        "design": {
+          "appearance": "Long hair, coat.",
+          "signature": "scroll",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Jean Light",
+        "where": "The Jewel Enchanters' Hall",
+        "who": "Human. Lamp-keeper of Thalassor, age 26.",
+        "unique": "Lamp-keeper of Thalassor. Perk: A warm light: 3 percent better luck while she is with you.",
+        "design": {
+          "appearance": "Long hair, custom.",
+          "signature": "wand",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Bali Rose",
+        "where": "Emberwell",
+        "who": "Human. Greatsword knight and swimmer, age 24.",
+        "unique": "Greatsword knight and swimmer. Perk: +2 damage with any sword and 5 percent more swimming XP while she is with you.",
+        "design": {
+          "appearance": "Braid hair, armor.",
+          "signature": "sword",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Becky Soma",
+        "where": "Emberwell",
+        "who": "Human. Brawler and swimmer, age 25.",
+        "unique": "Brawler and swimmer. Perk: You take 2 percent less damage, hit 3 harder with fists or glove weapons, and earn 5 percent more swimming XP while she is with you.",
+        "design": {
+          "appearance": "Bob hair, custom.",
+          "signature": "none",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      },
+      {
+        "name": "Lord Vexen Crimsonveil",
+        "where": "The Voltguard Dungeon",
+        "who": "Vampire lord, age about 140.",
+        "unique": "The boss of the Voltguard Dungeon; holds Clara Wulff.",
+        "design": {
+          "appearance": "Swept dark hair, a pale face and a crimson-lined court cloak.",
+          "signature": "A long cloak",
+          "hook": "The 42."
+        },
+        "setting": "The 42",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

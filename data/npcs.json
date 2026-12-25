@@ -17112,6 +17112,486 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG Wanderers character"
+  },
+  {
+   "id": "teo_coronado",
+   "name": "Teo Coronado",
+   "x": 719,
+   "y": 602,
+   "cloak": "#1e4a9a",
+   "skin": "#e0b090",
+   "role": "Sea lord of Great Blue",
+   "where": "Tirtana Harbor House",
+   "lines": [
+    "Teo Coronado, sea lord of Great Blue. My fleet is forty ships and my pride is forty-one.",
+    "I was born on a deck. I am more comfortable on water than on a throne, and the throne knows it.",
+    "Sail with me and the wind will behave. Mostly."
+   ],
+   "doing": [
+    "Sea lord, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Sea lord of Great Blue. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "silvia_melas",
+   "name": "Silvia Melas",
+   "x": 67,
+   "y": 276,
+   "cloak": "#e86aa8",
+   "skin": "#f4dcc8",
+   "role": "Lady of the Rainbow House",
+   "where": "The Oathhall",
+   "lines": [
+    "Silvia Melas, lady of the Rainbow House. Yes, the house really is painted in seven colors. It was my grandmother's idea.",
+    "I collect small kindnesses. You would be surprised how quickly they add up.",
+    "I hear you are going places. May I come? I bring excellent luck and a very large hat."
+   ],
+   "doing": [
+    "Lady, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Lady of the Rainbow House. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "ayela_vesper",
+   "name": "Ayela Vesper",
+   "x": 837,
+   "y": 331,
+   "cloak": "#2a1038",
+   "skin": "#e8c8b8",
+   "role": "Swamp priestess, the Demon Goddess",
+   "where": "The Drowned Scriptorium",
+   "lines": [
+    "Ayela Vesper. The swamp calls me the Demon Goddess. I never corrected them. It keeps the mosquitoes away.",
+    "I am a priestess of the night, the mire and the long answer. Do not worry, I am only dramatic.",
+    "Take me with you. I would like to see what the daylight does to people."
+   ],
+   "doing": [
+    "Swamp priestess, the Demon Goddess, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Swamp priestess, the Demon Goddess. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "lasso_davidson",
+   "name": "Lasso Davidson",
+   "x": 96,
+   "y": 458,
+   "cloak": "#c8a040",
+   "skin": "#e0b090",
+   "role": "Captain of the Lion Watch",
+   "where": "Lightguard Gatehouse",
+   "lines": [
+    "Lasso Davidson, captain of the Lion Watch. They call me the Lion. I roar only when the soup is cold.",
+    "My mane is real, my rank is earned and my dinner is overdue.",
+    "A captain protects his own. Consider yourself my own."
+   ],
+   "doing": [
+    "Captain, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Captain of the Lion Watch. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "modi_spellwright",
+   "name": "Modi Spellwright",
+   "x": 118,
+   "y": 347,
+   "cloak": "#4a2a8a",
+   "skin": "#e0b8a0",
+   "role": "Master of Great Magic",
+   "where": "The Arcanum",
+   "lines": [
+    "Modi Spellwright, master of great magic. The magic is great. The paperwork is greater.",
+    "I once turned a lecture into a bird. The students never recovered.",
+    "I would like to see the world while I am still old enough to enjoy it and young enough to carry my own books."
+   ],
+   "doing": [
+    "Master, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Master of Great Magic. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "marina_duskwater",
+   "name": "Marina Duskwater",
+   "x": 840,
+   "y": 316,
+   "cloak": "#0e0e14",
+   "skin": "#e8d0c0",
+   "role": "Night guide of the swamp",
+   "where": "The Swamp Guides' Lodge",
+   "lines": [
+    "Marina Duskwater, night guide. I know every path in the swamp and every owl that disapproves of it.",
+    "I walk when others sleep. The dark is a quiet friend.",
+    "If you are traveling after sunset, I would be glad to come along. I see well in the dark. Not as well as I pretend."
+   ],
+   "doing": [
+    "Night guide, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Night guide of the swamp. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "lex_magnor",
+   "name": "Lex Magnor",
+   "x": 885,
+   "y": 41,
+   "cloak": "#8a2a2a",
+   "skin": "#e0b090",
+   "role": "Hero of the First Mark",
+   "where": "The Strazh Post",
+   "lines": [
+    "Lex Magnor, the Great. Yes, they call me that. I do not stop them. It does wonders at the market.",
+    "I have done great things, and I will tell you about all of them over a very long dinner.",
+    "Lead on. I follow no one. Except you, on this occasion."
+   ],
+   "doing": [
+    "Hero, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Hero of the First Mark. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "margi_cinderwheel",
+   "name": "Margi Cinderwheel",
+   "x": 184,
+   "y": 539,
+   "cloak": "#c8402a",
+   "skin": "#e0b090",
+   "role": "Spiral-flame forger",
+   "where": "The High Forge",
+   "lines": [
+    "Margi Cinderwheel. I forge with spiral flame. It burns hotter and wastes less. Do not touch it.",
+    "My hair is red, my forge is redder and my temper is somewhere in the middle.",
+    "Take me along. Half the world's metal is waiting for the right fire."
+   ],
+   "doing": [
+    "Spiral-flame forger, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Spiral-flame forger. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "lau_truehand",
+   "name": "Lau Truehand",
+   "x": 71,
+   "y": 273,
+   "cloak": "#6a4a2a",
+   "skin": "#f0d0b0",
+   "role": "Squire, very loyal",
+   "where": "The Oathhall",
+   "lines": [
+    "Lau Truehand, squire. Very loyal. It is on my sword belt. In small letters, so as not to boast.",
+    "I carry the shield, I clean the armor and I never complain. Out loud.",
+    "Take me with you. I promise to be useful. And early."
+   ],
+   "doing": [
+    "Squire, very loyal, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Squire, very loyal. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "jake_goldsworth",
+   "name": "Jake Goldsworth",
+   "x": 728,
+   "y": 602,
+   "cloak": "#c8a030",
+   "skin": "#d8a878",
+   "role": "The great merchant",
+   "where": "The Spice Exchange",
+   "lines": [
+    "Jake Goldsworth, the Great Merchant. The title was a gift. I returned it, with interest.",
+    "Everything has a price, and I know it. Mostly in advance.",
+    "Hire me for the road and I will find you a bargain. Whether you want one or not."
+   ],
+   "doing": [
+    "The great merchant, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. The great merchant. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "emma_wulff",
+   "name": "Emma Wulff",
+   "x": 93,
+   "y": 373,
+   "cloak": "#8a6a4a",
+   "skin": "#e8c0a0",
+   "role": "Daughter of the Wulff clan",
+   "where": "The Lamplit Cup",
+   "lines": [
+    "Emma Wulff. My family are werewolves, but it is a long story and I am hungry. Do you like the stew here? I love the stew here.",
+    "My mother was taken, and Luna and I are not sleeping. Please, if you are a hero, be one now.",
+    "I can fight, and I fight better under the moon. Take me with you if you want company."
+   ],
+   "doing": [
+    "Daughter, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Werewolf. Daughter of the Wulff clan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character",
+   "quest": "wulff_mother"
+  },
+  {
+   "id": "luna_wulff",
+   "name": "Luna Wulff",
+   "x": 87,
+   "y": 365,
+   "cloak": "#a89878",
+   "skin": "#f0d0b8",
+   "role": "Daughter of the Wulff clan",
+   "where": "The Lamplit Cup",
+   "lines": [
+    "Luna Wulff. I am the quiet one, which is funny, because my sister talks for both of us.",
+    "Our mother is a prisoner in a dark place, and we cannot go. Can you? Please?",
+    "I am the best shot in the clan, and I can see in the dark. Take me, and I will not miss."
+   ],
+   "doing": [
+    "Daughter, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Werewolf. Daughter of the Wulff clan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character",
+   "quest": "wulff_mother"
+  },
+  {
+   "id": "clara_wulff",
+   "name": "Clara Wulff",
+   "x": 91,
+   "y": 239,
+   "cloak": "#6a4a38",
+   "skin": "#e8c0a0",
+   "role": "Mother of the Wulff clan",
+   "where": "The Crowned Stag",
+   "lines": [
+    "Clara Wulff. Mother of two, protector of the clan and a very good cook. I will not say which of those is the hard one.",
+    "I was taken by a vampire lord who spoke too much. I will never forget how patient you were.",
+    "Take me with you, if you want an old wolf who still bites."
+   ],
+   "doing": [
+    "Mother, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Werewolf. Mother of the Wulff clan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character",
+   "needsFlag": "claraFreed"
+  },
+  {
+   "id": "lisa_friedman",
+   "name": "Lisa Friedman",
+   "x": 223,
+   "y": 539,
+   "cloak": "#2a5a8a",
+   "skin": "#f0d4bc",
+   "role": "Court administrator of Yuhold",
+   "where": "The Builders' Hall",
+   "lines": [
+    "Lisa Friedman, court administrator. I keep the forge city's ledgers, and so far the ledgers have kept me.",
+    "Nobody thinks of the clerk until the roof leaks. Then it is always the clerk.",
+    "I would like to see how the rest of the world keeps its books. May I come?"
+   ],
+   "doing": [
+    "Court administrator, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Court administrator of Yuhold. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "jean_light",
+   "name": "Jean Light",
+   "x": 732,
+   "y": 614,
+   "cloak": "#f8f0c0",
+   "skin": "#f4dcc8",
+   "role": "Lamp-keeper of Thalassor",
+   "where": "The Jewel Enchanters' Hall",
+   "lines": [
+    "Jean Light, lamp-keeper. Every lighthouse on the coast has a little of my work in it, and a little of my bad jokes.",
+    "I believe in lamps, tea and second chances, in that order.",
+    "Take me with you. A dark road is just a road nobody has lit yet."
+   ],
+   "doing": [
+    "Lamp-keeper, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Lamp-keeper of Thalassor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "bali_rose",
+   "name": "Bali Rose",
+   "x": 10,
+   "y": 22,
+   "cloak": "#3a62b8",
+   "skin": "#f0d0b0",
+   "role": "Greatsword knight and swimmer",
+   "where": "Emberwell",
+   "lines": [
+    "Bali Rose! I love a big sword, I love the sea and I love a good argument with both. In that order. Maybe.",
+    "If there is a lake, I am in it. If there is a sword, I am holding it. If there is cake, we have a deal.",
+    "I am in Emberwell by day and Teahaven by night, with Becky, mostly. Take us, and we will make it fun."
+   ],
+   "doing": [
+    "Greatsword knight and swimmer, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Greatsword knight and swimmer. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character",
+   "sched": [
+    {
+     "from": 6,
+     "to": 20,
+     "x": 10,
+     "y": 22,
+     "where": "Emberwell"
+    },
+    {
+     "from": 20,
+     "to": 6,
+     "x": 57,
+     "y": -22,
+     "where": "Teahaven"
+    }
+   ]
+  },
+  {
+   "id": "becky_soma",
+   "name": "Becky Soma",
+   "x": 6,
+   "y": 25,
+   "cloak": "#c8322a",
+   "skin": "#a08e58",
+   "role": "Brawler and swimmer",
+   "where": "Emberwell",
+   "lines": [
+    "Becky Soma! I punch things. It is an honest living, and the things deserve it.",
+    "I do not use a weapon. My fists are my weapon. And my elbows. And, once, a very sturdy ham.",
+    "Bali and I swim every morning. Come along. You will lose, but happily."
+   ],
+   "doing": [
+    "Brawler and swimmer, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Brawler and swimmer. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character",
+   "sched": [
+    {
+     "from": 6,
+     "to": 20,
+     "x": 6,
+     "y": 25,
+     "where": "Emberwell"
+    },
+    {
+     "from": 20,
+     "to": 6,
+     "x": 62,
+     "y": -19,
+     "where": "Teahaven"
+    }
+   ]
+  },
+  {
+   "id": "vexen_crimsonveil",
+   "name": "Lord Vexen Crimsonveil",
+   "x": 184,
+   "y": 543,
+   "cloak": "#2a0a14",
+   "skin": "#e8e0e0",
+   "role": "Vampire lord",
+   "where": "The Voltguard Dungeon",
+   "needsFlag": "vexenNeverShown",
+   "lines": [
+    "..."
+   ],
+   "doing": [
+    "Waiting in the dark."
+   ],
+   "proposed": true,
+   "bio": "A vampire lord who only appears as a boss. DRAFT.",
+   "tags": "original fantasy RPG the 42 boss"
   }
  ]
 }
