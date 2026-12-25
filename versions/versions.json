@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.40.9.6.2",
+   "name": "Borook",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Bryn is now Borook, with Nate's finished blue, gold and ivory papercraft art. Purslane's boss fight now uses her own follower sprite instead of separate line art.",
+   "highlights": [
+    "Bryn renamed Borook (like Baruch), with the new papercraft picture",
+    "Purslane fights as her own unique follower design"
+   ],
+   "screenshots": [
+    "cell-dragon.jpg",
+    "flying-fire.jpg",
+    "purslane-boss.jpg",
+    "purslane-defeated.jpg"
+   ]
+  },
+  {
    "version": "v0.40.9.6.1",
    "name": "Purslane at Follower Size",
    "date": "2026-12-25",

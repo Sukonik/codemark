@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.40.9.6.2 Borook** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.9.6.2/) · [guide](release-guides.md#borook-v040962)) 2026-12-25. v0.40.9.6.2: Borook and Purslane's follower sprite.
+
 **v0.40.9.6.1 Purslane at Follower Size** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.9.6.1/) · [guide](release-guides.md#purslane-at-follower-size-v040961)) 2026-12-25. v0.40.9.6.1: Purslane at follower size.
 
 **v0.40.9.6 Kingdom of Wisdom** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.9.6/) · [guide](release-guides.md#kingdom-of-wisdom-v04096)) 2026-12-25. v0.40.9.6: Kingdom of Wisdom.
@@ -802,7 +804,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.40.9.6.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.40.9.6.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.40.9.6.2** Borook | 2026-12-25 | Borook's new art and name; Purslane fights as her follower self | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.6.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.6.2/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.40.9.6.1** Purslane at Follower Size | 2026-12-25 | Purslane at follower size, with a new look | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.6.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.6.1/m/) | [source](https://github.com/Sukonik/codemark/commit/c5df96c) |
 | **v0.40.9.6** Kingdom of Wisdom | 2026-12-25 | Kingdom of Wisdom: Sagewell, the Lionheart Guild, Purslane and the Green Light Chakram | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.6/m/) | [source](https://github.com/Sukonik/codemark/commit/f753ff4) |
 | **v0.40.9.5** Dragon's Reach | 2026-12-24 | Dragon's Reach: a jungle island, the Ape Lair, and Bryn the rideable dragon | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.5/m/) | [source](https://github.com/Sukonik/codemark/commit/638fa28) |
