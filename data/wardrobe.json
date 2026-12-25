@@ -269,6 +269,138 @@
    "color": "#f0b030"
   },
   {
+   "id": "casual_neon",
+   "set": "casual",
+   "name": "Neon trim jacket",
+   "outfit": "casual_neon",
+   "gender": "any",
+   "item": "wd_casual_neon",
+   "price": 95,
+   "blurb": "A dark tech jacket with glowing trim, from Voltgard's light shops.",
+   "only": "voltgard"
+  },
+  {
+   "id": "casual_forge",
+   "set": "casual",
+   "name": "Forge apron look",
+   "outfit": "casual_forge",
+   "gender": "any",
+   "item": "wd_casual_forge",
+   "price": 70,
+   "blurb": "A tee, jeans and a leather smith's apron, from Yuhold.",
+   "only": "yuhold"
+  },
+  {
+   "id": "formal_tabard",
+   "set": "formal",
+   "name": "Knight's tabard",
+   "outfit": "formal_tabard",
+   "gender": "any",
+   "item": "wd_formal_tabard",
+   "price": 160,
+   "blurb": "A crested tabard over steel gray, the formal wear of Aldermark.",
+   "only": "kingsreach"
+  },
+  {
+   "id": "formal_scholar",
+   "set": "formal",
+   "name": "Arcanum scholar robe",
+   "outfit": "formal_scholar",
+   "gender": "any",
+   "item": "wd_formal_scholar",
+   "price": 150,
+   "blurb": "A layered scholar's robe with a gold sash, from Lyceria.",
+   "only": "lyceria"
+  },
+  {
+   "id": "formal_jade",
+   "set": "formal",
+   "name": "Jade court dress",
+   "outfit": "formal_jade",
+   "gender": "any",
+   "item": "wd_formal_jade",
+   "price": 170,
+   "blurb": "A high-collar jade jacket-dress with frog buttons, from the Jade shops.",
+   "only": "nanhai"
+  },
+  {
+   "id": "formal_cloak",
+   "set": "formal",
+   "name": "Court cloak",
+   "outfit": "formal_cloak",
+   "gender": "any",
+   "item": "wd_formal_cloak",
+   "price": 200,
+   "blurb": "Court formal wear with a long cloak, from Oriomark.",
+   "only": "bluepier"
+  },
+  {
+   "id": "night_silk",
+   "set": "night",
+   "name": "Swamp-silk robe",
+   "outfit": "night_silk",
+   "gender": "any",
+   "item": "wd_night_silk",
+   "price": 90,
+   "blurb": "A long soft robe in pale swamp silk, from Shademere.",
+   "only": "lumot"
+  },
+  {
+   "id": "swim_pearl",
+   "set": "swim",
+   "name": "Pearl sarong set",
+   "outfit": "swim_pearl",
+   "gender": "female",
+   "item": "wd_swim_pearl",
+   "price": 70,
+   "blurb": "A halter set with a pearl-trimmed sarong, from Thalassor.",
+   "only": "tirtana"
+  },
+  {
+   "id": "swim_pearlshorts",
+   "set": "swim",
+   "name": "Pearl-trim trunks",
+   "outfit": "swim_pearlshorts",
+   "gender": "male",
+   "item": "wd_swim_pearlshorts",
+   "price": 55,
+   "blurb": "Trunks with a row of tiny pearls, from Thalassor.",
+   "only": "tirtana"
+  },
+  {
+   "id": "swim_drake",
+   "set": "swim",
+   "name": "Drake-scale suit",
+   "outfit": "swim_drake",
+   "gender": "female",
+   "item": "wd_swim_drake",
+   "price": 75,
+   "blurb": "A racerback suit with a scale pattern, from Dragon's Reach.",
+   "only": "dr_tangelo"
+  },
+  {
+   "id": "swim_drakeshorts",
+   "set": "swim",
+   "name": "Drake-scale jammers",
+   "outfit": "swim_drakeshorts",
+   "gender": "male",
+   "item": "wd_swim_drakeshorts",
+   "price": 60,
+   "blurb": "Jammers with a scale pattern, from Dragon's Reach.",
+   "only": "dr_tangelo"
+  },
+  {
+   "id": "swim_wrap",
+   "set": "swim",
+   "name": "Open robe cover-up",
+   "outfit": "swim_wrap",
+   "gender": "any",
+   "item": "wd_swim_wrap",
+   "price": 60,
+   "blurb": "A light open robe over trunks, from the Kingdom of Wisdom.",
+   "only": "ws_city"
+  },
+  {
    "id": "night_sleep",
    "set": "night",
    "name": "Starry pajamas",
@@ -311,6 +443,34 @@
    "ws_stalls",
    "applewick_market",
    "lantern_market"
+  ],
+  "clothing": [
+   "cl_kingsreach_cloth",
+   "cl_lyceria_cloth",
+   "cl_voltgard_cloth",
+   "cl_yuhold_cloth",
+   "cl_tirtana_cloth",
+   "cl_lumot_cloth",
+   "cl_bluepier_cloth",
+   "cl_nanhai_cloth",
+   "cl_dr_tangelo_cloth",
+   "cl_ws_city_cloth",
+   "cl_saltby_cloth",
+   "cl_cairn_cloth"
+  ],
+  "swimshop": [
+   "cl_kingsreach_swim",
+   "cl_lyceria_swim",
+   "cl_voltgard_swim",
+   "cl_yuhold_swim",
+   "cl_tirtana_swim",
+   "cl_lumot_swim",
+   "cl_bluepier_swim",
+   "cl_nanhai_swim",
+   "cl_dr_tangelo_swim",
+   "cl_ws_city_swim",
+   "cl_saltby_swim",
+   "cl_cairn_swim"
   ]
  }
 }

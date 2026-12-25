@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Clothing Stores and Swim Shops (v0.42.2)
+
+Clothing stores and swim shops.
+
 ## Wardrobe and Swimwear (v0.42.1)
 
 Wardrobe and swimwear.

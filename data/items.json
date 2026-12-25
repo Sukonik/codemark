@@ -3565,6 +3565,114 @@
    "icon": "gem",
    "cat": "cosmetic",
    "blurb": "A tank top with khaki shorts and sandals. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_casual_neon",
+   "name": "Neon trim jacket",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A dark tech jacket with glowing trim, from Voltgard's light shops. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_casual_forge",
+   "name": "Forge apron look",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A tee, jeans and a leather smith's apron, from Yuhold. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_formal_tabard",
+   "name": "Knight's tabard",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A crested tabard over steel gray, the formal wear of Aldermark. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_formal_scholar",
+   "name": "Arcanum scholar robe",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A layered scholar's robe with a gold sash, from Lyceria. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_formal_jade",
+   "name": "Jade court dress",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A high-collar jade jacket-dress with frog buttons, from the Jade shops. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_formal_cloak",
+   "name": "Court cloak",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Court formal wear with a long cloak, from Oriomark. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_night_silk",
+   "name": "Swamp-silk robe",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A long soft robe in pale swamp silk, from Shademere. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_pearl",
+   "name": "Pearl sarong set",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A halter set with a pearl-trimmed sarong, from Thalassor. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_pearlshorts",
+   "name": "Pearl-trim trunks",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Trunks with a row of tiny pearls, from Thalassor. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_drake",
+   "name": "Drake-scale suit",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A racerback suit with a scale pattern, from Dragon's Reach. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_drakeshorts",
+   "name": "Drake-scale jammers",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Jammers with a scale pattern, from Dragon's Reach. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_swim_wrap",
+   "name": "Open robe cover-up",
+   "value": 0,
+   "color": "#5ac8e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A light open robe over trunks, from the Kingdom of Wisdom. Open the Wardrobe tab to wear it. Never used up. DRAFT."
   }
  ],
  "fishing": {
