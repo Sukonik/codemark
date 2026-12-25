@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.44.8",
+   "name": "Save Polish",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Save polish for long games. The Save tab is a proper House card: crest badge, hero, and chips for Day and time, gold with separators (45,211), log entries and save size, with a Save now button that confirms with a green Saved. Plain notes cover long histories, very large saves and browsers that block saving. The Log tab now draws 80 newest entries at a time with Show older and Show all, so hundreds of entries open instantly. Also fixed: the key cap on the Hunt and Chop buttons was clipped by the circle and showed as a corner inside it; it now sits on the rim as a round badge.",
+   "highlights": [
+    "Save card: crest badge, Day and time, gold with separators, log entries, save size in KB",
+    "Save now confirms with a green Saved; clear notes for long history, very large saves and blocked browser saving",
+    "Log tab pages 80 newest entries at a time, with Show 80 older and Show all (400+ entries open instantly)",
+    "The save file and link are unchanged: the file keeps the full log, the link the latest 10 lines",
+    "Fixed: Hunt and Chop key caps no longer clipped inside the circle; round badge on the rim",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "save-tab.png",
+    "save-now.png",
+    "log-tab.png",
+    "keycaps-fixed.png",
+    "phone-save-tab.png",
+    "phone-log-tab.png"
+   ]
+  },
+  {
    "version": "v0.44.7",
    "name": "Chop and Swim",
    "date": "2026-12-25",
