@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.44.2 Camp Upgrades** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.44.2/) · [guide](release-guides.md#camp-upgrades-v0442)) 2026-12-25. v0.44.2: Camp Upgrades.
+
 **v0.44 Camping and Hunting** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.44/) · [guide](release-guides.md#camping-and-hunting-v044)) 2026-12-25. v0.44: Camping and Hunting.
 
 **v0.43.3 Springs III** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.43.3/) · [guide](release-guides.md#springs-iii-v0433)) 2026-12-25. v0.43.3: Springs III.
@@ -842,7 +844,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.44) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.44.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.44.2** Camp Upgrades | 2026-12-25 | Camp Upgrades: furniture, chest, springside camps, camp life and the night watch | [Play](https://sukonik.github.io/codemark/versions/v0.44.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.2/m/) | [source](https://github.com/Sukonik/codemark/commit/cbc14fd) |
 | **v0.44** Camping and Hunting | 2026-12-25 | Camping and Hunting: Jon's Thumb Drive 18, campfire, cabin and lodge, Hunt button (H), Hunting skill and perks | [Play](https://sukonik.github.io/codemark/versions/v0.44/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44/m/) | [source](https://github.com/Sukonik/codemark/commit/6c02c55) |
 | **v0.43.3** Springs III | 2026-12-25 | Springs III: heat-proof spring water and canteen, mineral and hidden springs, Springkeepers, Fish button, swimming pets, bug fixes | [Play](https://sukonik.github.io/codemark/versions/v0.43.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.43.3/m/) | [source](https://github.com/Sukonik/codemark/commit/1457b34) |
 | **v0.43.2** Hot Springs | 2026-12-25 | Hot Springs: six outdoor hot springs, five walk-in bathhouses with indoor pools, soaking and spa robes | [Play](https://sukonik.github.io/codemark/versions/v0.43.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.43.2/m/) | [source](https://github.com/Sukonik/codemark/commit/147e3c8) |

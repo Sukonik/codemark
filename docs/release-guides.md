@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Camp Upgrades (v0.44.2)
+
+Camp Upgrades.
+
 ## Camping and Hunting (v0.44)
 
 Camping and Hunting.

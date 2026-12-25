@@ -13,7 +13,7 @@ import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerPerson, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
-import { showHuntButton, openShopTab, showRodButton, UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { openCampChest, showHuntButton, openShopTab, showRodButton, UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import * as WM from './worldmap.js';
 import { makeCampKit, makeTileset, makeFishPets, makeProps, makeEstateProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -2907,12 +2907,14 @@ export class WorldScene extends Phaser.Scene {
   // ---------- v0.44 portable camping: the campsite, its fire and cabin, and the camp menu ----------
   refreshCamp() {
     const c = G.S?.camp, J = this.campObj ||= {};
-    if (!c) { for (const k of ['fire', 'glow', 'cabin']) if (J[k]) { J[k].destroy(); J[k] = null; } this.campKey = ''; return; }
-    const key = `${c.x},${c.y},${c.cabin || ''}`; if (key === this.campKey && J.fire?.active) return; this.campKey = key;
+    if (!c) { for (const k of ['fire', 'glow', 'cabin']) if (J[k]) { J[k].destroy(); J[k] = null; } (J.furn || []).forEach(o => o.destroy()); J.furn = []; this.campKey = ''; return; }
+    const key = `${c.x},${c.y},${c.cabin || ''},${G.campFurn().join('+')}`; if (key === this.campKey && J.fire?.active) return; this.campKey = key;
     for (const k of ['fire', 'glow', 'cabin']) if (J[k]) { J[k].destroy(); J[k] = null; }
+    (J.furn || []).forEach(o => o.destroy()); J.furn = [];
     const x = c.x * T + 16, y = c.y * T + 26;
     J.glow = this.add.circle(x, y - 6, 54, 0xffb04a, 0.16).setDepth(y - 2); this.tweens.add({ targets: J.glow, alpha: { from: 0.1, to: 0.22 }, scale: { from: 0.94, to: 1.06 }, duration: 520, yoyo: true, repeat: -1 });
     J.fire = this.add.image(x, y, 'campfire').setOrigin(0.5, 0.9).setDepth(y); this.tweens.add({ targets: J.fire, scaleY: { from: 0.97, to: 1.06 }, scaleX: { from: 1, to: 0.96 }, duration: 210, yoyo: true, repeat: -1 });
+    for (const id of G.campFurn()) { const d = G.CP().furniture[id]; if (!d) continue; const o = this.add.image(x + d.at[0], y + d.at[1], 'camp_f_' + id).setOrigin(0.5, 0.9).setDepth(y + d.at[1]); J.furn.push(o); if (id === 'lantern_pole') { const gl = this.add.circle(x + d.at[0] + 6, y + d.at[1] - 38, 40, 0xffd36a, 0.14).setDepth(y + d.at[1] - 1); this.tweens.add({ targets: gl, alpha: { from: 0.09, to: 0.2 }, duration: 700, yoyo: true, repeat: -1 }); J.furn.push(gl); } }
     if (c.cabin) { const tex = c.cabin === 'stone' ? 'camp_cabin_stone' : 'camp_cabin_wood'; J.cabin = this.add.image(x - 54, y - 16, tex).setOrigin(0.5, 0.92).setDepth(y - 18); }
   }
   campGiftNote() {   // Jon's gift, shown once on the next login
@@ -2920,6 +2922,23 @@ export class WorldScene extends Phaser.Scene {
     if (!S || UI.busy() || this.swimming || this.sailing || G.inDungeon()) { this.campGiftTries = (this.campGiftTries || 0) + 1; if (this.campGiftTries < 40) this.time.delayedCall(2500, () => this.campGiftNote()); return; }   // wait for a quiet moment
     S.flags.campGiftSeen = true; G.autosave();
     dialog((G.CP().gift || []).map(l => [l[0], l[1]]), () => { toast("Jon's Thumb Drive 18 is in your bag. Fireplace button, top left.", 'gold big'); refreshHud(); });
+  }
+  campWakeLines(full, rested) {
+    const lines = G.campWake(full); if (rested) lines.unshift('You wake Rested: health comes back faster for a while.'); refreshHud();
+    lines.forEach((t, i) => this.time.delayedCall(i * 1900, () => toast(t, /Shaken|rummaged/.test(t) ? '' : 'good')));
+  }
+  campFurnMenu() {
+    const S = G.S, F = G.CP().furniture, opts = [];
+    for (const id of Object.keys(F).sort((a, b) => F[a].order - F[b].order)) {
+      if (G.campHas(id)) { if (id === 'camp_chest') opts.push({ id: 'use_chest', label: 'Open the camp chest' }); if (id === 'bath_barrel') opts.push({ id: 'use_barrel', label: 'Soak in the bath barrel' }); }
+      else opts.push({ id: 'build_' + id, label: `Build ${F[id].name.toLowerCase()}` });
+    }
+    opts.push({ id: 'x', label: 'Back' });
+    choose('Camp furniture', 'Furniture stays with you when you pack up. Rack, pot and pole help while you sleep, cook and keep watch.', opts, id => {
+      if (id === 'use_chest') return openCampChest();
+      if (id === 'use_barrel') { const r = G.campSoak(); toast(r.msg, r.ok ? 'good big' : ''); return refreshHud(); }
+      if (id.startsWith('build_')) { const k = id.slice(6), d = F[k], why = G.campFurnWhy(k); return choose(d.name, why ? why : `${Object.entries(d.needs).map(([i, n]) => `${n} ${G.item(i).name} (you have ${S.inv[i] || 0})`).join(', ')}. ${d.blurb}`, [...(why ? [] : [{ id: 'yes', label: 'Build it' }]), { id: 'x', label: 'Not now' }], a => { if (a === 'yes') { const r = G.campFurnBuild(k); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); } }); }
+    });
   }
   campMenu() {
     const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T), c = S.camp, CP = G.CP();
@@ -2936,11 +2955,12 @@ export class WorldScene extends Phaser.Scene {
     const opts = [{ id: 'cook', label: 'Cook at the campfire' }, { id: 'rest', label: 'Rest by the fire (an hour)' }];
     if (c.cabin) opts.push({ id: 'sleep', label: c.cabin === 'stone' ? 'Sleep in the lodge' : 'Sleep in the cabin' });
     else for (const k of Object.keys(CP.cabins)) { const d = CP.cabins[k]; opts.push(S.inv[d.item] > 0 ? { id: 'place_' + k, label: `Place the ${d.name.toLowerCase()}` } : { id: 'craft_' + k, label: `Build a ${d.name.toLowerCase()}` }); }
-    opts.push({ id: 'pack', label: 'Pack up camp' }, { id: 'x', label: 'Not now' });
+    opts.push({ id: 'furn', label: 'Furniture and chest' }, { id: 'pack', label: 'Pack up camp' }, { id: 'x', label: 'Not now' });
     choose('Camp', c.cabin ? `Your ${c.cabin === 'stone' ? 'stone lodge' : 'wooden cabin'} and campfire.` : 'Your campfire. Add a cabin to sleep through the night.', opts, id => {
       if (id === 'cook') return openShopTab('camp_fire', 'craft-hearth');
-      if (id === 'rest') return this.sleep(false);
-      if (id === 'sleep') { this.sleep(true); this.time.delayedCall(2200, () => { const b = G.campRested(); if (b) toast('You wake Rested: health comes back faster for a while.', 'good'); }); return; }
+      if (id === 'rest') { this.sleep(false); this.time.delayedCall(1700, () => this.campWakeLines(false, false)); return; }
+      if (id === 'sleep') { this.sleep(true); this.time.delayedCall(1700, () => this.campWakeLines(true, c.cabin === 'stone')); return; }
+      if (id === 'furn') return this.campFurnMenu();
       if (id === 'pack') { const r = G.campPack(); toast(r.msg, r.ok ? 'good' : ''); return refreshHud(); }
       if (id.startsWith('craft_')) { const k = id.slice(6), d = CP.cabins[k]; return choose(d.name, `${Object.entries(d.needs).map(([i, n]) => `${n} ${G.item(i).name} (you have ${S.inv[i] || 0})`).join(', ')}. ${d.blurb}`, [{ id: 'yes', label: 'Build it' }, { id: 'x', label: 'Not now' }], a => { if (a === 'yes') { const r = G.campCraft(k); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); } }); }
       if (id.startsWith('place_')) { const r = G.campPlaceCabin(id.slice(6)); toast(r.msg, r.ok ? 'good big' : ''); refreshHud(); }

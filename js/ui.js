@@ -510,6 +510,20 @@ export function showBoatButton(on, sailing) {
   boatBtn = { on, sailing }; const b = $('btnBoat'); if (!b) return;
   b.hidden = !on; b.setAttribute('aria-label', sailing ? 'Land the boat' : 'Boat'); b.classList.toggle('sailing', !!sailing);
 }
+// v0.44.2: the camp chest. Store from your bag, take back what you left.
+export function openCampChest() {
+  openSheet('Camp chest', [{ id: 'chest', label: 'Chest',
+    render: () => {
+      const bag = Object.entries(G.S.inv).filter(([k, n]) => n > 0 && G.item(k) && !G.item(k).quest).map(([k, n]) => `<li class="row"><span class="dot" style="background:${G.item(k).color || '#888'}"></span><span class="grow"><b>${esc(G.item(k).name)}</b><small>you have ${n}</small></span><button data-put="${k}" data-n="1">Store 1</button><button data-put="${k}" data-n="all">All</button></li>`).join('');
+      const ch = G.chestItems().map(([k, n]) => `<li class="row"><span class="dot" style="background:${G.item(k).color || '#888'}"></span><span class="grow"><b>${esc(G.item(k).name)}</b><small>${n} in the chest</small></span><button data-take="${k}" data-n="1">Take 1</button><button data-take="${k}" data-n="all">All</button></li>`).join('');
+      return `<p class="note">${G.chestItems().length} of ${G.CP().furniture.camp_chest.slots} kinds stored. It stays with you when you pack up camp.</p><h3 class="section">In the chest</h3><ul class="list">${ch || '<li class="empty">Empty.</li>'}</ul><h3 class="section">Your bag</h3><ul class="list">${bag || '<li class="empty">Nothing to store.</li>'}</ul>`;
+    },
+    bind: body => body.onclick = e => {
+      const p = e.target.closest('[data-put]'), t = e.target.closest('[data-take]'); if (!p && !t) return;
+      const r = p ? G.chestPut(p.dataset.put, p.dataset.n === 'all' ? 'all' : 1) : G.chestTake(t.dataset.take, t.dataset.n === 'all' ? 'all' : 1);
+      if (!r.ok) toast(r.msg, ''); refreshHud(); renderSheet();
+    } }]);
+}
 export function showHuntButton(on, idle) { const b = $('btnHunt'); if (!b) return; if (b.hidden === on) b.hidden = !on; b.classList.toggle('idle', !!idle); }   // v0.44: shown with Camping and Hunting on
 export function showRodButton(on) { const b = $('btnRod'); if (b && b.hidden === on) b.hidden = !on; }   // v0.43.3: the Fish button, only with a rod, at the water's edge or while swimming
 // Phone quick menu: the Menu button drops a short list of the places you use most (the full menu is the last row).
