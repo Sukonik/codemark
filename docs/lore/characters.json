@@ -11752,7 +11752,7 @@
         "who": "High elf. High elf archer, age 118.",
         "unique": "High elf archer.",
         "design": {
-          "appearance": "Ponytail hair, leather.",
+          "appearance": "Bob hair, ranger.",
           "signature": "bow",
           "hook": "Wanderers."
         },
@@ -11765,7 +11765,7 @@
         "who": "Human. Knight of the old school, age 26.",
         "unique": "Knight of the old school.",
         "design": {
-          "appearance": "Waves hair, battle.",
+          "appearance": "Long hair, silverknight.",
           "signature": "sword",
           "hook": "Wanderers."
         },
@@ -11778,7 +11778,7 @@
         "who": "Human. Young priestess, age 20.",
         "unique": "Young priestess.",
         "design": {
-          "appearance": "Braid hair, robe.",
+          "appearance": "Braid hair, lantern.",
           "signature": "staff",
           "hook": "Wanderers."
         },
@@ -11791,8 +11791,8 @@
         "who": "Human. Farm girl turned adventurer, age 23.",
         "unique": "Farm girl turned adventurer.",
         "design": {
-          "appearance": "Braid hair, apron.",
-          "signature": "ladle",
+          "appearance": "Braid hair, pasture.",
+          "signature": "basket",
           "hook": "Wanderers."
         },
         "setting": "Wanderers",
@@ -11804,7 +11804,7 @@
         "who": "Human. Witch for hire, age 29.",
         "unique": "Witch for hire.",
         "design": {
-          "appearance": "Long hair, robe.",
+          "appearance": "Long hair, hexweave.",
           "signature": "wand",
           "hook": "Wanderers."
         },
@@ -11817,8 +11817,8 @@
         "who": "Human. Guild clerk, former, age 26.",
         "unique": "Guild clerk, former.",
         "design": {
-          "appearance": "Bun hair, coat.",
-          "signature": "scroll",
+          "appearance": "Bob hair, inkcoat.",
+          "signature": "book",
           "hook": "Wanderers."
         },
         "setting": "Wanderers",
@@ -11830,7 +11830,7 @@
         "who": "Dwarf. Dwarf shaman, age 61.",
         "unique": "Dwarf shaman.",
         "design": {
-          "appearance": "Braid hair, robe.",
+          "appearance": "Braid hair, hearthhide.",
           "signature": "staff",
           "hook": "Wanderers."
         },
@@ -11843,7 +11843,7 @@
         "who": "Lizard-folk. Lizard-folk priest, age 34.",
         "unique": "Lizard-folk priest.",
         "design": {
-          "appearance": "None hair, robe.",
+          "appearance": "Swept hair, sunscale.",
           "signature": "staff",
           "hook": "Wanderers."
         },

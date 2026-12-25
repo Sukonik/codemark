@@ -14,11 +14,11 @@ braid:'M-17 4 Q-24 -11 -13 -22 Q3 -30 17 -19 Q22 -10 18 3 L12 -9 4 -15 -5 -8 -13
 ponytail:'M-17 4 Q-21 -13 -11 -22 Q3 -28 16 -19 L20 -7 15 5 11 -9 3 -14 -6 -6 -13 -3Z',
 buzz:'M-17 -4 Q-20 -16 -10 -22 Q3 -26 15 -20 L19 -5 10 -10 -9 -10Z',
 waves:'M-18 9 Q-26 0 -21 -9 Q-24 -20 -13 -22 Q-8 -30 3 -26 Q17 -31 20 -19 Q28 -11 22 2 L20 15 13 12 15 -7 6 -12 -1 -5 -9 -12 -14 1Z'};
-function held(c,prop,col){const {p,e}=pen(c); // Local origin is the exact grasp point. Hand overlays the handle.
+function held(c,prop,col,r){const {p,e}=pen(c); // Local origin is the exact grasp point. Hand overlays the handle.
 if(prop==='none')return;
 if(['sword','dagger','spear'].includes(prop)){const n=prop==='dagger'?18:prop==='spear'?39:30;p('M-2 7 H2 V-4 H-2Z',W);p('M-6 -5 H6 V-2 H-6Z',G);p('M-3 -5 L-3 -'+n+' 0 -'+(n+6)+' 3 -'+n+' 3 -5Z',M);p('M0 -'+(n+3)+' V-6',null,'#f5f0e2',1);}
 else if(['staff','axe','hammer'].includes(prop)){p('M-2 13 H2 V-32 H-2Z',W);if(prop==='staff')p('M0 -42 L8 -33 0 -24 -8 -33Z',col);else p(prop==='axe'?'M-3 -34 Q12 -42 18 -29 L10 -17 -3 -24Z':'M-11 -37 H12 V-25 H-11Z',M);}
-else if(prop==='bow'){p('M-1 -24 Q23 0 -1 25',null,W,4);p('M-1 -24 L-1 25',null,'#ede5d0',1.3);}
+else if(prop==='bow'){p('M-1 -24 Q23 0 -1 25',null,(r&&/^#[0-9a-f]{6}$/i.test(r.propColor||''))?r.propColor:W,4);p('M-1 -24 L-1 25',null,'#ede5d0',1.3);}
 else if(prop==='shield'){p('M-11 -13 Q0 -18 11 -13 L10 3 Q4 11 0 14 L-10 3Z',col);p('M0 -10 L5 0 0 8 -5 0Z',G);}
 else if(prop==='estoc'){p('M-2 7 H2 V-3 H-2Z',W);p('M-7 -4 Q0 -9 7 -4 L5 -1 Q0 -4 -5 -1Z',G);p('M-1.2 -4 L-1 -40 0 -45 1 -40 1.2 -4Z',M);p('M0 -42 V-6',null,'#f5f0e2',.8);}
 else if(prop==='wand'){p('M-1.6 9 H1.6 V-18 H-1.6Z',W);p('M0 -27 L4 -20 0 -14 -4 -20Z',col);e(0,-20,1.4,1.4,'#fff',null);p('M-1.8 -2 H1.8',null,G,1.6);}
@@ -103,7 +103,7 @@ export function drawPerson(c,r,a,f,n){
  if(r.flow==='scarf'&&!(CO&&CO.noScarf))p('M-10 '+neck+' Q0 '+(neck+6)+' 10 '+neck+' L12 '+(neck+7)+' Q0 '+(neck+12)+' -12 '+(neck+7)+'Z',t);
  if(CO&&CO.neck)CO.neck(X);
  // Front arm pivot. Draw the prop using the same palm transform, then the fingers.
- c.save();c.translate(shoulder-2,top+4);c.rotate(.15+step-hit);p('M-5 -4 Q5 -7 8 2 L10 17 Q7 25 0 25 L-5 16Z',base);p('M-2 17 H9 L8 23 H0Z',s);if(CO&&CO.arm)CO.arm(X,1);c.translate(4,26);held(c,r.prop,t);e(0,0,4.6,4.9,beast?fur:k);p('M-2 1 Q0 2 2 1',null,beast?mix(fur,I,.3):ks,1);c.restore();
+ c.save();c.translate(shoulder-2,top+4);c.rotate(.15+step-hit);p('M-5 -4 Q5 -7 8 2 L10 17 Q7 25 0 25 L-5 16Z',base);p('M-2 17 H9 L8 23 H0Z',s);if(CO&&CO.arm)CO.arm(X,1);c.translate(4,26);held(c,r.prop,t,r);e(0,0,4.6,4.9,beast?fur:k);p('M-2 1 Q0 2 2 1',null,beast?mix(fur,I,.3):ks,1);c.restore();
  c.restore();
 }
 export function drawBeast(c,r,a,f,n){

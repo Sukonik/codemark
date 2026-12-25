@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.40.9.7.1",
+   "name": "Wanderers Redesigned",
+   "date": "2026-12-25",
+   "commit": "8d1f13d",
+   "summary": "All eight Wanderers get original V9 costumes: Onette in silver and blue plate with a visible waist and metal boots, Nila with a short green top, tight gold shorts, a gold bow and silvery-green hair, plus new outfits for Mina, Cora, Wyn, Gwyn, Dorra and Tor.",
+   "highlights": [
+    "Eight new V9 costumes (silver knight, ranger, lantern priestess, pasture, hexweave witch, ink coat, hearth hide, sun scale)",
+    "Gold bow support in the V9 engine (propColor)",
+    "Valid V9 options for every Wanderer"
+   ],
+   "screenshots": [
+    "sheet.jpg",
+    "lineup.jpg",
+    "onette-charge.jpg",
+    "phone-onette-charge.jpg",
+    "pair-3.jpg"
+   ]
+  },
+  {
    "version": "v0.40.9.7",
    "name": "Boss Sizes and Wanderers",
    "date": "2026-12-25",
