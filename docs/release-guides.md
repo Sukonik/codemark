@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Springs III (v0.43.3)
+
+Springs III.
+
 ## Hot Springs (v0.43.2)
 
 Hot Springs.
