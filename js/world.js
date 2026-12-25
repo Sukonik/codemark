@@ -13,7 +13,7 @@ import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerPerson, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
-import { UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { showRodButton, UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import * as WM from './worldmap.js';
 import { makeTileset, makeFishPets, makeProps, makeEstateProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -263,6 +263,7 @@ export class WorldScene extends Phaser.Scene {
     });
     this.input.keyboard.on('keyup', e => { if (['wheel', 'spellwheel'].includes(C.resolve(e.code)?.id)) wheelRelease(); });
     UI.onAction = () => this.act();
+    UI.handlers.onRod = () => this.rodButton();
     UI.onCombat = () => { if (!UI.busy()) this.swing(); };   // v0.26.4.1: the combat (sword) button
     UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
     UI.onCastSlot = i => { if (!UI.busy()) this.castSlot(i); };
@@ -381,6 +382,7 @@ export class WorldScene extends Phaser.Scene {
     for (const n of this.npcs) { if (!party.includes(n.id) || !n.s?.visible) continue; const k = i++ % 4, w = time / 520 + i;
       const crawl = mv && (k === 0 || k === 3), sd = this.player.flipX ? -1 : 1;
       if (n.baseOY === undefined) { n.baseOY = n.s.originY; }
+      if (n.baseY !== undefined) n.s.y = n.baseY;
       if (crawl) { n.s.setOrigin(n.s.originX, 0.45); n.s.y -= (n.baseOY - 0.45) * (n.s.displayHeight || 36); n.s.setAngle(sd * (58 + Math.sin(w * 3) * 7)); n.s.y += Math.sin(w * 2) * 1.4; }
       else { n.s.setOrigin(n.s.originX, n.baseOY); n.s.setAngle(k === 0 ? Math.sin(w) * 6 : k === 1 ? (mv ? sd * 74 : Math.sin(w * .6) * 14) : k === 2 ? -Math.abs(Math.sin(w * .8)) * 9 : Math.sin(w * 1.6) * 4);   // paddler, floater on the back, kicker, quick strokes
         n.s.y += k === 1 ? Math.sin(w * .7) * 2.4 : k === 2 ? -Math.abs(Math.sin(w * 1.1)) * 2.4 : Math.sin(w) * 1.2; } }
@@ -434,7 +436,13 @@ export class WorldScene extends Phaser.Scene {
     }
     return bd <= 2.3 ? best : null;
   }
-  updateBoatButton() { showBoatButton(this.sailing || !!this.shoreLaunch(), this.sailing); }
+  updateBoatButton() { showBoatButton(this.sailing || !!this.shoreLaunch(), this.sailing); this.updateRodButton(); }
+  updateRodButton() {   // v0.43.3: a Fish button next to the Magic button: with a rod, at the water's edge or swimming (fishing is not an Act option while you swim)
+    const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T); let near = this.swimming || this.sailing;
+    if (!near) for (let y = cy - 1; y <= cy + 1 && !near; y++) for (let x = cx - 1; x <= cx + 1; x++) if (G.tileAt(x, y) === '~') { near = true; break; }
+    showRodButton(!!(S.inv[G.D.items.fishing.rod] > 0) && near && !G.inDungeon() && !this.flying && !G.underwater());
+  }
+  rodButton() { if (UI.busy() || this.cooldown > 0) return; if (!(G.S.inv[G.D.items.fishing.rod] > 0)) return toast('You need a rod. Hamish on the Saltby shore has one.', ''); this.fish(); }
   boatButton() {
     if (this.swimming) return toast('Get out of the water first. Press the action button next to land.');
     if (this.sailing) return this.land();
@@ -1201,12 +1209,12 @@ export class WorldScene extends Phaser.Scene {
       else consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
     }
     if (!this.swimming) { const bt = G.bathAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (bt) consider({ kind: 'bathexit', ref: bt, label: 'Leave' }, dist(bt.exit[0] * T + 16, bt.exit[1] * T + 16), 56); }   // v0.43.2
-    for (const sp of G.springList()) if (sp.drinkTile) consider({ kind: 'spring', ref: sp, label: 'Drink' }, dist(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16), 40);   // v0.43.1
+    if (!this.swimming) for (const sp of G.springList()) if (sp.drinkTile) consider({ kind: 'spring', ref: sp, label: 'Spring' }, dist(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16), 40);   // v0.43.1
     for (const a of this.fauna) if (!a.hidden) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
     if (G.underwater() && !this.sailing) for (const sp of this.deepSpots || []) consider({ kind: 'deepspot', ref: sp, label: 'Search' }, dist(sp.x * T + 16, sp.y * T + 20), 44);   // v0.34.2
     for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
     if (this.sailing) { if (!best && this.landSpot()) best = { kind: 'land', label: 'Land', d: 0 }; }
-    else if (this.swimming) { if (!best && this.landSpot()) best = { kind: 'getout', label: 'Get out', d: 0 }; }   // v0.42: like landing a boat
+    else if (this.swimming) { if (this.landSpot()) best = { kind: 'getout', label: 'Get out', d: 0 }; }   // v0.43.3: at the edge the button always gets you out, even with a cow, a stone or a person next to you   // v0.42: like landing a boat
     else if (!best && !this.flying && !G.inDungeon() && this.shoreLaunch()) best = { kind: 'swim', label: 'Swim', d: 0 };   // v0.42: step into any water
     // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
     const party = G.partyIds();   // followers trail you, so they never block a door, a sign or a tree
@@ -1271,7 +1279,10 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'getout') return this.endSwim();
     if (t.kind === 'dragon') return this.toggleDragon();
     if (t.kind === 'bathexit') return this.leaveBath(t.ref);
-    if (t.kind === 'spring') { const r = G.drinkSpring(t.ref.id); this.splash(t.ref.drinkTile[0] * T + 16, t.ref.drinkTile[1] * T + 16); toast(r.msg, r.ok ? 'good big' : ''); refreshHud(); return; }   // v0.43.1
+    if (t.kind === 'spring') {   // v0.43.1: the stone offers a drink or a swim (v0.43.3: both, so the stone never gets in the way of swimming)
+      const sp = t.ref, can = !this.swimming && !!this.shoreLaunch(), opts = [{ id: 'drink', label: 'Drink' }, ...(can ? [{ id: 'swim', label: 'Swim' }] : []), { id: 'x', label: 'Not now' }];
+      return choose(sp.name, sp.blurb, opts, id => { if (id === 'swim') this.startSwim(); else if (id === 'drink') { const r = G.drinkSpring(sp.id); this.splash(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16); toast(r.msg, r.ok ? 'good big' : ''); refreshHud(); } });
+    }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
@@ -1754,10 +1765,10 @@ export class WorldScene extends Phaser.Scene {
   hazards() {
     const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T);
     if (!this.sailing && G.inReach(tx, ty)) {   // v0.24 the Barren Reach: by day the heat drains your water, and a dry canteen burns
-      if (!S.tips.reachWarn) { S.tips.reachWarn = 1; lumen('The Barren Reach. The sun drains your water by day, and a dry canteen burns. A Waterskin holds more, and the great oasis refills it. Nights are cool.', 9000); }
+      if (!S.tips.reachWarn) { S.tips.reachWarn = 1; lumen('The Barren Reach. The sun drains your water by day, and a dry canteen burns. A Waterskin holds more, and the great oasis refills it. Bottled spring water or a spring canteen in your bag keeps the heat from hurting you. Nights are cool.', 9000); }
       const r = G.reachTick(1);
       if (r) {
-        if (r.crossed !== null) { const msg = r.crossed === 0 ? 'Out of water! The heat burns.' : r.crossed === 20 ? 'Water is low. Find the oasis.' : 'Half your water is gone.'; toast(msg, r.crossed === 0 ? '' : 'good'); }
+        if (r.crossed !== null) { const msg = r.crossed === 0 ? (r.warded ? 'Out of water, but your spring water keeps the heat off.' : 'Out of water! The heat burns.') : r.crossed === 20 ? 'Water is low. Find the oasis.' : 'Half your water is gone.'; toast(msg, r.crossed === 0 ? '' : 'good'); }
         if (r.hurt) { this.float(S.pos.x, S.pos.y - 52, 'heat -1', '#ffb36a'); refreshHud(); }
       }
     }
@@ -2446,6 +2457,30 @@ export class WorldScene extends Phaser.Scene {
     if (G.estateOwned(b.estate)) { const hm = G.homeFor(b.estate); if (hm) return homeDoor(this, hm, { label: 'Estates page', run: () => openMenu('estates') }); return dialog([[b.keeper, `Welcome to ${b.name}. The books, the bed and the shop are in your Estates page.`]], () => openMenu('estates')); }
     dialog(b.lines.map(l => [b.keeper, l]));
   }
+  // v0.43.3 pets in the water: a dog or cat follows you in and swims in a style of its own (chosen from its name), low in the water with a ripple
+  swimPet(sp, time, kind, id, slot) {
+    const S = G.S, h = [...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), style = h % 3, mv = this.moving, dt = Math.min(0.05, (time - (sp.lt || time)) / 1000); sp.lt = time;
+    const side = slot ? 1 : -1, tx = S.pos.x + side * (kind === 'cat' ? 26 : 24) + Math.sin(time / 900 + h) * 5, ty = S.pos.y + 9 + (kind === 'cat' ? 3 : 0) + Math.cos(time / 1100 + h) * 3;
+    if (sp.gx === undefined || !sp.swimPose) { sp.gx = sp.visible ? sp.x : S.pos.x + side * 20; sp.gy = sp.visible ? sp.y : S.pos.y + 10; sp.swimAt = time; }
+    const k = Math.min(1, dt * 7); sp.gx += (tx - sp.gx) * k; sp.gy += (ty - sp.gy) * k; if (Math.hypot(S.pos.x - sp.gx, S.pos.y - sp.gy) > 360) { sp.gx = tx; sp.gy = ty; }
+    if (!sp.swimPose) { sp.swimPose = true; sp.baseOY = sp.originY; sp.baseSX = sp.scaleX; sp.baseSY = sp.scaleY; this.splash(sp.gx, sp.gy); }
+    const t = time - sp.swimAt, enter = t < 900 ? Math.exp(-t / 280) * Math.sin(t / 90) * 6 : 0, ph = time / (mv ? 150 : 520) + h, fw = sp.frame.realWidth, fh = sp.frame.realHeight;
+    let ang = 0, bob = 0, cutK = kind === 'cat' ? 0.58 : 0.64;
+    if (kind === 'dog') {
+      if (style === 0) { ang = Math.sin(ph) * (mv ? 5 : 2); bob = Math.sin(time / (mv ? 120 : 480)) * (mv ? 1.6 : 2.2); }                         // a steady dog paddle, chin up
+      else if (style === 1) { ang = Math.sin(ph * 0.7) * 3; bob = -Math.abs(Math.sin(time / (mv ? 260 : 700))) * 4; if (mv && time > (sp.nextHop || 0)) { sp.nextHop = time + 900; this.splash(sp.gx, sp.gy); } }   // a bouncer, hopping through the water
+      else { ang = (sp.flipX ? -1 : 1) * (14 + Math.sin(ph * 0.5) * 6); bob = Math.sin(time / 640) * 2.4; cutK = 0.7; }                         // a lazy floater, leaning over
+    } else {
+      if (style === 0) { ang = Math.sin(ph * 1.4) * 2; bob = Math.sin(time / (mv ? 95 : 360)) * (mv ? 1.1 : 1.6); cutK = 0.5; }                // a low, fast glide
+      else if (style === 1) { ang = Math.sin(ph) * 6; bob = Math.sin(time / 150) * 1.4; }                                                    // a flustered paddler
+      else { ang = -4 + Math.sin(ph * 0.8) * 3; bob = Math.sin(time / 520) * 2; cutK = 0.56; if (time > (sp.nextShake || 0)) { sp.nextShake = time + 6500 + (h % 3000); sp.shakeUntil = time + 320; } if (time < (sp.shakeUntil || 0)) ang += Math.sin(time / 28) * 12; }   // chin-up, and a shake now and then
+    }
+    sp.setCrop(0, 0, fw, fh * cutK); sp.setAngle(ang);
+    sp.setPosition(sp.gx, sp.gy - 3 + bob + enter).setDepth(sp.gy + 2).setVisible(true); this.horseFace?.(sp, mv);
+    if (time > (sp.nextRip || 0)) { sp.nextRip = time + (mv ? 420 : 900); const r = this.add.ellipse(sp.gx, sp.gy + 5, 18, 7, 0xffffff, 0).setStrokeStyle(1.2, 0xffffff, 0.55).setDepth(sp.gy - 1); this.tweens.add({ targets: r, scaleX: 1.9, scaleY: 1.9, alpha: 0, duration: 800, onComplete: () => r.destroy() }); }
+    const idle = sp.hk + ':idle'; if (sp.anims?.currentAnim?.key !== idle && this.anims.exists(idle)) sp.play(idle, true);
+  }
+  endPetSwim(sp) { if (!sp?.swimPose) return; sp.swimPose = false; sp.setCrop(); sp.setAngle(0); if (sp.baseSX !== undefined) sp.setScale(sp.baseSX, sp.baseSY); }
   boatPassenger(sp, time, slot) {                                         // v0.38.12: a dog or cat sits in the boat and does nothing
     const S = G.S, x = S.pos.x + (slot ? 14 : -14), y = S.pos.y + 6;
     sp.gx = x; sp.gy = y; sp.setPosition(x, y - 4 + Math.sin(time / 420 + slot) * 1.2).setDepth(S.pos.y + 2).setVisible(true);
@@ -2455,7 +2490,7 @@ export class WorldScene extends Phaser.Scene {
     if (G.underwater()) return; const S = G.S, P = G.PETS();
     for (const k of ['cat', 'eagle']) {
       const id = G.petOutId(k); if (!id) continue; const sp = this.dogSprite(id); if (!sp) continue;
-      /* v0.38.12: cats sit quietly in the boat */ if (this.sailing && k === 'cat') { this.boatPassenger(sp, time, 1); continue; } const tr = G.petDef(id)?.traits, night = !G.inHours(G.hourNow(), [6, 19]), cfg = tr ? { ...P[k], hit: Math.round(tr.hit * (night && tr.nightHit ? tr.nightHit : 1)), everyMs: tr.everyMs, huntRange: tr.huntRange } : P[k];   // v0.24.6: wild cats bring their own traits
+      /* v0.38.12: cats sit quietly in the boat */ if (this.sailing && k === 'cat') { this.boatPassenger(sp, time, 1); continue; } if (k === 'cat') { if (this.swimming) { this.swimPet(sp, time, 'cat', id, 1); continue; } this.endPetSwim(sp); } /* v0.43.3: cats swim too */ const tr = G.petDef(id)?.traits, night = !G.inHours(G.hourNow(), [6, 19]), cfg = tr ? { ...P[k], hit: Math.round(tr.hit * (night && tr.nightHit ? tr.nightHit : 1)), everyMs: tr.everyMs, huntRange: tr.huntRange } : P[k];   // v0.24.6: wild cats bring their own traits
       if (sp.gx === undefined) { sp.gx = sp.visible ? sp.x : S.pos.x - 26; sp.gy = sp.visible ? sp.y : S.pos.y + 10; }
       const dt = Math.min(0.05, (time - (sp.lt || time)) / 1000); sp.lt = time;
       if (Math.hypot(S.pos.x - sp.gx, S.pos.y - sp.gy) > (this.sailing ? 260 : 520)) { sp.gx = S.pos.x; sp.gy = S.pos.y; }
@@ -2533,6 +2568,8 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if ((!b || id !== b.id) && !G.petOutIds().includes(id) && !G.dogHome(id) && !G.dogSpot(id)) s.setVisible(false);
     if (!b || G.underwater()) return; const sp = this.dogSprite(b.id); if (!sp) return;
     if (this.sailing) { this.boatPassenger(sp, time, 0); return; }   // v0.38.12: dogs ride along quietly
+    if (this.swimming) { this.swimPet(sp, time, 'dog', b.id, 0); return; }   // v0.43.3: dogs swim beside you, each in its own style
+    this.endPetSwim(sp);
     const cfg = G.dogBehavior(b.id), dt = Math.min(0.05, (time - (this.lastDt || time)) / 1000); this.lastDt = time;
     if (!sp.visible) sp.setPosition(S.pos.x - 20, S.pos.y + 6);
     if (Math.hypot(S.pos.x - sp.x, S.pos.y - sp.y) > 420) sp.setPosition(S.pos.x, S.pos.y);
@@ -2595,7 +2632,7 @@ export class WorldScene extends Phaser.Scene {
         if (n.id === 'bryn' && this.flying) { n.fx = S.pos.x; n.fy = S.pos.y; n.walking = 0; n.s.setPosition(S.pos.x, S.pos.y + 6 + Math.sin(time / 170) * 3).setDepth(S.pos.y + 1).setVisible(true).setFlipX(this.player.flipX).setAlpha(1); continue; }   // v0.40.9.5
         if (this.sailing || this.swimming) {                                     // they ride along in the boat, or swim beside you
           const sw = this.swimming; n.fx = sw ? S.pos.x + (idx % 2 ? 1 : -1) * (20 + 14 * Math.floor(idx / 2)) : S.pos.x + (idx - 1) * 12; n.fy = S.pos.y + (sw ? 8 + (idx % 2) * 3 : 2 + (idx % 2) * 3); n.walking = 0;
-          n.s.setPosition(n.fx, n.fy - (sw ? 4 : 10) + Math.sin(time / 420 + idx) * 1.5).setDepth(S.pos.y + 1 + idx).setVisible(true);
+          n.s.setPosition(n.fx, n.fy - (sw ? 4 : 10) + Math.sin(time / 420 + idx) * 1.5).setDepth(S.pos.y + 1 + idx).setVisible(true); n.baseY = n.s.y;   // v0.43.3: the swim animation starts from this each frame, so it never piles up when the world is paused (the magic wheel)
           if (n.wpn) n.wpn.setPosition(n.s.x + 15, n.s.y - 6).setDepth(n.s.y + 1).setVisible(true);
           if (def.role === 'combat') this.followerFight(n, def, time,ctx);
           continue;
@@ -2662,7 +2699,7 @@ export class WorldScene extends Phaser.Scene {
       }
       this.fishTank.setVisible(true).setDepth(pt.y+1);this.fishTank.list[1].x=Math.sin(time/650)*5;
     }else if(this.fishTank){this.fishTank.destroy();this.fishTank=null;}
-    const sea=this.sailing&&G.fishWaterAt(S.pos.x,S.pos.y),dive=G.underwater()&&!this.sailing;
+    const sea=(this.sailing||this.swimming)&&G.fishWaterAt(S.pos.x,S.pos.y),dive=G.underwater()&&!this.sailing;   // v0.43.3: the fish companion swims beside you too
     const show=!!id&&G.fishOn()&&(sea||dive)&&this.textures.exists('fishpet_'+id);
     if(!show){if(this.fishSp)this.fishSp.setVisible(false);return;}
     const d=G.petDef(id),b=G.fishBehavior(id),key='fishpet_'+id;
@@ -2674,6 +2711,9 @@ export class WorldScene extends Phaser.Scene {
     const pose=Math.floor(time/210)%3,texture=id==='fish_pufferfish'&&time<(this.fishPuffUntil||0)?key+'_puff':key+(pose?'_'+pose:'');
     if(sp.texture.key!==texture)sp.setTexture(texture);
     sp.setVisible(true).setPosition(x,y).setDepth(S.pos.y+2).setFlipX(S.pos.x<sp.x);
+    { const hh=[...String(id)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,5), tm=d.temper||'calm', moving=this.moving;   // v0.43.3: each fish swims in its own style beside you
+      const wig=tm==='bold'?Math.sin(time/(110+hh%40))*(14+hh%6):tm==='shy'?Math.sin(time/(260+hh%80))*7:Math.sin(time/(190+hh%60))*(9+hh%5);
+      sp.setAngle(this.swimming?wig:0); if(this.swimming){ const dart=tm==='bold'&&time%4200<260?Math.sin(time%4200/260*Math.PI)*14:0; sp.x+=(S.pos.x<sp.x?-1:1)*dart*0.2; sp.y+=Math.sin(time/(300+hh%120))*(moving?0.6:0.9)-(tm==='shy'?0.15:0); if(time>(sp.nextBub||0)){sp.nextBub=time+1100+hh%700;const bb=this.add.circle(sp.x,sp.y-4,1.8,0xe8f8ff,.75).setDepth(sp.y+3);this.tweens.add({targets:bb,y:bb.y-20,alpha:0,duration:900,onComplete:()=>bb.destroy()});} } }
     if(b.hit&&G.fishCanAttack(id,time-(this.lastCombatAt??-Infinity)<4000)&&time>(this.fishHitAt||0)){
       let best=null,bd=b.reach;for(const m of this.slimes){if(!this.allyHostile(m)||!(sea?m.cfg.sea:m.cfg.reef)||(d.temper==='calm'&&Math.hypot(m.x-S.pos.x,m.y-S.pos.y)>80))continue;const q=Math.hypot(m.x-sp.x,m.y-sp.y);if(q<bd){bd=q;best=m;}}
       if(best){this.fishHitAt=time+b.attackMs;this.hitSrc='pet';this.hurtSlime(best,b.hit);if(id==='fish_pufferfish')this.fishPuffUntil=time+650;this.float(sp.x,sp.y-20,G.petName(id)+'!','#8ad8ff');}
@@ -2780,7 +2820,7 @@ export class WorldScene extends Phaser.Scene {
   updateSprings(time) {
     if (time < (this.springAt || 0)) return; this.springAt = time + 900; const S = G.S; if (!S?.springs || G.inDungeon() || this.flying) return;
     const sp = G.springNear(S.pos.x, S.pos.y, 6 + G.springSense());
-    if (sp && !S.springs.found[sp.id]) { const s = G.noteSpringFound(sp.id); if (s) { toast(`A spring: ${s.name}. ${G.springsFound()} of ${G.springList().length} found.`, 'gold big'); this.tip('spring', 'A spring! Walk up to the flat stone and press the action button to drink. Or step into the water and swim. The Spring Log is on the Kingdom Status tab.'); } }
+    if (sp && !S.springs.found[sp.id]) { const s = G.noteSpringFound(sp.id); if (s) { toast(s.hidden ? `A hidden spring: ${s.name}! A little gold and two bottles of spring water were tucked beside it.` : `A spring: ${s.name}. ${G.springsFound()} of ${G.springList().length} found.`, 'gold big'); this.tip('spring', 'A spring! Walk up to the flat stone and press the action button to drink. Or step into the water and swim. The Spring Log is on the Kingdom Status tab.'); } }
     const tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T), body = this.swimming ? G.waterBodyAt(tx, ty) : null, hot = G.isHotWater(body);
     if (body && body.drinkTile && !S.springs.dips[body.id]) { const s = G.noteSpringDip(body.id); if (s) toast(`First dip in ${s.name}. Swimming XP.`, 'good big'); }
     if (body) {   // v0.43.2: dwell, soak and the too-warm slowdown

@@ -1,6 +1,34 @@
 {
  "versions": [
   {
+   "version": "v0.43.3",
+   "name": "Springs III",
+   "date": "2026-12-25",
+   "commit": "1457b34",
+   "summary": "Bottled spring water and the new spring canteen now keep desert heat from hurting you: carry at least one in your bag in the Barren Reach and the burn is gone. Springs III also adds mineral springs that cure poison, two hidden springs, the Springkeepers quest with Maren Brook, the Lantern Soak festival, spring tea and a private spring home upgrade. Swimming is more seamless: the drinking stone offers Drink or Swim, Get out always wins at the edge, a new Fish button sits left of the Magic button so you can fish while swimming, and dogs, cats and fish companions swim beside you in styles of their own. Fixed: opening the magic wheel no longer distorts swimmers, the Wardrobe labels wrap inside their cards, and quest rewards can give gear (Cleo's ring).",
+   "highlights": [
+    "Bottled spring water or a spring canteen in your bag: no desert heat damage (the canteen also holds 40 more water)",
+    "5 mineral springs that cure poison, 2 hidden springs (Kou finds them from further away), the Springkeepers quest with Maren Brook",
+    "Lantern Soak every tenth day, spring tea, Private Spring home upgrade",
+    "Fish button with a fish icon just left of the Magic button; works while swimming",
+    "Dogs and cats swim beside you in their own styles; fish companions swim and wiggle too",
+    "Fixed: the magic and weapon wheels no longer stretch and drift swimming followers",
+    "Fixed: Wardrobe card labels wrapped over each other; new labels say where each style comes from",
+    "Fixed: quest gear rewards (Cleo's ring) are now given",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "pets-swimming.png",
+    "stone-menu.png",
+    "desert-canteen.png",
+    "maren-brook.png",
+    "spring-log.png",
+    "wardrobe-labels.png",
+    "phone-pets-swimming.png",
+    "phone-wardrobe-labels.png"
+   ]
+  },
+  {
    "version": "v0.43.2",
    "name": "Hot Springs",
    "date": "2026-12-25",

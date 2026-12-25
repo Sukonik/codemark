@@ -316,6 +316,22 @@
      "give": {
       "wd_casual_tank": 1
      }
+    },
+    {
+     "id": "buy_spring_canteen",
+     "name": "Spring canteen",
+     "price": 220,
+     "give": {
+      "spring_canteen": 1
+     }
+    },
+    {
+     "id": "buy_spring_water",
+     "name": "Bottled spring water",
+     "price": 10,
+     "give": {
+      "spring_water": 1
+     }
     }
    ]
   },
@@ -2227,6 +2243,22 @@
      "price": 35,
      "give": {
       "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_spring_canteen",
+     "name": "Spring canteen",
+     "price": 220,
+     "give": {
+      "spring_canteen": 1
+     }
+    },
+    {
+     "id": "buy_spring_water",
+     "name": "Bottled spring water",
+     "price": 10,
+     "give": {
+      "spring_water": 1
      }
     }
    ]

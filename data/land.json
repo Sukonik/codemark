@@ -3049,6 +3049,20 @@
    },
    "income": 12,
    "blurb": "A hay loft the neighbors rent. 12 gold a morning."
+  },
+  {
+   "id": "private_spring",
+   "name": "Private Spring",
+   "level": 2,
+   "price": 600,
+   "needs": {
+    "stone": 10,
+    "plank": 4
+   },
+   "gives": {
+    "spring_water": 2
+   },
+   "blurb": "A small stone-ringed spring in the grounds, with a bench for soaking. Two bottles of clean spring water every morning."
   }
  ],
  "upgradeNote": "v0.26.5: Construction levels no longer block a build. They unlock upgrades: add-ons that make a finished building better. Farms have five of their own (Beehives, Dairy Shed, Sheep Pen, Cheese Cellar, Barn Loft). Castles also have room for the Castle Kitchen, the Great Hall and the Garrison Barracks. Away from a plot, builders do any home change for a flat 100 gold extra (offsiteFee).",

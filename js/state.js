@@ -375,6 +375,7 @@ export function completeQuest(q) {
   const r = q.reward || {};
   if (r.gold) { S.gold += r.gold; emit('gold'); }
   for (const [k, n] of Object.entries(r.give || {})) give(k, n);
+  if (r.gear) giveGear(r.gear);   // v0.43.3: a quest can hand over a piece of gear (Cleo's ring, the springkeeper's pendant)
   for (const [k, v] of Object.entries(r.flags || {})) S.flags[k] = v;
   for (const id of r.magicEntries || []) if (!S.magic.entries.includes(id)) S.magic.entries.push(id);
   logEvent('Quest complete: ' + q.title);
@@ -1428,7 +1429,8 @@ export function rollLoot(table, rnd = Math.random, extra = 0) {
 // ---------- v0.11 the Gloomwild: poison, the Filter Mask, shrines and food thieves ----------
 // ---------- v0.24 The Barren Reach (DRAFT): heat and water ----------
 export const inReach = (tx, ty) => { const r = D.world?.places?.find(p => p.id === 'barren_reach')?.rect; return !!r && tx >= r[0] && tx <= r[2] && ty >= r[1] && ty <= r[3]; };
-export const waterCap = () => (S.inv.waterskin > 0 ? 160 : 60) + (S.inv.glass_flask > 0 ? 30 : 0) + (S.flags.oasisSteward ? 20 : 0);   // v0.24.3: a glass flask holds thirty more
+export const heatWard = () => Object.keys(S.inv || {}).some(k => S.inv[k] > 0 && item(k)?.heatWard);   // v0.43.3: bottled spring water or a spring canteen in the bag keeps the desert heat from hurting you
+export const waterCap = () => (S.inv.waterskin > 0 ? 160 : 60) + (S.inv.glass_flask > 0 ? 30 : 0) + (S.flags.oasisSteward ? 20 : 0) + (S.inv.spring_canteen > 0 ? 40 : 0);   // v0.24.3: a glass flask holds thirty more
 export const isDay = () => S.time.min >= 6 * 60 && S.time.min < 20 * 60;
 // v0.24.8 the Dune Riders: timed races from their post. data/races.json holds the routes; the clock itself runs in the world scene.
 export const racesList = () => D.races?.races || [];
@@ -1458,8 +1460,8 @@ export function reachTick(secs) {           // one step of desert heat (day only
   const R = (S.reach ||= { water: 60 }), cap = waterCap(); if (R.water > cap) R.water = cap;
   if (!isDay()) return null;
   const was = R.water; R.water = Math.max(0, R.water - 0.4 * secs * (desertRide() ? 1 - (horseCfg().desertWaterCut || 0.4) : 1));
-  let hurt = 0; if (R.water <= 0 && S.hp > 1) { hurt = 1; S.hp -= 1; }
-  return { water: Math.round(R.water), cap, hurt, crossed: [50, 20, 0].find(t => was > t * cap / 100 && R.water <= t * cap / 100) ?? null };
+  const warded = heatWard(); let hurt = 0; if (R.water <= 0 && S.hp > 1 && !warded) { hurt = 1; S.hp -= 1; }
+  return { water: Math.round(R.water), cap, hurt, warded, crossed: [50, 20, 0].find(t => was > t * cap / 100 && R.water <= t * cap / 100) ?? null };
 }
 export const hasFilter = () => wornIds().some(id => gearDef(id)?.stat?.filter);
 const POISON_CAP = 9;
@@ -2346,6 +2348,7 @@ function investIncome() {
   S.gold += g; S.stats.earned += g; emit('invest', { gold: g }); emit('gold');
 }
 function dawn() {
+  if (springFestival()) logEvent('Lantern Soak today: hot springs soak deeper, and the lanterns are lit.');   // v0.43.3
   if (marketOn()) logEvent(`Market Day on ${MK().place || 'the plaza'}: ${Math.round((MK().buy || 0) * 100)}% off at the stalls and ${Math.round((MK().sell || 0) * 100)}% more when you sell`);
   followerDawn(); followerLifeCheck();   // v0.43: a pelt she found on the road, a song learned overnight
   estateDawn(); occDawn(); eventDawn(); ringDawn();
@@ -4284,16 +4287,21 @@ export const springDef = id => springList().find(s => s.id === id);
 export const springAtTile = (tx, ty) => springList().find(s => tx >= s.box[0] && tx <= s.box[2] && ty >= s.box[1] && ty <= s.box[3]) || null;
 export function springNear(px, py, range) {   // the closest spring within `range` tiles of the water's edge
   let best = null, bd = range; const x = px / 32, y = py / 32;
-  for (const s of springList()) { const dx = Math.max(s.box[0] - x, 0, x - (s.box[2] + 1)), dy = Math.max(s.box[1] - y, 0, y - (s.box[3] + 1)), d = Math.hypot(dx, dy); if (d <= bd) { bd = d; best = s; } } return best;
+  for (const s of springList()) { const dx = Math.max(s.box[0] - x, 0, x - (s.box[2] + 1)), dy = Math.max(s.box[1] - y, 0, y - (s.box[3] + 1)), d = Math.hypot(dx, dy); if (d <= bd && d <= (s.hidden ? Math.max(0, range - 3) : range)) { bd = d; best = s; } } return best;   // a hidden spring shows itself only when you are close (or Kou is with you)
 }
 export const springsFound = () => Object.keys(S.springs?.found || {}).length;
 export const springsDipped = () => Object.keys(S.springs?.dips || {}).length;
 export const springsDrank = () => Object.keys(S.springs?.drank || {}).length;
 export const springSense = () => partyPerk('springSense');   // Kou Heio knows where the good water is
-function springFlags() { const f = S.flags, a = springsFound(), b = springsDipped(), c = springsDrank(); if (a >= 3) f.springs3Found = true; if (b >= 3) f.springs3Dipped = true; if (c >= 5) f.springs5Drank = true; if (a >= springList().length && a) f.allSpringsFound = true; }
+function springFlags() {
+  const f = S.flags, a = springsFound(), b = springsDipped(), c = springsDrank(); if (a >= 3) f.springs3Found = true; if (b >= 3) f.springs3Dipped = true; if (c >= 5) f.springs5Drank = true; if (a >= springList().length && a) f.allSpringsFound = true;
+  const minerals = springList().filter(s => s.mineral && S.springs.drank[s.id]).length; if (minerals >= 3) f.minerals3Drunk = true;   // v0.43.3
+  for (const k of new Set(springList().map(s => s.kingdom))) { const here = springList().filter(s => s.kingdom === k && !s.hidden); if (here.length && here.every(s => S.springs.found[s.id])) { f.springsKingdomDone = true; (S.springs.kingdomsDone ||= {})[k] = true; } }
+}
+export const springFestival = (day = S?.time?.day) => !!D.springs?.festival?.every && day % D.springs.festival.every === 0;   // v0.43.3: the Lantern Soak
 export function noteSpringFound(id) {
   const s = springDef(id); if (!s || !S.springs) return null; if (S.springs.found[id]) return null;
-  S.springs.found[id] = S.time.day; logEvent(`Found a spring: ${s.name}`); springFlags(); emit('quest'); autosave(); return s;
+  S.springs.found[id] = S.time.day; logEvent(`Found a spring: ${s.name}`); if (s.hidden && s.foundGold) { S.gold += s.foundGold; give('spring_water', 2); emit('gold'); } springFlags(); emit('quest'); autosave(); return s;
 }
 export function noteSpringDip(id) {
   const s = springDef(id); if (!s || !S.springs) return null; noteSpringFound(id); if (S.springs.dips[id]) return null;
@@ -4302,7 +4310,7 @@ export function noteSpringDip(id) {
 export function drinkSpring(id) {
   const s = springDef(id), L = (S.springs ||= { found: {}, dips: {}, drank: {}, buff: null }); if (!s) return { ok: false, msg: 'Nothing to drink here.' };
   noteSpringFound(id); if (L.drank[id] === S.time.day) return { ok: false, msg: 'You already drank here today. The spring needs a day to settle.' };
-  L.drank[id] = S.time.day; const e = s.effect || {}; if (e.hp) S.hp = Math.min(S.maxHp || S.hp, S.hp + e.hp); if (e.mana) S.mana = Math.min(D.magic?.mana?.max ?? 100, (S.mana || 0) + e.mana);
+  L.drank[id] = S.time.day; const e = s.effect || {}; if (s.cure?.includes('poison') && curePoison()) logEvent(`The water of ${s.name} cleared the poison`); if (e.hp) S.hp = Math.min(S.maxHp || S.hp, S.hp + e.hp); if (e.mana) S.mana = Math.min(D.magic?.mana?.max ?? 100, (S.mana || 0) + e.mana);
   if (e.buff) L.buff = { kind: e.buff.kind, pct: e.buff.pct, flat: e.buff.flat, until: nowMin() + (e.buff.minutes || 30), spring: id };
   give('spring_water', 1); logEvent(`Drank from ${s.name}`); springFlags(); emit('gold'); emit('quest'); autosave();
   return { ok: true, msg: `${s.drink || 'Cool and clean.'}${e.buff ? ' ' + (e.buff.text || '') : ''}`, spring: s };
@@ -4318,7 +4326,8 @@ export const isHotWater = body => !!body && (body.hot === true || body.kind === 
 const setSpringBuff = (kind, pct, minutes, label, spring) => { const L = S.springs, cur = L.buff; if (cur && nowMin() < cur.until && (cur.pct ?? 0) > pct && cur.until - nowMin() > minutes) return; L.buff = { kind, pct, until: nowMin() + minutes, spring, label }; };
 export function noteSoak(body) {   // thirty quiet seconds in hot water: Soaked
   const L = (S.springs ||= { found: {}, dips: {}, drank: {}, buff: null }); const cfg = D.springs?.soak || {};
-  L.soaks = (L.soaks || 0) + 1; (L.soaked ||= {})[body.id] = S.time.day; setSpringBuff('regen', cfg.pct || 60, cfg.minutes || 60, 'Soaked', body.id);
+  L.soaks = (L.soaks || 0) + 1; (L.soaked ||= {})[body.id] = S.time.day; const fest = springFestival() ? (D.springs?.festival?.mult || 1.5) : 1;
+  setSpringBuff('regen', Math.round((cfg.pct || 60) * fest), Math.round((cfg.minutes || 60) * fest), springFestival() ? 'Soaked (Lantern Soak)' : 'Soaked', body.id); if (body.cure?.includes('poison')) curePoison();
   S.mana = Math.min(D.magic?.mana?.max ?? 100, (S.mana || 0) + (cfg.mana || 20)); let bonded = 0;
   if (L.soakDay !== S.time.day) { L.soakDay = S.time.day; for (const id of partyIds()) { const m = S.markbook?.met?.[id]; if (m) { m.affection = Math.min(100, (m.affection || 0) + (cfg.bond || 2)); bonded++; } } }   // once a day, everyone who soaks with you warms to you
   S.flags.firstSoak = true; logEvent(`Soaked in ${body.name}`); emit('quest'); emit('gold'); autosave(); return { bonded, cfg };

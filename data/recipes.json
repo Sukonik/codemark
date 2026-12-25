@@ -941,6 +941,20 @@
     "pearl_congee": 1
    },
    "xp": 48
+  },
+  {
+   "id": "r_spring_tea",
+   "station": "teatable",
+   "name": "Spring tea",
+   "level": 1,
+   "needs": {
+    "tea_leaves": 3,
+    "spring_water": 1
+   },
+   "makes": {
+    "spring_tea": 2
+   },
+   "xp": 14
   }
  ]
 }
