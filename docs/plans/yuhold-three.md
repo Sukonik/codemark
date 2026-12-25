@@ -18,6 +18,9 @@ Rule: names, art, outfits and lines in the game are our own. Inspirations stay i
 | Tom Jeanchamp | Hammer Row Forge, west side | Wandering swordsman | sword | +2 melee damage, +10 percent melee XP |
 
 Each has a unique V9 custom outfit, three own lines, a join line, eight join lines and the kinship and romance banks of their archetype, and a follower milestone with a gift.
-Outfits: Colette in a teal corset gown with a violet cloak and gold circlet; Ellen in a green bodice and gold short cape with glasses and a long braid; Tom in a cream tunic with an indigo skirt, short cape and pauldron.
+Looks (Nate's notes, v0.42.9):
+- **Colette**: mage look, short chestnut hair in a mini ponytail, green-framed glasses, carries a blue rune stick (blue shaft with rune marks and a blue crystal). Teal robe, violet overskirt and short cloak.
+- **Ellen**: long flowing royal blue hair, regal mage look in light blue and navy blue (robe, detached sleeves, long navy skirt and cloak, silver ruffles and gems), no glasses and no headwear.
+- **Tom**: purplish silver swept hair, blue tunic on top, dark grey bottoms and tall dark boots, sword.
 
 All three are `proposed: true` in `data/npcs.json` and listed in the registry group "The 42, Yuhold three (proposed)".

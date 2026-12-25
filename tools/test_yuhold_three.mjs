@@ -20,6 +20,9 @@ for (const id of IDS) {
 }
 for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) assert.ok(Math.hypot(spots[i][0] - spots[j][0], spots[i][1] - spots[j][1]) > 20, 'they stand in different parts of town');
 assert.equal(new Set(IDS.map(id => D.sprites.people[id].primary)).size, 3, 'three different outfits');
+const P = D.sprites.people; assert.equal(P.tom_jeanchamp.hair, '#a8a0c8', 'Tom has purplish silver hair'); assert.equal(P.tom_jeanchamp.costume.col.top, '#2a56b8'); assert.equal(P.tom_jeanchamp.costume.col.legs, '#3a3c44', 'blue top, dark grey bottoms');
+assert.ok(P.ellen_juniper.headwear === 'none' && P.ellen_juniper.hairstyle === 'long' && P.ellen_juniper.hair === '#2a4ad0', 'Ellen: royal blue flowing hair, no glasses, no headwear'); assert.equal(P.ellen_juniper.costume.top, 'robe');
+assert.ok(P.colette_vision.headwear === 'glasses' && P.colette_vision.glassColor === '#3ab070' && P.colette_vision.hair === '#8a5230' && P.colette_vision.hairstyle === 'ponytail' && P.colette_vision.propColor === '#3a7af0', 'Colette: chestnut ponytail, green glasses, blue rune stick');
 // perks work while they travel with you
 let S = fresh(); const luck0 = G.luckBonus(), xp0 = S.skills.stewardship || 0; G.meet('colette_vision'); G.joinParty('colette_vision'); assert.equal(G.partyPerk('luckPct'), 5); assert.ok(G.luckBonus() - luck0 >= 0.05 - 1e-9); assert.equal(G.partyPerk('rangedDmg'), 1);
 G.meet('ellen_juniper'); G.joinParty('ellen_juniper'); assert.equal(G.partyPerk('xp_stewardship'), 12); const before = S.skills.stewardship || 0; G.addXp('stewardship', 100); assert.ok((S.skills.stewardship || 0) - before >= 112, 'Ellen adds 12 percent stewardship XP');
