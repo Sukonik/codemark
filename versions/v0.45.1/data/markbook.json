@@ -1,0 +1,149 @@
+{
+ "note": "MarkBook knowledge (v0.29.3). DRAFT story additions, not canon. Triggers: always, flag, metRole (regex over people you have met), chests, guild, party, notes. Each entry also unlocks one illustration card.",
+ "entries": [
+  {
+   "id": "mb_welcome",
+   "title": "What a MarkBook is",
+   "text": "A MarkBook is a record that grows with the person who keeps it. It notes the people you meet, the places you find and the things you do. Nothing in it is ever lost, and it belongs to you.",
+   "trigger": {
+    "always": true
+   },
+   "silent": true,
+   "illustration": {
+    "id": "ill_welcome",
+    "title": "The Blank Page",
+    "icon": "book",
+    "c1": "#2a4a7a",
+    "c2": "#e8d8a0"
+   }
+  },
+  {
+   "id": "mb_history",
+   "title": "The first MarkBooks",
+   "text": "Long ago, travelers kept one book each and swapped pages when they met. The habit spread to scholars, nobles and the founders of great houses. Georgy's JumpDrive upgrade is only the newest trick in a very old tradition.",
+   "trigger": {
+    "flag": "markbookUpgrade"
+   },
+   "silent": false,
+   "illustration": {
+    "id": "ill_history",
+    "title": "The Old Manuscript",
+    "icon": "scroll",
+    "c1": "#7a4a2a",
+    "c2": "#f0e0b0"
+   }
+  },
+  {
+   "id": "mb_scholar",
+   "title": "How to record a discovery",
+   "text": "A scholar's rule: write it down the same day, in your own words, with one detail only you would notice. The detail is what makes a record yours.",
+   "trigger": {
+    "metRole": "scholar|scribe|librar"
+   },
+   "silent": false,
+   "illustration": {
+    "id": "ill_scholar",
+    "title": "The Scholar's Quill",
+    "icon": "quill",
+    "c1": "#3a5a4a",
+    "c2": "#f0e8c8"
+   }
+  },
+  {
+   "id": "mb_artist",
+   "title": "Portraits and likenesses",
+   "text": "A traveling artist says a likeness is a promise to remember someone properly. Your MarkBook can hold a picture of anyone you have met, drawn by you or made with any tool you like.",
+   "trigger": {
+    "metRole": "artist|painter"
+   },
+   "silent": false,
+   "illustration": {
+    "id": "ill_artist",
+    "title": "The Artist's Sketch",
+    "icon": "feather",
+    "c1": "#6a3a7a",
+    "c2": "#f4e8f0"
+   }
+  },
+  {
+   "id": "mb_archivist",
+   "title": "Houses and heraldry",
+   "text": "The Archive keeps the histories of houses. Each crest is a short story: the colours say where a house came from, the charge says what it stands for, and the marks say what it has done.",
+   "trigger": {
+    "metRole": "archiv"
+   },
+   "silent": false,
+   "illustration": {
+    "id": "ill_archivist",
+    "title": "The Archive Seal",
+    "icon": "crown",
+    "c1": "#8a2a2a",
+    "c2": "#f0d890"
+   }
+  },
+  {
+   "id": "mb_chest",
+   "title": "A collector's page",
+   "text": "Some chests hold more than coin. Tucked in with the gold is a loose page, an illustration somebody once thought worth keeping. It slips neatly into the book.",
+   "trigger": {
+    "chests": 1
+   },
+   "silent": false,
+   "illustration": {
+    "id": "ill_chest",
+    "title": "A Collector's Page",
+    "icon": "castle",
+    "c1": "#2a6a7a",
+    "c2": "#e8f0e0"
+   }
+  },
+  {
+   "id": "mb_guild",
+   "title": "What a guild remembers",
+   "text": "Every guild keeps its own lore, and members get to read it. Ask your guild leader what they would want written down about them.",
+   "trigger": {
+    "guild": true
+   },
+   "silent": false,
+   "illustration": {
+    "id": "ill_guild",
+    "title": "The Guild Ledger",
+    "icon": "anvil",
+    "c1": "#5a5a6a",
+    "c2": "#e0d8c8"
+   }
+  },
+  {
+   "id": "mb_companion",
+   "title": "Shared memories",
+   "text": "Someone who travels with you will remember things differently than you do. Your MarkBook can hold both versions, and the difference is where the good stories live.",
+   "trigger": {
+    "party": 1
+   },
+   "silent": false,
+   "illustration": {
+    "id": "ill_companion",
+    "title": "The Shared Lantern",
+    "icon": "lantern",
+    "c1": "#a8702a",
+    "c2": "#f8e8b8"
+   }
+  },
+  {
+   "id": "mb_logbook",
+   "title": "Zahir's margin note",
+   "text": "In the margin of the last Logbook page, in pencil: 'Everything counts, but not everything needs counting.' A MarkBook is about the second half of that sentence.",
+   "trigger": {
+    "notes": 10
+   },
+   "silent": false,
+   "illustration": {
+    "id": "ill_logbook",
+    "title": "Zahir's Compass",
+    "icon": "compass",
+    "c1": "#2a8a9a",
+    "c2": "#f0ece0"
+   }
+  }
+ ]
+}

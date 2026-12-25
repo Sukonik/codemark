@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.45.1",
+   "name": "Sea and Passage",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Kingdom 8 begins to close. Sailing the Jade Sea now has weather and water to respect: currents in the Gate Waters and the Third Sea, night fog over the Pale Shoals and the Whisper Deeps, reef and sandbar scrapes, and squalls in the deep. Each zone's hazards show in the sea chip, Lumen explains them the first time, your boat's hull softens the hits, and nothing ever takes you below 1 health or takes your things. A new sea lane, the Heron Passage, runs west out of the Third Sea to a black iron gate that stays closed until Kingdom 9 opens.",
+   "highlights": [
+    "Six Jade Sea zones get sailing hazards: current, fog, scrapes and squalls (data in seazones.json)",
+    "Hazards show in the sea chip; Lumen explains each one once",
+    "Boat hull and water-resist gear soften hits; never below 1 health, never any item loss",
+    "Squalls and fog slow the boat; fog softly whitens the screen",
+    "The Heron Passage: a sea lane west of the Third Sea, closed by a black iron gate until Kingdom 9 (v0.46)",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "squall.png",
+    "fog.png",
+    "passage-gate.png",
+    "phone-squall.png",
+    "phone-fog.png",
+    "phone-passage-gate.png"
+   ]
+  },
+  {
    "version": "v0.44.8",
    "name": "Save Polish",
    "date": "2026-12-25",

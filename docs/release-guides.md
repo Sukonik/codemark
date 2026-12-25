@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Sea and Passage (v0.45.1)
+
+Sea and Passage.
+
 ## Save Polish (v0.44.8)
 
 Save Polish.
