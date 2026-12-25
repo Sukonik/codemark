@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.44.7 Chop and Swim** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.44.7/) · [guide](release-guides.md#chop-and-swim-v0447)) 2026-12-25. v0.44.7: Chop and Swim.
+
 **v0.44.6 Fitting Room** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.44.6/) · [guide](release-guides.md#fitting-room-v0446)) 2026-12-25. v0.44.6: Fitting Room.
 
 **v0.44.5 Rescue Pass** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.44.5/) · [guide](release-guides.md#rescue-pass-v0445)) 2026-12-25. v0.44.5: Rescue Pass.
@@ -852,7 +854,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.44.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.44.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.44.7** Chop and Swim | 2026-12-25 | Chop and Swim: Chop button (T), Swim button, Act swim fix, key caps | [Play](https://sukonik.github.io/codemark/versions/v0.44.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.7/m/) | [source](https://github.com/Sukonik/codemark/commit/10c52d1) |
 | **v0.44.6** Fitting Room | 2026-12-25 | Fitting Room: Wardrobe mirror, filters, icon tabs and shop try-on previews | [Play](https://sukonik.github.io/codemark/versions/v0.44.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.6/m/) | [source](https://github.com/Sukonik/codemark/commit/e269e53) |
 | **v0.44.5** Rescue Pass | 2026-12-25 | Rescue Pass: captive at the hideout, untie prompt, reunion lines, distance reward, reminders | [Play](https://sukonik.github.io/codemark/versions/v0.44.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.5/m/) | [source](https://github.com/Sukonik/codemark/commit/5504cb1) |
 | **v0.44.4** Rare Game | 2026-12-25 | Rare Game: five unique animals, tracks, trophies, Hunting Journal, Master Hunter | [Play](https://sukonik.github.io/codemark/versions/v0.44.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.44.4/m/) | [source](https://github.com/Sukonik/codemark/commit/87029ce) |

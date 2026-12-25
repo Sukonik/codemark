@@ -206,6 +206,11 @@ legend{font-size:14px;color:var(--mute);margin-bottom:6px;font-weight:500}
 .huntbtn{right:auto;left:calc(26px + var(--sal));bottom:calc(196px + var(--sab));width:60px;height:60px}   /* v0.44: the Hunt button, across the screen from the action button (a deer in the white-ring style) */
 .huntbtn[hidden]{display:none!important}
 .huntbtn.idle{opacity:.55}
+.chopbtn{left:calc(26px + 70px + var(--sal))}   /* v0.44.7: the Chop button sits right beside the Hunt button */
+body.lefty .chopbtn{left:auto;right:calc(26px + 70px + var(--sar))}
+.huntbtn::before{content:attr(data-key);position:absolute;top:-5px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:6px;background:#10140fe6;border:1px solid #ffffff66;color:#fff;font:700 10.5px/15px Inter,system-ui,sans-serif;text-align:center;display:none}
+@media(hover:hover) and (pointer:fine){.huntbtn[data-key]::before{display:block}}
+.huntbtn:focus-visible{outline:3px solid var(--gold,#e8c15a);outline-offset:3px}
 .huntbtn.go{animation:castpulse .35s ease-out}
 body.lefty .huntbtn{left:auto;right:calc(26px + var(--sar))}
 .castbtn span{font-size:11px;font-weight:700;color:#fff;margin-top:-2px}
@@ -266,7 +271,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 /* v0.10.3: the Boat button only shows by the water; on phones it sits on its own row under the music pad */
 .icon-btn#btnBoat[hidden]{display:none!important}
 #btnBoat.sailing{background:#1d4e6bcc}
-@media(max-width:640px){#btnBoat{position:absolute;top:calc(100% + 54px);right:0}}
+/* v0.44.7: the Swim button sits with the Boat button; it is a Get out button while you swim */
+.icon-btn#btnSwim[hidden]{display:none!important}
+#btnSwim.swimming{background:#1d6b5ecc}
+@media(max-width:640px){#btnBoat{position:absolute;top:calc(100% + 54px);right:0}#btnSwim{position:absolute;top:calc(100% + 54px);right:46px}}
 
 /* v0.12.7: quick access icons (backpack, weapons, magic, ride), item icons, equipment screen */
 .quick-icons{position:absolute;top:calc(92px + var(--sat));left:calc(10px + var(--sal));display:flex;gap:8px}

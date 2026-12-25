@@ -13,7 +13,7 @@ import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerPerson, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
-import { openCampChest, showHuntButton, openShopTab, showRodButton, UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { openCampChest, showChopButton, showSwimButton, showHuntButton, openShopTab, showRodButton, UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import * as WM from './worldmap.js';
 import { makeCampKit, makeTileset, makeFishPets, makeProps, makeEstateProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -258,7 +258,8 @@ export class WorldScene extends Phaser.Scene {
       if (!UI.busy()) {
         const r = C.resolve(e.code);
         if (r?.id === 'weapon') this.swing();                       // hold X to keep swinging
-        else if (r?.id === 'hunt') this.hunt();                     // v0.44: hold H to keep hunting
+        else if (r?.id === 'hunt') this.hunt();
+        else if (r?.id === 'chop') this.chop();                      // v0.44.7: hold T to keep chopping                     // v0.44: hold H to keep hunting
         else if (r && !e.repeat) { if (r.id === 'magic') this.castFirst(); else hotkey(r); }
       }
       if (e.code === 'Escape') { if (UI.busy()) closeSheet(); else openMenu('skills'); }   // Esc is the only key for the main menu
@@ -268,6 +269,8 @@ export class WorldScene extends Phaser.Scene {
     UI.handlers.onRod = () => this.rodButton();
     UI.handlers.onCamp = () => this.campMenu();
     UI.handlers.onHunt = () => this.hunt();
+    UI.handlers.onChop = () => this.chop();
+    UI.handlers.onSwim = () => this.swimButton();
     UI.onCombat = () => { if (!UI.busy()) this.swing(); };   // v0.26.4.1: the combat (sword) button
     UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
     UI.onCastSlot = i => { if (!UI.busy()) this.castSlot(i); };
@@ -429,7 +432,7 @@ export class WorldScene extends Phaser.Scene {
     return best;
   }
   // v0.10.3: a Boat button shows when you stand by open water (or are sailing). Returns the water tile to launch from, or null.
-  shoreLaunch() {
+  shoreLaunch(maxD = 2.3) {
     if (this.sailing) return null;
     const cx = Math.floor(G.S.pos.x / T), cy = Math.floor(G.S.pos.y / T); let best = null, bd = 99;
     if (G.inReach(cx, cy)) return null;   // v0.24: the oasis is a pond, not a harbour
@@ -438,9 +441,28 @@ export class WorldScene extends Phaser.Scene {
       if (!this.freeWater(x * T + 16, y * T + 16)) continue;
       const d = Math.hypot(x - cx, y - cy); if (d < bd) { bd = d; best = [x, y]; }
     }
-    return bd <= 2.3 ? best : null;
+    return bd <= maxD ? best : null;
   }
-  updateBoatButton() { showBoatButton(this.sailing || !!this.shoreLaunch(), this.sailing); this.updateRodButton(); this.updateHuntButton(); }
+  updateBoatButton() { const ok = !this.flying && !G.inDungeon() && !G.underwater(); showBoatButton(this.sailing || !!this.shoreLaunch(), this.sailing); showSwimButton(ok && !this.sailing && (this.swimming || !!this.shoreLaunch()), this.swimming); this.updateRodButton(); this.updateHuntButton(); this.updateChopButton(); }
+  swimButton() {   // v0.44.7: a Swim button by the water, like Sail. While you swim it gets you out at the shore.
+    if (UI.busy()) return; if (this.swimming) { if (!this.landSpot()) return toast('No shore close enough. Swim up to the land.'); return this.endSwim(); }
+    this.startSwim();
+  }
+  // v0.44.7 chopping: the Chop button and T chop the nearest tree. Act still chops; swim no longer takes Act's place when a tree is in reach.
+  chopTarget(range = 60) {
+    const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T); let best = null, bd = range;
+    for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) { const r = this.res.get((y + this.oy) * this.cols + x); if (!r || r.down || r.cfg.skill !== 'woodcutting') continue; const d = Math.hypot(x * T + 16 - S.pos.x, y * T + 18 - S.pos.y); if (d < bd) { bd = d; best = r; } }
+    return best;
+  }
+  updateChopButton() { const on = G.S.prefs?.chopButton !== false && !this.flying && !G.inDungeon() && !G.underwater() && !this.sailing; showChopButton(on, !(on && this.chopTarget())); }
+  chop() {
+    if (UI.busy() || this.cooldown > 0 || this.flying || G.inDungeon() || G.underwater()) return;
+    const S = G.S, cb = document.getElementById('btnChop'); if (cb) { cb.classList.remove('go'); void cb.offsetWidth; cb.classList.add('go'); }
+    if (this.swimming || this.sailing) return toast('Get onto land to chop trees.', '');
+    const r = this.chopTarget(); this.cooldown = 280;
+    if (!r) return this.float(S.pos.x, S.pos.y - 44, 'No tree in reach', '#ddd');
+    this.player.setFlipX(r.s.x < S.pos.x); this.gather(r);
+  }
   // ---------- v0.44 hunting: the Hunt button (and H) shoots a brown arrow with a ranged weapon, or slashes ----------
   huntTracks() {   // fresh tracks: rare game within tracking range (once a day each)
     const S = G.S; if (!G.huntingOn() || !this.fauna?.length) return; const r = G.trackRange();
@@ -1305,7 +1327,6 @@ export class WorldScene extends Phaser.Scene {
     for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
     if (this.sailing) { if (!best && this.landSpot()) best = { kind: 'land', label: 'Land', d: 0 }; }
     else if (this.swimming) { if (this.landSpot()) best = { kind: 'getout', label: 'Get out', d: 0 }; }   // v0.43.3: at the edge the button always gets you out, even with a cow, a stone or a person next to you   // v0.42: like landing a boat
-    else if (!best && !this.flying && !G.inDungeon() && this.shoreLaunch()) best = { kind: 'swim', label: 'Swim', d: 0 };   // v0.42: step into any water
     // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
     const party = G.partyIds();   // followers trail you, so they never block a door, a sign or a tree
     if (!best) for (const n of this.npcs) if (n.s.visible && !party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
@@ -1329,6 +1350,7 @@ export class WorldScene extends Phaser.Scene {
         if (r && !r.down) consider({ kind: 'res', ref: r, label: r.cfg.label }, dist(x * T + 16, y * T + 18), 46);
       }
     }
+    if (!best && !this.sailing && !this.swimming && !this.flying && !G.inDungeon() && this.shoreLaunch(1.45)) best = { kind: 'swim', label: 'Swim', d: 0 };   // v0.44.7: Swim only when the water is next to you, and never ahead of a tree, a door or a person; the Swim button reaches further
     if (!best) for (const n of this.npcs) if (party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), TALK_MET);
     const dock = !this.sailing && G.nearDock(px, py);
     if (!best && dock && !(this.fishUntil > this.time.now)) best = { kind: 'dock', ref: dock, label: 'Pier', d: 0 };
