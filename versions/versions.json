@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.42.1",
+   "name": "Wardrobe and Swimwear",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "A Wardrobe tab in the menu (People) for you and every follower: Everyday, Casual, Swimming, Night and Formal sets. 17 swimwear styles (8 feminine, 8 masculine, 1 for anyone), 5 casual looks (jeans and tee, ripped jeans and flannel, tight sporty, leather jacket with dark navy jeans, tank top with shorts and sandals), starry pajamas and court formal wear, each recolorable. Swimwear can be worn anywhere; the +10% swimming XP applies only while you swim in it (each follower in swimwear adds 10% more, up to 40%). Outfits are sold in coastal markets and resorts.",
+   "highlights": [
+    "Wardrobe tab with a person picker, closet previews, colors and Dress everyone",
+    "17 swim styles, 5 casual looks, pajamas and court formal wear in V9 papercraft",
+    "Swimming XP bonus while in swimwear",
+    "Outfits for you and every follower, male and female cuts",
+    "Sold at coastal markets, Dragon's Reach and Sagewell"
+   ],
+   "screenshots": [
+    "wardrobe-swim.jpg",
+    "wardrobe-swim-party.jpg",
+    "swim-in-swimwear.jpg",
+    "swim-styles.jpg",
+    "casual.jpg",
+    "phone-wardrobe-swim-party.jpg"
+   ]
+  },
+  {
    "version": "v0.42",
    "name": "Swimming",
    "date": "2026-12-25",

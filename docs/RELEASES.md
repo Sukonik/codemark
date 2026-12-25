@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.42.1 Wardrobe and Swimwear** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.42.1/) · [guide](release-guides.md#wardrobe-and-swimwear-v0421)) 2026-12-25. v0.42.1: the Wardrobe tab, swimwear and casual outfits.
+
 **v0.42 Swimming** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.42/) · [guide](release-guides.md#swimming-v042)) 2026-12-25. v0.42: Swimming.
 
 **v0.40.9.7.1 Wanderers Redesigned** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.40.9.7.1/) · [guide](release-guides.md#wanderers-redesigned-v040971)) 2026-12-25. v0.40.9.7.1: Wanderers redesigned.
@@ -810,7 +812,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.42) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.42.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.42.1** Wardrobe and Swimwear | 2026-12-25 | Wardrobe tab, 17 swimwear styles, 5 casual looks and new outfits | [Play](https://sukonik.github.io/codemark/versions/v0.42.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.42** Swimming | 2026-12-25 | Swimming: the Swimming skill, 1.0x to 2.4x speed steps, and swim chat | [Play](https://sukonik.github.io/codemark/versions/v0.42/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42/m/) | [source](https://github.com/Sukonik/codemark/commit/b55a8b8) |
 | **v0.40.9.7.1** Wanderers Redesigned | 2026-12-25 | Wanderers redesigned with eight new V9 costumes | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.7.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.7.1/m/) | [source](https://github.com/Sukonik/codemark/commit/8d1f13d) |
 | **v0.40.9.7** Boss Sizes and Wanderers | 2026-12-25 | Boss size pass and eight Wanderers (Nila, Onette and more) | [Play](https://sukonik.github.io/codemark/versions/v0.40.9.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.40.9.7/m/) | [source](https://github.com/Sukonik/codemark/commit/255d8ce) |

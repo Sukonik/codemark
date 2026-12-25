@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Wardrobe and Swimwear (v0.42.1)
+
+Wardrobe and swimwear.
+
 ## Swimming (v0.42)
 
 Swimming.
