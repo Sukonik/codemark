@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.42.8 The Three of Yuhold** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.42.8/) · [guide](release-guides.md#the-three-of-yuhold-v0428)) 2026-12-25. v0.42.8: The Three of Yuhold.
+
 **v0.42.7 Deepstone Castle** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.42.7/) · [guide](release-guides.md#deepstone-castle-v0427)) 2026-12-25. v0.42.7: Deepstone Castle.
 
 **v0.42.6 Deepstone Castle Fort** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.42.6/) · [guide](release-guides.md#deepstone-castle-fort-v0426)) 2026-12-25. v0.42.6: Deepstone Castle Fort.
@@ -824,7 +826,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.42.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.42.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.42.8** The Three of Yuhold | 2026-12-25 | The Three of Yuhold: Colette Vision, Ellen Juniper and Tom Jeanchamp as Yuhold followers | [Play](https://sukonik.github.io/codemark/versions/v0.42.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.8/m/) | [source](https://github.com/Sukonik/codemark/commit/be15750) |
 | **v0.42.7** Deepstone Castle | 2026-12-25 | Deepstone Castle: 6400 gold, Lord of Deepstone title, the old lord's story | [Play](https://sukonik.github.io/codemark/versions/v0.42.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.7/m/) | [source](https://github.com/Sukonik/codemark/commit/6ad1853) |
 | **v0.42.6** Deepstone Castle Fort | 2026-12-25 | Deepstone Castle Fort: a buyable Albanian castle fort, Ilsa Brightvein, rent and eight unique jewelry gifts | [Play](https://sukonik.github.io/codemark/versions/v0.42.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.6/m/) | [source](https://github.com/Sukonik/codemark/commit/09406a5) |
 | **v0.42.5** Adapted Mobs | 2026-12-25 | Adapted Mobs: colour-filter look restored, no floating text, lighter | [Play](https://sukonik.github.io/codemark/versions/v0.42.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.5/m/) | [source](https://github.com/Sukonik/codemark/commit/be55846) |
