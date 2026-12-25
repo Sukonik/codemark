@@ -4,7 +4,7 @@
    "version": "v0.40.9.6.1",
    "name": "Purslane at Follower Size",
    "date": "2026-12-25",
-   "commit": "pending",
+   "commit": "c5df96c",
    "summary": "Purslane is now NPC follower size instead of boss size, with her own look: long pale mint hair, a cracked bone circlet, a white and black dress with green sashes and an emerald half-cape.",
    "highlights": [
     "Purslane's boss fight at follower size",
