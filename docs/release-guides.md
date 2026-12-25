@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Chop and Swim (v0.44.7)
+
+Chop and Swim.
+
 ## Fitting Room (v0.44.6)
 
 Fitting Room.
