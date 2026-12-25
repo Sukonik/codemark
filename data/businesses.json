@@ -12709,6 +12709,42 @@
    "proposed": true,
    "name": "Your campfire",
    "craftOnly": true
+  },
+  "pt_arcade": {
+   "keeper": "Orla Sterling",
+   "greeting": "Everything here is for sale, except the mood.",
+   "buys": [
+    "pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_green_tea_pt",
+     "name": "Green tea",
+     "price": 18,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "pt_teahouse": {
+   "keeper": "Suyin Plumlane",
+   "greeting": "One pot, three steeps. Sit.",
+   "buys": [
+    "tea_leaves"
+   ],
+   "sells": [
+    {
+     "id": "buy_green_tea_pt2",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "proposed": true
   }
  },
  "investments": [

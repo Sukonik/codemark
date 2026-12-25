@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Island of Platinum (v0.45.3)
+
+Island of Platinum.
+
 ## The Old Paper (v0.45.2)
 
 The Old Paper.

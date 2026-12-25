@@ -16,7 +16,7 @@
     147
    ],
    "level": 2,
-   "blurb": "A narrow lane cut west out of the Third Sea. A black iron chain closes it for now. The water inside is calm.",
+   "blurb": "A narrow lane cut west out of the Third Sea. The Maritime Guild keeps a black iron chain across it, lifted only for charter holders.",
    "hazards": [
     {
      "kind": "current",
@@ -335,6 +335,18 @@
      "text": "A cold gust slams the boat."
     }
    ]
+  },
+  {
+   "id": "sz_shared_sea",
+   "name": "The Shared Sea",
+   "rect": [
+    198,
+    108,
+    289,
+    260
+   ],
+   "level": 1,
+   "blurb": "Calm, bright water between the Jade Sea and the Island of Platinum. Lanterns on buoys mark the lanes."
   }
  ],
  "hazardNote": "v0.45.1 (DRAFT). Zone hazards while sailing: current (a slow push), fog (slower at the listed hours), squall and scrape (a hit now and then, softened by your boat; never below 1 health). Edit numbers here."

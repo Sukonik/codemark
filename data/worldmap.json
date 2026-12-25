@@ -345,6 +345,18 @@
    "icon": "book",
    "kind": "island",
    "major": true
+  },
+  {
+   "id": "platinum",
+   "icon": "anchor",
+   "kind": "island",
+   "major": true
+  },
+  {
+   "id": "platinum_harbor",
+   "icon": "anchor",
+   "kind": "port",
+   "major": false
   }
  ],
  "kingdoms": [
