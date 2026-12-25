@@ -3,7 +3,6 @@ import {FOLLOWER_PATTERNS, followerPattern, followerAuto, hostileTarget, selectF
 import {navalProfile, navalState, navalSteering, navalTick, waterLine, cancelNaval, updateNavalEffects} from './naval-intelligence.js';
 import { chooseLegend, legendKey, legendTick, updateLegends, clearLegend, clearLegendMark } from './legendary-adversaries.js';
 import { combatLocked, tacticalPursuit } from './difficulty.js';
-import { updateMobIdentity } from './mob-identity.js';
 import { packSnapshot, cooperate } from './pack-tactics.js';
 import { elementalTick, cancelElemental, clearElementalImpact, updateElementalEffects } from './elemental-mob-combat.js';
 import { drakePhaseLabel, drakePriority, weaponElements } from './boss.js';
@@ -951,8 +950,6 @@ export class WorldScene extends Phaser.Scene {
       if (stunned) sl.s.setTint(0x8fb4ff); else if (time < (sl.windUntil || 0)) sl.s.setTint(0xffe9a0); else if (time < (sl.spookUntil || 0)) sl.s.setTint(0xfff0a0); else if (sl.s.isTinted) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }
       if (!stunned && !sl.leaving && !calm && time >= (sl.spookUntil || 0) && d < (cfg.big ? 40 : sl.kind === 'troll' ? 30 : 22) && time - sl.hitAt > (cfg.hitMs || 1300)) { sl.hitAt = time; this.hitPlayer(sl, cfg); }
     }
-    const visualSchema = G.adaptConfig()?.visual_layers;
-    if (visualSchema) for (const sl of this.slimes) if (sl.ad) updateMobIdentity(this, sl, time, visualSchema, !!(S.prefs.batterySaver || S.prefs.reducedMotion));
     this.updateDrop(time);
   }
   turnedTick(sl, time, dt, d) {   // v0.20.2: a hollowed foe hunts its own kind for you, or keeps close
@@ -977,7 +974,7 @@ export class WorldScene extends Phaser.Scene {
     if (cfg.sea) dmgIn *= 1 - Math.min(0.8, G.gearStat('waterResist') / 100);   // v0.14.2: the Brine-Soaked Cloak eases water damage
     dmgIn = Math.max(1, Math.round(dmgIn));
     S.hp = Math.max(0, S.hp - dmgIn);
-    if (sl.ad?.unique === 'vampiric' && sl.hp > 0) { sl.hp = Math.min(sl.maxHp, sl.hp + dmgIn * Math.min(.1,G.adaptConfig().unique.vampiric.heal)); sl.visualDrainUntil = this.time.now + 350; this.float(sl.x, sl.y - 60, 'drains', '#c83a4a'); }   // v0.36.5
+    if (sl.ad?.unique === 'vampiric' && sl.hp > 0) { sl.hp = Math.min(sl.maxHp, sl.hp + dmgIn * Math.min(.1,G.adaptConfig().unique.vampiric.heal)); sl.visualDrainUntil = this.time.now + 350;  }   // v0.36.5
     this.cameras.main.shake(120, 0.004);
     this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
     this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
@@ -1007,10 +1004,10 @@ export class WorldScene extends Phaser.Scene {
     const A = G.adaptConfig(); sl.ad = ad;
     if (ad.mutations.includes('fortified')) { sl.hp = sl.maxHp = Math.round(sl.hp * Math.min(1.25, A.mutations.fortified.hp)); sl.dmgMul = A.mutations.fortified.damage; }
     if (ad.mutations.includes('shielded')) sl.shield = sl.maxShield = Math.round(sl.maxHp * Math.min(.2, A.mutations.shielded.shield));
-    // Identity is composited around the original sprite; no permanent labels or full-body tint.
+    const col = parseInt(G.adaptColor(ad).slice(1), 16); sl.tint = col; sl.s.setTint(col);   // v0.42.5: the first look is back, a colour filter on the mob itself. No labels, no floating text, no extra objects per mob.
   }
   adaptTick(sl, time, dt, d) {
-    const ad = sl.ad, A = G.adaptConfig(), S = G.S; if (!ad || !A) return;
+    const ad = sl.ad, A = G.adaptConfig(), S = G.S; if (!ad || !A || d > 900) return;   // v0.42.5: far-off adapted mobs cost nothing
     if (!sl.adNoted && d < 260) {
       sl.adNoted = true; G.noteAdapt(ad);                                         // v0.36.5: the Bestiary notes it. Lumen knows nothing about adaptations and guesses, for fun (data: adaptations.lumen)
       const L = A.lumen, seen = typeof S.tips.adaptSeen === 'object' && S.tips.adaptSeen ? S.tips.adaptSeen : (S.tips.adaptSeen = {})   /* v0.36.3 saves stored 1 here */, say = [];
@@ -1021,9 +1018,9 @@ export class WorldScene extends Phaser.Scene {
       }
       const line = say.filter(Boolean).join(' '); if (line) lumen(line, 9000);
     }
-    if (!sl.shieldRecharged && sl.shield < (sl.maxShield || 0) && time - (sl.hurtAt || 0) > Math.max(12000, A.mutations.shielded.regenAfterMs)) { sl.shieldRecharged = true; sl.shield = sl.maxShield; this.float(sl.x, sl.y - 60, 'shield back', '#6ab8ff'); }
+    if (!sl.shieldRecharged && sl.shield < (sl.maxShield || 0) && time - (sl.hurtAt || 0) > Math.max(12000, A.mutations.shielded.regenAfterMs)) { sl.shieldRecharged = true; sl.shield = sl.maxShield;  }
     const U = A.unique;
-    if (ad.unique === 'enraged' && !sl.enraged && sl.hp > 0 && sl.hp <= sl.maxHp * U.enraged.below) { sl.enraged = true; this.float(sl.x, sl.y - 66, 'enraged!', '#ff5a2a'); this.cameras.main.shake(100, 0.003); }
+    if (ad.unique === 'enraged' && !sl.enraged && sl.hp > 0 && sl.hp <= sl.maxHp * U.enraged.below) { sl.enraged = true;  this.cameras.main.shake(100, 0.003); }
     if (ad.unique === 'splitting' && !sl.split && sl.hp > 0 && sl.hp <= sl.maxHp * U.splitting.below) {
       sl.split = true; this.float(sl.x, sl.y - 66, 'splits!', '#d8a8e8');
       for (let k = 0; k < U.splitting.count; k++) {
@@ -1036,7 +1033,7 @@ export class WorldScene extends Phaser.Scene {
       sl.nextSummon = time + A.mutations.summoning.everyMs;
       if (this.slimes.filter(m => m.minion && m.owner === sl && m.hp > 0).length < A.mutations.summoning.max) {
         const before = this.slimes.length; this.trySpawn({ enemy: sl.kind, rect: [Math.floor(sl.x / T) - 2, Math.floor(sl.y / T) - 2, Math.floor(sl.x / T) + 2, Math.floor(sl.y / T) + 2], max: 99, summon: true, hours: null, coolUntil: 0 });
-        if (this.slimes.length > before) { this.slimes[this.slimes.length - 1].owner = sl; this.float(sl.x, sl.y - 60, 'calls kin', '#e87ac8'); }
+        if (this.slimes.length > before) { this.slimes[this.slimes.length - 1].owner = sl;  }
       }
     }
   }
@@ -1044,20 +1041,20 @@ export class WorldScene extends Phaser.Scene {
   adaptDamage(sl, dmg, src) {
     const A = G.adaptConfig(), ad = sl.ad, S = G.S, hit = src === 'melee' || src === 'ranged' || src === 'magic'; if (!A || !hit) return dmg;
     const r = G.adaptHit(ad, src, src === 'melee' || src === 'ranged' || src === 'magic' ? this.hitEl : null);
-    if (r.note) this.float(sl.x, sl.y - 62, r.note, r.note === 'weak!' ? '#ffd36a' : '#9aa4b0');
+    
     if (r.mult <= 0) return 0;
     dmg = Math.max(1, Math.round(dmg * r.mult));
-    if (ad.mutations.includes('evasive') && Math.random() < Math.min(.15, A.mutations.evasive.dodge)) { this.float(sl.x, sl.y - 54, 'dodged', '#b07ae8'); return 0; }
+    if (ad.mutations.includes('evasive') && Math.random() < Math.min(.15, A.mutations.evasive.dodge)) {  return 0; }
     if (ad.mutations.includes('reflective') && src === 'ranged' && Math.random() < Math.min(.15, A.mutations.reflective.chance)) {
       sl.visualReflectUntil = this.time.now + 350;
-      const back = Math.max(1, Math.round(dmg * A.mutations.reflective.back * G.enemyDamageMultiplier())); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'reflected', '#e8f0ff'); refreshHud(); return 0;
+      const back = Math.max(1, Math.round(dmg * A.mutations.reflective.back * G.enemyDamageMultiplier())); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); refreshHud(); return 0;
     }
     if (ad.unique === 'stalwart') { const cap = Math.max(1, Math.ceil(sl.maxHp * Math.max(.35, A.unique.stalwart.cap))); if (dmg > cap) { dmg = cap; this.float(sl.x, sl.y - 54, 'holds firm', '#c8a858'); } }
     if (ad.unique === 'thorned' && src === 'melee') { const back = Math.max(1, Math.round(dmg * A.unique.thorned.back * G.enemyDamageMultiplier())); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'thorns', '#7ab84a'); refreshHud(); }
     if (sl.shield > 0) {
       const k = src === 'magic' ? A.mutations.shielded.spellBreak : 1, amt = dmg * k;
-      if (amt <= sl.shield) { sl.shield -= amt; if(!sl.shield) sl.visualShieldBreakUntil = this.time.now + 350; sl.hurtAt = this.time.now; this.float(sl.x, sl.y - 54, 'shield', '#6ab8ff'); return 0; }
-      dmg = Math.max(1, Math.round((amt - sl.shield) / k)); sl.shield = 0; sl.visualShieldBreakUntil = this.time.now + 350; this.float(sl.x, sl.y - 54, 'shield broken', '#6ab8ff');
+      if (amt <= sl.shield) { sl.shield -= amt; if(!sl.shield) sl.visualShieldBreakUntil = this.time.now + 350; sl.hurtAt = this.time.now;  return 0; }
+      dmg = Math.max(1, Math.round((amt - sl.shield) / k)); sl.shield = 0; sl.visualShieldBreakUntil = this.time.now + 350; 
     }
     return dmg;
   }
