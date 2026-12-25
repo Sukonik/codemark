@@ -76,6 +76,7 @@ function defaults() {
     quests: {},
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     slept: {},
+    springs: { found: {}, dips: {}, drank: {}, buff: null },   // v0.43.1: the Spring Log
     pelts: [],   // v0.43: gifts of fur waiting for a follower who finds something on the road
     jeweler: { n: 0, given: [], text: '' },   // v0.42.6: Ilsa Brightvein's gifts
     stageAt: {},   // v0.42.6: the day a repeating stage (stage.every) last ran
@@ -436,7 +437,7 @@ export function followerWardrobeAvailable(id) {
   return id !== 'annastasia' && !!npc && !npc.goblin && !!followerDef(id) && !!recipe && ['npc','male','female'].includes(recipe.category);
 }
 export function followerWardrobe(id) { return followerWardrobeAvailable(id) ? wardrobeChoice(S?.followers?.wardrobe?.[id]) : null; }
-export function followerWardrobeRecipe(id) { let r = wardrobeRecipe(D.sprites?.people?.[id], followerWardrobe(id)); const o = outfitPatch(id); if (r && o) { r = { ...r, ...o }; delete r.costume; } return r; }   // v0.42.1: sets on top of the color choice
+export function followerWardrobeRecipe(id) { let r = wardrobeRecipe(D.sprites?.people?.[id], followerWardrobe(id)); const o = outfitPatch(id); if (r && o) { r = { ...r, ...o }; if (!o.costume) delete r.costume; } return r; }   // v0.42.1: sets on top of the color choice
 export function setFollowerWardrobe(id, choice, color) {
   if (!S || !followerWardrobeAvailable(id) || !S.markbook.met[id]) return false;
   const next = choice === 'original' ? null : wardrobeChoice({id:choice,color});
@@ -3111,10 +3112,11 @@ export const bardsOn = () => getAddonStatus('bards-and-music').eligible;
 export const BD = () => D.bards;
 export const bardDef = id => D.bards?.bards.find(b => b.id === id);
 export const instrumentDef = id => D.bards?.instruments.find(i => i.id === id);
-export function songBuff(kind) {              // the active song's strength for this kind, or 0
-  const b = S.bards?.buff; if (!b || nowMin() >= b.until) return 0;
-  const song = D.bards.songs.find(x => x.id === b.id); if (!song || song.buff.kind !== kind) return 0;
-  return song.buff.pct ?? song.buff.flat ?? 0;
+export function songBuff(kind) {              // the active song's (and spring's) strength for this kind, or 0
+  let t = 0; const sb = S.springs?.buff; if (sb && sb.kind === kind && nowMin() < sb.until) t += sb.pct ?? sb.flat ?? 0;   // v0.43.1
+  const b = S.bards?.buff; if (!b || nowMin() >= b.until) return t;
+  const song = D.bards.songs.find(x => x.id === b.id); if (!song || song.buff.kind !== kind) return t;
+  return t + (song.buff.pct ?? song.buff.flat ?? 0);
 }
 export const songBuffLeft = () => { const b = S.bards.buff; return b && nowMin() < b.until ? { song: D.bards.songs.find(x => x.id === b.id), minutes: b.until - nowMin() } : null; };
 export function playSong(id) {
@@ -4276,12 +4278,43 @@ export function noteSwim(tiles, open = false) {
   const after = swimSpeed(); return after > before ? after : 0;
 }
 
+// ---------- v0.43.1 Natural Springs (data/springs.json): quiet pools in the wild. Find them, drink, dip, and the Spring Log remembers ----------
+export const springList = () => D.springs?.springs || [];
+export const springDef = id => springList().find(s => s.id === id);
+export const springAtTile = (tx, ty) => springList().find(s => tx >= s.box[0] && tx <= s.box[2] && ty >= s.box[1] && ty <= s.box[3]) || null;
+export function springNear(px, py, range) {   // the closest spring within `range` tiles of the water's edge
+  let best = null, bd = range; const x = px / 32, y = py / 32;
+  for (const s of springList()) { const dx = Math.max(s.box[0] - x, 0, x - (s.box[2] + 1)), dy = Math.max(s.box[1] - y, 0, y - (s.box[3] + 1)), d = Math.hypot(dx, dy); if (d <= bd) { bd = d; best = s; } } return best;
+}
+export const springsFound = () => Object.keys(S.springs?.found || {}).length;
+export const springsDipped = () => Object.keys(S.springs?.dips || {}).length;
+export const springsDrank = () => Object.keys(S.springs?.drank || {}).length;
+export const springSense = () => partyPerk('springSense');   // Kou Heio knows where the good water is
+function springFlags() { const f = S.flags, a = springsFound(), b = springsDipped(), c = springsDrank(); if (a >= 3) f.springs3Found = true; if (b >= 3) f.springs3Dipped = true; if (c >= 5) f.springs5Drank = true; if (a >= springList().length && a) f.allSpringsFound = true; }
+export function noteSpringFound(id) {
+  const s = springDef(id); if (!s || !S.springs) return null; if (S.springs.found[id]) return null;
+  S.springs.found[id] = S.time.day; logEvent(`Found a spring: ${s.name}`); springFlags(); emit('quest'); autosave(); return s;
+}
+export function noteSpringDip(id) {
+  const s = springDef(id); if (!s || !S.springs) return null; noteSpringFound(id); if (S.springs.dips[id]) return null;
+  S.springs.dips[id] = S.time.day; addXp('swimming', D.springs?.dipXp || 8); logEvent(`Swam in ${s.name}`); springFlags(); emit('quest'); autosave(); return s;
+}
+export function drinkSpring(id) {
+  const s = springDef(id), L = (S.springs ||= { found: {}, dips: {}, drank: {}, buff: null }); if (!s) return { ok: false, msg: 'Nothing to drink here.' };
+  noteSpringFound(id); if (L.drank[id] === S.time.day) return { ok: false, msg: 'You already drank here today. The spring needs a day to settle.' };
+  L.drank[id] = S.time.day; const e = s.effect || {}; if (e.hp) S.hp = Math.min(S.maxHp || S.hp, S.hp + e.hp); if (e.mana) S.mana = Math.min(D.magic?.mana?.max ?? 100, (S.mana || 0) + e.mana);
+  if (e.buff) L.buff = { kind: e.buff.kind, pct: e.buff.pct, flat: e.buff.flat, until: nowMin() + (e.buff.minutes || 30), spring: id };
+  give('spring_water', 1); logEvent(`Drank from ${s.name}`); springFlags(); emit('gold'); emit('quest'); autosave();
+  return { ok: true, msg: `${s.drink || 'Cool and clean.'}${e.buff ? ' ' + (e.buff.text || '') : ''}`, spring: s };
+}
+export const springBuffLeft = () => { const b = S.springs?.buff; return b && nowMin() < b.until ? { ...b, minutes: b.until - nowMin(), name: springDef(b.spring)?.name } : null; };
+
 // ---------- v0.42.1 Wardrobe: outfit sets for you and your followers (data/wardrobe.json). Swimwear can be worn anywhere; its XP bonus counts only while the wearer swims ----------
 export const WD = () => D.wardrobe || { sets: [], styles: [], colors: [], bonus: {} };
 export const wardrobeStyles = set => WD().styles.filter(s => s.set === set);
 export const styleOwned = st => !!st && (!!st.free || (!!st.item && (S.inv[st.item] || 0) > 0));
 export function wardrobeBody(id) { const g = id === 'you' ? S.look?.gender : D.sprites?.people?.[id]?.gender; return g === 'female' ? 'female' : g === 'male' ? 'male' : 'any'; }
-export const styleFits = (st, id) => st.gender === 'any' || wardrobeBody(id) === 'any' || st.gender === wardrobeBody(id);
+export const styleFits = (st, id) => (!st.exclusiveTo || [].concat(st.exclusiveTo).includes(id)) && (st.gender === 'any' || wardrobeBody(id) === 'any' || st.gender === wardrobeBody(id));   // v0.43.1: some swimwear belongs to one follower
 export const wardrobePeople = () => ['you', ...D.followers.followers.map(f => f.id).filter(id => followerWardrobeAvailable(id) && (partyIds().includes(id) || S.markbook?.met?.[id]))];
 export const wornSet = id => S.wardrobe?.worn?.[id] || 'everyday';
 export function outfitChoice(id) {
@@ -4293,7 +4326,7 @@ const lum = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16)
 export function outfitFor(id, style, color) {   // the recipe fields an outfit sets; the same function drives the previews
   const col = color || style.color || (id === 'you' ? (S.crest?.c1 || WD().colors[0]) : WD().colors[0]);
   const accent = style.set === 'formal' ? '#e8c040' : style.set === 'night' ? '#f0e8a0' : lum(col) > 0.6 ? '#243a68' : '#f4f0e8';
-  return { outfit: style.outfit, primary: col, accent, asymmetry: 'none' };
+  return { outfit: style.outfit, primary: col, accent: style.accent || accent, asymmetry: 'none', ...(style.costume ? { costume: style.costume } : {}) };   // v0.43.1: a style can carry its own custom costume (Wilma's blue outfit)
 }
 export function outfitPatch(id) { const c = outfitChoice(id); return c ? outfitFor(id, c.style, c.color) : null; }
 const refreshWardrobe = id => { emit(id === 'you' ? 'look' : 'follower-wardrobe', { id }); emit('wardrobe', { id }); autosave(); };

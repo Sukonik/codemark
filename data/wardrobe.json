@@ -418,6 +418,100 @@
    "item": "wd_formal",
    "price": 150,
    "blurb": "A court gown, or a court suit on masculine bodies."
+  },
+  {
+   "id": "swim_sara_red",
+   "set": "swim",
+   "name": "Sara's red one-piece",
+   "outfit": "swim_onepiece",
+   "gender": "female",
+   "item": "wd_swim_sara_red",
+   "price": 0,
+   "color": "#c8322a",
+   "accent": "#f4f0e8",
+   "free": true,
+   "exclusiveTo": "sara_pulso",
+   "blurb": "A tight red one-piece with a cut-out back."
+  },
+  {
+   "id": "swim_kou_blue",
+   "set": "swim",
+   "name": "Kou's blue swim trunks",
+   "outfit": "swim_trunks",
+   "gender": "male",
+   "item": "wd_swim_kou_blue",
+   "price": 0,
+   "color": "#2a6ad0",
+   "accent": "#f4f0e8",
+   "exclusiveTo": [
+    "kou_heio",
+    "you"
+   ],
+   "blurb": "Blue trunks. Kou gives you a matching pair when he joins."
+  },
+  {
+   "id": "swim_cleo_gold",
+   "set": "swim",
+   "name": "Cleo's gold two-piece",
+   "outfit": "swim_twopiece",
+   "gender": "female",
+   "item": "wd_swim_cleo_gold",
+   "price": 0,
+   "color": "#e0b030",
+   "accent": "#f4f0e8",
+   "free": true,
+   "exclusiveTo": "cleo_petra",
+   "blurb": "A gold two-piece bikini for beach days."
+  },
+  {
+   "id": "swim_wilma_navy",
+   "set": "swim",
+   "name": "Wilma's navy two-piece",
+   "outfit": "swim_halter",
+   "gender": "female",
+   "item": "wd_swim_wilma_navy",
+   "price": 0,
+   "color": "#1a2a5a",
+   "accent": "#f4f0e8",
+   "free": true,
+   "exclusiveTo": "wilma_portia",
+   "blurb": "A modern navy two-piece."
+  },
+  {
+   "id": "casual_wilma_blue",
+   "set": "casual",
+   "name": "Wilma's blue outfit",
+   "outfit": "custom",
+   "gender": "any",
+   "item": "wd_casual_wilma_blue",
+   "price": 0,
+   "color": "#2a5ab8",
+   "free": true,
+   "exclusiveTo": "wilma_portia",
+   "blurb": "Her alternate outfit: blue and white with a bare waist.",
+   "costume": {
+    "top": "bodice",
+    "shoulders": "bare",
+    "sleeves": "detached",
+    "skirt": "mini",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ribbon",
+     "pendant",
+     "gems"
+    ],
+    "col": {
+     "top": "#2a5ab8",
+     "skirt": "#f8f4ea",
+     "legs": "#2a5ab8",
+     "boots": "#f8f4ea",
+     "cloak": "#2a5ab8",
+     "sleeves": "#f8f4ea",
+     "trim": "#f0d060"
+    }
+   }
   }
  ],
  "shops": {

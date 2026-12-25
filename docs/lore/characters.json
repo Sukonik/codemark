@@ -12181,6 +12181,60 @@
     "setting": "The 42",
     "proposed": true
    }
+  ],
+  "The 42, springs four (proposed)": [
+   {
+    "name": "Sara Pulso",
+    "where": "Heron Spring",
+    "who": "Human. Katana duelist, age 26.",
+    "unique": "Katana duelist. Perk: Quick draw: +2 sword damage and 2 percent better luck while she is with you. Her silver katana strikes twice now and then.",
+    "design": {
+     "appearance": "Ponytail hair, custom.",
+     "signature": "estoc",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   },
+   {
+    "name": "Kou Heio",
+    "where": "Marches Mirror",
+    "who": "Human. Spring swimmer, age 25.",
+    "unique": "Spring swimmer. Perk: He senses springs from far away (8 more tiles), earns 12 percent more swimming XP and hits 2 harder with fists or glove weapons while with you. He gifts you matching blue trunks when he joins.",
+    "design": {
+     "appearance": "Waves hair, custom.",
+     "signature": "none",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   },
+   {
+    "name": "Cleo Petra",
+    "where": "Driftwood Spring",
+    "who": "Dogfolk. Gold-flourish mage, age 24.",
+    "unique": "Gold-flourish mage. Perk: She hits 2 harder with ranged attacks and you earn 8 percent more swimming XP while she is with you. She has her own quests.",
+    "design": {
+     "appearance": "Waves hair, custom.",
+     "signature": "none",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   },
+   {
+    "name": "Wilma Portia",
+    "where": "Starfall Basin",
+    "who": "Human. Shooting-star mage, age 25.",
+    "unique": "Shooting-star mage. Perk: Shooting stars: +3 damage after dark and +1 ranged damage while she is with you. She throws an odd explosive when foes crowd you.",
+    "design": {
+     "appearance": "Ponytail hair, custom.",
+     "signature": "none",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   }
   ]
  },
  "combat_guilds": [

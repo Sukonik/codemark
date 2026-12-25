@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Natural Springs (v0.43.1)
+
+Natural Springs.
+
 ## Roadmap to v0.47 (v0.43.0.1)
 
 Roadmap to v0.47.

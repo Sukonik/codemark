@@ -4726,6 +4726,165 @@
      ]
     }
    ]
+  },
+  {
+   "id": "cleo_beach_days",
+   "title": "Cleo's Beach Days",
+   "giver": "cleo_petra",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "saltby"
+    }
+   ],
+   "hint": "Cleo Petra, at the Driftwood Spring near Saltby, wants a proper tour of the springs.",
+   "done": [
+    [
+     "Cleo Petra",
+     "Five springs, five tastes. That is the recipe, as far as I can tell. Take this ring. I made it from the leftover flourish."
+    ]
+   ],
+   "reward": {
+    "gold": 800,
+    "gear": "cleo_flourish_ring",
+    "flags": {
+     "cleoBeachDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Cleo Petra out at the Driftwood Spring.",
+     "dialog": [
+      [
+       "Cleo Petra",
+       "I am keeping a list of every spring worth a beach day. Every kingdom has a few, tucked away. I have only seen four."
+      ],
+      [
+       "Cleo Petra",
+       "Find three springs for me. You do not even have to drink. Just find them. Your Spring Log will keep count."
+      ]
+     ]
+    },
+    {
+     "text": "Find three springs.",
+     "wait": {
+      "flag": "springs3Found"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        44,
+        24
+       ],
+       "name": "Millrace Seep"
+      },
+      {
+       "xy": [
+        88,
+        190
+       ],
+       "name": "Marches Mirror"
+      },
+      {
+       "xy": [
+        55,
+        -6
+       ],
+       "name": "Heron Spring"
+      }
+     ],
+     "again": [
+      [
+       "Cleo Petra",
+       "Walk near one and it will turn up. The Spring Log on the Kingdom Status tab keeps count. Springs love the quiet places, so try the edges of towns."
+      ]
+     ]
+    },
+    {
+     "text": "Swim in three springs.",
+     "wait": {
+      "flag": "springs3Dipped"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        92,
+        9
+       ],
+       "name": "Driftwood Spring"
+      },
+      {
+       "xy": [
+        44,
+        24
+       ],
+       "name": "Millrace Seep"
+      }
+     ],
+     "again": [
+      [
+       "Cleo Petra",
+       "Finding is half of it. Step into the water and swim. A spring is not met until you have been in it."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Cleo how it went.",
+     "dialog": [
+      [
+       "Cleo Petra",
+       "Three springs found and three swum. You are a natural."
+      ],
+      [
+       "Cleo Petra",
+       "Now the real errand. My gold flourish does not come from nowhere. Years ago I drank from a spring and the gold came after. I want to know which one, or if it is all of them."
+      ],
+      [
+       "Cleo Petra",
+       "Drink from five different springs. Each spring only lets you sip once a day, so take your time."
+      ]
+     ]
+    },
+    {
+     "text": "Drink from five springs.",
+     "wait": {
+      "flag": "springs5Drank"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        44,
+        24
+       ],
+       "name": "Millrace Seep"
+      },
+      {
+       "xy": [
+        92,
+        9
+       ],
+       "name": "Driftwood Spring"
+      }
+     ],
+     "again": [
+      [
+       "Cleo Petra",
+       "Walk up to the flat stone at a spring and press the action button. Five different ones, mind."
+      ]
+     ]
+    },
+    {
+     "text": "Show Cleo what you learned.",
+     "dialog": [
+      [
+       "Cleo Petra",
+       "You drank from five. And the gold is coming back in my fingers just hearing about it."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

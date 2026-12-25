@@ -59,7 +59,7 @@ export class WorldScene extends Phaser.Scene {
     D.npcs.npcs.forEach(n => n.goblin ? makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }) : makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
     makeDragonArt(this);   // v0.40.9.5: Borook's picture replaces the person picture the loop above made for him
     G.weaponsOfTier('ok', false, true).forEach(w => makeWeapon(this, w));
-    makeCamp(this, W.tents || []);
+    makeCamp(this, W.tents || []); this.makeSprings();
     W.buildings.forEach(b => b.kind === 'base' ? makeBase(this, b, G.baseKind(b.base)) : makeBuilding(this, b));
 
     // terrain
@@ -950,7 +950,7 @@ export class WorldScene extends Phaser.Scene {
       if (stunned) sl.s.setTint(0x8fb4ff); else if (time < (sl.windUntil || 0)) sl.s.setTint(0xffe9a0); else if (time < (sl.spookUntil || 0)) sl.s.setTint(0xfff0a0); else if (sl.s.isTinted) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }
       if (!stunned && !sl.leaving && !calm && time >= (sl.spookUntil || 0) && d < (cfg.big ? 40 : sl.kind === 'troll' ? 30 : 22) && time - sl.hitAt > (cfg.hitMs || 1300)) { sl.hitAt = time; this.hitPlayer(sl, cfg); }
     }
-    this.updateDrop(time);
+    this.updateDrop(time); this.updateSprings(time);
   }
   turnedTick(sl, time, dt, d) {   // v0.20.2: a hollowed foe hunts its own kind for you, or keeps close
     const cfg = sl.cfg; let tgt = null, bd = 260;
@@ -1199,6 +1199,7 @@ export class WorldScene extends Phaser.Scene {
       if (sl.cfg.talk && !sl.provoked) consider({ kind: 'mermaid', ref: sl, label: 'Talk' }, dist(sl.x, sl.y), 70);
       else consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
     }
+    for (const sp of G.springList()) if (sp.drinkTile) consider({ kind: 'spring', ref: sp, label: 'Drink' }, dist(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16), 40);   // v0.43.1
     for (const a of this.fauna) if (!a.hidden) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
     if (G.underwater() && !this.sailing) for (const sp of this.deepSpots || []) consider({ kind: 'deepspot', ref: sp, label: 'Search' }, dist(sp.x * T + 16, sp.y * T + 20), 44);   // v0.34.2
     for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
@@ -1267,6 +1268,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'swim') return this.startSwim();
     if (t.kind === 'getout') return this.endSwim();
     if (t.kind === 'dragon') return this.toggleDragon();
+    if (t.kind === 'spring') { const r = G.drinkSpring(t.ref.id); this.splash(t.ref.drinkTile[0] * T + 16, t.ref.drinkTile[1] * T + 16); toast(r.msg, r.ok ? 'good big' : ''); refreshHud(); return; }   // v0.43.1
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
@@ -2615,6 +2617,7 @@ export class WorldScene extends Phaser.Scene {
         if (def.power) this.followerPower(n, def, time);
         this.followerBanter(n, def, time);
         if (def.charge) this.followerCharge(n, def, time, ctx);
+        if (def.bomb) this.followerBomb(n, def, time, ctx);   // v0.43.1: Wilma Portia's odd explosives
         if (idx === 0) this.pairBanter(time);
       } else {
         n.fstate0 = '';
@@ -2758,6 +2761,26 @@ export class WorldScene extends Phaser.Scene {
     foes.sort((a, b) => Math.hypot(a.x - n.fx, a.y - n.fy) - Math.hypot(b.x - n.fx, b.y - n.fy));
     n.charge = { target: foes[0], until: time + (c.ms || 3200), hitAt: time }; n.chargeCd = time + (c.cooldownMs || 45000) * (rom ? c.listenMult || 1 : 1); n.chargeRom = rom;
     subtitle(n.name.split(' ')[0], (rom && c.askRomance ? c.askRomance : gob >= (c.goblins || 2) && c.askGoblins ? c.askGoblins : c.ask)[Math.floor(Math.random() * 3) % (gob >= (c.goblins || 2) && c.askGoblins ? c.askGoblins : c.ask).length], { kind: G.subKind(n.id) });
+  }
+  // ---------- v0.43.1 Natural Springs: a flat drinking stone at each spring, found when you pass, dipped when you swim ----------
+  makeSprings() {
+    this.springStones = []; for (const sp of G.springList()) { if (!sp.drinkTile) continue; const x = sp.drinkTile[0] * T + 16, y = sp.drinkTile[1] * T + 18;
+      this.springStones.push(this.add.ellipse(x, y + 3, 24, 11, 0x6d7480).setDepth(y - 3), this.add.ellipse(x, y, 20, 9, 0xaab4c0).setDepth(y - 2), this.add.ellipse(x - 3, y - 1, 9, 3, 0xdfeaf4, 0.8).setDepth(y - 1)); }
+  }
+  updateSprings(time) {
+    if (time < (this.springAt || 0)) return; this.springAt = time + 900; const S = G.S; if (!S?.springs || G.inDungeon() || this.flying) return;
+    const sp = G.springNear(S.pos.x, S.pos.y, 6 + G.springSense());
+    if (sp && !S.springs.found[sp.id]) { const s = G.noteSpringFound(sp.id); if (s) { toast(`A spring: ${s.name}. ${G.springsFound()} of ${G.springList().length} found.`, 'gold big'); this.tip('spring', 'A spring! Walk up to the flat stone and press the action button to drink. Or step into the water and swim. The Spring Log is on the Kingdom Status tab.'); } }
+    if (this.swimming) { const d = G.springAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (d && !S.springs.dips[d.id]) { const s = G.noteSpringDip(d.id); if (s) toast(`First dip in ${s.name}. Swimming XP.`, 'good big'); } }
+  }
+  followerBomb(n, def, time, ctx) {   // Wilma Portia throws something odd when two or more foes crowd you
+    const b = def.bomb, S = G.S; if (!b || !followerAuto(S.followers.settings)) return; if (n.downUntil || !G.compShown(n.id) || time < (n.bombAt || 0) || time < (this.bombLook || 0)) return; this.bombLook = time + 900;
+    const foes = this.slimes.filter(sl => sl.hp > 0 && !sl.cfg?.dboss && Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 260 && this.allyHostile(sl, ctx)); if (foes.length < (b.minFoes || 2)) return;
+    foes.sort((a, c) => Math.hypot(a.x - n.fx, a.y - n.fy) - Math.hypot(c.x - n.fx, c.y - n.fy)); const t = foes[0]; n.bombAt = time + (b.everyMs || 16000);
+    subtitle(n.name.split(' ')[0], b.lines[Math.floor(Math.random() * b.lines.length)], { kind: G.subKind(n.id) });
+    const o = this.add.circle(n.fx, n.fy - 14, 5, b.color || 0xffd36a).setDepth(7000); this.tweens.add({ targets: o, x: t.x, y: t.y - 6, duration: 380, ease: 'Sine.easeOut', onComplete: () => {
+      o.destroy(); const r = b.radius || 70, ring = this.add.circle(t.x, t.y, 8, b.color || 0xffd36a, 0.55).setDepth(7000).setStrokeStyle(2, 0xffffff); this.tweens.add({ targets: ring, scale: r / 8, alpha: 0, duration: 420, onComplete: () => ring.destroy() }); this.cameras.main.shake(90, 0.003);
+      this.hitSrc = 'ranged'; for (const sl of this.slimes) if (sl.hp > 0 && !sl.cfg?.dboss && Math.hypot(sl.x - t.x, sl.y - t.y) <= r && this.allyHostile(sl, ctx)) this.hurtSlime(sl, Math.max(2, Math.round(b.dmg + G.followerDamage(n.id).dmg * 0.5)), (sl.x - t.x) * 0.15, (sl.y - t.y) * 0.15, 'ranged', []); this.hitSrc = 'other'; } });
   }
   pairBanter(time) {   // two followers who know each other talk once in a while (data: followers.json pairs)
     const [lo, hi] = G.D.followers.banterEveryMs || [60000, 110000];

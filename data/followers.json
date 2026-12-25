@@ -11134,6 +11134,325 @@
      }
     ]
    }
+  },
+  {
+   "id": "sara_pulso",
+   "perk": {
+    "swordDmg": 2,
+    "luckPct": 2
+   },
+   "perkText": "Quick draw: +2 sword damage and 2 percent better luck while she is with you. Her silver katana strikes twice now and then.",
+   "role": "combat",
+   "roleLabel": "Katana duelist",
+   "weapon": "silver_katana",
+   "hit": 8,
+   "everyMs": 900,
+   "join": "Sara Pulso. I practice at the Heron Spring every dawn, because the water keeps the blade honest.",
+   "advice": [],
+   "buffName": "Sara's Way",
+   "buffText": "Quick draw: +2 sword damage and 2 percent better luck while she is with you. Her silver katana strikes twice now and then.",
+   "talk": {
+    "join": [
+     "Sara Pulso. I practice at the Heron Spring every dawn, because the water keeps the blade honest.",
+     "I fight best beside people who know their jobs. Find me an archer, a mage, a blade. We will make a good team.",
+     "Steady now. Count the enemies, count the exits, then count your friends. The last number should be bigger.",
+     "I will take the front. Do not argue. I like the front.",
+     "If I shout 'down', go down. I have never been wrong about down.",
+     "I trained for years to stand in the way of things. I would like to do it for you.",
+     "Do not let me chase a fight for its own sake. Pull my sleeve.",
+     "Right. Lead on. If anything bites, I am your answer."
+    ],
+    "kinship": [
+     "You watch the flanks without being told. That is what a team is.",
+     "I do not trust easily. You made it easy.",
+     "My old unit is gone. Standing next to you feels like the first day of a new one.",
+     "I will always step in front of you. Please do not let that make you reckless."
+    ],
+    "romance": [
+     "I have fought a lot of enemies. None of them made my heart race like you walking into a room.",
+     "I am not good with words. I am good with showing up. I will always show up.",
+     "Stand next to me. Not behind. I want to see your face when we win.",
+     "I would carry you out of a fire and then tell you off for walking into it. Both are love.",
+     "I have never lost a fight I really cared about. I am not losing this one either.",
+     "Tell me when you are ready to rest. I will keep the watch and think of you the whole time."
+    ],
+    "later": {
+     "any": [
+      "We have not been attacked in two days. I find it suspicious. I am reading the hedges.",
+      "My shield is polished. The road is not. That is a metaphor, I think."
+     ],
+     "kinship": [
+      "I picked the camp spot because you like the east wind. It is nothing."
+     ],
+     "romance": [
+      "I held the first watch so you could sleep. You smiled in your sleep. I noticed."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Swim together",
+      "when": {
+       "swim": 1
+      },
+      "say": [
+       "Water and steel. My two favorite things, in one afternoon.",
+       "A blade I trained with. It has a very good temper, unlike its owner."
+      ],
+      "gift": {
+       "classes": [
+        "katana",
+        "sword"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "kou_heio",
+   "perk": {
+    "unarmedDmg": 2,
+    "swimXpPct": 12,
+    "springSense": 8
+   },
+   "perkText": "He senses springs from far away (8 more tiles), earns 12 percent more swimming XP and hits 2 harder with fists or glove weapons while with you. He gifts you matching blue trunks when he joins.",
+   "role": "combat",
+   "roleLabel": "Swimmer-fighter",
+   "weapon": "mystic_gauntlet",
+   "hit": 6,
+   "everyMs": 800,
+   "join": "Kou Heio! I swim. That is the whole plan. I am looking for the very best springs, and this one is a strong contender.",
+   "advice": [],
+   "buffName": "Kou's Way",
+   "buffText": "He senses springs from far away (8 more tiles), earns 12 percent more swimming XP and hits 2 harder with fists or glove weapons while with you. He gifts you matching blue trunks when he joins.",
+   "talk": {
+    "join": [
+     "Kou Heio! I swim. That is the whole plan. I am looking for the very best springs, and this one is a strong contender.",
+     "I fight best beside people who know their jobs. Find me an archer, a mage, a blade. We will make a good team.",
+     "Steady now. Count the enemies, count the exits, then count your friends. The last number should be bigger.",
+     "I will take the front. Do not argue. I like the front.",
+     "If I shout 'down', go down. I have never been wrong about down.",
+     "I trained for years to stand in the way of things. I would like to do it for you.",
+     "Do not let me chase a fight for its own sake. Pull my sleeve.",
+     "Right. Lead on. If anything bites, I am your answer."
+    ],
+    "kinship": [
+     "You watch the flanks without being told. That is what a team is.",
+     "I do not trust easily. You made it easy.",
+     "My old unit is gone. Standing next to you feels like the first day of a new one.",
+     "I will always step in front of you. Please do not let that make you reckless."
+    ],
+    "romance": [
+     "I have fought a lot of enemies. None of them made my heart race like you walking into a room.",
+     "I am not good with words. I am good with showing up. I will always show up.",
+     "Stand next to me. Not behind. I want to see your face when we win.",
+     "I would carry you out of a fire and then tell you off for walking into it. Both are love.",
+     "I have never lost a fight I really cared about. I am not losing this one either.",
+     "Tell me when you are ready to rest. I will keep the watch and think of you the whole time."
+    ],
+    "later": {
+     "any": [
+      "We have not been attacked in two days. I find it suspicious. I am reading the hedges.",
+      "My shield is polished. The road is not. That is a metaphor, I think."
+     ],
+     "kinship": [
+      "I picked the camp spot because you like the east wind. It is nothing."
+     ],
+     "romance": [
+      "I held the first watch so you could sleep. You smiled in your sleep. I noticed."
+     ]
+    }
+   },
+   "giveItem": "wd_swim_kou_blue",
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Swim in 3 springs together",
+      "when": {
+       "days": 3
+      },
+      "say": [
+       "Three days, and I have a list of the springs I want to find next. Do not look at it. It is long.",
+       "A pair of wraps I wore for my first big swim. Now they are yours."
+      ],
+      "gift": {
+       "classes": [
+        "sword",
+        "hammer"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "cleo_petra",
+   "perk": {
+    "rangedDmg": 2,
+    "swimXpPct": 8
+   },
+   "perkText": "She hits 2 harder with ranged attacks and you earn 8 percent more swimming XP while she is with you. She has her own quests.",
+   "role": "combat",
+   "roleLabel": "Gold-flourish mage",
+   "weapon": "gold_flourish",
+   "hit": 7,
+   "everyMs": 900,
+   "join": "Cleo Petra. Mage, beach-lover, and a very good listener when there is a sunset involved.",
+   "advice": [],
+   "buffName": "Cleo's Way",
+   "buffText": "She hits 2 harder with ranged attacks and you earn 8 percent more swimming XP while she is with you. She has her own quests.",
+   "talk": {
+    "join": [
+     "Cleo Petra. Mage, beach-lover, and a very good listener when there is a sunset involved.",
+     "I know a hundred tales and three songs. The songs are better.",
+     "If you sleep, I will tell you a story. If you do not sleep, I will tell you a longer one.",
+     "Every road remembers someone. Let us give this one something good to remember.",
+     "Stories are lanterns. You carry them to the dark places and they hold the shape of the room.",
+     "If I stop talking, check that I am alive. If I start talking again, check that I am still me.",
+     "The Adventures of Gabriel were told to me by a very old woman and a very young dog. Both had good timing.",
+     "Ready when you are. The best part of any trip is the second night."
+    ],
+    "kinship": [
+     "You listen when I talk. It is the only thing I ever wanted from a friend.",
+     "I made up a verse about you. It rhymes badly. I think that means it is true.",
+     "Whatever else happens, the story will say you were kind. I will make sure.",
+     "A bard without an audience is just a person muttering. Thank you for being my audience."
+    ],
+    "romance": [
+     "I have three words for how I feel and none of them rhyme. That is a first.",
+     "I wrote you a song and then threw it in a fire because it was too honest. I remember every word.",
+     "Stay with me tonight. I will tell you a story and then I will stop talking. That is how you know it is serious.",
+     "If this were a ballad, this is the verse where the listeners lean forward.",
+     "You make silence feel like a gift instead of a gap. That is my entire trade and you are better at it.",
+     "I could tell you a thousand stories. I would like to live one."
+    ],
+    "later": {
+     "any": [
+      "The last chapter I told you is still true. I checked.",
+      "A traveler once told me that the sea has no bedtime. I am skeptical but I will keep watch."
+     ],
+     "kinship": [
+      "I saved a good ending for tomorrow. It is yours."
+     ],
+     "romance": [
+      "I wrote a lullaby. It is only for you."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Spend 3 days together",
+      "when": {
+       "days": 3
+      },
+      "say": [
+       "Three days of sun and good company. I would give it five stars, if I rated my own life.",
+       "A gold-flourish charm. It will not cast for you, but it looks wonderful."
+      ],
+      "gift": {
+       "classes": [
+        "staff",
+        "wand"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wilma_portia",
+   "perk": {
+    "nightDmg": 3,
+    "rangedDmg": 1
+   },
+   "perkText": "Shooting stars: +3 damage after dark and +1 ranged damage while she is with you. She throws an odd explosive when foes crowd you.",
+   "role": "combat",
+   "roleLabel": "Star mage",
+   "weapon": "star_cascade",
+   "hit": 7,
+   "everyMs": 950,
+   "join": "Wilma Portia! I do shooting star magic. It is not half bad. Some of it even goes where I aim it.",
+   "advice": [],
+   "buffName": "Wilma's Way",
+   "buffText": "Shooting stars: +3 damage after dark and +1 ranged damage while she is with you. She throws an odd explosive when foes crowd you.",
+   "talk": {
+    "join": [
+     "Wilma Portia! I do shooting star magic. It is not half bad. Some of it even goes where I aim it.",
+     "I am best at noticing. People, weather, who is fibbing, who is hungry. It is my entire hobby.",
+     "I will comment on everyone we meet. Gently. Mostly gently.",
+     "Do not mind me. I narrate things. It keeps my head company.",
+     "If we meet someone interesting, I will have thoughts. If we meet someone boring, I will have more.",
+     "I make friends faster than I can pack. It is both a gift and a luggage problem.",
+     "I like a long road. It gives me room.",
+     "Let us go. I have a hundred opinions and the day is young."
+    ],
+    "kinship": [
+     "You let me finish my sentences. I did not know that was an option.",
+     "I can tell when you are tired. You go quiet in a very specific way. I will talk less. A little.",
+     "I talk because I am happy. I hope you know that.",
+     "A friend is someone who listens and also tells you when your boots are untied. You do both."
+    ],
+    "romance": [
+     "I have lots to say about you and it is all good, and I have never been so quiet at the right time.",
+     "I practiced a speech. I got to the second line and my brain said, why are you talking, just look at them.",
+     "Every time you laugh I want to remember what I said and say it again.",
+     "I like it when you walk beside me. I like it when you walk behind me. I like it, mostly, in general.",
+     "It turns out I do not have an opinion about everything. I have none about leaving.",
+     "If you are about to say something sweet, please wait. I want to enjoy the moment before it ends."
+    ],
+    "later": {
+     "any": [
+      "Did you see that? I did. I have thoughts.",
+      "Not a single bore on the road today. I am delighted."
+     ],
+     "kinship": [
+      "I will not comment on your hat. I will merely look at it very hard."
+     ],
+     "romance": [
+      "I stopped mid-sentence just now because you smiled. Carry on, as you were."
+     ]
+    }
+   },
+   "bomb": {
+    "everyMs": 15000,
+    "dmg": 8,
+    "radius": 72,
+    "minFoes": 2,
+    "color": 16764014,
+    "lines": [
+     "Fire in the hole! Possibly literally!",
+     "This one is mostly glitter. Mostly.",
+     "Everyone look away from the shiny thing!",
+     "Number nine! It is my lucky number, and also the one that goes off."
+    ]
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Spend 3 days together",
+      "when": {
+       "days": 3
+      },
+      "say": [
+       "Three days and only two small fires. That is a personal best.",
+       "A little something I cooked up. Stand back before you use it. Further back. There."
+      ],
+      "gift": {
+       "classes": [
+        "staff",
+        "wand"
+       ]
+      }
+     }
+    ]
+   }
   }
  ],
  "dance": {
