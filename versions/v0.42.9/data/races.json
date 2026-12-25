@@ -1,0 +1,109 @@
+{
+ "_note": "v0.24.8 (DRAFT). Timed races from the Dune Riders' Post. Checkpoints are tiles in order; the last one is the post. Tiers are fastest first.",
+ "radius": 52,
+ "repeatGold": 15,
+ "races": [
+  {
+   "id": "oasis_dash",
+   "name": "The Oasis Dash",
+   "giver": "tobias_penhallow",
+   "needs": "reachOpen",
+   "start": [
+    166,
+    468
+   ],
+   "limit": 45,
+   "blurb": "Round the great oasis and back. Short, flat and fast. A horse or camel helps.",
+   "checkpoints": [
+    [
+     186,
+     476
+    ],
+    [
+     204,
+     495
+    ],
+    [
+     215,
+     476
+    ],
+    [
+     166,
+     468
+    ]
+   ],
+   "tiers": [
+    {
+     "name": "Gold",
+     "max": 24,
+     "gold": 300
+    },
+    {
+     "name": "Silver",
+     "max": 32,
+     "gold": 180
+    },
+    {
+     "name": "Bronze",
+     "max": 45,
+     "gold": 90
+    }
+   ]
+  },
+  {
+   "id": "glass_crags",
+   "name": "The Glass Crags Run",
+   "giver": "tobias_penhallow",
+   "needs": "race_oasis_dash",
+   "start": [
+    166,
+    468
+   ],
+   "limit": 80,
+   "blurb": "The long loop out to Darius's camp and back through the crags. Bring water.",
+   "checkpoints": [
+    [
+     150,
+     490
+    ],
+    [
+     204,
+     495
+    ],
+    [
+     232,
+     500
+    ],
+    [
+     246,
+     474
+    ],
+    [
+     215,
+     476
+    ],
+    [
+     166,
+     468
+    ]
+   ],
+   "tiers": [
+    {
+     "name": "Gold",
+     "max": 42,
+     "gold": 700
+    },
+    {
+     "name": "Silver",
+     "max": 58,
+     "gold": 420
+    },
+    {
+     "name": "Bronze",
+     "max": 80,
+     "gold": 220
+    }
+   ]
+  }
+ ]
+}

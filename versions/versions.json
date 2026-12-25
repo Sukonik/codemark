@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.42.9",
+   "name": "Yuhold Looks",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Colette, Ellen and Tom get their final looks. Tom has purplish silver hair, a blue top and dark grey bottoms. Ellen has long flowing royal blue hair and a regal light blue and navy mage outfit with unique garments, no glasses and no headwear. Colette has a mage look, short chestnut hair in a mini ponytail, green-framed glasses and a blue rune stick. The V9 art gains two small options for this: a colour for staff and wand props (with rune marks) and a glasses colour.",
+   "highlights": [
+    "Tom Jeanchamp: purplish silver hair, blue tunic, dark grey bottoms",
+    "Ellen Juniper: royal blue flowing hair, light blue and navy regal mage robes, no glasses or headwear",
+    "Colette Vision: chestnut mini ponytail, green glasses, mage robes, blue rune stick",
+    "V9 art: propColor works for staff and wand (blue shaft with rune marks), new glassColor",
+    "Perks, homes and dialogue unchanged; old saves load untouched"
+   ],
+   "screenshots": [
+    "sheet.png",
+    "yuhold-colette.png",
+    "yuhold-ellen.png",
+    "yuhold-tom.png",
+    "phone-yuhold-ellen.png"
+   ]
+  },
+  {
    "version": "v0.42.8",
    "name": "The Three of Yuhold",
    "date": "2026-12-25",
