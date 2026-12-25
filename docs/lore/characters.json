@@ -12114,6 +12114,47 @@
     "setting": "Hammerdeep",
     "proposed": true
    }
+  ],
+  "The 42, Yuhold three (proposed)": [
+   {
+    "name": "Colette Vision",
+    "where": "The Magma Study",
+    "who": "Human. Seer of the Magma Study, age 31.",
+    "unique": "Seer of the Magma Study. Perk: Reads the odds: 5 percent better drop luck and 1 more ranged damage while she is with you.",
+    "design": {
+     "appearance": "Long hair, custom.",
+     "signature": "wand",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   },
+   {
+    "name": "Ellen Juniper",
+    "where": "The Black Sand Garden",
+    "who": "Human. Archivist and quartermaster, age 27.",
+    "unique": "Archivist and quartermaster. Perk: Keeps the books: 12 percent more stewardship and commerce XP while she is with you.",
+    "design": {
+     "appearance": "Braid hair, custom.",
+     "signature": "none",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   },
+   {
+    "name": "Tom Jeanchamp",
+    "where": "Hammer Row Forge",
+    "who": "Human. Wandering swordsman, age 28.",
+    "unique": "Wandering swordsman. Perk: Practice makes it stick: 2 more melee damage and 10 percent more melee XP while he is with you.",
+    "design": {
+     "appearance": "Swept hair, custom.",
+     "signature": "sword",
+     "hook": "The 42."
+    },
+    "setting": "The 42",
+    "proposed": true
+   }
   ]
  },
  "combat_guilds": [

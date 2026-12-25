@@ -17640,6 +17640,81 @@
    ]
   },
   {
+   "id": "colette_vision",
+   "name": "Colette Vision",
+   "x": 237,
+   "y": 539,
+   "cloak": "#2f7a8a",
+   "skin": "#d8a888",
+   "role": "Seer of the Magma Study",
+   "where": "The Magma Study",
+   "lines": [
+    "Colette Vision. I read what is about to happen. Mostly I read the weather, but the weather is surprisingly loud.",
+    "The magma speaks in the study at night. It is mostly complaining. Occasionally it is right, and I write that part down.",
+    "Take me along and I will tell you which door is the bad one. I will be correct about sixty percent of the time. That is a very good percentage."
+   ],
+   "doing": [
+    "Seer, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Seer of the Magma Study. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "ellen_juniper",
+   "name": "Ellen Juniper",
+   "x": 214,
+   "y": 559,
+   "cloak": "#3a6a4a",
+   "skin": "#e8c8a8",
+   "role": "Archivist and quartermaster",
+   "where": "The Black Sand Garden",
+   "lines": [
+    "Ellen Juniper, archivist and quartermaster. If it is in a ledger, I know where. If it is not, I know who forgot.",
+    "I garden on the side. A tidy garden is a tidy mind, and a tidy mind finds the missing crate.",
+    "Take me with you and your pack will always be in order. Nobody has ever thanked me for that, but I keep trying."
+   ],
+   "doing": [
+    "Archivist and quartermaster, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Archivist and quartermaster. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "tom_jeanchamp",
+   "name": "Tom Jeanchamp",
+   "x": 170,
+   "y": 539,
+   "cloak": "#2a3a8a",
+   "skin": "#e0b090",
+   "role": "Wandering swordsman",
+   "where": "Hammer Row Forge",
+   "lines": [
+    "Tom Jeanchamp. I wander and I practice. Mostly I practice, because the wandering is just the way to the next place to practice.",
+    "A sword is a long conversation with yourself. I am still on the polite part.",
+    "Take me along and I will keep the road clear. And I will say thank you, because someone should."
+   ],
+   "doing": [
+    "Wandering swordsman, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Wandering swordsman. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
    "id": "vexen_crimsonveil",
    "name": "Lord Vexen Crimsonveil",
    "x": 184,
