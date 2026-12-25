@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Deepstone Castle (v0.42.7)
+
+Deepstone Castle.
+
 ## Deepstone Castle Fort (v0.42.6)
 
 Deepstone Castle Fort.
