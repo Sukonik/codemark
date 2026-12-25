@@ -4,7 +4,7 @@
    "version": "v0.45.2",
    "name": "The Old Paper",
    "date": "2026-12-25",
-   "commit": "pending",
+   "commit": "d9551e2",
    "summary": "The Bank Owner quest line. Lian Quill at the Nanhai Exchange Bank recognizes your Banknote Stack and Equity Statement, sends you to the new Jade Landing Counting House on the mainland shore where Tai Ledgewood verifies them, and then hands you both ledgers. Choose to run the banks yourself or keep the managers. Income is simulated from deposits, loans, reserves, salaries and the odd bad loan, never free gold; reserves move between your branches at no cost. You earn the Bank Owner crest, and a hidden Banking Magnate ambition at 25,000 gold of lifetime profit.",
    "highlights": [
     "Quest line 'The Old Paper': Lian Quill, then Tai Ledgewood at the new Jade Landing Counting House, then the choice",
