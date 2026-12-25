@@ -77,6 +77,7 @@ function defaults() {
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     slept: {},
     springs: { found: {}, dips: {}, drank: {}, buff: null, soaks: 0, soakDay: 0, soaked: {}, inHot: false, tooWarm: false },   // v0.43.1: the Spring Log
+    campStore: { furn: [], chest: {} },   // v0.44.2: camp furniture and the camp chest (they stay with you when you pack up)
     camp: null,   // v0.44: the campsite { x, y, cabin: null | 'wood' | 'stone', day }
     pelts: [],   // v0.43: gifts of fur waiting for a follower who finds something on the road
     jeweler: { n: 0, given: [], text: '' },   // v0.42.6: Ilsa Brightvein's gifts
@@ -902,7 +903,10 @@ export function cook(recipe) {
 // ---------- v0.13 Hearth and Anvil: stations and recipes (data/recipes.json) ----------
 export const stationsAt = shopId => Object.entries(D.recipes?.stations || {}).filter(([, st]) => st.shops.includes(shopId)).map(([id, st]) => ({ id, ...st }));
 export const recipesFor = station => (D.recipes?.recipes || []).filter(r => r.station === station);
-export function craft(recipeId, shopId) {
+export function craft(recipeId, shopId) {   // v0.44.2: a cook pot at camp sometimes makes one more portion
+  const r0 = craft0(recipeId, shopId); if (r0.ok && shopId === 'camp_fire' && campHas('cook_pot') && Math.random() < (CP().furniture.cook_pot.chance || 0.25)) { const r = (D.recipes.recipes).find(x => x.id === recipeId); const k = Object.keys(r.makes || {})[0]; if (k) { give(k, 1); r0.msg += ' (the pot made an extra one)'; } } return r0;
+}
+function craft0(recipeId, shopId) {
   const r = (D.recipes?.recipes || []).find(x => x.id === recipeId); if (!r) return { ok: false, msg: 'Unknown recipe.' };
   const st = D.recipes.stations[r.station];
   if (!st.shops.includes(shopId)) return { ok: false, msg: `You need ${st.name === 'Anvil' ? 'an' : 'a'} ${st.name.toLowerCase()} for that.` };
@@ -4378,6 +4382,53 @@ export function campCraft(kind) {   // build a cabin from materials (it is kept 
 export function campPlaceCabin(kind) {
   const d = CP().cabins?.[kind]; if (!S.camp) return { ok: false, msg: 'Set up a camp first.' }; if (!campNear()) return { ok: false, msg: 'Go back to your camp.' }; if (S.camp.cabin) return { ok: false, msg: 'Your camp already has a cabin. Pack it up to swap.' };
   if (!d || !(S.inv[d.item] > 0)) return { ok: false, msg: 'You do not have that cabin yet.' }; take(d.item, 1); S.camp.cabin = kind; logEvent(`Placed the ${d.name}`); emit('camp'); emit('inv'); autosave(); return { ok: true, msg: `The ${d.name.toLowerCase()} unfolds beside the fire.` };
+}
+// ---------- v0.44.2 camp upgrades: furniture, the chest, springside, camp life, the night watch ----------
+export const campFurn = () => (S.campStore ||= { furn: [], chest: {} }).furn;
+export const campHas = id => campFurn().includes(id);
+export function campSpring() {   // a spring within five tiles of the camp
+  const c = S.camp; if (!c) return null; const r = CP().springside?.range || 5;
+  return springList().find(sp => { const [x0, y0, x1, y1] = sp.box; return c.x >= x0 - r && c.x <= x1 + r && c.y >= y0 - r && c.y <= y1 + r; }) || null;
+}
+export function campFurnWhy(id) {
+  const f = CP().furniture?.[id]; if (!f) return 'No such thing.'; if (!S.camp || !campNear()) return 'Go back to your camp.'; if (campHas(id)) return 'You already have it.';
+  if (f.springside && !campSpring()) return 'Needs a camp within five tiles of a spring.';
+  for (const [k, n] of Object.entries(f.needs)) if ((S.inv[k] || 0) < n) return `You need ${n} ${item(k)?.name || k} (you have ${S.inv[k] || 0}).`; return '';
+}
+export function campFurnBuild(id) {
+  const why = campFurnWhy(id); if (why) return { ok: false, msg: why }; const f = CP().furniture[id];
+  for (const [k, n] of Object.entries(f.needs)) take(k, n); campFurn().push(id); addXp('construction', 15); logEvent(`Built a ${f.name.toLowerCase()} at camp`); emit('camp'); emit('inv'); autosave(); return { ok: true, msg: `You set up the ${f.name.toLowerCase()}.` };
+}
+export const chestItems = () => Object.entries(S.campStore.chest).filter(([, n]) => n > 0);
+export function chestPut(id, n) {
+  if (!campHas('camp_chest') || !campNear()) return { ok: false, msg: 'Go to your camp chest.' }; const have = S.inv[id] || 0, def = item(id); if (!def || def.quest) return { ok: false, msg: 'That cannot go in the chest.' };
+  n = n === 'all' ? have : Math.min(n, have); if (n <= 0) return { ok: false, msg: 'You have none.' }; const ch = S.campStore.chest; if (!(ch[id] > 0) && chestItems().length >= (CP().furniture.camp_chest.slots || 40)) return { ok: false, msg: 'The chest is full.' };
+  take(id, n); ch[id] = (ch[id] || 0) + n; emit('inv'); autosave(); return { ok: true, msg: `Stored ${n} ${def.name}.` };
+}
+export function chestTake(id, n) {
+  if (!campHas('camp_chest') || !campNear()) return { ok: false, msg: 'Go to your camp chest.' }; const ch = S.campStore.chest, have = ch[id] || 0; n = n === 'all' ? have : Math.min(n, have); if (n <= 0) return { ok: false, msg: 'None left.' };
+  ch[id] = have - n; if (!ch[id]) delete ch[id]; give(id, n); emit('inv'); autosave(); return { ok: true, msg: `Took ${n} ${item(id).name}.` };
+}
+export function campSoak() {   // the bath barrel, once a day, springside only
+  const sp = campSpring(), cfg = CP().springside; if (!campHas('bath_barrel') || !sp || !campNear()) return { ok: false, msg: 'The bath barrel needs a camp beside a spring.' };
+  const L = (S.springs ||= { found: {}, dips: {}, drank: {}, buff: null }); if (L.barrelDay === S.time.day) return { ok: false, msg: 'You already soaked today.' };
+  L.barrelDay = S.time.day; setSpringBuff(cfg.buff.kind, cfg.buff.pct, cfg.buff.minutes, cfg.soakLabel, sp.id); S.mana = Math.min(D.magic?.mana?.max ?? 100, (S.mana || 0) + 20); L.soaks = (L.soaks || 0) + 1; S.flags.firstSoak = true; logEvent('Soaked in the camp bath barrel'); emit('quest'); emit('gold'); autosave(); return { ok: true, msg: 'Ahh. Soaked at camp.' };
+}
+export const campWatchers = () => partyIds().filter(id => followerDef(id)?.role === 'combat').slice(0, CP().life?.watchDefaultCap || 3);
+// after resting or sleeping at camp: the rack, springside, camp life, the night watch. Returns the lines to show.
+export function campWake(full) {
+  const out = [], c = S.camp, L = CP().life || {}; if (!c || !campNear()) return out;
+  if (full && campHas('drying_rack')) { const n = Math.min(CP().furniture.drying_rack.perPack || 4, S.inv.raw_meat || 0); if (n > 0) { take('raw_meat', n); give('smoked_meat', n); out.push(`The drying rack smoked ${n} meat overnight.`); } }
+  const sp = campSpring(); if (sp) { const b = CP().springside.buff; setSpringBuff(b.kind, b.pct, b.minutes, CP().springside.label, sp.id); out.push(`Springside: the water by ${sp.name} makes this a better rest.`); }
+  const med = partyIds().map(followerDef).find(f => f?.role === 'medic'); if (med && L.medic) { setSpringBuff(L.medic.buff.kind, L.medic.buff.pct, L.medic.buff.minutes, L.medic.buff.label, null); if (L.medic.cure) curePoison(); out.push(L.medic.text.replace('{n}', med.name)); }
+  const bard = partyIds().map(followerDef).find(f => f?.sing); if (bard && L.sing) { S.mana = Math.min(D.magic?.mana?.max ?? 100, (S.mana || 0) + L.sing.mana); out.push(L.sing.text.replace('{n}', bard.name)); }
+  if (full) { const A = CP().ambush, w = campWatchers(), lan = campHas('lantern_pole') ? CP().furniture.lantern_pole.ambush : 0;
+    const p = Math.max(A.min, A.base - A.perWatcher * w.length - (A.cabin[c.cabin] || 0) - lan);
+    if (Math.random() < p) {
+      if (w.length) { const g = A.loot.gold, gold = g[0] + Math.floor(Math.random() * (g[1] - g[0] + 1)), [it, n] = A.loot.items[Math.floor(Math.random() * A.loot.items.length)]; S.gold += gold; give(it, n); out.push(A.textWatched.replace('{n}', followerDef(w[0]).name).replace('{loot}', `${gold} gold and ${n} ${item(it).name}`)); if (lan) out.push(A.textLantern); logEvent('Ambushers driven off at camp'); }
+      else { S.hp = Math.max(1, Math.ceil(S.maxHp * A.shakenHp)); out.push(A.textUnwatched); logEvent('Something rummaged around camp'); }
+    } }
+  campRested(); emit('inv'); emit('gold'); autosave(); return out;
 }
 export function campRested() {   // waking in the stone lodge
   const b = CP().restedBuff; if (S.camp?.cabin !== 'stone' || !b) return null; setSpringBuff(b.kind, b.pct, b.minutes, b.label, null); return b;
