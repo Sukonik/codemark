@@ -11453,6 +11453,490 @@
      }
     ]
    }
+  },
+  {
+   "id": "ichi_saki",
+   "perk": {
+    "meleeDmg": 2,
+    "defense": 1
+   },
+   "perkText": "Stubborn: +2 melee damage and 1 percent less damage taken while he is with you. His slow, heavy crescent waves hit hard.",
+   "role": "combat",
+   "roleLabel": "Wandering blade",
+   "weapon": "crescent_wave",
+   "hit": 9,
+   "everyMs": 1200,
+   "join": "Ichi Saki. Orange hair, a sword that is too big for me, and a bad habit of walking into things that are on fire.",
+   "advice": [],
+   "buffName": "Ichi's Way",
+   "buffText": "Stubborn: +2 melee damage and 1 percent less damage taken while he is with you. His slow, heavy crescent waves hit hard.",
+   "talk": {
+    "join": [
+     "Ichi Saki. Orange hair, a sword that is too big for me, and a bad habit of walking into things that are on fire.",
+     "I fight best beside people who know their jobs. Find me an archer, a mage, a blade. We will make a good team.",
+     "Steady now. Count the enemies, count the exits, then count your friends. The last number should be bigger.",
+     "I will take the front. Do not argue. I like the front.",
+     "If I shout 'down', go down. I have never been wrong about down.",
+     "I trained for years to stand in the way of things. I would like to do it for you.",
+     "Do not let me chase a fight for its own sake. Pull my sleeve.",
+     "Right. Lead on. If anything bites, I am your answer."
+    ],
+    "kinship": [
+     "You watch the flanks without being told. That is what a team is.",
+     "I do not trust easily. You made it easy.",
+     "My old unit is gone. Standing next to you feels like the first day of a new one.",
+     "I will always step in front of you. Please do not let that make you reckless."
+    ],
+    "romance": [
+     "I have fought a lot of enemies. None of them made my heart race like you walking into a room.",
+     "I am not good with words. I am good with showing up. I will always show up.",
+     "Stand next to me. Not behind. I want to see your face when we win.",
+     "I would carry you out of a fire and then tell you off for walking into it. Both are love.",
+     "I have never lost a fight I really cared about. I am not losing this one either.",
+     "Tell me when you are ready to rest. I will keep the watch and think of you the whole time."
+    ],
+    "later": {
+     "any": [
+      "We have not been attacked in two days. I find it suspicious. I am reading the hedges.",
+      "My shield is polished. The road is not. That is a metaphor, I think."
+     ],
+     "kinship": [
+      "I picked the camp spot because you like the east wind. It is nothing."
+     ],
+     "romance": [
+      "I held the first watch so you could sleep. You smiled in your sleep. I noticed."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Travel together for 3 days",
+      "when": {
+       "days": 3
+      },
+      "say": [
+       "Three days and you have not made me stop for a nap yet. I respect that.",
+       "A heavy blade from a friend who thought I should carry more. Do not ask me about the shopkeeper."
+      ],
+      "gift": {
+       "classes": [
+        "sword",
+        "greatsword"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "yoru_hoina",
+   "perk": {
+    "rangedDmg": 2,
+    "nightDmg": 1
+   },
+   "perkText": "Flash step: +2 ranged damage and +1 damage after dark while she is with you. Her flashes come very fast.",
+   "role": "combat",
+   "roleLabel": "Flash-step scout",
+   "weapon": "flash_step",
+   "hit": 4,
+   "everyMs": 450,
+   "join": "Yoru Hoina. Scout, sprinter, occasional cat. Do not ask about the cat part, and do not try to catch me.",
+   "advice": [],
+   "buffName": "Yoru's Way",
+   "buffText": "Flash step: +2 ranged damage and +1 damage after dark while she is with you. Her flashes come very fast.",
+   "talk": {
+    "join": [
+     "Yoru Hoina. Scout, sprinter, occasional cat. Do not ask about the cat part, and do not try to catch me.",
+     "I am best at noticing. People, weather, who is fibbing, who is hungry. It is my entire hobby.",
+     "I will comment on everyone we meet. Gently. Mostly gently.",
+     "Do not mind me. I narrate things. It keeps my head company.",
+     "If we meet someone interesting, I will have thoughts. If we meet someone boring, I will have more.",
+     "I make friends faster than I can pack. It is both a gift and a luggage problem.",
+     "I like a long road. It gives me room.",
+     "Let us go. I have a hundred opinions and the day is young."
+    ],
+    "kinship": [
+     "You let me finish my sentences. I did not know that was an option.",
+     "I can tell when you are tired. You go quiet in a very specific way. I will talk less. A little.",
+     "I talk because I am happy. I hope you know that.",
+     "A friend is someone who listens and also tells you when your boots are untied. You do both."
+    ],
+    "romance": [
+     "I have lots to say about you and it is all good, and I have never been so quiet at the right time.",
+     "I practiced a speech. I got to the second line and my brain said, why are you talking, just look at them.",
+     "Every time you laugh I want to remember what I said and say it again.",
+     "I like it when you walk beside me. I like it when you walk behind me. I like it, mostly, in general.",
+     "It turns out I do not have an opinion about everything. I have none about leaving.",
+     "If you are about to say something sweet, please wait. I want to enjoy the moment before it ends."
+    ],
+    "later": {
+     "any": [
+      "Did you see that? I did. I have thoughts.",
+      "Not a single bore on the road today. I am delighted."
+     ],
+     "kinship": [
+      "I will not comment on your hat. I will merely look at it very hard."
+     ],
+     "romance": [
+      "I stopped mid-sentence just now because you smiled. Carry on, as you were."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Spend 3 days together",
+      "when": {
+       "days": 3
+      },
+      "say": [
+       "Three days, and you still have not caught me. That is quite impressive. Do not try again.",
+       "A throwing set from the old days. Do not drop them on your foot."
+      ],
+      "gift": {
+       "classes": [
+        "kunai",
+        "dagger"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "rangi_moto",
+   "perk": {
+    "luckPct": 3,
+    "xp_brewing": 12
+   },
+   "perkText": "Lucky and fond of a drink: 3 percent better luck and 12 percent more Brewing XP while she is with you. Her ash cloud hits groups.",
+   "role": "combat",
+   "roleLabel": "Ash-cloud lieutenant",
+   "weapon": "ash_cloud",
+   "hit": 6,
+   "everyMs": 1100,
+   "join": "Rangi Moto! You look like you could use a drink. Do not worry, I will have the first one, and the second, and then we can talk.",
+   "advice": [],
+   "buffName": "Rangi's Way",
+   "buffText": "Lucky and fond of a drink: 3 percent better luck and 12 percent more Brewing XP while she is with you. Her ash cloud hits groups.",
+   "talk": {
+    "join": [
+     "Rangi Moto! You look like you could use a drink. Do not worry, I will have the first one, and the second, and then we can talk.",
+     "I know a hundred tales and three songs. The songs are better.",
+     "If you sleep, I will tell you a story. If you do not sleep, I will tell you a longer one.",
+     "Every road remembers someone. Let us give this one something good to remember.",
+     "Stories are lanterns. You carry them to the dark places and they hold the shape of the room.",
+     "If I stop talking, check that I am alive. If I start talking again, check that I am still me.",
+     "The Adventures of Gabriel were told to me by a very old woman and a very young dog. Both had good timing.",
+     "Ready when you are. The best part of any trip is the second night."
+    ],
+    "kinship": [
+     "You listen when I talk. It is the only thing I ever wanted from a friend.",
+     "I made up a verse about you. It rhymes badly. I think that means it is true.",
+     "Whatever else happens, the story will say you were kind. I will make sure.",
+     "A bard without an audience is just a person muttering. Thank you for being my audience."
+    ],
+    "romance": [
+     "I have three words for how I feel and none of them rhyme. That is a first.",
+     "I wrote you a song and then threw it in a fire because it was too honest. I remember every word.",
+     "Stay with me tonight. I will tell you a story and then I will stop talking. That is how you know it is serious.",
+     "If this were a ballad, this is the verse where the listeners lean forward.",
+     "You make silence feel like a gift instead of a gap. That is my entire trade and you are better at it.",
+     "I could tell you a thousand stories. I would like to live one."
+    ],
+    "later": {
+     "any": [
+      "The last chapter I told you is still true. I checked.",
+      "A traveler once told me that the sea has no bedtime. I am skeptical but I will keep watch."
+     ],
+     "kinship": [
+      "I saved a good ending for tomorrow. It is yours."
+     ],
+     "romance": [
+      "I wrote a lullaby. It is only for you."
+     ]
+    }
+   },
+   "bomb": {
+    "everyMs": 20000,
+    "dmg": 6,
+    "radius": 90,
+    "minFoes": 2,
+    "color": 15764648,
+    "lines": [
+     "Oops. Ash! Everywhere!",
+     "Cloud time! Everybody close your eyes, or do not, I do not mind!",
+     "Pink and grey and very dramatic!"
+    ]
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Spend 3 days together",
+      "when": {
+       "days": 3
+      },
+      "say": [
+       "Three days with you and not one single form filed. This is paradise.",
+       "A bottle from my private stash. Do not tell my captain. Or do, he is not here."
+      ],
+      "gift": {
+       "classes": [
+        "wand",
+        "staff"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "ori_ino",
+   "perk": {
+    "defense": 1,
+    "xp_cooking": 12
+   },
+   "perkText": "She mends you now and then and clears poison, and she adds 1 percent defense and 12 percent more Cooking XP while with you. Her hairpin shield bolts are gentle.",
+   "role": "combat",
+   "roleLabel": "Hairpin healer",
+   "weapon": "shun_shun_rika",
+   "hit": 3,
+   "everyMs": 1000,
+   "join": "Ori Ino! Hello! Sorry, I was just thinking about what to cook for dinner. I do that a lot. Cooking and wondering.",
+   "advice": [],
+   "buffName": "Ori's Way",
+   "buffText": "She mends you now and then and clears poison, and she adds 1 percent defense and 12 percent more Cooking XP while with you. Her hairpin shield bolts are gentle.",
+   "talk": {
+    "join": [
+     "Ori Ino! Hello! Sorry, I was just thinking about what to cook for dinner. I do that a lot. Cooking and wondering.",
+     "If something looks dangerous, I will say so. If it is dangerous and you walk toward it anyway, I will say so louder.",
+     "I carry bandages, honey, a very small saw, and no opinion about your decisions. That last one is a lie.",
+     "Do not be brave on my account. Be smart on yours.",
+     "I notice cuts before you do. It is a gift and also an occupational hazard.",
+     "Eat something. Drink something. Then we will talk about the thing you are pretending is fine.",
+     "I will always know where the exits are. It is the first rule of my training.",
+     "Lead on. I will stay one step behind you and ten steps ahead of trouble."
+    ],
+    "kinship": [
+     "You tell me when you hurt. Most people lie. You do not. I am grateful.",
+     "You thank me every time. It does not go unnoticed. It does go to my head.",
+     "A healer rarely has someone who checks on her back. You check. That is why I stay.",
+     "Whatever comes next, you will be on your feet. I will see to it."
+    ],
+    "romance": [
+     "I know the sound of your heartbeat when you are resting. I did not mean to learn it. I did.",
+     "Be careful. I mean it more than a healer should.",
+     "I stitched a cut once and wanted to hold the hand afterwards. I was very professional and also very late for supper.",
+     "Sit. Let me look at you. Not for injuries. Just to look.",
+     "I stay for the patients. I also stay for you. Those are different lists.",
+     "If I ask to walk beside you, it is not a tactical decision."
+    ],
+    "later": {
+     "any": [
+      "I counted your breaths in the night. Strictly clinical. You are fine.",
+      "That tea is for you. Drink it. It is not a request."
+     ],
+     "kinship": [
+      "I saved the best bandage for you. It matches your cloak."
+     ],
+     "romance": [
+      "I am a terrible patient and a worse friend. Sit with me."
+     ]
+    }
+   },
+   "heal": {
+    "everyMs": 16000,
+    "amount": 3
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Spend 3 days together",
+      "when": {
+       "days": 3
+      },
+      "say": [
+       "Three days, and nobody has had a bad stomach. I think it is going very well.",
+       "A little pair of hairpins I made. They glow when you are not well. Mostly."
+      ],
+      "gift": {
+       "classes": [
+        "wand",
+        "staff"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "rei_jaba",
+   "perk": {
+    "meleeDmg": 2,
+    "defense": 1
+   },
+   "perkText": "Chain-whip brawler: +2 melee damage and 1 percent less damage taken while he is with you. His whip comes back every time.",
+   "role": "combat",
+   "roleLabel": "Chain-whip brawler",
+   "weapon": "chain_whip",
+   "hit": 8,
+   "everyMs": 850,
+   "join": "Rei Jaba. Big, loud, and a lot more careful than I look. Most of the time.",
+   "advice": [],
+   "buffName": "Rei's Way",
+   "buffText": "Chain-whip brawler: +2 melee damage and 1 percent less damage taken while he is with you. His whip comes back every time.",
+   "talk": {
+    "join": [
+     "Rei Jaba. Big, loud, and a lot more careful than I look. Most of the time.",
+     "I fight best beside people who know their jobs. Find me an archer, a mage, a blade. We will make a good team.",
+     "Steady now. Count the enemies, count the exits, then count your friends. The last number should be bigger.",
+     "I will take the front. Do not argue. I like the front.",
+     "If I shout 'down', go down. I have never been wrong about down.",
+     "I trained for years to stand in the way of things. I would like to do it for you.",
+     "Do not let me chase a fight for its own sake. Pull my sleeve.",
+     "Right. Lead on. If anything bites, I am your answer."
+    ],
+    "kinship": [
+     "You watch the flanks without being told. That is what a team is.",
+     "I do not trust easily. You made it easy.",
+     "My old unit is gone. Standing next to you feels like the first day of a new one.",
+     "I will always step in front of you. Please do not let that make you reckless."
+    ],
+    "romance": [
+     "I have fought a lot of enemies. None of them made my heart race like you walking into a room.",
+     "I am not good with words. I am good with showing up. I will always show up.",
+     "Stand next to me. Not behind. I want to see your face when we win.",
+     "I would carry you out of a fire and then tell you off for walking into it. Both are love.",
+     "I have never lost a fight I really cared about. I am not losing this one either.",
+     "Tell me when you are ready to rest. I will keep the watch and think of you the whole time."
+    ],
+    "later": {
+     "any": [
+      "We have not been attacked in two days. I find it suspicious. I am reading the hedges.",
+      "My shield is polished. The road is not. That is a metaphor, I think."
+     ],
+     "kinship": [
+      "I picked the camp spot because you like the east wind. It is nothing."
+     ],
+     "romance": [
+      "I held the first watch so you could sleep. You smiled in your sleep. I noticed."
+     ]
+    }
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Travel together for 3 days",
+      "when": {
+       "days": 3
+      },
+      "say": [
+       "Three days. I have not lost a fight, a chain, or my temper. A personal record.",
+       "A spare length of chain I forged myself. It is a little heavy. So am I."
+      ],
+      "gift": {
+       "classes": [
+        "sword",
+        "hammer"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "toshi_gaya",
+   "perk": {
+    "rangedDmg": 1,
+    "defense": 1
+   },
+   "perkText": "Clear head: +1 ranged damage and 1 percent less damage taken while he is with you. Frost shards fly quickly and an ice burst clears crowds.",
+   "role": "combat",
+   "roleLabel": "Frost-shard captain",
+   "weapon": "frost_shards",
+   "hit": 6,
+   "everyMs": 700,
+   "join": "Toshi Gaya. I know I look young. I am not. And I am not short, either, I am efficient.",
+   "advice": [],
+   "buffName": "Toshi's Way",
+   "buffText": "Clear head: +1 ranged damage and 1 percent less damage taken while he is with you. Frost shards fly quickly and an ice burst clears crowds.",
+   "talk": {
+    "join": [
+     "Toshi Gaya. I know I look young. I am not. And I am not short, either, I am efficient.",
+     "A task done is a worry gone. Let us go find some.",
+     "I keep a ledger. If it helps, I will note what you do and keep score for you.",
+     "Do not be alarmed if I check the road ahead twice. I check everything twice. I am delightful about it.",
+     "We will visit towns, see islands, find what there is to find. In that order, give or take.",
+     "Write down your goals. I will tell you how far you are from them. Gently.",
+     "The best plan has a small mistake built in. It makes the day interesting.",
+     "Ready. Let us start with the easy things and work up to the heroic ones."
+    ],
+    "kinship": [
+     "You finish what you start. That is rarer than courage.",
+     "I never had a partner for the long lists. You make them shorter.",
+     "Nothing on my list says friend. It should. I am adding it.",
+     "You never rush me. Plans take time. You understand."
+    ],
+    "romance": [
+     "There is one line on my list I never meant to write. It has your name.",
+     "I scheduled a quiet evening. I am only telling you because I would like you to be in it.",
+     "I crossed off a goal today and felt nothing. Then you smiled and I felt everything. Add that to the ledger.",
+     "If we have a future, I would like to plan it with you. If we do not, I would still like to plan it with you.",
+     "I do not like surprises. I like you. Please keep being both.",
+     "Take my hand. It is the first thing on my new list."
+    ],
+    "later": {
+     "any": [
+      "Two towns, an island and a soup. A good day by any ledger.",
+      "I updated the plan while you were asleep. Nothing alarming. Mostly snacks."
+     ],
+     "kinship": [
+      "I wrote down your birthday. I will not tell you how I found it."
+     ],
+     "romance": [
+      "I moved something on my schedule. I will not say what. It was important and you are more."
+     ]
+    }
+   },
+   "bomb": {
+    "everyMs": 22000,
+    "dmg": 7,
+    "radius": 64,
+    "minFoes": 2,
+    "color": 11992063,
+    "lines": [
+     "Hold still. This will be quick and cold.",
+     "Frost! Please do not step in it.",
+     "Ice. Sorry. It was necessary."
+    ]
+   },
+   "life": {
+    "milestones": [
+     {
+      "id": "m1",
+      "task": "Spend 3 days together",
+      "when": {
+       "days": 3
+      },
+      "say": [
+       "Three days. I have not had to raise my voice once. Remarkable.",
+       "A shard of cold iron I carried for a long time. It is warmer than it looks. Slightly."
+      ],
+      "gift": {
+       "classes": [
+        "wand",
+        "kunai"
+       ]
+      }
+     }
+    ]
+   }
   }
  ],
  "dance": {

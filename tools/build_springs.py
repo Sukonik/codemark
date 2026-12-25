@@ -49,7 +49,7 @@ SPR = [
 # --- exclusions
 def inbox(x, y, x0, y0, x1, y1, m): return x0 - m <= x <= x1 + m and y0 - m <= y <= y1 + m
 blk = [(b["x"], b["y"], b["x"] + b["w"], b["y"] + b["h"] + 1, 2) for b in W["buildings"]] + [(p["rect"][0], p["rect"][1], p["rect"][0] + p["rect"][2], p["rect"][1] + p["rect"][3], 2) for p in LJ["plots"]]
-pts = [(n["x"], n["y"], 3) for n in NJ["npcs"]] + [(c["x"], c["y"], 3) for c in W["chests"] + W.get("caches", [])] + [(t["x"], t["y"], 3) for t in TR["boxes"]] + [(a, b, 3) for a, b in W.get("lamps", [])] + [(a, b, 3) for a, b in W.get("fires", [])] + [(t["x"], t["y"], 4) for t in W.get("tents", [])] + [(p["x"], p["y"], 3) for p in W.get("pois", []) if "x" in p] + [(d["entrance"][0], d["entrance"][1], 6) for d in W["dungeons"]] + [(d["rect"][0], d["rect"][1], 3) for d in W.get("dives", [])]
+pts = [(n["x"], n["y"], 3) for n in NJ["npcs"] if n["id"] not in ("sara_pulso", "kou_heio", "cleo_petra", "wilma_portia")] + [(c["x"], c["y"], 3) for c in W["chests"] + W.get("caches", [])] + [(t["x"], t["y"], 3) for t in TR["boxes"]] + [(a, b, 3) for a, b in W.get("lamps", [])] + [(a, b, 3) for a, b in W.get("fires", [])] + [(t["x"], t["y"], 4) for t in W.get("tents", [])] + [(p["x"], p["y"], 3) for p in W.get("pois", []) if "x" in p] + [(d["entrance"][0], d["entrance"][1], 6) for d in W["dungeons"]] + [(d["rect"][0], d["rect"][1], 3) for d in W.get("dives", [])]
 spawns = [(s["rect"], 1) for s in W["spawns"] if s["rect"][2] - s["rect"][0] < 12 and s["rect"][3] - s["rect"][1] < 12]
 def tile(x, y): return rows[y + N0][x] if 0 <= y + N0 < len(rows) and 0 <= x < len(rows[0]) else "H"
 def okc(x, y, place):
@@ -127,6 +127,15 @@ def upwp(o):
 upwp({"id": "silver_katana", "name": "Silver Katana", "type": "Katana", "damage": 8, "cooldown": 320, "reach": 54, "color": "#dfe6ee", "double": 0.15, "blurb": "Sara Pulso's thin silver blade. Quick cuts with a chance to strike twice. DRAFT.", "tier": "super", "rarity": "rare", "source": {"kind": "gift"}, "family": "katana"})
 upwp({"id": "gold_flourish", "name": "Gold Flourish", "type": "Spell", "damage": 7, "cooldown": 520, "reach": 160, "color": "#e8c15a", "shot": "orb", "blurb": "Cleo Petra casts without a wand: a bolt of gold with a flourish at the end. DRAFT.", "tier": "super", "rarity": "rare", "source": {"kind": "gift"}, "ranged": True, "family": "wand"})
 upwp({"id": "star_cascade", "name": "Star Cascade", "type": "Spell", "damage": 7, "cooldown": 500, "reach": 170, "color": "#f8f0a0", "shot": "orb", "blurb": "Wilma Portia's shooting star magic: a bright little comet that does not always go where you think. DRAFT.", "tier": "super", "rarity": "rare", "source": {"kind": "gift"}, "ranged": True, "family": "wand"})
+# v0.43.1.1: six more unique ranged attacks (they vary: slow and heavy, fast and light, boomerang, orb, star, grenade)
+for wid, name, typ, dmg, cd, reach, col, shot, fam, blurb in [
+ ("crescent_wave", "Crescent Wave", "Wave", 9, 600, 150, "#9ad4ff", "bolt", "sword", "Ichi Saki swings his oversized blade and sends out a heavy crescent of light. Slow, and it hits hard."),
+ ("flash_step", "Flash Step", "Flash", 4, 220, 130, "#f0d060", "dart", "kunai", "Yoru Hoina is gone before you see it, and so are three bright darts. Fast and light."),
+ ("ash_cloud", "Ash Cloud", "Cloud", 6, 520, 140, "#f0a8b8", "grenade", "spell_cannon", "Rangi Moto's blade turns to a pink-grey cloud of ash that goes where she points."),
+ ("shun_shun_rika", "Hairpin Shield", "Shield bolt", 3, 480, 140, "#ffd890", "orb", "spirit_orb", "Ori Ino's hairpins fly out as small orange bolts, gentle but steady."),
+ ("chain_whip", "Chain Whip", "Whip", 8, 420, 120, "#c0c8d0", "boomerang", "boomerang", "Rei Jaba's segmented blade-whip. It always comes back."),
+ ("frost_shards", "Frost Shards", "Frost", 6, 350, 150, "#c8f0ff", "star", "ninja_stars", "Toshi Gaya flicks out a handful of bright ice stars. Quick and cold.")]:
+    upwp({"id": wid, "name": name, "type": typ, "damage": dmg, "cooldown": cd, "reach": reach, "color": col, "shot": shot, "blurb": blurb + " DRAFT.", "tier": "super", "rarity": "rare", "source": {"kind": "gift"}, "ranged": True, "family": fam})
 save("data/weapons.json", WJ)
 print("springs:", len(out), "failed:", fails)
 if fails: raise SystemExit(1)

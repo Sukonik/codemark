@@ -6257,6 +6257,114 @@
    },
    "ranged": true,
    "family": "wand"
+  },
+  {
+   "id": "crescent_wave",
+   "name": "Crescent Wave",
+   "type": "Wave",
+   "damage": 9,
+   "cooldown": 600,
+   "reach": 150,
+   "color": "#9ad4ff",
+   "shot": "bolt",
+   "blurb": "Ichi Saki swings his oversized blade and sends out a heavy crescent of light. Slow, and it hits hard. DRAFT.",
+   "tier": "super",
+   "rarity": "rare",
+   "source": {
+    "kind": "gift"
+   },
+   "ranged": true,
+   "family": "sword"
+  },
+  {
+   "id": "flash_step",
+   "name": "Flash Step",
+   "type": "Flash",
+   "damage": 4,
+   "cooldown": 220,
+   "reach": 130,
+   "color": "#f0d060",
+   "shot": "dart",
+   "blurb": "Yoru Hoina is gone before you see it, and so are three bright darts. Fast and light. DRAFT.",
+   "tier": "super",
+   "rarity": "rare",
+   "source": {
+    "kind": "gift"
+   },
+   "ranged": true,
+   "family": "kunai"
+  },
+  {
+   "id": "ash_cloud",
+   "name": "Ash Cloud",
+   "type": "Cloud",
+   "damage": 6,
+   "cooldown": 520,
+   "reach": 140,
+   "color": "#f0a8b8",
+   "shot": "grenade",
+   "blurb": "Rangi Moto's blade turns to a pink-grey cloud of ash that goes where she points. DRAFT.",
+   "tier": "super",
+   "rarity": "rare",
+   "source": {
+    "kind": "gift"
+   },
+   "ranged": true,
+   "family": "spell_cannon"
+  },
+  {
+   "id": "shun_shun_rika",
+   "name": "Hairpin Shield",
+   "type": "Shield bolt",
+   "damage": 3,
+   "cooldown": 480,
+   "reach": 140,
+   "color": "#ffd890",
+   "shot": "orb",
+   "blurb": "Ori Ino's hairpins fly out as small orange bolts, gentle but steady. DRAFT.",
+   "tier": "super",
+   "rarity": "rare",
+   "source": {
+    "kind": "gift"
+   },
+   "ranged": true,
+   "family": "spirit_orb"
+  },
+  {
+   "id": "chain_whip",
+   "name": "Chain Whip",
+   "type": "Whip",
+   "damage": 8,
+   "cooldown": 420,
+   "reach": 120,
+   "color": "#c0c8d0",
+   "shot": "boomerang",
+   "blurb": "Rei Jaba's segmented blade-whip. It always comes back. DRAFT.",
+   "tier": "super",
+   "rarity": "rare",
+   "source": {
+    "kind": "gift"
+   },
+   "ranged": true,
+   "family": "boomerang"
+  },
+  {
+   "id": "frost_shards",
+   "name": "Frost Shards",
+   "type": "Frost",
+   "damage": 6,
+   "cooldown": 350,
+   "reach": 150,
+   "color": "#c8f0ff",
+   "shot": "star",
+   "blurb": "Toshi Gaya flicks out a handful of bright ice stars. Quick and cold. DRAFT.",
+   "tier": "super",
+   "rarity": "rare",
+   "source": {
+    "kind": "gift"
+   },
+   "ranged": true,
+   "family": "ninja_stars"
   }
  ],
  "guilds": [

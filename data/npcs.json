@@ -17865,7 +17865,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Dogfolk. Gold-flourish mage. PROPOSED character, DRAFT lines.",
+   "bio": "Human. Gold-flourish mage. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -17892,6 +17892,156 @@
    "proposed": true,
    "still": true,
    "bio": "Human. Shooting-star mage. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "ichi_saki",
+   "name": "Ichi Saki",
+   "x": 19,
+   "y": 39,
+   "cloak": "#1a1a22",
+   "skin": "#e0b090",
+   "role": "Wandering blade",
+   "where": "Sam's Weapons",
+   "lines": [
+    "Ichi Saki. Orange hair, a sword that is too big for me, and a bad habit of walking into things that are on fire.",
+    "I am not a hero. I just really hate watching people get hurt when I could be standing in front of them.",
+    "If you are headed somewhere dangerous, I am coming. Do not argue. I will just follow you."
+   ],
+   "doing": [
+    "Wandering blade, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Wandering blade. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "yoru_hoina",
+   "name": "Yoru Hoina",
+   "x": 85,
+   "y": 57,
+   "cloak": "#1a1a22",
+   "skin": "#6a4430",
+   "role": "Flash-step scout",
+   "where": "The Deep Seam Inn",
+   "lines": [
+    "Yoru Hoina. Scout, sprinter, occasional cat. Do not ask about the cat part, and do not try to catch me.",
+    "I have been in more fights than you have had hot dinners, and I won most of them in under a minute.",
+    "Take me along. I will scout ahead, I will come back before you notice, and I will tease you the whole way."
+   ],
+   "doing": [
+    "Flash-step scout, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Flash-step scout. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "rangi_moto",
+   "name": "Rangi Moto",
+   "x": 107,
+   "y": 19,
+   "cloak": "#1a1a22",
+   "skin": "#f0d4bc",
+   "role": "Ash-cloud lieutenant",
+   "where": "The Briny Cup",
+   "lines": [
+    "Rangi Moto! You look like you could use a drink. Do not worry, I will have the first one, and the second, and then we can talk.",
+    "Paperwork is the real enemy. Fights I can do all day. Forms, never. I will do anything to avoid forms.",
+    "Take me with you and I will make sure the road is fun. Also that nobody asks me to file anything."
+   ],
+   "doing": [
+    "Ash-cloud lieutenant, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Ash-cloud lieutenant. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "ori_ino",
+   "name": "Ori Ino",
+   "x": 100,
+   "y": 373,
+   "cloak": "#f4ecd8",
+   "skin": "#f4dcc8",
+   "role": "Hairpin healer",
+   "where": "The Free Clinic",
+   "lines": [
+    "Ori Ino! Hello! Sorry, I was just thinking about what to cook for dinner. I do that a lot. Cooking and wondering.",
+    "My hairpins do the healing. I know it sounds strange. They are very polite about it.",
+    "May I come along? I am not much of a fighter, but I am very good at mending people, and at remembering to pack lunch."
+   ],
+   "doing": [
+    "Hairpin healer, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Hairpin healer. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "rei_jaba",
+   "name": "Rei Jaba",
+   "x": 88,
+   "y": 72,
+   "cloak": "#1a1a22",
+   "skin": "#d8a888",
+   "role": "Chain-whip brawler",
+   "where": "Deepfire Forge",
+   "lines": [
+    "Rei Jaba. Big, loud, and a lot more careful than I look. Most of the time.",
+    "My chain-whip has a mind of its own. It is mostly on my side. I am working on the rest.",
+    "I will fight in front. You will stay behind. That is a good plan. Do not tell me it is not."
+   ],
+   "doing": [
+    "Chain-whip brawler, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Chain-whip brawler. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG the 42 character"
+  },
+  {
+   "id": "toshi_gaya",
+   "name": "Toshi Gaya",
+   "x": 209,
+   "y": 543,
+   "cloak": "#1a1a22",
+   "skin": "#f4dcc8",
+   "role": "Frost-shard captain",
+   "where": "The Climbers' Lodge",
+   "lines": [
+    "Toshi Gaya. I know I look young. I am not. And I am not short, either, I am efficient.",
+    "Cold does not bother me. Noise bothers me. Please keep it down, for both our sakes.",
+    "If you need someone who will keep a clear head and a clear path, I will come. Briefly. Possibly for much longer."
+   ],
+   "doing": [
+    "Frost-shard captain, going about the day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Frost-shard captain. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
