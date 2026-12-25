@@ -7,6 +7,27 @@
  },
  "zones": [
   {
+   "id": "sz_jade_passage",
+   "name": "The Heron Passage",
+   "rect": [
+    290,
+    143,
+    316,
+    147
+   ],
+   "level": 2,
+   "blurb": "A narrow lane cut west out of the Third Sea. A black iron chain closes it for now. The water inside is calm.",
+   "hazards": [
+    {
+     "kind": "current",
+     "dx": 1,
+     "dy": 0,
+     "px": 12,
+     "text": "The still water of the passage pushes you back toward the Third Sea."
+    }
+   ]
+  },
+  {
    "id": "sz_rift",
    "name": "The Rift",
    "rect": [
@@ -160,7 +181,16 @@
     56
    ],
    "level": 1,
-   "blurb": "Still water behind the Eighth Signal Gate. Safe enough to learn the tide."
+   "blurb": "Still water behind the Eighth Signal Gate. Safe enough to learn the tide.",
+   "hazards": [
+    {
+     "kind": "current",
+     "dx": -1,
+     "dy": 0,
+     "px": 14,
+     "text": "The Gate Waters pull gently out toward the tunnel."
+    }
+   ]
   },
   {
    "id": "sz_jade_reef",
@@ -172,7 +202,18 @@
     260
    ],
    "level": 2,
-   "blurb": "Green shallows, coral heads and four small isles. DRAFT."
+   "blurb": "Green shallows, coral heads and four small isles. DRAFT.",
+   "hazards": [
+    {
+     "kind": "scrape",
+     "every": [
+      45,
+      80
+     ],
+     "dmg": 2,
+     "text": "Your hull scrapes the Jade Reef."
+    }
+   ]
   },
   {
    "id": "sz_jade_deep",
@@ -184,7 +225,27 @@
     298
    ],
    "level": 3,
-   "blurb": "Dark open water to the west. Nobody has charted past here. DRAFT."
+   "blurb": "Dark open water to the west. Nobody has charted past here. DRAFT.",
+   "hazards": [
+    {
+     "kind": "current",
+     "dx": 1,
+     "dy": 0,
+     "px": 10,
+     "text": "The Third Sea has a slow current running east."
+    },
+    {
+     "kind": "squall",
+     "every": [
+      60,
+      110
+     ],
+     "dmg": 4,
+     "slow": 0.6,
+     "slowMs": 8000,
+     "text": "A squall hits the Third Sea!"
+    }
+   ]
   },
   {
    "id": "sz_jade_north",
@@ -196,7 +257,27 @@
     79
    ],
    "level": 2,
-   "blurb": "Shallow, pale water over white sand. Easy to run aground, easy to find a good anchorage. DRAFT."
+   "blurb": "Shallow, pale water over white sand. Easy to run aground, easy to find a good anchorage. DRAFT.",
+   "hazards": [
+    {
+     "kind": "fog",
+     "hours": [
+      19,
+      6
+     ],
+     "slow": 0.85,
+     "text": "Pale fog lies on the shoals at night. You slow down to feel your way."
+    },
+    {
+     "kind": "scrape",
+     "every": [
+      55,
+      95
+     ],
+     "dmg": 1,
+     "text": "The keel scrapes a sandbar."
+    }
+   ]
   },
   {
    "id": "sz_jade_east",
@@ -208,7 +289,18 @@
     298
    ],
    "level": 2,
-   "blurb": "A warm strip of water along the eastern coast, where the lantern light carries. DRAFT."
+   "blurb": "A warm strip of water along the eastern coast, where the lantern light carries. DRAFT.",
+   "hazards": [
+    {
+     "kind": "scrape",
+     "every": [
+      60,
+      100
+     ],
+     "dmg": 1,
+     "text": "Lantern Shallows: the keel brushes the bottom."
+    }
+   ]
   },
   {
    "id": "sz_jade_south",
@@ -220,7 +312,30 @@
     298
    ],
    "level": 3,
-   "blurb": "Deep and oddly quiet. Boats here speak in low voices. DRAFT."
+   "blurb": "Deep and oddly quiet. Boats here speak in low voices. DRAFT.",
+   "hazards": [
+    {
+     "kind": "fog",
+     "hours": [
+      18,
+      7
+     ],
+     "slow": 0.8,
+     "text": "Cold fog drifts over the Whisper Deeps. Even the lantern looks tired."
+    },
+    {
+     "kind": "squall",
+     "every": [
+      90,
+      150
+     ],
+     "dmg": 3,
+     "slow": 0.7,
+     "slowMs": 6000,
+     "text": "A cold gust slams the boat."
+    }
+   ]
   }
- ]
+ ],
+ "hazardNote": "v0.45.1 (DRAFT). Zone hazards while sailing: current (a slow push), fog (slower at the listed hours), squall and scrape (a hit now and then, softened by your boat; never below 1 health). Edit numbers here."
 }
