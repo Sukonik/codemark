@@ -3928,6 +3928,14 @@
    "icon": "gem",
    "cat": "trophy",
    "blurb": "A Maritime Guild charter stamped for the Heron Passage. It lets you pass the iron chain into the Shared Sea. DRAFT."
+  },
+  {
+   "id": "boar_tusk",
+   "name": "Boar tusk",
+   "value": 28,
+   "color": "#e8e0c8",
+   "cat": "trophy",
+   "blurb": "A curved tusk from a Mountain Boar. DRAFT."
   }
  ],
  "fishing": {

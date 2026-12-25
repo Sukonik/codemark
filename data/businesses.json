@@ -65,7 +65,8 @@
     "moon_antler",
     "golden_pelt",
     "silver_pelt",
-    "ermine_pelt"
+    "ermine_pelt",
+    "boar_tusk"
    ],
    "sells": [
     {
@@ -132,7 +133,8 @@
     "moon_antler",
     "golden_pelt",
     "silver_pelt",
-    "ermine_pelt"
+    "ermine_pelt",
+    "boar_tusk"
    ],
    "sells": [
     {
@@ -12739,6 +12741,24 @@
      "id": "buy_green_tea_pt2",
      "name": "Green tea",
      "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "nv_tea": {
+   "keeper": "Shadowleaf Tea House",
+   "greeting": "Quiet tea for quiet people.",
+   "buys": [
+    "tea_leaves"
+   ],
+   "sells": [
+    {
+     "id": "buy_green_tea_nv",
+     "name": "Green tea",
+     "price": 16,
      "give": {
       "green_tea": 1
      }

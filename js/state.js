@@ -78,6 +78,7 @@ function defaults() {
     slept: {},
     springs: { found: {}, dips: {}, drank: {}, buff: null, soaks: 0, soakDay: 0, soaked: {}, inHot: false, tooWarm: false },   // v0.43.1: the Spring Log
     bank: { mode: null, pending: null, branches: {}, lifetime: 0, visit: {} },   // v0.45.2: the Jade banks after the Bank Owner quest
+    wildlife: { seen: {} },   // v0.45.4: the MarkBook Wildlife Collection (animals you photographed)
     hunt: { tracked: {}, slain: {} },   // v0.44.4: rare game tracks found and when each was last slain
     campStore: { furn: [], chest: {} },   // v0.44.2: camp furniture and the camp chest (they stay with you when you pack up)
     camp: null,   // v0.44: the campsite { x, y, cabin: null | 'wood' | 'stone', day }
@@ -2643,6 +2644,12 @@ export function huntJournal() {   // every wild animal: what you have hunted, an
   }).sort((x, y) => (y.rare - x.rare) || x.name.localeCompare(y.name));
 }
 export function noteTracks(kind) { const h = (S.hunt ||= { tracked: {}, slain: {} }); if (h.tracked[kind] === S.time.day) return false; h.tracked[kind] = S.time.day; return true; }
+// v0.45.4 Wildlife Collection: watch-only animals are photographed, never hunted
+export function photograph(id) {
+  const a = animalDef(id); if (!a || a.kind !== 'watch') return null; const W = (S.wildlife ||= { seen: {} }), first = !W.seen[id]; W.seen[id] = (W.seen[id] || 0) + 1;
+  if (first) { S.gold += D.animals.photo?.gold || 0; logEvent(`Photographed ${a.name}`); emit('gold'); } emit('wildlife'); autosave(); return { first, name: a.name, count: W.seen[id] };
+}
+export const wildlifeList = () => Object.entries(D.animals?.animals || {}).filter(([, a]) => a.kind === 'watch').map(([id, a]) => ({ id, name: a.name, blurb: a.blurb, seen: S.wildlife?.seen?.[id] || 0 }));
 export function huntPerkLine() {
   const n = huntPerkNext(), got = huntPerks();
   return (got.length ? 'Perks: ' + got.map(p => p.name).join(', ') + '. ' : 'No perks yet. ') + (n ? `Next at level ${n.level}: ${n.name}, ${n.text.toLowerCase()}` : 'Every perk earned.');
