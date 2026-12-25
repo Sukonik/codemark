@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.43.0.1 Roadmap to v0.47** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.43.0.1/) · [guide](release-guides.md#roadmap-to-v0-47-v04301)) 2026-12-25. v0.43.0.1: Roadmap to v0.47.
+
 **v0.43 The Realist Hero Five** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.43/) · [guide](release-guides.md#the-realist-hero-five-v043)) 2026-12-25. v0.43: The Realist Hero Five.
 
 **v0.42.9 Yuhold Looks** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.42.9/) · [guide](release-guides.md#yuhold-looks-v0429)) 2026-12-25. v0.42.9: Yuhold Looks.
@@ -830,7 +832,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.43) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.43.0.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.43.0.1** Roadmap to v0.47 | 2026-12-25 | Roadmap to v0.47: springs, camping, Kingdoms 8 to 10 (planning only) | [Play](https://sukonik.github.io/codemark/versions/v0.43.0.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.43.0.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.43** The Realist Hero Five | 2026-12-25 | The Realist Hero Five: Lisa, Alice, June, Jean and Ellen, pelt gifts, songs and a charging protector | [Play](https://sukonik.github.io/codemark/versions/v0.43/) | [Phone](https://sukonik.github.io/codemark/versions/v0.43/m/) | [source](https://github.com/Sukonik/codemark/commit/45dbc6c) |
 | **v0.42.9** Yuhold Looks | 2026-12-25 | Yuhold Looks: final designs for Colette, Ellen and Tom, plus rune-stick and glasses colours | [Play](https://sukonik.github.io/codemark/versions/v0.42.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.9/m/) | [source](https://github.com/Sukonik/codemark/commit/5ff0b89) |
 | **v0.42.8** The Three of Yuhold | 2026-12-25 | The Three of Yuhold: Colette Vision, Ellen Juniper and Tom Jeanchamp as Yuhold followers | [Play](https://sukonik.github.io/codemark/versions/v0.42.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.42.8/m/) | [source](https://github.com/Sukonik/codemark/commit/be15750) |

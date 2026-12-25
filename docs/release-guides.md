@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Roadmap to v0.47 (v0.43.0.1)
+
+Roadmap to v0.47.
+
 ## The Realist Hero Five (v0.43)
 
 The Realist Hero Five.
