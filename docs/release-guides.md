@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Camping and Hunting (v0.44)
+
+Camping and Hunting.
+
 ## Springs III (v0.43.3)
 
 Springs III.

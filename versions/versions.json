@@ -1,6 +1,35 @@
 {
  "versions": [
   {
+   "version": "v0.44",
+   "name": "Camping and Hunting",
+   "date": "2026-12-25",
+   "commit": "pending",
+   "summary": "Jon Saphir sends every player Jon's Thumb Drive 18 on their next login: portable camping. Plug it in on open ground (grass, beach, grassland, even next to forests, never inside towns) and a campfire lights. Cook at it, rest by it, build a wooden camp cabin or a stone lodge to sleep in, pack it all up when you move on. A fireplace button sits at the top left. Hunting gets its own deer button on the left (key H, rebindable): a brown arrow flies with 'Shoot' when your weapon is ranged, or a white 'Slash' arc when it is not. A new Hunting skill grows with every kill and unlocks eight perks. The whole thing is the Camping and Hunting add-on and can be switched off.",
+   "highlights": [
+    "Jon's Thumb Drive 18 for every player: new games start with it, old saves get it on their next login",
+    "Campfire with cooking (skewers, campfire fish, baked apples and every hearth recipe), rest by the fire",
+    "Wooden camp cabin and stone camp lodge: build, place, sleep, wake Rested in the lodge, pack up",
+    "Camp button (fireplace icon) at the top left, with a System setting to hide it",
+    "Hunt button with a deer icon across from the Act button; H by default, changeable in System > Keys",
+    "Shoot (brown arrow) or Slash (white arc) text and visuals; Act no longer hunts while the add-on is on",
+    "Hunting skill with 8 perks: Quiet Steps, Sharp Eye, Long Draw, Field Dressing, Clean Shot, Trophy Hunter, Hide Master, Ghost Walk",
+    "Camping and Hunting add-on switches it all off; old saves load untouched"
+   ],
+   "screenshots": [
+    "gift-dialog.png",
+    "camp-set.png",
+    "camp-menu.png",
+    "camp-cook.png",
+    "hunt-shoot.png",
+    "hunt-kill.png",
+    "phone-camp-set.png",
+    "phone-camp-menu.png",
+    "phone-hunt-shoot.png",
+    "phone-hunt-kill.png"
+   ]
+  },
+  {
    "version": "v0.43.3",
    "name": "Springs III",
    "date": "2026-12-25",
