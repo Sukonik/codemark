@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.43.1.1 The Bleach Six** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.43.1.1/) · [guide](release-guides.md#the-bleach-six-v04311)) 2026-12-25. v0.43.1.1: The Bleach Six.
+
 **v0.43.1 Natural Springs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.43.1/) · [guide](release-guides.md#natural-springs-v0431)) 2026-12-25. v0.43.1: Natural Springs.
 
 **v0.43.0.1 Roadmap to v0.47** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.43.0.1/) · [guide](release-guides.md#roadmap-to-v0-47-v04301)) 2026-12-25. v0.43.0.1: Roadmap to v0.47.
@@ -834,7 +836,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.43.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.43.1.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.43.1.1** The Bleach Six | 2026-12-25 | The Bleach Six: six followers with six ranged attacks, and Cleo as a human | [Play](https://sukonik.github.io/codemark/versions/v0.43.1.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.43.1.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.43.1** Natural Springs | 2026-12-25 | Natural Springs: 20 springs, the Spring Log, drinking and swimming, and four followers with their own swimsuits | [Play](https://sukonik.github.io/codemark/versions/v0.43.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.43.1/m/) | [source](https://github.com/Sukonik/codemark/commit/1f3f033) |
 | **v0.43.0.1** Roadmap to v0.47 | 2026-12-25 | Roadmap to v0.47: springs, camping, Kingdoms 8 to 10 (planning only) | [Play](https://sukonik.github.io/codemark/versions/v0.43.0.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.43.0.1/m/) | [source](https://github.com/Sukonik/codemark/commit/9e66cfe) |
 | **v0.43** The Realist Hero Five | 2026-12-25 | The Realist Hero Five: Lisa, Alice, June, Jean and Ellen, pelt gifts, songs and a charging protector | [Play](https://sukonik.github.io/codemark/versions/v0.43/) | [Phone](https://sukonik.github.io/codemark/versions/v0.43/m/) | [source](https://github.com/Sukonik/codemark/commit/45dbc6c) |
