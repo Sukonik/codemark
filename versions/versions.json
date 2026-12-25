@@ -4,7 +4,7 @@
    "version": "v0.44.7",
    "name": "Chop and Swim",
    "date": "2026-12-25",
-   "commit": "pending",
+   "commit": "10c52d1",
    "summary": "Act chops trees near water again. Swim used to grab the Act button when water was a few tiles away; now it only does when water is right beside you and nothing else is in reach. A white tree Chop button sits beside the Hunt button (key T, rebindable, with a setting to hide it), and a Swim button joins the Boat button at the top right near water and turns into Get out while you swim. Side buttons show their key as a small key cap on desktop, dim when idle, and mirror for left-handed play.",
    "highlights": [
     "Fixed: Swim no longer overrides chopping (or doors and people) near water; Act swims only when water is beside you",
