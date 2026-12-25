@@ -70,7 +70,8 @@
      "since": "v0.14.2",
      "weapon": "tide_cleaver"
     }
-   ]
+   ],
+   "human": true
   },
   {
    "id": "rock_giant",

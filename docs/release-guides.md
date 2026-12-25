@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Boss Sizes and Wanderers (v0.40.9.7)
+
+Boss sizes and Wanderers.
+
 ## Borook (v0.40.9.6.2)
 
 Borook.

@@ -16912,6 +16912,206 @@
     "honey_tea"
    ],
    "tags": "original fantasy RPG Kingdom of Wisdom character Lionheart Guild"
+  },
+  {
+   "id": "nila_dawnflare",
+   "name": "Nila Dawnflare",
+   "x": 461,
+   "y": 110,
+   "cloak": "#4a9a5a",
+   "skin": "#f4e0c8",
+   "role": "High elf archer",
+   "where": "The Fairy Fountain",
+   "lines": [
+    "Nila Dawnflare, archer. Yes, that Dawnflare. Elin is a distant cousin on my mother's side, the side that does not get invited to the good parties.",
+    "I came to the fountain because my ears like quiet. The ears are winning.",
+    "You look like someone who can use an archer. I am an excellent one. I will tell you so several times."
+   ],
+   "doing": [
+    "High elf archer, resting a moment."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "High elf. High elf archer. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Wanderers character"
+  },
+  {
+   "id": "onette_ursula",
+   "name": "Onette Ursula",
+   "x": 477,
+   "y": 143,
+   "cloak": "#c8d0e0",
+   "skin": "#f4dcc8",
+   "role": "Knight of the old school",
+   "where": "Dawnshield Hall",
+   "lines": [
+    "Onette Ursula, knight. Gold hair, a name older than your boots, and the finest sword arm west of anywhere. Do be impressed. Quietly, if you can.",
+    "I did not run from the Dawnshield Knights. I merely discovered a more worthwhile company. You, for instance. For now.",
+    "Yes, I will travel with you. I expect clear orders, decent meals, and the chance to charge something at least once a day."
+   ],
+   "doing": [
+    "Knight, resting a moment."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Knight of the old school. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Wanderers character"
+  },
+  {
+   "id": "mina_pearl",
+   "name": "Mina Pearl",
+   "x": 628,
+   "y": 119,
+   "cloak": "#f4f0e8",
+   "skin": "#f4dcc8",
+   "role": "Young priestess",
+   "where": "The Adventurers' Hall",
+   "lines": [
+    "Mina Pearl, priestess of the Quiet Lantern. I am new at this. Please forgive me if I pray out loud at the wrong moment.",
+    "I can heal, and I can bless a door so it sticks shut. I have used the second more than the first.",
+    "Thank you for asking me. Nobody asks the new priestess. I will do my very best."
+   ],
+   "doing": [
+    "Young priestess, resting a moment."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Young priestess. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Wanderers character"
+  },
+  {
+   "id": "cora_field",
+   "name": "Cora Field",
+   "x": 495,
+   "y": 140,
+   "cloak": "#e8c8a0",
+   "skin": "#f0d0b0",
+   "role": "Farm girl turned adventurer",
+   "where": "The Digit Stalls",
+   "lines": [
+    "Cora Field. I milk cows, mend fences and, apparently, I can swing a pitchfork well enough to scare a goblin. Who knew.",
+    "My uncle said an adventure is just a very long chore. So far he has been right every day.",
+    "I can carry anything, cook anything, and I hum when I am nervous. Sorry in advance."
+   ],
+   "doing": [
+    "Farm girl turned adventurer, resting a moment."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Farm girl turned adventurer. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Wanderers character"
+  },
+  {
+   "id": "wyn_hex",
+   "name": "Wyn Hex",
+   "x": 464,
+   "y": 132,
+   "cloak": "#3a2a5a",
+   "skin": "#f0d8c8",
+   "role": "Witch for hire",
+   "where": "The Grand Library",
+   "lines": [
+    "Wyn Hex, witch for hire. Curses, cures and the occasional lovely evening. First consultation is free. Second is more fun.",
+    "I am what the guilds call 'unconventional'. I am what the street calls 'that one'.",
+    "I will join you. There is a rumor of something worth reading at the other end, and I never miss a rumor."
+   ],
+   "doing": [
+    "Witch for hire, resting a moment."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Witch for hire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Wanderers character"
+  },
+  {
+   "id": "gwyn_ledger",
+   "name": "Gwyn Ledger",
+   "x": 635,
+   "y": 111,
+   "cloak": "#6a7a98",
+   "skin": "#f0d4bc",
+   "role": "Guild clerk, former",
+   "where": "The Adventurers' Hall",
+   "lines": [
+    "Gwyn Ledger, guild clerk. Former. I handled the paperwork for four hundred monster hunts and never once went on one. I would like to see what the forms were about.",
+    "I can find any contract, any clause and any loophole. Combat, less so, but I carry a very heavy stamp.",
+    "Please bring me back with a report. I would hate to lose a good record."
+   ],
+   "doing": [
+    "Guild clerk, former, resting a moment."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Human. Guild clerk, former. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Wanderers character"
+  },
+  {
+   "id": "dorra_stoneblow",
+   "name": "Dorra Stoneblow",
+   "x": 605,
+   "y": 124,
+   "cloak": "#8a5a30",
+   "skin": "#e0b090",
+   "role": "Dwarf shaman",
+   "where": "Brightmetal Forge",
+   "lines": [
+    "Dorra Stoneblow, shaman of the Deep Hearth. I talk to rocks. They are surprisingly rude.",
+    "I am short, loud and right more often than I should be. I also carry a catalyst bag that you should not ever open.",
+    "You have a good gait. Steady. I will walk with you, but I will not be carried."
+   ],
+   "doing": [
+    "Dwarf shaman, resting a moment."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Dwarf. Dwarf shaman. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Wanderers character"
+  },
+  {
+   "id": "tor_kheth",
+   "name": "Tor Kheth",
+   "x": 602,
+   "y": 116,
+   "cloak": "#3a8a5a",
+   "skin": "#8ab878",
+   "role": "Lizard-folk priest",
+   "where": "Tangelo Harbor Office",
+   "lines": [
+    "Tor Kheth, priest of the Slow Sun. I eat cheese, I pray to the ancestors, and I fight with a tail that I do not like to talk about.",
+    "Oh, the words are easy. Cheese is the soul of a good journey, my friend. Cheese.",
+    "I will walk with you. You are warm. Many here are not, and a lizard notices."
+   ],
+   "doing": [
+    "Lizard-folk priest, resting a moment."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Lizard-folk. Lizard-folk priest. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Wanderers character"
   }
  ]
 }

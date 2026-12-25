@@ -2515,12 +2515,12 @@ export class WorldScene extends Phaser.Scene {
         if (n.fx === undefined || n.fstate0 !== 'party') { n.fx = n.s.x; n.fy = n.s.y; }
         n.fstate0 = 'party';
         const rank = this.trailAt((idx + 1) * G.followerGap(n.id));
-        const goal=def.role==='combat'&&!n.downUntil&&G.compShown(n.id)&&followerPattern(settings)!=='hold'?meleeGoal(this.slimes,{x:n.fx,y:n.fy},S.pos,settings,G.followerWeapon(n.id),ctx):null;
-        const chase=goal&&this.allyHostile(goal.target,ctx)&&Math.hypot(n.fx-S.pos.x,n.fy-S.pos.y)<300;
+        const goal=n.charge&&n.charge.target.hp>0?{x:n.charge.target.x,y:n.charge.target.y,target:n.charge.target}:def.role==='combat'&&!n.downUntil&&G.compShown(n.id)&&followerPattern(settings)!=='hold'?meleeGoal(this.slimes,{x:n.fx,y:n.fy},S.pos,settings,G.followerWeapon(n.id),ctx):null;
+        const chase=goal&&this.allyHostile(goal.target,ctx)&&Math.hypot(n.fx-S.pos.x,n.fy-S.pos.y)<(n.charge?420:300);
         const p=chase?{x:goal.x,y:goal.y-4}:rank, dx=p.x-n.fx,dy=p.y+4-n.fy,d=Math.hypot(dx,dy);
         if (d > 300) { n.fx = p.x; n.fy = p.y + 4; }                            // far behind (a load or a long sleep): rejoin at once
         else if (d > 5) {                                                       // a deadband and a speed cap, so they glide instead of jittering
-          const m = Math.min(d, Math.min(SPEED * 1.15, d * 7) * dt);
+          const m = Math.min(d, Math.min(SPEED * (n.charge ? 2.1 : 1.15), d * 7) * dt);
           if(chase){const body={x:n.fx,y:n.fy};this.moveBody(body,dx/d*m,dy/d*m);n.fx=body.x;n.fy=body.y;}else{n.fx += dx / d * m; n.fy += dy / d * m;} n.walking = time;
           if (Math.abs(dx) > 2) n.s.setFlipX(dx < 0);
         }
@@ -2532,6 +2532,8 @@ export class WorldScene extends Phaser.Scene {
         if (def.heal) this.followerHeal(n, def, time);
         if (def.power) this.followerPower(n, def, time);
         this.followerBanter(n, def, time);
+        if (def.charge) this.followerCharge(n, def, time, ctx);
+        if (idx === 0) this.pairBanter(time);
       } else {
         n.fstate0 = '';
         const wait = G.waitingAt(n.id), slot = wait ? G.residentSlot(n.id) : null, want = wait ? 'wait:' + wait + (slot ? ':in:' + slot.room + ':' + Math.floor(G.S.time.min / 180) : '') : 'home';
@@ -2657,6 +2659,30 @@ export class WorldScene extends Phaser.Scene {
     this.tweens.add({ targets: n.s, angle: n.s.flipX ? -9 : 9, duration: 90, yoyo: true });   // a quick lunge instead of a floating blade
   }
   // Followers chatter now and then with lines of their own (8 from the start, 4 more with kinship, 6 more with romance).
+  // v0.40.9.7: a follower with `charge` (Onette) asks to rush a group of foes (or a few goblins), dashes in and hits hard, then calls for your help.
+  followerCharge(n, def, time, ctx) {
+    const c = def.charge, S = G.S; if (!c || !followerAuto(S.followers.settings) || n.downUntil || !G.compShown(n.id)) return;
+    if (n.charge) {
+      const t = n.charge.target;
+      if (time > n.charge.until || t.hp <= 0) { const t0 = n.charge; n.charge = null; this.float(n.s.x, n.s.y - 50, 'help!', '#ffd36a'); subtitle(n.name.split(' ')[0], c.callBack[Math.floor(Math.random() * c.callBack.length)], { kind: G.subKind(n.id) }); return; }
+      if (time > n.charge.hitAt && Math.hypot(t.x - n.fx, t.y - n.fy) < 46) { n.charge.hitAt = time + 450; this.hitSrc = 'melee'; const h = G.followerDamage(n.id); t.by = null; this.hurtSlime(t, Math.max(2, Math.round(h.dmg * (c.mult || 1.6))), (t.x - n.fx) * 0.2, (t.y - n.fy) * 0.2, 'melee', []); this.tweens.add({ targets: n.s, angle: n.s.flipX ? -14 : 14, duration: 90, yoyo: true }); }
+      return;
+    }
+    if (time < (n.chargeCd || 0) || time < (this.chargeLook || 0)) return; this.chargeLook = time + 1200;
+    const foes = this.slimes.filter(sl => sl.hp > 0 && !sl.cfg?.dboss && Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 280 && this.allyHostile(sl, ctx));
+    const gob = foes.filter(sl => /goblin|goober/i.test((sl.kind || '') + ' ' + (sl.cfg?.name || ''))).length;
+    if (foes.length < (c.minFoes || 3) && gob < (c.goblins || 2)) return;
+    foes.sort((a, b) => Math.hypot(a.x - n.fx, a.y - n.fy) - Math.hypot(b.x - n.fx, b.y - n.fy));
+    n.charge = { target: foes[0], until: time + (c.ms || 3200), hitAt: time }; n.chargeCd = time + (c.cooldownMs || 45000);
+    subtitle(n.name.split(' ')[0], (gob >= (c.goblins || 2) && c.askGoblins ? c.askGoblins : c.ask)[Math.floor(Math.random() * 3) % (gob >= (c.goblins || 2) && c.askGoblins ? c.askGoblins : c.ask).length], { kind: G.subKind(n.id) });
+  }
+  pairBanter(time) {   // two followers who know each other talk once in a while (data: followers.json pairs)
+    const [lo, hi] = G.D.followers.banterEveryMs || [60000, 110000];
+    if (!this.nextPair) this.nextPair = time + 20000; if (time < this.nextPair || G.S.flags.noBanter || G.followerTalk() !== 'often') return;
+    this.nextPair = time + lo + Math.random() * (hi - lo);
+    const t = G.nextPairTalk(); if (!t) return;
+    t.lines.forEach(([who, text], i) => this.time.delayedCall(i * 3800, () => subtitle(who, text, { kind: G.subKind(G.D.followers.followers.find(f => G.npcInfo(f.id)?.name.startsWith(who))?.id || '') })));
+  }
   followerBanter(n, def, time) {
     const [lo, hi] = G.D.followers.banterEveryMs || [60000, 110000];
     if (!n.nextBanter) n.nextBanter = time + lo + Math.random() * (hi - lo);

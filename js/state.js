@@ -82,7 +82,7 @@ function defaults() {
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {}, slots: [null, null, null, null] },   // v0.12.8: four quick-cast slots
     markbook: { met: {}, lore: [] },   // v0.29.3: lore = ids of knowledge entries you have unlocked
-    followers: { cap: 4, wardrobe: {}, packs: {}, party: [], waiting: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {}, lives: { done: {}, story: {}, warned: {}, reactDay: {}, said: {} } },   // v0.40.9.3: personal milestones, stories told, mob warnings given, chatter days
+    followers: { cap: 4, wardrobe: {}, packs: {}, pairSaid: {}, party: [], waiting: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {}, lives: { done: {}, story: {}, warned: {}, reactDay: {}, said: {} } },   // v0.40.9.3: personal milestones, stories told, mob warnings given, chatter days
     land: { plots: {} },
     yuhold: { parties: 0, lastParty: -99 },
     guilds: {},
@@ -550,6 +550,16 @@ export function followerReact(npcId) {   // a companion adds a thought after you
   const pool = r.npcs?.[npcId] || ((Math.random() < 0.5) ? r.any : null); if (!pool?.length) return null;
   L.reactDay[id] = day + ':' + npcId; return { name: npcInfo(id).name, line: pool[Math.floor(Math.random() * pool.length)] };
 }
+// v0.40.9.7 pairs: two followers who know each other talk when both travel with you (data/followers.json `pairs`); the first exchange is their thanks to you
+export function nextPairTalk() {
+  const done = (S.followers.pairSaid ||= {});
+  for (const p of FD().pairs || []) {
+    if (!partyIds().includes(p.a) || !partyIds().includes(p.b)) continue;
+    const key = p.a + '+' + p.b, n = done[key] || 0; if (n >= p.talks.length) continue;
+    done[key] = n + 1; return { key, lines: p.talks[n] };
+  }
+  return null;
+}
 export function followerMobAdvice(kind) {   // a medic who knows the creature warns you the first time you meet it
   const L = lives(); if (L.warned[kind]) return null;
   for (const id of partyIds()) { const a = followerDef(id)?.life?.mobAdvice; const line = a?.[kind]; if (line) { L.warned[kind] = 1; return { name: npcInfo(id).name, line }; } }
@@ -678,7 +688,8 @@ export function offerWhy(id, kind) {         // why the necklace or ring cannot 
   if (!isActive(id)) return 'They must be with you';
   if (kind === 'kinship') {
     if (m.bond.romance || m.bond.kinship) return 'Already sealed';
-    if (d.kin < f.kinship.from) return `Kinship opens at ${f.kinship.from} days together (${d.kin} so far)`;
+    const kf = followerDef(id)?.kinFrom ?? f.kinship.from;   // v0.40.9.7: some people warm to you faster (data: kinFrom)
+    if (d.kin < kf) return `Kinship opens at ${kf} days together (${d.kin} so far)`;
     if (!(S.inv[f.kinship.item] > 0)) return 'You need a Silver Kin Necklace (any inn)';
     return '';
   }

@@ -3,7 +3,7 @@ import {tickSummons,clearSummons} from './sovereign-summons.js';
 // boss rules from js/boss.js and data/bosses.json. Everything here is drawing and wiring; the rules are tested in Node.
 import * as G from './state.js';
 import { UI, toast, dialog, lumen, refreshHud, banner } from './ui.js';
-import { makeBossArt, loadPoseArt } from './bossart.js';
+import { makeBossArt, loadPoseArt, bossDisplaySize } from './bossart.js';
 import { makeDragonArt } from './dragonart.js';
 import { jonDown, jonAfterBoss } from './jon.js';
 import { mirageSpawn, popClone, mirageTick, realShadow, poseKey, poseData, clawFan, tailSweep, victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
@@ -92,7 +92,7 @@ function arenaOf(d) { const [a, b, c, e] = d.arena; return [a * T, b * T, (c + 1
 
 function spawnBoss(sc, d) {
   const def = G.bossOf(d.id); if (!def || !G.bossReady(def.id) || sc.dun.boss) return;
-  const [bx, by] = d.bossAt, x = bx * T + 16, y = by * T + 16, [w, h] = def.size;
+  const [bx, by] = d.bossAt, x = bx * T + 16, y = by * T + 16, [w, h] = bossDisplaySize(sc, def);
   const s = sc.add.image(x, y, 'boss_' + def.art).setOrigin(0.5, 0.92).setDisplaySize(w, h).setDepth(y).setAlpha(0);
   sc.tweens.add({ targets: s, alpha: 1, duration: 700 });
   const cfg = { name: def.name, tier: 'boss', hp: def.hp, damage: def.damage, speed: def.speed, xp: def.xp, hitMs: def.hitMs, big: true, dboss: def };

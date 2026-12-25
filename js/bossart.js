@@ -56,6 +56,22 @@ function loadFileArt(scene, key, url) {
 export function loadPoseArt(scene, def) {
   for (const k of Object.keys(def.poses || {})) { const key = 'boss_urulok_' + k; if (!scene.textures.exists(key)) loadFileArt(scene, key, 'art/urulok_' + k + '.webp'); }
 }
+// v0.40.9.7 boss size pass: a human in a boss fight is drawn at the same size as that person walking around (about 35 px of figure), whatever size the picture file is.
+// The old fixed boxes stretched square 288 or 384 px pictures to 44x62 or 64x64 and made people up to 1.5 times too big, and squashed some.
+const NPC_FIGURE = 35;
+export function bossDisplaySize(scene, def) {
+  const key = 'boss_' + def.art;
+  if (!(def.human || def.paper) || !scene.textures.exists(key)) return def.size;
+  scene._bossFig ||= {};
+  if (!scene._bossFig[key]) {
+    const im = scene.textures.get(key).getSourceImage(), cv2 = document.createElement('canvas'); cv2.width = im.width; cv2.height = im.height;
+    const x = cv2.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, cv2.width, cv2.height).data; let y0 = 1e9, y1 = -1;
+    for (let y = 0; y < cv2.height; y++) for (let xx = 0; xx < cv2.width; xx++) if (d[(y * cv2.width + xx) * 4 + 3] > 40) { if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    scene._bossFig[key] = { w: im.width, h: im.height, fig: Math.max(1, y1 - y0 + 1) };
+  }
+  const f = scene._bossFig[key], mul = def.paper?.tall ? 1.08 : def.paper?.small ? 0.9 : 1, H = NPC_FIGURE * mul * f.h / f.fig;
+  return [Math.round(H * f.w / f.h), Math.round(H)];
+}
 export function makeBossArt(scene, recipe, duels, people) {
   for (const d of Object.values(duels || {})) if (d?.def?.paper) v6Figure(scene, 'boss_' + d.def.art, people?.[d.npc]);
   // The Salt-Knight: a duelist only a little taller than you. Dark salt-crusted plate, a tattered blue sash, one curved blade.

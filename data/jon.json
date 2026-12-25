@@ -99,7 +99,8 @@
    "shockRadius": 96,
    "shockDmg": 6,
    "shockWindup": 650
-  }
+  },
+  "human": true
  },
  "gold": {
   "first": 1500,
@@ -229,7 +230,8 @@
     "hitMs": 950,
     "meleeMult": 0.5,
     "mechanic": "duel",
-    "duelId": "vera"
+    "duelId": "vera",
+    "human": true
    },
    "gold": {
     "first": 300,
