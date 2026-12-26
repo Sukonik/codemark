@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Living Estates (v0.46.7)
+
+Living Estates.
+
 ## Landing and Menus (v0.46.6)
 
 Landing and Menus.

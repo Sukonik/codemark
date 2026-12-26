@@ -3229,7 +3229,7 @@ function renderEstates() {
   const cur = all.find(e => e.id === estSel), card = cs.find(c => c.id === estSel);
   const opts = all.map(e => `<option value="${esc(e.id)}" ${e.id === estSel ? 'selected' : ''}>${esc(e.estate)} · Kingdom ${e.kingdom}${e.owned ? '' : ' (not yet yours)'}</option>`).join('');
   const body = card ? estateCard(card) : `<section class="estate"><h3 class="section">${esc(cur.estate)}</h3><p class="note">Kingdom ${cur.kingdom} · home of ${esc(cur.owner)} · pays ${cur.range[0]} to ${cur.range[1]} gold a day once it is yours.<br>${esc(cur.text)}${cur.country ? `<br>Built as ${esc(cur.country)}.` : ''}</p><p class="empty">${esc(cur.owner)} hands you the deed when they join you. Find them in their home town.</p></section>`;
-  return `<p class="note"><b>Property directory</b>: ${cs.length} of 16 estates. ${cs.length ? `They earn about ${Math.round(per)} gold a day together (${life} so far), even while their owners travel. The morning commerce report lands in your Log and Daily Profits.` : 'Golden Society members give you the deed to their estate when they join you.'}</p>
+  return `<p class="note"><b>Property directory</b>: ${cs.length} of ${all.length} estates. ${cs.length ? `They earn about ${Math.round(per)} gold a day together (${life} so far), even while their owners travel. The morning commerce report lands in your Log and Daily Profits.` : 'Golden Society members give you the deed to their estate when they join you.'}</p>
   <label class="row"><span class="grow"><b>Estate</b></span><select data-estsel aria-label="Choose an estate">${opts}</select></label>${body}`;
 }
 function bindEstates(body) {

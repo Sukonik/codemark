@@ -3532,7 +3532,7 @@ export function horseBuy(coat) {
   if (!S.mounts.horse) S.mounts.horse = h; else S.castle.horses.push(h);
   logEvent(`Bought ${name}, a ${c.name.toLowerCase()} horse`); emit('horse'); autosave(); return { ok: true, msg: `${name} is yours.` };
 }
-export const breedDef = id => (CS().dogs?.breeds || []).find(b => b.id === id);
+export const breedDef = id => (CS().dogs?.breeds || []).find(b => b.id === id) || (PETS().adoptOnly || []).find(b => b.id === id);
 export const dogOut = () => S.castle?.dog ? breedDef(S.castle.dog) : null;
 // A breed may have exactly one modest specialty. No stacking, no new save schema.
 export function dogBehavior(id) {
@@ -3554,7 +3554,7 @@ export const petDefs = k => (k === 'dog' ? CS().dogs?.breeds : k === 'cat' ? PET
 // v0.33.1 Reef fish pets: optional (Menu > Settings), they swim with you underwater and rest at camp on land. Bold fish fight, calm fish find reef goods.
 export const fishOn = () => S?.prefs?.fishPets === true;   // v0.38.12: off until you turn it on in Settings
 export function fishFind(id) { const d = petDef(id), f = d?.finds; if (!f) return null; give(f, 1); return f; }
-export const petDef = id => petDefs(petKind(id)).find(x => x.id === id);
+export const petDef = id => petDefs(petKind(id)).find(x => x.id === id) || (PETS().adoptOnly || []).find(x => x.id === id);   // v0.46.7: the Society's pets are given, never sold
 export const petOutId = k => (k === 'dog' ? S.castle?.dog : S.pets?.out?.[k]) || null;
 const setOut = (k, id) => { if (k === 'dog') S.castle.dog = id; else S.pets.out[k] = id; };
 export const petOutIds = () => KINDS.map(petOutId).filter(Boolean);
@@ -4376,10 +4376,10 @@ export const estateIds = () => Object.keys(S?.estates?.owned || {});
 export const estateOwned = id => !!S?.estates?.owned[id];
 export function grantEstate(id) {
   const d = estateDef(id); if (!d || !S.estates || S.estates.owned[id]) return false;
-  const total = Object.keys(S.estates.owned).length + 1;
+  const soc = d.society || 'golden', total = Object.keys(S.estates.owned).filter(i => (estateDef(i)?.society || 'golden') === soc).length + 1, of = Object.values(ED().members).filter(m => (m.society || 'golden') === soc).length;
   S.estates.owned[id] = { since: S.time.day, lifetime: 0, customers: 0, visits: 0, ledger: [], today: { day: 0, gold: 0, customers: 0 }, banner: d.banner };
-  logEvent(`${npcInfo(id).name} gave you the deed to ${d.estate} (${total} of 16). It pays ${d.gold[0]} to ${d.gold[1]} gold a day`);
-  emit('estate', { id, estate: d.estate, total }); checkDeeds(); checkSkillCrests(); return true;
+  logEvent(`${npcInfo(id).name} gave you the deed to ${d.estate} (${total} of ${of}). It pays ${d.gold[0]} to ${d.gold[1]} gold a day`);
+  emit('estate', { id, estate: d.estate, total, of }); checkDeeds(); checkSkillCrests(); return true;
 }
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 function estateDawn() {
