@@ -18282,6 +18282,359 @@
    "likes": [
     "green_tea"
    ],
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "quest": "meet_the_sixteen"
+  },
+  {
+   "id": "jon_timber",
+   "name": "Jon Timber",
+   "x": 253,
+   "y": 163,
+   "cloak": "#a04a8a",
+   "skin": "#d8a878",
+   "role": "Singer and entertainer",
+   "where": "Timberlake Grand Manor, Kingdom 9",
+   "lines": [
+    "Jon Timber. Singer, dancer, professional charmer. Two of those are jobs.",
+    "The cherry blossoms were my idea. The rabbits arrived on their own, and I have not had the heart to ask them to leave.",
+    "Stand still a moment. There is a song in the air. There usually is."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Singer and entertainer. Member 01 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "sean_carnival",
+   "name": "Sean Carnival",
+   "x": 231,
+   "y": 151,
+   "cloak": "#2a3a5a",
+   "skin": "#d8a878",
+   "role": "Investor and music executive",
+   "where": "Carnival Grand Palace, Kingdom 9",
+   "lines": [
+    "Sean Carnival. I invest in things before they are obvious. You are, I notice, not yet obvious.",
+    "Every mandarin tree on this hill was a partnership. The trees did not read the contract, and they are doing wonderfully.",
+    "Be measured. Be early. Pour the tea slowly so the other person speaks first."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Investor and music executive. Member 02 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "pat_fishman",
+   "name": "Pat Fishman",
+   "x": 233,
+   "y": 229,
+   "cloak": "#3a8aa8",
+   "skin": "#d8a878",
+   "role": "Musician and coastal resort owner",
+   "where": "Fishman Bay Resort, Kingdom 9",
+   "lines": [
+    "G'day. Pat Fishman. Resort, boat, guitar, in that order, depending on the wind.",
+    "The bay is flat and warm and honestly the best thing I have ever invested in. Swim whenever you like.",
+    "Beach party Saturday. Bring nothing. Well, bring a hat."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Musician and coastal resort owner. Member 03 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "gene_bowman",
+   "name": "Gene Bowman",
+   "x": 235,
+   "y": 187,
+   "cloak": "#3a6a7a",
+   "skin": "#d8a878",
+   "role": "Electronic producer and sound engineer",
+   "where": "Bowman Highland Estate, Kingdom 9",
+   "lines": [
+    "Gene Bowman. I make sounds that have not been invented yet, then I invent a reason for them.",
+    "The oolong grows on the slope behind the house. It likes bass. I have no evidence. It tastes better.",
+    "If you hear a hum at night, it is the garden. Or the studio. Both are fine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Electronic producer and sound engineer. Member 04 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "nako_gold",
+   "name": "Nako Gold",
+   "x": 264,
+   "y": 217,
+   "cloak": "#c9a43a",
+   "skin": "#d8a878",
+   "role": "Tech entrepreneur and inventor",
+   "where": "Goldhaven Grand Estate, Kingdom 9",
+   "lines": [
+    "Nako Gold. Inventor, musician, investor, and a very lazy cook.",
+    "I built the lanterns on the lake to answer to a tune. They answer to about half of them. We are working on the other half.",
+    "Lumen? Your little light? I would very much like to take her apart and put her back together better. I will ask nicely first."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Tech entrepreneur and inventor. Member 05 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "hank_bushman",
+   "name": "Hank Bushman",
+   "x": 214,
+   "y": 197,
+   "cloak": "#5a6a3a",
+   "skin": "#d8a878",
+   "role": "Electronic musician and woodland lodge owner",
+   "where": "Bushman Wilderness Lodge, Kingdom 9",
+   "lines": [
+    "Hank Bushman. I run the lodge, and I make the noises that echo around it.",
+    "The plains are quiet at dawn. I record the quiet, then I turn it up until the owls complain.",
+    "Hunting season is a suggestion here. We bag pheasant and photographs, in that order of fuss."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Electronic musician and woodland lodge owner. Member 06 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "harold_scoot",
+   "name": "Harold Scoot",
+   "x": 275,
+   "y": 169,
+   "cloak": "#8a2a2a",
+   "skin": "#d8a878",
+   "role": "Electronic performer and entertainment magnate",
+   "where": "Thunderwave Palace, Kingdom 9",
+   "lines": [
+    "Harold Scoot. I have filled arenas, and I have filled the cliffs. The cliffs are louder.",
+    "Thunderwave Palace gets its name from the sea. We just hired the percussion.",
+    "If you want to be on the guest list, be loud once and charming twice."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Electronic performer and entertainment magnate. Member 07 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "benji_goldman",
+   "name": "Benji Goldman",
+   "x": 258,
+   "y": 195,
+   "cloak": "#8a7a4a",
+   "skin": "#d8a878",
+   "role": "Melodic producer and luxury host",
+   "where": "Goldsound Villa, Kingdom 9",
+   "lines": [
+    "Benji Goldman. Producer, host, and a person who has stopped apologizing for liking soft pillows.",
+    "Goldsound Villa has a room for every mood. The seventh is just for sighing.",
+    "The lake is loudest at night. Come and sit. I will do the tea."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Melodic producer and luxury host. Member 08 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "willow_moonvale",
+   "name": "Willow Moonvale",
+   "x": 217,
+   "y": 171,
+   "cloak": "#6a8a6a",
+   "skin": "#d8a878",
+   "role": "Musician, artist and gardener",
+   "where": "Moonvale Sanctuary, Kingdom 9",
+   "lines": [
+    "Willow Moonvale. I grow, I paint, I hum. The order depends on the weather.",
+    "The sanctuary is open to anyone gentle with plants. The plants will tell me if you are not.",
+    "My cat, Sage, has opinions about visitors. She is usually right."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Musician, artist and gardener. Member 09 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "amy_zandy",
+   "name": "Amy Zandy",
+   "x": 261,
+   "y": 179,
+   "cloak": "#a04a6a",
+   "skin": "#d8a878",
+   "role": "Performer and fashion designer",
+   "where": "Velvet Theatre Palace, Kingdom 9",
+   "lines": [
+    "Amy Zandy. Performer, designer, theatre owner. The velvet curtain is mine and so is the opinion about your hat.",
+    "The Velvet Theatre opens at eight. Dress for it. Everyone else will.",
+    "I design for people who say they do not care about clothes. They care the most."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Performer and fashion designer. Member 10 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "dia_valentine",
+   "name": "Dia Valentine",
+   "x": 261,
+   "y": 151,
+   "cloak": "#9ab0c8",
+   "skin": "#d8a878",
+   "role": "Jewelry designer and entertainer",
+   "where": "Diamond Court Estate, Kingdom 9",
+   "lines": [
+    "Dia Valentine. I make small things that cost large amounts, and I enjoy both parts.",
+    "A diamond is only carbon with good publicity. I am the publicity.",
+    "Come to the Court. I will show you the bracelet that took a year and a very patient cat."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Jewelry designer and entertainer. Member 11 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "alice_lucky",
+   "name": "Alice Lucky",
+   "x": 265,
+   "y": 163,
+   "cloak": "#d0a030",
+   "skin": "#d8a878",
+   "role": "Entertainer, merchant and investor",
+   "where": "Lucky Gold Palace, Kingdom 9",
+   "lines": [
+    "Alice Lucky. Everyone assumes I got lucky. I did. Then I worked every day after.",
+    "The palace has a room full of gold cats. It is not subtle. I am not subtle.",
+    "Make a wish at the fountain. Then do something about it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Entertainer, merchant and investor. Member 12 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "ruby_rose",
+   "name": "Ruby Rose",
+   "x": 275,
+   "y": 203,
+   "cloak": "#a02a3a",
+   "skin": "#d8a878",
+   "role": "Fashion entrepreneur and club owner",
+   "where": "Ruby Crown Villa, Kingdom 9",
+   "lines": [
+    "Ruby Rose. Fashion, music, a private club with a very long guest list and a very short bouncer.",
+    "The villa sits on the cliff so the sunsets have to come to me.",
+    "My dog Ruby thinks she is the owner. She might be. Do not argue with her."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Fashion entrepreneur and club owner. Member 13 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "jade_ash",
+   "name": "Jade Ash",
+   "x": 253,
+   "y": 241,
+   "cloak": "#2a8a6a",
+   "skin": "#d8a878",
+   "role": "Musician and tropical resort owner",
+   "where": "Emerald Caribbean Palace, Kingdom 9",
+   "lines": [
+    "Jade Ash. Island music, island rules: slow down and it will find you.",
+    "The palace is open to the breeze on every side. We lose a hat a week. We call it tithing.",
+    "If you swim, swim toward the sunset. It is the polite direction."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Musician and tropical resort owner. Member 14 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "ashley_luna",
+   "name": "Ashley Luna",
+   "x": 222,
+   "y": 249,
+   "cloak": "#5a4a8a",
+   "skin": "#d8a878",
+   "role": "Musician and hospitality host",
+   "where": "Moonlight Caribbean Estate, Kingdom 9",
+   "lines": [
+    "Ashley Luna. I sing when it is dark and pour tea when it is dusk.",
+    "The Moonlight Estate has a deck over the water. The stars are better there. I did not arrange that, but I will take credit.",
+    "My cat, Luna, owns the best chair in the house. She is on it now. Do not take it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Musician and hospitality host. Member 15 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "shani_lee",
+   "name": "Shani Lee",
+   "x": 271,
+   "y": 249,
+   "cloak": "#c0802a",
+   "skin": "#d8a878",
+   "role": "Musician and luxury hospitality host",
+   "where": "Golden Orchid Palace, Kingdom 9",
+   "lines": [
+    "Shani Lee. Welcome to the Golden Orchid. Please touch nothing and enjoy everything.",
+    "The orchids are older than the palace. We built around them out of respect.",
+    "There is a path behind the palace that goes into the jungle. I have been told not to mention it. I have not mentioned it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Musician and luxury hospitality host. Member 16 of the Platinum Society. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
    "tags": "original fantasy RPG Kingdom 9 character"
   }
  ]

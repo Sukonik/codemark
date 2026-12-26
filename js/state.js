@@ -402,10 +402,14 @@ function fresh(m, id) {
 }
 function bump(m, n) { const g = Math.max(0, Math.min(n, DAILY_CAP - m.today, 100 - m.affection)); m.today += g; m.affection += g; return g; }
 // Talking: the first conversation adds the person to the book; later ones give a small bounded gain.
+// v0.45.6 the Sixteen: meeting the houses of the Platinum Society sets flags the quest waits on
+export const platinumMetNow = () => { if (S) platinumCheck(); };
+export const platinumMet = () => (D.platinum?.sites || []).filter(s => S.markbook.met[s.member]).length;
+function platinumCheck() { const n = platinumMet(); let ch = false; if (n >= 8 && !S.flags.ptMet8) { S.flags.ptMet8 = true; ch = true; } if (n >= 16 && !S.flags.ptMet16) { S.flags.ptMet16 = true; ch = true; } if (ch) { emit('quest'); checkDeeds(); } }
 export function meet(id) {
   if (!S || !npcInfo(id)) return { first: false, gain: 0 };
   let first = false, m = S.markbook.met[id];
-  if (!m) { first = true; m = S.markbook.met[id] = { first: S.time.day, last: S.time.day, affection: 0, today: 0, todayDay: S.time.day }; logEvent(`Met ${npcInfo(id).name}`); }
+  if (!m) { first = true; m = S.markbook.met[id] = { first: S.time.day, last: S.time.day, affection: 0, today: 0, todayDay: S.time.day }; logEvent(`Met ${npcInfo(id).name}`); platinumCheck(); }
   fresh(m, id);
   const talkedToday = m.talkDay === S.time.day;
   m.talkDay = S.time.day; m.last = S.time.day;
