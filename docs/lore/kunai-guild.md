@@ -9,11 +9,11 @@ Bring any other Kunai Guild member in your party to **Tsu Yakushi** in Kagemori 
 | Member | Role | Stays |
 |---|---|---|
 | Tsu Yakushi | Master healer and martial artist; head of the Kunai Guild | Upstairs at the Kunai Guild Hall |
-| Hanae Mizuki | Healer apprentice with a very heavy punch | A room over the Shadowleaf Tea House |
-| Rikuto Ishizuka | Taijutsu trainer, relentless and cheerful | The Training Yard barracks |
-| Inori Hanamura | Florist and mind-reader of the village | A cottage garden behind the Elder's House |
-| Tenko Maruyama | Weaponsmith who has never missed a throw | The forge workshop beside the Guild Hall |
-| Shoji Mushiya | Quiet beetle keeper and tracker | A hut at the forest edge, south of the village |
+| Sake Daien | The Grand Flame: fire-style ninja, proud and fiercely loyal | A cabin at the far end of the Training Yard |
+| Roc Daitoshi | The Great Fighter: taijutsu master, relentless and cheerful | The Training Yard barracks |
+| Ina Shinyu | The Mind Healer: florist, empath and mind-reader of the village | A cottage garden behind the Elder's House |
+| Ten Nigeki | The Double Hit: weapons master who has never missed a throw | The forge workshop beside the Guild Hall |
+| Shi Mushio | The Bug Lord: quiet beetle keeper and tracker | A hut at the forest edge, south of the village |
 | Elder Mori | Elder of Kagemori and keeper of the Guild's old stories | The Elder's House |
 | Sumi | Keeper of the Shadowleaf Tea House | The rooms behind the Shadowleaf Tea House |
 | Ren | Trainer of the Training Yard | The Training Yard barracks |
@@ -22,8 +22,8 @@ Bring any other Kunai Guild member in your party to **Tsu Yakushi** in Kagemori 
 
 | Member | Role | Town | Stays |
 |---|---|---|---|
-| Nobu Hanabi | Loud, loyal wandering ninja who never stops eating | Emberwell, Kingdom 1 | A bed at the Lamplit Cup inn |
-| Kage Tsukioka | Masked scout who is always a little late | Saltby, the frontier | A rented loft over the Saltby market |
-| Kozue Mirei | Illusionist and patient teacher | Lyceria, Kingdom 2 | A guest room at a Lyceria academy |
-| Shinjiro Kumo | Lazy genius strategist who watches clouds | Kingsreach, Kingdom 3 | A bench in the Guildrow garden |
-| Tomoe Kazami | Wind fan fighter and merchant's daughter | Nanhai, Kingdom 8 | A harbor-side inn in Nanhai |
+| Nar Kazama | Loud, loyal wandering ninja who never stops eating | Emberwell, Kingdom 1 | A bed at the Lamplit Cup inn |
+| Ka Raiden | Lightning ninja and masked scout who is always a little late | Saltby, the frontier | A rented loft over the Saltby market |
+| Kuri Seiren | The Pure Lotus: illusionist and patient teacher | Lyceria, Kingdom 2 | A guest room at a Lyceria academy |
+| Shiko Kageshi | The Shadow Master: lazy genius strategist who watches clouds | Kingsreach, Kingdom 3 | A bench in the Guildrow garden |
+| Tem Ogi | The Fan: wind fan fighter and merchant's daughter | Nanhai, Kingdom 8 | A harbor-side inn in Nanhai |

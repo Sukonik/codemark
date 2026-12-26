@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Guild Names (v0.46.10)
+
+Guild Names.
+
 ## Full Guild (v0.46.9)
 
 Full Guild.
