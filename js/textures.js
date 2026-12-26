@@ -737,6 +737,17 @@ export function makeCampKit(scene) {
     ellipse(ctx, 22, 21, 19, 3, 'rgba(0,0,0,.25)'); ctx.fillStyle = '#e8e4d8'; ctx.fillRect(4, 10, 30, 8); ctx.fillStyle = '#d8d2c0'; ctx.fillRect(4, 16, 30, 2);
     ctx.fillStyle = '#6a9ad0'; ctx.beginPath(); ctx.moveTo(28, 10); ctx.lineTo(38, 4); ctx.lineTo(40, 8); ctx.lineTo(32, 14); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#5a4a3a'; ctx.fillRect(6, 18, 2, 4); ctx.fillRect(30, 18, 2, 4);
   });
+  canvas(scene, 'pt_bonfire', 40, 40, (ctx) => {   // v0.46.3: the evening bonfire
+    ellipse(ctx, 20, 36, 15, 3, 'rgba(0,0,0,.3)'); ctx.fillStyle = '#5a3a22'; ctx.save(); ctx.translate(20, 34); ctx.rotate(.5); ctx.fillRect(-12, -2, 24, 4); ctx.rotate(-1); ctx.fillRect(-12, -2, 24, 4); ctx.restore();
+    ctx.fillStyle = '#e8601a'; ctx.beginPath(); ctx.moveTo(8, 32); ctx.quadraticCurveTo(10, 14, 20, 4); ctx.quadraticCurveTo(30, 14, 32, 32); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f8b02a'; ctx.beginPath(); ctx.moveTo(13, 32); ctx.quadraticCurveTo(15, 20, 20, 13); ctx.quadraticCurveTo(26, 20, 27, 32); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#fff0a0'; ctx.beginPath(); ctx.arc(20, 29, 4, 0, 7); ctx.fill();
+  });
+  canvas(scene, 'pt_lightpost', 28, 64, (ctx) => {   // a post with string lights
+    ellipse(ctx, 14, 61, 7, 2, 'rgba(0,0,0,.25)'); ctx.fillStyle = '#6a4a2a'; ctx.fillRect(12, 8, 4, 54);
+    ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(14, 10); ctx.quadraticCurveTo(2, 22, 0, 14); ctx.moveTo(14, 10); ctx.quadraticCurveTo(26, 22, 28, 14); ctx.stroke();
+    for (const [x, y, c] of [[4, 19, '#ffd860'], [9, 20, '#ff9a60'], [19, 20, '#ffd860'], [24, 19, '#ff9a60'], [1, 15, '#ffe890'], [27, 15, '#ffe890']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#ffe890'; ctx.beginPath(); ctx.arc(14, 8, 4, 0, 7); ctx.fill();
+  });
   canvas(scene, 'pt_umbrella', 48, 56, (ctx) => {
     ellipse(ctx, 24, 53, 10, 2.500, 'rgba(0,0,0,.25)'); ctx.fillStyle = '#5a4a3a'; ctx.fillRect(23, 14, 3, 40);
     ctx.fillStyle = '#e0506a'; ctx.beginPath(); ctx.moveTo(2, 18); ctx.quadraticCurveTo(24, -6, 46, 18); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f4f0e8'; ctx.beginPath(); ctx.moveTo(14, 11); ctx.quadraticCurveTo(24, 4, 34, 11); ctx.lineTo(30, 18); ctx.lineTo(18, 18); ctx.closePath(); ctx.fill();

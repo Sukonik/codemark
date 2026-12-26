@@ -12769,6 +12769,60 @@
     "setting": "Kingdom 9",
     "proposed": true
    }
+  ],
+  "Kagemori (proposed)": [
+   {
+    "name": "Tsu Yakushi",
+    "where": "Kagemori, Kingdom 9",
+    "who": "Master healer and martial artist of Kagemori, age 40.",
+    "unique": "Key character of the ninja village. Blonde, simple jade ninja ropes, throws kunai. Follower and Kunai weapon come later.",
+    "design": {
+     "appearance": "Warm blonde ponytail, amber eyes, jade ropes with an ivory trim, V9 recipe.",
+     "signature": "Tsu Yakushi",
+     "hook": "Master healer and martial artist of Kagemori"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Elder Mori",
+    "where": "Kagemori, Kingdom 9",
+    "who": "Elder of Kagemori, age 71.",
+    "unique": "A person of the Kunai Guild village.",
+    "design": {
+     "appearance": "See sprite recipe (V9).",
+     "signature": "Elder Mori",
+     "hook": "Elder of Kagemori"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Sumi",
+    "where": "Kagemori, Kingdom 9",
+    "who": "Keeper of the Shadowleaf Tea House, age 33.",
+    "unique": "A person of the Kunai Guild village.",
+    "design": {
+     "appearance": "See sprite recipe (V9).",
+     "signature": "Sumi",
+     "hook": "Keeper of the Shadowleaf Tea House"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Ren",
+    "where": "Kagemori, Kingdom 9",
+    "who": "Trainer at the Training Yard, age 28.",
+    "unique": "A person of the Kunai Guild village.",
+    "design": {
+     "appearance": "See sprite recipe (V9).",
+     "signature": "Ren",
+     "hook": "Trainer at the Training Yard"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   }
   ]
  },
  "combat_guilds": [

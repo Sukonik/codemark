@@ -4600,6 +4600,7 @@ export function beachDo(id) {
   const B = (S.beach ||= { day: 0, done: [], bondDone: [], beachDay: 0 }); if (B.day !== S.time.day) { B.day = S.time.day; B.done = []; B.bondDone = []; }
   const party = partyIds(), nm = i => (npcInfo(i)?.name || followerDef(i)?.name || 'A friend'), names = party.map(nm);
   const who = !names.length ? 'you' : names.length === 1 ? `you and ${names[0]}` : `you, ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+  if (a.hours && !inHours(hourNow(), a.hours)) return { ok: false, msg: `${a.name} is only at ${a.hours[0] < 12 ? a.hours[0] + ' am' : (a.hours[0] - 12) + ' pm'} to ${a.hours[1] === 24 ? 'midnight' : a.hours[1] < 12 ? a.hours[1] + ' am' : (a.hours[1] - 12) + ' pm'}.` };
   const first = !B.done.includes(a.id); let text = a.text.replace('{who}', who), bonded = 0, got = [];
   if (!first) return { ok: true, msg: RS.lines.done, first: false, bonded: 0, got };
   B.done.push(a.id); S.hp = Math.min(S.maxHp, S.hp + Math.round(S.maxHp * (a.hp || 0))); S.mana = Math.min(D.magic?.mana?.max ?? 100, (S.mana || 0) + (a.mana || 0)); if (a.gold) { S.gold += a.gold; text += ` You take ${a.gold} gold.`; }
@@ -4611,6 +4612,12 @@ export function beachDo(id) {
   logEvent(`Platinum Resort Beach: ${a.name}`); emit('gold'); emit('quest'); autosave();
   return { ok: true, msg: text, first: true, bonded, got, day };
 }
+// v0.46.3: a Society member who is not in your party and whose beach slot is now is at the beach, and a notice stands by their estate
+export function awayAtBeach(id) {
+  const n = npcInfo(id); if (!n?.sched || partyIds().includes(id) || S.followers.waiting?.[id]) return false;
+  const e = n.sched.find(q => inHours(hourNow(), [q.from, q.to])); return !!e?.beach;
+}
+export const beachMood = () => (D.platinum?.beachlife?.moods || []).find(m => inHours(hourNow(), m.hours)) || null;
 export function beachMingle(vacId) {
   const n = npcInfo(vacId); if (!n) return null; const RS = resort(); const line = n.lines[Math.floor(Math.random() * n.lines.length)];
   return { name: n.name, role: n.role, msg: RS.lines.mingle.replace('{name}', n.name) + `"${line}"` };

@@ -27,7 +27,8 @@
     "felix_rowan",
     "hana_maddox",
     "rosa_lindgren"
-   ]
+   ],
+   "beachSlot": "dawn"
   },
   {
    "id": "02",
@@ -58,7 +59,8 @@
     "rhea_brightwater",
     "hana_ashby",
     "milo_eldridge"
-   ]
+   ],
+   "beachSlot": "eve"
   },
   {
    "id": "03",
@@ -87,7 +89,8 @@
     "orin_thornby",
     "juno_quillon",
     "yara_tamsin"
-   ]
+   ],
+   "beachSlot": "noon"
   },
   {
    "id": "04",
@@ -114,7 +117,8 @@
     "suki_winslow",
     "tobias_underhill",
     "kaia_ashby"
-   ]
+   ],
+   "beachSlot": "dawn"
   },
   {
    "id": "05",
@@ -143,7 +147,8 @@
     "ines_tamsin",
     "emil_yarrow",
     "wren_whitlock"
-   ]
+   ],
+   "beachSlot": "noon"
   },
   {
    "id": "06",
@@ -170,7 +175,8 @@
     "lena_carrow",
     "thea_dunmore",
     "milo_winslow"
-   ]
+   ],
+   "beachSlot": "dawn"
   },
   {
    "id": "07",
@@ -200,7 +206,8 @@
     "mira_fernhill",
     "tobias_ashby",
     "hana_carrow"
-   ]
+   ],
+   "beachSlot": "eve"
   },
   {
    "id": "08",
@@ -227,7 +234,8 @@
     "tobias_fernhill",
     "wren_pellam",
     "priya_yarrow"
-   ]
+   ],
+   "beachSlot": "eve"
   },
   {
    "id": "09",
@@ -253,7 +261,8 @@
     "gael_winslow",
     "lena_brightwater",
     "mira_ashgrove"
-   ]
+   ],
+   "beachSlot": "dawn"
   },
   {
    "id": "10",
@@ -282,7 +291,8 @@
     "wren_stroud",
     "kira_yarrow",
     "nico_maddox"
-   ]
+   ],
+   "beachSlot": "noon"
   },
   {
    "id": "11",
@@ -311,7 +321,8 @@
     "rosa_carrow",
     "rafe_fernhill",
     "kaia_bellamy"
-   ]
+   ],
+   "beachSlot": "noon"
   },
   {
    "id": "12",
@@ -341,7 +352,8 @@
     "fia_winslow",
     "lin_underhill",
     "nico_ashby"
-   ]
+   ],
+   "beachSlot": "eve"
   },
   {
    "id": "13",
@@ -369,7 +381,8 @@
     "ugo_fernhill",
     "mei_thornby",
     "kaia_tamsin"
-   ]
+   ],
+   "beachSlot": "dawn"
   },
   {
    "id": "14",
@@ -397,7 +410,8 @@
     "thea_stroud",
     "lin_vale",
     "ivo_norwood"
-   ]
+   ],
+   "beachSlot": "eve"
   },
   {
    "id": "15",
@@ -424,7 +438,8 @@
     "kira_bellamy",
     "vera_dunmore",
     "arlo_carrow"
-   ]
+   ],
+   "beachSlot": "noon"
   },
   {
    "id": "16",
@@ -452,7 +467,8 @@
     "pavel_marlow",
     "zoe_winslow",
     "uma_tamsin"
-   ]
+   ],
+   "beachSlot": "eve"
   }
  ],
  "signs": [
@@ -544,6 +560,182 @@
    "lines": [
     "Two estate towns lie south by the boardwalk: Seaview Row and Coral Lane, serving the houses of Bushman, Scoot, Goldman and Moonvale.",
     "Shops, tea and gossip, all a short walk from the manors."
+   ]
+  },
+  {
+   "id": "notice_01",
+   "x": 249,
+   "y": 164,
+   "away": "jon_timber",
+   "title": "Notice from Timberlake Grand Manor",
+   "lines": [
+    "A neat card pinned to the post: Jon Timber has gone to the beach at dawn. Back late morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_02",
+   "x": 227,
+   "y": 152,
+   "away": "sean_carnival",
+   "title": "Notice from Carnival Grand Palace",
+   "lines": [
+    "A neat card pinned to the post: Sean Carnival has gone to the beach for the evening. Back tomorrow morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_03",
+   "x": 229,
+   "y": 230,
+   "away": "pat_fishman",
+   "title": "Notice from Fishman Bay Resort",
+   "lines": [
+    "A neat card pinned to the post: Pat Fishman has gone to the beach around noon. Back the evening.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_04",
+   "x": 231,
+   "y": 188,
+   "away": "gene_bowman",
+   "title": "Notice from Bowman Highland Estate",
+   "lines": [
+    "A neat card pinned to the post: Gene Bowman has gone to the beach at dawn. Back late morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_05",
+   "x": 260,
+   "y": 218,
+   "away": "nako_gold",
+   "title": "Notice from Goldhaven Grand Estate",
+   "lines": [
+    "A neat card pinned to the post: Nako Gold has gone to the beach around noon. Back the evening.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_06",
+   "x": 210,
+   "y": 198,
+   "away": "hank_bushman",
+   "title": "Notice from Bushman Wilderness Lodge",
+   "lines": [
+    "A neat card pinned to the post: Hank Bushman has gone to the beach at dawn. Back late morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_07",
+   "x": 271,
+   "y": 170,
+   "away": "harold_scoot",
+   "title": "Notice from Thunderwave Palace",
+   "lines": [
+    "A neat card pinned to the post: Harold Scoot has gone to the beach for the evening. Back tomorrow morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_08",
+   "x": 254,
+   "y": 196,
+   "away": "benji_goldman",
+   "title": "Notice from Goldsound Villa",
+   "lines": [
+    "A neat card pinned to the post: Benji Goldman has gone to the beach for the evening. Back tomorrow morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_09",
+   "x": 213,
+   "y": 172,
+   "away": "willow_moonvale",
+   "title": "Notice from Moonvale Sanctuary",
+   "lines": [
+    "A neat card pinned to the post: Willow Moonvale has gone to the beach at dawn. Back late morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_10",
+   "x": 257,
+   "y": 180,
+   "away": "amy_zandy",
+   "title": "Notice from Velvet Theatre Palace",
+   "lines": [
+    "A neat card pinned to the post: Amy Zandy has gone to the beach around noon. Back the evening.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_11",
+   "x": 257,
+   "y": 152,
+   "away": "dia_valentine",
+   "title": "Notice from Diamond Court Estate",
+   "lines": [
+    "A neat card pinned to the post: Dia Valentine has gone to the beach around noon. Back the evening.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_12",
+   "x": 261,
+   "y": 164,
+   "away": "alice_lucky",
+   "title": "Notice from Lucky Gold Palace",
+   "lines": [
+    "A neat card pinned to the post: Alice Lucky has gone to the beach for the evening. Back tomorrow morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_13",
+   "x": 271,
+   "y": 204,
+   "away": "ruby_rose",
+   "title": "Notice from Ruby Crown Villa",
+   "lines": [
+    "A neat card pinned to the post: Ruby Rose has gone to the beach at dawn. Back late morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_14",
+   "x": 249,
+   "y": 242,
+   "away": "jade_ash",
+   "title": "Notice from Emerald Caribbean Palace",
+   "lines": [
+    "A neat card pinned to the post: Jade Ash has gone to the beach for the evening. Back tomorrow morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_15",
+   "x": 218,
+   "y": 250,
+   "away": "ashley_luna",
+   "title": "Notice from Moonlight Caribbean Estate",
+   "lines": [
+    "A neat card pinned to the post: Ashley Luna has gone to the beach around noon. Back the evening.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_16",
+   "x": 267,
+   "y": 250,
+   "away": "shani_lee",
+   "title": "Notice from Golden Orchid Palace",
+   "lines": [
+    "A neat card pinned to the post: Shani Lee has gone to the beach for the evening. Back tomorrow morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
    ]
   }
  ],
@@ -1610,6 +1802,38 @@
     "bond": true,
     "text": "You join the circle of beach regulars. Everyone shares a snack, a story and a terrible joke. {who} fit right in.",
     "gold": 0
+   },
+   {
+    "id": "workout",
+    "name": "Dawn workout",
+    "x": 327,
+    "y": 268,
+    "label": "Join",
+    "hours": [
+     5,
+     10
+    ],
+    "hp": 0.15,
+    "mana": 20,
+    "bond": true,
+    "text": "You join the dawn crew for stretches, a jog along the tide line and a very slow count of breaths. {who} keep pace. The sea is the color of pearl and nobody talks above a whisper.",
+    "gold": 0
+   },
+   {
+    "id": "dance",
+    "name": "Dance by the bonfire",
+    "x": 326,
+    "y": 283,
+    "label": "Dance",
+    "hours": [
+     18,
+     24
+    ],
+    "hp": 0.1,
+    "mana": 25,
+    "bond": true,
+    "text": "The band plays, the bonfire pops and the whole beach dances badly together. {who} dance until their feet give out.",
+    "gold": 0
    }
   ],
   "beachDay": {
@@ -1627,5 +1851,140 @@
    "mingle": "{name} grins. ",
    "day": "Beach Day!"
   }
+ },
+ "notices": [
+  "notice_01",
+  "notice_02",
+  "notice_03",
+  "notice_04",
+  "notice_05",
+  "notice_06",
+  "notice_07",
+  "notice_08",
+  "notice_09",
+  "notice_10",
+  "notice_11",
+  "notice_12",
+  "notice_13",
+  "notice_14",
+  "notice_15",
+  "notice_16"
+ ],
+ "beachlife": {
+  "_note": "v0.46.3 (DRAFT). Time of day at the Platinum Resort Beach. Society members have slots (dawn 5 to 10, noon 11 to 17, evening 18 to 24); notices by their estates show while they are away. Decor has hours.",
+  "slots": {
+   "dawn": [
+    5,
+    10
+   ],
+   "noon": [
+    11,
+    17
+   ],
+   "eve": [
+    18,
+    24
+   ]
+  },
+  "members": {
+   "jon_timber": "dawn",
+   "sean_carnival": "eve",
+   "pat_fishman": "noon",
+   "gene_bowman": "dawn",
+   "nako_gold": "noon",
+   "hank_bushman": "dawn",
+   "harold_scoot": "eve",
+   "benji_goldman": "eve",
+   "willow_moonvale": "dawn",
+   "amy_zandy": "noon",
+   "dia_valentine": "noon",
+   "alice_lucky": "eve",
+   "ruby_rose": "dawn",
+   "jade_ash": "eve",
+   "ashley_luna": "noon",
+   "shani_lee": "eve"
+  },
+  "decor": [
+   {
+    "kind": "bonfire",
+    "x": 324,
+    "y": 281,
+    "hours": [
+     18,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 321,
+    "y": 266,
+    "hours": [
+     17,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 321,
+    "y": 276,
+    "hours": [
+     17,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 333,
+    "y": 266,
+    "hours": [
+     17,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 333,
+    "y": 276,
+    "hours": [
+     17,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 324,
+    "y": 296,
+    "hours": [
+     17,
+     24
+    ]
+   }
+  ],
+  "moods": [
+   {
+    "hours": [
+     5,
+     10
+    ],
+    "name": "Dawn",
+    "text": "Quiet. Terns, gulls and small crabs on the sand; the dawn crew exercises by the water."
+   },
+   {
+    "hours": [
+     10,
+     18
+    ],
+    "name": "Day",
+    "text": "Locals, vacationers and the estate crowd fill the beach."
+   },
+   {
+    "hours": [
+     18,
+     24
+    ],
+    "name": "Evening",
+    "text": "A bonfire, string lights and the estate crowd come out to party."
+   }
+  ]
  }
 }

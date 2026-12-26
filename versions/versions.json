@@ -1,6 +1,31 @@
 {
  "versions": [
   {
+   "version": "v0.46.3",
+   "name": "Beach Life",
+   "date": "2026-12-26",
+   "commit": "cb67f03",
+   "summary": "The Platinum Resort Beach now changes through the day. Every Society member has a beach slot (dawn, noon or evening) and leaves a notice by their estate saying they went to the beach. Dawn is quiet, with terns, gulls, small crabs, sometimes a bald eagle, and a crew doing tai chi and jogging. Days bring the locals and estate crowd. Evenings bring a bonfire, string lights, a party crowd and dancing. Kagemori, the ninja village, now has people, including Tsu Yakushi with her signature blonde hair in the V9 style.",
+   "highlights": [
+    "All 16 Society members spend part of the day at the beach: 5 at dawn, 5 at noon, 6 in the evening",
+    "A notice by each estate while the owner is at the beach",
+    "Dawn crew, day crowd and evening party crowd, plus a dawn workout and a bonfire dance",
+    "Bonfire and string lights come out in the evening",
+    "Terns, gulls, small crabs and sometimes a bald eagle, all photographable",
+    "Tsu Yakushi (blonde, amber eyes, jade ropes, V9) and three villagers in Kagemori",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "dawn-beach.png",
+    "noon-beach.png",
+    "evening-beach.png",
+    "estate-notice.png",
+    "kagemori.png",
+    "phone-evening-beach.png",
+    "phone-kagemori.png"
+   ]
+  },
+  {
    "version": "v0.46.2",
    "name": "Resort Beach",
    "date": "2026-12-26",
