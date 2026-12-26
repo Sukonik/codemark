@@ -18636,6 +18636,178 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "dao_meiren",
+   "name": "Captain Dao Meiren",
+   "x": 481,
+   "y": 509,
+   "cloak": "#2a3a5a",
+   "skin": "#d8a878",
+   "role": "Captain of the Palace Guard",
+   "where": "The Jade Palace, Kingdom 8",
+   "lines": [
+    "Captain Dao Meiren. This gate has been closed to more people than you have met.",
+    "The Court admits those who have business. Tell me yours. Then tell me again, slower.",
+    "Tea is permitted in the courtyard. Swords are permitted if you are very rude about them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Captain of the Palace Guard. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Empire character",
+   "stages": [
+    {
+     "if": [
+      "k8LandingSeen"
+     ],
+     "unless": [
+      "jadeAdmitted"
+     ],
+     "set": [
+      "jadeAdmitted"
+     ],
+     "lines": [
+      "Captain Dao looks you over, then looks at the sea behind you.",
+      "'You came through the Eighth Gate by sea. Not many do. The Court will see you, Visitor.'",
+      "'Keep your hands visible, your tea warm and your questions short.' The halberds lift."
+     ],
+     "toast": "The Palace gate is open to you"
+    }
+   ]
+  },
+  {
+   "id": "yun_haolan",
+   "name": "Empress Yun Haolan",
+   "x": 485,
+   "y": 521,
+   "cloak": "#b8352a",
+   "skin": "#d8a878",
+   "role": "Empress of the Jade Empire",
+   "where": "The Jade Palace, Kingdom 8",
+   "lines": [
+    "Empress Yun Haolan. Please sit. Everyone stands for me, so I am delighted when someone does not.",
+    "The Empire grows tea, silk, porcelain and quiet. We are good at the last one.",
+    "A signal runs under this palace, under the tea fields, under the sea. We did not make it. We learned to listen to it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Empress of the Jade Empire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Empire character",
+   "stages": [
+    {
+     "if": [
+      "eighthProof"
+     ],
+     "unless": [
+      "jadeEmpressTold"
+     ],
+     "set": [
+      "jadeEmpressTold"
+     ],
+     "lines": [
+      "Empress Yun Haolan listens while you describe the oldest log. She does not interrupt, which is how you know she is paying attention.",
+      "'Not Jon. Not Alex. Someone older.' She looks out over the courtyard. 'My grandmothers heard the signal before there was a palace here. They built the towers to answer it.'",
+      "'We do not know who started it. We know it is kind. That is enough to build an empire on. Thank you for reading what we could not.'"
+     ],
+     "toast": "The Signal Archive: someone older than Jon and Alex began it"
+    }
+   ]
+  },
+  {
+   "id": "wen_zhiyuan",
+   "name": "Prince Consort Wen Zhiyuan",
+   "x": 489,
+   "y": 521,
+   "cloak": "#3a5a4a",
+   "skin": "#d8a878",
+   "role": "Prince Consort",
+   "where": "The Jade Palace, Kingdom 8",
+   "lines": [
+    "Wen Zhiyuan. I married into the palace and discovered it has more staircases than rooms.",
+    "The Empress rules. I pour the tea and remember her appointments. It is a fair division.",
+    "If you need advice on gardens, I am very qualified. On politics, I am merely married."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Prince Consort. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Empire character"
+  },
+  {
+   "id": "yun_tairan",
+   "name": "Princess Yun Tairan",
+   "x": 481,
+   "y": 523,
+   "cloak": "#8a4a7a",
+   "skin": "#d8a878",
+   "role": "Heir of the Jade Empire",
+   "where": "The Jade Palace, Kingdom 8",
+   "lines": [
+    "Princess Yun Tairan. I am the heir, which means I read twice as much and sleep half as much.",
+    "My mother says a ruler listens first. I am practicing. This is me, listening.",
+    "If you have been to the Island of Platinum, tell me everything. They send us tea and I would like to send them questions."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Heir of the Jade Empire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Empire character"
+  },
+  {
+   "id": "mo_gaoyin",
+   "name": "Chancellor Mo Gaoyin",
+   "x": 488,
+   "y": 524,
+   "cloak": "#2a4a6a",
+   "skin": "#d8a878",
+   "role": "Chancellor of the Jade Court",
+   "where": "The Jade Palace, Kingdom 8",
+   "lines": [
+    "Chancellor Mo Gaoyin. I manage the Court's paper, which is most of the Court.",
+    "A signal answered the day the Eighth Gate opened. I would like to know why. The Archive may say. Few can read it.",
+    "The Court counts gifts, deeds and manners. We count them honestly, at least in public."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Chancellor of the Jade Court. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Empire character",
+   "quest": "signal_archive"
+  },
+  {
+   "id": "fen_aoyue",
+   "name": "Lady Fen Aoyue",
+   "x": 479,
+   "y": 518,
+   "cloak": "#4a6a5a",
+   "skin": "#d8a878",
+   "role": "Chamberlain of the Jade Court",
+   "where": "The Jade Palace, Kingdom 8",
+   "lines": [
+    "Lady Fen Aoyue, Chamberlain. I keep the Court's standing in a book no one else is allowed to touch.",
+    "A gift is a way of saying: I thought of you before I needed something. The Court notices.",
+    "Tea, pearls, honey, cheese. One a day. Anything more is bribery and I will tell you so kindly."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Chamberlain of the Jade Court. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Empire character",
+   "jcourt": true
   }
  ]
 }

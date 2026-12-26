@@ -77,6 +77,7 @@ function defaults() {
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     slept: {},
     springs: { found: {}, dips: {}, drank: {}, buff: null, soaks: 0, soakDay: 0, soaked: {}, inHot: false, tooWarm: false },   // v0.43.1: the Spring Log
+    jade: { standing: 0, giftDay: 0, tiers: {} },   // v0.45.7: standing at the Jade Court
     bank: { mode: null, pending: null, branches: {}, lifetime: 0, visit: {} },   // v0.45.2: the Jade banks after the Bank Owner quest
     wildlife: { seen: {} },   // v0.45.4: the MarkBook Wildlife Collection (animals you photographed)
     hunt: { tracked: {}, slain: {} },   // v0.44.4: rare game tracks found and when each was last slain
@@ -2415,7 +2416,23 @@ export function bankDawn() {
   for (const t of out) logEvent(t);
   if (!S.flags.bankMagnate && B.lifetime >= P.magnateAt) { S.flags.bankMagnate = true; logEvent(BNK().text.magnate.replace('{n}', Math.round(B.lifetime))); emit('quest'); checkDeeds(); }
 }
+// ---------- v0.45.7 the Jade Court (data/jade.json): standing from gifts and deeds, and the titles it brings ----------
+export const JD = () => D.jade || { tiers: [], gifts: {}, bonuses: {}, text: {}, signs: [] };
+export const jadeStanding = () => (S.jade?.standing || 0) + Object.entries(JD().bonuses).reduce((a, [f, n]) => a + (S.flags[f] ? n : 0), 0);
+export const jadeTier = () => [...JD().tiers].reverse().find(t => jadeStanding() >= t.min) || JD().tiers[0];
+export const jadeNext = () => JD().tiers.find(t => t.min > jadeStanding()) || null;
+export function jadeCheck() {   // new titles bring a purse once
+  const J = (S.jade ||= { standing: 0, giftDay: 0, tiers: {} }), out = [];
+  for (const t of JD().tiers) if (t.min > 0 && jadeStanding() >= t.min && !J.tiers[t.id]) { J.tiers[t.id] = true; if (t.gold) { S.gold += t.gold; emit('gold'); } if (t.flag) S.flags[t.flag] = true; logEvent(`The Jade Court now calls you ${t.title}`); out.push(t); }
+  if (out.length) { emit('quest'); checkDeeds(); autosave(); } return out;
+}
+export const jadeGifts = () => Object.keys(JD().gifts).filter(k => (S.inv[k] || 0) > 0);
+export function jadeGift(id) {
+  const J = (S.jade ||= { standing: 0, giftDay: 0, tiers: {} }), n = JD().gifts[id]; if (!n || !(S.inv[id] > 0)) return { ok: false, why: 'none' }; if (J.giftDay === S.time.day) return { ok: false, why: 'done' };
+  take(id, 1); J.standing += n; J.giftDay = S.time.day; logEvent(`Gave the Jade Court a gift of ${item(id)?.name || id}`); return { ok: true, n, tiers: jadeCheck() };
+}
 function dawn() {
+  jadeCheck();   // v0.45.7
   bankDawn();   // v0.45.2
   if (springFestival()) logEvent('Lantern Soak today: hot springs soak deeper, and the lanterns are lit.');   // v0.43.3
   if (marketOn()) logEvent(`Market Day on ${MK().place || 'the plaza'}: ${Math.round((MK().buy || 0) * 100)}% off at the stalls and ${Math.round((MK().sell || 0) * 100)}% more when you sell`);

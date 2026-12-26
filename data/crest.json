@@ -2191,6 +2191,28 @@
      "type": "flag",
      "id": "platinumSociety"
     }
+   },
+   {
+    "id": "story:oldest_log",
+    "category": "story",
+    "name": "The Oldest Log",
+    "icon": "eye",
+    "description": "You read the oldest signal log for the Jade Empress.",
+    "when": {
+     "type": "flag",
+     "id": "jadeEmpressTold"
+    }
+   },
+   {
+    "id": "royal:jade_honored",
+    "category": "royal",
+    "name": "Honored Merchant of Jade",
+    "icon": "crown",
+    "description": "The Jade Court calls you an Honored Merchant.",
+    "when": {
+     "type": "flag",
+     "id": "jadeHonored"
+    }
    }
   ]
  },
