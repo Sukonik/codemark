@@ -18305,7 +18305,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 253,
+   "homeY": 163,
+   "sched": [
+    {
+     "from": 5,
+     "to": 10,
+     "x": 323,
+     "y": 273,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Ten laps of the cove, then tea. The day goes better when the sea has already said good morning.",
+      "Do not tell the manor I am down here. They think I am in the study. I might be, spiritually.",
+      "Dawn is the only time the beach belongs to nobody. I come before the staff can ask me anything."
+     ]
+    },
+    {
+     "from": 10,
+     "to": 5,
+     "x": 253,
+     "y": 163,
+     "where": "Timberlake Grand Manor, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "sean_carnival",
@@ -18327,7 +18351,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 231,
+   "homeY": 151,
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 321,
+     "y": 270,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "The estates are for business. The beach at night is for everything else.",
+      "The evenings here are the whole point of the island. Bonfire, music and no ledgers.",
+      "If you hear a drum, follow it. If you hear my laugh, you have gone too far."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 231,
+     "y": 151,
+     "where": "Carnival Grand Palace, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "pat_fishman",
@@ -18349,7 +18397,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 233,
+   "homeY": 229,
+   "sched": [
+    {
+     "from": 11,
+     "to": 17,
+     "x": 333,
+     "y": 281,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Lunch and a lounger. The estate runs itself if I stay away long enough.",
+      "The sun is high and the gossip is higher. Pull up some sand.",
+      "I come at noon for the locals. They say the truest things between sandwiches."
+     ]
+    },
+    {
+     "from": 17,
+     "to": 11,
+     "x": 233,
+     "y": 229,
+     "where": "Fishman Bay Resort, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "gene_bowman",
@@ -18371,7 +18443,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 235,
+   "homeY": 187,
+   "sched": [
+    {
+     "from": 5,
+     "to": 10,
+     "x": 334,
+     "y": 271,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Ten laps of the cove, then tea. The day goes better when the sea has already said good morning.",
+      "Do not tell the manor I am down here. They think I am in the study. I might be, spiritually.",
+      "Dawn is the only time the beach belongs to nobody. I come before the staff can ask me anything."
+     ]
+    },
+    {
+     "from": 10,
+     "to": 5,
+     "x": 235,
+     "y": 187,
+     "where": "Bowman Highland Estate, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "nako_gold",
@@ -18393,7 +18489,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 264,
+   "homeY": 217,
+   "sched": [
+    {
+     "from": 11,
+     "to": 17,
+     "x": 334,
+     "y": 278,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "I come at noon for the locals. They say the truest things between sandwiches.",
+      "Lunch and a lounger. The estate runs itself if I stay away long enough.",
+      "The sun is high and the gossip is higher. Pull up some sand."
+     ]
+    },
+    {
+     "from": 17,
+     "to": 11,
+     "x": 264,
+     "y": 217,
+     "where": "Goldhaven Grand Estate, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "hank_bushman",
@@ -18415,7 +18535,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 214,
+   "homeY": 197,
+   "sched": [
+    {
+     "from": 5,
+     "to": 10,
+     "x": 329,
+     "y": 284,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Dawn is the only time the beach belongs to nobody. I come before the staff can ask me anything.",
+      "Ten laps of the cove, then tea. The day goes better when the sea has already said good morning.",
+      "Do not tell the manor I am down here. They think I am in the study. I might be, spiritually."
+     ]
+    },
+    {
+     "from": 10,
+     "to": 5,
+     "x": 214,
+     "y": 197,
+     "where": "Bushman Wilderness Lodge, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "harold_scoot",
@@ -18437,7 +18581,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 275,
+   "homeY": 169,
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 327,
+     "y": 278,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "If you hear a drum, follow it. If you hear my laugh, you have gone too far.",
+      "The estates are for business. The beach at night is for everything else.",
+      "The evenings here are the whole point of the island. Bonfire, music and no ledgers."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 275,
+     "y": 169,
+     "where": "Thunderwave Palace, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "benji_goldman",
@@ -18459,7 +18627,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 258,
+   "homeY": 195,
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 323,
+     "y": 275,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "The estates are for business. The beach at night is for everything else.",
+      "The evenings here are the whole point of the island. Bonfire, music and no ledgers.",
+      "If you hear a drum, follow it. If you hear my laugh, you have gone too far."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 258,
+     "y": 195,
+     "where": "Goldsound Villa, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "willow_moonvale",
@@ -18481,7 +18673,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 217,
+   "homeY": 171,
+   "sched": [
+    {
+     "from": 5,
+     "to": 10,
+     "x": 334,
+     "y": 269,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Dawn is the only time the beach belongs to nobody. I come before the staff can ask me anything.",
+      "Ten laps of the cove, then tea. The day goes better when the sea has already said good morning.",
+      "Do not tell the manor I am down here. They think I am in the study. I might be, spiritually."
+     ]
+    },
+    {
+     "from": 10,
+     "to": 5,
+     "x": 217,
+     "y": 171,
+     "where": "Moonvale Sanctuary, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "amy_zandy",
@@ -18503,7 +18719,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 261,
+   "homeY": 179,
+   "sched": [
+    {
+     "from": 11,
+     "to": 17,
+     "x": 329,
+     "y": 276,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "The sun is high and the gossip is higher. Pull up some sand.",
+      "I come at noon for the locals. They say the truest things between sandwiches.",
+      "Lunch and a lounger. The estate runs itself if I stay away long enough."
+     ]
+    },
+    {
+     "from": 17,
+     "to": 11,
+     "x": 261,
+     "y": 179,
+     "where": "Velvet Theatre Palace, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "dia_valentine",
@@ -18525,7 +18765,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 261,
+   "homeY": 151,
+   "sched": [
+    {
+     "from": 11,
+     "to": 17,
+     "x": 320,
+     "y": 279,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "I come at noon for the locals. They say the truest things between sandwiches.",
+      "Lunch and a lounger. The estate runs itself if I stay away long enough.",
+      "The sun is high and the gossip is higher. Pull up some sand."
+     ]
+    },
+    {
+     "from": 17,
+     "to": 11,
+     "x": 261,
+     "y": 151,
+     "where": "Diamond Court Estate, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "alice_lucky",
@@ -18547,7 +18811,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 265,
+   "homeY": 163,
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 328,
+     "y": 282,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "The evenings here are the whole point of the island. Bonfire, music and no ledgers.",
+      "If you hear a drum, follow it. If you hear my laugh, you have gone too far.",
+      "The estates are for business. The beach at night is for everything else."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 265,
+     "y": 163,
+     "where": "Lucky Gold Palace, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "ruby_rose",
@@ -18569,7 +18857,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 275,
+   "homeY": 203,
+   "sched": [
+    {
+     "from": 5,
+     "to": 10,
+     "x": 331,
+     "y": 276,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Ten laps of the cove, then tea. The day goes better when the sea has already said good morning.",
+      "Do not tell the manor I am down here. They think I am in the study. I might be, spiritually.",
+      "Dawn is the only time the beach belongs to nobody. I come before the staff can ask me anything."
+     ]
+    },
+    {
+     "from": 10,
+     "to": 5,
+     "x": 275,
+     "y": 203,
+     "where": "Ruby Crown Villa, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "jade_ash",
@@ -18591,7 +18903,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 253,
+   "homeY": 241,
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 322,
+     "y": 278,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "The estates are for business. The beach at night is for everything else.",
+      "The evenings here are the whole point of the island. Bonfire, music and no ledgers.",
+      "If you hear a drum, follow it. If you hear my laugh, you have gone too far."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 253,
+     "y": 241,
+     "where": "Emerald Caribbean Palace, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "ashley_luna",
@@ -18613,7 +18949,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 222,
+   "homeY": 249,
+   "sched": [
+    {
+     "from": 11,
+     "to": 17,
+     "x": 327,
+     "y": 268,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Lunch and a lounger. The estate runs itself if I stay away long enough.",
+      "The sun is high and the gossip is higher. Pull up some sand.",
+      "I come at noon for the locals. They say the truest things between sandwiches."
+     ]
+    },
+    {
+     "from": 17,
+     "to": 11,
+     "x": 222,
+     "y": 249,
+     "where": "Moonlight Caribbean Estate, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "shani_lee",
@@ -18635,7 +18995,31 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "homeX": 271,
+   "homeY": 249,
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 332,
+     "y": 273,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "If you hear a drum, follow it. If you hear my laugh, you have gone too far.",
+      "The estates are for business. The beach at night is for everything else.",
+      "The evenings here are the whole point of the island. Bonfire, music and no ledgers."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 271,
+     "y": 249,
+     "where": "Golden Orchid Palace, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "dao_meiren",
@@ -21332,7 +21716,24 @@
     "coconut"
    ],
    "tags": "original fantasy RPG Kingdom 9 beach",
-   "resort": true
+   "resort": true,
+   "sched": [
+    {
+     "from": 10,
+     "to": 20,
+     "x": 320,
+     "y": 289,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true
+    },
+    {
+     "from": 20,
+     "to": 10,
+     "x": 317,
+     "y": 283,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "elowen_tidewell",
@@ -21355,7 +21756,24 @@
     "coconut"
    ],
    "tags": "original fantasy RPG Kingdom 9 beach",
-   "resort": true
+   "resort": true,
+   "sched": [
+    {
+     "from": 10,
+     "to": 20,
+     "x": 322,
+     "y": 282,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true
+    },
+    {
+     "from": 20,
+     "to": 10,
+     "x": 314,
+     "y": 289,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "dario_whitcomb",
@@ -21378,7 +21796,24 @@
     "coconut"
    ],
    "tags": "original fantasy RPG Kingdom 9 beach",
-   "resort": true
+   "resort": true,
+   "sched": [
+    {
+     "from": 10,
+     "to": 20,
+     "x": 331,
+     "y": 282,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true
+    },
+    {
+     "from": 20,
+     "to": 10,
+     "x": 317,
+     "y": 294,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "odette_kestrel",
@@ -21401,7 +21836,24 @@
     "coconut"
    ],
    "tags": "original fantasy RPG Kingdom 9 beach",
-   "resort": true
+   "resort": true,
+   "sched": [
+    {
+     "from": 10,
+     "to": 20,
+     "x": 321,
+     "y": 274,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true
+    },
+    {
+     "from": 20,
+     "to": 10,
+     "x": 314,
+     "y": 295,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "keala_brightsand",
@@ -21424,7 +21876,24 @@
     "coconut"
    ],
    "tags": "original fantasy RPG Kingdom 9 beach",
-   "resort": true
+   "resort": true,
+   "sched": [
+    {
+     "from": 10,
+     "to": 20,
+     "x": 330,
+     "y": 264,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true
+    },
+    {
+     "from": 20,
+     "to": 10,
+     "x": 314,
+     "y": 271,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "tomas_quay",
@@ -21447,7 +21916,24 @@
     "coconut"
    ],
    "tags": "original fantasy RPG Kingdom 9 beach",
-   "resort": true
+   "resort": true,
+   "sched": [
+    {
+     "from": 10,
+     "to": 20,
+     "x": 325,
+     "y": 275,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true
+    },
+    {
+     "from": 20,
+     "to": 10,
+     "x": 316,
+     "y": 266,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "sunny_corall",
@@ -21470,7 +21956,24 @@
     "coconut"
    ],
    "tags": "original fantasy RPG Kingdom 9 beach",
-   "resort": true
+   "resort": true,
+   "sched": [
+    {
+     "from": 10,
+     "to": 20,
+     "x": 324,
+     "y": 270,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true
+    },
+    {
+     "from": 20,
+     "to": 10,
+     "x": 317,
+     "y": 280,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
   },
   {
    "id": "nico_harlow",
@@ -21493,7 +21996,550 @@
     "coconut"
    ],
    "tags": "original fantasy RPG Kingdom 9 beach",
-   "resort": true
+   "resort": true,
+   "sched": [
+    {
+     "from": 10,
+     "to": 20,
+     "x": 332,
+     "y": 269,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true
+    },
+    {
+     "from": 20,
+     "to": 10,
+     "x": 317,
+     "y": 275,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "anika_moorfield",
+   "name": "Anika Moorfield",
+   "x": 316,
+   "y": 277,
+   "cloak": "#d8884a",
+   "skin": "#d8a878",
+   "role": "Tai chi teacher",
+   "where": "Resort Promenade, Kingdom 9",
+   "lines": [
+    "Not on the sand right now. Come find me at dawn.",
+    "The beach has hours, and I keep them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Tai chi teacher. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true,
+   "sched": [
+    {
+     "from": 5,
+     "to": 10,
+     "x": 326,
+     "y": 270,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Slow is a speed. The tide taught me that.",
+      "Breathe in with the wave. Out with the wave. Do not argue with the wave."
+     ]
+    },
+    {
+     "from": 10,
+     "to": 5,
+     "x": 316,
+     "y": 277,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "arlo_takeda",
+   "name": "Arlo Takeda",
+   "x": 317,
+   "y": 272,
+   "cloak": "#8a5a9a",
+   "skin": "#d8a878",
+   "role": "Dawn jogger",
+   "where": "Resort Promenade, Kingdom 9",
+   "lines": [
+    "Not on the sand right now. Come find me at dawn.",
+    "The beach has hours, and I keep them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Dawn jogger. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true,
+   "sched": [
+    {
+     "from": 5,
+     "to": 10,
+     "x": 328,
+     "y": 274,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Six laps before the gulls wake. Seven if I am angry at someone.",
+      "The sand is firm at low tide. Come run with me, I will pretend not to race."
+     ]
+    },
+    {
+     "from": 10,
+     "to": 5,
+     "x": 317,
+     "y": 272,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "theo_harbour",
+   "name": "Theo Harbour",
+   "x": 315,
+   "y": 284,
+   "cloak": "#e0c040",
+   "skin": "#d8a878",
+   "role": "Yoga leader",
+   "where": "Resort Promenade, Kingdom 9",
+   "lines": [
+    "Not on the sand right now. Come find me at dawn.",
+    "The beach has hours, and I keep them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Yoga leader. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true,
+   "sched": [
+    {
+     "from": 5,
+     "to": 10,
+     "x": 324,
+     "y": 284,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Face the sea, fold forward and forgive yourself for yesterday.",
+      "The terns do the sun salutation better than I do."
+     ]
+    },
+    {
+     "from": 10,
+     "to": 5,
+     "x": 315,
+     "y": 284,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "anika_vance",
+   "name": "Anika Vance",
+   "x": 316,
+   "y": 288,
+   "cloak": "#8a5a9a",
+   "skin": "#d8a878",
+   "role": "Early swimmer",
+   "where": "Resort Promenade, Kingdom 9",
+   "lines": [
+    "Not on the sand right now. Come find me at dawn.",
+    "The beach has hours, and I keep them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Early swimmer. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true,
+   "sched": [
+    {
+     "from": 5,
+     "to": 10,
+     "x": 325,
+     "y": 266,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "The cove is glass before eight. By nine it is soup.",
+      "I swim out to the buoy and wave at nothing. It is perfect."
+     ]
+    },
+    {
+     "from": 10,
+     "to": 5,
+     "x": 316,
+     "y": 288,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "cleo_dawnbrook",
+   "name": "Cleo Dawnbrook",
+   "x": 316,
+   "y": 296,
+   "cloak": "#4a9a7a",
+   "skin": "#d8a878",
+   "role": "Fire dancer",
+   "where": "Resort Promenade, Kingdom 9",
+   "lines": [
+    "Not on the sand right now. Come find me at sundown.",
+    "The beach has hours, and I keep them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Fire dancer. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true,
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 332,
+     "y": 278,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "The bonfire does half the work. I do the half with fewer eyebrows.",
+      "Stand back a little. Stand back a lot, actually."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 316,
+     "y": 296,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "niko_dawnbrook",
+   "name": "Niko Dawnbrook",
+   "x": 315,
+   "y": 268,
+   "cloak": "#4a9a7a",
+   "skin": "#d8a878",
+   "role": "Beach DJ",
+   "where": "Resort Promenade, Kingdom 9",
+   "lines": [
+    "Not on the sand right now. Come find me at sundown.",
+    "The beach has hours, and I keep them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Beach DJ. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true,
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 320,
+     "y": 281,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Two drums, a steel guitar and a request list as long as the pier.",
+      "If you ask for the slow song, I will pretend it was my idea."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 315,
+     "y": 268,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "briar_vance",
+   "name": "Briar Vance",
+   "x": 314,
+   "y": 274,
+   "cloak": "#e0c040",
+   "skin": "#d8a878",
+   "role": "Party guest",
+   "where": "Resort Promenade, Kingdom 9",
+   "lines": [
+    "Not on the sand right now. Come find me at sundown.",
+    "The beach has hours, and I keep them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Party guest. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true,
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 331,
+     "y": 271,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "I came for dinner and stayed for the dancing.",
+      "The estate crowd is louder than you would think. They practice."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 314,
+     "y": 274,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "sora_okafor",
+   "name": "Sora Okafor",
+   "x": 315,
+   "y": 292,
+   "cloak": "#8a5a9a",
+   "skin": "#d8a878",
+   "role": "Party guest",
+   "where": "Resort Promenade, Kingdom 9",
+   "lines": [
+    "Not on the sand right now. Come find me at sundown.",
+    "The beach has hours, and I keep them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Party guest. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true,
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 334,
+     "y": 284,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Grab a lantern and a plate. The night has plenty of both.",
+      "I danced with someone's butler. Best partner I have ever had."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 315,
+     "y": 292,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "basil_ashby",
+   "name": "Basil Ashby",
+   "x": 314,
+   "y": 280,
+   "cloak": "#d8884a",
+   "skin": "#d8a878",
+   "role": "Torch bearer",
+   "where": "Resort Promenade, Kingdom 9",
+   "lines": [
+    "Not on the sand right now. Come find me at sundown.",
+    "The beach has hours, and I keep them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Torch bearer. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true,
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 326,
+     "y": 283,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "Lanterns on the sand by sundown. That is my whole job and I love it.",
+      "Keep the fire where I can see it and I will keep you where I can see you."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 314,
+     "y": 280,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "mina_brandt",
+   "name": "Mina Brandt",
+   "x": 299,
+   "y": 270,
+   "cloak": "#8a5a9a",
+   "skin": "#d8a878",
+   "role": "Night swimmer",
+   "where": "Resort Promenade, Kingdom 9",
+   "lines": [
+    "Not on the sand right now. Come find me at sundown.",
+    "The beach has hours, and I keep them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Night swimmer. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true,
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 322,
+     "y": 280,
+     "where": "Platinum Resort Beach, Kingdom 9",
+     "beach": true,
+     "lines": [
+      "The cove is warm after dark and the stars come down to the water.",
+      "Swim out slowly. The reflections are the best part."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 299,
+     "y": 270,
+     "where": "Resort Promenade, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "tsu_yakushi",
+   "name": "Tsu Yakushi",
+   "x": 254,
+   "y": 290,
+   "cloak": "#2f9a78",
+   "skin": "#e4b48c",
+   "role": "Master healer and martial artist of Kagemori",
+   "where": "Kagemori, Kingdom 9",
+   "lines": [
+    "Stand still and breathe. A healer who is out of breath is just another patient.",
+    "The jade ropes are for balance, not decoration. Mostly.",
+    "I throw kunai the way I stitch wounds: quickly, quietly and exactly where it is needed.",
+    "Kagemori keeps its secrets. You found the stone. That means you listen. Good."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Master healer and martial artist of Kagemori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 ninja village"
+  },
+  {
+   "id": "elder_mori",
+   "name": "Elder Mori",
+   "x": 236,
+   "y": 289,
+   "cloak": "#3a4a5a",
+   "skin": "#d8a878",
+   "role": "Elder of Kagemori",
+   "where": "Kagemori, Kingdom 9",
+   "lines": [
+    "The village is old and the forest is older. We try not to argue with either.",
+    "Tea first. Questions second. Weapons never, inside my house."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Elder of Kagemori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 ninja village"
+  },
+  {
+   "id": "sumi_tea",
+   "name": "Sumi",
+   "x": 246,
+   "y": 285,
+   "cloak": "#7a4a5a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Shadowleaf Tea House",
+   "where": "Kagemori, Kingdom 9",
+   "lines": [
+    "Shadowleaf tea is bitter at first. Give it a second cup.",
+    "Everyone in this village listens. Here, they listen over tea."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Shadowleaf Tea House. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 ninja village"
+  },
+  {
+   "id": "ren_yard",
+   "name": "Ren",
+   "x": 241,
+   "y": 292,
+   "cloak": "#2a3a4a",
+   "skin": "#d8a878",
+   "role": "Trainer at the Training Yard",
+   "where": "Kagemori, Kingdom 9",
+   "lines": [
+    "Again. Slower. Now with your eyes closed. Now with the sun in them.",
+    "Tsu says speed is patience in a hurry. I have not figured it out either."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Trainer at the Training Yard. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 ninja village"
   }
  ]
 }

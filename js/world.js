@@ -354,8 +354,11 @@ export class WorldScene extends Phaser.Scene {
       const e = n.sched.find(q => q.from < q.to ? hr >= q.from && hr < q.to : hr >= q.from || hr < q.to); if (!e || n.schedKey === e.where) continue;
       n.schedKey = e.where; n.x = e.x; n.y = e.y; n.where = e.where; n.rx = undefined; n.ry = undefined;
       const d = G.D.npcs.npcs.find(q => q.id === n.id); if (d) { d.x = e.x; d.y = e.y; d.where = e.where; }
+      if (e.lines) { n.homeLines ||= n.lines; n.lines = e.lines; n.i = -1; if (d) d.lines = e.lines; } else if (n.homeLines) { n.lines = n.homeLines; n.i = -1; if (d) d.lines = n.homeLines; n.homeLines = null; }   // v0.46.3: beach talk
       if (n.s) n.s.setPosition(e.x * T + 16, e.y * T + 28).setDepth(e.y * T + 28);
     }
+    for (const [im, d] of this.beachDecor || []) im.setVisible(G.inHours(hr, d.hours));      // v0.46.3: the bonfire and string lights come out in the evening
+    for (const sg of this.allSigns()) if (sg.away) this.signSprites?.[sg.id]?.setVisible(G.awayAtBeach(sg.away));
   }
   // ---------- v0.42 swimming: sea, rivers, lagoons and springs all work the same way; enter and leave like a boat ----------
   startSwim() {
@@ -1324,10 +1327,10 @@ export class WorldScene extends Phaser.Scene {
     if (!this.swimming) { const bt = G.bathAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (bt) consider({ kind: 'bathexit', ref: bt, label: 'Leave' }, dist(bt.exit[0] * T + 16, bt.exit[1] * T + 16), 56); }   // v0.43.2
     if (!this.swimming) for (const sp of G.springList()) if (sp.drinkTile) consider({ kind: 'spring', ref: sp, label: 'Spring' }, dist(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16), 40);   // v0.43.1
     for (const id of G.missingIds()) { const k = G.missingInfo(id); if (k.cleared || G.kidnapLeft(id) === 0) consider({ kind: 'captive', ref: id, label: 'Free' }, dist(k.x * T + 34, k.y * T + 16), 54); }   // v0.44.5
-    for (const a of G.resort()?.activities || []) consider({ kind: 'beach', ref: a, label: a.label }, dist(a.x * T + 16, a.y * T + 16), 56);   // v0.46.2
+    for (const a of G.resort()?.activities || []) if (!a.hours || G.inHours(G.hourNow(), a.hours)) consider({ kind: 'beach', ref: a, label: a.label }, dist(a.x * T + 16, a.y * T + 16), 56);   // v0.46.2
     for (const p of G.pavilions()) consider({ kind: 'pavilion', ref: p, label: 'Relax' }, dist(p.service[0] * T + 16, p.service[1] * T + 16), 60);   // v0.46
     for (const st of this.stones || []) if (!S.flags[st.flag]) { consider({ kind: 'stone', ref: st, label: 'Push' }, dist(st.x * T + 16, st.y * T + 16), 54); if (dist(st.x * T + 16, st.y * T + 16) < 120) this.tip('k9stone', st.hint); }   // v0.45.4
-    for (const sg of this.allSigns()) consider({ kind: 'psign', ref: sg, label: 'Read' }, dist(sg.x * T + 16, sg.y * T + 16), 44);
+    for (const sg of this.liveSigns()) consider({ kind: 'psign', ref: sg, label: 'Read' }, dist(sg.x * T + 16, sg.y * T + 16), 44);
     for (const a of this.fauna) if (!a.hidden && !(a.def.kind === 'wild' && G.huntingOn())) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : a.def.kind === 'watch' ? 'Photograph' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'watch' ? (G.D.animals.photo?.range || 70) : a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
     if (G.underwater() && !this.sailing) for (const sp of this.deepSpots || []) consider({ kind: 'deepspot', ref: sp, label: 'Search' }, dist(sp.x * T + 16, sp.y * T + 20), 44);   // v0.34.2
     for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
@@ -3044,6 +3047,7 @@ export class WorldScene extends Phaser.Scene {
     for (const d of G.D.platinum?.stones || []) { if (G.S.flags[d.flag]) continue; this.solid[(d.y + this.oy) * this.cols + d.x] = 1; this.stones.push({ ...d, s: this.add.image(d.x * T + 16, d.y * T + 30, 'k9_stone').setOrigin(0.5, 1).setDepth(d.y * T + 30) }); }
   }
   allSigns() { return [...(G.D.platinum?.signs || []), ...(G.D.jade?.signs || [])]; }
+  liveSigns() { return this.allSigns().filter(sg => !sg.away || G.awayAtBeach(sg.away)); }   // v0.46.3: a notice shows only while its owner is at the beach
   // v0.46 pool pavilions: loungers and an umbrella on the deck, a relaxation menu at the lounge
   makePavilions() {
     for (const p of G.pavilions()) { for (const [x, y] of p.loungers) this.add.image(x * T + 16, y * T + 28, 'pt_lounger').setOrigin(0.5, 1).setDepth(y * T + 28); this.add.image(p.umbrella[0] * T + 16, p.umbrella[1] * T + 30, 'pt_umbrella').setOrigin(0.5, 1).setDepth(p.umbrella[1] * T + 30); }
@@ -3051,6 +3055,7 @@ export class WorldScene extends Phaser.Scene {
   // v0.46.2 resort beach: loungers and umbrellas on the sand, and activity spots you can use alone or with your followers
   makeBeach() {
     const RS = G.resort(); if (!RS) return;
+    this.beachDecor = []; for (const d of G.D.platinum.beachlife?.decor || []) { const im = d.kind === 'bonfire' ? this.add.image(d.x * T + 16, d.y * T + 30, 'pt_bonfire').setOrigin(0.5, 1) : this.add.image(d.x * T + 16, d.y * T + 30, 'pt_lightpost').setOrigin(0.5, 1); im.setDepth(d.y * T + 30).setVisible(false); if (d.kind === 'bonfire') this.tweens.add({ targets: im, scaleY: { from: 0.94, to: 1.06 }, duration: 260, yoyo: true, repeat: -1 }); this.beachDecor.push([im, d]); }
     for (const d of RS.decor) { const k = d.kind === 'umbrella' ? 'pt_umbrella' : 'pt_lounger'; this.add.image(d.x * T + 16, d.y * T + (d.kind === 'umbrella' ? 30 : 28), k).setOrigin(0.5, 1).setDepth(d.y * T + 28); }
   }
   beachSpot(a) {
@@ -3074,7 +3079,7 @@ export class WorldScene extends Phaser.Scene {
       if (id === 'x') return; const r = G.pavilionService(p.id, id); if (!r.ok) return toast(r.msg, ''); this.cameras.main.flash(120, 200, 235, 255); dialog([[att, r.msg]], () => { if (r.bonded) toast('Your followers warm to you.', 'good'); refreshHud(); });
     });
   }
-  makeSigns() { for (const sg of this.allSigns()) this.add.image(sg.x * T + 16, sg.y * T + 30, 'sign_island').setOrigin(0.5, 1).setDepth(sg.y * T + 30); }
+  makeSigns() { this.signSprites = {}; for (const sg of this.allSigns()) { const im = this.add.image(sg.x * T + 16, sg.y * T + 30, 'sign_island').setOrigin(0.5, 1).setDepth(sg.y * T + 30); this.signSprites[sg.id] = im; if (sg.away) im.setVisible(false); } }
   pushStone(st) {
     const S = G.S; if (S.flags[st.flag]) return; S.flags[st.flag] = true; this.cooldown = 600;
     this.tweens.add({ targets: st.s, x: st.s.x + 34, duration: 650, ease: 'Sine.easeInOut', onComplete: () => st.s.destroy() }); this.cameras.main.shake(300, 0.002);

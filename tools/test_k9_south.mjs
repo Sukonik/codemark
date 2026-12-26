@@ -35,10 +35,10 @@ assert.ok(P.signs.length >= 3 && P.signs.every(s => !s.id.startsWith('sign_site_
 // wildlife
 const A = D.animals.animals; for (const id of ['mountain_boar', 'highland_stag', 'jade_barking_deer', 'jade_pheasant', 'island_rabbit', 'moonwater_duck']) { assert.equal(A[id].kind, 'wild'); assert.ok(A[id].drops.length && A[id].hp > 0 && D.sprites.animals[id].recipe.name === A[id].name); }
 for (const id of ['jade_mountain_bear', 'island_macaque', 'platinum_blue_magpie', 'emerald_pangolin']) { assert.equal(A[id].kind, 'watch'); assert.ok(A[id].blurb && D.sprites.animals[id]); assert.ok(!A[id].drops && !A[id].hp, 'never hunted'); }
-const zones = W.fauna.filter(f => f.zone.startsWith('pt_')); assert.ok(zones.length >= 12); for (const z of zones) { assert.ok(D.sprites.animals[z.animal], z.animal); const r = z.rect; assert.ok(r[0] >= 204 && r[2] <= 282 && r[1] >= 118 && r[3] <= 296, z.zone); }
+const zones = W.fauna.filter(f => f.zone.startsWith('pt_') && !f.zone.startsWith('pt_beach_')); assert.ok(zones.length >= 12); for (const z of zones) { assert.ok(D.sprites.animals[z.animal], z.animal); const r = z.rect; assert.ok(r[0] >= 204 && r[2] <= 282 && r[1] >= 118 && r[3] <= 296, z.zone); }
 assert.equal(G.huntTarget === undefined, true);
 // photographing
-const ph = G.photograph('jade_mountain_bear'); assert.ok(ph.first && ph.count === 1); const g0 = G.S.gold; const ph2 = G.photograph('jade_mountain_bear'); assert.ok(!ph2.first && ph2.count === 2 && G.S.gold === g0, 'gold only for the first picture'); assert.equal(G.photograph('mountain_boar'), null, 'huntable animals are not photographed'); assert.equal(G.wildlifeList().length, 4); assert.equal(G.wildlifeList().filter(r => r.seen).length, 1);
+const ph = G.photograph('jade_mountain_bear'); assert.ok(ph.first && ph.count === 1); const g0 = G.S.gold; const ph2 = G.photograph('jade_mountain_bear'); assert.ok(!ph2.first && ph2.count === 2 && G.S.gold === g0, 'gold only for the first picture'); assert.equal(G.photograph('mountain_boar'), null, 'huntable animals are not photographed'); assert.equal(G.wildlifeList().length, 8); assert.equal(G.wildlifeList().filter(r => r.seen).length, 1);
 const old = JSON.parse(JSON.stringify(G.S)); delete old.wildlife; G.setState(old); assert.deepEqual(G.S.wildlife, { seen: {} });
 const w = fs.readFileSync(new URL('../js/world.js', import.meta.url), 'utf8'); assert.ok(/pushStone\(st\)/.test(w) && /makeStones\(\)/.test(w) && /'Photograph'/.test(w));
 console.log('Kingdom 9 south tests passed: sixteen sites, L trails, Hidden Stone, Kagemori, wildlife.');
