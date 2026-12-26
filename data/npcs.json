@@ -21222,6 +21222,278 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "keala_tidewell",
+   "name": "Keala Tidewell",
+   "x": 295,
+   "y": 273,
+   "cloak": "#8a5a9a",
+   "skin": "#d8a878",
+   "role": "Dock cook",
+   "where": "Seaview Row, Kingdom 9",
+   "lines": [
+    "The seaview is free. The bread is not, but it is close.",
+    "Hank's lodge supplies the hams. Harold's stage supplies the noise."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Dock cook. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 town"
+  },
+  {
+   "id": "tamsin_brightsand",
+   "name": "Tamsin Brightsand",
+   "x": 292,
+   "y": 276,
+   "cloak": "#8a5a9a",
+   "skin": "#d8a878",
+   "role": "Stagehand",
+   "where": "Seaview Row, Kingdom 9",
+   "lines": [
+    "Thunderwave Palace borrows our tea cups for every party. We borrow them back.",
+    "If you hear drums at noon, that is rehearsal."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Stagehand. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 town"
+  },
+  {
+   "id": "milo_harlow",
+   "name": "Milo Harlow",
+   "x": 296,
+   "y": 288,
+   "cloak": "#d8884a",
+   "skin": "#d8a878",
+   "role": "Net mender",
+   "where": "Coral Lane, Kingdom 9",
+   "lines": [
+    "Benji's parlor plays all day. I know every song twice.",
+    "Coral Lane smells of salt, honey and good decisions."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Net mender. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 town"
+  },
+  {
+   "id": "dario_corall",
+   "name": "Dario Corall",
+   "x": 291,
+   "y": 284,
+   "cloak": "#4a8aa8",
+   "skin": "#d8a878",
+   "role": "Herb gardener",
+   "where": "Coral Lane, Kingdom 9",
+   "lines": [
+    "Willow's sanctuary sends us cuttings. I send back tea.",
+    "Everything here grows slowly and forgives easily."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Herb gardener. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 town"
+  },
+  {
+   "id": "yara_dunmere",
+   "name": "Yara Dunmere",
+   "x": 320,
+   "y": 289,
+   "cloak": "#c85a6a",
+   "skin": "#d8a878",
+   "role": "Beach volleyball regular",
+   "where": "Platinum Resort Beach, Kingdom 9",
+   "lines": [
+    "Two on two, best of nothing. We just like the sand in our shoes.",
+    "If you need a fourth, say so. Your followers can have the net, I will keep score."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Beach volleyball regular. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true
+  },
+  {
+   "id": "elowen_tidewell",
+   "name": "Elowen Tidewell",
+   "x": 322,
+   "y": 282,
+   "cloak": "#4a9a7a",
+   "skin": "#d8a878",
+   "role": "Sandcastle architect",
+   "where": "Platinum Resort Beach, Kingdom 9",
+   "lines": [
+    "The trick is wet sand and bossy opinions.",
+    "My towers have a better view than the manors. They also lean."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Sandcastle architect. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true
+  },
+  {
+   "id": "dario_whitcomb",
+   "name": "Dario Whitcomb",
+   "x": 331,
+   "y": 282,
+   "cloak": "#8a5a9a",
+   "skin": "#d8a878",
+   "role": "Sunbather",
+   "where": "Platinum Resort Beach, Kingdom 9",
+   "lines": [
+    "The sun does the work. I supervise.",
+    "Ask me about sunscreen. I have thoughts and a rash."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Sunbather. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true
+  },
+  {
+   "id": "odette_kestrel",
+   "name": "Odette Kestrel",
+   "x": 321,
+   "y": 274,
+   "cloak": "#4a9a7a",
+   "skin": "#d8a878",
+   "role": "Surf instructor",
+   "where": "Platinum Resort Beach, Kingdom 9",
+   "lines": [
+    "The cove is gentle, so everyone gets to feel brave.",
+    "Paddle first. Stand later. Fall always."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Surf instructor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true
+  },
+  {
+   "id": "keala_brightsand",
+   "name": "Keala Brightsand",
+   "x": 330,
+   "y": 264,
+   "cloak": "#d8884a",
+   "skin": "#d8a878",
+   "role": "Shell collector",
+   "where": "Platinum Resort Beach, Kingdom 9",
+   "lines": [
+    "Pearls wash up near the cove edge on windy days.",
+    "I keep the pretty ones and sell the clever ones."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Shell collector. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true
+  },
+  {
+   "id": "tomas_quay",
+   "name": "Tomas Quay",
+   "x": 325,
+   "y": 275,
+   "cloak": "#c85a6a",
+   "skin": "#d8a878",
+   "role": "Lifeguard",
+   "where": "Platinum Resort Beach, Kingdom 9",
+   "lines": [
+    "I watch the cove. If you are drowning, wave. If you are not, wave anyway.",
+    "The hot tubs at the manors are warmer. The cove is better company."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Lifeguard. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true
+  },
+  {
+   "id": "sunny_corall",
+   "name": "Sunny Corall",
+   "x": 324,
+   "y": 270,
+   "cloak": "#c85a6a",
+   "skin": "#d8a878",
+   "role": "Beach musician",
+   "where": "Platinum Resort Beach, Kingdom 9",
+   "lines": [
+    "Ukulele, mostly. Sometimes a very patient drum.",
+    "The best songs get requested twice and sung once."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Beach musician. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true
+  },
+  {
+   "id": "nico_harlow",
+   "name": "Nico Harlow",
+   "x": 332,
+   "y": 269,
+   "cloak": "#c85a6a",
+   "skin": "#d8a878",
+   "role": "Resort guest",
+   "where": "Platinum Resort Beach, Kingdom 9",
+   "lines": [
+    "I came for the weekend and bought a hat.",
+    "The estates are grand, but the beach is where the island exhales."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Resort guest. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 beach",
+   "resort": true
   }
  ]
 }

@@ -13319,6 +13319,233 @@
     }
    ],
    "proposed": true
+  },
+  "ct_seaview_1": {
+   "keeper": "Bushman Trading Post keeper",
+   "greeting": "Welcome to Bushman Trading Post. Take your time. The sea will wait.",
+   "buys": [
+    "smoked_fish",
+    "cheese"
+   ],
+   "sells": [
+    {
+     "id": "buy_ct_seaview_1_0",
+     "name": "Bread",
+     "price": 10,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_ct_seaview_1_1",
+     "name": "Cheese",
+     "price": 24,
+     "give": {
+      "cheese": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "ct_seaview_2": {
+   "keeper": "Thunderwave Tea Stage keeper",
+   "greeting": "Welcome to Thunderwave Tea Stage. Take your time. The sea will wait.",
+   "buys": [
+    "tea_leaves"
+   ],
+   "sells": [
+    {
+     "id": "buy_ct_seaview_2_0",
+     "name": "Green tea",
+     "price": 15,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_ct_seaview_2_1",
+     "name": "Fruit plate",
+     "price": 27,
+     "give": {
+      "fruit_plate": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "ct_seaview_3": {
+   "keeper": "Seaview Bakery keeper",
+   "greeting": "Welcome to Seaview Bakery. Take your time. The sea will wait.",
+   "buys": [
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_ct_seaview_3_0",
+     "name": "Apple tart",
+     "price": 30,
+     "give": {
+      "apple_tart": 1
+     }
+    },
+    {
+     "id": "buy_ct_seaview_3_1",
+     "name": "Berry jam",
+     "price": 18,
+     "give": {
+      "berry_jam": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "ct_coral_1": {
+   "keeper": "Goldsound Music Parlor keeper",
+   "greeting": "Welcome to Goldsound Music Parlor. Take your time. The sea will wait.",
+   "buys": [
+    "pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_ct_coral_1_0",
+     "name": "Honey",
+     "price": 20,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "buy_ct_coral_1_1",
+     "name": "Berry jam",
+     "price": 18,
+     "give": {
+      "berry_jam": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "ct_coral_2": {
+   "keeper": "Moonvale Herb Garden keeper",
+   "greeting": "Welcome to Moonvale Herb Garden. Take your time. The sea will wait.",
+   "buys": [
+    "tea_leaves",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_ct_coral_2_0",
+     "name": "Green tea",
+     "price": 16,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "ct_coral_3": {
+   "keeper": "Coral Lane Fishmonger keeper",
+   "greeting": "Welcome to Coral Lane Fishmonger. Take your time. The sea will wait.",
+   "buys": [
+    "smoked_fish",
+    "pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_ct_coral_3_0",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    },
+    {
+     "id": "buy_ct_coral_3_1",
+     "name": "Smoked fish",
+     "price": 22,
+     "give": {
+      "smoked_fish": 1
+     }
+    },
+    {
+     "id": "buy_ct_coral_3_2",
+     "name": "Coconut",
+     "price": 9,
+     "give": {
+      "coconut": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "rb_grill": {
+   "keeper": "Sandbar Grill keeper",
+   "greeting": "Welcome to Sandbar Grill. Take your time. The sea will wait.",
+   "buys": [
+    "smoked_fish"
+   ],
+   "sells": [
+    {
+     "id": "buy_rb_grill_0",
+     "name": "Fruit plate",
+     "price": 26,
+     "give": {
+      "fruit_plate": 1
+     }
+    },
+    {
+     "id": "buy_rb_grill_1",
+     "name": "Apple tart",
+     "price": 30,
+     "give": {
+      "apple_tart": 1
+     }
+    },
+    {
+     "id": "buy_rb_grill_2",
+     "name": "Coconut",
+     "price": 9,
+     "give": {
+      "coconut": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "rb_sundries": {
+   "keeper": "Surf and Sundries keeper",
+   "greeting": "Welcome to Surf and Sundries. Take your time. The sea will wait.",
+   "buys": [
+    "pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_rb_sundries_0",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    },
+    {
+     "id": "buy_rb_sundries_1",
+     "name": "Bread",
+     "price": 10,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_rb_sundries_2",
+     "name": "Green tea",
+     "price": 15,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "proposed": true
   }
  },
  "investments": [

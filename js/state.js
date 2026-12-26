@@ -77,7 +77,8 @@ function defaults() {
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     slept: {},
     springs: { found: {}, dips: {}, drank: {}, buff: null, soaks: 0, soakDay: 0, soaked: {}, inHot: false, tooWarm: false },   // v0.43.1: the Spring Log
-    pavilion: { bondDay: 0, uses: 0 },   // v0.46: pool pavilion service
+    pavilion: { bondDay: 0, uses: 0 },
+    beach: { day: 0, done: [], bondDone: [], beachDay: 0 },   // v0.46.2: resort beach activities, per game day   // v0.46: pool pavilion service
     jade: { standing: 0, giftDay: 0, tiers: {} },   // v0.45.7: standing at the Jade Court
     bank: { mode: null, pending: null, branches: {}, lifetime: 0, visit: {} },   // v0.45.2: the Jade banks after the Bank Owner quest
     wildlife: { seen: {} },   // v0.45.4: the MarkBook Wildlife Collection (animals you photographed)
@@ -4591,6 +4592,29 @@ export const bathFor = buildingId => bathList().find(b => b.building === buildin
 export const bathAtTile = (tx, ty) => bathList().find(b => tx >= b.origin[0] && ty >= b.origin[1] && tx < b.origin[0] + b.size[0] && ty < b.origin[1] + b.size[1]) || null;
 export const poolAtTile = (tx, ty) => { const b = bathAtTile(tx, ty); return b && tx >= b.pool[0] && tx <= b.pool[2] && ty >= b.pool[1] && ty <= b.pool[3] ? b : null; };
 // ---------- v0.46 pool pavilions: outdoor pools and hot tubs on the Platinum estates behave like springs, and the lounge serves you and your followers ----------
+// ---------- v0.46.2 Platinum Resort Beach: activities for you and your followers, once a day each; three different ones make a Beach Day ----------
+export const resort = () => D.platinum?.resort || null;
+export const beachActivity = id => resort()?.activities.find(a => a.id === id) || null;
+export function beachDo(id) {
+  const RS = resort(), a = beachActivity(id); if (!RS || !a) return { ok: false, msg: 'Nothing to do here.' };
+  const B = (S.beach ||= { day: 0, done: [], bondDone: [], beachDay: 0 }); if (B.day !== S.time.day) { B.day = S.time.day; B.done = []; B.bondDone = []; }
+  const party = partyIds(), nm = i => (npcInfo(i)?.name || followerDef(i)?.name || 'A friend'), names = party.map(nm);
+  const who = !names.length ? 'you' : names.length === 1 ? `you and ${names[0]}` : `you, ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+  const first = !B.done.includes(a.id); let text = a.text.replace('{who}', who), bonded = 0, got = [];
+  if (!first) return { ok: true, msg: RS.lines.done, first: false, bonded: 0, got };
+  B.done.push(a.id); S.hp = Math.min(S.maxHp, S.hp + Math.round(S.maxHp * (a.hp || 0))); S.mana = Math.min(D.magic?.mana?.max ?? 100, (S.mana || 0) + (a.mana || 0)); if (a.gold) { S.gold += a.gold; text += ` You take ${a.gold} gold.`; }
+  if (a.buff) setSpringBuff(a.buff.kind, a.buff.pct, a.buff.minutes, a.buff.label, null);
+  for (const [item, p] of a.loot || []) if (Math.random() < p) { give(item, 1); got.push(item); break; }
+  if (got.length) text += ` You find ${(D.items.items.find(i => i.id === got[0])?.name || got[0]).toLowerCase()}.`;
+  if (a.bond) for (const pid of party) { const m = S.markbook?.met?.[pid]; if (m && !B.bondDone.includes(pid)) { B.bondDone.push(pid); m.affection = Math.min(100, (m.affection || 0) + RS.bond); bonded++; } }
+  let day = false; if (B.done.length >= RS.beachDay.need && B.beachDay !== S.time.day) { B.beachDay = S.time.day; day = true; const bd = RS.beachDay.buff; setSpringBuff(bd.kind, bd.pct, bd.minutes, bd.label, null); text += ' ' + RS.beachDay.text; logEvent('Had a Beach Day at the Platinum Resort Beach'); }
+  logEvent(`Platinum Resort Beach: ${a.name}`); emit('gold'); emit('quest'); autosave();
+  return { ok: true, msg: text, first: true, bonded, got, day };
+}
+export function beachMingle(vacId) {
+  const n = npcInfo(vacId); if (!n) return null; const RS = resort(); const line = n.lines[Math.floor(Math.random() * n.lines.length)];
+  return { name: n.name, role: n.role, msg: RS.lines.mingle.replace('{name}', n.name) + `"${line}"` };
+}
 export const pavilions = () => D.platinum?.pools || [];
 export const pavilionById = id => pavilions().find(p => p.id === id) || null;
 const inR = (x, y, r) => r && x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3];

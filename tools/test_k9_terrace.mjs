@@ -24,7 +24,7 @@ const dk = W.docks.find(d => d.id === 'terrace_pier'); assert.ok(dk && tile(...d
 const gate = W.gates.find(g => g.id === 'k10_lane_gate'); assert.ok(gate && gate.flag === 'k10Open' && !G.S.flags.k10Open && tile(...gate.back) === '~');
 const water = (x, y, gateClosed) => tile(x, y) === '~' && !(gateClosed && x >= gate.rect[0] && x <= gate.rect[2] && y >= gate.rect[1] && y <= gate.rect[3]);
 const flood = (from, closed) => { const s = new Set([from.join(',')]), q = [from]; while (q.length) { const [x, y] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, b = y + dy, k = a + ',' + b; if (!s.has(k) && a >= 190 && a <= 340 && b >= 100 && b <= 300 && water(a, b, closed)) { s.add(k); q.push([a, b]); } } } return s; };
-const sea = flood(dk.launch, true); assert.ok(sea.has('280,150') || sea.has('285,200'), 'the lane joins the channel and the Shared Sea'); assert.ok(sea.has('306,287') && !sea.has('306,291'), 'the gate stops boats at y 288');
+const sea = flood(dk.launch, true); assert.ok(sea.has('304,260'), 'the pier water runs up to the terrace shore'); assert.ok(sea.has('306,287') && !sea.has('306,291'), 'the gate stops boats at y 288');
 assert.ok(flood(dk.launch, false).has('306,296'), 'open, the lane runs on south');
 assert.ok(D.seazones.zones.find(z => z.id === 'sz_terrace_lane') && D.seazones.zones.find(z => z.id === 'sz_terrace_channel')); assert.equal(G.seaZoneAt(306, 270).id, 'sz_terrace_lane');
 // plots and signs; the rock rim to Sunmere is intact

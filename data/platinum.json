@@ -490,20 +490,20 @@
    "id": "sign_terrace_plot_1",
    "x": 303,
    "y": 251,
-   "title": "Terrace plot",
+   "title": "Estate town gate",
    "lines": [
-    "Stakes and red cord mark out a wide plot on the south shore. A board: Reserved for an estate town. Surveyors expected.",
-    "A smaller notice below: more land for the houses of Platinum. Not yet built."
+    "The red cord is gone and a boardwalk runs south from here to Seaview Row and Coral Lane, the Terrace's two estate towns.",
+    "A brass plate: Open to guests of the houses. Mind the gulls."
    ]
   },
   {
    "id": "sign_terrace_plot_2",
    "x": 309,
    "y": 251,
-   "title": "Terrace plot",
+   "title": "Resort Gate",
    "lines": [
-    "Stakes and red cord mark out a wide plot on the south shore. A board: Reserved for an estate town. Surveyors expected.",
-    "A smaller notice below: more land for the houses of Platinum. Not yet built."
+    "A boardwalk leads south to the Platinum Resort Beach, with a promenade, shops and a swimming cove.",
+    "A chalk board: Beach day every day."
    ]
   },
   {
@@ -524,6 +524,26 @@
    "lines": [
     "A wide plank bridge over the channel, rails of red-lacquered wood.",
     "A brass plate: To the Platinum Terrace. Pavilions, gardens and the south pier."
+   ]
+  },
+  {
+   "id": "sign_resort_gate",
+   "x": 316,
+   "y": 270,
+   "title": "Platinum Resort Beach",
+   "lines": [
+    "A varnished sign over the boardwalk: Platinum Resort Beach. Sand, surf, a swimming cove and a very long lunch.",
+    "Guests may play volleyball, build sandcastles, hunt shells, lounge and mingle. Followers welcome. Pets must be on a leash or very well behaved."
+   ]
+  },
+  {
+   "id": "sign_town_gate_w",
+   "x": 300,
+   "y": 247,
+   "title": "Seaview Row and Coral Lane",
+   "lines": [
+    "Two estate towns lie south by the boardwalk: Seaview Row and Coral Lane, serving the houses of Bushman, Scoot, Goldman and Moonvale.",
+    "Shops, tea and gossip, all a short walk from the manors."
    ]
   }
  ],
@@ -1347,7 +1367,8 @@
     304,
     250
    ],
-   "note": "future estate town"
+   "note": "estate town gate (built in v0.46.2)",
+   "built": true
   },
   {
    "id": "terrace_plot_2",
@@ -1357,7 +1378,8 @@
     314,
     250
    ],
-   "note": "future estate town"
+   "note": "estate town gate (built in v0.46.2)",
+   "built": true
   }
  ],
  "future": {
@@ -1370,5 +1392,240 @@
   ],
   "gate": "k10_lane_gate",
   "flag": "k10Open"
+ },
+ "towns": [
+  {
+   "id": "ct_seaview",
+   "name": "Seaview Row",
+   "estates": [
+    "06",
+    "07"
+   ],
+   "shops": [
+    "ct_seaview_1",
+    "ct_seaview_2",
+    "ct_seaview_3"
+   ],
+   "rect": [
+    290,
+    265,
+    299,
+    281
+   ],
+   "locals": [
+    "keala_tidewell",
+    "tamsin_brightsand"
+   ]
+  },
+  {
+   "id": "ct_coral",
+   "name": "Coral Lane",
+   "estates": [
+    "08",
+    "09"
+   ],
+   "shops": [
+    "ct_coral_1",
+    "ct_coral_2",
+    "ct_coral_3"
+   ],
+   "rect": [
+    290,
+    282,
+    299,
+    298
+   ],
+   "locals": [
+    "milo_harlow",
+    "dario_corall"
+   ]
+  }
+ ],
+ "resort": {
+  "_note": "v0.46.2 (DRAFT). The Platinum Resort Beach: activities at spots on the sand. Each activity pays out once per game day. Do three different ones in a day for the Beach Day buff. Edit here.",
+  "name": "Platinum Resort Beach",
+  "gate": [
+   314,
+   264,
+   319,
+   269
+  ],
+  "boardwalk": [
+   314,
+   251,
+   315,
+   263
+  ],
+  "sand": [
+   [
+    320,
+    264,
+    334,
+    284
+   ],
+   [
+    320,
+    285,
+    325,
+    297
+   ]
+  ],
+  "cove": [
+   326,
+   286,
+   334,
+   297
+  ],
+  "decor": [
+   {
+    "kind": "lounger",
+    "x": 321,
+    "y": 288
+   },
+   {
+    "kind": "lounger",
+    "x": 323,
+    "y": 288
+   },
+   {
+    "kind": "lounger",
+    "x": 321,
+    "y": 291
+   },
+   {
+    "kind": "lounger",
+    "x": 323,
+    "y": 291
+   },
+   {
+    "kind": "umbrella",
+    "x": 322,
+    "y": 287
+   },
+   {
+    "kind": "umbrella",
+    "x": 322,
+    "y": 290
+   },
+   {
+    "kind": "lounger",
+    "x": 329,
+    "y": 267
+   },
+   {
+    "kind": "lounger",
+    "x": 331,
+    "y": 267
+   },
+   {
+    "kind": "umbrella",
+    "x": 330,
+    "y": 266
+   }
+  ],
+  "vacationers": [
+   "yara_dunmere",
+   "elowen_tidewell",
+   "dario_whitcomb",
+   "odette_kestrel",
+   "keala_brightsand",
+   "tomas_quay",
+   "sunny_corall",
+   "nico_harlow"
+  ],
+  "bond": 2,
+  "activities": [
+   {
+    "id": "volley",
+    "name": "Beach volleyball",
+    "x": 330,
+    "y": 273,
+    "label": "Play",
+    "hp": 0.1,
+    "mana": 15,
+    "bond": true,
+    "text": "You split into teams with the regulars. {who} laugh, dive and lose count of the score. Somebody wins. Nobody cares.",
+    "gold": 0
+   },
+   {
+    "id": "castle",
+    "name": "Sandcastle contest",
+    "x": 331,
+    "y": 280,
+    "label": "Build",
+    "hp": 0.05,
+    "mana": 10,
+    "bond": true,
+    "text": "You build a keep with a moat and a very serious gate. {who} add towers. The judges, two toddlers and the lifeguard, award a prize.",
+    "gold": 25
+   },
+   {
+    "id": "shells",
+    "name": "Seashell hunt",
+    "x": 324,
+    "y": 294,
+    "label": "Search",
+    "hp": 0,
+    "mana": 0,
+    "bond": false,
+    "text": "You wade the strand at the edge of the cove with {who} and sift the foam for shells.",
+    "loot": [
+     [
+      "pearl",
+      0.25
+     ],
+     [
+      "sea_salt",
+      1
+     ]
+    ],
+    "gold": 0
+   },
+   {
+    "id": "sun",
+    "name": "Lounge in the sun",
+    "x": 322,
+    "y": 289,
+    "label": "Relax",
+    "hp": 0.3,
+    "mana": 25,
+    "bond": false,
+    "buff": {
+     "kind": "regen",
+     "pct": 40,
+     "minutes": 45,
+     "label": "Sun-kissed"
+    },
+    "text": "You settle onto a lounger under the umbrella. {who} stretch out beside you and the afternoon forgets to end.",
+    "gold": 0
+   },
+   {
+    "id": "mingle",
+    "name": "Mingle at the beach circle",
+    "x": 328,
+    "y": 270,
+    "label": "Mingle",
+    "hp": 0,
+    "mana": 0,
+    "bond": true,
+    "text": "You join the circle of beach regulars. Everyone shares a snack, a story and a terrible joke. {who} fit right in.",
+    "gold": 0
+   }
+  ],
+  "beachDay": {
+   "need": 3,
+   "buff": {
+    "kind": "regen",
+    "pct": 80,
+    "minutes": 120,
+    "label": "Beach Day"
+   },
+   "text": "A whole day on the sand. You feel completely reset."
+  },
+  "lines": {
+   "done": "You already did that today, but it is just as nice the second time.",
+   "mingle": "{name} grins. ",
+   "day": "Beach Day!"
+  }
  }
 }

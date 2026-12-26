@@ -160,7 +160,7 @@ export class WorldScene extends Phaser.Scene {
       this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
     }
     this.makeSprings();   // v0.43.1/2: after the water map exists
-    this.makeStones(); this.makeSigns(); this.makePavilions();   // v0.45.4, v0.46
+    this.makeStones(); this.makeSigns(); this.makePavilions(); this.makeBeach();   // v0.45.4, v0.46
     this.refreshCamp(); this.time.delayedCall(2600, () => this.campGiftNote());   // v0.44
     this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
     this.deepSpots = G.deepSpots().map(sp => ({ ...sp, s: this.add.image(sp.x * T + 16, sp.y * T + 20, 'glow').setBlendMode('ADD').setScale(0.9 + 0.15 * sp.tier).setTint([0x9fe8ff, 0x9fb8ff, 0xc89fff][sp.tier] || 0x9fe8ff).setDepth(5000).setVisible(false) }));   // v0.34.2
@@ -1324,6 +1324,7 @@ export class WorldScene extends Phaser.Scene {
     if (!this.swimming) { const bt = G.bathAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (bt) consider({ kind: 'bathexit', ref: bt, label: 'Leave' }, dist(bt.exit[0] * T + 16, bt.exit[1] * T + 16), 56); }   // v0.43.2
     if (!this.swimming) for (const sp of G.springList()) if (sp.drinkTile) consider({ kind: 'spring', ref: sp, label: 'Spring' }, dist(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16), 40);   // v0.43.1
     for (const id of G.missingIds()) { const k = G.missingInfo(id); if (k.cleared || G.kidnapLeft(id) === 0) consider({ kind: 'captive', ref: id, label: 'Free' }, dist(k.x * T + 34, k.y * T + 16), 54); }   // v0.44.5
+    for (const a of G.resort()?.activities || []) consider({ kind: 'beach', ref: a, label: a.label }, dist(a.x * T + 16, a.y * T + 16), 56);   // v0.46.2
     for (const p of G.pavilions()) consider({ kind: 'pavilion', ref: p, label: 'Relax' }, dist(p.service[0] * T + 16, p.service[1] * T + 16), 60);   // v0.46
     for (const st of this.stones || []) if (!S.flags[st.flag]) { consider({ kind: 'stone', ref: st, label: 'Push' }, dist(st.x * T + 16, st.y * T + 16), 54); if (dist(st.x * T + 16, st.y * T + 16) < 120) this.tip('k9stone', st.hint); }   // v0.45.4
     for (const sg of this.allSigns()) consider({ kind: 'psign', ref: sg, label: 'Read' }, dist(sg.x * T + 16, sg.y * T + 16), 44);
@@ -1403,6 +1404,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'captive') return this.freeCaptive(t.ref);
     if (t.kind === 'stone') return this.pushStone(t.ref);
     if (t.kind === 'pavilion') return this.pavilionMenu(t.ref);
+    if (t.kind === 'beach') return this.beachSpot(t.ref);
     if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); return dialog([[sg.title, sg.lines[0]], ['', sg.lines.slice(1).join(' ')]], () => { if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; G.logEvent(`Read ${sg.title}`); G.autosave(); toast('The log is saved on your device.', 'gold'); } }); }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
@@ -3045,6 +3047,25 @@ export class WorldScene extends Phaser.Scene {
   // v0.46 pool pavilions: loungers and an umbrella on the deck, a relaxation menu at the lounge
   makePavilions() {
     for (const p of G.pavilions()) { for (const [x, y] of p.loungers) this.add.image(x * T + 16, y * T + 28, 'pt_lounger').setOrigin(0.5, 1).setDepth(y * T + 28); this.add.image(p.umbrella[0] * T + 16, p.umbrella[1] * T + 30, 'pt_umbrella').setOrigin(0.5, 1).setDepth(p.umbrella[1] * T + 30); }
+  }
+  // v0.46.2 resort beach: loungers and umbrellas on the sand, and activity spots you can use alone or with your followers
+  makeBeach() {
+    const RS = G.resort(); if (!RS) return;
+    for (const d of RS.decor) { const k = d.kind === 'umbrella' ? 'pt_umbrella' : 'pt_lounger'; this.add.image(d.x * T + 16, d.y * T + (d.kind === 'umbrella' ? 30 : 28), k).setOrigin(0.5, 1).setDepth(d.y * T + 28); }
+  }
+  beachSpot(a) {
+    const RS = G.resort();
+    if (a.id === 'mingle') {
+      const vs = RS.vacationers.map(id => G.npcInfo(id)).filter(Boolean).slice(0, 5);
+      return choose('Beach circle', 'Pull up a spot in the sand. Who do you want to talk to?', [...vs.map(n => ({ id: n.id, label: n.name, sub: n.role })), { id: 'all', label: 'Just join in', sub: 'Share a snack with everyone' }, { id: 'x', label: 'Not now' }], id => {
+        if (id === 'x') return; if (id !== 'all') { const m = G.beachMingle(id); dialog([[m.name, m.msg]], () => this.beachRun(a)); } else this.beachRun(a);
+      });
+    }
+    this.beachRun(a);
+  }
+  beachRun(a) {
+    const r = G.beachDo(a.id); if (!r.ok) return toast(r.msg, ''); if (r.first) this.cameras.main.flash(120, 255, 240, 200);
+    dialog([[a.name, r.msg]], () => { if (r.bonded) toast('Your followers warm to you.', 'good'); if (r.day) toast(G.resort().lines.day, 'good'); refreshHud(); });
   }
   pavilionMenu(p) {
     const PV = G.D.platinum.pavilion, att = G.npcInfo(p.attendant)?.name || 'The attendant', o = G.pavilionOwner(p);
