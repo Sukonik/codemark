@@ -5197,6 +5197,99 @@
      ]
     }
    ]
+  },
+  {
+   "id": "meet_the_sixteen",
+   "title": "An Invitation to High Society",
+   "giver": "orla_sterling",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "platinum"
+    }
+   ],
+   "hint": "Orla Sterling at the Society Guest Hall in Northern Platinum Harbor will get you an invitation if you are seen.",
+   "done": [
+    [
+     "Orla Sterling",
+     "Sixteen names, sixteen hellos. The cloth comes off the list today. You are on the other side of it now."
+    ]
+   ],
+   "reward": {
+    "gold": 2000,
+    "flags": {
+     "platinumSociety": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Orla Sterling out at the Society Guest Hall.",
+     "dialog": [
+      [
+       "Orla Sterling",
+       "The Society likes to be met in person. Walk the island. Visit the manors. Say hello to eight of them and I will call it an invitation."
+      ],
+      [
+       "Orla Sterling",
+       "All sixteen, and I will lift the cloth off the list. Each house is marked by a gate and a person waiting at the door."
+      ]
+     ]
+    },
+    {
+     "text": "Meet eight of the sixteen.",
+     "wait": {
+      "flag": "ptMet8"
+     },
+     "mapTargets": [
+      {
+       "npc": "jon_timber"
+      },
+      {
+       "npc": "sean_carnival"
+      },
+      {
+       "npc": "dia_valentine"
+      }
+     ],
+     "again": [
+      [
+       "Orla Sterling",
+       "Eight of the sixteen. Start at the harbor and the plaza. They gossip, so the rest will know you by lunch."
+      ]
+     ]
+    },
+    {
+     "text": "Meet all sixteen.",
+     "wait": {
+      "flag": "ptMet16"
+     },
+     "mapTargets": [
+      {
+       "npc": "ashley_luna"
+      },
+      {
+       "npc": "shani_lee"
+      }
+     ],
+     "again": [
+      [
+       "Orla Sterling",
+       "The last two live on the Orchid Coast beside the jungle trails, at opposite ends. Do not mention the path behind the palace."
+      ]
+     ]
+    },
+    {
+     "text": "Go back to Orla Sterling.",
+     "dialog": [
+      [
+       "Orla Sterling",
+       "All sixteen. Not many manage that in a month. Welcome to the Society, such as it is."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

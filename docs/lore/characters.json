@@ -12399,6 +12399,216 @@
     "setting": "Kingdom 9",
     "proposed": true
    }
+  ],
+  "The Platinum Society (proposed)": [
+   {
+    "name": "Jon Timber",
+    "where": "Timberlake Grand Manor, Kingdom 9",
+    "who": "Singer and entertainer, age about 36. Platinum Society member 01.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Timberlake Grand Manor",
+     "hook": "Singer and entertainer"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Sean Carnival",
+    "where": "Carnival Grand Palace, Kingdom 9",
+    "who": "Investor and music executive, age about 48. Platinum Society member 02.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Carnival Grand Palace",
+     "hook": "Investor and music executive"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Pat Fishman",
+    "where": "Fishman Bay Resort, Kingdom 9",
+    "who": "Musician and coastal resort owner, age about 40. Platinum Society member 03.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Fishman Bay Resort",
+     "hook": "Musician and coastal resort owner"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Gene Bowman",
+    "where": "Bowman Highland Estate, Kingdom 9",
+    "who": "Electronic producer and sound engineer, age about 44. Platinum Society member 04.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Bowman Highland Estate",
+     "hook": "Electronic producer and sound engineer"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Nako Gold",
+    "where": "Goldhaven Grand Estate, Kingdom 9",
+    "who": "Tech entrepreneur and inventor, age about 39. Platinum Society member 05.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Goldhaven Grand Estate",
+     "hook": "Tech entrepreneur and inventor"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Hank Bushman",
+    "where": "Bushman Wilderness Lodge, Kingdom 9",
+    "who": "Electronic musician and woodland lodge owner, age about 42. Platinum Society member 06.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Bushman Wilderness Lodge",
+     "hook": "Electronic musician and woodland lodge owner"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Harold Scoot",
+    "where": "Thunderwave Palace, Kingdom 9",
+    "who": "Electronic performer and entertainment magnate, age about 50. Platinum Society member 07.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Thunderwave Palace",
+     "hook": "Electronic performer and entertainment magnate"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Benji Goldman",
+    "where": "Goldsound Villa, Kingdom 9",
+    "who": "Melodic producer and luxury host, age about 37. Platinum Society member 08.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Goldsound Villa",
+     "hook": "Melodic producer and luxury host"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Willow Moonvale",
+    "where": "Moonvale Sanctuary, Kingdom 9",
+    "who": "Musician, artist and gardener, age about 29. Platinum Society member 09.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Moonvale Sanctuary",
+     "hook": "Musician, artist and gardener"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Amy Zandy",
+    "where": "Velvet Theatre Palace, Kingdom 9",
+    "who": "Performer and fashion designer, age about 31. Platinum Society member 10.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Velvet Theatre Palace",
+     "hook": "Performer and fashion designer"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Dia Valentine",
+    "where": "Diamond Court Estate, Kingdom 9",
+    "who": "Jewelry designer and entertainer, age about 33. Platinum Society member 11.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Diamond Court Estate",
+     "hook": "Jewelry designer and entertainer"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Alice Lucky",
+    "where": "Lucky Gold Palace, Kingdom 9",
+    "who": "Entertainer, merchant and investor, age about 34. Platinum Society member 12.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Lucky Gold Palace",
+     "hook": "Entertainer, merchant and investor"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Ruby Rose",
+    "where": "Ruby Crown Villa, Kingdom 9",
+    "who": "Fashion entrepreneur and club owner, age about 30. Platinum Society member 13.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Ruby Crown Villa",
+     "hook": "Fashion entrepreneur and club owner"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Jade Ash",
+    "where": "Emerald Caribbean Palace, Kingdom 9",
+    "who": "Musician and tropical resort owner, age about 32. Platinum Society member 14.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Emerald Caribbean Palace",
+     "hook": "Musician and tropical resort owner"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Ashley Luna",
+    "where": "Moonlight Caribbean Estate, Kingdom 9",
+    "who": "Musician and hospitality host, age about 31. Platinum Society member 15.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Moonlight Caribbean Estate",
+     "hook": "Musician and hospitality host"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Shani Lee",
+    "where": "Golden Orchid Palace, Kingdom 9",
+    "who": "Musician and luxury hospitality host, age about 32. Platinum Society member 16.",
+    "unique": "One of the sixteen influential houses of the island of Platinum.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Golden Orchid Palace",
+     "hook": "Musician and luxury hospitality host"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   }
   ]
  },
  "combat_guilds": [

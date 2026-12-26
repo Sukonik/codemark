@@ -18,8 +18,9 @@
     255,
     164
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "jon_timber"
   },
   {
    "id": "02",
@@ -38,8 +39,9 @@
     233,
     152
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "sean_carnival"
   },
   {
    "id": "03",
@@ -58,8 +60,9 @@
     235,
     230
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "pat_fishman"
   },
   {
    "id": "04",
@@ -78,8 +81,9 @@
     237,
     188
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "gene_bowman"
   },
   {
    "id": "05",
@@ -98,8 +102,9 @@
     266,
     218
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "nako_gold"
   },
   {
    "id": "06",
@@ -118,8 +123,9 @@
     216,
     198
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "hank_bushman"
   },
   {
    "id": "07",
@@ -138,8 +144,9 @@
     277,
     170
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "harold_scoot"
   },
   {
    "id": "08",
@@ -158,8 +165,9 @@
     260,
     196
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "benji_goldman"
   },
   {
    "id": "09",
@@ -178,8 +186,9 @@
     219,
     172
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "willow_moonvale"
   },
   {
    "id": "10",
@@ -198,8 +207,9 @@
     263,
     180
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "amy_zandy"
   },
   {
    "id": "11",
@@ -218,8 +228,9 @@
     263,
     152
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "dia_valentine"
   },
   {
    "id": "12",
@@ -238,8 +249,9 @@
     267,
     164
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "alice_lucky"
   },
   {
    "id": "13",
@@ -258,8 +270,9 @@
     277,
     204
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "ruby_rose"
   },
   {
    "id": "14",
@@ -278,8 +291,9 @@
     255,
     242
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "jade_ash"
   },
   {
    "id": "15",
@@ -298,8 +312,9 @@
     224,
     250
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "ashley_luna"
   },
   {
    "id": "16",
@@ -318,171 +333,12 @@
     273,
     250
    ],
-   "built": false,
-   "proposed": true
+   "built": true,
+   "proposed": true,
+   "npc": "shani_lee"
   }
  ],
  "signs": [
-  {
-   "id": "sign_site_01",
-   "x": 255,
-   "y": 165,
-   "title": "Estate site 01 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 01. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_02",
-   "x": 233,
-   "y": 153,
-   "title": "Estate site 02 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 02. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_03",
-   "x": 235,
-   "y": 231,
-   "title": "Estate site 03 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 03. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_04",
-   "x": 237,
-   "y": 189,
-   "title": "Estate site 04 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 04. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_05",
-   "x": 266,
-   "y": 219,
-   "title": "Estate site 05 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 05. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_06",
-   "x": 216,
-   "y": 199,
-   "title": "Estate site 06 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 06. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_07",
-   "x": 277,
-   "y": 171,
-   "title": "Estate site 07 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 07. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_08",
-   "x": 260,
-   "y": 197,
-   "title": "Estate site 08 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 08. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_09",
-   "x": 219,
-   "y": 173,
-   "title": "Estate site 09 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 09. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_10",
-   "x": 263,
-   "y": 181,
-   "title": "Estate site 10 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 10. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_11",
-   "x": 263,
-   "y": 153,
-   "title": "Estate site 11 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 11. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_12",
-   "x": 267,
-   "y": 165,
-   "title": "Estate site 12 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 12. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_13",
-   "x": 277,
-   "y": 205,
-   "title": "Estate site 13 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 13. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_14",
-   "x": 255,
-   "y": 243,
-   "title": "Estate site 14 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 14. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_15",
-   "x": 224,
-   "y": 251,
-   "title": "Estate site 15 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 15. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
-  {
-   "id": "sign_site_16",
-   "x": 273,
-   "y": 251,
-   "title": "Estate site 16 of 16",
-   "lines": [
-    "Red cord and four stakes mark out a large plot. A carved board: Platinum Society estate site 16. Surveyors have been and gone.",
-    "Nothing is built here yet. Whoever will live here has not arrived."
-   ]
-  },
   {
    "id": "sign_jungle_w",
    "x": 223,

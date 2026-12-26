@@ -2180,6 +2180,17 @@
      "type": "flag",
      "id": "bankMagnate"
     }
+   },
+   {
+    "id": "story:platinum_society",
+    "category": "story",
+    "name": "Platinum Society",
+    "icon": "crown",
+    "description": "You met all sixteen houses of the island of Platinum.",
+    "when": {
+     "type": "flag",
+     "id": "platinumSociety"
+    }
    }
   ]
  },
