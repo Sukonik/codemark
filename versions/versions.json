@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.46.7",
+   "name": "Living Estates",
+   "date": "2026-12-26",
+   "commit": "pending",
+   "summary": "The Platinum Society's manors are now real estates. When a member joins you, you get the deed: it pays its daily profit at dawn, keeps a ledger, sells an exclusive ware and has a private bedroom, and you can walk in through the front door to a bedroom, parlor, a themed room unique to that member and a front hall, each with a signature activity. Fourteen adoptable pets (eight dogs, six cats) wait at their owners' manors, and every member offers a business partnership for gold that pays every dawn.",
+   "highlights": [
+    "Sixteen Platinum estates with deeds, daily profits, ledgers, banners, wares and a private bedroom",
+    "Walk-in interiors with a unique themed room and a signature activity for each member",
+    "Fourteen adoptable pets: Rhythm, Splash, Echo, Pixel, Bass, Melody, Sage, Velvet, Diamond, Lucky, Ruby, Emerald, Luna and Orchid",
+    "Sixteen business partnerships paying 36 to 135 gold a day",
+    "Five new estate style palettes",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "manor-pet.png",
+    "carnival-interior.png",
+    "estates-page.png",
+    "phone-manor-pet.png",
+    "phone-estates-page.png"
+   ]
+  },
+  {
    "version": "v0.46.6",
    "name": "Landing and Menus",
    "date": "2026-12-26",

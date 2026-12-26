@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.7 Living Estates** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.7/) · [guide](release-guides.md#living-estates-v0467)) 2026-12-26. v0.46.7: Living Estates.
+
 **v0.46.6 Landing and Menus** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.6/) · [guide](release-guides.md#landing-and-menus-v0466)) 2026-12-26. v0.46.6: Landing and Menus.
 
 **v0.46.5 Water Paths** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.5/) · [guide](release-guides.md#water-paths-v0465)) 2026-12-26. v0.46.5: Water Paths.
@@ -888,7 +890,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.7** Living Estates | 2026-12-26 | Living Estates: Platinum deeds, interiors, 14 adoptable pets and 16 partnerships | [Play](https://sukonik.github.io/codemark/versions/v0.46.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.7/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.6** Landing and Menus | 2026-12-26 | Landing and Menus: a clear Kagemori pier, the Sunmere Road, full menus and opening hours for the Hamayoko shops | [Play](https://sukonik.github.io/codemark/versions/v0.46.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.6/m/) | [source](https://github.com/Sukonik/codemark/commit/890a2ad) |
 | **v0.46.5** Water Paths | 2026-12-26 | Water Paths: sail under the bridges, four new piers, the Platinum Ferry, boat rentals and the Koso Kusen Shop (speedboats and jet skis) | [Play](https://sukonik.github.io/codemark/versions/v0.46.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.5/m/) | [source](https://github.com/Sukonik/codemark/commit/50eefb9) |
 | **v0.46.4** Hamayoko | 2026-12-26 | Hamayoko: a beachfront town with restaurants, a mixology bar, UNIMODE, SHOHAN SUN, homes for sale and the Matsuri every 10 days | [Play](https://sukonik.github.io/codemark/versions/v0.46.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.4/m/) | [source](https://github.com/Sukonik/codemark/commit/d8dfe14) |
