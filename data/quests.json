@@ -5290,6 +5290,85 @@
      ]
     }
    ]
+  },
+  {
+   "id": "signal_archive",
+   "title": "The Oldest Log",
+   "giver": "mo_gaoyin",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "jadeAdmitted"
+    }
+   ],
+   "hint": "Chancellor Mo Gaoyin in the Jade Palace wants the oldest signal log in the Archive read.",
+   "done": [
+    [
+     "Chancellor Mo Gaoyin",
+     "The Archive answers to you now. The Court will not forget who read it."
+    ]
+   ],
+   "reward": {
+    "gold": 2500,
+    "flags": {
+     "signalArchiveDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Chancellor Mo Gaoyin out in the Jade Palace.",
+     "dialog": [
+      [
+       "Chancellor Mo Gaoyin",
+       "A signal answered the day the Eighth Gate opened. It is in the Archive, in a script our scholars have never cracked."
+      ],
+      [
+       "Chancellor Mo Gaoyin",
+       "You carry a device that speaks to old machines. Read the oldest log in the Signal Archive, in the courtyard's southwest corner."
+      ]
+     ]
+    },
+    {
+     "text": "Read the oldest log in the Signal Archive with your JumpDrive.",
+     "wait": {
+      "flag": "eighthProof"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        476,
+        525
+       ],
+       "name": "The Signal Archive"
+      }
+     ],
+     "again": [
+      [
+       "Chancellor Mo Gaoyin",
+       "The cabinet in the Archive, southwest of the courtyard. Hold your JumpDrive to it."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Empress Yun Haolan what the log said.",
+     "wait": {
+      "flag": "jadeEmpressTold"
+     },
+     "mapTargets": [
+      {
+       "npc": "yun_haolan"
+      }
+     ],
+     "again": [
+      [
+       "Chancellor Mo Gaoyin",
+       "The Empress should hear it from you, in the courtyard. She will not ask twice, and she will not mind if you tell it badly."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

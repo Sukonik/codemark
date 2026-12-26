@@ -1325,7 +1325,7 @@ export class WorldScene extends Phaser.Scene {
     if (!this.swimming) for (const sp of G.springList()) if (sp.drinkTile) consider({ kind: 'spring', ref: sp, label: 'Spring' }, dist(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16), 40);   // v0.43.1
     for (const id of G.missingIds()) { const k = G.missingInfo(id); if (k.cleared || G.kidnapLeft(id) === 0) consider({ kind: 'captive', ref: id, label: 'Free' }, dist(k.x * T + 34, k.y * T + 16), 54); }   // v0.44.5
     for (const st of this.stones || []) if (!S.flags[st.flag]) { consider({ kind: 'stone', ref: st, label: 'Push' }, dist(st.x * T + 16, st.y * T + 16), 54); if (dist(st.x * T + 16, st.y * T + 16) < 120) this.tip('k9stone', st.hint); }   // v0.45.4
-    for (const sg of G.D.platinum?.signs || []) consider({ kind: 'psign', ref: sg, label: 'Read' }, dist(sg.x * T + 16, sg.y * T + 16), 44);
+    for (const sg of this.allSigns()) consider({ kind: 'psign', ref: sg, label: 'Read' }, dist(sg.x * T + 16, sg.y * T + 16), 44);
     for (const a of this.fauna) if (!a.hidden && !(a.def.kind === 'wild' && G.huntingOn())) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : a.def.kind === 'watch' ? 'Photograph' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'watch' ? (G.D.animals.photo?.range || 70) : a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
     if (G.underwater() && !this.sailing) for (const sp of this.deepSpots || []) consider({ kind: 'deepspot', ref: sp, label: 'Search' }, dist(sp.x * T + 16, sp.y * T + 20), 44);   // v0.34.2
     for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
@@ -1401,7 +1401,7 @@ export class WorldScene extends Phaser.Scene {
     }
     if (t.kind === 'captive') return this.freeCaptive(t.ref);
     if (t.kind === 'stone') return this.pushStone(t.ref);
-    if (t.kind === 'psign') { const sg = t.ref; return dialog([[sg.title, sg.lines[0]], ['', sg.lines.slice(1).join(' ')]]); }
+    if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); return dialog([[sg.title, sg.lines[0]], ['', sg.lines.slice(1).join(' ')]], () => { if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; G.logEvent(`Read ${sg.title}`); G.autosave(); toast('The log is saved on your device.', 'gold'); } }); }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
@@ -2090,7 +2090,21 @@ export class WorldScene extends Phaser.Scene {
     }
     G.bankVisit(id); dialog([[n.name, id === 'nanhai' ? T2.visit : T2.visit2]], () => openBank(id)); return true;
   }
+  // v0.45.7 the Jade Court: the Chamberlain keeps your standing and takes one gift a day
+  courtTalk(n) {
+    const T2 = G.JD().text, st = () => { const t = G.jadeTier(), nx = G.jadeNext(); return T2.standing.replace('{s}', G.jadeStanding()).replace('{t}', t.title).replace('{next}', nx ? T2.next.replace('{t}', nx.title).replace('{m}', nx.min) : T2.top); };
+    choose(n.name, T2.menu, [{ id: 'gift', label: T2.gift }, { id: 'standing', label: T2.standing }, { id: 'x', label: T2.leave }], id => {
+      if (id === 'standing') return dialog([[n.name, st()]]);
+      if (id !== 'gift') return; const have = G.jadeGifts(); if (!have.length) return dialog([[n.name, T2.none]]);
+      choose(n.name, T2.gift, [...have.map(k => ({ id: k, label: G.item(k).name, sub: `+${G.JD().gifts[k]} standing` })), { id: 'x', label: T2.leave }], k => {
+        if (k === 'x') return; const r = G.jadeGift(k); if (!r.ok) return dialog([[n.name, r.why === 'done' ? T2.done : T2.none]]);
+        dialog([[n.name, T2.gave.replace('{item}', G.item(k).name.toLowerCase()).replace('{n}', r.n)]], () => { for (const t of r.tiers) toast(T2.tier.replace('{t}', t.title) + (t.gold ? ' ' + T2.reward.replace('{n}', t.gold) : ''), 'gold big'); refreshHud(); });
+      });
+    });
+    return true;
+  }
   talkNormal(n) {
+    if (n.jcourt && this.courtTalk(n)) return;
     if (n.bank && this.bankTalk(n)) return;
     if (this.mapTalk(n)) return;
     if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
@@ -3024,7 +3038,8 @@ export class WorldScene extends Phaser.Scene {
     this.stones = [];
     for (const d of G.D.platinum?.stones || []) { if (G.S.flags[d.flag]) continue; this.solid[(d.y + this.oy) * this.cols + d.x] = 1; this.stones.push({ ...d, s: this.add.image(d.x * T + 16, d.y * T + 30, 'k9_stone').setOrigin(0.5, 1).setDepth(d.y * T + 30) }); }
   }
-  makeSigns() { for (const sg of G.D.platinum?.signs || []) this.add.image(sg.x * T + 16, sg.y * T + 30, 'sign_island').setOrigin(0.5, 1).setDepth(sg.y * T + 30); }
+  allSigns() { return [...(G.D.platinum?.signs || []), ...(G.D.jade?.signs || [])]; }
+  makeSigns() { for (const sg of this.allSigns()) this.add.image(sg.x * T + 16, sg.y * T + 30, 'sign_island').setOrigin(0.5, 1).setDepth(sg.y * T + 30); }
   pushStone(st) {
     const S = G.S; if (S.flags[st.flag]) return; S.flags[st.flag] = true; this.cooldown = 600;
     this.tweens.add({ targets: st.s, x: st.s.x + 34, duration: 650, ease: 'Sine.easeInOut', onComplete: () => st.s.destroy() }); this.cameras.main.shake(300, 0.002);

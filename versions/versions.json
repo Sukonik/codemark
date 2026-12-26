@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.45.7",
+   "name": "The Jade Court",
+   "date": "2026-12-26",
+   "commit": "db29337",
+   "summary": "Kingdom 8 gets its court. A walled courtyard and the Jade Palace stand where the central road of the Jade mainland meets the sea road. Captain Dao Meiren admits you at the gate, and inside you meet the Empress, the Prince Consort, the Princess, the Chancellor and the Chamberlain. Lady Fen keeps your standing at Court: one gift a day (tea, pearls, honey, cheese) and big deeds like owning the Jade banks raise it through four titles, with a purse for each. Chancellor Mo Gaoyin also sends you to read the oldest log in the Signal Archive with your JumpDrive, and the Empress explains who began the Eighth Signal.",
+   "highlights": [
+    "The Jade Palace and a walled courtyard with a gate that admits you after Captain Dao has heard your business",
+    "Six proposed court people: four women, two men",
+    "Standing at Court: one gift a day plus deeds (Bank Owner, Banking Magnate, Platinum Society, Kingdom 9)",
+    "Titles: Visitor, Friend of the Court, Guest of Honor, Honored Merchant of Jade, each with a one-time purse",
+    "The Oldest Log: read the Signal Archive with your JumpDrive and tell the Empress (2,500 gold and a crest)",
+    "The existing Eighth Signal quest is unchanged; old saves load untouched"
+   ],
+   "screenshots": [
+    "palace-gate-closed.png",
+    "palace-courtyard.png",
+    "chamberlain-menu.png",
+    "gift.png",
+    "signal-archive.png",
+    "phone-palace-courtyard.png",
+    "phone-gift.png"
+   ]
+  },
+  {
    "version": "v0.45.6",
    "name": "The Sixteen",
    "date": "2026-12-26",

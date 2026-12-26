@@ -12609,6 +12609,86 @@
     "setting": "Kingdom 9",
     "proposed": true
    }
+  ],
+  "The Jade Court (proposed)": [
+   {
+    "name": "Captain Dao Meiren",
+    "where": "The Jade Palace, Kingdom 8",
+    "who": "Captain of the Palace Guard, age about 41.",
+    "unique": "Part of the Jade Court.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Court manners",
+     "hook": "Captain of the Palace Guard"
+    },
+    "setting": "Kingdom 8",
+    "proposed": true
+   },
+   {
+    "name": "Empress Yun Haolan",
+    "where": "The Jade Palace, Kingdom 8",
+    "who": "Empress of the Jade Empire, age about 52.",
+    "unique": "Part of the Jade Court.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Court manners",
+     "hook": "Empress of the Jade Empire"
+    },
+    "setting": "Kingdom 8",
+    "proposed": true
+   },
+   {
+    "name": "Prince Consort Wen Zhiyuan",
+    "where": "The Jade Palace, Kingdom 8",
+    "who": "Prince Consort, age about 54.",
+    "unique": "Part of the Jade Court.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Court manners",
+     "hook": "Prince Consort"
+    },
+    "setting": "Kingdom 8",
+    "proposed": true
+   },
+   {
+    "name": "Princess Yun Tairan",
+    "where": "The Jade Palace, Kingdom 8",
+    "who": "Heir of the Jade Empire, age about 24.",
+    "unique": "Part of the Jade Court.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Court manners",
+     "hook": "Heir of the Jade Empire"
+    },
+    "setting": "Kingdom 8",
+    "proposed": true
+   },
+   {
+    "name": "Chancellor Mo Gaoyin",
+    "where": "The Jade Palace, Kingdom 8",
+    "who": "Chancellor of the Jade Court, age about 58.",
+    "unique": "Part of the Jade Court.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Court manners",
+     "hook": "Chancellor of the Jade Court"
+    },
+    "setting": "Kingdom 8",
+    "proposed": true
+   },
+   {
+    "name": "Lady Fen Aoyue",
+    "where": "The Jade Palace, Kingdom 8",
+    "who": "Chamberlain of the Jade Court, age about 46.",
+    "unique": "Part of the Jade Court.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Court manners",
+     "hook": "Chamberlain of the Jade Court"
+    },
+    "setting": "Kingdom 8",
+    "proposed": true
+   }
   ]
  },
  "combat_guilds": [

@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Jade Court (v0.45.7)
+
+The Jade Court.
+
 ## The Sixteen (v0.45.6)
 
 The Sixteen.
