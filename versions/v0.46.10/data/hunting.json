@@ -1,0 +1,89 @@
+{
+ "_note": "v0.44 Hunting (DRAFT). The Hunt button (default key H, change it in System settings) shoots a brown arrow when your weapon is ranged and slashes when it is not. Skill and perks are data: change numbers here, not in code. Needs the Camping and Hunting add-on; with it off, you hunt the old way with the Act button.",
+ "addon": "camping-and-hunting",
+ "skill": "hunting",
+ "rangeMelee": 58,
+ "rangeArrowExtra": 0,
+ "notice": 0.0,
+ "cooldownMin": 380,
+ "xp": {
+  "base": 5,
+  "perHp": 1.5,
+  "cleanBonus": 4
+ },
+ "text": {
+  "shoot": "Shoot",
+  "slash": "Slash",
+  "clean": "Clean shot!",
+  "miss": "Missed",
+  "far": "Too far. Get closer.",
+  "none": "Nothing to hunt nearby.",
+  "tip": "Use the Hunt button (H) to hunt. Act no longer hunts when Camping and Hunting is on.",
+  "rare": "Rare game!"
+ },
+ "perks": [
+  {
+   "level": 2,
+   "id": "quiet",
+   "name": "Quiet Steps",
+   "text": "Animals notice you from 20% less far away.",
+   "fleeMult": 0.8
+  },
+  {
+   "level": 4,
+   "id": "eye",
+   "name": "Sharp Eye",
+   "text": "+20% damage to game.",
+   "dmgMult": 0.2
+  },
+  {
+   "level": 6,
+   "id": "draw",
+   "name": "Long Draw",
+   "text": "Arrows reach 30 further.",
+   "rangeBonus": 30
+  },
+  {
+   "level": 8,
+   "id": "dress",
+   "name": "Field Dressing",
+   "text": "Half of your kills give one extra meat.",
+   "meatChance": 0.5
+  },
+  {
+   "level": 9,
+   "id": "tracker",
+   "name": "Tracker",
+   "text": "You find rare game's tracks from 70 tiles away.",
+   "trackRange": 70
+  },
+  {
+   "level": 11,
+   "id": "clean",
+   "name": "Clean Shot",
+   "text": "Animals that have not noticed you take double damage.",
+   "cleanMult": 2
+  },
+  {
+   "level": 14,
+   "id": "trophy",
+   "name": "Trophy Hunter",
+   "text": "Rare drops (horns, antlers, fangs) are 50% more likely.",
+   "rareMult": 1.5
+  },
+  {
+   "level": 17,
+   "id": "hide",
+   "name": "Hide Master",
+   "text": "Every hide and pelt gives one extra.",
+   "hideBonus": 1
+  },
+  {
+   "level": 21,
+   "id": "ghost",
+   "name": "Ghost Walk",
+   "text": "Animals notice you from half as far away.",
+   "fleeMult": 0.5
+  }
+ ]
+}
