@@ -5,9 +5,10 @@ def cos(typ='tunic', sl='long', sk='none', lg='none', bt='short', ex=(), cl='non
     base = {"top": "#597f70", "skirt": "#597f70", "legs": "#597f70", "boots": "#5a3a22", "cloak": "#2a4a32", "sleeves": "#597f70", "trim": "#e0b43c"}
     c["col"] = {**base, **col}; return c
 LOOKS = {
-"tsu_yakushi": dict(rec=dict(hairstyle="sidetails", hair="#efe6b4", face="mature", expression="smile", body="lean", prop="none", clean=True, primary="#1c4a32", accent="#f6f3ea"),
-  cost=cos("tunic", "long", "bloomers", "none", "short", ["ninjabelt", "armlets"], top="#1c4a32", sleeves="#f6f3ea", skirt="#1f2c58", boots="#1f2c58", trim="#2f9a78"),
-  alts=[("summer", "Tsu's summer outfit", "female", cos("tunic", "short", "bloomers", "none", "short", ["ninjabelt", "armlets"], top="#f2efe6", sleeves="#f2efe6", skirt="#8ad0b0", boots="#d8c8a0", trim="#2f9a78"))]),
+"tsu_yakushi": dict(rec=dict(hairstyle="twinlow", hair="#f0e4a8", iris="#d8a02a", face="soft", expression="smile", body="lean", prop="none", clean=True, smooth=True, primary="#b8a8d8", accent="#f4f0e8"),
+  cost=cos("robe", "none", "mini", "thighhigh", "short", ["obi"], top="#b8a8d8", sleeves="#b8a8d8", skirt="#b8a8d8", legs="#1c1c24", boots="#2a2a34", cloak="#1f2c58", trim="#f4f0e8"),
+  alts=[("summer", "Tsu's summer outfit", "female", cos("tunic", "short", "bloomers", "none", "short", ["ninjabelt", "armlets"], top="#f2efe6", sleeves="#f2efe6", skirt="#8ad0b0", boots="#d8c8a0", trim="#2f9a78")),
+        ("forest", "Tsu's forest green outfit", "female", cos("tunic", "long", "bloomers", "none", "short", ["ninjabelt", "armlets"], top="#1c4a32", sleeves="#f6f3ea", skirt="#1f2c58", boots="#1f2c58", trim="#2f9a78"))]),
 "sake_daien": dict(rec=dict(hairstyle="spiky", hair="#101016", face="angular", expression="calm", body="lean", prop="kunai", clean=True, primary="#1c1c36", accent="#c83a2a"),
   cost=cos("tunic", "long", "none", "stockings", "short", ["bracers", "headband"], top="#1c1c36", sleeves="#1c1c36", legs="#14142a", boots="#101018", trim="#c83a2a"),
   alts=[("autumn", "Sake's autumn haori", "male", cos("robe", "long", "tunic", "none", "tall", ["pauldron", "headband"], top="#5a2a2a", sleeves="#5a2a2a", skirt="#2a2030", boots="#1a1418", trim="#c89040"))]),
@@ -39,12 +40,13 @@ LOOKS = {
 "ka_raiden": dict(rec=dict(hairstyle="spiky", hair="#b4b8c4", headwear="eyepatch", face="angular", expression="calm", body="tall", prop="none", clean=True, primary="#1f3a2a", accent="#8a9098"),
   cost=cos("tunic", "long", "none", "stockings", "short", ["ninjabelt", "headband"], top="#1f3a2a", sleeves="#1f2f5a", legs="#6a7078", boots="#2a2a34", trim="#8a9098"),
   alts=[("autumn", "Ka's autumn coat", "male", cos("robe", "long", "tunic", "none", "tall", ["pauldron", "ninjabelt"], top="#3a4a2a", sleeves="#2a3a5a", skirt="#2a3040", boots="#2a2a30", trim="#8a9098"))]),
-"kuri_seiren": dict(rec=dict(hairstyle="waves", hair="#14101a", face="mature", expression="calm", body="lean", prop="none", primary="#4a1f5a", accent="#e8a0c0"),
-  cost=cos("robe", "detached", "tunic", "stockings", "tall", ["ninjabelt", "pendant"], top="#4a1f5a", sleeves="#c8c8d8", skirt="#2a1a3a", legs="#14101a", boots="#14101a", trim="#e8a0c0"),
-  alts=[("summer", "Kuri's summer outfit", "female", cos("robe", "short", "tunic", "none", "short", ["ninjabelt", "flower"], top="#f0b0c8", sleeves="#f0b0c8", skirt="#f4ecd8", boots="#e8d8c0", trim="#c86a90"))]),
+"kuri_seiren": dict(rec=dict(hairstyle="sideponytail", hair="#14101a", iris="#c8283a", face="mature", expression="smile", body="lean", prop="none", smooth=True, primary="#1c1c24", accent="#b02a34"),
+  cost=cos("robe", "detached", "mini", "thighhigh", "short", ["obi", "mesh", "bandages", "headband"], top="#1c1c24", sleeves="#b02a34", skirt="#1c1c24", legs="#14141a", boots="#14141a", cloak="#2a2a34", trim="#b02a34"),
+  alts=[("summer", "Kuri's summer yellow outfit", "female", cos("robe", "detached", "mini", "thighhigh", "short", ["obi", "mesh", "bandages", "headband"], top="#e8a030", sleeves="#1c1c24", skirt="#e8a030", legs="#14141a", boots="#14141a", cloak="#1c1c24", trim="#1c1c24")),
+        ("white", "Kuri's white outfit", "female", cos("robe", "none", "mini", "thighhigh", "short", ["obi", "mesh", "headband"], top="#f2efe8", sleeves="#f2efe8", skirt="#f2efe8", legs="#26262f", boots="#1f2c58", cloak="#2a2a34", trim="#1c1c24"))]),
 "shiko_kageshi": dict(rec=dict(hairstyle="spikytail", hair="#101014", face="angular", expression="calm", body="lean", prop="kunai", clean=True, primary="#1f2f58", accent="#c8c8c0"),
   cost=cos("tunic", "detached", "none", "stockings", "short", ["bandages", "pauldron"], top="#1f2f58", sleeves="#dcdcd4", legs="#14141c", boots="#14141c", trim="#c8c8c0"),
   alts=[("autumn", "Shiko's autumn haori", "male", cos("robe", "detached", "tunic", "none", "tall", ["bandages", "pauldron"], top="#3a3028", sleeves="#d8d0c0", skirt="#2a2a34", boots="#1c1c24", trim="#c8c8c0"))]),
-"tem_ogi": dict(rec=dict(hairstyle="raisedtail", hair="#e0c870", face="angular", expression="confident", body="tall", prop="kunai", primary="#16203a", accent="#a8b0c8"),
-  cost=cos("tunic", "detached", "overskirt", "stockings", "tall", ["bracers", "armlets", "headband", "ninjabelt"], top="#16203a", sleeves="#16203a", skirt="#16203a", legs="#0e1428", boots="#0e1428", trim="#a8b0c8"),
-  alts=[("summer", "Tem's summer outfit", "female", cos("tunic", "short", "mini", "none", "short", ["headband", "armlets"], top="#e8f0f4", sleeves="#e8f0f4", skirt="#3a7a9a", boots="#e8f0f4", trim="#3a7a9a"))])}
+"tem_ogi": dict(rec=dict(hairstyle="quadtails", hair="#e6d08a", iris="#3aa89a", face="angular", expression="smirk", body="tall", prop="kunai", clean=True, primary="#4a2f8a", accent="#b02a3a"),
+  cost=cos("tunic", "detached", "mini", "thighhigh", "short", ["obi", "mesh", "headband"], top="#4a2f8a", sleeves="#1c1c24", skirt="#1c1c24", legs="#14141a", boots="#14141a", cloak="#b02a3a", trim="#a8b0c8"),
+  alts=[("summer", "Tem's summer outfit", "female", cos("tunic", "none", "mini", "none", "short", ["obi", "headband"], top="#9a7ad8", sleeves="#9a7ad8", skirt="#f4f0f8", boots="#f4f0f8", cloak="#b02a3a", trim="#a8b0c8"))])}
