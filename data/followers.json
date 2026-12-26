@@ -11937,6 +11937,884 @@
      }
     ]
    }
+  },
+  {
+   "id": "jon_timber",
+   "perk": {
+    "xp_music": 15,
+    "luckPct": 2
+   },
+   "perkText": "Jon earns 15 percent more Music XP and a little luck while with you. He hums as you travel.",
+   "role": "combat",
+   "roleLabel": "Singer and dancer",
+   "weapon": "wand",
+   "hit": 5,
+   "everyMs": 1000,
+   "join": "Jon Timber! Singer, dancer, and a very reliable third wheel. I would love to come along, if the road has a good chorus.",
+   "advice": [],
+   "buffName": "Jon's Way",
+   "buffText": "Jon earns 15 percent more Music XP and a little luck while with you. He hums as you travel.",
+   "talk": {
+    "join": [
+     "Jon Timber! Singer, dancer, and a very reliable third wheel. I would love to come along, if the road has a good chorus.",
+     "Stay near me when it gets loud. I fight better with someone to impress.",
+     "If you see someone interesting, point them out. I will do the rest.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "I do not tire easily. I do get hungry. Please keep that in mind.",
+     "I travel light. A cup, a comb, and a very good opinion of myself.",
+     "I know the island well. Sometimes I forget how big the world is."
+    ],
+    "kinship": [
+     "You laugh at the right moments. That is rarer than perfect pitch.",
+     "You make the long days shorter. I did not expect that.",
+     "I would trade a lot of gold for another evening like that one.",
+     "Say my name more often. I like how you say it."
+    ],
+    "romance": [
+     "I wrote a song about you before I admitted it was about you.",
+     "I tried to be clever about it and failed. So: I love you.",
+     "I am rarely lost for words. I am now.",
+     "Stay a little longer. I will pretend it is for the scenery.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "Whatever happens, I want you in the chorus."
+    ],
+    "later": {
+     "any": [
+      "Remember that tune from the harbor? I kept it. It is yours.",
+      "I thought of something to tell you. It was important. It was also you."
+     ],
+     "kinship": [
+      "Say my name more often. I like how you say it."
+     ],
+     "romance": [
+      "You make me forget what I was going to say. That used to be impossible."
+     ]
+    }
+   }
+  },
+  {
+   "id": "sean_carnival",
+   "perk": {
+    "xp_commerce": 15,
+    "luckPct": 3
+   },
+   "perkText": "Sean earns 15 percent more Commerce XP and gives you a little luck. He reads a room like a ledger.",
+   "role": "combat",
+   "roleLabel": "Strategist and investor",
+   "weapon": "dagger",
+   "hit": 5,
+   "everyMs": 900,
+   "join": "Sean Carnival. Let me tag along. I invest in people early, and you have a very good look about you.",
+   "advice": [],
+   "buffName": "Sean's Way",
+   "buffText": "Sean earns 15 percent more Commerce XP and gives you a little luck. He reads a room like a ledger.",
+   "talk": {
+    "join": [
+     "Sean Carnival. Let me tag along. I invest in people early, and you have a very good look about you.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice.",
+     "I do not tire easily. I do get hungry. Please keep that in mind.",
+     "If you see someone interesting, point them out. I will do the rest.",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "I travel light. A cup, a comb, and a very good opinion of myself.",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully."
+    ],
+    "kinship": [
+     "You do not flatter. I trust people who do not flatter.",
+     "Say my name more often. I like how you say it.",
+     "You make the long days shorter. I did not expect that.",
+     "I would trade a lot of gold for another evening like that one."
+    ],
+    "romance": [
+     "I priced everything once. Then I met you and stopped counting.",
+     "Stay a little longer. I will pretend it is for the scenery.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "I am rarely lost for words. I am now.",
+     "I tried to be clever about it and failed. So: I love you."
+    ],
+    "later": {
+     "any": [
+      "A good partner is a better return than a good deal. Write that down.",
+      "You are the first person I tell good news to now."
+     ],
+     "kinship": [
+      "I would trade a lot of gold for another evening like that one."
+     ],
+     "romance": [
+      "I tried to be clever about it and failed. So: I love you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "pat_fishman",
+   "perk": {
+    "sailPct": 10,
+    "swimXpPct": 8
+   },
+   "perkText": "Pat sails 10 percent faster and earns 8 percent more swimming XP while with you. Beach songs come free.",
+   "role": "combat",
+   "roleLabel": "Boatman and guitarist",
+   "weapon": "ketak_harpoon",
+   "hit": 6,
+   "everyMs": 900,
+   "join": "Pat Fishman, mate! Boat, guitar, and a shocking amount of sunscreen. Room for one more on the deck?",
+   "advice": [],
+   "buffName": "Pat's Way",
+   "buffText": "Pat sails 10 percent faster and earns 8 percent more swimming XP while with you. Beach songs come free.",
+   "talk": {
+    "join": [
+     "Pat Fishman, mate! Boat, guitar, and a shocking amount of sunscreen. Room for one more on the deck?",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "Stay near me when it gets loud. I fight better with someone to impress.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "I do not tire easily. I do get hungry. Please keep that in mind.",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "If you see someone interesting, point them out. I will do the rest."
+    ],
+    "kinship": [
+     "Right then. You are a mate. That is the highest rank I have.",
+     "Friends are the best collection I keep.",
+     "I would trade a lot of gold for another evening like that one.",
+     "Say my name more often. I like how you say it."
+    ],
+    "romance": [
+     "I do not get shy. I am a bit shy now. Do not say anything.",
+     "I am rarely lost for words. I am now.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "Whatever happens, I want you in the chorus.",
+     "I tried to be clever about it and failed. So: I love you."
+    ],
+    "later": {
+     "any": [
+      "Next time we are by the water, I will play you the one I never play for anyone.",
+      "I thought of something to tell you. It was important. It was also you."
+     ],
+     "kinship": [
+      "Friends are the best collection I keep."
+     ],
+     "romance": [
+      "Whatever happens, I want you in the chorus."
+     ]
+    }
+   }
+  },
+  {
+   "id": "gene_bowman",
+   "perk": {
+    "nightDmg": 2,
+    "rangedDmg": 1
+   },
+   "perkText": "Gene hits 2 harder after dark and 1 harder with ranged weapons. He tunes the fight like a mix.",
+   "role": "combat",
+   "roleLabel": "Sound engineer",
+   "weapon": "staff",
+   "hit": 5,
+   "everyMs": 1000,
+   "join": "Gene Bowman. Producer, tinkerer. Your party has a rhythm problem and I would love to fix it.",
+   "advice": [],
+   "buffName": "Gene's Way",
+   "buffText": "Gene hits 2 harder after dark and 1 harder with ranged weapons. He tunes the fight like a mix.",
+   "talk": {
+    "join": [
+     "Gene Bowman. Producer, tinkerer. Your party has a rhythm problem and I would love to fix it.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice.",
+     "Stay near me when it gets loud. I fight better with someone to impress.",
+     "If you see someone interesting, point them out. I will do the rest.",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "I travel light. A cup, a comb, and a very good opinion of myself.",
+     "I do not tire easily. I do get hungry. Please keep that in mind.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully."
+    ],
+    "kinship": [
+     "You have good ears. You hear the quiet parts. Hardly anyone does.",
+     "Friends are the best collection I keep.",
+     "I would trade a lot of gold for another evening like that one.",
+     "Say my name more often. I like how you say it."
+    ],
+    "romance": [
+     "I tried to record how I feel about you. The tape came out silent. That is how I knew.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "Whatever happens, I want you in the chorus.",
+     "I tried to be clever about it and failed. So: I love you.",
+     "I am rarely lost for words. I am now.",
+     "Stay a little longer. I will pretend it is for the scenery."
+    ],
+    "later": {
+     "any": [
+      "I found a sound that reminds me of you. I will not tell you what it is. Listen.",
+      "You are the first person I tell good news to now."
+     ],
+     "kinship": [
+      "Say my name more often. I like how you say it."
+     ],
+     "romance": [
+      "I have a house with a hundred rooms and I would still pick the corner beside you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "nako_gold",
+   "perk": {
+    "xp_stewardship": 12,
+    "rangedDmg": 1
+   },
+   "perkText": "Nako earns 12 percent more Stewardship XP and hits 1 harder at range. He fixes small things as you go.",
+   "role": "combat",
+   "roleLabel": "Inventor and musician",
+   "weapon": "wand",
+   "hit": 6,
+   "everyMs": 950,
+   "join": "Nako Gold. Inventor, musician, easily distracted. Your lamp-friend is fascinating. May I come along and ask rude questions?",
+   "advice": [],
+   "buffName": "Nako's Way",
+   "buffText": "Nako earns 12 percent more Stewardship XP and hits 1 harder at range. He fixes small things as you go.",
+   "talk": {
+    "join": [
+     "Nako Gold. Inventor, musician, easily distracted. Your lamp-friend is fascinating. May I come along and ask rude questions?",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice.",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "I do not tire easily. I do get hungry. Please keep that in mind.",
+     "If you see someone interesting, point them out. I will do the rest.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "Stay near me when it gets loud. I fight better with someone to impress."
+    ],
+    "kinship": [
+     "You let me ramble about circuits. I am going to remember that.",
+     "Friends are the best collection I keep.",
+     "You make the long days shorter. I did not expect that.",
+     "Say my name more often. I like how you say it."
+    ],
+    "romance": [
+     "I built you something. It does not do anything yet. It is a very sincere prototype.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "I tried to be clever about it and failed. So: I love you.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "Stay a little longer. I will pretend it is for the scenery.",
+     "Whatever happens, I want you in the chorus."
+    ],
+    "later": {
+     "any": [
+      "I checked the numbers on us. They are good. They are very good.",
+      "You are the first person I tell good news to now."
+     ],
+     "kinship": [
+      "Friends are the best collection I keep."
+     ],
+     "romance": [
+      "I tried to be clever about it and failed. So: I love you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "hank_bushman",
+   "perk": {
+    "rangedDmg": 2,
+    "luckPct": 2
+   },
+   "perkText": "Hank hits 2 harder at range and finds a little luck on the trail. He loves a quiet hunt.",
+   "role": "combat",
+   "roleLabel": "Woodland host and hunter",
+   "weapon": "bow",
+   "hit": 6,
+   "everyMs": 850,
+   "join": "Hank Bushman. I run a lodge and I walk the woods. Let me walk yours.",
+   "advice": [],
+   "buffName": "Hank's Way",
+   "buffText": "Hank hits 2 harder at range and finds a little luck on the trail. He loves a quiet hunt.",
+   "talk": {
+    "join": [
+     "Hank Bushman. I run a lodge and I walk the woods. Let me walk yours.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "Stay near me when it gets loud. I fight better with someone to impress.",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice.",
+     "I travel light. A cup, a comb, and a very good opinion of myself.",
+     "If you see someone interesting, point them out. I will do the rest.",
+     "I know the island well. Sometimes I forget how big the world is."
+    ],
+    "kinship": [
+     "You do not talk through the quiet parts. Good. That is where the deer are.",
+     "You make the long days shorter. I did not expect that.",
+     "I would trade a lot of gold for another evening like that one.",
+     "Friends are the best collection I keep."
+    ],
+    "romance": [
+     "I like being in the woods. I like being in the woods with you more. Do not tell the woods.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "Whatever happens, I want you in the chorus.",
+     "Stay a little longer. I will pretend it is for the scenery.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "I tried to be clever about it and failed. So: I love you."
+    ],
+    "later": {
+     "any": [
+      "There was a stag at dawn. I let it go. I thought you would have wanted it that way.",
+      "I thought of something to tell you. It was important. It was also you."
+     ],
+     "kinship": [
+      "Friends are the best collection I keep."
+     ],
+     "romance": [
+      "I am rarely lost for words. I am now."
+     ]
+    }
+   }
+  },
+  {
+   "id": "harold_scoot",
+   "perk": {
+    "meleeDmg": 2
+   },
+   "perkText": "Harold hits 2 harder in melee. He enters every fight like a stage.",
+   "role": "combat",
+   "roleLabel": "Showman and bruiser",
+   "weapon": "hammer",
+   "hit": 7,
+   "everyMs": 1100,
+   "join": "Harold Scoot! Thunder, lights, a beat you can feel in your ribs. Let me be your opening act.",
+   "advice": [],
+   "buffName": "Harold's Way",
+   "buffText": "Harold hits 2 harder in melee. He enters every fight like a stage.",
+   "talk": {
+    "join": [
+     "Harold Scoot! Thunder, lights, a beat you can feel in your ribs. Let me be your opening act.",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "I travel light. A cup, a comb, and a very good opinion of myself.",
+     "If you see someone interesting, point them out. I will do the rest.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "I do not tire easily. I do get hungry. Please keep that in mind."
+    ],
+    "kinship": [
+     "You stand beside me when it gets loud. Most people head for the exit.",
+     "Say my name more often. I like how you say it.",
+     "You make the long days shorter. I did not expect that.",
+     "Friends are the best collection I keep."
+    ],
+    "romance": [
+     "I have played to forty thousand people. I have never been nervous. I am nervous now.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "I tried to be clever about it and failed. So: I love you.",
+     "Stay a little longer. I will pretend it is for the scenery.",
+     "I am rarely lost for words. I am now.",
+     "Whatever happens, I want you in the chorus."
+    ],
+    "later": {
+     "any": [
+      "Come to the cliffs with me tonight. I will turn the music down. Just for you.",
+      "You are the first person I tell good news to now."
+     ],
+     "kinship": [
+      "Say my name more often. I like how you say it."
+     ],
+     "romance": [
+      "Stay a little longer. I will pretend it is for the scenery."
+     ]
+    }
+   }
+  },
+  {
+   "id": "benji_goldman",
+   "perk": {
+    "xp_cooking": 15,
+    "defense": 1
+   },
+   "perkText": "Benji earns 15 percent more Cooking XP and takes 1 less damage. He packs the best picnics.",
+   "role": "combat",
+   "roleLabel": "Cook and host",
+   "weapon": "dagger",
+   "hit": 4,
+   "everyMs": 1000,
+   "join": "Benji Goldman. Host, producer, professional appreciator of good soup. Can I cook for the party?",
+   "advice": [],
+   "buffName": "Benji's Way",
+   "buffText": "Benji earns 15 percent more Cooking XP and takes 1 less damage. He packs the best picnics.",
+   "talk": {
+    "join": [
+     "Benji Goldman. Host, producer, professional appreciator of good soup. Can I cook for the party?",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "If you see someone interesting, point them out. I will do the rest.",
+     "I do not tire easily. I do get hungry. Please keep that in mind.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice.",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "I travel light. A cup, a comb, and a very good opinion of myself."
+    ],
+    "kinship": [
+     "You eat what I make and tell me the truth. That is love, in kitchen terms.",
+     "Say my name more often. I like how you say it.",
+     "Friends are the best collection I keep.",
+     "I would trade a lot of gold for another evening like that one."
+    ],
+    "romance": [
+     "I made you a dish and named it after you. It is very good. It is also very spicy.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "Whatever happens, I want you in the chorus.",
+     "I tried to be clever about it and failed. So: I love you.",
+     "Stay a little longer. I will pretend it is for the scenery."
+    ],
+    "later": {
+     "any": [
+      "I saved you the last piece. I always do. Do not make a thing of it.",
+      "You are the first person I tell good news to now."
+     ],
+     "kinship": [
+      "Say my name more often. I like how you say it."
+     ],
+     "romance": [
+      "I have a house with a hundred rooms and I would still pick the corner beside you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "willow_moonvale",
+   "perk": {
+    "xp_farming": 15,
+    "springSense": 4
+   },
+   "perkText": "Willow earns 15 percent more Farming XP and senses springs 4 tiles further. Flowers follow her.",
+   "role": "combat",
+   "roleLabel": "Gardener and artist",
+   "weapon": "staff",
+   "hit": 4,
+   "everyMs": 1100,
+   "join": "Willow Moonvale. I grow things and I paint things, and sometimes both at once. May I come and see your world?",
+   "advice": [],
+   "buffName": "Willow's Way",
+   "buffText": "Willow earns 15 percent more Farming XP and senses springs 4 tiles further. Flowers follow her.",
+   "talk": {
+    "join": [
+     "Willow Moonvale. I grow things and I paint things, and sometimes both at once. May I come and see your world?",
+     "If you see someone interesting, point them out. I will do the rest.",
+     "Stay near me when it gets loud. I fight better with someone to impress.",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "I do not tire easily. I do get hungry. Please keep that in mind.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "A good road, good company and one good meal a day. That is all I ask."
+    ],
+    "kinship": [
+     "You looked at the flower before you looked at me. I liked that.",
+     "Friends are the best collection I keep.",
+     "Say my name more often. I like how you say it.",
+     "You make the long days shorter. I did not expect that."
+    ],
+    "romance": [
+     "I painted you from memory. It is not finished. I do not think I want it finished.",
+     "Stay a little longer. I will pretend it is for the scenery.",
+     "Whatever happens, I want you in the chorus.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "I tried to be clever about it and failed. So: I love you."
+    ],
+    "later": {
+     "any": [
+      "The seed you gave me came up blue. I did not know it could. I think it is you.",
+      "I thought of something to tell you. It was important. It was also you."
+     ],
+     "kinship": [
+      "Say my name more often. I like how you say it."
+     ],
+     "romance": [
+      "I have a house with a hundred rooms and I would still pick the corner beside you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "amy_zandy",
+   "perk": {
+    "luckPct": 3,
+    "nightDmg": 1
+   },
+   "perkText": "Amy gives you a little luck and hits 1 harder after dark. She can make a cape out of anything.",
+   "role": "combat",
+   "roleLabel": "Performer and designer",
+   "weapon": "dagger",
+   "hit": 6,
+   "everyMs": 850,
+   "join": "Amy Zandy. Performer, designer, drama. I will need a spotlight and a good boot. Do you have both?",
+   "advice": [],
+   "buffName": "Amy's Way",
+   "buffText": "Amy gives you a little luck and hits 1 harder after dark. She can make a cape out of anything.",
+   "talk": {
+    "join": [
+     "Amy Zandy. Performer, designer, drama. I will need a spotlight and a good boot. Do you have both?",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "If you see someone interesting, point them out. I will do the rest.",
+     "I travel light. A cup, a comb, and a very good opinion of myself.",
+     "I do not tire easily. I do get hungry. Please keep that in mind.",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice."
+    ],
+    "kinship": [
+     "You notice the seams. That is the highest compliment in my trade.",
+     "You make the long days shorter. I did not expect that.",
+     "I would trade a lot of gold for another evening like that one.",
+     "Friends are the best collection I keep."
+    ],
+    "romance": [
+     "I designed something for the day I told you how I feel. It is very red. It is very loud.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "Whatever happens, I want you in the chorus.",
+     "I am rarely lost for words. I am now.",
+     "I tried to be clever about it and failed. So: I love you.",
+     "Stay a little longer. I will pretend it is for the scenery."
+    ],
+    "later": {
+     "any": [
+      "The curtain goes up in my head every time you walk in. I have no idea what to do with that.",
+      "I thought of something to tell you. It was important. It was also you."
+     ],
+     "kinship": [
+      "Friends are the best collection I keep."
+     ],
+     "romance": [
+      "Stay a little longer. I will pretend it is for the scenery."
+     ]
+    }
+   }
+  },
+  {
+   "id": "dia_valentine",
+   "perk": {
+    "xp_gemcutting": 15,
+    "luckPct": 2
+   },
+   "perkText": "Dia earns 15 percent more Gem Cutting XP and a little luck. She spots a good stone from across a room.",
+   "role": "combat",
+   "roleLabel": "Jeweler and entertainer",
+   "weapon": "wand",
+   "hit": 5,
+   "everyMs": 950,
+   "join": "Dia Valentine. Jeweler, performer, trouble in a nice setting. Let me come and find you something shiny.",
+   "advice": [],
+   "buffName": "Dia's Way",
+   "buffText": "Dia earns 15 percent more Gem Cutting XP and a little luck. She spots a good stone from across a room.",
+   "talk": {
+    "join": [
+     "Dia Valentine. Jeweler, performer, trouble in a nice setting. Let me come and find you something shiny.",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "I do not tire easily. I do get hungry. Please keep that in mind.",
+     "If you see someone interesting, point them out. I will do the rest.",
+     "Stay near me when it gets loud. I fight better with someone to impress.",
+     "I travel light. A cup, a comb, and a very good opinion of myself.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice."
+    ],
+    "kinship": [
+     "You are not impressed by the shiny things. You are impressed by who made them. That is rare.",
+     "Friends are the best collection I keep.",
+     "You make the long days shorter. I did not expect that.",
+     "I would trade a lot of gold for another evening like that one."
+    ],
+    "romance": [
+     "I cut a stone for you. I have never cut one for anybody. It is flawed, on purpose, like us.",
+     "I tried to be clever about it and failed. So: I love you.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "I am rarely lost for words. I am now.",
+     "Whatever happens, I want you in the chorus.",
+     "Stay a little longer. I will pretend it is for the scenery."
+    ],
+    "later": {
+     "any": [
+      "I keep the stone in my pocket. It stays warm. I think that is you.",
+      "You are the first person I tell good news to now."
+     ],
+     "kinship": [
+      "You make the long days shorter. I did not expect that."
+     ],
+     "romance": [
+      "I have a house with a hundred rooms and I would still pick the corner beside you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "alice_lucky",
+   "perk": {
+    "luckPct": 4
+   },
+   "perkText": "Alice finds extra luck while with you. She bets on people, and on you in particular.",
+   "role": "combat",
+   "roleLabel": "Merchant and gambler",
+   "weapon": "sword",
+   "hit": 6,
+   "everyMs": 900,
+   "join": "Alice Lucky. I am a merchant, an entertainer, and a hopeless optimist. Let me run with your crew.",
+   "advice": [],
+   "buffName": "Alice's Way",
+   "buffText": "Alice finds extra luck while with you. She bets on people, and on you in particular.",
+   "talk": {
+    "join": [
+     "Alice Lucky. I am a merchant, an entertainer, and a hopeless optimist. Let me run with your crew.",
+     "I travel light. A cup, a comb, and a very good opinion of myself.",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "Stay near me when it gets loud. I fight better with someone to impress.",
+     "I do not tire easily. I do get hungry. Please keep that in mind.",
+     "If you see someone interesting, point them out. I will do the rest."
+    ],
+    "kinship": [
+     "You make the odds look kind. That is a gift.",
+     "Friends are the best collection I keep.",
+     "You make the long days shorter. I did not expect that.",
+     "Say my name more often. I like how you say it."
+    ],
+    "romance": [
+     "I never gamble on feelings. I am going to gamble on this one.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "Stay a little longer. I will pretend it is for the scenery.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "I am rarely lost for words. I am now.",
+     "Whatever happens, I want you in the chorus."
+    ],
+    "later": {
+     "any": [
+      "Make a wish. I will do the wishing for both of us. I am quite good at it.",
+      "Another day, another road. I would not swap it."
+     ],
+     "kinship": [
+      "Friends are the best collection I keep."
+     ],
+     "romance": [
+      "You make me forget what I was going to say. That used to be impossible."
+     ]
+    }
+   }
+  },
+  {
+   "id": "ruby_rose",
+   "perk": {
+    "meleeDmg": 1,
+    "nightDmg": 2
+   },
+   "perkText": "Ruby hits 1 harder in melee and 2 harder after dark. She fights as she dresses: sharp.",
+   "role": "combat",
+   "roleLabel": "Fashion entrepreneur",
+   "weapon": "sword",
+   "hit": 6,
+   "everyMs": 900,
+   "join": "Ruby Rose. Fashion, music, and a tendency to arrive just as things get interesting. I am coming with you.",
+   "advice": [],
+   "buffName": "Ruby's Way",
+   "buffText": "Ruby hits 1 harder in melee and 2 harder after dark. She fights as she dresses: sharp.",
+   "talk": {
+    "join": [
+     "Ruby Rose. Fashion, music, and a tendency to arrive just as things get interesting. I am coming with you.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice.",
+     "Stay near me when it gets loud. I fight better with someone to impress.",
+     "I travel light. A cup, a comb, and a very good opinion of myself.",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "If you see someone interesting, point them out. I will do the rest."
+    ],
+    "kinship": [
+     "You back me up without making a speech about it. Keep doing that.",
+     "I would trade a lot of gold for another evening like that one.",
+     "Friends are the best collection I keep.",
+     "You make the long days shorter. I did not expect that."
+    ],
+    "romance": [
+     "I am bad at this. I am being brave about it. I like you. There.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "Stay a little longer. I will pretend it is for the scenery.",
+     "I tried to be clever about it and failed. So: I love you.",
+     "I am rarely lost for words. I am now."
+    ],
+    "later": {
+     "any": [
+      "I wore the red tonight. It was for you. Do not tell the dog.",
+      "I thought of something to tell you. It was important. It was also you."
+     ],
+     "kinship": [
+      "I would trade a lot of gold for another evening like that one."
+     ],
+     "romance": [
+      "I have a house with a hundred rooms and I would still pick the corner beside you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "jade_ash",
+   "perk": {
+    "swimXpPct": 10,
+    "sailPct": 5
+   },
+   "perkText": "Jade earns 10 percent more swimming XP and sails 5 percent faster. Island songs follow her.",
+   "role": "combat",
+   "roleLabel": "Island musician",
+   "weapon": "spear",
+   "hit": 6,
+   "everyMs": 950,
+   "join": "Jade Ash. Musician, islander, lover of the slow way. Take me along and I will slow you down just enough.",
+   "advice": [],
+   "buffName": "Jade's Way",
+   "buffText": "Jade earns 10 percent more swimming XP and sails 5 percent faster. Island songs follow her.",
+   "talk": {
+    "join": [
+     "Jade Ash. Musician, islander, lover of the slow way. Take me along and I will slow you down just enough.",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "Stay near me when it gets loud. I fight better with someone to impress.",
+     "I travel light. A cup, a comb, and a very good opinion of myself.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "I do not tire easily. I do get hungry. Please keep that in mind.",
+     "If you see someone interesting, point them out. I will do the rest."
+    ],
+    "kinship": [
+     "You rest when I say rest. Nobody does that. You do.",
+     "Say my name more often. I like how you say it.",
+     "Friends are the best collection I keep.",
+     "You make the long days shorter. I did not expect that."
+    ],
+    "romance": [
+     "The sea told me something about you. I said I would not repeat it. It was good.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "I am rarely lost for words. I am now.",
+     "Stay a little longer. I will pretend it is for the scenery.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "Whatever happens, I want you in the chorus."
+    ],
+    "later": {
+     "any": [
+      "I wrote a verse about the way you walk into water. It is slow and sure. It is you.",
+      "You are the first person I tell good news to now."
+     ],
+     "kinship": [
+      "I would trade a lot of gold for another evening like that one."
+     ],
+     "romance": [
+      "You make me forget what I was going to say. That used to be impossible."
+     ]
+    }
+   }
+  },
+  {
+   "id": "ashley_luna",
+   "perk": {
+    "nightDmg": 3,
+    "defense": 1
+   },
+   "perkText": "Ashley hits 3 harder after dark and takes 1 less damage. She is at her best under the stars.",
+   "role": "combat",
+   "roleLabel": "Night singer and host",
+   "weapon": "staff",
+   "hit": 5,
+   "everyMs": 1000,
+   "join": "Ashley Luna. I sing at night, I pour tea at dusk, and I keep a good eye on the dark. Walk with me.",
+   "advice": [],
+   "buffName": "Ashley's Way",
+   "buffText": "Ashley hits 3 harder after dark and takes 1 less damage. She is at her best under the stars.",
+   "talk": {
+    "join": [
+     "Ashley Luna. I sing at night, I pour tea at dusk, and I keep a good eye on the dark. Walk with me.",
+     "I do not tire easily. I do get hungry. Please keep that in mind.",
+     "If you see someone interesting, point them out. I will do the rest.",
+     "I travel light. A cup, a comb, and a very good opinion of myself.",
+     "Stay near me when it gets loud. I fight better with someone to impress.",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice."
+    ],
+    "kinship": [
+     "You stay up with me when the world sleeps. That is a very quiet kind of loyalty.",
+     "Say my name more often. I like how you say it.",
+     "Friends are the best collection I keep.",
+     "I would trade a lot of gold for another evening like that one."
+    ],
+    "romance": [
+     "Under a full moon I told the sky about you. It did not say anything. I took that as a yes.",
+     "I am rarely lost for words. I am now.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "I tried to be clever about it and failed. So: I love you.",
+     "Stay a little longer. I will pretend it is for the scenery.",
+     "You make me forget what I was going to say. That used to be impossible."
+    ],
+    "later": {
+     "any": [
+      "Luna the cat sat in your lap today. She does not do that. She has opinions about us.",
+      "Another day, another road. I would not swap it."
+     ],
+     "kinship": [
+      "I would trade a lot of gold for another evening like that one."
+     ],
+     "romance": [
+      "You make me forget what I was going to say. That used to be impossible."
+     ]
+    }
+   }
+  },
+  {
+   "id": "shani_lee",
+   "perk": {
+    "xp_stewardship": 10,
+    "defense": 2
+   },
+   "perkText": "Shani earns 10 percent more Stewardship XP and takes 2 less damage. She keeps a very good house, wherever she is.",
+   "role": "combat",
+   "roleLabel": "Orchid host",
+   "weapon": "wand",
+   "hit": 5,
+   "everyMs": 1000,
+   "join": "Shani Lee. Orchid host, keeper of paths I am not allowed to mention. Let me come and keep an eye on you.",
+   "advice": [],
+   "buffName": "Shani's Way",
+   "buffText": "Shani earns 10 percent more Stewardship XP and takes 2 less damage. She keeps a very good house, wherever she is.",
+   "talk": {
+    "join": [
+     "Shani Lee. Orchid host, keeper of paths I am not allowed to mention. Let me come and keep an eye on you.",
+     "If I say hurry, we hurry. If I say wait, we wait. I rarely say it twice.",
+     "I travel light. A cup, a comb, and a very good opinion of myself.",
+     "Tell me where we are going. If I do not like it, I will complain beautifully.",
+     "I know the island well. Sometimes I forget how big the world is.",
+     "A good road, good company and one good meal a day. That is all I ask.",
+     "Stay near me when it gets loud. I fight better with someone to impress.",
+     "If you see someone interesting, point them out. I will do the rest."
+    ],
+    "kinship": [
+     "You keep my secrets without asking for them. I have never had that.",
+     "You make the long days shorter. I did not expect that.",
+     "Say my name more often. I like how you say it.",
+     "Friends are the best collection I keep."
+    ],
+    "romance": [
+     "There is a path I never take anyone down. I would take you.",
+     "Whatever happens, I want you in the chorus.",
+     "I am rarely lost for words. I am now.",
+     "I have a house with a hundred rooms and I would still pick the corner beside you.",
+     "You make me forget what I was going to say. That used to be impossible.",
+     "I tried to be clever about it and failed. So: I love you."
+    ],
+    "later": {
+     "any": [
+      "The orchids bloomed twice this year. The gardener says it has never happened. I told them it was you.",
+      "You are the first person I tell good news to now."
+     ],
+     "kinship": [
+      "Say my name more often. I like how you say it."
+     ],
+     "romance": [
+      "Stay a little longer. I will pretend it is for the scenery."
+     ]
+    }
+   }
   }
  ],
  "dance": {
