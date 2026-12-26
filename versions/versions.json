@@ -1,6 +1,33 @@
 {
  "versions": [
   {
+   "version": "v0.46.2",
+   "name": "Resort Beach",
+   "date": "2026-12-26",
+   "commit": "a952cd4",
+   "summary": "The two staked plots on the Terrace are now gates to new estate towns. A boardwalk from the west plot leads to Seaview Row and Coral Lane, six small shops and four local residents serving the houses of Bushman, Scoot, Goldman and Moonvale. A boardwalk from the east plot leads to the Platinum Resort Beach: a promenade, two beach shops, a large sand beach with loungers and umbrellas, a swimming cove and eight vacationers to mingle with. Play beach volleyball, build sandcastles, hunt shells, lounge or join the beach circle, alone or with your followers. Three different activities in a day give the Beach Day buff.",
+   "highlights": [
+    "Two estate towns, Seaview Row and Coral Lane, with six shops and four locals",
+    "Platinum Resort Beach: promenade, beach shops, a large sand beach and a swimming cove",
+    "Eight vacationers to mingle with, all V9 art",
+    "Five beach activities for you and your followers, once a day each",
+    "Followers warm to you at volleyball, sandcastles and the beach circle",
+    "Three activities in a day give the Beach Day buff",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "resort-gate.png",
+    "promenade.png",
+    "beach.png",
+    "volleyball.png",
+    "mingle.png",
+    "seaview-row.png",
+    "coral-lane.png",
+    "phone-beach.png",
+    "phone-mingle.png"
+   ]
+  },
+  {
    "version": "v0.46.1",
    "name": "Platinum Terrace",
    "date": "2026-12-26",

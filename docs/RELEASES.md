@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.2 Resort Beach** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.2/) · [guide](release-guides.md#resort-beach-v0462)) 2026-12-26. v0.46.2: Resort Beach.
+
 **v0.46.1 Platinum Terrace** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.1/) · [guide](release-guides.md#platinum-terrace-v0461)) 2026-12-26. v0.46.1: Platinum Terrace.
 
 **v0.46 Pool Pavilions** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46/) · [guide](release-guides.md#pool-pavilions-v046)) 2026-12-26. v0.46: Pool Pavilions.
@@ -878,7 +880,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.2** Resort Beach | 2026-12-26 | Resort Beach: two estate towns on the Terrace, a large resort beach, vacationers to mingle with, beach activities with followers | [Play](https://sukonik.github.io/codemark/versions/v0.46.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.2/m/) | [source](https://github.com/Sukonik/codemark/commit/a952cd4) |
 | **v0.46.1** Platinum Terrace | 2026-12-26 | Platinum Terrace: island extension by bridge, eight more pavilions, a hamlet, and a pier to the closed Southern Lane | [Play](https://sukonik.github.io/codemark/versions/v0.46.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.1/m/) | [source](https://github.com/Sukonik/codemark/commit/21d680b) |
 | **v0.46** Pool Pavilions | 2026-12-26 | Pool Pavilions: estate pools and hot tubs, relaxation service, estate hamlets | [Play](https://sukonik.github.io/codemark/versions/v0.46/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46/m/) | [source](https://github.com/Sukonik/codemark/commit/1a80d1c) |
 | **v0.45.9** Estate Staff and Shops | 2026-12-26 | Estate Staff and Shops: 85 staff, local people, six shops, eight regional looks | [Play](https://sukonik.github.io/codemark/versions/v0.45.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.9/m/) | [source](https://github.com/Sukonik/codemark/commit/004efcd) |
