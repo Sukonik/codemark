@@ -22468,7 +22468,8 @@
     "Stand still and breathe. A healer who is out of breath is just another patient.",
     "The jade ropes are for balance, not decoration. Mostly.",
     "I throw kunai the way I stitch wounds: quickly, quietly and exactly where it is needed.",
-    "Kagemori keeps its secrets. You found the stone. That means you listen. Good."
+    "Kagemori keeps its secrets. You found the stone. That means you listen. Good.",
+    "Bring someone from the Guild to me and I will show you what a kunai can really do."
    ],
    "proposed": true,
    "still": true,
@@ -22476,7 +22477,8 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 ninja village"
+   "tags": "original fantasy RPG Kingdom 9 ninja village",
+   "guild": "kunai"
   },
   {
    "id": "elder_mori",
@@ -23056,6 +23058,231 @@
      "where": "Hamayoko Shop Street, Kingdom 9"
     }
    ]
+  },
+  {
+   "id": "hanae_mizuki",
+   "name": "Hanae Mizuki",
+   "x": 228,
+   "y": 287,
+   "cloak": "#2f9a78",
+   "skin": "#c8946a",
+   "role": "Healer apprentice with a very heavy punch",
+   "where": "Kagemori, Kingdom 9",
+   "lines": [
+    "Kunai Guild. Healer apprentice with a very heavy punch.",
+    "Ask the Guild board in Kagemori where the others are staying."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Healer apprentice with a very heavy punch. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 kunai guild",
+   "guild": "kunai"
+  },
+  {
+   "id": "rikuto_ishizuka",
+   "name": "Rikuto Ishizuka",
+   "x": 263,
+   "y": 284,
+   "cloak": "#e08a2a",
+   "skin": "#e4b48c",
+   "role": "Taijutsu trainer, relentless and cheerful",
+   "where": "Kagemori, Kingdom 9",
+   "lines": [
+    "Kunai Guild. Taijutsu trainer, relentless and cheerful.",
+    "Ask the Guild board in Kagemori where the others are staying."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Taijutsu trainer, relentless and cheerful. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 kunai guild",
+   "guild": "kunai"
+  },
+  {
+   "id": "inori_hanamura",
+   "name": "Inori Hanamura",
+   "x": 264,
+   "y": 290,
+   "cloak": "#8a5aa8",
+   "skin": "#e4b48c",
+   "role": "Florist and mind-reader of the village",
+   "where": "Kagemori, Kingdom 9",
+   "lines": [
+    "Kunai Guild. Florist and mind-reader of the village.",
+    "Ask the Guild board in Kagemori where the others are staying."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Florist and mind-reader of the village. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 kunai guild",
+   "guild": "kunai"
+  },
+  {
+   "id": "tenko_maruyama",
+   "name": "Tenko Maruyama",
+   "x": 261,
+   "y": 288,
+   "cloak": "#8a3a3a",
+   "skin": "#c8946a",
+   "role": "Weaponsmith who has never missed a throw",
+   "where": "Kagemori, Kingdom 9",
+   "lines": [
+    "Kunai Guild. Weaponsmith who has never missed a throw.",
+    "Ask the Guild board in Kagemori where the others are staying."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Weaponsmith who has never missed a throw. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 kunai guild",
+   "guild": "kunai"
+  },
+  {
+   "id": "shoji_mushiya",
+   "name": "Shoji Mushiya",
+   "x": 232,
+   "y": 289,
+   "cloak": "#4a5a3a",
+   "skin": "#d8a878",
+   "role": "Quiet beetle keeper and tracker",
+   "where": "Kagemori, Kingdom 9",
+   "lines": [
+    "Kunai Guild. Quiet beetle keeper and tracker.",
+    "Ask the Guild board in Kagemori where the others are staying."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Quiet beetle keeper and tracker. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 kunai guild",
+   "guild": "kunai"
+  },
+  {
+   "id": "nobu_hanabi",
+   "name": "Nobu Hanabi",
+   "x": 29,
+   "y": 27,
+   "cloak": "#e07a2a",
+   "skin": "#d8a878",
+   "role": "Loud, loyal wandering ninja who never stops eating",
+   "where": "Emberwell, Kingdom 1",
+   "lines": [
+    "Kunai Guild. Loud, loyal wandering ninja who never stops eating.",
+    "Ask the Guild board in Kagemori where the others are staying."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Loud, loyal wandering ninja who never stops eating. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 kunai guild",
+   "guild": "kunai",
+   "traveler": true
+  },
+  {
+   "id": "kage_tsukioka",
+   "name": "Kage Tsukioka",
+   "x": 99,
+   "y": 12,
+   "cloak": "#3a3a4a",
+   "skin": "#d8a878",
+   "role": "Masked scout who is always a little late",
+   "where": "Saltby, the frontier",
+   "lines": [
+    "Kunai Guild. Masked scout who is always a little late.",
+    "Ask the Guild board in Kagemori where the others are staying."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Masked scout who is always a little late. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 kunai guild",
+   "guild": "kunai",
+   "traveler": true
+  },
+  {
+   "id": "kozue_mirei",
+   "name": "Kozue Mirei",
+   "x": 84,
+   "y": 434,
+   "cloak": "#8a2a4a",
+   "skin": "#e4b48c",
+   "role": "Illusionist and patient teacher",
+   "where": "Lyceria, Kingdom 2",
+   "lines": [
+    "Kunai Guild. Illusionist and patient teacher.",
+    "Ask the Guild board in Kagemori where the others are staying."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Illusionist and patient teacher. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 kunai guild",
+   "guild": "kunai",
+   "traveler": true
+  },
+  {
+   "id": "shinjiro_kumo",
+   "name": "Shinjiro Kumo",
+   "x": 88,
+   "y": 277,
+   "cloak": "#4a6a4a",
+   "skin": "#d8a878",
+   "role": "Lazy genius strategist who watches clouds",
+   "where": "Kingsreach, Kingdom 3",
+   "lines": [
+    "Kunai Guild. Lazy genius strategist who watches clouds.",
+    "Ask the Guild board in Kagemori where the others are staying."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Lazy genius strategist who watches clouds. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 kunai guild",
+   "guild": "kunai",
+   "traveler": true
+  },
+  {
+   "id": "tomoe_kazami",
+   "name": "Tomoe Kazami",
+   "x": 515,
+   "y": 214,
+   "cloak": "#4a9aa8",
+   "skin": "#c8946a",
+   "role": "Wind fan fighter and merchant's daughter",
+   "where": "Nanhai, Kingdom 8",
+   "lines": [
+    "Kunai Guild. Wind fan fighter and merchant's daughter.",
+    "Ask the Guild board in Kagemori where the others are staying."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Wind fan fighter and merchant's daughter. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 kunai guild",
+   "guild": "kunai",
+   "traveler": true
   }
  ]
 }

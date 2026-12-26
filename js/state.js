@@ -78,6 +78,7 @@ function defaults() {
     slept: {},
     springs: { found: {}, dips: {}, drank: {}, buff: null, soaks: 0, soakDay: 0, soaked: {}, inHot: false, tooWarm: false },   // v0.43.1: the Spring Log
     pavilion: { bondDay: 0, uses: 0 },
+    kunai: { claimed: false, giftDay: {} },   // v0.46.8: the Kunai Guild
     festival: { day: 0, played: 0, bondDay: 0 },   // v0.46.4: Hamayoko Matsuri
     beach: { day: 0, done: [], bondDone: [], beachDay: 0 },   // v0.46.2: resort beach activities, per game day   // v0.46: pool pavilion service
     jade: { standing: 0, giftDay: 0, tiers: {} },   // v0.45.7: standing at the Jade Court
@@ -4626,6 +4627,32 @@ export function festivalPlay(id) {
   let bonded = 0; if (g.bond && A.bondDay !== S.time.day) { A.bondDay = S.time.day; for (const pid of partyIds()) { const m = S.markbook?.met?.[pid]; if (m) { m.affection = Math.min(100, (m.affection || 0) + F.lines.bond); bonded++; } } }
   logEvent(`Hamayoko Matsuri: ${g.name}`); emit('gold'); autosave();
   return { ok: true, win, prize, bonded, msg: g.text.replace('{r}', r) };
+}
+// ---------- v0.46.8 The Kunai Guild: eleven members (six in Kagemori, five abroad), the Storm Kunai from Tsu, and gift kunai from guild followers ----------
+export const kunaiData = () => D.kunai || null;
+export const kunaiIds = () => (D.kunai?.members || []).map(m => m.id);
+export const isKunai = id => kunaiIds().includes(id);
+export function kunaiWhere(m) { const n = npcInfo(m.id); return partyIds().includes(m.id) ? 'Traveling with you' : (S.followers.waiting?.[m.id] ? 'Waiting at one of your properties' : (n?.where || m.where)); }
+export function kunaiRosterLines() {
+  const K = D.kunai, name = id => npcInfo(id)?.name || id, grp = ids => ids.map(id => { const m = K.members.find(x => x.id === id); return `${name(id)}: ${kunaiWhere(m)}. Stays: ${m.stays}.`; });
+  return [`The Kunai Guild. Tsu Yakushi leads it from Kagemori. Eleven members, six at home and five on the road.`, 'In the village with Tsu: ' + grp(K.village.filter(i => i !== K.master)).join(' '), 'On the road: ' + grp(K.abroad).join(' '), 'Staff of the village: Elder Mori, Sumi at the tea house, Ren in the training yard.'];
+}
+export const kunaiHasStorm = () => !!S.kunai?.claimed || S.weapons.includes(D.kunai?.weapon);
+export const kunaiBrought = () => partyIds().filter(id => isKunai(id) && id !== D.kunai?.master);
+export function kunaiClaim() {
+  const K = D.kunai; if (kunaiHasStorm()) return { ok: false, msg: K.lines.have };
+  const who = kunaiBrought(); if (!who.length) return { ok: false, msg: K.lines.need };
+  giveWeapon(K.weapon, 'quest'); (S.kunai ||= { claimed: false, giftDay: {} }).claimed = true; logEvent('Tsu Yakushi gave you the Kagemori Storm Kunai'); autosave();
+  return { ok: true, msg: K.lines.ready.replace('{who}', npcInfo(who[0])?.name || 'a friend'), done: K.lines.claimed };
+}
+export function kunaiGift(id) {
+  const K = D.kunai, f = followerDef(id), K2 = (S.kunai ||= { claimed: false, giftDay: {} });
+  if (!partyIds().includes(id) || !isKunai(id)) return { ok: false, msg: K.lines.giftNo };
+  if (K2.giftDay[id] === S.time.day) return { ok: false, msg: K.lines.giftDone };
+  const aff = S.markbook?.met?.[id]?.affection || 0, reach = Math.min(K.ladder.length - 1, Math.floor(((f?.hit || 4) - 3) / 1.2 + aff / 28)), pick = K.ladder.slice(0, reach + 1).find(w => !S.weapons.includes(w));
+  if (!pick) return { ok: false, msg: K.lines.giftAll };
+  K2.giftDay[id] = S.time.day; giveWeapon(pick, 'gift'); const w = weaponDef(pick); logEvent(`${npcInfo(id)?.name} gave you ${w.name}`); autosave();
+  return { ok: true, msg: K.lines.gift.replace('{name}', npcInfo(id)?.name || 'They').replace('{w}', w.name), weapon: pick };
 }
 export const resort = () => D.platinum?.resort || null;
 export const beachActivity = id => resort()?.activities.find(a => a.id === id) || null;

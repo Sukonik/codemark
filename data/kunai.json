@@ -1,0 +1,123 @@
+{
+ "_note": "v0.46.8 (DRAFT). The Kunai Guild of Kagemori. Six members stay in the village; five travel and stay in other towns. Bring one to Tsu for the Storm Kunai. Guild followers gift kunai.",
+ "name": "The Kunai Guild",
+ "weapon": "kagemori_stormkunai",
+ "master": "tsu_yakushi",
+ "ladder": [
+  "kunai",
+  "iron_kunai",
+  "reinforced_kunai",
+  "nightfang_kunai",
+  "stormcall_kunai",
+  "legendary_kunai"
+ ],
+ "members": [
+  {
+   "id": "tsu_yakushi",
+   "name": "Tsu Yakushi",
+   "where": "Kagemori, Kingdom 9",
+   "stays": "Upstairs at the Kunai Guild Hall",
+   "home": "village"
+  },
+  {
+   "id": "hanae_mizuki",
+   "name": "Hanae Mizuki",
+   "where": "Kagemori, Kingdom 9",
+   "stays": "A room over the Shadowleaf Tea House",
+   "home": "village"
+  },
+  {
+   "id": "rikuto_ishizuka",
+   "name": "Rikuto Ishizuka",
+   "where": "Kagemori, Kingdom 9",
+   "stays": "The Training Yard barracks",
+   "home": "village"
+  },
+  {
+   "id": "inori_hanamura",
+   "name": "Inori Hanamura",
+   "where": "Kagemori, Kingdom 9",
+   "stays": "A cottage garden behind the Elder's House",
+   "home": "village"
+  },
+  {
+   "id": "tenko_maruyama",
+   "name": "Tenko Maruyama",
+   "where": "Kagemori, Kingdom 9",
+   "stays": "The forge workshop beside the Guild Hall",
+   "home": "village"
+  },
+  {
+   "id": "shoji_mushiya",
+   "name": "Shoji Mushiya",
+   "where": "Kagemori, Kingdom 9",
+   "stays": "A hut at the forest edge, south of the village",
+   "home": "village"
+  },
+  {
+   "id": "nobu_hanabi",
+   "name": "Nobu Hanabi",
+   "where": "Emberwell, Kingdom 1",
+   "stays": "A bed at the Lamplit Cup inn",
+   "home": "emberwell"
+  },
+  {
+   "id": "kage_tsukioka",
+   "name": "Kage Tsukioka",
+   "where": "Saltby, the frontier",
+   "stays": "A rented loft over the Saltby market",
+   "home": "saltby"
+  },
+  {
+   "id": "kozue_mirei",
+   "name": "Kozue Mirei",
+   "where": "Lyceria, Kingdom 2",
+   "stays": "A guest room at a Lyceria academy",
+   "home": "lyceria"
+  },
+  {
+   "id": "shinjiro_kumo",
+   "name": "Shinjiro Kumo",
+   "where": "Kingsreach, Kingdom 3",
+   "stays": "A bench in the Guildrow garden",
+   "home": "kingsreach"
+  },
+  {
+   "id": "tomoe_kazami",
+   "name": "Tomoe Kazami",
+   "where": "Nanhai, Kingdom 8",
+   "stays": "A harbor-side inn in Nanhai",
+   "home": "nanhai"
+  }
+ ],
+ "village": [
+  "tsu_yakushi",
+  "hanae_mizuki",
+  "rikuto_ishizuka",
+  "inori_hanamura",
+  "tenko_maruyama",
+  "shoji_mushiya"
+ ],
+ "abroad": [
+  "nobu_hanabi",
+  "kage_tsukioka",
+  "kozue_mirei",
+  "shinjiro_kumo",
+  "tomoe_kazami"
+ ],
+ "staff": [
+  "elder_mori",
+  "sumi_tea",
+  "ren_yard"
+ ],
+ "lines": {
+  "need": "A kunai is only as good as the hand that throws it, and the Guild is more than one hand. Bring me someone from the Guild and I will show you what the storm can do.",
+  "ready": "You brought {who}. Good. Then you are ready. Take this. It is the Storm Kunai: it reaches as far as a bow, it stuns what it hits and the shock jumps to the next enemy. Throw it well.",
+  "have": "You already carry the Storm Kunai. Keep it dry and keep it honest.",
+  "claimed": "The Storm Kunai is yours.",
+  "giftDone": "I already gave you one today. Come back tomorrow and I will have another.",
+  "giftAll": "You carry my whole set. Come back when we have grown closer and I will make you something finer.",
+  "giftNo": "I have nothing in my pockets today. Ask me again tomorrow.",
+  "gift": "{name} hands you a {w}. \"A little something from the Guild. Use it well.\""
+ }
+}

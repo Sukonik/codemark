@@ -8822,8 +8822,9 @@
    "roof": "#2a2a3a",
    "keeper": "The Kunai Guild",
    "lines": [
-    "A dark-timbered hall with a roof like folded wings. The door is open but you did not see anyone open it.",
-    "A plain board: The Kunai Guild. Visitors are watched, politely."
+    "The Kunai Guild Hall. Plain timber, a red lantern and a rack of practice kunai by the door.",
+    "A notice board outside always says where every member of the Guild is staying right now.",
+    "Tsu Yakushi runs the Guild from the upper floor, and she is not above a surprise inspection."
    ],
    "door": [
     231,

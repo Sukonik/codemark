@@ -6365,6 +6365,29 @@
    },
    "ranged": true,
    "family": "ninja_stars"
+  },
+  {
+   "id": "kagemori_stormkunai",
+   "name": "Kagemori Storm Kunai",
+   "family": "kunai",
+   "tier": "super",
+   "buff": "stun",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 96,
+     "pct": 0.6
+    }
+   },
+   "reach": 220,
+   "color": "#7ad0ff",
+   "unique": true,
+   "ranged": true,
+   "source": {
+    "kind": "quest",
+    "hint": "Bring a Kunai Guild member to Tsu Yakushi in Kagemori"
+   },
+   "blurb": "Blades that carry the storm. Bow range, a stun on every hit and a shock that arcs to the next enemy."
   }
  ],
  "guilds": [
