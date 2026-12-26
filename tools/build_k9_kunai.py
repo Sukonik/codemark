@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """v0.46.8 Kingdom 9: the Kunai Guild (DRAFT). Run AFTER build_k9_manors.py. Idempotent on a fresh data checkout.
-Eleven guild members (our own characters, V9 art): Tsu Yakushi and five others live in Kagemori; five travel and stay in towns of other kingdoms. All can join your party (no quest gates).
+Fourteen guild members (our own characters, V9 art): Tsu Yakushi and eight others live in Kagemori; five travel and stay in towns of other kingdoms. All can join your party (no quest gates).
 Bring a guild member to Tsu for the unique Storm Kunai (bow reach, stun and a shock arc). Guild followers gift kunai, stronger the closer you are.
 A notice board at the Guild Hall always says where every member is. Names, lines and numbers are DRAFT. Player text: no em dashes."""
 import json, pathlib, copy, math, random
@@ -26,6 +26,9 @@ MEM = [
  ("kage_tsukioka", "Kage Tsukioka", "male", 33, "Masked scout who is always a little late", "ranger", {"hairstyle": "swept", "hair": "#c8c8d0", "primary": "#3a3a4a", "accent": "#c8a860"}, "Saltby, the frontier", "A rented loft over the Saltby market", "saltby"),
  ("kozue_mirei", "Kozue Mirei", "female", 36, "Illusionist and patient teacher", "gown", {"hairstyle": "long", "hair": "#2a1a30", "primary": "#8a2a4a", "accent": "#e8d8b8"}, "Lyceria, Kingdom 2", "A guest room at a Lyceria academy", "lyceria"),
  ("shinjiro_kumo", "Shinjiro Kumo", "male", 29, "Lazy genius strategist who watches clouds", "ranger", {"hairstyle": "short", "hair": "#2a2a30", "primary": "#4a6a4a", "accent": "#d8d0b0"}, "Kingsreach, Kingdom 3", "A bench in the Guildrow garden", "kingsreach"),
+ ("elder_mori", "Elder Mori", "male", 71, "Elder of Kagemori and keeper of the Guild's old stories", "coat", None, "Kagemori, Kingdom 9", "The Elder's House", "village"),
+ ("sumi_tea", "Sumi", "female", 33, "Keeper of the Shadowleaf Tea House", "apron", None, "Kagemori, Kingdom 9", "The rooms behind the Shadowleaf Tea House", "village"),
+ ("ren_yard", "Ren", "female", 28, "Trainer of the Training Yard", "ranger", {"hairstyle": "ponytail", "hair": "#2a1a14", "primary": "#2a3a4a", "accent": "#c8a860"}, "Kagemori, Kingdom 9", "The Training Yard barracks", "village"),
  ("tomoe_kazami", "Tomoe Kazami", "female", 30, "Wind fan fighter and merchant's daughter", "ranger", {"hairstyle": "updo", "hair": "#d8c070", "primary": "#4a9aa8", "accent": "#f4ecd8"}, "Nanhai, Kingdom 8", "A harbor-side inn in Nanhai", "nanhai")]
 # follower spec: label, hit, everyMs, perk, perk text, intro, kin, rom, later
 FS = {
@@ -39,6 +42,9 @@ FS = {
  "kage_tsukioka": ("Masked scout", 6, 750, {"nightDmg": 2, "rangedDmg": 1}, "hits 2 harder after dark and 1 harder at range. He is always a little late and never missing.", "Kage Tsukioka. I was late. I took the long way. Are you looking for a scout?", "You waited for me. Nobody waits for me. I got there as fast as I could.", "There is a book I never put down. I put it down for you. Do not ask where I left it.", "Sorry I am late. The road was long. You were worth it."),
  "kozue_mirei": ("Illusionist and teacher", 4, 1000, {"luckPct": 3, "defense": 1}, "brings a little luck and takes 1 less damage. What the enemy sees is not always what is there.", "Kozue Mirei. I teach illusions and I teach patience. Neither is easy. May I join you?", "You see through me. Most pupils never do. It is a very kind thing to be seen.", "I have dazzled kings and fools. You are neither, and I am dazzled.", "Close your eyes. Now open them. What do you see? I hope it is me."),
  "shinjiro_kumo": ("Strategist", 4, 1000, {"xp_stewardship": 12, "defense": 1}, "earns 12 percent more Stewardship XP and takes 1 less damage. He plans three moves ahead and hates all of them.", "Shinjiro Kumo. Such a drag. But you look like someone who would get into trouble without a plan. Fine. I will come.", "You do not rush me. That is the nicest thing anyone can do.", "I planned this conversation for three days. I forgot it all the moment you smiled. Troublesome.", "The clouds are slow today. So am I. Stay a while."),
+ "elder_mori": ("Village elder and tea sage", 3, 1100, {"luckPct": 4, "defense": 1}, "brings good luck and takes 1 less damage. He has outlived most of the things that could hurt him.", "", "", "", ""),
+ "sumi_tea": ("Tea keeper", 4, 1000, {"xp_cooking": 12, "defense": 2}, "earns 12 percent more Cooking XP and takes 2 less damage. She never lets a party go unfed.", "", "", "", ""),
+ "ren_yard": ("Yard trainer", 6, 800, {"unarmedDmg": 2, "meleeDmg": 1}, "hits 2 harder unarmed and 1 harder in melee. Every day with her is a drill.", "", "", "", ""),
  "tomoe_kazami": ("Wind fan fighter", 6, 850, {"rangedDmg": 2, "sailPct": 6}, "hits 2 harder at range and sails 6 percent faster. The wind is always on her side.", "Tomoe Kazami. Fan, wind and a merchant's sense of timing. Take me along and I will clear the road.", "You do not hold back your opinion. I like that. Most people hold their breath.", "I can stop a storm with one swing. I cannot decide what to say to you.", "The wind brought me a thought about you. I will not tell you. Ask me again later.")}
 GJOIN = ["Guild training says: eyes open, feet light, snacks within reach.", "If I vanish for a second, do not panic. I am probably on the roof.", "Tell me where we are going and I will already have been there.", "I travel with a short list of rules and a long list of exceptions.", "Stay close. I fight better with someone to protect.", "I can throw a kunai through a keyhole. Please do not ask me to.", "The Guild sends its regards. Mostly through me."]
 GKIN = ["Training is easier with someone to train for.", "I did not know I missed having a teammate until I did.", "You make the road shorter. I like that.", "The Guild is my family. You are fast becoming the other half."]
@@ -53,28 +59,32 @@ def spot(rect, bs):
     c = [(x, y) for x in range(rect[0] + 2, rect[2] - 1) for y in range(rect[1] + 2, rect[3] - 1)]; rng.shuffle(c)
     for x, y in c:
         if free(x, y, bs): return x, y
+EXISTING = {n["id"] for n in NJ["npcs"]}
+import sys; sys.path.insert(0, str(R / "tools")); from kunai_lines import L as LINES
 roster = []
 for mid, name, g, age, role, outfit, look, where, stays, home in MEM:
-    if mid == "tsu_yakushi": roster.append((mid, name, where, stays, home)); continue
+    if mid in EXISTING and mid != "ren_yard": roster.append((mid, name, where, stays, home)); continue
+    keep_pos = next((n for n in NJ["npcs"] if n["id"] == "ren_yard"), None) if mid == "ren_yard" else None
     place = VR if home == "village" else next(p["rect"] for p in WJ["places"] if p["id"] == home)
-    sp = spot(place, WJ["buildings"]); assert sp, mid; taken.append(sp)
+    sp = (keep_pos["x"], keep_pos["y"]) if keep_pos else spot(place, WJ["buildings"]); assert sp, mid; taken.append(sp)
     r = copy.deepcopy(SP["people"]["lian_quill" if g == "female" else "bo_vesper"]); r.update(name=name, variant="exp1_kunai_" + mid, seed=64000 + len(roster) * 19, gender=g, headwear="none", outfit=outfit, age=age, face="mature" if g == "female" else "round", skin=rng.choice(["#e4b48c", "#d8a878", "#c8946a"]), kingdom="Platinum (Kingdom 9)" if home == "village" else "Kunai Guild traveler", **look); SP["people"][mid] = r
     upsert(NJ["npcs"], {"id": mid, "name": name, "x": sp[0], "y": sp[1], "cloak": r["primary"], "skin": r["skin"], "role": role, "where": where, "lines": [f"Kunai Guild. {role}.", "Ask the Guild board in Kagemori where the others are staying."], "proposed": True, "still": True, "bio": role + ". Member of the Kunai Guild. PROPOSED character, DRAFT lines.", "likes": ["green_tea"], "tags": "original fantasy RPG Kingdom 9 kunai guild", "guild": "kunai", **({"traveler": True} if home != "village" else {})})
     roster.append((mid, name, where, stays, home))
 # Tsu and the village people: lines and stay text
 NPC["tsu_yakushi"]["guild"] = "kunai"; NPC["tsu_yakushi"]["lines"] = NPC["tsu_yakushi"]["lines"] + ["Bring someone from the Guild to me and I will show you what a kunai can really do."] if not any("Bring someone" in l for l in NPC["tsu_yakushi"]["lines"]) else NPC["tsu_yakushi"]["lines"]
-# ---- followers
-for mid, (label, hit, ms, perk, ptext, intro, kin, rom, later) in FS.items():
-    r2 = random.Random(mid); nm = next(n["name"] for n in NJ["npcs"] if n["id"] == mid); first = nm.split()[0]
-    f = {"id": mid, "perk": perk, "perkText": first + " " + ptext, "role": "combat", "roleLabel": label, "weapon": "kunai", "hit": hit, "everyMs": ms, "join": intro, "advice": [], "buffName": first + "'s Way", "buffText": first + " " + ptext,
-         "talk": {"join": [intro] + r2.sample(GJOIN, 7), "kinship": [kin] + r2.sample(GKIN, 3), "romance": [rom] + r2.sample(GROM, 5), "later": {"any": [later] + r2.sample(GLATER, 1), "kinship": [r2.choice(GKIN)], "romance": [r2.choice(GROM)]}}}
+# ---- followers: every line is the person's own (tools/kunai_lines.py)
+for mid, (label, hit, ms, perk, ptext, _i, _k, _r, _l) in FS.items():
+    nm = next(n["name"] for n in NJ["npcs"] if n["id"] == mid); first = nm.split()[0]; ln = LINES[mid]
+    f = {"id": mid, "perk": perk, "perkText": first + " " + ptext, "role": "combat", "roleLabel": label, "weapon": "kunai", "hit": hit, "everyMs": ms, "join": ln["join"][0], "advice": [], "buffName": first + "'s Way", "buffText": first + " " + ptext,
+         "talk": {"join": ln["join"], "kinship": ln["kin"], "romance": ln["rom"], "later": {"any": ln["later"], "kinship": ln["later_kin"], "romance": ln["later_rom"]}}}
     upsert(FJ["followers"], f)
+    nn = next(n for n in NJ["npcs"] if n["id"] == mid); nn["lines"] = ln["npc"]; nn["guild"] = "kunai"
 # ---- the unique Storm Kunai
 upsert(WP["weapons"], {"id": "kagemori_stormkunai", "name": "Kagemori Storm Kunai", "family": "kunai", "tier": "super", "buff": "stun", "fx": {"chain": {"n": 1, "r": 96, "pct": 0.6}}, "reach": 220, "color": "#7ad0ff", "unique": True, "ranged": True, "source": {"kind": "quest", "hint": "Bring a Kunai Guild member to Tsu Yakushi in Kagemori"}, "blurb": "Blades that carry the storm. Bow range, a stun on every hit and a shock that arcs to the next enemy."})
 # ---- roster data, board, docs
 ladder = ["kunai", "iron_kunai", "reinforced_kunai", "nightfang_kunai", "stormcall_kunai", "legendary_kunai"]
 KJ = {"_note": "v0.46.8 (DRAFT). The Kunai Guild of Kagemori. Six members stay in the village; five travel and stay in other towns. Bring one to Tsu for the Storm Kunai. Guild followers gift kunai.", "name": "The Kunai Guild", "weapon": "kagemori_stormkunai", "master": "tsu_yakushi", "ladder": ladder,
-  "members": [{"id": m, "name": n, "where": w, "stays": s, "home": h} for m, n, w, s, h in roster], "village": [m for m, n, w, s, h in roster if h == "village"], "abroad": [m for m, n, w, s, h in roster if h != "village"], "staff": ["elder_mori", "sumi_tea", "ren_yard"],
+  "members": [{"id": m, "name": n, "where": w, "stays": s, "home": h} for m, n, w, s, h in roster], "village": [m for m, n, w, s, h in roster if h == "village"], "abroad": [m for m, n, w, s, h in roster if h != "village"], "staff": [],
   "lines": {"need": "A kunai is only as good as the hand that throws it, and the Guild is more than one hand. Bring me someone from the Guild and I will show you what the storm can do.", "ready": "You brought {who}. Good. Then you are ready. Take this. It is the Storm Kunai: it reaches as far as a bow, it stuns what it hits and the shock jumps to the next enemy. Throw it well.", "have": "You already carry the Storm Kunai. Keep it dry and keep it honest.", "claimed": "The Storm Kunai is yours.",
             "giftDone": "I already gave you one today. Come back tomorrow and I will have another.", "giftAll": "You carry my whole set. Come back when we have grown closer and I will make you something finer.", "giftNo": "I have nothing in my pockets today. Ask me again tomorrow.", "gift": "{name} hands you a {w}. \"A little something from the Guild. Use it well.\""}}
 save("data/kunai.json", KJ)
@@ -84,11 +94,11 @@ grp = CJ["people"].setdefault("Kunai Guild (proposed)", [])
 for mid, name, where, stays, home in roster:
     if mid == "tsu_yakushi": continue
     mm = next(m for m in MEM if m[0] == mid); upsert(grp, {"name": name, "where": where, "who": mm[4] + f", age {mm[3]}. Member of the Kunai Guild.", "unique": "Kunai Guild member and follower. Lives in Kagemori." if home == "village" else "Kunai Guild member and follower. Travels and stays in " + where.split(",")[0] + ".", "design": {"appearance": "See sprite recipe (V9).", "signature": name, "hook": mm[4]}, "setting": "Kingdom 9", "proposed": True}, "name")
-doc = ["# The Kunai Guild (DRAFT)", "", "Generated from `data/kunai.json` by `tools/build_k9_kunai.py`. Characters are our own, lore is DRAFT until Nate reviews it, and the plan names (Tsu, Sake, Ka, Nar, Kuri, Roc, Shiko, Shi, Ina, Ten, Tem) are art-direction notes only.", "", "Bring any Kunai Guild member in your party to **Tsu Yakushi** in Kagemori for the unique **Kagemori Storm Kunai** (bow reach, stun, shock arc). Guild followers gift kunai once a day, stronger the closer you are.", "",
+doc = ["# The Kunai Guild (DRAFT)", "", "Generated from `data/kunai.json` by `tools/build_k9_kunai.py`. Characters are our own, lore is DRAFT until Nate reviews it, and the plan names (Tsu, Sake, Ka, Nar, Kuri, Roc, Shiko, Shi, Ina, Ten, Tem) are art-direction notes only.", "", "Bring any other Kunai Guild member in your party to **Tsu Yakushi** in Kagemori for the unique **Kagemori Storm Kunai** (bow reach, stun, shock arc). Guild followers gift kunai once a day, stronger the closer you are.", "",
        "## Who stays in the village with Tsu", "", "| Member | Role | Stays |", "|---|---|---|"]
 for mid, name, where, stays, home in roster:
     if home == "village": doc.append(f"| {name} | {next(m[4] for m in MEM if m[0] == mid)} | {stays} |")
-doc += ["", "Also in Kagemori (not Guild members you can recruit): Elder Mori (the Elder's House), Sumi (Shadowleaf Tea House keeper), Ren (Training Yard trainer).", "", "## Travelers abroad", "", "| Member | Role | Town | Stays |", "|---|---|---|---|"]
+doc += ["", "## Travelers abroad", "", "| Member | Role | Town | Stays |", "|---|---|---|---|"]
 for mid, name, where, stays, home in roster:
     if home != "village": doc.append(f"| {name} | {next(m[4] for m in MEM if m[0] == mid)} | {where} | {stays} |")
 (R / "docs/lore/kunai-guild.md").write_text("\n".join(doc) + "\n")

@@ -2,7 +2,7 @@
 
 Generated from `data/kunai.json` by `tools/build_k9_kunai.py`. Characters are our own, lore is DRAFT until Nate reviews it, and the plan names (Tsu, Sake, Ka, Nar, Kuri, Roc, Shiko, Shi, Ina, Ten, Tem) are art-direction notes only.
 
-Bring any Kunai Guild member in your party to **Tsu Yakushi** in Kagemori for the unique **Kagemori Storm Kunai** (bow reach, stun, shock arc). Guild followers gift kunai once a day, stronger the closer you are.
+Bring any other Kunai Guild member in your party to **Tsu Yakushi** in Kagemori for the unique **Kagemori Storm Kunai** (bow reach, stun, shock arc). Guild followers gift kunai once a day, stronger the closer you are.
 
 ## Who stays in the village with Tsu
 
@@ -14,8 +14,9 @@ Bring any Kunai Guild member in your party to **Tsu Yakushi** in Kagemori for th
 | Inori Hanamura | Florist and mind-reader of the village | A cottage garden behind the Elder's House |
 | Tenko Maruyama | Weaponsmith who has never missed a throw | The forge workshop beside the Guild Hall |
 | Shoji Mushiya | Quiet beetle keeper and tracker | A hut at the forest edge, south of the village |
-
-Also in Kagemori (not Guild members you can recruit): Elder Mori (the Elder's House), Sumi (Shadowleaf Tea House keeper), Ren (Training Yard trainer).
+| Elder Mori | Elder of Kagemori and keeper of the Guild's old stories | The Elder's House |
+| Sumi | Keeper of the Shadowleaf Tea House | The rooms behind the Shadowleaf Tea House |
+| Ren | Trainer of the Training Yard | The Training Yard barracks |
 
 ## Travelers abroad
 
