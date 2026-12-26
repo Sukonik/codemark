@@ -556,6 +556,102 @@
    "accent": "#7ab8d8",
    "blurb": "White trunks and a towel, for the baths.",
    "spa": true
+  },
+  {
+   "id": "pt_casual_orchid",
+   "set": "casual",
+   "name": "Orchid silk shirt",
+   "outfit": "casual_tee",
+   "gender": "any",
+   "item": "wd_pt_casual_orchid",
+   "price": 70,
+   "color": "#b070d8",
+   "blurb": "A soft silk shirt in orchid purple, from the Platinum Arcade district.",
+   "only": "platinum"
+  },
+  {
+   "id": "pt_casual_harbor",
+   "set": "casual",
+   "name": "Harbor linen set",
+   "outfit": "casual_sporty",
+   "gender": "any",
+   "item": "wd_pt_casual_harbor",
+   "price": 65,
+   "color": "#f4f0e8",
+   "blurb": "Cream linen for the island's warm streets.",
+   "only": "platinum"
+  },
+  {
+   "id": "pt_swim_orchid",
+   "set": "swim",
+   "name": "Orchid Coast wrap set",
+   "outfit": "swim_wrap",
+   "gender": "any",
+   "item": "wd_pt_swim_orchid",
+   "price": 75,
+   "color": "#d8a0e0",
+   "blurb": "A beach wrap in orchid pink over simple swimwear.",
+   "only": "platinum"
+  },
+  {
+   "id": "pt_swim_pearl",
+   "set": "swim",
+   "name": "Platinum pearl swimsuit",
+   "outfit": "swim_pearl",
+   "gender": "any",
+   "item": "wd_pt_swim_pearl",
+   "price": 90,
+   "color": "#f4f0e8",
+   "blurb": "A pearl-white swimsuit with a platinum shimmer.",
+   "only": "platinum"
+  },
+  {
+   "id": "pt_swim_emerald",
+   "set": "swim",
+   "name": "Emerald Coast trunks",
+   "outfit": "swim_trunks",
+   "gender": "male",
+   "item": "wd_pt_swim_emerald",
+   "price": 55,
+   "color": "#1f9a7a",
+   "blurb": "Deep green trunks named for the cliffs.",
+   "only": "platinum"
+  },
+  {
+   "id": "pt_swim_coast",
+   "set": "swim",
+   "name": "Coral halter set",
+   "outfit": "swim_halter",
+   "gender": "female",
+   "item": "wd_pt_swim_coast",
+   "price": 60,
+   "color": "#ff8070",
+   "blurb": "A coral halter two-piece for the southern beaches.",
+   "only": "platinum"
+  },
+  {
+   "id": "pt_formal_society",
+   "set": "formal",
+   "name": "Platinum Society formal",
+   "outfit": "formal",
+   "gender": "any",
+   "item": "wd_pt_formal_society",
+   "price": 160,
+   "color": "#e8e8f0",
+   "blurb": "Silver-white formal wear for the manor gatherings.",
+   "only": "platinum"
+  },
+  {
+   "id": "pt_night_moon",
+   "set": "night",
+   "name": "Moonwater silk pajamas",
+   "outfit": "night_silk",
+   "gender": "any",
+   "item": "wd_pt_night_moon",
+   "price": 80,
+   "color": "#4a6ab0",
+   "blurb": "Midnight blue silk for the lakeside nights.",
+   "only": "platinum"
   }
  ],
  "shops": {
@@ -594,7 +690,8 @@
    "cl_dr_tangelo_cloth",
    "cl_ws_city_cloth",
    "cl_saltby_cloth",
-   "cl_cairn_cloth"
+   "cl_cairn_cloth",
+   "cl_platinum_cloth"
   ],
   "swimshop": [
    "cl_kingsreach_swim",
@@ -608,7 +705,8 @@
    "cl_dr_tangelo_swim",
    "cl_ws_city_swim",
    "cl_saltby_swim",
-   "cl_cairn_swim"
+   "cl_cairn_swim",
+   "cl_platinum_swim"
   ]
  }
 }

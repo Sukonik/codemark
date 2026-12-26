@@ -20,7 +20,14 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "jon_timber"
+   "npc": "jon_timber",
+   "staffIds": [
+    "lena_pellam",
+    "elsa_quillon",
+    "felix_rowan",
+    "hana_maddox",
+    "rosa_lindgren"
+   ]
   },
   {
    "id": "02",
@@ -41,7 +48,17 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "sean_carnival"
+   "npc": "sean_carnival",
+   "staffIds": [
+    "mei_maddox",
+    "pavel_whitlock",
+    "mei_ashgrove",
+    "yara_eldridge",
+    "pavel_pryor",
+    "rhea_brightwater",
+    "hana_ashby",
+    "milo_eldridge"
+   ]
   },
   {
    "id": "03",
@@ -62,7 +79,15 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "pat_fishman"
+   "npc": "pat_fishman",
+   "staffIds": [
+    "leo_sedgewick",
+    "neve_bellamy",
+    "lena_dunmore",
+    "orin_thornby",
+    "juno_quillon",
+    "yara_tamsin"
+   ]
   },
   {
    "id": "04",
@@ -83,7 +108,13 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "gene_bowman"
+   "npc": "gene_bowman",
+   "staffIds": [
+    "tali_stroud",
+    "suki_winslow",
+    "tobias_underhill",
+    "kaia_ashby"
+   ]
   },
   {
    "id": "05",
@@ -104,7 +135,15 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "nako_gold"
+   "npc": "nako_gold",
+   "staffIds": [
+    "hana_norwood",
+    "tobias_bellamy",
+    "kaia_reeve",
+    "ines_tamsin",
+    "emil_yarrow",
+    "wren_whitlock"
+   ]
   },
   {
    "id": "06",
@@ -125,7 +164,13 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "hank_bushman"
+   "npc": "hank_bushman",
+   "staffIds": [
+    "sol_lindgren",
+    "lena_carrow",
+    "thea_dunmore",
+    "milo_winslow"
+   ]
   },
   {
    "id": "07",
@@ -146,7 +191,16 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "harold_scoot"
+   "npc": "harold_scoot",
+   "staffIds": [
+    "fia_rowan",
+    "noor_reeve",
+    "rafe_voss",
+    "kira_reeve",
+    "mira_fernhill",
+    "tobias_ashby",
+    "hana_carrow"
+   ]
   },
   {
    "id": "08",
@@ -167,7 +221,13 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "benji_goldman"
+   "npc": "benji_goldman",
+   "staffIds": [
+    "lin_yarrow",
+    "tobias_fernhill",
+    "wren_pellam",
+    "priya_yarrow"
+   ]
   },
   {
    "id": "09",
@@ -188,7 +248,12 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "willow_moonvale"
+   "npc": "willow_moonvale",
+   "staffIds": [
+    "gael_winslow",
+    "lena_brightwater",
+    "mira_ashgrove"
+   ]
   },
   {
    "id": "10",
@@ -209,7 +274,15 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "amy_zandy"
+   "npc": "amy_zandy",
+   "staffIds": [
+    "priya_tamsin",
+    "thea_norwood",
+    "ivo_bellamy",
+    "wren_stroud",
+    "kira_yarrow",
+    "nico_maddox"
+   ]
   },
   {
    "id": "11",
@@ -230,7 +303,15 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "dia_valentine"
+   "npc": "dia_valentine",
+   "staffIds": [
+    "kira_carrow",
+    "emil_fernhill",
+    "elsa_thornby",
+    "rosa_carrow",
+    "rafe_fernhill",
+    "kaia_bellamy"
+   ]
   },
   {
    "id": "12",
@@ -251,7 +332,16 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "alice_lucky"
+   "npc": "alice_lucky",
+   "staffIds": [
+    "joss_underhill",
+    "lena_thornby",
+    "priya_lindgren",
+    "wes_bellamy",
+    "fia_winslow",
+    "lin_underhill",
+    "nico_ashby"
+   ]
   },
   {
    "id": "13",
@@ -272,7 +362,14 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "ruby_rose"
+   "npc": "ruby_rose",
+   "staffIds": [
+    "isla_yarrow",
+    "thea_pryor",
+    "ugo_fernhill",
+    "mei_thornby",
+    "kaia_tamsin"
+   ]
   },
   {
    "id": "14",
@@ -293,7 +390,14 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "jade_ash"
+   "npc": "jade_ash",
+   "staffIds": [
+    "tali_dunmore",
+    "wes_quillon",
+    "thea_stroud",
+    "lin_vale",
+    "ivo_norwood"
+   ]
   },
   {
    "id": "15",
@@ -314,7 +418,13 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "ashley_luna"
+   "npc": "ashley_luna",
+   "staffIds": [
+    "wes_rowan",
+    "kira_bellamy",
+    "vera_dunmore",
+    "arlo_carrow"
+   ]
   },
   {
    "id": "16",
@@ -335,7 +445,14 @@
    ],
    "built": true,
    "proposed": true,
-   "npc": "shani_lee"
+   "npc": "shani_lee",
+   "staffIds": [
+    "ines_pryor",
+    "thea_tamsin",
+    "pavel_marlow",
+    "zoe_winslow",
+    "uma_tamsin"
+   ]
   }
  ],
  "signs": [

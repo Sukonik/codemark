@@ -3936,6 +3936,78 @@
    "color": "#e8e0c8",
    "cat": "trophy",
    "blurb": "A curved tusk from a Mountain Boar. DRAFT."
+  },
+  {
+   "id": "wd_pt_casual_orchid",
+   "name": "Orchid silk shirt",
+   "value": 0,
+   "color": "#b070d8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A soft silk shirt in orchid purple, from the Platinum Arcade district. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_pt_casual_harbor",
+   "name": "Harbor linen set",
+   "value": 0,
+   "color": "#f4f0e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Cream linen for the island's warm streets. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_pt_swim_orchid",
+   "name": "Orchid Coast wrap set",
+   "value": 0,
+   "color": "#d8a0e0",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A beach wrap in orchid pink over simple swimwear. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_pt_swim_pearl",
+   "name": "Platinum pearl swimsuit",
+   "value": 0,
+   "color": "#f4f0e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A pearl-white swimsuit with a platinum shimmer. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_pt_swim_emerald",
+   "name": "Emerald Coast trunks",
+   "value": 0,
+   "color": "#1f9a7a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Deep green trunks named for the cliffs. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_pt_swim_coast",
+   "name": "Coral halter set",
+   "value": 0,
+   "color": "#ff8070",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A coral halter two-piece for the southern beaches. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_pt_formal_society",
+   "name": "Platinum Society formal",
+   "value": 0,
+   "color": "#e8e8f0",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Silver-white formal wear for the manor gatherings. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_pt_night_moon",
+   "name": "Moonwater silk pajamas",
+   "value": 0,
+   "color": "#4a6ab0",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Midnight blue silk for the lakeside nights. Open the Wardrobe tab to wear it. Never used up. DRAFT."
   }
  ],
  "fishing": {
