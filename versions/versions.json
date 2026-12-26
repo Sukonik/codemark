@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.46.13",
+   "name": "Tsu, Kuri and Tem",
+   "date": "2026-12-26",
+   "commit": "3986480",
+   "summary": "Tsu, Kuri and Tem are redrawn from your reference art. Tsu has her blonde hair pushed back into two long low ponytails with a clear face, a lavender wrap top, a navy obi and black thigh-highs; her old dark green outfit is now an alternate. Kuri has a clear face and one long side ponytail with a red tie, a forehead protector, and a black and red outfit with mesh (her yellow outfit is her summer outfit, and she has a white one too). Tem has four spiky mini ponytails, a smirk and purple, red and black with mesh. Every Guild member now shows both hands at their sides.",
+   "highlights": [
+    "Tsu: low twin ponytails, clear face, lavender wrap, navy obi, thigh-highs; forest green and summer alternates",
+    "Kuri: side ponytail with a red tie, forehead protector, black and red with mesh; yellow summer and white alternates",
+    "Tem: four spiky mini ponytails, smirk, purple, red and black with mesh",
+    "Both hands visible at the sides for every Guild member",
+    "Fixed the slim ninja belt, which had been added to the wrong costume and never showed",
+    "New V9 options: twin low ponytails, side ponytail, four tails, smirk, obi, mesh, no-age-lines flag",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "guild-default.png",
+    "guild-alt.png"
+   ]
+  },
+  {
    "version": "v0.46.12",
    "name": "Guild Outfits",
    "date": "2026-12-26",

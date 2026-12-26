@@ -785,6 +785,41 @@
    }
   },
   {
+   "id": "kg_tsu_yakushi_forest",
+   "set": "casual",
+   "name": "Tsu's forest green outfit",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_kg_tsu_yakushi_forest",
+   "price": 0,
+   "color": "#1c4a32",
+   "blurb": "Tsu's forest green outfit. A Kunai Guild outfit for Tsu Yakushi. DRAFT.",
+   "free": true,
+   "exclusiveTo": "tsu_yakushi",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "bloomers",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ninjabelt",
+     "armlets"
+    ],
+    "col": {
+     "top": "#1c4a32",
+     "skirt": "#1f2c58",
+     "legs": "#597f70",
+     "boots": "#1f2c58",
+     "cloak": "#2a4a32",
+     "sleeves": "#f6f3ea",
+     "trim": "#2f9a78"
+    }
+   }
+  },
+  {
    "id": "kg_sake_daien_autumn",
    "set": "casual",
    "name": "Sake's autumn haori",
@@ -1167,35 +1202,73 @@
   {
    "id": "kg_kuri_seiren_summer",
    "set": "casual",
-   "name": "Kuri's summer outfit",
+   "name": "Kuri's summer yellow outfit",
    "outfit": "custom",
    "gender": "female",
    "item": "wd_kg_kuri_seiren_summer",
    "price": 0,
-   "color": "#f0b0c8",
-   "blurb": "Kuri's summer outfit. A Kunai Guild outfit for Kuri Seiren. DRAFT.",
+   "color": "#e8a030",
+   "blurb": "Kuri's summer yellow outfit. A Kunai Guild outfit for Kuri Seiren. DRAFT.",
    "free": true,
    "exclusiveTo": "kuri_seiren",
    "costume": {
     "top": "robe",
     "shoulders": "covered",
-    "sleeves": "short",
-    "skirt": "tunic",
-    "legs": "none",
+    "sleeves": "detached",
+    "skirt": "mini",
+    "legs": "thighhigh",
     "boots": "short",
     "cloak": "none",
     "extras": [
-     "ninjabelt",
-     "flower"
+     "obi",
+     "mesh",
+     "bandages",
+     "headband"
     ],
     "col": {
-     "top": "#f0b0c8",
-     "skirt": "#f4ecd8",
-     "legs": "#597f70",
-     "boots": "#e8d8c0",
-     "cloak": "#2a4a32",
-     "sleeves": "#f0b0c8",
-     "trim": "#c86a90"
+     "top": "#e8a030",
+     "skirt": "#e8a030",
+     "legs": "#14141a",
+     "boots": "#14141a",
+     "cloak": "#1c1c24",
+     "sleeves": "#1c1c24",
+     "trim": "#1c1c24"
+    }
+   }
+  },
+  {
+   "id": "kg_kuri_seiren_white",
+   "set": "casual",
+   "name": "Kuri's white outfit",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_kg_kuri_seiren_white",
+   "price": 0,
+   "color": "#f2efe8",
+   "blurb": "Kuri's white outfit. A Kunai Guild outfit for Kuri Seiren. DRAFT.",
+   "free": true,
+   "exclusiveTo": "kuri_seiren",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "none",
+    "skirt": "mini",
+    "legs": "thighhigh",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "obi",
+     "mesh",
+     "headband"
+    ],
+    "col": {
+     "top": "#f2efe8",
+     "skirt": "#f2efe8",
+     "legs": "#26262f",
+     "boots": "#1f2c58",
+     "cloak": "#2a2a34",
+     "sleeves": "#f2efe8",
+     "trim": "#1c1c24"
     }
    }
   },
@@ -1242,30 +1315,30 @@
    "gender": "female",
    "item": "wd_kg_tem_ogi_summer",
    "price": 0,
-   "color": "#e8f0f4",
+   "color": "#9a7ad8",
    "blurb": "Tem's summer outfit. A Kunai Guild outfit for Tem Ogi. DRAFT.",
    "free": true,
    "exclusiveTo": "tem_ogi",
    "costume": {
     "top": "tunic",
     "shoulders": "covered",
-    "sleeves": "short",
+    "sleeves": "none",
     "skirt": "mini",
     "legs": "none",
     "boots": "short",
     "cloak": "none",
     "extras": [
-     "headband",
-     "armlets"
+     "obi",
+     "headband"
     ],
     "col": {
-     "top": "#e8f0f4",
-     "skirt": "#3a7a9a",
+     "top": "#9a7ad8",
+     "skirt": "#f4f0f8",
      "legs": "#597f70",
-     "boots": "#e8f0f4",
-     "cloak": "#2a4a32",
-     "sleeves": "#e8f0f4",
-     "trim": "#3a7a9a"
+     "boots": "#f4f0f8",
+     "cloak": "#b02a3a",
+     "sleeves": "#9a7ad8",
+     "trim": "#a8b0c8"
     }
    }
   }

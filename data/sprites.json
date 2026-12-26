@@ -36888,20 +36888,20 @@
    "species": "human",
    "gender": "female",
    "body": "lean",
-   "hairstyle": "sidetails",
+   "hairstyle": "twinlow",
    "headwear": "none",
-   "face": "mature",
+   "face": "soft",
    "expression": "smile",
    "outfit": "custom",
    "prop": "none",
    "asymmetry": "none",
    "pose": "graceful",
    "flow": "scarf",
-   "primary": "#1c4a32",
-   "accent": "#f6f3ea",
+   "primary": "#b8a8d8",
+   "accent": "#f4f0e8",
    "shade": "#1a1418",
    "skin": "#e4b48c",
-   "hair": "#efe6b4",
+   "hair": "#f0e4a8",
    "iris": "#d8a02a",
    "border": true,
    "preset": {
@@ -36926,29 +36926,30 @@
    "age_group": "Working adult",
    "age_inferred": true,
    "kingdom": "Platinum (Kingdom 9)",
-   "clean": true,
    "costume": {
-    "top": "tunic",
+    "top": "robe",
     "shoulders": "covered",
-    "sleeves": "long",
-    "skirt": "bloomers",
-    "legs": "none",
+    "sleeves": "none",
+    "skirt": "mini",
+    "legs": "thighhigh",
     "boots": "short",
     "cloak": "none",
     "extras": [
-     "ninjabelt",
-     "armlets"
+     "obi"
     ],
     "col": {
-     "top": "#1c4a32",
-     "skirt": "#1f2c58",
-     "legs": "#597f70",
-     "boots": "#1f2c58",
-     "cloak": "#2a4a32",
-     "sleeves": "#f6f3ea",
-     "trim": "#2f9a78"
+     "top": "#b8a8d8",
+     "skirt": "#b8a8d8",
+     "legs": "#1c1c24",
+     "boots": "#2a2a34",
+     "cloak": "#1f2c58",
+     "sleeves": "#b8a8d8",
+     "trim": "#f4f0e8"
     }
-   }
+   },
+   "clean": true,
+   "smooth": true,
+   "handsForward": true
   },
   "elder_mori": {
    "version": 6,
@@ -36997,7 +36998,6 @@
    "age_group": "Working adult",
    "age_inferred": true,
    "kingdom": "Platinum (Kingdom 9)",
-   "clean": true,
    "costume": {
     "top": "robe",
     "shoulders": "covered",
@@ -37018,7 +37018,9 @@
      "sleeves": "#3a4a5a",
      "trim": "#c8a860"
     }
-   }
+   },
+   "clean": true,
+   "handsForward": true
   },
   "aiko_kondo": {
    "version": 6,
@@ -37665,7 +37667,8 @@
      "sleeves": "#1c1c36",
      "trim": "#c83a2a"
     }
-   }
+   },
+   "handsForward": true
   },
   "roc_daitoshi": {
    "version": 6,
@@ -37735,7 +37738,8 @@
      "sleeves": "#2f8a3a",
      "trim": "#e08a2a"
     }
-   }
+   },
+   "handsForward": true
   },
   "ina_shinyu": {
    "version": 6,
@@ -37804,7 +37808,8 @@
      "sleeves": "#2f1a4a",
      "trim": "#8a5aa8"
     }
-   }
+   },
+   "handsForward": true
   },
   "ten_nigeki": {
    "version": 6,
@@ -37874,7 +37879,8 @@
      "sleeves": "#a8302a",
      "trim": "#e0b43c"
     }
-   }
+   },
+   "handsForward": true
   },
   "shi_mushio": {
    "version": 6,
@@ -37943,7 +37949,8 @@
      "sleeves": "#3e3e2a",
      "trim": "#c8b078"
     }
-   }
+   },
+   "handsForward": true
   },
   "zumi_moriya": {
    "version": 6,
@@ -37966,7 +37973,7 @@
    "primary": "#7a6a8a",
    "accent": "#f4ecd8",
    "shade": "#1a1418",
-   "skin": "#c8946a",
+   "skin": "#e4b48c",
    "hair": "#4a3226",
    "iris": "#3a2418",
    "border": true,
@@ -38013,7 +38020,8 @@
      "sleeves": "#7a6a8a",
      "trim": "#c8a860"
     }
-   }
+   },
+   "handsForward": true
   },
   "zen_moriya": {
    "version": 6,
@@ -38084,7 +38092,8 @@
      "sleeves": "#5a6a4a",
      "trim": "#a88a4a"
     }
-   }
+   },
+   "handsForward": true
   },
   "nar_kazama": {
    "version": 6,
@@ -38107,7 +38116,7 @@
    "primary": "#e07a2a",
    "accent": "#8a8e98",
    "shade": "#1a1418",
-   "skin": "#d8a878",
+   "skin": "#e4b48c",
    "hair": "#e8b030",
    "iris": "#3a2418",
    "border": true,
@@ -38155,7 +38164,8 @@
      "sleeves": "#8a8e98",
      "trim": "#c8c8d0"
     }
-   }
+   },
+   "handsForward": true
   },
   "ka_raiden": {
    "version": 6,
@@ -38226,7 +38236,8 @@
      "sleeves": "#1f2f5a",
      "trim": "#8a9098"
     }
-   }
+   },
+   "handsForward": true
   },
   "kuri_seiren": {
    "version": 6,
@@ -38237,21 +38248,21 @@
    "species": "human",
    "gender": "female",
    "body": "lean",
-   "hairstyle": "waves",
+   "hairstyle": "sideponytail",
    "headwear": "none",
    "face": "mature",
-   "expression": "calm",
+   "expression": "smile",
    "outfit": "custom",
    "prop": "none",
    "asymmetry": "none",
    "pose": "graceful",
    "flow": "scarf",
-   "primary": "#4a1f5a",
-   "accent": "#e8a0c0",
+   "primary": "#1c1c24",
+   "accent": "#b02a34",
    "shade": "#1a1418",
    "skin": "#e4b48c",
    "hair": "#14101a",
-   "iris": "#3a2418",
+   "iris": "#c8283a",
    "border": true,
    "preset": {
     "preset_name": "game_lian_quill",
@@ -38275,28 +38286,32 @@
    "age_group": "Working adult",
    "age_inferred": true,
    "kingdom": "Kunai Guild traveler",
+   "smooth": true,
    "costume": {
     "top": "robe",
     "shoulders": "covered",
     "sleeves": "detached",
-    "skirt": "tunic",
-    "legs": "stockings",
-    "boots": "tall",
+    "skirt": "mini",
+    "legs": "thighhigh",
+    "boots": "short",
     "cloak": "none",
     "extras": [
-     "ninjabelt",
-     "pendant"
+     "obi",
+     "mesh",
+     "bandages",
+     "headband"
     ],
     "col": {
-     "top": "#4a1f5a",
-     "skirt": "#2a1a3a",
-     "legs": "#14101a",
-     "boots": "#14101a",
-     "cloak": "#2a4a32",
-     "sleeves": "#c8c8d8",
-     "trim": "#e8a0c0"
+     "top": "#1c1c24",
+     "skirt": "#1c1c24",
+     "legs": "#14141a",
+     "boots": "#14141a",
+     "cloak": "#2a2a34",
+     "sleeves": "#b02a34",
+     "trim": "#b02a34"
     }
-   }
+   },
+   "handsForward": true
   },
   "shiko_kageshi": {
    "version": 6,
@@ -38319,7 +38334,7 @@
    "primary": "#1f2f58",
    "accent": "#c8c8c0",
    "shade": "#1a1418",
-   "skin": "#d8a878",
+   "skin": "#c8946a",
    "hair": "#101014",
    "iris": "#3a2418",
    "border": true,
@@ -38367,7 +38382,8 @@
      "sleeves": "#dcdcd4",
      "trim": "#c8c8c0"
     }
-   }
+   },
+   "handsForward": true
   },
   "tem_ogi": {
    "version": 6,
@@ -38378,21 +38394,21 @@
    "species": "human",
    "gender": "female",
    "body": "tall",
-   "hairstyle": "raisedtail",
+   "hairstyle": "quadtails",
    "headwear": "none",
    "face": "angular",
-   "expression": "confident",
+   "expression": "smirk",
    "outfit": "custom",
    "prop": "kunai",
    "asymmetry": "none",
    "pose": "graceful",
    "flow": "scarf",
-   "primary": "#16203a",
-   "accent": "#a8b0c8",
+   "primary": "#4a2f8a",
+   "accent": "#b02a3a",
    "shade": "#1a1418",
-   "skin": "#c8946a",
-   "hair": "#e0c870",
-   "iris": "#3a2418",
+   "skin": "#e4b48c",
+   "hair": "#e6d08a",
+   "iris": "#3aa89a",
    "border": true,
    "preset": {
     "preset_name": "game_lian_quill",
@@ -38416,30 +38432,31 @@
    "age_group": "Working adult",
    "age_inferred": true,
    "kingdom": "Kunai Guild traveler",
+   "clean": true,
    "costume": {
     "top": "tunic",
     "shoulders": "covered",
     "sleeves": "detached",
-    "skirt": "overskirt",
-    "legs": "stockings",
-    "boots": "tall",
+    "skirt": "mini",
+    "legs": "thighhigh",
+    "boots": "short",
     "cloak": "none",
     "extras": [
-     "bracers",
-     "armlets",
-     "headband",
-     "ninjabelt"
+     "obi",
+     "mesh",
+     "headband"
     ],
     "col": {
-     "top": "#16203a",
-     "skirt": "#16203a",
-     "legs": "#0e1428",
-     "boots": "#0e1428",
-     "cloak": "#2a4a32",
-     "sleeves": "#16203a",
+     "top": "#4a2f8a",
+     "skirt": "#1c1c24",
+     "legs": "#14141a",
+     "boots": "#14141a",
+     "cloak": "#b02a3a",
+     "sleeves": "#1c1c24",
      "trim": "#a8b0c8"
     }
-   }
+   },
+   "handsForward": true
   }
  },
  "mobs": {

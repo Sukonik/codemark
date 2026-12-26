@@ -23135,10 +23135,10 @@
   {
    "id": "zumi_moriya",
    "name": "Zumi Moriya",
-   "x": 246,
-   "y": 285,
+   "x": 228,
+   "y": 287,
    "cloak": "#3a4a5a",
-   "skin": "#c8946a",
+   "skin": "#e4b48c",
    "role": "Keeper of the Shadowleaf Tea House and granddaughter of Elder Mori",
    "where": "Kagemori, Kingdom 9",
    "lines": [
@@ -23158,8 +23158,8 @@
   {
    "id": "zen_moriya",
    "name": "Zen Moriya",
-   "x": 241,
-   "y": 292,
+   "x": 263,
+   "y": 282,
    "cloak": "#2a5a8a",
    "skin": "#e4b48c",
    "role": "Trainer of the Training Yard and grandson of Elder Mori",
@@ -23184,7 +23184,7 @@
    "x": 26,
    "y": 10,
    "cloak": "#e07a2a",
-   "skin": "#d8a878",
+   "skin": "#e4b48c",
    "role": "Loud, loyal wandering ninja with spiky blond hair who never stops eating",
    "where": "Emberwell, Kingdom 1",
    "lines": [
@@ -23256,7 +23256,7 @@
    "x": 68,
    "y": 242,
    "cloak": "#34443a",
-   "skin": "#d8a878",
+   "skin": "#c8946a",
    "role": "The Shadow Master: serious, skinny strategist with a spiky black ponytail",
    "where": "Kingsreach, Kingdom 3",
    "lines": [
@@ -23280,7 +23280,7 @@
    "x": 517,
    "y": 223,
    "cloak": "#4a9aa8",
-   "skin": "#c8946a",
+   "skin": "#e4b48c",
    "role": "The Fan: blonde wind fan fighter with a smirk and a merchant's sense of timing",
    "where": "Nanhai, Kingdom 8",
    "lines": [

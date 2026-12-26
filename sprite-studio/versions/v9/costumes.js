@@ -86,9 +86,7 @@ export const COSTUMES = {
       p(`M-9 ${top + 12} Q-5 ${top + 8} 0 ${top + 13} Q-4 ${top + 18} -9 ${top + 12}Z`, leaf);                                  // leaf brooch
       p(`M0 ${top + 13} V${top + 18}`, null, '#14301a', 1);
       p(`M-${waist + 2} 70 H${waist + 2}`, null, '#14301a', 1.2); },
-    belt(X) { const { p, e, waist, hip } = X;
-      if (ex('ninjabelt')) { p(`M-${waist + 1} 76 Q0 79 ${waist + 1} 76 V79.4 Q0 82.4 -${waist + 1} 79.4Z`, trim); p('M5 78 h8 v8 h-8Z', mixc(col.top, '#000000', .38)); p('M5 78 h8', null, trim, 1.2); p(`M-${waist + 1} 76 L${waist + 1} 79`, null, mixc(trim, '#000000', .35), .8); e(-2, 78.4, 1.6, 1.6, mixc(trim, '#ffffff', .4), null); return; }
-      p(`M-${waist + 1} 75 Q0 78 ${waist + 1} 75 V82 Q0 85 -${waist + 1} 82Z`, '#6a4524'); p('M-3 77 H3 V82 H-3Z', '#c8a040'); p(`M${hip - 2} 79 H${hip + 7} V92 Q${hip + 2} 95 ${hip - 2} 92Z`, '#5a3a1e'); },
+    belt(X) { const { p, e, waist, hip } = X; p(`M-${waist + 1} 75 Q0 78 ${waist + 1} 75 V82 Q0 85 -${waist + 1} 82Z`, '#6a4524'); p('M-3 77 H3 V82 H-3Z', '#c8a040'); p(`M${hip - 2} 79 H${hip + 7} V92 Q${hip + 2} 95 ${hip - 2} 92Z`, '#5a3a1e'); },
     arm(X, side) { const { p } = X, back = side < 0, g = '#1f4228', lea = '#6a4524';
       p(back ? 'M-6 -4 Q-10 0 -10 10 L-8 25 Q-3 30 3 25 L5 9 5 -3Z' : 'M-5 -4 Q5 -7 8 2 L10 17 Q7 25 0 25 L-5 16Z', g);
       p(back ? 'M-9.4 13 L5 12 L4.6 24 Q-3 28 -8.2 23Z' : 'M-5 12 L9.4 10 L10 18 Q7 25 0 25 L-5 18Z', lea); },   // leather bracers
@@ -132,7 +130,7 @@ const mixc = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i
 export const CUSTOM_OPTIONS = {
   top: ['tunic', 'corset', 'bodice', 'robe'], shoulders: ['covered', 'bare', 'one'], sleeves: ['none', 'short', 'long', 'detached'],
   skirt: ['none', 'mini', 'overskirt', 'bloomers', 'tunic', 'long'], legs: ['none', 'stockings', 'thighhigh'], boots: ['none', 'short', 'tall'], cloak: ['none', 'short', 'long'],
-  extras: ['ribbon', 'flower', 'choker', 'pendant', 'circlet', 'bracers', 'armlets', 'buckler', 'pauldron', 'quiver', 'ruffles', 'gems', 'ninjabelt', 'bandages', 'insectmark', 'headband'],
+  extras: ['ribbon', 'flower', 'choker', 'pendant', 'circlet', 'bracers', 'armlets', 'buckler', 'pauldron', 'quiver', 'ruffles', 'gems', 'ninjabelt', 'bandages', 'insectmark', 'headband', 'obi', 'mesh'],
 };
 const COLOR_PARTS = ['top', 'skirt', 'legs', 'boots', 'cloak', 'sleeves', 'trim'];
 const hexOk = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
@@ -185,7 +183,8 @@ export function makeCostume(c) {
       if (c.cloak !== 'none') { const L = c.cloak === 'long' ? 128 : 104, W = c.cloak === 'long' ? 30 : 24; p(`M-17 ${top} Q-${W + 1} 76 ${-W + flow} ${L} Q-12 ${L - 5} 0 ${L + 3} Q12 ${L - 5} ${W + flow} ${L} Q${W - 3} 74 17 ${top}Z`, col.cloak); p(`M-3 ${top + 10} Q-4 90 0 ${L} Q10 ${L - 5} ${W + flow} ${L} Q${W - 6} 80 12 ${top + 8}Z`, mixc(col.cloak, '#000000', .3), null); p(`M${-W + flow} ${L - 2} Q-12 ${L - 7} 0 ${L + 1} Q12 ${L - 7} ${W + flow} ${L - 2}`, null, trim, 1.5); }
       if (ex('quiver')) { p(`M13 ${top + 2} L24 ${top - 3} 27 ${top + 24} 17 ${top + 28}Z`, '#5a3a1e'); p(`M20 ${top} L22 ${top - 9} M24 ${top - 1} L27 ${top - 8}`, null, '#d8d0b0', 1.4); } },
     leg(X) { const { p } = X;
-      if (c.legs !== 'none') { const y0 = c.legs === 'thighhigh' ? 12 : 16; p(`M-7.6 ${y0} H7.8 L8.2 28 5.4 43 -6.4 43 -8.2 28Z`, col.legs); p(`M-8 ${y0 + 8} H8.2 V${y0 + 12} H-8Z`, trim, null); }
+      if (c.legs !== 'none') { const y0 = c.legs === 'thighhigh' ? 12 : 16; p(`M-7.6 ${y0} H7.8 L8.2 28 5.4 43 -6.4 43 -8.2 28Z`, col.legs); p(`M-8 ${y0 + 8} H8.2 V${y0 + 12} H-8Z`, trim, null);
+        if (ex('mesh')) { p(`M-8 ${y0 + 12} H8.2 V${y0 + 22} H-8Z`, '#26262f', null); for (let x = -8; x < 8; x += 3.2) p(`M${x} ${y0 + 12} l3.2 5 M${x} ${y0 + 17} l3.2 -5 M${x} ${y0 + 17} l3.2 5 M${x} ${y0 + 22} l3.2 -5`, null, '#9a9aa8', .6); } }
       if (c.boots !== 'none') { const y0 = c.boots === 'tall' ? 27 : 42; p(`M-8 ${y0} H8 L8.6 ${Math.max(y0 + 6, 36)} 7 49 Q15 51 12 56 H-9 Q-12 54 -8 47 L-8.6 ${Math.max(y0 + 6, 36)}Z`, col.boots); if (c.boots === 'tall') p('M-8.2 27 H8.2 V31 H-8.2Z', mixc(col.boots, '#ffffff', .22), null); }
       else p('M-7 40 H6 L7 49 Q15 51 12 56 H-9 Q-12 54 -8 47Z', X.k); },
     skirt(X) { const { p, hip, waist, flow } = X, k = c.skirt, sc = col.skirt;
@@ -205,9 +204,13 @@ export function makeCostume(c) {
       if (strapless) { p(`M-${shoulder - 1} ${top + 12} Q0 ${top + 17} ${shoulder - 1} ${top + 12} L${waist + 4} 67 Q0 70 -${waist + 4} 67Z`, col.top); p(`M-4 ${top + 14} L4 ${top + 14} L3 68 L-3 68Z`, mixc(col.top, '#ffffff', .75), null); p(`M-${shoulder - 1} ${top + 12} Q0 ${top + 17} ${shoulder - 1} ${top + 12}`, null, trim, 1.4); p(`M-${waist + 3} 68 H${waist + 3} L${waist + 1} 75 H-${waist + 1}Z`, k, null); }
       else if (c.top === 'tunic' || c.top === 'robe') { p(`M-5 ${top + 2} Q0 ${top + 14} 5 ${top + 2}`, null, trim, 1.4); if (c.top === 'robe') p(`M-3 ${top + 10} L0 76 3 ${top + 10}`, null, trim, 1); }
       if (ex('pauldron')) p(`M${-shoulder - 1} ${top + 1} Q-${shoulder - 4} ${top - 5} -${shoulder - 9} ${top + 3} L-${shoulder - 9} ${top + 12} Q-${shoulder - 3} ${top + 14} -${shoulder + 1} ${top + 9}Z`, '#6a4524');
+      if (ex('mesh')) { p(`M-7.4 ${top + 2} Q0 ${top + 7} 7.4 ${top + 2} L5.2 ${top + 13} Q0 ${top + 16} -5.2 ${top + 13}Z`, '#26262f', null); for (let x = -6; x <= 4; x += 3) p(`M${x} ${top + 3.6} l3 4.6 M${x} ${top + 8.4} l3 -4.6 M${x + .5} ${top + 8.6} l3 4.4 M${x + .5} ${top + 13} l3 -4.4`, null, '#9a9aa8', .6); }
       if (ex('insectmark')) { e(0, top + 15, 2.2, 2.8, trim, null); p(`M-3.6 ${top + 12.6} L3.6 ${top + 17.4} M3.6 ${top + 12.6} L-3.6 ${top + 17.4} M-1 ${top + 11.5} L-2.4 ${top + 9.4} M1 ${top + 11.5} L2.4 ${top + 9.4}`, null, trim, .9); }
       if (ex('gems')) e(0, top + 15, 2.4, 2.4, trim, '#252c3a', 1); },
-    belt(X) { const { p, e, waist, hip } = X; p(`M-${waist + 1} 75 Q0 78 ${waist + 1} 75 V82 Q0 85 -${waist + 1} 82Z`, trim); e(0, 79.5, 3.2, 3.2, col.top === trim ? '#7a5a9a' : col.top, '#252c3a', 1);
+    belt(X) { const { p, e, waist, hip } = X;
+      if (ex('obi')) { const ob = col.cloak; p(`M-${waist + 3} 70 Q0 73 ${waist + 3} 70 V81 Q0 84 -${waist + 3} 81Z`, ob); p(`M-${waist + 3} 72.5 Q0 75.5 ${waist + 3} 72.5 M-${waist + 3} 78 Q0 81 ${waist + 3} 78`, null, mixc(ob, '#ffffff', .2), .8); p('M-7 74 L-14 70 L-13 80 Z', mixc(ob, '#000000', .15)); p('M-7 74 L-14 78 L-12 84 Z', ob); e(-7, 75, 2.6, 2.6, mixc(ob, '#ffffff', .12), null); return; }
+      if (ex('ninjabelt')) { p(`M-${waist + 1} 76 Q0 79 ${waist + 1} 76 V79.4 Q0 82.4 -${waist + 1} 79.4Z`, trim); p('M5 78 h8 v8 h-8Z', mixc(col.top, '#000000', .38)); p('M5 78 h8', null, trim, 1.2); p(`M-${waist + 1} 76 L${waist + 1} 79`, null, mixc(trim, '#000000', .35), .8); e(-2, 78.4, 1.6, 1.6, mixc(trim, '#ffffff', .4), null); return; }
+      p(`M-${waist + 1} 75 Q0 78 ${waist + 1} 75 V82 Q0 85 -${waist + 1} 82Z`, trim); e(0, 79.5, 3.2, 3.2, col.top === trim ? '#7a5a9a' : col.top, '#252c3a', 1);
       if (ex('buckler')) { e(-hip - 3, 90, 8.6, 8.6, '#aab6c4'); e(-hip - 3, 90, 5.2, 5.2, '#d4dce6', '#252c3a', 1.1); e(-hip - 3, 90, 1.9, 1.9, trim, null); } },
     arm(X, side) { const { p, k } = X, back = side < 0, A = back ? 'M-6 -4 Q-10 0 -10 10 L-8 25 Q-3 30 3 25 L5 9 5 -3Z' : 'M-5 -4 Q5 -7 8 2 L10 17 Q7 25 0 25 L-5 16Z', one = c.shoulders === 'one' && back;
       if (skinArms || bare && c.sleeves !== 'long' || one) p(A, k);
