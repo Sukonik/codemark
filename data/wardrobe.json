@@ -748,6 +748,526 @@
    "color": "#2a9aa0",
    "blurb": "A halter set in lagoon teal.",
    "only": "shohan"
+  },
+  {
+   "id": "kg_tsu_yakushi_summer",
+   "set": "casual",
+   "name": "Tsu's summer outfit",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_kg_tsu_yakushi_summer",
+   "price": 0,
+   "color": "#f2efe6",
+   "blurb": "Tsu's summer outfit. A Kunai Guild outfit for Tsu Yakushi. DRAFT.",
+   "free": true,
+   "exclusiveTo": "tsu_yakushi",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "bloomers",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ninjabelt",
+     "armlets"
+    ],
+    "col": {
+     "top": "#f2efe6",
+     "skirt": "#8ad0b0",
+     "legs": "#597f70",
+     "boots": "#d8c8a0",
+     "cloak": "#2a4a32",
+     "sleeves": "#f2efe6",
+     "trim": "#2f9a78"
+    }
+   }
+  },
+  {
+   "id": "kg_sake_daien_autumn",
+   "set": "casual",
+   "name": "Sake's autumn haori",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_kg_sake_daien_autumn",
+   "price": 0,
+   "color": "#5a2a2a",
+   "blurb": "Sake's autumn haori. A Kunai Guild outfit for Sake Daien. DRAFT.",
+   "free": true,
+   "exclusiveTo": "sake_daien",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "tunic",
+    "legs": "none",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "pauldron",
+     "headband"
+    ],
+    "col": {
+     "top": "#5a2a2a",
+     "skirt": "#2a2030",
+     "legs": "#597f70",
+     "boots": "#1a1418",
+     "cloak": "#2a4a32",
+     "sleeves": "#5a2a2a",
+     "trim": "#c89040"
+    }
+   }
+  },
+  {
+   "id": "kg_roc_daitoshi_autumn",
+   "set": "casual",
+   "name": "Roc's autumn gi",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_kg_roc_daitoshi_autumn",
+   "price": 0,
+   "color": "#8a4a1a",
+   "blurb": "Roc's autumn gi. A Kunai Guild outfit for Roc Daitoshi. DRAFT.",
+   "free": true,
+   "exclusiveTo": "roc_daitoshi",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "none",
+    "legs": "stockings",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "bracers",
+     "armlets"
+    ],
+    "col": {
+     "top": "#8a4a1a",
+     "skirt": "#597f70",
+     "legs": "#4a3220",
+     "boots": "#5a3a22",
+     "cloak": "#2a4a32",
+     "sleeves": "#8a4a1a",
+     "trim": "#e0b43c"
+    }
+   }
+  },
+  {
+   "id": "kg_ina_shinyu_summer",
+   "set": "casual",
+   "name": "Ina's summer outfit",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_kg_ina_shinyu_summer",
+   "price": 0,
+   "color": "#b8a0d8",
+   "blurb": "Ina's summer outfit. A Kunai Guild outfit for Ina Shinyu. DRAFT.",
+   "free": true,
+   "exclusiveTo": "ina_shinyu",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "bloomers",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ninjabelt"
+    ],
+    "col": {
+     "top": "#b8a0d8",
+     "skirt": "#f4f0f8",
+     "legs": "#597f70",
+     "boots": "#c8b8e0",
+     "cloak": "#2a4a32",
+     "sleeves": "#b8a0d8",
+     "trim": "#8a5aa8"
+    }
+   }
+  },
+  {
+   "id": "kg_ten_nigeki_summer",
+   "set": "casual",
+   "name": "Ten's summer outfit",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_kg_ten_nigeki_summer",
+   "price": 0,
+   "color": "#fdfaf0",
+   "blurb": "Ten's summer outfit. A Kunai Guild outfit for Ten Nigeki. DRAFT.",
+   "free": true,
+   "exclusiveTo": "ten_nigeki",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "bloomers",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "headband"
+    ],
+    "col": {
+     "top": "#fdfaf0",
+     "skirt": "#e8806a",
+     "legs": "#597f70",
+     "boots": "#fdfaf0",
+     "cloak": "#2a4a32",
+     "sleeves": "#e8806a",
+     "trim": "#e0b43c"
+    }
+   }
+  },
+  {
+   "id": "kg_shi_mushio_combat",
+   "set": "casual",
+   "name": "Shi's combat suit",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_kg_shi_mushio_combat",
+   "price": 0,
+   "color": "#101826",
+   "blurb": "Shi's combat suit. A Kunai Guild outfit for Shi Mushio. DRAFT.",
+   "free": true,
+   "exclusiveTo": "shi_mushio",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "tunic",
+    "legs": "stockings",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "insectmark",
+     "bracers"
+    ],
+    "col": {
+     "top": "#101826",
+     "skirt": "#101826",
+     "legs": "#0c0c14",
+     "boots": "#0c0c14",
+     "cloak": "#2a4a32",
+     "sleeves": "#101826",
+     "trim": "#5a6a8a"
+    }
+   }
+  },
+  {
+   "id": "kg_shi_mushio_winter",
+   "set": "casual",
+   "name": "Shi's winter coat",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_kg_shi_mushio_winter",
+   "price": 0,
+   "color": "#4a4030",
+   "blurb": "Shi's winter coat. A Kunai Guild outfit for Shi Mushio. DRAFT.",
+   "free": true,
+   "exclusiveTo": "shi_mushio",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "pauldron"
+    ],
+    "col": {
+     "top": "#4a4030",
+     "skirt": "#3a3226",
+     "legs": "#597f70",
+     "boots": "#1a1612",
+     "cloak": "#2a4a32",
+     "sleeves": "#4a4030",
+     "trim": "#c8b078"
+    }
+   }
+  },
+  {
+   "id": "kg_elder_mori_autumn",
+   "set": "casual",
+   "name": "Elder Mori's autumn robe",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_kg_elder_mori_autumn",
+   "price": 0,
+   "color": "#7a4a2a",
+   "blurb": "Elder Mori's autumn robe. A Kunai Guild outfit for Elder Mori. DRAFT.",
+   "free": true,
+   "exclusiveTo": "elder_mori",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ninjabelt"
+    ],
+    "col": {
+     "top": "#7a4a2a",
+     "skirt": "#4a3020",
+     "legs": "#597f70",
+     "boots": "#2a2018",
+     "cloak": "#2a4a32",
+     "sleeves": "#7a4a2a",
+     "trim": "#c8a860"
+    }
+   }
+  },
+  {
+   "id": "kg_zumi_moriya_summer",
+   "set": "casual",
+   "name": "Zumi's summer outfit",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_kg_zumi_moriya_summer",
+   "price": 0,
+   "color": "#e8d8c8",
+   "blurb": "Zumi's summer outfit. A Kunai Guild outfit for Zumi Moriya. DRAFT.",
+   "free": true,
+   "exclusiveTo": "zumi_moriya",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "bloomers",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ninjabelt"
+    ],
+    "col": {
+     "top": "#e8d8c8",
+     "skirt": "#a8c8b0",
+     "legs": "#597f70",
+     "boots": "#c8a888",
+     "cloak": "#2a4a32",
+     "sleeves": "#e8d8c8",
+     "trim": "#c8a860"
+    }
+   }
+  },
+  {
+   "id": "kg_zen_moriya_autumn",
+   "set": "casual",
+   "name": "Zen's autumn outfit",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_kg_zen_moriya_autumn",
+   "price": 0,
+   "color": "#8a5a2a",
+   "blurb": "Zen's autumn outfit. A Kunai Guild outfit for Zen Moriya. DRAFT.",
+   "free": true,
+   "exclusiveTo": "zen_moriya",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "none",
+    "legs": "stockings",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "bracers",
+     "headband"
+    ],
+    "col": {
+     "top": "#8a5a2a",
+     "skirt": "#597f70",
+     "legs": "#4a3828",
+     "boots": "#3a2a1c",
+     "cloak": "#2a4a32",
+     "sleeves": "#8a5a2a",
+     "trim": "#a88a4a"
+    }
+   }
+  },
+  {
+   "id": "kg_nar_kazama_autumn",
+   "set": "casual",
+   "name": "Nar's autumn outfit",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_kg_nar_kazama_autumn",
+   "price": 0,
+   "color": "#a8501a",
+   "blurb": "Nar's autumn outfit. A Kunai Guild outfit for Nar Kazama. DRAFT.",
+   "free": true,
+   "exclusiveTo": "nar_kazama",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "none",
+    "legs": "stockings",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "headband",
+     "armlets"
+    ],
+    "col": {
+     "top": "#a8501a",
+     "skirt": "#597f70",
+     "legs": "#3a3028",
+     "boots": "#2a2018",
+     "cloak": "#2a4a32",
+     "sleeves": "#5a4a3a",
+     "trim": "#c8c8d0"
+    }
+   }
+  },
+  {
+   "id": "kg_ka_raiden_autumn",
+   "set": "casual",
+   "name": "Ka's autumn coat",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_kg_ka_raiden_autumn",
+   "price": 0,
+   "color": "#3a4a2a",
+   "blurb": "Ka's autumn coat. A Kunai Guild outfit for Ka Raiden. DRAFT.",
+   "free": true,
+   "exclusiveTo": "ka_raiden",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "tunic",
+    "legs": "none",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "pauldron",
+     "ninjabelt"
+    ],
+    "col": {
+     "top": "#3a4a2a",
+     "skirt": "#2a3040",
+     "legs": "#597f70",
+     "boots": "#2a2a30",
+     "cloak": "#2a4a32",
+     "sleeves": "#2a3a5a",
+     "trim": "#8a9098"
+    }
+   }
+  },
+  {
+   "id": "kg_kuri_seiren_summer",
+   "set": "casual",
+   "name": "Kuri's summer outfit",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_kg_kuri_seiren_summer",
+   "price": 0,
+   "color": "#f0b0c8",
+   "blurb": "Kuri's summer outfit. A Kunai Guild outfit for Kuri Seiren. DRAFT.",
+   "free": true,
+   "exclusiveTo": "kuri_seiren",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "tunic",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ninjabelt",
+     "flower"
+    ],
+    "col": {
+     "top": "#f0b0c8",
+     "skirt": "#f4ecd8",
+     "legs": "#597f70",
+     "boots": "#e8d8c0",
+     "cloak": "#2a4a32",
+     "sleeves": "#f0b0c8",
+     "trim": "#c86a90"
+    }
+   }
+  },
+  {
+   "id": "kg_shiko_kageshi_autumn",
+   "set": "casual",
+   "name": "Shiko's autumn haori",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_kg_shiko_kageshi_autumn",
+   "price": 0,
+   "color": "#3a3028",
+   "blurb": "Shiko's autumn haori. A Kunai Guild outfit for Shiko Kageshi. DRAFT.",
+   "free": true,
+   "exclusiveTo": "shiko_kageshi",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "detached",
+    "skirt": "tunic",
+    "legs": "none",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "bandages",
+     "pauldron"
+    ],
+    "col": {
+     "top": "#3a3028",
+     "skirt": "#2a2a34",
+     "legs": "#597f70",
+     "boots": "#1c1c24",
+     "cloak": "#2a4a32",
+     "sleeves": "#d8d0c0",
+     "trim": "#c8c8c0"
+    }
+   }
+  },
+  {
+   "id": "kg_tem_ogi_summer",
+   "set": "casual",
+   "name": "Tem's summer outfit",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_kg_tem_ogi_summer",
+   "price": 0,
+   "color": "#e8f0f4",
+   "blurb": "Tem's summer outfit. A Kunai Guild outfit for Tem Ogi. DRAFT.",
+   "free": true,
+   "exclusiveTo": "tem_ogi",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "mini",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "headband",
+     "armlets"
+    ],
+    "col": {
+     "top": "#e8f0f4",
+     "skirt": "#3a7a9a",
+     "legs": "#597f70",
+     "boots": "#e8f0f4",
+     "cloak": "#2a4a32",
+     "sleeves": "#e8f0f4",
+     "trim": "#3a7a9a"
+    }
+   }
   }
  ],
  "shops": {

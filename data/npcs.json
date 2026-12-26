@@ -22490,34 +22490,11 @@
    "lines": [
     "The village is old and the forest is older. We try not to argue with either.",
     "Tea first. Questions second. Weapons never, inside my house.",
-    "I have been the Elder for thirty years. I mostly sit, nod and make strategic remarks about the weather."
+    "My granddaughter Zumi runs the tea house and my grandson Zen runs the yard. Between them they run me. I have been the Elder for thirty years. I mostly sit, nod and make strategic remarks about the weather."
    ],
    "proposed": true,
    "still": true,
    "bio": "Elder of Kagemori. PROPOSED character, DRAFT lines.",
-   "likes": [
-    "green_tea"
-   ],
-   "tags": "original fantasy RPG Kingdom 9 ninja village",
-   "guild": "kunai"
-  },
-  {
-   "id": "sumi_tea",
-   "name": "Sumi",
-   "x": 246,
-   "y": 285,
-   "cloak": "#7a4a5a",
-   "skin": "#d8a878",
-   "role": "Keeper of the Shadowleaf Tea House",
-   "where": "Kagemori, Kingdom 9",
-   "lines": [
-    "Shadowleaf tea is bitter at first. Give it a second cup.",
-    "Everyone in this village listens. Here, they listen over tea.",
-    "If you are tired, sit. If you are hungry, eat. If you are lying about either, I will know."
-   ],
-   "proposed": true,
-   "still": true,
-   "bio": "Keeper of the Shadowleaf Tea House. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23156,13 +23133,36 @@
    "guild": "kunai"
   },
   {
-   "id": "ren_yard",
-   "name": "Ren",
+   "id": "zumi_moriya",
+   "name": "Zumi Moriya",
+   "x": 246,
+   "y": 285,
+   "cloak": "#3a4a5a",
+   "skin": "#c8946a",
+   "role": "Keeper of the Shadowleaf Tea House and granddaughter of Elder Mori",
+   "where": "Kagemori, Kingdom 9",
+   "lines": [
+    "Shadowleaf tea is bitter at first. Give it a second cup.",
+    "Everyone in this village listens. Here, they listen over tea.",
+    "If you are tired, sit. If you are hungry, eat. If you are lying about either, I will know."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Shadowleaf Tea House and granddaughter of Elder Mori. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 kunai guild",
+   "guild": "kunai"
+  },
+  {
+   "id": "zen_moriya",
+   "name": "Zen Moriya",
    "x": 241,
    "y": 292,
-   "cloak": "#2a4a6a",
-   "skin": "#c8946a",
-   "role": "Trainer of the Training Yard",
+   "cloak": "#2a5a8a",
+   "skin": "#e4b48c",
+   "role": "Trainer of the Training Yard and grandson of Elder Mori",
    "where": "Kagemori, Kingdom 9",
    "lines": [
     "Again. Slower. Now with your eyes closed. Now with the sun in them.",
@@ -23171,7 +23171,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Trainer of the Training Yard. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "Trainer of the Training Yard and grandson of Elder Mori. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23184,7 +23184,7 @@
    "x": 26,
    "y": 10,
    "cloak": "#e07a2a",
-   "skin": "#e4b48c",
+   "skin": "#d8a878",
    "role": "Loud, loyal wandering ninja with spiky blond hair who never stops eating",
    "where": "Emberwell, Kingdom 1",
    "lines": [
@@ -23232,7 +23232,7 @@
    "x": 69,
    "y": 422,
    "cloak": "#7a2a4a",
-   "skin": "#d8a878",
+   "skin": "#e4b48c",
    "role": "The Pure Lotus: illusionist and patient teacher, black hair, an old friend of Tsu",
    "where": "Lyceria, Kingdom 2",
    "lines": [
@@ -23256,7 +23256,7 @@
    "x": 68,
    "y": 242,
    "cloak": "#34443a",
-   "skin": "#e4b48c",
+   "skin": "#d8a878",
    "role": "The Shadow Master: serious, skinny strategist with a spiky black ponytail",
    "where": "Kingsreach, Kingdom 3",
    "lines": [
@@ -23280,7 +23280,7 @@
    "x": 517,
    "y": 223,
    "cloak": "#4a9aa8",
-   "skin": "#d8a878",
+   "skin": "#c8946a",
    "role": "The Fan: blonde wind fan fighter with a smirk and a merchant's sense of timing",
    "where": "Nanhai, Kingdom 8",
    "lines": [

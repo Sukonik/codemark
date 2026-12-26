@@ -15,10 +15,13 @@ ponytail:'M-17 4 Q-21 -13 -11 -22 Q3 -28 16 -19 L20 -7 15 5 11 -9 3 -14 -6 -6 -1
 bowl:'M-19 6 Q-24 -13 -12 -24 Q0 -31 14 -24 Q25 -14 19 6 L14 4 L14 -6 Q0 -3 -14 -6 L-14 4Z',
 buns:'M-17 4 Q-22 -13 -12 -22 Q0 -28 12 -22 Q22 -13 17 4 L12 -6 Q0 -10 -12 -6Z',
 spikytail:'M-17 2 L-22 -11 -14 -10 -16 -23 -5 -17 1 -29 7 -18 20 -25 17 -13 25 -12 18 3 11 -9 4 -4 -2 -13 -10 -5Z',
+sidetails:'M-17 3 Q-22 -13 -12 -22 Q0 -28 12 -22 Q22 -13 17 3 L12 -6 Q0 -10 -12 -6Z',
+raisedtail:'M-16 1 Q-22 -14 -12 -23 Q0 -30 16 -20 Q25 -13 18 2 L13 -7 8 -14 Q-2 -4 -13 -5Z',
 buzz:'M-17 -4 Q-20 -16 -10 -22 Q3 -26 15 -20 L19 -5 10 -10 -9 -10Z',
 waves:'M-18 9 Q-26 0 -21 -9 Q-24 -20 -13 -22 Q-8 -30 3 -26 Q17 -31 20 -19 Q28 -11 22 2 L20 15 13 12 15 -7 6 -12 -1 -5 -9 -12 -14 1Z'};
 function held(c,prop,col,r){const {p,e}=pen(c); // Local origin is the exact grasp point. Hand overlays the handle.
 if(prop==='none')return;
+if(prop==='kunai'){p('M-1.6 9 H1.6 V-1 H-1.6Z',W);e(0,11,3.4,3.4,null,M,1.4);p('M-4.4 -1 H4.4 L0 -23Z',M);p('M0 -3 V-18',null,'#f4f4f8',.8);return;}
 if(['sword','dagger','spear'].includes(prop)){const n=prop==='dagger'?18:prop==='spear'?39:30;p('M-2 7 H2 V-4 H-2Z',W);p('M-6 -5 H6 V-2 H-6Z',G);p('M-3 -5 L-3 -'+n+' 0 -'+(n+6)+' 3 -'+n+' 3 -5Z',M);p('M0 -'+(n+3)+' V-6',null,'#f5f0e2',1);}
 else if(['staff','axe','hammer'].includes(prop)){const PC=(r&&/^#[0-9a-f]{6}$/i.test(r.propColor||''))?r.propColor:null;p('M-2 13 H2 V-32 H-2Z',PC||W);if(PC&&prop==='staff')p('M-1 -4 H1 M-1 -11 H1 M-1 -18 H1 M-1 -25 H1',null,'#d8ecff',1.1);if(prop==='staff')p('M0 -42 L8 -33 0 -24 -8 -33Z',col);else p(prop==='axe'?'M-3 -34 Q12 -42 18 -29 L10 -17 -3 -24Z':'M-11 -37 H12 V-25 H-11Z',M);}
 else if(prop==='bow'){p('M-1 -24 Q23 0 -1 25',null,(r&&/^#[0-9a-f]{6}$/i.test(r.propColor||''))?r.propColor:W,4);p('M-1 -24 L-1 25',null,'#ede5d0',1.3);}
@@ -85,7 +88,9 @@ export function drawPerson(c,r,a,f,n){
  if(elf){p('M-15 -3 L-28 -12 -21 5 -15 7Z',k);p('M15 -3 L28 -12 21 5 15 7Z',k);}else{e(-17,0,4,5,k);e(17,0,4,5,k);}
  const jaw=fe?'M-17 -13 Q0 -23 17 -13 L18 2 Q16 14 0 21 Q-14 15 -18 3Z':ma?'M-17 -13 Q0 -24 17 -13 L18 4 12 16 0 21 -12 16 -18 4Z':'M-17 -13 Q0 -24 17 -13 L18 3 Q15 16 0 21 Q-15 16 -18 3Z';
  p(jaw,k);p('M12 -12 Q19 -6 17 5 Q12 16 0 21 L7 11 10 -1Z',ks,null);p('M-13 -9 Q-9 -15 -4 -13',null,mix(k,'#fff5e1',.4),1.8);
- if(r.hairstyle==='spikytail')p('M6 -22 L9 -40 15 -30 23 -37 22 -23 30 -27 23 -10Z',h);
+ if(r.hairstyle==='sidetails'){p('M-15 -14 Q-31 -10 -28 8 Q-26 22 -20 30 Q-15 17 -17 5Z',h);p('M15 -14 Q31 -10 28 8 Q26 22 20 30 Q15 17 17 5Z',h);e(-17,-10,2.8,2.8,hs);e(17,-10,2.8,2.8,hs);}
+ if(r.hairstyle==='raisedtail'){p('M2 -22 Q5 -40 22 -35 Q16 -32 19 -27 Q13 -31 11 -22Z',h);p('M19 -35 L28 -39 25 -31Z',h);}
+ if(r.hairstyle==='spikytail')p('M6 -22 L9 -35 14 -28 21 -33 20 -22 27 -25 22 -11Z',h);
  if(r.hairstyle==='ponytail')p('M13 -15 Q28 -18 27 -4 L'+(26+flow)+' 25 19 24 16 4Z',h);
  p(hair[r.hairstyle]||hair.swept,h);p('M-13 -16 Q-4 -23 9 -18 L5 -14 Q-6 -18 -12 -11Z',hs,null);
  if(r.hairstyle==='buns'){e(-12,-27,6.4,6.2,h);e(12,-27,6.4,6.2,h);e(-13.4,-28.6,2,1.6,hs);e(10.6,-28.6,2,1.6,hs);}
@@ -94,7 +99,7 @@ export function drawPerson(c,r,a,f,n){
  if(/^#[0-9a-f]{6}$/i.test(r.hairStreak||'')){p('M-10 -15 Q-14 -6 -11 5',null,r.hairStreak,2.2);p('M5 -19 Q10 -9 9 1',null,r.hairStreak,1.8);p('M-3 -20 Q-5 -13 -4 -8',null,r.hairStreak,1.4);p('M-19 -4 Q-23 12 -20 30',null,r.hairStreak,2.4);p('M19 -4 Q23 12 20 30',null,r.hairStreak,2.4);p('M-16 0 Q-19 14 -17 26',null,r.hairStreak,1.4);}   // v0.43.1: strands of colour in the hair (Cleo Petra)
  p('M0 3 L-1 7 2 8',null,ks,1.25);
  p(r.expression==='smile'?'M-4 13 Q0 16 4 12':'M-4 13 Q0 12 4 13',null,fe?'#c4485f':'#92524e',fe?2.4:1.35);
- if(dwarf&&ma||ma&&(r.face==='mature'||age>=4)){p('M-11 10 Q-4 7 0 10 Q4 7 11 10 L8 14 0 12 -8 14Z',h);p(dwarf?'M-13 13 Q0 16 13 13 Q15 25 0 33 Q-15 25 -13 13Z':'M-10 16 Q0 20 10 16 L5 23 -5 23Z',h);if(dwarf)p('M-3 22 L0 29 3 22',null,hs,1.5);}else if(ma&&!beast&&age>=2)p('M-15 6 Q-13 20 0 22 Q13 20 15 6 Q10 16 0 16 Q-10 16 -15 6Z',mix(h,I,.3),null);
+ if(dwarf&&ma||ma&&!r.clean&&(r.face==='mature'||age>=4)){p('M-11 10 Q-4 7 0 10 Q4 7 11 10 L8 14 0 12 -8 14Z',h);p(dwarf?'M-13 13 Q0 16 13 13 Q15 25 0 33 Q-15 25 -13 13Z':'M-10 16 Q0 20 10 16 L5 23 -5 23Z',h);if(dwarf)p('M-3 22 L0 29 3 22',null,hs,1.5);}else if(ma&&!beast&&!r.clean&&age>=2)p('M-15 6 Q-13 20 0 22 Q13 20 15 6 Q10 16 0 16 Q-10 16 -15 6Z',mix(h,I,.3),null);
  if(age>=3){for(const side of [-1,1])p('M'+(side*12)+' 3 l'+(side*3)+' 2 M'+(side*11)+' 8 l'+(side*2)+' 2',null,ks,1.15);}if(old)p('M-7 -9 Q0 -11 7 -9 M-6 -12 Q0 -14 6 -12',null,ks,1);
  }
  // Anime eyes: independent upper lash, colored iris, catchlight. No detached decals.

@@ -86,7 +86,9 @@ export const COSTUMES = {
       p(`M-9 ${top + 12} Q-5 ${top + 8} 0 ${top + 13} Q-4 ${top + 18} -9 ${top + 12}Z`, leaf);                                  // leaf brooch
       p(`M0 ${top + 13} V${top + 18}`, null, '#14301a', 1);
       p(`M-${waist + 2} 70 H${waist + 2}`, null, '#14301a', 1.2); },
-    belt(X) { const { p, e, waist, hip } = X; p(`M-${waist + 1} 75 Q0 78 ${waist + 1} 75 V82 Q0 85 -${waist + 1} 82Z`, '#6a4524'); p('M-3 77 H3 V82 H-3Z', '#c8a040'); p(`M${hip - 2} 79 H${hip + 7} V92 Q${hip + 2} 95 ${hip - 2} 92Z`, '#5a3a1e'); },
+    belt(X) { const { p, e, waist, hip } = X;
+      if (ex('ninjabelt')) { p(`M-${waist + 1} 76 Q0 79 ${waist + 1} 76 V79.4 Q0 82.4 -${waist + 1} 79.4Z`, trim); p('M5 78 h8 v8 h-8Z', mixc(col.top, '#000000', .38)); p('M5 78 h8', null, trim, 1.2); p(`M-${waist + 1} 76 L${waist + 1} 79`, null, mixc(trim, '#000000', .35), .8); e(-2, 78.4, 1.6, 1.6, mixc(trim, '#ffffff', .4), null); return; }
+      p(`M-${waist + 1} 75 Q0 78 ${waist + 1} 75 V82 Q0 85 -${waist + 1} 82Z`, '#6a4524'); p('M-3 77 H3 V82 H-3Z', '#c8a040'); p(`M${hip - 2} 79 H${hip + 7} V92 Q${hip + 2} 95 ${hip - 2} 92Z`, '#5a3a1e'); },
     arm(X, side) { const { p } = X, back = side < 0, g = '#1f4228', lea = '#6a4524';
       p(back ? 'M-6 -4 Q-10 0 -10 10 L-8 25 Q-3 30 3 25 L5 9 5 -3Z' : 'M-5 -4 Q5 -7 8 2 L10 17 Q7 25 0 25 L-5 16Z', g);
       p(back ? 'M-9.4 13 L5 12 L4.6 24 Q-3 28 -8.2 23Z' : 'M-5 12 L9.4 10 L10 18 Q7 25 0 25 L-5 18Z', lea); },   // leather bracers
@@ -130,7 +132,7 @@ const mixc = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i
 export const CUSTOM_OPTIONS = {
   top: ['tunic', 'corset', 'bodice', 'robe'], shoulders: ['covered', 'bare', 'one'], sleeves: ['none', 'short', 'long', 'detached'],
   skirt: ['none', 'mini', 'overskirt', 'bloomers', 'tunic', 'long'], legs: ['none', 'stockings', 'thighhigh'], boots: ['none', 'short', 'tall'], cloak: ['none', 'short', 'long'],
-  extras: ['ribbon', 'flower', 'choker', 'pendant', 'circlet', 'bracers', 'armlets', 'buckler', 'pauldron', 'quiver', 'ruffles', 'gems'],
+  extras: ['ribbon', 'flower', 'choker', 'pendant', 'circlet', 'bracers', 'armlets', 'buckler', 'pauldron', 'quiver', 'ruffles', 'gems', 'ninjabelt', 'bandages', 'insectmark', 'headband'],
 };
 const COLOR_PARTS = ['top', 'skirt', 'legs', 'boots', 'cloak', 'sleeves', 'trim'];
 const hexOk = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
@@ -203,6 +205,7 @@ export function makeCostume(c) {
       if (strapless) { p(`M-${shoulder - 1} ${top + 12} Q0 ${top + 17} ${shoulder - 1} ${top + 12} L${waist + 4} 67 Q0 70 -${waist + 4} 67Z`, col.top); p(`M-4 ${top + 14} L4 ${top + 14} L3 68 L-3 68Z`, mixc(col.top, '#ffffff', .75), null); p(`M-${shoulder - 1} ${top + 12} Q0 ${top + 17} ${shoulder - 1} ${top + 12}`, null, trim, 1.4); p(`M-${waist + 3} 68 H${waist + 3} L${waist + 1} 75 H-${waist + 1}Z`, k, null); }
       else if (c.top === 'tunic' || c.top === 'robe') { p(`M-5 ${top + 2} Q0 ${top + 14} 5 ${top + 2}`, null, trim, 1.4); if (c.top === 'robe') p(`M-3 ${top + 10} L0 76 3 ${top + 10}`, null, trim, 1); }
       if (ex('pauldron')) p(`M${-shoulder - 1} ${top + 1} Q-${shoulder - 4} ${top - 5} -${shoulder - 9} ${top + 3} L-${shoulder - 9} ${top + 12} Q-${shoulder - 3} ${top + 14} -${shoulder + 1} ${top + 9}Z`, '#6a4524');
+      if (ex('insectmark')) { e(0, top + 15, 2.2, 2.8, trim, null); p(`M-3.6 ${top + 12.6} L3.6 ${top + 17.4} M3.6 ${top + 12.6} L-3.6 ${top + 17.4} M-1 ${top + 11.5} L-2.4 ${top + 9.4} M1 ${top + 11.5} L2.4 ${top + 9.4}`, null, trim, .9); }
       if (ex('gems')) e(0, top + 15, 2.4, 2.4, trim, '#252c3a', 1); },
     belt(X) { const { p, e, waist, hip } = X; p(`M-${waist + 1} 75 Q0 78 ${waist + 1} 75 V82 Q0 85 -${waist + 1} 82Z`, trim); e(0, 79.5, 3.2, 3.2, col.top === trim ? '#7a5a9a' : col.top, '#252c3a', 1);
       if (ex('buckler')) { e(-hip - 3, 90, 8.6, 8.6, '#aab6c4'); e(-hip - 3, 90, 5.2, 5.2, '#d4dce6', '#252c3a', 1.1); e(-hip - 3, 90, 1.9, 1.9, trim, null); } },
@@ -212,10 +215,12 @@ export function makeCostume(c) {
         if (c.sleeves === 'long') { p(back ? 'M-10.4 3 L5.4 2 L5 23 Q-3 28 -8.4 23Z' : 'M-5.4 2 L9 -1 L10.6 17 Q7 26 0 26 L-5.4 16Z', sc); p(back ? 'M-8.6 19 Q-2 23.4 4.8 19 L4.6 22 Q-3 26.6 -8.4 22Z' : 'M-4.8 16 Q2 20 10 15 L9.2 19 Q2 25 -3.6 22Z', trim); }
         else if (c.sleeves === 'detached') { p(back ? 'M-10.4 5 L5.4 4 L5 23 Q-3 28 -8.4 23Z' : 'M-5.4 4 L9 1 L10.6 17 Q7 26 0 26 L-5.4 16Z', sc); p(back ? 'M-8.6 20 Q-2 24.4 4.8 20 L4.6 23 Q-3 27.6 -8.4 23Z' : 'M-4.8 17 Q2 21 10 16 L9.2 20 Q2 26 -3.6 23Z', trim); }
         else if (c.sleeves === 'short') p(back ? 'M-10.4 -2 L5.4 -3 L5 10 Q-3 14 -9 10Z' : 'M-5.4 -3 L9 -6 L10 6 Q4 12 -4 8Z', sc); }
+      if (ex('bandages')) for (const y of [11, 14.6, 18.2, 21.8]) p(back ? `M-9.4 ${y} L4.8 ${y - 1}` : `M-4.8 ${y} L9.6 ${y - 2.4}`, null, '#ece8dc', 1.7);
       if (ex('armlets')) p(back ? 'M-9.6 3 Q-2 7 5 2.4 L4.6 6 Q-2 10 -9.8 7Z' : 'M-5 3 Q3 6 9 1 L9.6 4.6 Q3 10 -5 7Z', trim);
       if (ex('bracers') && c.sleeves !== 'long') p(back ? 'M-9.4 13 L5 12 L4.6 24 Q-3 28 -8.2 23Z' : 'M-5 12 L9.4 10 L10 18 Q7 25 0 25 L-5 18Z', '#6a4524'); },
     neck(X) { const { p, e, neck, top } = X; if (ex('choker')) { p(`M-6 ${neck + 7} Q0 ${neck + 11} 6 ${neck + 7}`, null, mixc(col.top, '#4a78a8', .4), 2); e(0, neck + 10, 1.8, 1.8, trim, null); } if (ex('pendant')) { p(`M-6 ${neck + 2} Q0 ${top + 12} 6 ${neck + 2}`, null, trim, 1.1); e(0, top + 11, 2.4, 2.4, mixc(col.top, '#c8323a', .6), '#252c3a', 1); } },
     head(X) { const { p, e } = X;
+      if (ex('headband')) { p('M-16.4 -13 Q0 -19 16.4 -13 L16.4 -9 Q0 -14.6 -16.4 -9Z', mixc(trim, '#000000', .12)); p('M-5.4 -15.6 H5.4 V-9.6 H-5.4Z', '#c8ccd8'); p('M-5.4 -15.6 H5.4 V-9.6 H-5.4Z', null, '#7a8296', .8); p('M-2.4 -12.6 H2.4', null, '#7a8296', 1); }
       if (ex('ribbon')) { p('M5 -24 L16 -29 14 -20Z', trim); p('M5 -24 L-5 -29 -3 -20Z', trim); e(5, -24, 2.6, 2.6, mixc(trim, '#000000', .25)); }
       if (ex('flower')) { for (let j = 0; j < 5; j++) { const a = j / 5 * 6.283; e(-14 + Math.cos(a) * 3.6, -15 + Math.sin(a) * 3.6, 2.8, 2.8, '#fdfdfd'); } e(-14, -15, 2.2, 2.2, '#f4b6cc', '#252c3a', 1); }
       if (ex('circlet')) { p('M-15 -10 Q0 -15 15 -10 L3 -11 0 -7 -3 -11Z', trim); e(0, -11, 1.4, 1.4, mixc(col.top, '#7a5aa8', .5), null); } },

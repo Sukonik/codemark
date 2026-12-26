@@ -62,15 +62,15 @@
    "home": "village"
   },
   {
-   "id": "sumi_tea",
-   "name": "Sumi",
+   "id": "zumi_moriya",
+   "name": "Zumi Moriya",
    "where": "Kagemori, Kingdom 9",
    "stays": "The rooms behind the Shadowleaf Tea House",
    "home": "village"
   },
   {
-   "id": "ren_yard",
-   "name": "Ren",
+   "id": "zen_moriya",
+   "name": "Zen Moriya",
    "where": "Kagemori, Kingdom 9",
    "stays": "The Training Yard barracks",
    "home": "village"
@@ -119,8 +119,8 @@
   "ten_nigeki",
   "shi_mushio",
   "elder_mori",
-  "sumi_tea",
-  "ren_yard"
+  "zumi_moriya",
+  "zen_moriya"
  ],
  "abroad": [
   "nar_kazama",

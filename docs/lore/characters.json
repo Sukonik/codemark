@@ -12796,32 +12796,6 @@
     },
     "setting": "Kingdom 9",
     "proposed": true
-   },
-   {
-    "name": "Sumi",
-    "where": "Kagemori, Kingdom 9",
-    "who": "Keeper of the Shadowleaf Tea House, age 33.",
-    "unique": "A person of the Kunai Guild village.",
-    "design": {
-     "appearance": "See sprite recipe (V9).",
-     "signature": "Sumi",
-     "hook": "Keeper of the Shadowleaf Tea House"
-    },
-    "setting": "Kingdom 9",
-    "proposed": true
-   },
-   {
-    "name": "Ren",
-    "where": "Kagemori, Kingdom 9",
-    "who": "Trainer at the Training Yard, age 28.",
-    "unique": "A person of the Kunai Guild village.",
-    "design": {
-     "appearance": "See sprite recipe (V9).",
-     "signature": "Ren",
-     "hook": "Trainer at the Training Yard"
-    },
-    "setting": "Kingdom 9",
-    "proposed": true
    }
   ],
   "Kunai Guild (proposed)": [
@@ -12904,27 +12878,27 @@
     "proposed": true
    },
    {
-    "name": "Sumi",
+    "name": "Zumi Moriya",
     "where": "Kagemori, Kingdom 9",
-    "who": "Keeper of the Shadowleaf Tea House, age 33. Member of the Kunai Guild.",
+    "who": "Keeper of the Shadowleaf Tea House and granddaughter of Elder Mori, age 33. Member of the Kunai Guild.",
     "unique": "Kunai Guild member and follower. Lives in Kagemori.",
     "design": {
      "appearance": "See sprite recipe (V9).",
-     "signature": "Sumi",
-     "hook": "Keeper of the Shadowleaf Tea House"
+     "signature": "Zumi Moriya",
+     "hook": "Keeper of the Shadowleaf Tea House and granddaughter of Elder Mori"
     },
     "setting": "Kingdom 9",
     "proposed": true
    },
    {
-    "name": "Ren",
+    "name": "Zen Moriya",
     "where": "Kagemori, Kingdom 9",
-    "who": "Trainer of the Training Yard, age 28. Member of the Kunai Guild.",
+    "who": "Trainer of the Training Yard and grandson of Elder Mori, age 28. Member of the Kunai Guild.",
     "unique": "Kunai Guild member and follower. Lives in Kagemori.",
     "design": {
      "appearance": "See sprite recipe (V9).",
-     "signature": "Ren",
-     "hook": "Trainer of the Training Yard"
+     "signature": "Zen Moriya",
+     "hook": "Trainer of the Training Yard and grandson of Elder Mori"
     },
     "setting": "Kingdom 9",
     "proposed": true

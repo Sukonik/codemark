@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Guild Outfits (v0.46.12)
+
+Guild Outfits.
+
 ## Guild Looks (v0.46.11)
 
 Guild Looks.

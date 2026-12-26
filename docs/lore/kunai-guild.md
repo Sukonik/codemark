@@ -15,8 +15,8 @@ Bring any other Kunai Guild member in your party to **Tsu Yakushi** in Kagemori 
 | Ten Nigeki | The Double Hit: cute, sharp young weapons master in a neat uniform, two raised buns | The forge workshop beside the Guild Hall |
 | Shi Mushio | The Bug Lord: spiky black hair, sunglasses, a large jacket, a beetle keeper and tracker | A hut at the forest edge, south of the village |
 | Elder Mori | Elder of Kagemori and keeper of the Guild's old stories | The Elder's House |
-| Sumi | Keeper of the Shadowleaf Tea House | The rooms behind the Shadowleaf Tea House |
-| Ren | Trainer of the Training Yard | The Training Yard barracks |
+| Zumi Moriya | Keeper of the Shadowleaf Tea House and granddaughter of Elder Mori | The rooms behind the Shadowleaf Tea House |
+| Zen Moriya | Trainer of the Training Yard and grandson of Elder Mori | The Training Yard barracks |
 
 ## Travelers abroad
 
