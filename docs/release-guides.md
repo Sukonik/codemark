@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Beach Life (v0.46.3)
+
+Beach Life.
+
 ## Resort Beach (v0.46.2)
 
 Resort Beach.

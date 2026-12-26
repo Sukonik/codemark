@@ -1,0 +1,85 @@
+{
+  "id": "tsu-yakushi",
+  "name": "Tsu Yakushi",
+  "age": 40,
+  "kingdom": "K9",
+  "role": "Master healer / martial artist",
+  "defaultOutfit": "jade",
+  "presets": [
+    {
+      "id": "jade",
+      "name": "Jade",
+      "color": "#42634F",
+      "anime": "jade-anime.webp",
+      "papercraft": "jade-papercraft.webp",
+      "status": "approved"
+    },
+    {
+      "id": "lilac",
+      "name": "Lilac",
+      "color": "#B497C5",
+      "anime": "lilac-anime.webp",
+      "papercraft": "lilac-papercraft.webp",
+      "status": "recolor-review"
+    },
+    {
+      "id": "yuzu",
+      "name": "Yuzu",
+      "color": "#EBC654",
+      "anime": "yuzu-anime.webp",
+      "papercraft": "yuzu-papercraft.webp",
+      "status": "recolor-review"
+    }
+  ],
+  "customColorSupported": false,
+  "files": {
+    "jade-anime.webp": {
+      "sha256": "d1bec0a68b9db3319a209aca1ec27f773bb34ea69f532eff68cea2cc884ad564",
+      "dimensions": [
+        971,
+        1619
+      ],
+      "alpha": true
+    },
+    "jade-papercraft.webp": {
+      "sha256": "ab5f4795d0675bc2f7706e489250587647a4dc35fc3699e1750b240fc8fa3318",
+      "dimensions": [
+        971,
+        1620
+      ],
+      "alpha": true
+    },
+    "lilac-anime.webp": {
+      "sha256": "bc9fd8a8d49ab57f5166ad80c3f64c6da25cd80a73d694a15fe9df775801d9ef",
+      "dimensions": [
+        971,
+        1619
+      ],
+      "alpha": true
+    },
+    "lilac-papercraft.webp": {
+      "sha256": "7be8113dbf2e05b1cef0efa95d15fced6dbad4e761c6f3fe69ecba6faf2b39ec",
+      "dimensions": [
+        971,
+        1620
+      ],
+      "alpha": true
+    },
+    "yuzu-anime.webp": {
+      "sha256": "7d17c49ee2678ee6ed46678cde6f580340fcaf432966547b9054bd56edea2da2",
+      "dimensions": [
+        971,
+        1619
+      ],
+      "alpha": true
+    },
+    "yuzu-papercraft.webp": {
+      "sha256": "923a35a32d0d1e56121a170a2d6739ede91998057c884cbe022563723dd3047d",
+      "dimensions": [
+        971,
+        1620
+      ],
+      "alpha": true
+    }
+  }
+}
