@@ -17,19 +17,19 @@ VR = PJ["jungle"]["village"]; VR = VR if isinstance(VR, list) else VR["rect"]
 # id, name, gender, age, role, outfit, look overrides, where (town), stays, home ('village' or town place id)
 MEM = [
  ("tsu_yakushi", "Tsu Yakushi", None, None, "Master healer and martial artist; head of the Kunai Guild", None, None, "Kagemori, Kingdom 9", "Upstairs at the Kunai Guild Hall", "village"),
- ("sake_daien", "Sake Daien", "male", 26, "The Grand Flame: fire-style ninja, proud and fiercely loyal", "ranger", {"hairstyle": "swept", "hair": "#14141c", "primary": "#2a2a4a", "accent": "#c83a2a"}, "Kagemori, Kingdom 9", "A cabin at the far end of the Training Yard", "village"),
- ("roc_daitoshi", "Roc Daitoshi", "male", 27, "The Great Fighter: taijutsu master, relentless and cheerful", "ranger", {"hairstyle": "short", "hair": "#1a1410", "primary": "#e08a2a", "accent": "#2f9a78"}, "Kagemori, Kingdom 9", "The Training Yard barracks", "village"),
- ("ina_shinyu", "Ina Shinyu", "female", 25, "The Mind Healer: florist, empath and mind-reader of the village", "apron", {"hairstyle": "ponytail", "hair": "#e8d078", "primary": "#8a5aa8", "accent": "#f4ecd8"}, "Kagemori, Kingdom 9", "A cottage garden behind the Elder's House", "village"),
- ("ten_nigeki", "Ten Nigeki", "female", 26, "The Double Hit: weapons master who has never missed a throw", "ranger", {"hairstyle": "bun", "hair": "#3a2a20", "primary": "#8a3a3a", "accent": "#d8c8a0"}, "Kagemori, Kingdom 9", "The forge workshop beside the Guild Hall", "village"),
- ("shi_mushio", "Shi Mushio", "male", 28, "The Bug Lord: quiet beetle keeper and tracker", "ranger", {"hairstyle": "slick", "hair": "#2a2a30", "primary": "#4a5a3a", "accent": "#c8b078"}, "Kagemori, Kingdom 9", "A hut at the forest edge, south of the village", "village"),
+ ("sake_daien", "Sake Daien", "male", 26, "The Grand Flame: fire-style ninja, proud, brooding and fiercely loyal", "inkcoat", {"hairstyle": "swept", "hair": "#101016", "face": "angular", "expression": "calm", "body": "lean", "primary": "#26264a", "accent": "#c83a2a"}, "Kagemori, Kingdom 9", "A cabin at the far end of the Training Yard", "village"),
+ ("roc_daitoshi", "Roc Daitoshi", "male", 27, "The Great Fighter: taijutsu master, relentless and cheerful, black bowl cut and a green training suit", "casual_sporty", {"hairstyle": "bowl", "hair": "#0e0e12", "face": "angular", "expression": "smile", "body": "athletic", "primary": "#2f8a3a", "accent": "#e08a2a"}, "Kagemori, Kingdom 9", "The Training Yard barracks", "village"),
+ ("ina_shinyu", "Ina Shinyu", "female", 25, "The Mind Healer: blonde ponytail, dark purple, empath and mind-reader", "casual_sporty", {"hairstyle": "ponytail", "hair": "#e8d078", "face": "soft", "expression": "confident", "body": "lean", "primary": "#3a1f5a", "accent": "#8a5aa8"}, "Kagemori, Kingdom 9", "A cottage garden behind the Elder's House", "village"),
+ ("ten_nigeki", "Ten Nigeki", "female", 22, "The Double Hit: cute, sharp young weapons master in a neat uniform, two raised buns", "formal_scholar", {"hairstyle": "buns", "hair": "#3a2418", "face": "soft", "expression": "smile", "body": "lean", "primary": "#c8503a", "accent": "#f4ecd8"}, "Kagemori, Kingdom 9", "The forge workshop beside the Guild Hall", "village"),
+ ("shi_mushio", "Shi Mushio", "male", 28, "The Bug Lord: spiky black hair, sunglasses, a large jacket, a beetle keeper and tracker", "coat", {"hairstyle": "spiky", "hair": "#0e0e14", "headwear": "shades", "face": "angular", "expression": "calm", "body": "broad", "primary": "#5a5a3a", "accent": "#c8b078"}, "Kagemori, Kingdom 9", "A hut at the forest edge, south of the village", "village"),
  ("elder_mori", "Elder Mori", "male", 71, "Elder of Kagemori and keeper of the Guild's old stories", "coat", None, "Kagemori, Kingdom 9", "The Elder's House", "village"),
  ("sumi_tea", "Sumi", "female", 33, "Keeper of the Shadowleaf Tea House", "apron", None, "Kagemori, Kingdom 9", "The rooms behind the Shadowleaf Tea House", "village"),
- ("ren_yard", "Ren", "male", 28, "Trainer of the Training Yard", "ranger", {"hairstyle": "short", "hair": "#1a1410", "primary": "#2a3a4a", "accent": "#c8a860"}, "Kagemori, Kingdom 9", "The Training Yard barracks", "village"),
- ("nar_kazama", "Nar Kazama", "male", 22, "Loud, loyal wandering ninja who never stops eating", "ranger", {"hairstyle": "swept", "hair": "#e8a030", "primary": "#e07a2a", "accent": "#2a3a5a"}, "Emberwell, Kingdom 1", "A bed at the Lamplit Cup inn", "emberwell"),
- ("ka_raiden", "Ka Raiden", "male", 33, "Lightning ninja and masked scout who is always a little late", "ranger", {"hairstyle": "swept", "hair": "#c8c8d0", "primary": "#3a3a4a", "accent": "#c8a860"}, "Saltby, the frontier", "A rented loft over the Saltby market", "saltby"),
- ("kuri_seiren", "Kuri Seiren", "female", 36, "The Pure Lotus: illusionist and patient teacher", "gown", {"hairstyle": "long", "hair": "#2a1a30", "primary": "#8a2a4a", "accent": "#e8d8b8"}, "Lyceria, Kingdom 2", "A guest room at a Lyceria academy", "lyceria"),
- ("shiko_kageshi", "Shiko Kageshi", "male", 29, "The Shadow Master: lazy genius strategist who watches clouds", "ranger", {"hairstyle": "short", "hair": "#2a2a30", "primary": "#4a6a4a", "accent": "#d8d0b0"}, "Kingsreach, Kingdom 3", "A bench in the Guildrow garden", "kingsreach"),
- ("tem_ogi", "Tem Ogi", "female", 30, "The Fan: wind fan fighter and merchant's daughter", "ranger", {"hairstyle": "updo", "hair": "#d8c070", "primary": "#4a9aa8", "accent": "#f4ecd8"}, "Nanhai, Kingdom 8", "A harbor-side inn in Nanhai", "nanhai")]
+ ("ren_yard", "Ren", "male", 28, "Trainer of the Training Yard", "tunic", {"hairstyle": "buzz", "hair": "#3a2a20", "face": "angular", "expression": "confident", "body": "athletic", "primary": "#2a4a6a", "accent": "#c8a860"}, "Kagemori, Kingdom 9", "The Training Yard barracks", "village"),
+ ("nar_kazama", "Nar Kazama", "male", 22, "Loud, loyal wandering ninja with spiky blond hair who never stops eating", "ranger", {"hairstyle": "spiky", "hair": "#e8b030", "face": "angular", "expression": "smile", "body": "athletic", "primary": "#e07a2a", "accent": "#2a3a5a"}, "Emberwell, Kingdom 1", "A bed at the Lamplit Cup inn", "emberwell"),
+ ("ka_raiden", "Ka Raiden", "male", 33, "Lightning ninja and one-eyed scout, older, grey spiky hair, navy and green, always a little late", "ranger", {"hairstyle": "spiky", "hair": "#b4b8c4", "headwear": "eyepatch", "face": "mature", "expression": "calm", "body": "tall", "primary": "#1f2f5a", "accent": "#2f8a4a"}, "Saltby, the frontier", "A rented loft over the Saltby market", "saltby"),
+ ("kuri_seiren", "Kuri Seiren", "female", 34, "The Pure Lotus: illusionist and patient teacher, black hair, an old friend of Tsu", "robe", {"hairstyle": "waves", "hair": "#14101a", "face": "mature", "expression": "calm", "body": "lean", "primary": "#7a2a4a", "accent": "#e8d8b8"}, "Lyceria, Kingdom 2", "A guest room at a Lyceria academy", "lyceria"),
+ ("shiko_kageshi", "Shiko Kageshi", "male", 29, "The Shadow Master: serious, skinny strategist with a spiky black ponytail", "ranger", {"hairstyle": "spikytail", "hair": "#101014", "face": "angular", "expression": "calm", "body": "lean", "primary": "#34443a", "accent": "#c8c0a0"}, "Kingsreach, Kingdom 3", "A bench in the Guildrow garden", "kingsreach"),
+ ("tem_ogi", "Tem Ogi", "female", 29, "The Fan: blonde wind fan fighter with a smirk and a merchant's sense of timing", "ranger", {"hairstyle": "ponytail", "hair": "#e0c870", "face": "angular", "expression": "confident", "body": "tall", "primary": "#4a9aa8", "accent": "#f4ecd8"}, "Nanhai, Kingdom 8", "A harbor-side inn in Nanhai", "nanhai")]
 # follower spec: label, hit, everyMs, perk, perk text, intro, kin, rom, later
 FS = {
  "tsu_yakushi": ("Master healer and kunai thrower", 6, 800, {"defense": 2, "luckPct": 2}, "takes 2 less damage and brings a little luck. She notices a wound before you do.", "Tsu Yakushi. Healer, teacher and the reason the Guild has any manners. Let me come along. You are going to need someone who can fix you.", "You do not pretend you are not hurt. I like patients who tell the truth.", "I have healed hundreds of hearts and mended none of my own. You are making it difficult to stay professional.", "Breathe in. Breathe out. Good. Now stop wincing. That was the lesson."),
@@ -61,21 +61,26 @@ def spot(rect, bs):
     for x, y in c:
         if free(x, y, bs): return x, y
 OLD = ["hanae_mizuki", "rikuto_ishizuka", "inori_hanamura", "tenko_maruyama", "shoji_mushiya", "nobu_hanabi", "kage_tsukioka", "kozue_mirei", "shinjiro_kumo", "tomoe_kazami"]
+PREV = {n["id"]: n for n in NJ["npcs"]}
+KEEP = {"tsu_yakushi", "elder_mori", "sumi_tea"}
+OLD += [m[0] for m in MEM if m[0] not in KEEP]
 NJ["npcs"] = [n for n in NJ["npcs"] if n["id"] not in OLD]; FJ["followers"] = [f for f in FJ["followers"] if f["id"] not in OLD]
 for _o in OLD: SP["people"].pop(_o, None)
 EXISTING = {n["id"] for n in NJ["npcs"]}
 import sys; sys.path.insert(0, str(R / "tools")); from kunai_lines import L as LINES
 roster = []
 for mid, name, g, age, role, outfit, look, where, stays, home in MEM:
-    if mid in EXISTING and mid != "ren_yard": roster.append((mid, name, where, stays, home)); continue
-    keep_pos = next((n for n in NJ["npcs"] if n["id"] == "ren_yard"), None) if mid == "ren_yard" else None
+    if mid in KEEP: roster.append((mid, name, where, stays, home)); continue
+    keep_pos = PREV.get(mid)
     place = VR if home == "village" else next(p["rect"] for p in WJ["places"] if p["id"] == home)
     sp = (keep_pos["x"], keep_pos["y"]) if keep_pos else spot(place, WJ["buildings"]); assert sp, mid; taken.append(sp)
-    r = copy.deepcopy(SP["people"]["lian_quill" if g == "female" else "bo_vesper"]); r.update(name=name, variant="exp1_kunai_" + mid, seed=64000 + len(roster) * 19, gender=g, headwear="none", outfit=outfit, age=age, face="mature" if g == "female" else "round", skin=rng.choice(["#e4b48c", "#d8a878", "#c8946a"]), kingdom="Platinum (Kingdom 9)" if home == "village" else "Kunai Guild traveler", **look); SP["people"][mid] = r
+    r = copy.deepcopy(SP["people"]["lian_quill" if g == "female" else "bo_vesper"]); r.update({**dict(name=name, variant="exp1_kunai_" + mid, seed=64000 + len(roster) * 19, gender=g, headwear="none", outfit=outfit, age=age, face="mature" if g == "female" else "angular", expression="calm", skin=rng.choice(["#e4b48c", "#d8a878", "#c8946a"]), kingdom="Platinum (Kingdom 9)" if home == "village" else "Kunai Guild traveler"), **look}); SP["people"][mid] = r
     upsert(NJ["npcs"], {"id": mid, "name": name, "x": sp[0], "y": sp[1], "cloak": r["primary"], "skin": r["skin"], "role": role, "where": where, "lines": [f"Kunai Guild. {role}.", "Ask the Guild board in Kagemori where the others are staying."], "proposed": True, "still": True, "bio": role + ". Member of the Kunai Guild. PROPOSED character, DRAFT lines.", "likes": ["green_tea"], "tags": "original fantasy RPG Kingdom 9 kunai guild", "guild": "kunai", **({"traveler": True} if home != "village" else {})})
     roster.append((mid, name, where, stays, home))
 # Tsu and the village people: lines and stay text
 NPC["tsu_yakushi"]["guild"] = "kunai"; NPC["tsu_yakushi"]["lines"] = NPC["tsu_yakushi"]["lines"] + ["Bring someone from the Guild to me and I will show you what a kunai can really do."] if not any("Bring someone" in l for l in NPC["tsu_yakushi"]["lines"]) else NPC["tsu_yakushi"]["lines"]
+# the older Kagemori people get real V9 options (the engine only knows eight hairstyles and three faces)
+SP["people"]["elder_mori"].update(face="mature", hairstyle="buzz", body="lean"); SP["people"]["sumi_tea"].update(face="soft", hairstyle="braid")
 # ---- followers: every line is the person's own (tools/kunai_lines.py)
 for mid, (label, hit, ms, perk, ptext, _i, _k, _r, _l) in FS.items():
     nm = next(n["name"] for n in NJ["npcs"] if n["id"] == mid); first = nm.split()[0]; ln = LINES[mid]

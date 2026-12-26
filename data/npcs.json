@@ -22525,29 +22525,6 @@
    "guild": "kunai"
   },
   {
-   "id": "ren_yard",
-   "name": "Ren",
-   "x": 241,
-   "y": 292,
-   "cloak": "#2a3a4a",
-   "skin": "#e4b48c",
-   "role": "Trainer of the Training Yard",
-   "where": "Kagemori, Kingdom 9",
-   "lines": [
-    "Again. Slower. Now with your eyes closed. Now with the sun in them.",
-    "Tsu says speed is patience in a hurry. I have not figured it out either.",
-    "If you want to train, the yard opens before sunrise. If you want to talk, the yard opens after."
-   ],
-   "proposed": true,
-   "still": true,
-   "bio": "Trainer of the Training Yard. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
-   "likes": [
-    "green_tea"
-   ],
-   "tags": "original fantasy RPG Kingdom 9 kunai guild",
-   "guild": "kunai"
-  },
-  {
    "id": "aiko_kondo",
    "name": "Aiko Kondo",
    "x": 329,
@@ -23068,9 +23045,9 @@
    "name": "Sake Daien",
    "x": 255,
    "y": 285,
-   "cloak": "#2a2a4a",
+   "cloak": "#26264a",
    "skin": "#c8946a",
-   "role": "The Grand Flame: fire-style ninja, proud and fiercely loyal",
+   "role": "The Grand Flame: fire-style ninja, proud, brooding and fiercely loyal",
    "where": "Kagemori, Kingdom 9",
    "lines": [
     "Stay clear of the yard at dawn. The fire is not selective.",
@@ -23079,7 +23056,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "The Grand Flame: fire-style ninja, proud and fiercely loyal. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Grand Flame: fire-style ninja, proud, brooding and fiercely loyal. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23091,9 +23068,9 @@
    "name": "Roc Daitoshi",
    "x": 248,
    "y": 292,
-   "cloak": "#e08a2a",
-   "skin": "#e4b48c",
-   "role": "The Great Fighter: taijutsu master, relentless and cheerful",
+   "cloak": "#2f8a3a",
+   "skin": "#c8946a",
+   "role": "The Great Fighter: taijutsu master, relentless and cheerful, black bowl cut and a green training suit",
    "where": "Kagemori, Kingdom 9",
    "lines": [
     "Again! Again! Strong legs make a strong heart, and a strong heart makes a strong day!",
@@ -23102,7 +23079,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "The Great Fighter: taijutsu master, relentless and cheerful. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Great Fighter: taijutsu master, relentless and cheerful, black bowl cut and a green training suit. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23114,9 +23091,9 @@
    "name": "Ina Shinyu",
    "x": 245,
    "y": 290,
-   "cloak": "#8a5aa8",
+   "cloak": "#3a1f5a",
    "skin": "#e4b48c",
-   "role": "The Mind Healer: florist, empath and mind-reader of the village",
+   "role": "The Mind Healer: blonde ponytail, dark purple, empath and mind-reader",
    "where": "Kagemori, Kingdom 9",
    "lines": [
     "The best fertilizer is conversation. The worst is gossip. I use a bit of both.",
@@ -23125,7 +23102,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "The Mind Healer: florist, empath and mind-reader of the village. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Mind Healer: blonde ponytail, dark purple, empath and mind-reader. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23137,9 +23114,9 @@
    "name": "Ten Nigeki",
    "x": 244,
    "y": 282,
-   "cloak": "#8a3a3a",
-   "skin": "#c8946a",
-   "role": "The Double Hit: weapons master who has never missed a throw",
+   "cloak": "#c8503a",
+   "skin": "#d8a878",
+   "role": "The Double Hit: cute, sharp young weapons master in a neat uniform, two raised buns",
    "where": "Kagemori, Kingdom 9",
    "lines": [
     "Never ask a smith whether a blade is sharp. Ask whether it is honest.",
@@ -23148,7 +23125,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "The Double Hit: weapons master who has never missed a throw. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Double Hit: cute, sharp young weapons master in a neat uniform, two raised buns. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23160,9 +23137,9 @@
    "name": "Shi Mushio",
    "x": 257,
    "y": 288,
-   "cloak": "#4a5a3a",
-   "skin": "#d8a878",
-   "role": "The Bug Lord: quiet beetle keeper and tracker",
+   "cloak": "#5a5a3a",
+   "skin": "#e4b48c",
+   "role": "The Bug Lord: spiky black hair, sunglasses, a large jacket, a beetle keeper and tracker",
    "where": "Kagemori, Kingdom 9",
    "lines": [
     "Quiet. Listen. The forest is talking, and it is saying something about you.",
@@ -23171,7 +23148,30 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "The Bug Lord: quiet beetle keeper and tracker. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Bug Lord: spiky black hair, sunglasses, a large jacket, a beetle keeper and tracker. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 kunai guild",
+   "guild": "kunai"
+  },
+  {
+   "id": "ren_yard",
+   "name": "Ren",
+   "x": 241,
+   "y": 292,
+   "cloak": "#2a4a6a",
+   "skin": "#c8946a",
+   "role": "Trainer of the Training Yard",
+   "where": "Kagemori, Kingdom 9",
+   "lines": [
+    "Again. Slower. Now with your eyes closed. Now with the sun in them.",
+    "Tsu says speed is patience in a hurry. I have not figured it out either.",
+    "If you want to train, the yard opens before sunrise. If you want to talk, the yard opens after."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Trainer of the Training Yard. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23184,8 +23184,8 @@
    "x": 26,
    "y": 10,
    "cloak": "#e07a2a",
-   "skin": "#d8a878",
-   "role": "Loud, loyal wandering ninja who never stops eating",
+   "skin": "#e4b48c",
+   "role": "Loud, loyal wandering ninja with spiky blond hair who never stops eating",
    "where": "Emberwell, Kingdom 1",
    "lines": [
     "Emberwell has the best noodles on the road! You should try them. Actually, I will pay.",
@@ -23194,7 +23194,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Loud, loyal wandering ninja who never stops eating. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "Loud, loyal wandering ninja with spiky blond hair who never stops eating. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23207,18 +23207,18 @@
    "name": "Ka Raiden",
    "x": 109,
    "y": 15,
-   "cloak": "#3a3a4a",
+   "cloak": "#1f2f5a",
    "skin": "#d8a878",
-   "role": "Lightning ninja and masked scout who is always a little late",
+   "role": "Lightning ninja and one-eyed scout, older, grey spiky hair, navy and green, always a little late",
    "where": "Saltby, the frontier",
    "lines": [
     "I travel, I scout and I am rarely on time. Saltby is a good place to be late in.",
     "If you need a ninja who reads, I am the only one. The others find it rude.",
-    "Do not mind the mask. It is mostly because I forget to shave."
+    "Do not mind the patch. Or the hair. I stopped trying to tame it years ago."
    ],
    "proposed": true,
    "still": true,
-   "bio": "Lightning ninja and masked scout who is always a little late. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "Lightning ninja and one-eyed scout, older, grey spiky hair, navy and green, always a little late. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23231,9 +23231,9 @@
    "name": "Kuri Seiren",
    "x": 69,
    "y": 422,
-   "cloak": "#8a2a4a",
-   "skin": "#e4b48c",
-   "role": "The Pure Lotus: illusionist and patient teacher",
+   "cloak": "#7a2a4a",
+   "skin": "#d8a878",
+   "role": "The Pure Lotus: illusionist and patient teacher, black hair, an old friend of Tsu",
    "where": "Lyceria, Kingdom 2",
    "lines": [
     "Everything is real in Lyceria, until it is not. I find that a refreshing quality.",
@@ -23242,7 +23242,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "The Pure Lotus: illusionist and patient teacher. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Pure Lotus: illusionist and patient teacher, black hair, an old friend of Tsu. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23255,9 +23255,9 @@
    "name": "Shiko Kageshi",
    "x": 68,
    "y": 242,
-   "cloak": "#4a6a4a",
-   "skin": "#d8a878",
-   "role": "The Shadow Master: lazy genius strategist who watches clouds",
+   "cloak": "#34443a",
+   "skin": "#e4b48c",
+   "role": "The Shadow Master: serious, skinny strategist with a spiky black ponytail",
    "where": "Kingsreach, Kingdom 3",
    "lines": [
     "Kingsreach is a good city for thinking. Everyone else is too busy to bother me.",
@@ -23266,7 +23266,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "The Shadow Master: lazy genius strategist who watches clouds. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Shadow Master: serious, skinny strategist with a spiky black ponytail. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23280,8 +23280,8 @@
    "x": 517,
    "y": 223,
    "cloak": "#4a9aa8",
-   "skin": "#c8946a",
-   "role": "The Fan: wind fan fighter and merchant's daughter",
+   "skin": "#d8a878",
+   "role": "The Fan: blonde wind fan fighter with a smirk and a merchant's sense of timing",
    "where": "Nanhai, Kingdom 8",
    "lines": [
     "Nanhai has the best harbor markets in the kingdom. I have personally haggled with all of them.",
@@ -23290,7 +23290,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "The Fan: wind fan fighter and merchant's daughter. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Fan: blonde wind fan fighter with a smirk and a merchant's sense of timing. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
