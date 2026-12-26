@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Hamayoko (v0.46.4)
+
+Hamayoko.
+
 ## Beach Life (v0.46.3)
 
 Beach Life.
