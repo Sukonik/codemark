@@ -24,3 +24,6 @@ Nate (2026-12-25). Order of the road: Kingdom 8, Kingdom 9, the two islands, Kin
 
 ## Built
 - v0.46.16 The Two Islands: Coralhearth (Dan Smithton) and Moonbell (May Flowerbell), the Southern Sea, the Southern Charter and a closed gate for Kingdom 10. See [v0.46.16-the-two-islands.md](v0.46.16-the-two-islands.md).
+
+## Kingdom 10 south (added 2026-12-26)
+The south of Kingdom 10 holds two large city kingdoms, Zelt City (merchants) and Fau City (smiths, weapons, knights), who may go to war with Markmel. See [kingdom-10-south-zelt-fau.md](kingdom-10-south-zelt-fau.md).
