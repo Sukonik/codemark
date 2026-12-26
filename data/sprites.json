@@ -36929,14 +36929,13 @@
    "costume": {
     "top": "tunic",
     "shoulders": "covered",
-    "sleeves": "long",
+    "sleeves": "short",
     "skirt": "bloomers",
     "legs": "stockings",
     "boots": "short",
     "cloak": "none",
     "extras": [
-     "ninjabelt",
-     "armlets"
+     "ninjabelt"
     ],
     "col": {
      "top": "#2f9a78",
@@ -36949,8 +36948,8 @@
     }
    },
    "smooth": true,
-   "handsForward": true,
-   "clean": true
+   "clean": true,
+   "slimArms": true
   },
   "elder_mori": {
    "version": 6,
@@ -37020,7 +37019,6 @@
      "trim": "#c8a860"
     }
    },
-   "handsForward": true,
    "clean": true
   },
   "aiko_kondo": {
@@ -37668,8 +37666,7 @@
      "sleeves": "#1c1c36",
      "trim": "#c83a2a"
     }
-   },
-   "handsForward": true
+   }
   },
   "roc_daitoshi": {
    "version": 6,
@@ -37739,8 +37736,7 @@
      "sleeves": "#2f8a3a",
      "trim": "#e08a2a"
     }
-   },
-   "handsForward": true
+   }
   },
   "ina_shinyu": {
    "version": 6,
@@ -37809,8 +37805,7 @@
      "sleeves": "#2f1a4a",
      "trim": "#8a5aa8"
     }
-   },
-   "handsForward": true
+   }
   },
   "ten_nigeki": {
    "version": 6,
@@ -37880,8 +37875,7 @@
      "sleeves": "#a8302a",
      "trim": "#e0b43c"
     }
-   },
-   "handsForward": true
+   }
   },
   "shi_mushio": {
    "version": 6,
@@ -37950,8 +37944,7 @@
      "sleeves": "#3e3e2a",
      "trim": "#c8b078"
     }
-   },
-   "handsForward": true
+   }
   },
   "zumi_moriya": {
    "version": 6,
@@ -38021,8 +38014,7 @@
      "sleeves": "#7a6a8a",
      "trim": "#c8a860"
     }
-   },
-   "handsForward": true
+   }
   },
   "zen_moriya": {
    "version": 6,
@@ -38093,8 +38085,7 @@
      "sleeves": "#5a6a4a",
      "trim": "#a88a4a"
     }
-   },
-   "handsForward": true
+   }
   },
   "nar_kazama": {
    "version": 6,
@@ -38165,8 +38156,7 @@
      "sleeves": "#8a8e98",
      "trim": "#c8c8d0"
     }
-   },
-   "handsForward": true
+   }
   },
   "ka_raiden": {
    "version": 6,
@@ -38237,8 +38227,7 @@
      "sleeves": "#1f2f5a",
      "trim": "#8a9098"
     }
-   },
-   "handsForward": true
+   }
   },
   "kuri_seiren": {
    "version": 6,
@@ -38288,10 +38277,11 @@
    "age_inferred": true,
    "kingdom": "Kunai Guild traveler",
    "smooth": true,
+   "slimArms": true,
    "costume": {
     "top": "robe",
     "shoulders": "covered",
-    "sleeves": "detached",
+    "sleeves": "short",
     "skirt": "mini",
     "legs": "thighhigh",
     "boots": "short",
@@ -38311,8 +38301,7 @@
      "sleeves": "#b02a34",
      "trim": "#b02a34"
     }
-   },
-   "handsForward": true
+   }
   },
   "shiko_kageshi": {
    "version": 6,
@@ -38383,8 +38372,7 @@
      "sleeves": "#dcdcd4",
      "trim": "#c8c8c0"
     }
-   },
-   "handsForward": true
+   }
   },
   "tem_ogi": {
    "version": 6,
@@ -38456,8 +38444,7 @@
      "sleeves": "#1c1c24",
      "trim": "#a8b0c8"
     }
-   },
-   "handsForward": true
+   }
   }
  },
  "mobs": {

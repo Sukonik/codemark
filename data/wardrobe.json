@@ -770,8 +770,7 @@
     "boots": "short",
     "cloak": "none",
     "extras": [
-     "ninjabelt",
-     "armlets"
+     "ninjabelt"
     ],
     "col": {
      "top": "#f6f3ea",
@@ -1213,7 +1212,7 @@
    "costume": {
     "top": "robe",
     "shoulders": "covered",
-    "sleeves": "detached",
+    "sleeves": "none",
     "skirt": "mini",
     "legs": "thighhigh",
     "boots": "short",
