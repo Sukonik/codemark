@@ -524,5 +524,337 @@
    266,
    295
   ]
- }
+ },
+ "pools": [
+  {
+   "id": "pool_03",
+   "estate": "03",
+   "name": "Fishman Bay Resort Pool Pavilion",
+   "deck": [
+    228,
+    237,
+    239,
+    244
+   ],
+   "pool": [
+    229,
+    238,
+    234,
+    240
+   ],
+   "tub": [
+    236,
+    238,
+    238,
+    240
+   ],
+   "lounge": [
+    230,
+    242,
+    238,
+    243
+   ],
+   "service": [
+    234,
+    243
+   ],
+   "attendant": "lena_dunmore",
+   "loungers": [
+    [
+     230,
+     242
+    ],
+    [
+     232,
+     242
+    ],
+    [
+     234,
+     242
+    ]
+   ],
+   "umbrella": [
+    238,
+    242
+   ]
+  },
+  {
+   "id": "pool_14",
+   "estate": "14",
+   "name": "Emerald Caribbean Palace Pool Pavilion",
+   "deck": [
+    232,
+    246,
+    243,
+    253
+   ],
+   "pool": [
+    233,
+    247,
+    238,
+    249
+   ],
+   "tub": [
+    240,
+    247,
+    242,
+    249
+   ],
+   "lounge": [
+    234,
+    251,
+    242,
+    252
+   ],
+   "service": [
+    238,
+    252
+   ],
+   "attendant": "wes_quillon",
+   "loungers": [
+    [
+     234,
+     251
+    ],
+    [
+     236,
+     251
+    ],
+    [
+     238,
+     251
+    ]
+   ],
+   "umbrella": [
+    242,
+    251
+   ]
+  },
+  {
+   "id": "pool_02",
+   "estate": "02",
+   "name": "Carnival Grand Palace Pool Pavilion",
+   "deck": [
+    214,
+    154,
+    225,
+    161
+   ],
+   "pool": [
+    215,
+    155,
+    220,
+    157
+   ],
+   "tub": [
+    222,
+    155,
+    224,
+    157
+   ],
+   "lounge": [
+    216,
+    159,
+    224,
+    160
+   ],
+   "service": [
+    220,
+    160
+   ],
+   "attendant": "yara_eldridge",
+   "loungers": [
+    [
+     216,
+     159
+    ],
+    [
+     218,
+     159
+    ],
+    [
+     220,
+     159
+    ]
+   ],
+   "umbrella": [
+    224,
+    159
+   ]
+  },
+  {
+   "id": "pool_04",
+   "estate": "04",
+   "name": "Bowman Highland Estate Pool Pavilion",
+   "deck": [
+    221,
+    190,
+    232,
+    197
+   ],
+   "pool": [
+    222,
+    191,
+    227,
+    193
+   ],
+   "tub": [
+    229,
+    191,
+    231,
+    193
+   ],
+   "lounge": [
+    223,
+    195,
+    231,
+    196
+   ],
+   "service": [
+    227,
+    196
+   ],
+   "attendant": "suki_winslow",
+   "loungers": [
+    [
+     223,
+     195
+    ],
+    [
+     225,
+     195
+    ],
+    [
+     227,
+     195
+    ]
+   ],
+   "umbrella": [
+    231,
+    195
+   ]
+  }
+ ],
+ "pavilion": {
+  "_note": "v0.46 (DRAFT). The relaxation menu at a pool pavilion: the estate staff serve you and your followers. Prices are gold. You need to have met the owner of the house. Edit here.",
+  "needMet": true,
+  "bond": 2,
+  "services": [
+   {
+    "id": "refreshments",
+    "name": "Iced tea and fruit",
+    "cost": 15,
+    "hp": 0.15,
+    "mana": 10,
+    "buff": {
+     "kind": "regen",
+     "pct": 25,
+     "minutes": 30,
+     "label": "Refreshed"
+    },
+    "text": "{att} brings iced tea and a fruit platter for {who}."
+   },
+   {
+    "id": "towels",
+    "name": "Cool towels and a foot rub",
+    "cost": 30,
+    "hp": 0.25,
+    "mana": 20,
+    "cure": true,
+    "buff": {
+     "kind": "regen",
+     "pct": 40,
+     "minutes": 45,
+     "label": "Pampered"
+    },
+    "text": "{att} and a maid bring cool towels and a gentle foot rub for {who}."
+   },
+   {
+    "id": "massage",
+    "name": "Shoulder massage",
+    "cost": 60,
+    "hp": 0.4,
+    "mana": 40,
+    "cure": true,
+    "buff": {
+     "kind": "regen",
+     "pct": 60,
+     "minutes": 60,
+     "label": "Pampered"
+    },
+    "text": "A masseuse comes out from the manor and works the knots out of {who}."
+   },
+   {
+    "id": "full",
+    "name": "Full pavilion service",
+    "cost": 120,
+    "hp": 1,
+    "mana": 100,
+    "cure": true,
+    "buff": {
+     "kind": "regen",
+     "pct": 80,
+     "minutes": 90,
+     "label": "Pavilion service"
+    },
+    "bond": true,
+    "text": "The staff of the house serve {who} everything: tea, fruit, towels, a massage and a quiet corner. Nobody asks for anything."
+   }
+  ],
+  "lines": {
+   "closed": "The pavilion is for guests of the house. Meet {owner} first, and the staff will be happy to serve you.",
+   "poor": "You cannot cover that today.",
+   "menu": "{att} bows. What would you like by the water?",
+   "done": "You feel wonderful."
+  }
+ },
+ "hamlets": [
+  {
+   "id": "eh_03",
+   "estate": "03",
+   "name": "Fishman Bay Boardwalk",
+   "shops": [
+    "eh_03_1",
+    "eh_03_2",
+    "eh_03_3"
+   ],
+   "rect": [
+    223,
+    202,
+    254,
+    251
+   ]
+  },
+  {
+   "id": "eh_04",
+   "estate": "04",
+   "name": "Highland Tea Row",
+   "shops": [
+    "eh_04_1",
+    "eh_04_2",
+    "eh_04_3"
+   ],
+   "rect": [
+    219,
+    163,
+    252,
+    201
+   ]
+  },
+  {
+   "id": "eh_05",
+   "estate": "05",
+   "name": "Goldhaven Workshop Row",
+   "shops": [
+    "eh_05_1",
+    "eh_05_2"
+   ],
+   "rect": [
+    208,
+    172,
+    280,
+    193
+   ]
+  }
+ ]
 }

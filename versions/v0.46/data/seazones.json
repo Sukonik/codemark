@@ -1,0 +1,353 @@
+{
+ "_note": "v0.28.4 Sea 2 UI (DRAFT names). First match wins, so the smaller deep rects come first. Rects are tiles [x0,y0,x1,y1]. Shown only while sailing.",
+ "levels": {
+  "1": "Calm",
+  "2": "Watchful",
+  "3": "Deep"
+ },
+ "zones": [
+  {
+   "id": "sz_jade_passage",
+   "name": "The Heron Passage",
+   "rect": [
+    290,
+    143,
+    316,
+    147
+   ],
+   "level": 2,
+   "blurb": "A narrow lane cut west out of the Third Sea. The Maritime Guild keeps a black iron chain across it, lifted only for charter holders.",
+   "hazards": [
+    {
+     "kind": "current",
+     "dx": 1,
+     "dy": 0,
+     "px": 12,
+     "text": "The still water of the passage pushes you back toward the Third Sea."
+    }
+   ]
+  },
+  {
+   "id": "sz_rift",
+   "name": "The Rift",
+   "rect": [
+    262,
+    552,
+    369,
+    566
+   ],
+   "level": 3,
+   "blurb": "Hammerheads and eels. Sail it in daylight, with a strong hull."
+  },
+  {
+   "id": "sz_trench",
+   "name": "The Eastern Trench",
+   "rect": [
+    355,
+    567,
+    368,
+    646
+   ],
+   "level": 3,
+   "blurb": "Dark water past Maravel's last reef. Mantas drift here and the cold slows a boat."
+  },
+  {
+   "id": "sz_lagoon",
+   "name": "Twelve Isles Lagoon",
+   "rect": [
+    388,
+    578,
+    456,
+    632
+   ],
+   "level": 1,
+   "blurb": "Calm water inside the ring. Dugongs hum here, and the lighthouse watches."
+  },
+  {
+   "id": "sz_outer_reef",
+   "name": "The Outer Reef",
+   "rect": [
+    370,
+    552,
+    478,
+    648
+   ],
+   "level": 2,
+   "blurb": "The open water around the ring. Turtles, octopus and barracuda, so keep your hull in shape."
+  },
+  {
+   "id": "sz_delta",
+   "name": "The Lotus Delta Waters",
+   "rect": [
+    484,
+    552,
+    589,
+    648
+   ],
+   "level": 2,
+   "blurb": "Warm, brown-green water full of boats and herons. Turtles, octopus and the odd jellyfish drift past the floating market."
+  },
+  {
+   "id": "sz_tidegate",
+   "name": "The Tidegate Strait",
+   "rect": [
+    596,
+    552,
+    664,
+    648
+   ],
+   "level": 3,
+   "blurb": "Deep, busy water between the delta and the sea wall. Turtles, octopus and a patient harbor watch."
+  },
+  {
+   "id": "sz_coral_approach",
+   "name": "The Thalassor Approach",
+   "rect": [
+    668,
+    552,
+    699,
+    648
+   ],
+   "level": 3,
+   "blurb": "Beyond the chain. Bright reef, strong current and the first glimpse of the sea kingdom."
+  },
+  {
+   "id": "sz_spice_coast",
+   "name": "The Spice Coast Waters",
+   "rect": [
+    696,
+    552,
+    809,
+    648
+   ],
+   "level": 3,
+   "blurb": "Warm, green-blue water along Thalassor's first coast. Turtles in the shallows, octopus in the reefs and prahus everywhere."
+  },
+  {
+   "id": "sz_shademere_gulf",
+   "name": "The Shademere Gulf",
+   "rect": [
+    700,
+    400,
+    919,
+    551
+   ],
+   "level": 3,
+   "blurb": "A warm, green gulf with mangrove shores and a long blue lane south. Turtles, dugongs and the odd octopus in the reeds."
+  },
+  {
+   "id": "sz_strait",
+   "name": "Yuhold Strait",
+   "rect": [
+    254,
+    560,
+    285,
+    640
+   ],
+   "level": 1,
+   "blurb": "The ferry lane between the harbor and the Gate Pier. Quiet most days."
+  },
+  {
+   "id": "sz_reef",
+   "name": "Maravel Reef",
+   "rect": [
+    255,
+    566,
+    369,
+    646
+   ],
+   "level": 2,
+   "blurb": "Shallow water around the town. Barracuda, octopus and the odd turtle."
+  },
+  {
+   "id": "sz_uncharted",
+   "name": "Uncharted waters",
+   "rect": [
+    600,
+    30,
+    689,
+    56
+   ],
+   "level": 1,
+   "blurb": "Calm, dark water in a hollow of rock. Nobody has charted what lies past it yet."
+  },
+  {
+   "id": "sz_jade_gate",
+   "name": "The Gate Waters",
+   "rect": [
+    600,
+    30,
+    689,
+    56
+   ],
+   "level": 1,
+   "blurb": "Still water behind the Eighth Signal Gate. Safe enough to learn the tide.",
+   "hazards": [
+    {
+     "kind": "current",
+     "dx": -1,
+     "dy": 0,
+     "px": 14,
+     "text": "The Gate Waters pull gently out toward the tunnel."
+    }
+   ]
+  },
+  {
+   "id": "sz_jade_reef",
+   "name": "The Jade Reef",
+   "rect": [
+    440,
+    80,
+    599,
+    260
+   ],
+   "level": 2,
+   "blurb": "Green shallows, coral heads and four small isles. DRAFT.",
+   "hazards": [
+    {
+     "kind": "scrape",
+     "every": [
+      45,
+      80
+     ],
+     "dmg": 2,
+     "text": "Your hull scrapes the Jade Reef."
+    }
+   ]
+  },
+  {
+   "id": "sz_jade_deep",
+   "name": "The Third Sea",
+   "rect": [
+    335,
+    14,
+    439,
+    298
+   ],
+   "level": 3,
+   "blurb": "Dark open water to the west. Nobody has charted past here. DRAFT.",
+   "hazards": [
+    {
+     "kind": "current",
+     "dx": 1,
+     "dy": 0,
+     "px": 10,
+     "text": "The Third Sea has a slow current running east."
+    },
+    {
+     "kind": "squall",
+     "every": [
+      60,
+      110
+     ],
+     "dmg": 4,
+     "slow": 0.6,
+     "slowMs": 8000,
+     "text": "A squall hits the Third Sea!"
+    }
+   ]
+  },
+  {
+   "id": "sz_jade_north",
+   "name": "The Pale Shoals",
+   "rect": [
+    440,
+    14,
+    599,
+    79
+   ],
+   "level": 2,
+   "blurb": "Shallow, pale water over white sand. Easy to run aground, easy to find a good anchorage. DRAFT.",
+   "hazards": [
+    {
+     "kind": "fog",
+     "hours": [
+      19,
+      6
+     ],
+     "slow": 0.85,
+     "text": "Pale fog lies on the shoals at night. You slow down to feel your way."
+    },
+    {
+     "kind": "scrape",
+     "every": [
+      55,
+      95
+     ],
+     "dmg": 1,
+     "text": "The keel scrapes a sandbar."
+    }
+   ]
+  },
+  {
+   "id": "sz_jade_east",
+   "name": "The Lantern Shallows",
+   "rect": [
+    600,
+    57,
+    689,
+    298
+   ],
+   "level": 2,
+   "blurb": "A warm strip of water along the eastern coast, where the lantern light carries. DRAFT.",
+   "hazards": [
+    {
+     "kind": "scrape",
+     "every": [
+      60,
+      100
+     ],
+     "dmg": 1,
+     "text": "Lantern Shallows: the keel brushes the bottom."
+    }
+   ]
+  },
+  {
+   "id": "sz_jade_south",
+   "name": "The Whisper Deeps",
+   "rect": [
+    440,
+    261,
+    599,
+    298
+   ],
+   "level": 3,
+   "blurb": "Deep and oddly quiet. Boats here speak in low voices. DRAFT.",
+   "hazards": [
+    {
+     "kind": "fog",
+     "hours": [
+      18,
+      7
+     ],
+     "slow": 0.8,
+     "text": "Cold fog drifts over the Whisper Deeps. Even the lantern looks tired."
+    },
+    {
+     "kind": "squall",
+     "every": [
+      90,
+      150
+     ],
+     "dmg": 3,
+     "slow": 0.7,
+     "slowMs": 6000,
+     "text": "A cold gust slams the boat."
+    }
+   ]
+  },
+  {
+   "id": "sz_shared_sea",
+   "name": "The Shared Sea",
+   "rect": [
+    198,
+    108,
+    289,
+    298
+   ],
+   "level": 1,
+   "blurb": "Calm, bright water between the Jade Sea and the Island of Platinum. Lanterns on buoys mark the lanes."
+  }
+ ],
+ "hazardNote": "v0.45.1 (DRAFT). Zone hazards while sailing: current (a slow push), fog (slower at the listed hours), squall and scrape (a hit now and then, softened by your boat; never below 1 health). Edit numbers here."
+}

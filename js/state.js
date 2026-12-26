@@ -77,6 +77,7 @@ function defaults() {
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     slept: {},
     springs: { found: {}, dips: {}, drank: {}, buff: null, soaks: 0, soakDay: 0, soaked: {}, inHot: false, tooWarm: false },   // v0.43.1: the Spring Log
+    pavilion: { bondDay: 0, uses: 0 },   // v0.46: pool pavilion service
     jade: { standing: 0, giftDay: 0, tiers: {} },   // v0.45.7: standing at the Jade Court
     bank: { mode: null, pending: null, branches: {}, lifetime: 0, visit: {} },   // v0.45.2: the Jade banks after the Bank Owner quest
     wildlife: { seen: {} },   // v0.45.4: the MarkBook Wildlife Collection (animals you photographed)
@@ -4589,7 +4590,29 @@ export const bathList = () => D.springs?.baths || [];
 export const bathFor = buildingId => bathList().find(b => b.building === buildingId) || null;
 export const bathAtTile = (tx, ty) => bathList().find(b => tx >= b.origin[0] && ty >= b.origin[1] && tx < b.origin[0] + b.size[0] && ty < b.origin[1] + b.size[1]) || null;
 export const poolAtTile = (tx, ty) => { const b = bathAtTile(tx, ty); return b && tx >= b.pool[0] && tx <= b.pool[2] && ty >= b.pool[1] && ty <= b.pool[3] ? b : null; };
-export const waterBodyAt = (tx, ty) => springAtTile(tx, ty) || poolAtTile(tx, ty);
+// ---------- v0.46 pool pavilions: outdoor pools and hot tubs on the Platinum estates behave like springs, and the lounge serves you and your followers ----------
+export const pavilions = () => D.platinum?.pools || [];
+export const pavilionById = id => pavilions().find(p => p.id === id) || null;
+const inR = (x, y, r) => r && x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3];
+export function pavilionBodyAt(tx, ty) {
+  for (const p of pavilions()) { if (inR(tx, ty, p.tub)) return { id: p.id + '_tub', name: p.name.replace(' Pool Pavilion', ' hot tub'), hot: true, kind: 'hot', box: p.tub, pavilion: p.id }; if (inR(tx, ty, p.pool)) return { id: p.id, name: p.name.replace(' Pavilion', ''), hot: false, kind: 'cool', box: p.pool, pavilion: p.id }; }
+  return null;
+}
+export const waterBodyAt = (tx, ty) => springAtTile(tx, ty) || poolAtTile(tx, ty) || pavilionBodyAt(tx, ty);
+export const pavilionOwner = p => (D.platinum?.sites || []).find(s => s.id === p.estate);
+export const pavilionOpen = p => { const o = pavilionOwner(p); return !D.platinum.pavilion.needMet || !!S.markbook.met[o?.member]; };
+export function pavilionService(poolId, svcId) {
+  const p = pavilionById(poolId), PV = D.platinum?.pavilion, svc = PV?.services.find(x => x.id === svcId); if (!p || !svc) return { ok: false, msg: 'No such service.' };
+  const o = pavilionOwner(p); if (!pavilionOpen(p)) return { ok: false, msg: PV.lines.closed.replace('{owner}', o.name) };
+  if (S.gold < svc.cost) return { ok: false, msg: PV.lines.poor };
+  S.gold -= svc.cost; S.hp = Math.min(S.maxHp, S.hp + Math.round(S.maxHp * svc.hp)); S.mana = Math.min(D.magic?.mana?.max ?? 100, (S.mana || 0) + (svc.mana || 0)); if (svc.cure) curePoison();
+  if (svc.buff) setSpringBuff(svc.buff.kind, svc.buff.pct, svc.buff.minutes, svc.buff.label, null);
+  const party = partyIds(), A = (S.pavilion ||= { bondDay: 0, uses: 0 }); A.uses++; let bonded = 0;
+  if (svc.bond && A.bondDay !== S.time.day) { A.bondDay = S.time.day; for (const id of party) { const m = S.markbook?.met?.[id]; if (m) { m.affection = Math.min(100, (m.affection || 0) + PV.bond); bonded++; } } }
+  const att = npcInfo(p.attendant)?.name || 'The staff', who = party.length ? `you and ${party.length === 1 ? 'your follower' : 'your ' + party.length + ' followers'}` : 'you';
+  logEvent(`Relaxed at the ${p.name}: ${svc.name}`); emit('gold'); emit('quest'); autosave();
+  return { ok: true, msg: svc.text.replace('{att}', att).replace('{who}', who) + ' ' + PV.lines.done, bonded };
+}
 export const isHotWater = body => !!body && (body.hot === true || body.kind === 'hot');
 const setSpringBuff = (kind, pct, minutes, label, spring) => { const L = S.springs, cur = L.buff; if (cur && nowMin() < cur.until && (cur.pct ?? 0) > pct && cur.until - nowMin() > minutes) return; L.buff = { kind, pct, until: nowMin() + minutes, spring, label }; };
 export function noteSoak(body) {   // thirty quiet seconds in hot water: Soaked

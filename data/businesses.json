@@ -13095,6 +13095,169 @@
      }
     }
    ]
+  },
+  "eh_03_1": {
+   "keeper": "Surf Shed keeper",
+   "greeting": "Welcome to Surf Shed. We are a short walk from the manor and the very long way from the harbor.",
+   "buys": [
+    "pearl",
+    "sea_salt",
+    "smoked_fish"
+   ],
+   "sells": [
+    {
+     "id": "buy_ham_coconut",
+     "name": "Coconut",
+     "price": 9,
+     "give": {
+      "coconut": 1
+     }
+    },
+    {
+     "id": "buy_ham_salt",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "eh_03_2": {
+   "keeper": "Bay Cafe keeper",
+   "greeting": "Welcome to Bay Cafe. We are a short walk from the manor and the very long way from the harbor.",
+   "buys": [
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_ham_tea1",
+     "name": "Green tea",
+     "price": 15,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_ham_fruit1",
+     "name": "Fruit plate",
+     "price": 28,
+     "give": {
+      "fruit_plate": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "eh_03_3": {
+   "keeper": "Net and Rope keeper",
+   "greeting": "Welcome to Net and Rope. We are a short walk from the manor and the very long way from the harbor.",
+   "buys": [
+    "smoked_fish"
+   ],
+   "sells": [
+    {
+     "id": "buy_ham_bread1",
+     "name": "Bread",
+     "price": 10,
+     "give": {
+      "bread": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "eh_04_1": {
+   "keeper": "Oolong House keeper",
+   "greeting": "Welcome to Oolong House. We are a short walk from the manor and the very long way from the harbor.",
+   "buys": [
+    "tea_leaves"
+   ],
+   "sells": [
+    {
+     "id": "buy_ham_oolong",
+     "name": "Green tea",
+     "price": 16,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "eh_04_2": {
+   "keeper": "Sound Shed keeper",
+   "greeting": "Welcome to Sound Shed. We are a short walk from the manor and the very long way from the harbor.",
+   "buys": [
+    "pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_ham_honey2",
+     "name": "Honey",
+     "price": 20,
+     "give": {
+      "honey": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "eh_04_3": {
+   "keeper": "Fern Cottage keeper",
+   "greeting": "Welcome to Fern Cottage. We are a short walk from the manor and the very long way from the harbor.",
+   "buys": [
+    "honey",
+    "cheese"
+   ],
+   "sells": [
+    {
+     "id": "buy_ham_cheese2",
+     "name": "Cheese",
+     "price": 24,
+     "give": {
+      "cheese": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "eh_05_1": {
+   "keeper": "Tinker's Bench keeper",
+   "greeting": "Welcome to Tinker's Bench. We are a short walk from the manor and the very long way from the harbor.",
+   "buys": [
+    "pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_ham_jam3",
+     "name": "Berry jam",
+     "price": 18,
+     "give": {
+      "berry_jam": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "eh_05_2": {
+   "keeper": "Lantern Maker keeper",
+   "greeting": "Welcome to Lantern Maker. We are a short walk from the manor and the very long way from the harbor.",
+   "buys": [
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_ham_tart3",
+     "name": "Apple tart",
+     "price": 30,
+     "give": {
+      "apple_tart": 1
+     }
+    }
+   ],
+   "proposed": true
   }
  },
  "investments": [

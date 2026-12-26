@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.46",
+   "name": "Pool Pavilions",
+   "date": "2026-12-26",
+   "commit": "1a80d1c",
+   "summary": "Four Platinum estates (Fishman Bay Resort, Emerald Caribbean Palace, Carnival Grand Palace and Bowman Highland Estate) now have outdoor pool pavilions: a stone deck, an in-ground pool, a hot tub, loungers and an umbrella. The water behaves like a spring, so you can swim with your followers, and the hot tub gives the Soaked buff. At the lounge, press Relax for a relaxation menu: the estate's attendant and staff serve you and your followers with tea, towels, a massage or the full pavilion service. Three estates also have a small hamlet of shops a short walk from the manor.",
+   "highlights": [
+    "Four pool pavilions with a pool and a hot tub that behave like springs (swim, soak, steam)",
+    "Relaxation menu: iced tea and fruit, cool towels, shoulder massage, full pavilion service, served by the estate staff for you and your followers",
+    "Full service gives full health and mana, a 90 minute buff, and followers warm to you once a day",
+    "Pavilions are for guests: meet the owner of the house first",
+    "Three estate hamlets (Fishman Bay Boardwalk, Highland Tea Row, Goldhaven Workshop Row) with three small shops each",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "pavilion-deck.png",
+    "relax-menu.png",
+    "service.png",
+    "hot-tub-swim.png",
+    "phone-relax-menu.png",
+    "phone-hot-tub-swim.png"
+   ]
+  },
+  {
    "version": "v0.45.9",
    "name": "Estate Staff and Shops",
    "date": "2026-12-26",

@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Pool Pavilions (v0.46)
+
+Pool Pavilions.
+
 ## Estate Staff and Shops (v0.45.9)
 
 Estate Staff and Shops.

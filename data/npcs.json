@@ -19128,8 +19128,8 @@
   {
    "id": "yara_eldridge",
    "name": "Yara Eldridge",
-   "x": 217,
-   "y": 145,
+   "x": 222,
+   "y": 160,
    "cloak": "#3a3a5a",
    "skin": "#d8a878",
    "role": "Waiter at Carnival Grand Palace",
@@ -19146,7 +19146,8 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 staff",
    "estate": "02",
-   "staffRole": "Waiter"
+   "staffRole": "Waiter",
+   "pavilion": "pool_02"
   },
   {
    "id": "pavel_pryor",
@@ -19289,8 +19290,8 @@
   {
    "id": "lena_dunmore",
    "name": "Lena Dunmore",
-   "x": 240,
-   "y": 222,
+   "x": 236,
+   "y": 243,
    "cloak": "#3a7aa0",
    "skin": "#d8a878",
    "role": "Waiter at Fishman Bay Resort",
@@ -19307,7 +19308,8 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 staff",
    "estate": "03",
-   "staffRole": "Waiter"
+   "staffRole": "Waiter",
+   "pavilion": "pool_03"
   },
   {
    "id": "orin_thornby",
@@ -19404,8 +19406,8 @@
   {
    "id": "suki_winslow",
    "name": "Suki Winslow",
-   "x": 238,
-   "y": 192,
+   "x": 229,
+   "y": 196,
    "cloak": "#4a6a7a",
    "skin": "#d8a878",
    "role": "Waiter at Bowman Highland Estate",
@@ -19422,7 +19424,8 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 staff",
    "estate": "04",
-   "staffRole": "Waiter"
+   "staffRole": "Waiter",
+   "pavilion": "pool_04"
   },
   {
    "id": "tobias_underhill",
@@ -20600,8 +20603,8 @@
   {
    "id": "wes_quillon",
    "name": "Wes Quillon",
-   "x": 249,
-   "y": 250,
+   "x": 240,
+   "y": 252,
    "cloak": "#2a8a6a",
    "skin": "#d8a878",
    "role": "Waiter at Emerald Caribbean Palace",
@@ -20618,7 +20621,8 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 staff",
    "estate": "14",
-   "staffRole": "Waiter"
+   "staffRole": "Waiter",
+   "pavilion": "pool_14"
   },
   {
    "id": "thea_stroud",

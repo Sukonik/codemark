@@ -160,7 +160,7 @@ export class WorldScene extends Phaser.Scene {
       this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
     }
     this.makeSprings();   // v0.43.1/2: after the water map exists
-    this.makeStones(); this.makeSigns();   // v0.45.4
+    this.makeStones(); this.makeSigns(); this.makePavilions();   // v0.45.4, v0.46
     this.refreshCamp(); this.time.delayedCall(2600, () => this.campGiftNote());   // v0.44
     this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
     this.deepSpots = G.deepSpots().map(sp => ({ ...sp, s: this.add.image(sp.x * T + 16, sp.y * T + 20, 'glow').setBlendMode('ADD').setScale(0.9 + 0.15 * sp.tier).setTint([0x9fe8ff, 0x9fb8ff, 0xc89fff][sp.tier] || 0x9fe8ff).setDepth(5000).setVisible(false) }));   // v0.34.2
@@ -1324,6 +1324,7 @@ export class WorldScene extends Phaser.Scene {
     if (!this.swimming) { const bt = G.bathAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (bt) consider({ kind: 'bathexit', ref: bt, label: 'Leave' }, dist(bt.exit[0] * T + 16, bt.exit[1] * T + 16), 56); }   // v0.43.2
     if (!this.swimming) for (const sp of G.springList()) if (sp.drinkTile) consider({ kind: 'spring', ref: sp, label: 'Spring' }, dist(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16), 40);   // v0.43.1
     for (const id of G.missingIds()) { const k = G.missingInfo(id); if (k.cleared || G.kidnapLeft(id) === 0) consider({ kind: 'captive', ref: id, label: 'Free' }, dist(k.x * T + 34, k.y * T + 16), 54); }   // v0.44.5
+    for (const p of G.pavilions()) consider({ kind: 'pavilion', ref: p, label: 'Relax' }, dist(p.service[0] * T + 16, p.service[1] * T + 16), 60);   // v0.46
     for (const st of this.stones || []) if (!S.flags[st.flag]) { consider({ kind: 'stone', ref: st, label: 'Push' }, dist(st.x * T + 16, st.y * T + 16), 54); if (dist(st.x * T + 16, st.y * T + 16) < 120) this.tip('k9stone', st.hint); }   // v0.45.4
     for (const sg of this.allSigns()) consider({ kind: 'psign', ref: sg, label: 'Read' }, dist(sg.x * T + 16, sg.y * T + 16), 44);
     for (const a of this.fauna) if (!a.hidden && !(a.def.kind === 'wild' && G.huntingOn())) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : a.def.kind === 'watch' ? 'Photograph' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'watch' ? (G.D.animals.photo?.range || 70) : a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
@@ -1401,6 +1402,7 @@ export class WorldScene extends Phaser.Scene {
     }
     if (t.kind === 'captive') return this.freeCaptive(t.ref);
     if (t.kind === 'stone') return this.pushStone(t.ref);
+    if (t.kind === 'pavilion') return this.pavilionMenu(t.ref);
     if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); return dialog([[sg.title, sg.lines[0]], ['', sg.lines.slice(1).join(' ')]], () => { if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; G.logEvent(`Read ${sg.title}`); G.autosave(); toast('The log is saved on your device.', 'gold'); } }); }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
@@ -3005,6 +3007,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S; if (time < (this.steamAt || 0)) return; this.steamAt = time + 320; if (S.prefs?.batterySaver || S.prefs?.reducedMotion || G.inDungeon()) return;
     const px = S.pos.x / T, py = S.pos.y / T; let best = null, bd = 14;
     for (const sp of G.springList()) if (sp.hot) { const d = Math.hypot(px - (sp.box[0] + sp.box[2] + 1) / 2, py - (sp.box[1] + sp.box[3] + 1) / 2); if (d < bd) { bd = d; best = sp.box; } }
+    for (const p of G.pavilions()) { const d = Math.hypot(px - (p.tub[0] + p.tub[2] + 1) / 2, py - (p.tub[1] + p.tub[3] + 1) / 2); if (d < bd) { bd = d; best = p.tub; } }   // v0.46: hot tubs steam too
     const bt = G.bathAtTile(Math.floor(px), Math.floor(py)); if (bt) best = bt.pool;
     if (!best) return; this.steamN = this.steamN || 0; if (this.steamN >= 12) return;
     for (let tries = 0; tries < 6; tries++) { const tx = best[0] + Math.floor(Math.random() * (best[2] - best[0] + 1)), ty = best[1] + Math.floor(Math.random() * (best[3] - best[1] + 1)); if (!this.water[(ty + this.oy) * this.cols + tx]) continue;
@@ -3039,6 +3042,17 @@ export class WorldScene extends Phaser.Scene {
     for (const d of G.D.platinum?.stones || []) { if (G.S.flags[d.flag]) continue; this.solid[(d.y + this.oy) * this.cols + d.x] = 1; this.stones.push({ ...d, s: this.add.image(d.x * T + 16, d.y * T + 30, 'k9_stone').setOrigin(0.5, 1).setDepth(d.y * T + 30) }); }
   }
   allSigns() { return [...(G.D.platinum?.signs || []), ...(G.D.jade?.signs || [])]; }
+  // v0.46 pool pavilions: loungers and an umbrella on the deck, a relaxation menu at the lounge
+  makePavilions() {
+    for (const p of G.pavilions()) { for (const [x, y] of p.loungers) this.add.image(x * T + 16, y * T + 28, 'pt_lounger').setOrigin(0.5, 1).setDepth(y * T + 28); this.add.image(p.umbrella[0] * T + 16, p.umbrella[1] * T + 30, 'pt_umbrella').setOrigin(0.5, 1).setDepth(p.umbrella[1] * T + 30); }
+  }
+  pavilionMenu(p) {
+    const PV = G.D.platinum.pavilion, att = G.npcInfo(p.attendant)?.name || 'The attendant', o = G.pavilionOwner(p);
+    if (!G.pavilionOpen(p)) return dialog([[att, PV.lines.closed.replace('{owner}', o.name)]]);
+    choose(p.name, PV.lines.menu.replace('{att}', att), [...PV.services.map(s => ({ id: s.id, label: `${s.name} · ${s.cost} gold`, sub: `${Math.round(s.hp * 100)}% health${s.mana ? ', mana' : ''}${s.cure ? ', cures poison' : ''} · ${s.buff.label}${s.bond ? ' · followers warm to you' : ''}` })), { id: 'x', label: 'Not now' }], id => {
+      if (id === 'x') return; const r = G.pavilionService(p.id, id); if (!r.ok) return toast(r.msg, ''); this.cameras.main.flash(120, 200, 235, 255); dialog([[att, r.msg]], () => { if (r.bonded) toast('Your followers warm to you.', 'good'); refreshHud(); });
+    });
+  }
   makeSigns() { for (const sg of this.allSigns()) this.add.image(sg.x * T + 16, sg.y * T + 30, 'sign_island').setOrigin(0.5, 1).setDepth(sg.y * T + 30); }
   pushStone(st) {
     const S = G.S; if (S.flags[st.flag]) return; S.flags[st.flag] = true; this.cooldown = 600;
