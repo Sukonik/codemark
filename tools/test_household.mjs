@@ -54,7 +54,7 @@ for (const o of G.BONDS().activities) for (const k of Object.values(o.say)) for 
   assert.ok(G.jobSet('klea_kingswell', null).ok && !G.jobOf('klea_kingswell')); assert.ok(!G.jobSet('gia_rosavelle', 'cook').ok, 'only residents');
   for (const j of G.OCC().jobs) assert.ok(!/—/.test(j.text)); }
 // v0.38.25 cultural activities
-{ const h = G.homeFor('gia_rosavelle'), a = G.cultureDef(h); assert.ok(a && a.keepsake); const D2 = G.D; assert.equal(Object.keys(D2.culture.activities).length, 20);
+{ const h = G.homeFor('gia_rosavelle'), a = G.cultureDef(h); assert.ok(a && a.keepsake); const D2 = G.D; assert.equal(Object.keys(D2.culture.activities).length, 36);
   for (const hm of G.interiors()) { assert.ok(G.cultureDef(hm), hm.id + ' has an activity'); assert.ok(hm.features.some(f => f.kind === 'culture'), hm.id + ' has the feature'); }
   const x0 = S.skills?.gemcutting?.xp ?? 0; const r = G.cultureDo(h); assert.ok(r.ok && r.first && S.inv[a.keepsake.id] === 1); assert.ok(!G.cultureDo(h).ok, 'once a day'); S.time.day += 1; const r2 = G.cultureDo(h); assert.ok(r2.ok && !r2.first && S.inv[a.keepsake.id] === 1, 'one keepsake only');
   assert.ok(G.memoryOptions().some(o => o.key === 'k:' + a.keepsake.id), 'keepsakes hang on the memory wall'); assert.ok(G.memorySet(h, 3, 'k:' + a.keepsake.id).ok);

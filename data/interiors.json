@@ -10657,6 +10657,8489 @@
      "lines": null
     }
    ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 19,
+     "y": 5,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s13",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s24",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_jon_timber",
+   "name": "Timberlake Grand Manor",
+   "look": "c_tw_courtyard",
+   "estate": "jon_timber",
+   "plot": null,
+   "origin": [
+    2,
+    872
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    14.5,
+    886.2
+   ],
+   "door": [
+    14.5,
+    887.6
+   ],
+   "out": [
+    251,
+    164
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Rehearsal Studio",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "stage",
+     "x": 18,
+     "y": 1,
+     "w": 6,
+     "h": 2,
+     "solid": 0
+    },
+    {
+     "t": "mic",
+     "x": 21,
+     "y": 4,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "drums",
+     "x": 18,
+     "y": 6,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 19,
+     "y": 4,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 20,
+     "y": 3,
+     "label": "Mic stand",
+     "lines": [
+      "A tally on the wall counts takes. The record is thirty-one for a single chorus."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Jon Timber's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 22,
+     "y": 6,
+     "label": "Sing a number",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 19,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s13",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s24",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_sean_carnival",
+   "name": "Carnival Grand Palace",
+   "look": "c_tw_modern",
+   "estate": "sean_carnival",
+   "plot": null,
+   "origin": [
+    30,
+    872
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    42.5,
+    886.2
+   ],
+   "door": [
+    42.5,
+    887.6
+   ],
+   "out": [
+    229,
+    152
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Boardroom",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 19,
+     "y": 3,
+     "w": 4,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 18,
+     "y": 7,
+     "w": 6,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "chest",
+     "x": 23,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "window",
+     "x": 18,
+     "y": 0,
+     "w": 6,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "rug",
+     "x": 19,
+     "y": 3,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 21,
+     "y": 5,
+     "label": "Harbor window",
+     "lines": [
+      "From here you can count the ships in port. Sean does, every morning, out of habit."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Sean Carnival's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 19,
+     "y": 6,
+     "label": "Close a deal",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s13",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_pat_fishman",
+   "name": "Fishman Bay Resort",
+   "look": "c_tw_coast",
+   "estate": "pat_fishman",
+   "plot": null,
+   "origin": [
+    58,
+    872
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    70.5,
+    886.2
+   ],
+   "door": [
+    70.5,
+    887.6
+   ],
+   "out": [
+    231,
+    230
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Boat Room",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rack",
+     "x": 18,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "tub",
+     "x": 22,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "barrel",
+     "x": 24,
+     "y": 7,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "window",
+     "x": 18,
+     "y": 0,
+     "w": 6,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "rug",
+     "x": 19,
+     "y": 3,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 20,
+     "y": 3,
+     "label": "Surf boards",
+     "lines": [
+      "Boards in every color, labeled with the names of the people who fell off them."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Pat Fishman's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 21,
+     "y": 6,
+     "label": "Swim the bay",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 19,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s13",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s24",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_gene_bowman",
+   "name": "Bowman Highland Estate",
+   "look": "c_tw_tea",
+   "estate": "gene_bowman",
+   "plot": null,
+   "origin": [
+    86,
+    872
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    98.5,
+    886.2
+   ],
+   "door": [
+    98.5,
+    887.6
+   ],
+   "out": [
+    233,
+    188
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Sound Workshop",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 19,
+     "y": 3,
+     "w": 3,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 18,
+     "y": 7,
+     "w": 6,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "anvil",
+     "x": 24,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lute",
+     "x": 21,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 19,
+     "y": 3,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 21,
+     "y": 5,
+     "label": "Wall of speakers",
+     "lines": [
+      "A wall of mismatched speakers, each one a prototype. One of them has a name."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Gene Bowman's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 19,
+     "y": 6,
+     "label": "Tinker in the workshop",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 19,
+     "y": 5,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s13",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_nako_gold",
+   "name": "Goldhaven Grand Estate",
+   "look": "c_tw_modern",
+   "estate": "nako_gold",
+   "plot": null,
+   "origin": [
+    114,
+    872
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    126.5,
+    886.2
+   ],
+   "door": [
+    126.5,
+    887.6
+   ],
+   "out": [
+    262,
+    218
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Glass Studio",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "piano",
+     "x": 19,
+     "y": 1,
+     "w": 3,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "mic",
+     "x": 22,
+     "y": 4,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 19,
+     "y": 6,
+     "w": 4,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "window",
+     "x": 18,
+     "y": 0,
+     "w": 6,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "rug",
+     "x": 19,
+     "y": 4,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 21,
+     "y": 3,
+     "label": "Half-built gadgets",
+     "lines": [
+      "Wires, a soldering iron and a robot arm that is learning to play the keys."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Nako Gold's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 23,
+     "y": 6,
+     "label": "Jam in the studio",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 22,
+     "y": 5,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s13",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_hank_bushman",
+   "name": "Bushman Wilderness Lodge",
+   "look": "c_tw_tea",
+   "estate": "hank_bushman",
+   "plot": null,
+   "origin": [
+    142,
+    872
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    154.5,
+    886.2
+   ],
+   "door": [
+    154.5,
+    887.6
+   ],
+   "out": [
+    212,
+    198
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Smokehouse Hall",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "stove",
+     "x": 18,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rack",
+     "x": 21,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 18,
+     "y": 5,
+     "w": 3,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "barrel",
+     "x": 24,
+     "y": 6,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 19,
+     "y": 4,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 20,
+     "y": 3,
+     "label": "Smoking racks",
+     "lines": [
+      "Hams and sausages hang in rows, each tied with a different knot."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Hank Bushman's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 18,
+     "y": 7,
+     "label": "Walk the lodge trail",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 19,
+     "y": 5,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s13",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s24",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_harold_scoot",
+   "name": "Thunderwave Palace",
+   "look": "c_tw_modern",
+   "estate": "harold_scoot",
+   "plot": null,
+   "origin": [
+    170,
+    872
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    182.5,
+    886.2
+   ],
+   "door": [
+    182.5,
+    887.6
+   ],
+   "out": [
+    273,
+    170
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Rooftop Stage",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "stage",
+     "x": 18,
+     "y": 1,
+     "w": 6,
+     "h": 2,
+     "solid": 0
+    },
+    {
+     "t": "drums",
+     "x": 18,
+     "y": 6,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "mic",
+     "x": 22,
+     "y": 4,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "curtain",
+     "x": 18,
+     "y": 0,
+     "w": 6,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "rug",
+     "x": 19,
+     "y": 4,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 20,
+     "y": 3,
+     "label": "Light rig",
+     "lines": [
+      "A grid of lights that can turn the room into a thunderstorm. The off switch is labelled 'maybe'."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Harold Scoot's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 22,
+     "y": 6,
+     "label": "Soundcheck the main stage",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 19,
+     "y": 5,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s13",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_benji_goldman",
+   "name": "Goldsound Villa",
+   "look": "c_tw_modern",
+   "estate": "benji_goldman",
+   "plot": null,
+   "origin": [
+    198,
+    872
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    210.5,
+    886.2
+   ],
+   "door": [
+    210.5,
+    887.6
+   ],
+   "out": [
+    256,
+    196
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Sound Lounge",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "piano",
+     "x": 19,
+     "y": 1,
+     "w": 3,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "counter",
+     "x": 18,
+     "y": 6,
+     "w": 6,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "stool",
+     "x": 19,
+     "y": 7,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "stool",
+     "x": 21,
+     "y": 7,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 19,
+     "y": 3,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 21,
+     "y": 3,
+     "label": "The long bar",
+     "lines": [
+      "A bar made of one long slab of walnut. The playlist is posted on a card above it."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Benji Goldman's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 24,
+     "y": 5,
+     "label": "Taste the hotel kitchen",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 22,
+     "y": 5,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s13",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s24",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_willow_moonvale",
+   "name": "Moonvale Sanctuary",
+   "look": "c_tw_jade",
+   "estate": "willow_moonvale",
+   "plot": null,
+   "origin": [
+    226,
+    872
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    238.5,
+    886.2
+   ],
+   "door": [
+    238.5,
+    887.6
+   ],
+   "out": [
+    215,
+    172
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Glasshouse Studio",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "tree",
+     "x": 18,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "flowers",
+     "x": 20,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "table",
+     "x": 19,
+     "y": 4,
+     "w": 3,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 18,
+     "y": 7,
+     "w": 6,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "window",
+     "x": 18,
+     "y": 0,
+     "w": 6,
+     "h": 1,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 20,
+     "y": 3,
+     "label": "Easels",
+     "lines": [
+      "Half-finished paintings of the garden, each one in a different light."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Willow Moonvale's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 20,
+     "y": 6,
+     "label": "Tend the botanical beds",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 22,
+     "y": 5,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s13",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_amy_zandy",
+   "name": "Velvet Theatre Palace",
+   "look": "c_tw_courtyard",
+   "estate": "amy_zandy",
+   "plot": null,
+   "origin": [
+    254,
+    872
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    266.5,
+    886.2
+   ],
+   "door": [
+    266.5,
+    887.6
+   ],
+   "out": [
+    259,
+    180
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Costume Loft",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rack",
+     "x": 18,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "mannequin",
+     "x": 22,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "mirror",
+     "x": 20,
+     "y": 0,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "runway",
+     "x": 19,
+     "y": 3,
+     "w": 3,
+     "h": 5,
+     "solid": 0
+    },
+    {
+     "t": "table",
+     "x": 18,
+     "y": 7,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 20,
+     "y": 3,
+     "label": "Costume racks",
+     "lines": [
+      "Racks of capes, crowns and one very serious wizard hat."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Amy Zandy's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 20,
+     "y": 6,
+     "label": "Rehearse a number",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s12",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s13",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_dia_valentine",
+   "name": "Diamond Court Estate",
+   "look": "c_tw_modern",
+   "estate": "dia_valentine",
+   "plot": null,
+   "origin": [
+    2,
+    891
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    14.5,
+    905.2
+   ],
+   "door": [
+    14.5,
+    906.6
+   ],
+   "out": [
+    259,
+    152
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Atelier",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "case",
+     "x": 18,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "case",
+     "x": 22,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "mannequin",
+     "x": 20,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "mirror",
+     "x": 20,
+     "y": 0,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "table",
+     "x": 19,
+     "y": 5,
+     "w": 4,
+     "h": 2,
+     "solid": 1
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 20,
+     "y": 3,
+     "label": "Display cases",
+     "lines": [
+      "Every piece has a tag with a story. None of them mention the price."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Dia Valentine's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 18,
+     "y": 7,
+     "label": "Design a ring",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 19,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 19,
+     "y": 5,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s13",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s24",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_alice_lucky",
+   "name": "Lucky Gold Palace",
+   "look": "c_tw_courtyard",
+   "estate": "alice_lucky",
+   "plot": null,
+   "origin": [
+    30,
+    891
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    42.5,
+    905.2
+   ],
+   "door": [
+    42.5,
+    906.6
+   ],
+   "out": [
+    263,
+    164
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Lucky Market Hall",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "counter",
+     "x": 18,
+     "y": 6,
+     "w": 6,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "stool",
+     "x": 18,
+     "y": 7,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "chest",
+     "x": 24,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bell",
+     "x": 21,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 19,
+     "y": 3,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 20,
+     "y": 8,
+     "label": "Lucky stall",
+     "lines": [
+      "A stall of charms, rabbits' feet in jars and a sign that says: ASK ABOUT THE GOOD LUCK DEAL."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Alice Lucky's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 24,
+     "y": 5,
+     "label": "Haggle in the lucky market",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 19,
+     "y": 5,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s13",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s24",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_ruby_rose",
+   "name": "Ruby Crown Villa",
+   "look": "c_tw_courtyard",
+   "estate": "ruby_rose",
+   "plot": null,
+   "origin": [
+    58,
+    891
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    70.5,
+    905.2
+   ],
+   "door": [
+    70.5,
+    906.6
+   ],
+   "out": [
+    273,
+    204
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Dressing Hall",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "mirror",
+     "x": 18,
+     "y": 0,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "mirror",
+     "x": 22,
+     "y": 0,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "rack",
+     "x": 18,
+     "y": 6,
+     "w": 4,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "mannequin",
+     "x": 24,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 19,
+     "y": 3,
+     "w": 3,
+     "h": 2,
+     "solid": 1
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 20,
+     "y": 2,
+     "label": "Mirrors",
+     "lines": [
+      "Mirrors on every wall. Ruby says the only unflattering one is the one she keeps covered."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Ruby Rose's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 23,
+     "y": 6,
+     "label": "Pick a look",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s13",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_jade_ash",
+   "name": "Emerald Caribbean Palace",
+   "look": "c_tw_coast",
+   "estate": "jade_ash",
+   "plot": null,
+   "origin": [
+    86,
+    891
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    98.5,
+    905.2
+   ],
+   "door": [
+    98.5,
+    906.6
+   ],
+   "out": [
+    251,
+    242
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Drum Room",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "drums",
+     "x": 18,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "drums",
+     "x": 22,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "stage",
+     "x": 18,
+     "y": 3,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "barrel",
+     "x": 24,
+     "y": 7,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "window",
+     "x": 18,
+     "y": 0,
+     "w": 6,
+     "h": 1,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 20,
+     "y": 3,
+     "label": "Drums",
+     "lines": [
+      "A circle of drums that never gets cold. Somebody has painted a sun on the biggest one."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Jade Ash's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 21,
+     "y": 6,
+     "label": "Cast off the Caribbean pier",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s13",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_ashley_luna",
+   "name": "Moonlight Caribbean Estate",
+   "look": "c_tw_coast",
+   "estate": "ashley_luna",
+   "plot": null,
+   "origin": [
+    114,
+    891
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    126.5,
+    905.2
+   ],
+   "door": [
+    126.5,
+    906.6
+   ],
+   "out": [
+    220,
+    250
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Night Garden Room",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "tree",
+     "x": 18,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "candles",
+     "x": 21,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 19,
+     "y": 5,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "window",
+     "x": 18,
+     "y": 0,
+     "w": 6,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "flowers",
+     "x": 22,
+     "y": 6,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 20,
+     "y": 3,
+     "label": "Night blooms",
+     "lines": [
+      "Flowers that only open after dark, in pots labelled with their favorite hour."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Ashley Luna's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 23,
+     "y": 6,
+     "label": "Mix a sunset punch",
+     "lines": null
+    }
+   ]
+  },
+  {
+   "slots": [
+    {
+     "id": "s0",
+     "x": 5,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s1",
+     "x": 8,
+     "y": 2,
+     "room": 0
+    },
+    {
+     "id": "s2",
+     "x": 5,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s3",
+     "x": 8,
+     "y": 5,
+     "room": 0
+    },
+    {
+     "id": "s4",
+     "x": 2,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s5",
+     "x": 5,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s6",
+     "x": 8,
+     "y": 8,
+     "room": 0
+    },
+    {
+     "id": "s7",
+     "x": 11,
+     "y": 5,
+     "room": 1
+    },
+    {
+     "id": "s8",
+     "x": 11,
+     "y": 8,
+     "room": 1
+    },
+    {
+     "id": "s9",
+     "x": 22,
+     "y": 2,
+     "room": 2
+    },
+    {
+     "id": "s10",
+     "x": 19,
+     "y": 5,
+     "room": 2
+    },
+    {
+     "id": "s11",
+     "x": 19,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s12",
+     "x": 22,
+     "y": 8,
+     "room": 2
+    },
+    {
+     "id": "s13",
+     "x": 2,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s14",
+     "x": 5,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s15",
+     "x": 8,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s16",
+     "x": 11,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s17",
+     "x": 14,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s18",
+     "x": 17,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s19",
+     "x": 20,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s20",
+     "x": 23,
+     "y": 11,
+     "room": 3
+    },
+    {
+     "id": "s21",
+     "x": 2,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s22",
+     "x": 8,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s23",
+     "x": 14,
+     "y": 14,
+     "room": 3
+    },
+    {
+     "id": "s24",
+     "x": 17,
+     "y": 14,
+     "room": 3
+    }
+   ],
+   "mounts": [
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "plaques": [
+    [
+     2,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     23,
+     9
+    ]
+   ],
+   "id": "est_shani_lee",
+   "name": "Golden Orchid Palace",
+   "look": "c_tw_courtyard",
+   "estate": "shani_lee",
+   "plot": null,
+   "origin": [
+    142,
+    891
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "enter": [
+    154.5,
+    905.2
+   ],
+   "door": [
+    154.5,
+    906.6
+   ],
+   "out": [
+    269,
+    250
+   ],
+   "rooms": [
+    {
+     "name": "Bedroom",
+     "rect": [
+      1,
+      1,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "Parlor",
+     "rect": [
+      10,
+      1,
+      16,
+      8
+     ]
+    },
+    {
+     "name": "The Orchid Hall",
+     "rect": [
+      18,
+      1,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Front hall",
+     "rect": [
+      1,
+      10,
+      24,
+      15
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "t": "bed",
+     "x": 2,
+     "y": 2,
+     "w": 2,
+     "h": 3,
+     "solid": 1
+    },
+    {
+     "t": "nightstand",
+     "x": 4,
+     "y": 2,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": 6,
+     "y": 1,
+     "w": 2,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 3,
+     "y": 5,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 1,
+     "y": 3,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "window",
+     "x": 7,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "hearth",
+     "x": 12,
+     "y": 1,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "sofa",
+     "x": 11,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "table",
+     "x": 12,
+     "y": 5,
+     "w": 2,
+     "h": 2,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 10,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "shelf",
+     "x": 16,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 11,
+     "y": 4,
+     "w": 5,
+     "h": 4,
+     "solid": 0
+    },
+    {
+     "t": "plant",
+     "x": 1,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "plant",
+     "x": 24,
+     "y": 10,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 3,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "bench",
+     "x": 20,
+     "y": 14,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 10,
+     "y": 11,
+     "w": 6,
+     "h": 3,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 7,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "portrait",
+     "x": 17,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "lamp",
+     "x": 9,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "lamp",
+     "x": 16,
+     "y": 14,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "stage",
+     "x": 18,
+     "y": 1,
+     "w": 6,
+     "h": 2,
+     "solid": 0
+    },
+    {
+     "t": "lute",
+     "x": 20,
+     "y": 1,
+     "w": 1,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "flowers",
+     "x": 22,
+     "y": 5,
+     "w": 2,
+     "h": 1,
+     "solid": 0
+    },
+    {
+     "t": "table",
+     "x": 19,
+     "y": 6,
+     "w": 3,
+     "h": 1,
+     "solid": 1
+    },
+    {
+     "t": "rug",
+     "x": 19,
+     "y": 4,
+     "w": 4,
+     "h": 3,
+     "solid": 0
+    }
+   ],
+   "features": [
+    {
+     "kind": "bed",
+     "x": 3,
+     "y": 5,
+     "label": "Bed",
+     "lines": null
+    },
+    {
+     "kind": "hearth",
+     "x": 13,
+     "y": 2,
+     "label": "Hearth",
+     "lines": null
+    },
+    {
+     "kind": "loot",
+     "x": 24,
+     "y": 14,
+     "label": "Drawer",
+     "lines": null
+    },
+    {
+     "kind": "note",
+     "x": 20,
+     "y": 3,
+     "label": "Orchid wall",
+     "lines": [
+      "A whole wall of orchids in pots, each with a handwritten name and a mood."
+     ]
+    },
+    {
+     "kind": "note",
+     "x": 15,
+     "y": 7,
+     "label": "Favorite chair",
+     "lines": [
+      "Shani Lee's favorite chair, with a worn cushion and a blanket nobody is allowed to wash."
+     ]
+    },
+    {
+     "kind": "door",
+     "x": 12.5,
+     "y": 15.4,
+     "label": "Leave",
+     "lines": null
+    },
+    {
+     "kind": "culture",
+     "x": 23,
+     "y": 6,
+     "label": "Play the island rhythm",
+     "lines": null
+    }
+   ]
   }
- ]
+ ],
+ "platinumBase": 870
 }

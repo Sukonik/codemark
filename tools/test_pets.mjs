@@ -77,8 +77,8 @@ G.meet('cass_tidelove');G.S.followers.party.push('cass_tidelove');assert.ok(G.gi
 
 // Companion Trails: data, availability, consent route, trust, caps and persistence.
 G.setState(G.newState('T','H',crest));G.S.gold=99999;
-const roster=G.regionalPets();assert.equal(roster.length,40);assert.equal(new Set(roster.map(c=>c.id)).size,40);assert.equal(new Set(roster.map(c=>c.x+','+c.y)).size,40);
-assert.equal(roster.filter(c=>G.petKind(c.breed)==='dog').length,19);assert.equal(roster.filter(c=>G.petKind(c.breed)==='eagle').length,17);
+const roster=G.regionalPets();assert.equal(roster.length,54);assert.equal(new Set(roster.map(c=>c.id)).size,54);assert.equal(new Set(roster.map(c=>c.x+','+c.y)).size,54);
+assert.equal(roster.filter(c=>G.petKind(c.breed)==='dog').length,27);assert.equal(roster.filter(c=>G.petKind(c.breed)==='eagle').length,17);
 assert.equal(new Set(roster.filter(c=>G.petKind(c.breed)==='eagle').map(c=>c.breed)).size,13);
 for(const c of roster){assert.ok(G.regionalPetsOf(c.owner).includes(c));assert.ok(G.D.sprites.animals[c.breed],c.breed);assert.ok(!G.D.world.buildings.some(b=>c.x>=b.x&&c.x<b.x+b.w&&c.y>=b.y&&c.y<b.y+b.h),c.id+' inside building');}
 const trail=roster.find(c=>c.owner==='mara'),owner=G.npcInfo(trail.owner);G.S.pos={x:owner.x*32+16,y:owner.y*32+24};assert.deepEqual(G.regionalPetTrust(trail),{count:0,need:3});assert.match(G.regionalAdoptionWhy(trail.id,owner.id),/0\/3/);

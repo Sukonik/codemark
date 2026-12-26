@@ -14537,6 +14537,294 @@
     "Look for the coins at dawn. If they are late, the glass is still cooling."
    ],
    "later": "The second furnace never goes cold. Twenty-two gold a day, as promised."
+  },
+  {
+   "id": "pt_jon_timber",
+   "npc": "jon_timber",
+   "name": "Timberlake Sound Partners",
+   "cost": 1500,
+   "daily": 50,
+   "blurb": "Back Jon's studio and a slice of every record that leaves it. Back it with 1500 gold and Jon Timber sends you 50 gold every morning.",
+   "pitch": [
+    "I make records and I make rooms that make records. The room needs a better door.",
+    "Back the studio with 1,500 gold and you get fifty a day, plus first pick of the good tapes."
+   ],
+   "thanks": [
+    "Smooth. Thanks. The studio gets a new door tomorrow, I swear.",
+    "Look for the coins at dawn. If a coin is ever late, it is because I am still singing."
+   ],
+   "later": "The studio is booming. Fifty a day, right on time.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_sean_carnival",
+   "npc": "sean_carnival",
+   "name": "Carnival Harbor Partners",
+   "cost": 4000,
+   "daily": 135,
+   "blurb": "A seat at the table in Sean's harbor trade. Back it with 4000 gold and Sean Carnival sends you 135 gold every morning.",
+   "pitch": [
+    "Partnerships are the only honest form of friendship. Both sides want the same thing.",
+    "Four thousand gold and you share in the harbor. One hundred thirty-five a day, paid at dawn."
+   ],
+   "thanks": [
+    "Good. This is how it starts. Do not be late to the next meeting.",
+    "The first payment lands tomorrow. I am rarely wrong about harbors."
+   ],
+   "later": "The harbor is busy. A hundred thirty-five a day, as agreed.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_pat_fishman",
+   "npc": "pat_fishman",
+   "name": "Fishman Bay Resort Share",
+   "cost": 1800,
+   "daily": 60,
+   "blurb": "A share in the resort's rooms and rentals. Back it with 1800 gold and Pat Fishman sends you 60 gold every morning.",
+   "pitch": [
+    "Guests come for the beach and stay for the people. Help me add six more rooms.",
+    "Eighteen hundred gold and you get sixty a day. Plus a standing invitation to every party."
+   ],
+   "thanks": [
+    "Beauty! The cranes arrive Monday. Bring a hat.",
+    "Coins every dawn, mate. I will not be late. I am always at the beach, but I am not late."
+   ],
+   "later": "Booked solid, and sixty a day for you.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_gene_bowman",
+   "npc": "gene_bowman",
+   "name": "Bowman Sound Works",
+   "cost": 1200,
+   "daily": 40,
+   "blurb": "A bench and a share of Gene's sound machines. Back it with 1200 gold and Gene Bowman sends you 40 gold every morning.",
+   "pitch": [
+    "I build instruments that answer back. They cost, though.",
+    "Twelve hundred gold buys you a bench and forty a day. The machines pay in royalties."
+   ],
+   "thanks": [
+    "Excellent. I will put your name on the next speaker.",
+    "Dawn coins, steady as a metronome."
+   ],
+   "later": "The workshop hums. Forty a day, regular as rain.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_nako_gold",
+   "npc": "nako_gold",
+   "name": "Goldhaven Labs Partners",
+   "cost": 3000,
+   "daily": 100,
+   "blurb": "Back Nako's gadgets and the music that comes out of them. Back it with 3000 gold and Nako Gold sends you 100 gold every morning.",
+   "pitch": [
+    "I build things and then I write songs about them. The songs pay the bills.",
+    "Three thousand gold and you share in the Labs. A hundred a day, and a prototype if I like you."
+   ],
+   "thanks": [
+    "Yes! The new synth gets your name on the back.",
+    "A hundred a day. If it ever bleeps wrong, that is on me."
+   ],
+   "later": "The Labs are humming. A hundred a day.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_hank_bushman",
+   "npc": "hank_bushman",
+   "name": "Bushman Wilderness Share",
+   "cost": 1400,
+   "daily": 45,
+   "blurb": "A share in the lodge's cabins and trail guides. Back it with 1400 gold and Hank Bushman sends you 45 gold every morning.",
+   "pitch": [
+    "The lodge fills in autumn. I could use another two cabins.",
+    "Fourteen hundred and you get forty-five a day. Come in the fall for the free sausage."
+   ],
+   "thanks": [
+    "Fair deal. Cabins by September.",
+    "Coins at dawn. Smoke on the wind."
+   ],
+   "later": "The cabins are full. Forty-five a day to you.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_harold_scoot",
+   "npc": "harold_scoot",
+   "name": "Thunderwave Productions",
+   "cost": 3500,
+   "daily": 115,
+   "blurb": "A share of Harold's festivals and tours. Back it with 3500 gold and Harold Scoot sends you 115 gold every morning.",
+   "pitch": [
+    "Festivals are the only honest business. Everyone shows up and nobody leaves early.",
+    "Thirty-five hundred and you get a hundred fifteen a day. Plus a wristband."
+   ],
+   "thanks": [
+    "Yes. Mark the date. You are on the guest list for life.",
+    "Dawn coins, on beat."
+   ],
+   "later": "The tour is sold out. A hundred fifteen a day for you.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_benji_goldman",
+   "npc": "benji_goldman",
+   "name": "Goldsound Hospitality Share",
+   "cost": 2400,
+   "daily": 80,
+   "blurb": "A slice of the villa's rooms, bar and kitchen. Back it with 2400 gold and Benji Goldman sends you 80 gold every morning.",
+   "pitch": [
+    "Luxury is the feeling that nothing is hurried. I would like to build more of that.",
+    "Twenty-four hundred and you get eighty a day. Free dinner on Fridays."
+   ],
+   "thanks": [
+    "Wonderful. The chef will be thrilled.",
+    "Eighty a day, at dawn, on the dot."
+   ],
+   "later": "The villa is full. Eighty a day, as promised.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_willow_moonvale",
+   "npc": "willow_moonvale",
+   "name": "Moonvale Botanical Share",
+   "cost": 1100,
+   "daily": 36,
+   "blurb": "A share of the sanctuary's seeds, prints and tea. Back it with 1100 gold and Willow Moonvale sends you 36 gold every morning.",
+   "pitch": [
+    "The garden pays for itself, a little. I would like it to pay for another glasshouse.",
+    "Eleven hundred and you get thirty-six a day. And a seed packet at every season."
+   ],
+   "thanks": [
+    "Thank you. The glasshouse gets its first pane tomorrow.",
+    "Coins at dawn, with a flower if I remember."
+   ],
+   "later": "The new glasshouse is lovely. Thirty-six a day to you.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_amy_zandy",
+   "npc": "amy_zandy",
+   "name": "Velvet Stage Partners",
+   "cost": 2200,
+   "daily": 75,
+   "blurb": "A share of the theatre's seasons and tours. Back it with 2200 gold and Amy Zandy sends you 75 gold every morning.",
+   "pitch": [
+    "A theatre eats gold and gives back wonder. I would like to keep feeding it.",
+    "Twenty-two hundred and you get seventy-five a day. A front-row seat, always."
+   ],
+   "thanks": [
+    "Darling, yes. Curtain up in a week.",
+    "Dawn coins, delivered with a flourish."
+   ],
+   "later": "A sold-out season! Seventy-five a day to you.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_dia_valentine",
+   "npc": "dia_valentine",
+   "name": "Diamond Court Partners",
+   "cost": 3200,
+   "daily": 105,
+   "blurb": "A share of the atelier's pieces and the runway shows. Back it with 3200 gold and Dia Valentine sends you 105 gold every morning.",
+   "pitch": [
+    "Jewelry is a story you can wear. I would like to tell more of them.",
+    "Thirty-two hundred and you get a hundred five a day. A pendant of your choice."
+   ],
+   "thanks": [
+    "Divine. The next collection carries your name on the tag.",
+    "Sparkling coins at dawn."
+   ],
+   "later": "The collection sold out. A hundred five a day for you.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_alice_lucky",
+   "npc": "alice_lucky",
+   "name": "Lucky Gold Merchants",
+   "cost": 3600,
+   "daily": 120,
+   "blurb": "A share of Alice's market stalls and her lucky investments. Back it with 3600 gold and Alice Lucky sends you 120 gold every morning.",
+   "pitch": [
+    "Luck is just preparation with better lighting. Let me light it up for you.",
+    "Thirty-six hundred and you get a hundred twenty a day. I have a good feeling."
+   ],
+   "thanks": [
+    "Lucky me! Lucky you! The first payment is a gift from the universe.",
+    "Dawn coins. Do not ask how."
+   ],
+   "later": "Lucky streak holds. A hundred twenty a day for you.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_ruby_rose",
+   "npc": "ruby_rose",
+   "name": "Ruby Crown Collective",
+   "cost": 2000,
+   "daily": 68,
+   "blurb": "A share of the fashion line and the private club. Back it with 2000 gold and Ruby Rose sends you 68 gold every morning.",
+   "pitch": [
+    "Fashion is a conversation. I need more voices.",
+    "Two thousand and you get sixty-eight a day. First pick of every drop."
+   ],
+   "thanks": [
+    "Darling, perfect. The first drop is in your color.",
+    "Dawn coins, tailored."
+   ],
+   "later": "The drop sold out. Sixty-eight a day to you.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_jade_ash",
+   "npc": "jade_ash",
+   "name": "Emerald Coast Beach Club",
+   "cost": 1900,
+   "daily": 62,
+   "blurb": "A share of the beach club and the pier parties. Back it with 1900 gold and Jade Ash sends you 62 gold every morning.",
+   "pitch": [
+    "The club does best when the sun goes down. I want to stay open later.",
+    "Nineteen hundred and you get sixty-two a day. Free entry for life, obviously."
+   ],
+   "thanks": [
+    "Irie. The new lights go in next week.",
+    "Dawn coins, island time. Which is always on time."
+   ],
+   "later": "The club is full. Sixty-two a day for you.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_ashley_luna",
+   "npc": "ashley_luna",
+   "name": "Moonlight Hospitality Share",
+   "cost": 1500,
+   "daily": 50,
+   "blurb": "A share of the estate's rooms and the night garden. Back it with 1500 gold and Ashley Luna sends you 50 gold every morning.",
+   "pitch": [
+    "Quiet places are rare. I want to build another.",
+    "Fifteen hundred and you get fifty a day. Plus a seat for every full moon."
+   ],
+   "thanks": [
+    "Lovely. The new garden opens at midnight.",
+    "Dawn coins, soft as moonlight."
+   ],
+   "later": "The garden is open. Fifty a day to you.",
+   "society": "platinum"
+  },
+  {
+   "id": "pt_shani_lee",
+   "npc": "shani_lee",
+   "name": "Golden Orchid Entertainment",
+   "cost": 2600,
+   "daily": 88,
+   "blurb": "A share of the night market and the stage. Back it with 2600 gold and Shani Lee sends you 88 gold every morning.",
+   "pitch": [
+    "Music and food make the same promise: stay a little longer.",
+    "Twenty-six hundred and you get eighty-eight a day. A table at the night market, any night."
+   ],
+   "thanks": [
+    "Beautiful. The market opens another stall.",
+    "Dawn coins, with a song."
+   ],
+   "later": "The market is packed. Eighty-eight a day for you.",
+   "society": "platinum"
   }
  ],
  "caravan": {

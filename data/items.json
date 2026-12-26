@@ -4813,6 +4813,310 @@
     }
    },
    "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "pt_ware_jon_timber",
+   "name": "Cherry Blossom Songbook",
+   "value": 80,
+   "color": "#e8a0b8",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Timberlake Grand Manor. DRAFT."
+  },
+  {
+   "id": "ks_pt_jon_timber",
+   "name": "Studio tape",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A tape labelled 'take 14, the good one'. DRAFT."
+  },
+  {
+   "id": "pt_ware_sean_carnival",
+   "name": "Carnival Gold Cufflinks",
+   "value": 110,
+   "color": "#d8b04a",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Carnival Grand Palace. DRAFT."
+  },
+  {
+   "id": "ks_pt_sean_carnival",
+   "name": "Signed term sheet",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A term sheet with a very small signature at the bottom. DRAFT."
+  },
+  {
+   "id": "pt_ware_pat_fishman",
+   "name": "Bay Shell Necklace",
+   "value": 70,
+   "color": "#f0d8c0",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Fishman Bay Resort. DRAFT."
+  },
+  {
+   "id": "ks_pt_pat_fishman",
+   "name": "Bay buoy flag",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A little flag from the far buoy. DRAFT."
+  },
+  {
+   "id": "pt_ware_gene_bowman",
+   "name": "Highland Oolong Tin",
+   "value": 60,
+   "color": "#6a8a4a",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Bowman Highland Estate. DRAFT."
+  },
+  {
+   "id": "ks_pt_gene_bowman",
+   "name": "Tuning fork",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A small steel fork that hums a note nobody can name. DRAFT."
+  },
+  {
+   "id": "pt_ware_nako_gold",
+   "name": "Goldhaven Music Box",
+   "value": 120,
+   "color": "#e8c870",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Goldhaven Grand Estate. DRAFT."
+  },
+  {
+   "id": "ks_pt_nako_gold",
+   "name": "Patch cable",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A patch cable labelled 'do not unplug, ever'. DRAFT."
+  },
+  {
+   "id": "pt_ware_hank_bushman",
+   "name": "Lodge Lantern",
+   "value": 65,
+   "color": "#d8883a",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Bushman Wilderness Lodge. DRAFT."
+  },
+  {
+   "id": "ks_pt_hank_bushman",
+   "name": "Antler button",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A carved button from a shed antler. DRAFT."
+  },
+  {
+   "id": "pt_ware_harold_scoot",
+   "name": "Thunderwave Glow Bracelet",
+   "value": 90,
+   "color": "#4af0c8",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Thunderwave Palace. DRAFT."
+  },
+  {
+   "id": "ks_pt_harold_scoot",
+   "name": "Laser pointer",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A red pointer that makes the cat very excited. DRAFT."
+  },
+  {
+   "id": "pt_ware_benji_goldman",
+   "name": "Goldsound Vinyl",
+   "value": 85,
+   "color": "#d8b04a",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Goldsound Villa. DRAFT."
+  },
+  {
+   "id": "ks_pt_benji_goldman",
+   "name": "Chef's spoon",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A wooden spoon signed in pen. DRAFT."
+  },
+  {
+   "id": "pt_ware_willow_moonvale",
+   "name": "Pressed-Flower Album",
+   "value": 62,
+   "color": "#c8a0d8",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Moonvale Sanctuary. DRAFT."
+  },
+  {
+   "id": "ks_pt_willow_moonvale",
+   "name": "Seed packet",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A packet of seeds with a hand-drawn label. DRAFT."
+  },
+  {
+   "id": "pt_ware_amy_zandy",
+   "name": "Velvet Theatre Mask",
+   "value": 95,
+   "color": "#8a3a6a",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Velvet Theatre Palace. DRAFT."
+  },
+  {
+   "id": "ks_pt_amy_zandy",
+   "name": "Playbill",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A playbill signed by the whole cast, mostly in glitter. DRAFT."
+  },
+  {
+   "id": "pt_ware_dia_valentine",
+   "name": "Diamond Court Pendant",
+   "value": 130,
+   "color": "#e8e8f0",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Diamond Court Estate. DRAFT."
+  },
+  {
+   "id": "ks_pt_dia_valentine",
+   "name": "Loupe",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A jeweler's loupe on a silk cord. DRAFT."
+  },
+  {
+   "id": "pt_ware_alice_lucky",
+   "name": "Lucky Gold Coin Charm",
+   "value": 100,
+   "color": "#e8c040",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Lucky Gold Palace. DRAFT."
+  },
+  {
+   "id": "ks_pt_alice_lucky",
+   "name": "Lucky penny",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A bright penny, perfectly ordinary and impossible to lose. DRAFT."
+  },
+  {
+   "id": "pt_ware_ruby_rose",
+   "name": "Ruby Crown Hair Comb",
+   "value": 87,
+   "color": "#c83a4a",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Ruby Crown Villa. DRAFT."
+  },
+  {
+   "id": "ks_pt_ruby_rose",
+   "name": "Swatch ribbon",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A ribbon of color swatches. DRAFT."
+  },
+  {
+   "id": "pt_ware_jade_ash",
+   "name": "Emerald Coast Conch Horn",
+   "value": 75,
+   "color": "#2fb890",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Emerald Caribbean Palace. DRAFT."
+  },
+  {
+   "id": "ks_pt_jade_ash",
+   "name": "Pier tag",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A numbered tag from the pier. DRAFT."
+  },
+  {
+   "id": "pt_ware_ashley_luna",
+   "name": "Moonlight Pearl Anklet",
+   "value": 82,
+   "color": "#e8e8f4",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Moonlight Caribbean Estate. DRAFT."
+  },
+  {
+   "id": "ks_pt_ashley_luna",
+   "name": "Punch ladle",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A copper ladle with a tiny moon cut into the handle. DRAFT."
+  },
+  {
+   "id": "pt_ware_shani_lee",
+   "name": "Golden Orchid Brooch",
+   "value": 92,
+   "color": "#e8c040",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Golden Orchid Palace. DRAFT."
+  },
+  {
+   "id": "ks_pt_shani_lee",
+   "name": "Rhythm shaker",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A hand shaker filled with rice and good intentions. DRAFT."
   }
  ],
  "fishing": {

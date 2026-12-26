@@ -862,6 +862,160 @@
    "regional": true,
    "line": "Rowan lifts his shaggy head above the roadside grasses.",
    "petNeed": 3
+  },
+  {
+   "id": "pt_pet_jon_timber",
+   "owner": "jon_timber",
+   "breed": "pt_golden_retriever",
+   "name": "Rhythm",
+   "x": 256,
+   "y": 162,
+   "regional": true,
+   "line": "Rhythm waits near Jon Timber.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_pat_fishman",
+   "owner": "pat_fishman",
+   "breed": "pt_black_labrador",
+   "name": "Splash",
+   "x": 235,
+   "y": 231,
+   "regional": true,
+   "line": "Splash waits near Pat Fishman.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_nako_gold",
+   "owner": "nako_gold",
+   "breed": "pt_border_collie",
+   "name": "Pixel",
+   "x": 266,
+   "y": 219,
+   "regional": true,
+   "line": "Pixel waits near Nako Gold.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_hank_bushman",
+   "owner": "hank_bushman",
+   "breed": "pt_springer_spaniel",
+   "name": "Bass",
+   "x": 216,
+   "y": 199,
+   "regional": true,
+   "line": "Bass waits near Hank Bushman.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_alice_lucky",
+   "owner": "alice_lucky",
+   "breed": "pt_pomeranian",
+   "name": "Lucky",
+   "x": 267,
+   "y": 165,
+   "regional": true,
+   "line": "Lucky waits near Alice Lucky.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_ruby_rose",
+   "owner": "ruby_rose",
+   "breed": "pt_doberman",
+   "name": "Ruby",
+   "x": 277,
+   "y": 205,
+   "regional": true,
+   "line": "Ruby waits near Ruby Rose.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_jade_ash",
+   "owner": "jade_ash",
+   "breed": "pt_rottweiler",
+   "name": "Emerald",
+   "x": 255,
+   "y": 243,
+   "regional": true,
+   "line": "Emerald waits near Jade Ash.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_shani_lee",
+   "owner": "shani_lee",
+   "breed": "pt_shiba_inu",
+   "name": "Orchid",
+   "x": 273,
+   "y": 251,
+   "regional": true,
+   "line": "Orchid waits near Shani Lee.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_gene_bowman",
+   "owner": "gene_bowman",
+   "breed": "cat_pt_silver_longhair",
+   "name": "Echo",
+   "x": 237,
+   "y": 189,
+   "regional": true,
+   "line": "Echo waits near Gene Bowman.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_benji_goldman",
+   "owner": "benji_goldman",
+   "breed": "cat_pt_ragdoll_cream",
+   "name": "Melody",
+   "x": 257,
+   "y": 198,
+   "regional": true,
+   "line": "Melody waits near Benji Goldman.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_willow_moonvale",
+   "owner": "willow_moonvale",
+   "breed": "cat_pt_black",
+   "name": "Sage",
+   "x": 220,
+   "y": 171,
+   "regional": true,
+   "line": "Sage waits near Willow Moonvale.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_amy_zandy",
+   "owner": "amy_zandy",
+   "breed": "cat_pt_sphynx",
+   "name": "Velvet",
+   "x": 263,
+   "y": 181,
+   "regional": true,
+   "line": "Velvet waits near Amy Zandy.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_dia_valentine",
+   "owner": "dia_valentine",
+   "breed": "cat_pt_persian_white",
+   "name": "Diamond",
+   "x": 259,
+   "y": 154,
+   "regional": true,
+   "line": "Diamond waits near Dia Valentine.",
+   "petNeed": 3
+  },
+  {
+   "id": "pt_pet_ashley_luna",
+   "owner": "ashley_luna",
+   "breed": "cat_pt_british_blue",
+   "name": "Luna",
+   "x": 225,
+   "y": 247,
+   "regional": true,
+   "line": "Luna waits near Ashley Luna.",
+   "petNeed": 3
   }
  ],
  "petNeed": 3,
@@ -1543,6 +1697,120 @@
    "name": "The Whisper Deeps",
    "x": 519,
    "y": 279
+  }
+ ],
+ "adoptOnly": [
+  {
+   "id": "pt_golden_retriever",
+   "name": "Golden Retriever",
+   "blurb": "Rhythm, the golden retriever of Jon Timber. Given, never sold. DRAFT.",
+   "color": "#d8a850",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "pt_black_labrador",
+   "name": "Black Labrador",
+   "blurb": "Splash, the black labrador of Pat Fishman. Given, never sold. DRAFT.",
+   "color": "#2a2a2e",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "pt_border_collie",
+   "name": "Border Collie",
+   "blurb": "Pixel, the border collie of Nako Gold. Given, never sold. DRAFT.",
+   "color": "#2a2a30",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "pt_springer_spaniel",
+   "name": "Springer Spaniel",
+   "blurb": "Bass, the springer spaniel of Hank Bushman. Given, never sold. DRAFT.",
+   "color": "#6a3a28",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "pt_pomeranian",
+   "name": "Pomeranian",
+   "blurb": "Lucky, the pomeranian of Alice Lucky. Given, never sold. DRAFT.",
+   "color": "#e08a3a",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "pt_doberman",
+   "name": "Doberman",
+   "blurb": "Ruby, the doberman of Ruby Rose. Given, never sold. DRAFT.",
+   "color": "#25252c",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "pt_rottweiler",
+   "name": "Rottweiler",
+   "blurb": "Emerald, the rottweiler of Jade Ash. Given, never sold. DRAFT.",
+   "color": "#222226",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "pt_shiba_inu",
+   "name": "Shiba Inu",
+   "blurb": "Orchid, the shiba inu of Shani Lee. Given, never sold. DRAFT.",
+   "color": "#d8803a",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "cat_pt_silver_longhair",
+   "name": "Silver Longhair",
+   "blurb": "Echo, the silver longhair of Gene Bowman. Given, never sold. DRAFT.",
+   "color": "#b8bcc8",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "cat_pt_ragdoll_cream",
+   "name": "Cream Ragdoll",
+   "blurb": "Melody, the cream ragdoll of Benji Goldman. Given, never sold. DRAFT.",
+   "color": "#f0e4c8",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "cat_pt_black",
+   "name": "Black Shorthair",
+   "blurb": "Sage, the black shorthair of Willow Moonvale. Given, never sold. DRAFT.",
+   "color": "#2a2a30",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "cat_pt_sphynx",
+   "name": "Sphynx",
+   "blurb": "Velvet, the sphynx of Amy Zandy. Given, never sold. DRAFT.",
+   "color": "#e8c8b8",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "cat_pt_persian_white",
+   "name": "White Persian",
+   "blurb": "Diamond, the white persian of Dia Valentine. Given, never sold. DRAFT.",
+   "color": "#f6f4f0",
+   "price": 0,
+   "adoptOnly": true
+  },
+  {
+   "id": "cat_pt_british_blue",
+   "name": "British Blue",
+   "blurb": "Luna, the british blue of Ashley Luna. Given, never sold. DRAFT.",
+   "color": "#8a9ab0",
+   "price": 0,
+   "adoptOnly": true
   }
  ]
 }

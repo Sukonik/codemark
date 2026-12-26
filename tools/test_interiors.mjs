@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
 const W = rd('world'), I = rd('interiors'), E = rd('estates'), N0 = W.north.rows.length;
 const src = fs.readFileSync(new URL('../js/estates.js', import.meta.url), 'utf8');
-assert.equal(I.homes.length, 20); assert.equal(W.height, W.rows.length);
+assert.equal(I.homes.length, 36); assert.equal(W.height, W.rows.length);
 for (const h of I.homes) {
   const [ox, oy] = h.origin; assert.ok(oy + 17 <= W.rows.length && ox + 26 <= W.width, h.id);
   assert.ok(src.includes('  ' + h.look + ':'), h.id + ' look ' + h.look);

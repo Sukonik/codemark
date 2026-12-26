@@ -70,10 +70,10 @@ const old = JSON.parse(JSON.stringify(S)); delete old.estates;
 const loaded = G.migrate ? G.migrate(old) : old; assert.ok(loaded.estates && loaded.estates.owned);
 // v0.38.14: estates on the street and the four family homes
 {
-  const Dd = G.D, st = [...new Set(Object.values(Dd.estates.members).map(m => m.look))]; assert.equal(st.length, 16, 'sixteen different country looks');
-  for (const id of Object.keys(Dd.estates.members)) { const b = rd('world').buildings.find(x => x.estate === id); assert.ok(b && b.look.startsWith('c_') && b.name === Dd.estates.members[id].estate, id); }
+  const Dd = G.D, st = [...new Set(Object.values(Dd.estates.members).filter(m => !m.society).map(m => m.look))]; assert.equal(st.length, 16, 'sixteen different country looks');
+  for (const id of Object.keys(Dd.estates.members).filter(i => !Dd.estates.members[i].society)) { const b = rd('world').buildings.find(x => x.estate === id); assert.ok(b && b.look.startsWith('c_') && b.name === Dd.estates.members[id].estate, id); }
   assert.equal(Dd.estates.inherit.length, 4);
   for (const h of Dd.estates.inherit) { const p = rd('land').plots.find(x => x.id === h.plot); assert.ok(p && p.showBuilt && p.prebuilt === h.plot && rd('land').blueprints.find(x => x.id === h.plot).look.startsWith('c_')); assert.ok(rd('properties').houses.some(x => x.plot === h.plot && x.deed === h.deed)); }
 }
-{ const all = G.estateList(); assert.equal(all.length, 16); assert.ok(all.every(e => e.estate && e.kingdom && e.owner), 'every estate can be listed in the dropdown'); }
+{ const all = G.estateList(); assert.equal(all.length, 32, '16 Golden Society and 16 Platinum Society estates'); assert.ok(all.every(e => e.estate && e.kingdom && e.owner), 'every estate can be listed in the dropdown'); }
 console.log('Estate tests passed.');

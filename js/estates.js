@@ -40,6 +40,11 @@ export const ESTATE_STYLE = {
   c_malta:      { wall: '#e6c888', trim: '#d8b070', acc: '#2a8ab8', k: 'maltese', name: 'Malta: limestone balconies' },
   c_belgium:    { wall: '#b8603a', trim: '#e8c860', acc: '#4a4a5a', k: 'flemish', name: 'Belgium: guild gables' },
   c_cyprus:     { wall: '#e8d4a0', trim: '#a8703a', acc: '#3a7a8a', k: 'cypriot', name: 'Cyprus: stone courtyard house' },
+  c_tw_courtyard:{ wall: '#c0553a', trim: '#f4e6c2', acc: '#2f6a5a', k: 'villa', name: 'Platinum: red brick courtyard' },        // v0.46.7 Kingdom 9
+  c_tw_jade:    { wall: '#e8e4d0', trim: '#2f8a6a', acc: '#2f8a6a', k: 'chateau', name: 'Platinum: jade garden house' },
+  c_tw_tea:     { wall: '#d8c8a0', trim: '#4a3220', acc: '#6a8a4a', k: 'tyrol', name: 'Platinum: highland tea house' },
+  c_tw_coast:   { wall: '#f4f0e0', trim: '#3a8ab8', acc: '#e0a040', k: 'villa', name: 'Platinum: coastal resort' },
+  c_tw_modern:  { wall: '#e8e8ee', trim: '#2a2a34', acc: '#c8a040', k: 'chateau', name: 'Platinum: glass and marble' },
   c_albania:    { wall: '#f2eee2', trim: '#8a8478', acc: '#5a5a62', k: 'kulla', name: 'Albania: stone tower house' },
   c_montenegro: { wall: '#e0d2b2', trim: '#8a7a5a', acc: '#a8503a', k: 'kotor', name: 'Montenegro: Kotor townhouse' },
 };

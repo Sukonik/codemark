@@ -2282,5 +2282,26 @@
    "resort_pier",
    "orchid_pier"
   ]
+ },
+ "partnerships": {
+  "_note": "v0.46.7 (DRAFT). Each Society member offers a partnership when you talk to them (at home, on the beach, anywhere you meet them while they are not in your party). It pays every dawn.",
+  "ids": [
+   "pt_jon_timber",
+   "pt_sean_carnival",
+   "pt_pat_fishman",
+   "pt_gene_bowman",
+   "pt_nako_gold",
+   "pt_hank_bushman",
+   "pt_harold_scoot",
+   "pt_benji_goldman",
+   "pt_willow_moonvale",
+   "pt_amy_zandy",
+   "pt_dia_valentine",
+   "pt_alice_lucky",
+   "pt_ruby_rose",
+   "pt_jade_ash",
+   "pt_ashley_luna",
+   "pt_shani_lee"
+  ]
  }
 }
