@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.45.5 Outfit Presets** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.45.5/) · [guide](release-guides.md#outfit-presets-v0455)) 2026-12-26. v0.45.5: Outfit Presets.
+
 **v0.45.4 Highlands and Jungle** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.45.4/) · [guide](release-guides.md#highlands-and-jungle-v0454)) 2026-12-25. v0.45.4: Highlands and Jungle.
 
 **v0.45.3 Island of Platinum** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.45.3/) · [guide](release-guides.md#island-of-platinum-v0453)) 2026-12-25. v0.45.3: Island of Platinum.
@@ -864,7 +866,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.45.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.45.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.45.5** Outfit Presets | 2026-12-26 | Outfit Presets: six Wardrobe presets for you and your party, default outfits button | [Play](https://sukonik.github.io/codemark/versions/v0.45.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.5/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.45.4** Highlands and Jungle | 2026-12-25 | Highlands and Jungle: sixteen estate sites, the Southern Jungle and Hidden Stone, Kagemori Village, island wildlife | [Play](https://sukonik.github.io/codemark/versions/v0.45.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.4/m/) | [source](https://github.com/Sukonik/codemark/commit/b05116a) |
 | **v0.45.3** Island of Platinum | 2026-12-25 | Island of Platinum: Kingdom 9 access quest, the Shared Sea, the island and its harbor | [Play](https://sukonik.github.io/codemark/versions/v0.45.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.3/m/) | [source](https://github.com/Sukonik/codemark/commit/f10f989) |
 | **v0.45.2** The Old Paper | 2026-12-25 | The Old Paper: Bank Owner quest line, Jade Landing Counting House, simulated Jade banks | [Play](https://sukonik.github.io/codemark/versions/v0.45.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.2/m/) | [source](https://github.com/Sukonik/codemark/commit/d9551e2) |
