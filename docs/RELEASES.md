@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.11 Guild Looks** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.11/) · [guide](release-guides.md#guild-looks-v04611)) 2026-12-26. v0.46.11: Guild Looks.
+
 **v0.46.10 Guild Names** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.10/) · [guide](release-guides.md#guild-names-v04610)) 2026-12-26. v0.46.10: Guild Names.
 
 **v0.46.9 Full Guild** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.9/) · [guide](release-guides.md#full-guild-v0469)) 2026-12-26. v0.46.9: Full Guild.
@@ -896,7 +898,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.10) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.11) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.11** Guild Looks | 2026-12-26 | Guild Looks: each Kunai Guild member drawn to the brief, with new V9 hairstyles and headwear | [Play](https://sukonik.github.io/codemark/versions/v0.46.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.11/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.10** Guild Names | 2026-12-26 | Guild Names: the Kunai Guild with the names from the list, Sake as the Grand Flame, and Ren as a man | [Play](https://sukonik.github.io/codemark/versions/v0.46.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.10/m/) | [source](https://github.com/Sukonik/codemark/commit/f96033d) |
 | **v0.46.9** Full Guild | 2026-12-26 | Full Guild: fourteen recruitable Kunai Guild members, each with fully unique dialogue | [Play](https://sukonik.github.io/codemark/versions/v0.46.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.9/m/) | [source](https://github.com/Sukonik/codemark/commit/61de4a3) |
 | **v0.46.8** Kunai Guild | 2026-12-26 | Kunai Guild: eleven members across Kagemori and the kingdoms, Tsu as a follower, the Storm Kunai and gift kunai | [Play](https://sukonik.github.io/codemark/versions/v0.46.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.8/m/) | [source](https://github.com/Sukonik/codemark/commit/d87a4eb) |
