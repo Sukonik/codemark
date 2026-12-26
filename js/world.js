@@ -1413,6 +1413,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'pavilion') return this.pavilionMenu(t.ref);
     if (t.kind === 'beach') return this.beachSpot(t.ref);
     if (t.kind === 'festival') return this.festivalSpot(t.ref);
+    if (t.kind === 'psign' && t.ref.dynamic === 'kunai') { const L = G.kunaiRosterLines(); return dialog(L.map((l, i) => [i ? '' : t.ref.title, l])); }
     if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); return dialog([[sg.title, sg.lines[0]], ['', sg.lines.slice(1).join(' ')]], () => { if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; G.logEvent(`Read ${sg.title}`); G.autosave(); toast('The log is saved on your device.', 'gold'); } }); }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
@@ -2115,7 +2116,7 @@ export class WorldScene extends Phaser.Scene {
     });
     return true;
   }
-  talkNormal(n) {
+  talkNormal(n, skipKunai = false) {
     if (n.jcourt && this.courtTalk(n)) return;
     if (n.bank && this.bankTalk(n)) return;
     if (this.mapTalk(n)) return;
@@ -2148,6 +2149,7 @@ export class WorldScene extends Phaser.Scene {
     if (duelTalk(this, n)) return;   // v0.23.5: wand duels
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
     if (G.bardDef(n.id) && (G.bardsOn() || G.bardDef(n.id).always) && !G.partyIds().includes(n.id)) return openBard(n.id);
+    if (!skipKunai && G.isKunai(n.id) && (G.partyIds().includes(n.id) || n.id === G.kunaiData().master) && this.kunaiMenu(n)) return;   // v0.46.8
     if (G.partyIds().includes(n.id) && !G.npcQuestAction(n)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
     // The lamp hand-in shows actual inventory counts and finishes in one interaction.
     if (n.id === 'tala_mangubat' && n.quest === 'lit_lamp' && !G.S.quests.lit_lamp?.done && (G.S.quests.lit_lamp || G.questAvailable(G.quest('lit_lamp')))) return this.litLampTalk(n);
@@ -3064,6 +3066,17 @@ export class WorldScene extends Phaser.Scene {
     for (const d of RS.decor) { const k = d.kind === 'umbrella' ? 'pt_umbrella' : 'pt_lounger'; this.add.image(d.x * T + 16, d.y * T + (d.kind === 'umbrella' ? 30 : 28), k).setOrigin(0.5, 1).setDepth(d.y * T + 28); }
   }
   // v0.46.4 Hamayoko Matsuri: lanterns on the trees and street, carnival booths with games, on every 10th day
+  kunaiMenu(n) {
+    const K = G.kunaiData(), party = G.partyIds().includes(n.id), tsu = n.id === K.master;
+    const opts = [...(tsu ? [{ id: 'storm', label: G.kunaiHasStorm() ? 'The Storm Kunai' : 'Ask about the Storm Kunai', sub: G.kunaiHasStorm() ? 'You carry it' : (G.kunaiBrought().length ? 'You brought a Guild member' : 'Bring a Guild member') }] : []), ...(party ? [{ id: 'gift', label: 'Ask for a kunai', sub: 'Once a day. Stronger when we are close.' }] : []), { id: 'board', label: 'Where is everyone?', sub: 'The Guild roster' }, { id: 'talk', label: 'Talk as usual' }];
+    choose(n.name, tsu ? 'The Kunai Guild answers to me. What do you need?' : 'What would you like?', opts, id => {
+      if (id === 'talk') return this.talkNormal(n, true);
+      if (id === 'board') return dialog(G.kunaiRosterLines().map(l => [n.name, l]));
+      if (id === 'gift') { const r = G.kunaiGift(n.id); if (r.ok) toast('A kunai from ' + n.name, 'good'); return dialog([[n.name, r.msg]], () => refreshHud()); }
+      const r = G.kunaiClaim(); if (!r.ok) return dialog([[n.name, r.msg]]); this.cameras.main.flash(160, 160, 220, 255); dialog([[n.name, r.msg]], () => { toast(r.done, 'gold big'); refreshHud(); });
+    });
+    return true;
+  }
   makeFestival() {
     const F = G.festival(); this.festSprites = []; if (!F) return;
     for (const [x, y] of F.lanterns) this.festSprites.push(this.add.image(x * T + 16, y * T + 6, 'pt_paperlantern').setOrigin(0.5, 0).setDepth(y * T + 40).setVisible(false));

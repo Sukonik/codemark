@@ -787,6 +787,17 @@
     "A lantern post and an arrow: East along the beach to Sunmere Isle.",
     "A farmer's note nailed below: Mind the cows. They have right of way."
    ]
+  },
+  {
+   "id": "sign_kunai_board",
+   "x": 233,
+   "y": 284,
+   "title": "Kunai Guild notice board",
+   "dynamic": "kunai",
+   "lines": [
+    "The Kunai Guild board.",
+    "Every member of the Guild and where they are staying."
+   ]
   }
  ],
  "stones": [

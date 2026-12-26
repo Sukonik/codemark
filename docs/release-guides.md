@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Kunai Guild (v0.46.8)
+
+Kunai Guild.
+
 ## Living Estates (v0.46.7)
 
 Living Estates.

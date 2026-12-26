@@ -12815,6 +12815,611 @@
      ]
     }
    }
+  },
+  {
+   "id": "tsu_yakushi",
+   "perk": {
+    "defense": 2,
+    "luckPct": 2
+   },
+   "perkText": "Tsu takes 2 less damage and brings a little luck. She notices a wound before you do.",
+   "role": "combat",
+   "roleLabel": "Master healer and kunai thrower",
+   "weapon": "kunai",
+   "hit": 6,
+   "everyMs": 800,
+   "join": "Tsu Yakushi. Healer, teacher and the reason the Guild has any manners. Let me come along. You are going to need someone who can fix you.",
+   "advice": [],
+   "buffName": "Tsu's Way",
+   "buffText": "Tsu takes 2 less damage and brings a little luck. She notices a wound before you do.",
+   "talk": {
+    "join": [
+     "Tsu Yakushi. Healer, teacher and the reason the Guild has any manners. Let me come along. You are going to need someone who can fix you.",
+     "I travel with a short list of rules and a long list of exceptions.",
+     "I can throw a kunai through a keyhole. Please do not ask me to.",
+     "Stay close. I fight better with someone to protect.",
+     "If I vanish for a second, do not panic. I am probably on the roof.",
+     "The Guild sends its regards. Mostly through me.",
+     "Guild training says: eyes open, feet light, snacks within reach.",
+     "Tell me where we are going and I will already have been there."
+    ],
+    "kinship": [
+     "You do not pretend you are not hurt. I like patients who tell the truth.",
+     "Training is easier with someone to train for.",
+     "I did not know I missed having a teammate until I did.",
+     "The Guild is my family. You are fast becoming the other half."
+    ],
+    "romance": [
+     "I have healed hundreds of hearts and mended none of my own. You are making it difficult to stay professional.",
+     "Stay a little longer. I will pretend it is for the training.",
+     "My heart is trained to stay calm. It does not understand you.",
+     "I am bad at saying things. I am saying this one: I love you.",
+     "I am used to being silent. Around you it feels wasteful.",
+     "I would give up the Guild's secrets for one more evening like this."
+    ],
+    "later": {
+     "any": [
+      "Breathe in. Breathe out. Good. Now stop wincing. That was the lesson.",
+      "I thought of something to tell you. It was a very short list. You were on it."
+     ],
+     "kinship": [
+      "The Guild is my family. You are fast becoming the other half."
+     ],
+     "romance": [
+      "I am bad at saying things. I am saying this one: I love you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "hanae_mizuki",
+   "perk": {
+    "meleeDmg": 2,
+    "defense": 1
+   },
+   "perkText": "Hanae hits 2 harder in melee and takes 1 less damage. She heals with one hand and punches with the other.",
+   "role": "combat",
+   "roleLabel": "Healer apprentice",
+   "weapon": "kunai",
+   "hit": 6,
+   "everyMs": 900,
+   "join": "Hanae Mizuki! Tsu says I should see the world before I try to fix it. Can I fix you instead?",
+   "advice": [],
+   "buffName": "Hanae's Way",
+   "buffText": "Hanae hits 2 harder in melee and takes 1 less damage. She heals with one hand and punches with the other.",
+   "talk": {
+    "join": [
+     "Hanae Mizuki! Tsu says I should see the world before I try to fix it. Can I fix you instead?",
+     "If I vanish for a second, do not panic. I am probably on the roof.",
+     "Tell me where we are going and I will already have been there.",
+     "I can throw a kunai through a keyhole. Please do not ask me to.",
+     "Stay close. I fight better with someone to protect.",
+     "Guild training says: eyes open, feet light, snacks within reach.",
+     "I travel with a short list of rules and a long list of exceptions.",
+     "The Guild sends its regards. Mostly through me."
+    ],
+    "kinship": [
+     "You listen when I explain things. Most people just wince.",
+     "The Guild is my family. You are fast becoming the other half.",
+     "You make the road shorter. I like that.",
+     "I did not know I missed having a teammate until I did."
+    ],
+    "romance": [
+     "I broke a boulder in half the day I met you. I do not know what that means. I think it is good.",
+     "I am used to being silent. Around you it feels wasteful.",
+     "I would give up the Guild's secrets for one more evening like this.",
+     "Stay a little longer. I will pretend it is for the training.",
+     "I am bad at saying things. I am saying this one: I love you.",
+     "My heart is trained to stay calm. It does not understand you."
+    ],
+    "later": {
+     "any": [
+      "I told Tsu I was fine. She said that was the problem.",
+      "I thought of something to tell you. It was a very short list. You were on it."
+     ],
+     "kinship": [
+      "I did not know I missed having a teammate until I did."
+     ],
+     "romance": [
+      "I would give up the Guild's secrets for one more evening like this."
+     ]
+    }
+   }
+  },
+  {
+   "id": "rikuto_ishizuka",
+   "perk": {
+    "unarmedDmg": 3,
+    "defense": 1
+   },
+   "perkText": "Rikuto hits 3 harder unarmed and takes 1 less damage. Every day with him is a training day.",
+   "role": "combat",
+   "roleLabel": "Taijutsu trainer",
+   "weapon": "kunai",
+   "hit": 5,
+   "everyMs": 800,
+   "join": "Rikuto Ishizuka! Push-ups, sparring and a very good attitude. Take me along and I will make your whole party stronger!",
+   "advice": [],
+   "buffName": "Rikuto's Way",
+   "buffText": "Rikuto hits 3 harder unarmed and takes 1 less damage. Every day with him is a training day.",
+   "talk": {
+    "join": [
+     "Rikuto Ishizuka! Push-ups, sparring and a very good attitude. Take me along and I will make your whole party stronger!",
+     "Guild training says: eyes open, feet light, snacks within reach.",
+     "If I vanish for a second, do not panic. I am probably on the roof.",
+     "The Guild sends its regards. Mostly through me.",
+     "Tell me where we are going and I will already have been there.",
+     "I can throw a kunai through a keyhole. Please do not ask me to.",
+     "Stay close. I fight better with someone to protect.",
+     "I travel with a short list of rules and a long list of exceptions."
+    ],
+    "kinship": [
+     "You do not complain at the hundredth push-up. I respect that. A lot.",
+     "Training is easier with someone to train for.",
+     "I did not know I missed having a teammate until I did.",
+     "You make the road shorter. I like that."
+    ],
+    "romance": [
+     "I have trained my whole life to be strong. I did not train for this. Can we practice it?",
+     "I am used to being silent. Around you it feels wasteful.",
+     "I would give up the Guild's secrets for one more evening like this.",
+     "Stay a little longer. I will pretend it is for the training.",
+     "My heart is trained to stay calm. It does not understand you.",
+     "I am bad at saying things. I am saying this one: I love you."
+    ],
+    "later": {
+     "any": [
+      "Today I did a thousand kicks. Tomorrow I will do two thousand. For you.",
+      "You are the first person I tell good news to now."
+     ],
+     "kinship": [
+      "I did not know I missed having a teammate until I did."
+     ],
+     "romance": [
+      "I am bad at saying things. I am saying this one: I love you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "inori_hanamura",
+   "perk": {
+    "xp_farming": 12,
+    "luckPct": 2
+   },
+   "perkText": "Inori earns 12 percent more Farming XP and a little luck. She can tell what someone feels from the way they hold a flower.",
+   "role": "combat",
+   "roleLabel": "Florist and empath",
+   "weapon": "kunai",
+   "hit": 4,
+   "everyMs": 1000,
+   "join": "Inori Hanamura. I grow flowers and I read faces, which is mostly the same thing. May I come and read yours?",
+   "advice": [],
+   "buffName": "Inori's Way",
+   "buffText": "Inori earns 12 percent more Farming XP and a little luck. She can tell what someone feels from the way they hold a flower.",
+   "talk": {
+    "join": [
+     "Inori Hanamura. I grow flowers and I read faces, which is mostly the same thing. May I come and read yours?",
+     "Stay close. I fight better with someone to protect.",
+     "Guild training says: eyes open, feet light, snacks within reach.",
+     "The Guild sends its regards. Mostly through me.",
+     "If I vanish for a second, do not panic. I am probably on the roof.",
+     "Tell me where we are going and I will already have been there.",
+     "I travel with a short list of rules and a long list of exceptions.",
+     "I can throw a kunai through a keyhole. Please do not ask me to."
+    ],
+    "kinship": [
+     "You are easy to read. Mostly kind. A little tired. It suits you.",
+     "I did not know I missed having a teammate until I did.",
+     "Training is easier with someone to train for.",
+     "The Guild is my family. You are fast becoming the other half."
+    ],
+    "romance": [
+     "I read everyone. I try not to read you, because I want to be surprised. It is not working.",
+     "I am used to being silent. Around you it feels wasteful.",
+     "I am bad at saying things. I am saying this one: I love you.",
+     "I would give up the Guild's secrets for one more evening like this.",
+     "Stay a little longer. I will pretend it is for the training.",
+     "My heart is trained to stay calm. It does not understand you."
+    ],
+    "later": {
+     "any": [
+      "I put a flower on your pack. It is yellow. It means: stay.",
+      "Another day, another road. I would not swap it."
+     ],
+     "kinship": [
+      "Training is easier with someone to train for."
+     ],
+     "romance": [
+      "My heart is trained to stay calm. It does not understand you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "tenko_maruyama",
+   "perk": {
+    "rangedDmg": 2,
+    "meleeDmg": 1
+   },
+   "perkText": "Tenko hits 2 harder at range and 1 harder in melee. She counts every blade she carries.",
+   "role": "combat",
+   "roleLabel": "Weaponsmith and thrower",
+   "weapon": "kunai",
+   "hit": 6,
+   "everyMs": 700,
+   "join": "Tenko Maruyama. Forger, thrower, collector of very sharp things. Let me come and show you how to hold one.",
+   "advice": [],
+   "buffName": "Tenko's Way",
+   "buffText": "Tenko hits 2 harder at range and 1 harder in melee. She counts every blade she carries.",
+   "talk": {
+    "join": [
+     "Tenko Maruyama. Forger, thrower, collector of very sharp things. Let me come and show you how to hold one.",
+     "The Guild sends its regards. Mostly through me.",
+     "Tell me where we are going and I will already have been there.",
+     "I travel with a short list of rules and a long list of exceptions.",
+     "I can throw a kunai through a keyhole. Please do not ask me to.",
+     "Guild training says: eyes open, feet light, snacks within reach.",
+     "Stay close. I fight better with someone to protect.",
+     "If I vanish for a second, do not panic. I am probably on the roof."
+    ],
+    "kinship": [
+     "You treat a blade with respect. That is the first thing I check.",
+     "The Guild is my family. You are fast becoming the other half.",
+     "You make the road shorter. I like that.",
+     "I did not know I missed having a teammate until I did."
+    ],
+    "romance": [
+     "I hid a knife in every pocket I own. I would give them all up for the pocket you keep your hand in.",
+     "I am used to being silent. Around you it feels wasteful.",
+     "Stay a little longer. I will pretend it is for the training.",
+     "I am bad at saying things. I am saying this one: I love you.",
+     "My heart is trained to stay calm. It does not understand you.",
+     "I would give up the Guild's secrets for one more evening like this."
+    ],
+    "later": {
+     "any": [
+      "I counted my blades again. I came up one short. I think it is a promise I made to you.",
+      "You are the first person I tell good news to now."
+     ],
+     "kinship": [
+      "I did not know I missed having a teammate until I did."
+     ],
+     "romance": [
+      "I am used to being silent. Around you it feels wasteful."
+     ]
+    }
+   }
+  },
+  {
+   "id": "shoji_mushiya",
+   "perk": {
+    "nightDmg": 2,
+    "springSense": 3
+   },
+   "perkText": "Shoji hits 2 harder after dark and senses springs 3 tiles further. Small things come when he is quiet.",
+   "role": "combat",
+   "roleLabel": "Beetle keeper and tracker",
+   "weapon": "kunai",
+   "hit": 5,
+   "everyMs": 1000,
+   "join": "Shoji Mushiya. I keep beetles. They like you. That is rare. May I come along?",
+   "advice": [],
+   "buffName": "Shoji's Way",
+   "buffText": "Shoji hits 2 harder after dark and senses springs 3 tiles further. Small things come when he is quiet.",
+   "talk": {
+    "join": [
+     "Shoji Mushiya. I keep beetles. They like you. That is rare. May I come along?",
+     "Tell me where we are going and I will already have been there.",
+     "The Guild sends its regards. Mostly through me.",
+     "I travel with a short list of rules and a long list of exceptions.",
+     "If I vanish for a second, do not panic. I am probably on the roof.",
+     "Stay close. I fight better with someone to protect.",
+     "I can throw a kunai through a keyhole. Please do not ask me to.",
+     "Guild training says: eyes open, feet light, snacks within reach."
+    ],
+    "kinship": [
+     "You did not flinch when the beetle landed on you. I felt that.",
+     "Training is easier with someone to train for.",
+     "The Guild is my family. You are fast becoming the other half.",
+     "You make the road shorter. I like that."
+    ],
+    "romance": [
+     "I am not good with words. The beetles are. They hum when you are near.",
+     "Stay a little longer. I will pretend it is for the training.",
+     "I am used to being silent. Around you it feels wasteful.",
+     "I am bad at saying things. I am saying this one: I love you.",
+     "I would give up the Guild's secrets for one more evening like this.",
+     "My heart is trained to stay calm. It does not understand you."
+    ],
+    "later": {
+     "any": [
+      "The beetles have been quiet since you left. I had to tell them you were coming back.",
+      "I thought of something to tell you. It was a very short list. You were on it."
+     ],
+     "kinship": [
+      "Training is easier with someone to train for."
+     ],
+     "romance": [
+      "I would give up the Guild's secrets for one more evening like this."
+     ]
+    }
+   }
+  },
+  {
+   "id": "nobu_hanabi",
+   "perk": {
+    "meleeDmg": 1,
+    "swimXpPct": 8
+   },
+   "perkText": "Nobu hits 1 harder in melee and earns 8 percent more swimming XP. He is loud, loyal and always hungry.",
+   "role": "combat",
+   "roleLabel": "Wandering ninja",
+   "weapon": "kunai",
+   "hit": 5,
+   "everyMs": 700,
+   "join": "Nobu Hanabi! I am going to be the best ninja there ever was. Probably. Want to be my first teammate?",
+   "advice": [],
+   "buffName": "Nobu's Way",
+   "buffText": "Nobu hits 1 harder in melee and earns 8 percent more swimming XP. He is loud, loyal and always hungry.",
+   "talk": {
+    "join": [
+     "Nobu Hanabi! I am going to be the best ninja there ever was. Probably. Want to be my first teammate?",
+     "The Guild sends its regards. Mostly through me.",
+     "I travel with a short list of rules and a long list of exceptions.",
+     "Stay close. I fight better with someone to protect.",
+     "Guild training says: eyes open, feet light, snacks within reach.",
+     "Tell me where we are going and I will already have been there.",
+     "I can throw a kunai through a keyhole. Please do not ask me to.",
+     "If I vanish for a second, do not panic. I am probably on the roof."
+    ],
+    "kinship": [
+     "You believed me before I had done anything. Nobody does that. I will never forget.",
+     "You make the road shorter. I like that.",
+     "Training is easier with someone to train for.",
+     "The Guild is my family. You are fast becoming the other half."
+    ],
+    "romance": [
+     "I said I would be the best ninja ever. I would trade it for a seat beside you. Do not tell the ramen.",
+     "I am used to being silent. Around you it feels wasteful.",
+     "I am bad at saying things. I am saying this one: I love you.",
+     "Stay a little longer. I will pretend it is for the training.",
+     "I would give up the Guild's secrets for one more evening like this.",
+     "My heart is trained to stay calm. It does not understand you."
+    ],
+    "later": {
+     "any": [
+      "I am hungry. Also you are the best part of my day. Also I am hungry.",
+      "Another day, another road. I would not swap it."
+     ],
+     "kinship": [
+      "I did not know I missed having a teammate until I did."
+     ],
+     "romance": [
+      "I am bad at saying things. I am saying this one: I love you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "kage_tsukioka",
+   "perk": {
+    "nightDmg": 2,
+    "rangedDmg": 1
+   },
+   "perkText": "Kage hits 2 harder after dark and 1 harder at range. He is always a little late and never missing.",
+   "role": "combat",
+   "roleLabel": "Masked scout",
+   "weapon": "kunai",
+   "hit": 6,
+   "everyMs": 750,
+   "join": "Kage Tsukioka. I was late. I took the long way. Are you looking for a scout?",
+   "advice": [],
+   "buffName": "Kage's Way",
+   "buffText": "Kage hits 2 harder after dark and 1 harder at range. He is always a little late and never missing.",
+   "talk": {
+    "join": [
+     "Kage Tsukioka. I was late. I took the long way. Are you looking for a scout?",
+     "The Guild sends its regards. Mostly through me.",
+     "I travel with a short list of rules and a long list of exceptions.",
+     "Guild training says: eyes open, feet light, snacks within reach.",
+     "Stay close. I fight better with someone to protect.",
+     "If I vanish for a second, do not panic. I am probably on the roof.",
+     "I can throw a kunai through a keyhole. Please do not ask me to.",
+     "Tell me where we are going and I will already have been there."
+    ],
+    "kinship": [
+     "You waited for me. Nobody waits for me. I got there as fast as I could.",
+     "I did not know I missed having a teammate until I did.",
+     "Training is easier with someone to train for.",
+     "You make the road shorter. I like that."
+    ],
+    "romance": [
+     "There is a book I never put down. I put it down for you. Do not ask where I left it.",
+     "I am used to being silent. Around you it feels wasteful.",
+     "Stay a little longer. I will pretend it is for the training.",
+     "I am bad at saying things. I am saying this one: I love you.",
+     "My heart is trained to stay calm. It does not understand you.",
+     "I would give up the Guild's secrets for one more evening like this."
+    ],
+    "later": {
+     "any": [
+      "Sorry I am late. The road was long. You were worth it.",
+      "Another day, another road. I would not swap it."
+     ],
+     "kinship": [
+      "The Guild is my family. You are fast becoming the other half."
+     ],
+     "romance": [
+      "I would give up the Guild's secrets for one more evening like this."
+     ]
+    }
+   }
+  },
+  {
+   "id": "kozue_mirei",
+   "perk": {
+    "luckPct": 3,
+    "defense": 1
+   },
+   "perkText": "Kozue brings a little luck and takes 1 less damage. What the enemy sees is not always what is there.",
+   "role": "combat",
+   "roleLabel": "Illusionist and teacher",
+   "weapon": "kunai",
+   "hit": 4,
+   "everyMs": 1000,
+   "join": "Kozue Mirei. I teach illusions and I teach patience. Neither is easy. May I join you?",
+   "advice": [],
+   "buffName": "Kozue's Way",
+   "buffText": "Kozue brings a little luck and takes 1 less damage. What the enemy sees is not always what is there.",
+   "talk": {
+    "join": [
+     "Kozue Mirei. I teach illusions and I teach patience. Neither is easy. May I join you?",
+     "Guild training says: eyes open, feet light, snacks within reach.",
+     "I travel with a short list of rules and a long list of exceptions.",
+     "I can throw a kunai through a keyhole. Please do not ask me to.",
+     "If I vanish for a second, do not panic. I am probably on the roof.",
+     "Tell me where we are going and I will already have been there.",
+     "Stay close. I fight better with someone to protect.",
+     "The Guild sends its regards. Mostly through me."
+    ],
+    "kinship": [
+     "You see through me. Most pupils never do. It is a very kind thing to be seen.",
+     "I did not know I missed having a teammate until I did.",
+     "Training is easier with someone to train for.",
+     "The Guild is my family. You are fast becoming the other half."
+    ],
+    "romance": [
+     "I have dazzled kings and fools. You are neither, and I am dazzled.",
+     "Stay a little longer. I will pretend it is for the training.",
+     "I am used to being silent. Around you it feels wasteful.",
+     "I am bad at saying things. I am saying this one: I love you.",
+     "My heart is trained to stay calm. It does not understand you.",
+     "I would give up the Guild's secrets for one more evening like this."
+    ],
+    "later": {
+     "any": [
+      "Close your eyes. Now open them. What do you see? I hope it is me.",
+      "Another day, another road. I would not swap it."
+     ],
+     "kinship": [
+      "I did not know I missed having a teammate until I did."
+     ],
+     "romance": [
+      "I am used to being silent. Around you it feels wasteful."
+     ]
+    }
+   }
+  },
+  {
+   "id": "shinjiro_kumo",
+   "perk": {
+    "xp_stewardship": 12,
+    "defense": 1
+   },
+   "perkText": "Shinjiro earns 12 percent more Stewardship XP and takes 1 less damage. He plans three moves ahead and hates all of them.",
+   "role": "combat",
+   "roleLabel": "Strategist",
+   "weapon": "kunai",
+   "hit": 4,
+   "everyMs": 1000,
+   "join": "Shinjiro Kumo. Such a drag. But you look like someone who would get into trouble without a plan. Fine. I will come.",
+   "advice": [],
+   "buffName": "Shinjiro's Way",
+   "buffText": "Shinjiro earns 12 percent more Stewardship XP and takes 1 less damage. He plans three moves ahead and hates all of them.",
+   "talk": {
+    "join": [
+     "Shinjiro Kumo. Such a drag. But you look like someone who would get into trouble without a plan. Fine. I will come.",
+     "I travel with a short list of rules and a long list of exceptions.",
+     "Tell me where we are going and I will already have been there.",
+     "Guild training says: eyes open, feet light, snacks within reach.",
+     "If I vanish for a second, do not panic. I am probably on the roof.",
+     "Stay close. I fight better with someone to protect.",
+     "I can throw a kunai through a keyhole. Please do not ask me to.",
+     "The Guild sends its regards. Mostly through me."
+    ],
+    "kinship": [
+     "You do not rush me. That is the nicest thing anyone can do.",
+     "You make the road shorter. I like that.",
+     "The Guild is my family. You are fast becoming the other half.",
+     "I did not know I missed having a teammate until I did."
+    ],
+    "romance": [
+     "I planned this conversation for three days. I forgot it all the moment you smiled. Troublesome.",
+     "My heart is trained to stay calm. It does not understand you.",
+     "Stay a little longer. I will pretend it is for the training.",
+     "I would give up the Guild's secrets for one more evening like this.",
+     "I am bad at saying things. I am saying this one: I love you.",
+     "I am used to being silent. Around you it feels wasteful."
+    ],
+    "later": {
+     "any": [
+      "The clouds are slow today. So am I. Stay a while.",
+      "Another day, another road. I would not swap it."
+     ],
+     "kinship": [
+      "Training is easier with someone to train for."
+     ],
+     "romance": [
+      "I am bad at saying things. I am saying this one: I love you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "tomoe_kazami",
+   "perk": {
+    "rangedDmg": 2,
+    "sailPct": 6
+   },
+   "perkText": "Tomoe hits 2 harder at range and sails 6 percent faster. The wind is always on her side.",
+   "role": "combat",
+   "roleLabel": "Wind fan fighter",
+   "weapon": "kunai",
+   "hit": 6,
+   "everyMs": 850,
+   "join": "Tomoe Kazami. Fan, wind and a merchant's sense of timing. Take me along and I will clear the road.",
+   "advice": [],
+   "buffName": "Tomoe's Way",
+   "buffText": "Tomoe hits 2 harder at range and sails 6 percent faster. The wind is always on her side.",
+   "talk": {
+    "join": [
+     "Tomoe Kazami. Fan, wind and a merchant's sense of timing. Take me along and I will clear the road.",
+     "The Guild sends its regards. Mostly through me.",
+     "Tell me where we are going and I will already have been there.",
+     "Guild training says: eyes open, feet light, snacks within reach.",
+     "Stay close. I fight better with someone to protect.",
+     "I travel with a short list of rules and a long list of exceptions.",
+     "I can throw a kunai through a keyhole. Please do not ask me to.",
+     "If I vanish for a second, do not panic. I am probably on the roof."
+    ],
+    "kinship": [
+     "You do not hold back your opinion. I like that. Most people hold their breath.",
+     "The Guild is my family. You are fast becoming the other half.",
+     "Training is easier with someone to train for.",
+     "You make the road shorter. I like that."
+    ],
+    "romance": [
+     "I can stop a storm with one swing. I cannot decide what to say to you.",
+     "My heart is trained to stay calm. It does not understand you.",
+     "I am used to being silent. Around you it feels wasteful.",
+     "Stay a little longer. I will pretend it is for the training.",
+     "I am bad at saying things. I am saying this one: I love you.",
+     "I would give up the Guild's secrets for one more evening like this."
+    ],
+    "later": {
+     "any": [
+      "The wind brought me a thought about you. I will not tell you. Ask me again later.",
+      "You are the first person I tell good news to now."
+     ],
+     "kinship": [
+      "You make the road shorter. I like that."
+     ],
+     "romance": [
+      "I would give up the Guild's secrets for one more evening like this."
+     ]
+    }
+   }
   }
  ],
  "dance": {
