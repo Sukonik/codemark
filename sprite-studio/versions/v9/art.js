@@ -59,7 +59,7 @@ export function drawPerson(c,r,a,f,n){
  if(fe&&!beast&&['tunic','apron','leather','coat'].includes(r.outfit)){p('M-'+(waist+1)+' 74 Q'+(-hip-6)+' 92 '+(-hip-9)+' 112 Q0 119 '+(hip+9+flow*.3)+' 112 Q'+(hip+6)+' 92 '+(waist+1)+' 74Z',base);p('M'+(-hip-9)+' 108 Q0 115 '+(hip+9+flow*.3)+' 108',null,t,2);}
  if(CO&&CO.skirt)CO.skirt(X);
  // Back arm connected to shoulder.
- const BA=rot=>{c.save();c.translate(-shoulder+2,top+4);c.rotate(rot);p('M-6 -4 Q-10 0 -10 10 L-8 25 Q-3 30 3 25 L5 9 5 -3Z',s);if(CO&&CO.arm)CO.arm(X,-1);e(-3,27,4.6,5,beast?fur:k);c.restore();},HF=!!r.handsForward;if(!HF)BA(-.12-step);
+ const BA=rot=>{c.save();c.translate(-shoulder+2,top+4);c.rotate(rot);c.scale(r.slimArms?.74:1,1);p('M-6 -4 Q-10 0 -10 10 L-8 25 Q-3 30 3 25 L5 9 5 -3Z',s);if(CO&&CO.arm)CO.arm(X,-1);e(-3,27,4.6,5,beast?fur:k);c.restore();},HF=!!r.handsForward;if(!HF)BA(-.12-step);
  // Neck under collar; head overlaps neck.
  {const nk=ma?7:fe?4:5;p('M-'+nk+' '+(neck-6)+' H'+nk+' V'+(neck+6)+' H-'+nk+'Z',beast?fur:ks);}
  // Torso tapered according to presentation, curved waist and coat hem.
@@ -127,7 +127,7 @@ export function drawPerson(c,r,a,f,n){
  if(r.flow==='scarf'&&!(CO&&CO.noScarf))p('M-10 '+neck+' Q0 '+(neck+6)+' 10 '+neck+' L12 '+(neck+7)+' Q0 '+(neck+12)+' -12 '+(neck+7)+'Z',t);
  if(CO&&CO.neck)CO.neck(X);
  // Front arm pivot. Draw the prop using the same palm transform, then the fingers.
- if(HF)BA(-.12-step);c.save();c.translate(shoulder-2,top+4);c.rotate((HF?.15:.15)+step-hit);p('M-5 -4 Q5 -7 8 2 L10 17 Q7 25 0 25 L-5 16Z',base);p('M-2 17 H9 L8 23 H0Z',s);if(CO&&CO.arm)CO.arm(X,1);c.translate(4,26);held(c,r.prop,t,r);e(0,0,4.6,4.9,beast?fur:k);p('M-2 1 Q0 2 2 1',null,beast?mix(fur,I,.3):ks,1);c.restore();
+ if(HF)BA(-.12-step);c.save();c.translate(shoulder-2,top+4);c.rotate((HF?.15:.15)+step-hit);c.scale(r.slimArms?.74:1,1);p('M-5 -4 Q5 -7 8 2 L10 17 Q7 25 0 25 L-5 16Z',base);p('M-2 17 H9 L8 23 H0Z',s);if(CO&&CO.arm)CO.arm(X,1);c.translate(4,26);held(c,r.prop,t,r);e(0,0,4.6,4.9,beast?fur:k);p('M-2 1 Q0 2 2 1',null,beast?mix(fur,I,.3):ks,1);c.restore();
  c.restore();
 }
 export function drawBeast(c,r,a,f,n){

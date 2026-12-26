@@ -218,7 +218,7 @@ export function makeCostume(c) {
         if (c.sleeves === 'long') { p(back ? 'M-10.4 3 L5.4 2 L5 23 Q-3 28 -8.4 23Z' : 'M-5.4 2 L9 -1 L10.6 17 Q7 26 0 26 L-5.4 16Z', sc); p(back ? 'M-8.6 19 Q-2 23.4 4.8 19 L4.6 22 Q-3 26.6 -8.4 22Z' : 'M-4.8 16 Q2 20 10 15 L9.2 19 Q2 25 -3.6 22Z', trim); }
         else if (c.sleeves === 'detached') { p(back ? 'M-10.4 5 L5.4 4 L5 23 Q-3 28 -8.4 23Z' : 'M-5.4 4 L9 1 L10.6 17 Q7 26 0 26 L-5.4 16Z', sc); p(back ? 'M-8.6 20 Q-2 24.4 4.8 20 L4.6 23 Q-3 27.6 -8.4 23Z' : 'M-4.8 17 Q2 21 10 16 L9.2 20 Q2 26 -3.6 23Z', trim); }
         else if (c.sleeves === 'short') p(back ? 'M-10.4 -2 L5.4 -3 L5 10 Q-3 14 -9 10Z' : 'M-5.4 -3 L9 -6 L10 6 Q4 12 -4 8Z', sc); }
-      if (ex('bandages')) for (const y of [11, 14.6, 18.2, 21.8]) p(back ? `M-9.4 ${y} L4.8 ${y - 1}` : `M-4.8 ${y} L9.6 ${y - 2.4}`, null, '#ece8dc', 1.7);
+      if (ex('bandages')) for (const y of [13, 16.4, 19.8]) p(back ? `M-8.8 ${y} Q-2 ${y + 1.6} 4.2 ${y - .6}` : `M-4.4 ${y} Q2 ${y + 1.4} 9 ${y - 2.2}`, null, '#ece8dc', 1.3);
       if (ex('armlets')) p(back ? 'M-9.6 3 Q-2 7 5 2.4 L4.6 6 Q-2 10 -9.8 7Z' : 'M-5 3 Q3 6 9 1 L9.6 4.6 Q3 10 -5 7Z', trim);
       if (ex('bracers') && c.sleeves !== 'long') p(back ? 'M-9.4 13 L5 12 L4.6 24 Q-3 28 -8.2 23Z' : 'M-5 12 L9.4 10 L10 18 Q7 25 0 25 L-5 18Z', '#6a4524'); },
     neck(X) { const { p, e, neck, top } = X; if (ex('choker')) { p(`M-6 ${neck + 7} Q0 ${neck + 11} 6 ${neck + 7}`, null, mixc(col.top, '#4a78a8', .4), 2); e(0, neck + 10, 1.8, 1.8, trim, null); } if (ex('pendant')) { p(`M-6 ${neck + 2} Q0 ${top + 12} 6 ${neck + 2}`, null, trim, 1.1); e(0, top + 11, 2.4, 2.4, mixc(col.top, '#c8323a', .6), '#252c3a', 1); } },

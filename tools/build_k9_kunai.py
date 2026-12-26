@@ -87,7 +87,7 @@ from kunai_looks import LOOKS
 IJ = load("data/items.json"); WD = load("data/wardrobe.json")
 WD["styles"] = [s for s in WD["styles"] if not s["id"].startswith("kg_")]
 for mid, lk in LOOKS.items():
-    r = SP["people"][mid]; r.pop("clean", None); r.update(lk["rec"]); r.update(outfit="custom", costume=lk["cost"], flow="scarf", asymmetry="none", handsForward=True, headwear=lk["rec"].get("headwear", "none"))
+    r = SP["people"][mid]; r.pop("clean", None); r.pop("handsForward", None); r.update(lk["rec"]); r.update(outfit="custom", costume=lk["cost"], flow="scarf", asymmetry="none", headwear=lk["rec"].get("headwear", "none"))
     for tag, nm, gender, cst in lk["alts"]:
         sid = f"kg_{mid}_{tag}"; blurb = f"{nm}. A Kunai Guild outfit for {NJ_NAME[mid]}. DRAFT."
         WD["styles"].append({"id": sid, "set": "casual", "name": nm, "outfit": "custom", "gender": gender, "item": "wd_" + sid, "price": 0, "color": cst["col"]["top"], "blurb": blurb, "free": True, "exclusiveTo": mid, "costume": cst})
