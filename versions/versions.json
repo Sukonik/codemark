@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.45.6",
+   "name": "The Sixteen",
+   "date": "2026-12-26",
+   "commit": "pending",
+   "summary": "The sixteen houses of the Platinum Society now stand on the island. Each staked-out estate site has a manor in its own look and roof color, with its owner waiting at the gate: eight men and eight women, all with three lines of their own. Orla Sterling's quest An Invitation to High Society asks you to meet eight, then all sixteen, for 2,000 gold and the Platinum Society crest. The last two manors still stand at opposite ends of the Orchid Coast beside the jungle trails.",
+   "highlights": [
+    "Sixteen manors on the sixteen estate sites; the survey boards come down",
+    "Sixteen proposed owners, eight men and eight women, listed in the character registry as DRAFT",
+    "Quest: An Invitation to High Society (meet eight, then all sixteen) with 2,000 gold and the Platinum Society crest",
+    "Old saves that already met some of them pick up the progress",
+    "Staff, interiors, profits, pets and followers come in later slices"
+   ],
+   "screenshots": [
+    "manor-jon-timber.png",
+    "manor-ashley-luna.png",
+    "manor-nako-gold.png",
+    "talk.png",
+    "phone-manor-ashley-luna.png",
+    "phone-talk.png"
+   ]
+  },
+  {
    "version": "v0.45.5",
    "name": "Outfit Presets",
    "date": "2026-12-26",

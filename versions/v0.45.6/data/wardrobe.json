@@ -1,0 +1,614 @@
+{
+ "note": "v0.42.1 Wardrobe (DRAFT). sets: the outfit sets a person can wear. styles: outfits for each set; a style with an `item` is owned when that item is in your bag (never used up), `free` styles are always owned. `gender` limits a style to feminine or masculine bodies. Swimwear can be worn anywhere; the XP bonus counts only while the wearer swims.",
+ "sets": [
+  {
+   "id": "everyday",
+   "name": "Everyday",
+   "blurb": "Your own look. Followers can change its colors.",
+   "icon": "🧥"
+  },
+  {
+   "id": "casual",
+   "name": "Casual",
+   "blurb": "Everyday streetwear: jeans, tees, jackets and more.",
+   "icon": "👕"
+  },
+  {
+   "id": "swim",
+   "name": "Swimming",
+   "blurb": "Swimwear. +10% swimming XP while you swim in it.",
+   "icon": "🩱"
+  },
+  {
+   "id": "night",
+   "name": "Night",
+   "blurb": "Sleepwear for the inn.",
+   "icon": "🌙"
+  },
+  {
+   "id": "formal",
+   "name": "Formal",
+   "blurb": "Court and festival wear.",
+   "icon": "🎩"
+  }
+ ],
+ "bonus": {
+  "swimHeroPct": 10,
+  "swimFollowerPct": 10,
+  "swimCapPct": 40
+ },
+ "colors": [
+  "#2a8ac8",
+  "#e0506a",
+  "#2aa890",
+  "#f0b030",
+  "#7a5ad8",
+  "#243a68",
+  "#c83a2a",
+  "#f4f0e8"
+ ],
+ "styles": [
+  {
+   "id": "swim_onepiece",
+   "set": "swim",
+   "name": "Halter one-piece",
+   "outfit": "swim_onepiece",
+   "gender": "female",
+   "item": "wd_swim_onepiece",
+   "price": 45,
+   "blurb": "A sporty one-piece with a halter neck."
+  },
+  {
+   "id": "swim_twopiece",
+   "set": "swim",
+   "name": "Athletic two-piece",
+   "outfit": "swim_twopiece",
+   "gender": "female",
+   "item": "wd_swim_twopiece",
+   "price": 55,
+   "blurb": "A bandeau top and fitted bottoms."
+  },
+  {
+   "id": "swim_sport",
+   "set": "swim",
+   "name": "Sport rash top and shorts",
+   "outfit": "swim_sport",
+   "gender": "any",
+   "item": "wd_swim_sport",
+   "price": 40,
+   "blurb": "A rash top and fitted board shorts, for anyone."
+  },
+  {
+   "id": "swim_trunks",
+   "set": "swim",
+   "name": "Swim trunks",
+   "outfit": "swim_trunks",
+   "gender": "male",
+   "item": "wd_swim_trunks",
+   "price": 30,
+   "blurb": "Classic trunks."
+  },
+  {
+   "id": "swim_board",
+   "set": "swim",
+   "name": "Board shorts and open shirt",
+   "outfit": "swim_board",
+   "gender": "male",
+   "item": "wd_swim_board",
+   "price": 50,
+   "blurb": "Long board shorts and a loose open shirt."
+  },
+  {
+   "id": "swim_halter",
+   "set": "swim",
+   "name": "Halter two-piece",
+   "outfit": "swim_halter",
+   "gender": "female",
+   "item": "wd_swim_halter",
+   "price": 50,
+   "blurb": "A halter top with fitted bottoms."
+  },
+  {
+   "id": "swim_retro",
+   "set": "swim",
+   "name": "Retro high-neck",
+   "outfit": "swim_retro",
+   "gender": "female",
+   "item": "wd_swim_retro",
+   "price": 45,
+   "blurb": "A classic high-neck one-piece."
+  },
+  {
+   "id": "swim_sarong",
+   "set": "swim",
+   "name": "Sarong set",
+   "outfit": "swim_sarong",
+   "gender": "female",
+   "item": "wd_swim_sarong",
+   "price": 60,
+   "blurb": "A halter top, bottoms and a wrap sarong."
+  },
+  {
+   "id": "swim_racer",
+   "set": "swim",
+   "name": "Racerback suit",
+   "outfit": "swim_racer",
+   "gender": "female",
+   "item": "wd_swim_racer",
+   "price": 45,
+   "blurb": "A racerback one-piece for serious swimmers."
+  },
+  {
+   "id": "swim_ruffle",
+   "set": "swim",
+   "name": "Ruffle top and high waist",
+   "outfit": "swim_ruffle",
+   "gender": "female",
+   "item": "wd_swim_ruffle",
+   "price": 55,
+   "blurb": "A frilled top with high-waisted bottoms."
+  },
+  {
+   "id": "swim_surf",
+   "set": "swim",
+   "name": "Surf shorty",
+   "outfit": "swim_surf",
+   "gender": "female",
+   "item": "wd_swim_surf",
+   "price": 65,
+   "blurb": "A short wetsuit with short sleeves."
+  },
+  {
+   "id": "swim_jammer",
+   "set": "swim",
+   "name": "Racing jammers",
+   "outfit": "swim_jammer",
+   "gender": "male",
+   "item": "wd_swim_jammer",
+   "price": 40,
+   "blurb": "Knee-length racing jammers."
+  },
+  {
+   "id": "swim_brief",
+   "set": "swim",
+   "name": "Racing brief",
+   "outfit": "swim_brief",
+   "gender": "male",
+   "item": "wd_swim_brief",
+   "price": 35,
+   "blurb": "A small, fast racing brief."
+  },
+  {
+   "id": "swim_longrash",
+   "set": "swim",
+   "name": "Long-sleeve rash guard",
+   "outfit": "swim_longrash",
+   "gender": "male",
+   "item": "wd_swim_longrash",
+   "price": 50,
+   "blurb": "A long-sleeve rash guard and trunks."
+  },
+  {
+   "id": "swim_wetsuit",
+   "set": "swim",
+   "name": "Surf shorty",
+   "outfit": "swim_wetsuit",
+   "gender": "male",
+   "item": "wd_swim_wetsuit",
+   "price": 65,
+   "blurb": "A short wetsuit with short sleeves."
+  },
+  {
+   "id": "swim_floral",
+   "set": "swim",
+   "name": "Floral open shirt",
+   "outfit": "swim_floral",
+   "gender": "male",
+   "item": "wd_swim_floral",
+   "price": 55,
+   "blurb": "A floral open shirt over trunks."
+  },
+  {
+   "id": "swim_cargo",
+   "set": "swim",
+   "name": "Cargo shorts and tank",
+   "outfit": "swim_cargo",
+   "gender": "male",
+   "item": "wd_swim_cargo",
+   "price": 50,
+   "blurb": "Cargo swim shorts and a tank top."
+  },
+  {
+   "id": "casual_tee",
+   "set": "casual",
+   "name": "Jeans and tee",
+   "outfit": "casual_tee",
+   "gender": "any",
+   "item": "wd_casual_tee",
+   "price": 40,
+   "blurb": "A plain tee with blue jeans and sneakers.",
+   "color": "#e8e4dc"
+  },
+  {
+   "id": "casual_flannel",
+   "set": "casual",
+   "name": "Ripped jeans and flannel",
+   "outfit": "casual_flannel",
+   "gender": "any",
+   "item": "wd_casual_flannel",
+   "price": 55,
+   "blurb": "A flannel shirt with rolled sleeves over ripped jeans and boots.",
+   "color": "#c83a2a"
+  },
+  {
+   "id": "casual_sporty",
+   "set": "casual",
+   "name": "Tight sporty look",
+   "outfit": "casual_sporty",
+   "gender": "any",
+   "item": "wd_casual_sporty",
+   "price": 50,
+   "blurb": "A fitted sports top with tight leggings and sneakers.",
+   "color": "#2aa8c8"
+  },
+  {
+   "id": "casual_leather",
+   "set": "casual",
+   "name": "Leather jacket and navy jeans",
+   "outfit": "casual_leather",
+   "gender": "any",
+   "item": "wd_casual_leather",
+   "price": 85,
+   "blurb": "A leather jacket over a light tee with dark navy jeans and boots.",
+   "color": "#2a2a30"
+  },
+  {
+   "id": "casual_tank",
+   "set": "casual",
+   "name": "Tank, shorts and sandals",
+   "outfit": "casual_tank",
+   "gender": "any",
+   "item": "wd_casual_tank",
+   "price": 35,
+   "blurb": "A tank top with khaki shorts and sandals.",
+   "color": "#f0b030"
+  },
+  {
+   "id": "casual_neon",
+   "set": "casual",
+   "name": "Neon trim jacket",
+   "outfit": "casual_neon",
+   "gender": "any",
+   "item": "wd_casual_neon",
+   "price": 95,
+   "blurb": "A dark tech jacket with glowing trim, from Voltgard's light shops.",
+   "only": "voltgard"
+  },
+  {
+   "id": "casual_forge",
+   "set": "casual",
+   "name": "Forge apron look",
+   "outfit": "casual_forge",
+   "gender": "any",
+   "item": "wd_casual_forge",
+   "price": 70,
+   "blurb": "A tee, jeans and a leather smith's apron, from Yuhold.",
+   "only": "yuhold"
+  },
+  {
+   "id": "formal_tabard",
+   "set": "formal",
+   "name": "Knight's tabard",
+   "outfit": "formal_tabard",
+   "gender": "any",
+   "item": "wd_formal_tabard",
+   "price": 160,
+   "blurb": "A crested tabard over steel gray, the formal wear of Aldermark.",
+   "only": "kingsreach"
+  },
+  {
+   "id": "formal_scholar",
+   "set": "formal",
+   "name": "Arcanum scholar robe",
+   "outfit": "formal_scholar",
+   "gender": "any",
+   "item": "wd_formal_scholar",
+   "price": 150,
+   "blurb": "A layered scholar's robe with a gold sash, from Lyceria.",
+   "only": "lyceria"
+  },
+  {
+   "id": "formal_jade",
+   "set": "formal",
+   "name": "Jade court dress",
+   "outfit": "formal_jade",
+   "gender": "any",
+   "item": "wd_formal_jade",
+   "price": 170,
+   "blurb": "A high-collar jade jacket-dress with frog buttons, from the Jade shops.",
+   "only": "nanhai"
+  },
+  {
+   "id": "formal_cloak",
+   "set": "formal",
+   "name": "Court cloak",
+   "outfit": "formal_cloak",
+   "gender": "any",
+   "item": "wd_formal_cloak",
+   "price": 200,
+   "blurb": "Court formal wear with a long cloak, from Oriomark.",
+   "only": "bluepier"
+  },
+  {
+   "id": "night_silk",
+   "set": "night",
+   "name": "Swamp-silk robe",
+   "outfit": "night_silk",
+   "gender": "any",
+   "item": "wd_night_silk",
+   "price": 90,
+   "blurb": "A long soft robe in pale swamp silk, from Shademere.",
+   "only": "lumot"
+  },
+  {
+   "id": "swim_pearl",
+   "set": "swim",
+   "name": "Pearl sarong set",
+   "outfit": "swim_pearl",
+   "gender": "female",
+   "item": "wd_swim_pearl",
+   "price": 70,
+   "blurb": "A halter set with a pearl-trimmed sarong, from Thalassor.",
+   "only": "tirtana"
+  },
+  {
+   "id": "swim_pearlshorts",
+   "set": "swim",
+   "name": "Pearl-trim trunks",
+   "outfit": "swim_pearlshorts",
+   "gender": "male",
+   "item": "wd_swim_pearlshorts",
+   "price": 55,
+   "blurb": "Trunks with a row of tiny pearls, from Thalassor.",
+   "only": "tirtana"
+  },
+  {
+   "id": "swim_drake",
+   "set": "swim",
+   "name": "Drake-scale suit",
+   "outfit": "swim_drake",
+   "gender": "female",
+   "item": "wd_swim_drake",
+   "price": 75,
+   "blurb": "A racerback suit with a scale pattern, from Dragon's Reach.",
+   "only": "dr_tangelo"
+  },
+  {
+   "id": "swim_drakeshorts",
+   "set": "swim",
+   "name": "Drake-scale jammers",
+   "outfit": "swim_drakeshorts",
+   "gender": "male",
+   "item": "wd_swim_drakeshorts",
+   "price": 60,
+   "blurb": "Jammers with a scale pattern, from Dragon's Reach.",
+   "only": "dr_tangelo"
+  },
+  {
+   "id": "swim_wrap",
+   "set": "swim",
+   "name": "Open robe cover-up",
+   "outfit": "swim_wrap",
+   "gender": "any",
+   "item": "wd_swim_wrap",
+   "price": 60,
+   "blurb": "A light open robe over trunks, from the Kingdom of Wisdom.",
+   "only": "ws_city"
+  },
+  {
+   "id": "night_sleep",
+   "set": "night",
+   "name": "Starry pajamas",
+   "outfit": "night_sleep",
+   "gender": "any",
+   "free": true,
+   "blurb": "Soft pajamas with a nightcap."
+  },
+  {
+   "id": "formal",
+   "set": "formal",
+   "name": "Court formal",
+   "outfit": "formal",
+   "gender": "any",
+   "item": "wd_formal",
+   "price": 150,
+   "blurb": "A court gown, or a court suit on masculine bodies."
+  },
+  {
+   "id": "swim_sara_red",
+   "set": "swim",
+   "name": "Sara's red one-piece",
+   "outfit": "swim_onepiece",
+   "gender": "female",
+   "item": "wd_swim_sara_red",
+   "price": 0,
+   "color": "#c8322a",
+   "accent": "#f4f0e8",
+   "free": true,
+   "exclusiveTo": "sara_pulso",
+   "blurb": "A tight red one-piece with a cut-out back."
+  },
+  {
+   "id": "swim_kou_blue",
+   "set": "swim",
+   "name": "Kou's blue swim trunks",
+   "outfit": "swim_trunks",
+   "gender": "male",
+   "item": "wd_swim_kou_blue",
+   "price": 0,
+   "color": "#2a6ad0",
+   "accent": "#f4f0e8",
+   "exclusiveTo": [
+    "kou_heio",
+    "you"
+   ],
+   "blurb": "Blue trunks. Kou gives you a matching pair when he joins."
+  },
+  {
+   "id": "swim_cleo_gold",
+   "set": "swim",
+   "name": "Cleo's gold two-piece",
+   "outfit": "swim_twopiece",
+   "gender": "female",
+   "item": "wd_swim_cleo_gold",
+   "price": 0,
+   "color": "#e0b030",
+   "accent": "#f4f0e8",
+   "free": true,
+   "exclusiveTo": "cleo_petra",
+   "blurb": "A gold two-piece bikini for beach days."
+  },
+  {
+   "id": "swim_wilma_navy",
+   "set": "swim",
+   "name": "Wilma's navy two-piece",
+   "outfit": "swim_halter",
+   "gender": "female",
+   "item": "wd_swim_wilma_navy",
+   "price": 0,
+   "color": "#1a2a5a",
+   "accent": "#f4f0e8",
+   "free": true,
+   "exclusiveTo": "wilma_portia",
+   "blurb": "A modern navy two-piece."
+  },
+  {
+   "id": "casual_wilma_blue",
+   "set": "casual",
+   "name": "Wilma's blue outfit",
+   "outfit": "custom",
+   "gender": "any",
+   "item": "wd_casual_wilma_blue",
+   "price": 0,
+   "color": "#2a5ab8",
+   "free": true,
+   "exclusiveTo": "wilma_portia",
+   "blurb": "Her alternate outfit: blue and white with a bare waist.",
+   "costume": {
+    "top": "bodice",
+    "shoulders": "bare",
+    "sleeves": "detached",
+    "skirt": "mini",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ribbon",
+     "pendant",
+     "gems"
+    ],
+    "col": {
+     "top": "#2a5ab8",
+     "skirt": "#f8f4ea",
+     "legs": "#2a5ab8",
+     "boots": "#f8f4ea",
+     "cloak": "#2a5ab8",
+     "sleeves": "#f8f4ea",
+     "trim": "#f0d060"
+    }
+   }
+  },
+  {
+   "id": "spa_robe",
+   "set": "swim",
+   "name": "Spa robe",
+   "outfit": "swim_wrap",
+   "gender": "any",
+   "item": "wd_spa_robe",
+   "price": 40,
+   "color": "#f4f0e8",
+   "accent": "#7ab8d8",
+   "blurb": "A thick spa robe, for the baths. Counts as swimwear for the swim bonus.",
+   "spa": true
+  },
+  {
+   "id": "towel_wrap",
+   "set": "swim",
+   "name": "Towel wrap",
+   "outfit": "swim_sarong",
+   "gender": "female",
+   "item": "wd_towel_wrap",
+   "price": 30,
+   "color": "#f4f0e8",
+   "accent": "#7ab8d8",
+   "blurb": "A soft towel wrap for the baths.",
+   "spa": true
+  },
+  {
+   "id": "towel_trunks",
+   "set": "swim",
+   "name": "Towel and trunks",
+   "outfit": "swim_trunks",
+   "gender": "male",
+   "item": "wd_towel_trunks",
+   "price": 25,
+   "color": "#f4f0e8",
+   "accent": "#7ab8d8",
+   "blurb": "White trunks and a towel, for the baths.",
+   "spa": true
+  }
+ ],
+ "shops": {
+  "swim": [
+   "saltby_market",
+   "hd_market",
+   "tp_market",
+   "dr_market",
+   "dr_resort",
+   "ws_stalls",
+   "cs_tidepool_lodge"
+  ],
+  "formal": [
+   "kingsreach_market",
+   "ws_counting"
+  ],
+  "casual": [
+   "kingsreach_market",
+   "saltby_market",
+   "hd_market",
+   "tp_market",
+   "dr_market",
+   "ws_stalls",
+   "applewick_market",
+   "lantern_market"
+  ],
+  "clothing": [
+   "cl_kingsreach_cloth",
+   "cl_lyceria_cloth",
+   "cl_voltgard_cloth",
+   "cl_yuhold_cloth",
+   "cl_tirtana_cloth",
+   "cl_lumot_cloth",
+   "cl_bluepier_cloth",
+   "cl_nanhai_cloth",
+   "cl_dr_tangelo_cloth",
+   "cl_ws_city_cloth",
+   "cl_saltby_cloth",
+   "cl_cairn_cloth"
+  ],
+  "swimshop": [
+   "cl_kingsreach_swim",
+   "cl_lyceria_swim",
+   "cl_voltgard_swim",
+   "cl_yuhold_swim",
+   "cl_tirtana_swim",
+   "cl_lumot_swim",
+   "cl_bluepier_swim",
+   "cl_nanhai_swim",
+   "cl_dr_tangelo_swim",
+   "cl_ws_city_swim",
+   "cl_saltby_swim",
+   "cl_cairn_swim"
+  ]
+ }
+}

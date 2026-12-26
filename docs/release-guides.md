@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Sixteen (v0.45.6)
+
+The Sixteen.
+
 ## Outfit Presets (v0.45.5)
 
 Outfit Presets.
