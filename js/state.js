@@ -78,6 +78,7 @@ function defaults() {
     slept: {},
     springs: { found: {}, dips: {}, drank: {}, buff: null, soaks: 0, soakDay: 0, soaked: {}, inHot: false, tooWarm: false },   // v0.43.1: the Spring Log
     pavilion: { bondDay: 0, uses: 0 },
+    festival: { day: 0, played: 0, bondDay: 0 },   // v0.46.4: Hamayoko Matsuri
     beach: { day: 0, done: [], bondDone: [], beachDay: 0 },   // v0.46.2: resort beach activities, per game day   // v0.46: pool pavilion service
     jade: { standing: 0, giftDay: 0, tiers: {} },   // v0.45.7: standing at the Jade Court
     bank: { mode: null, pending: null, branches: {}, lifetime: 0, visit: {} },   // v0.45.2: the Jade banks after the Bank Owner quest
@@ -4593,6 +4594,21 @@ export const bathAtTile = (tx, ty) => bathList().find(b => tx >= b.origin[0] && 
 export const poolAtTile = (tx, ty) => { const b = bathAtTile(tx, ty); return b && tx >= b.pool[0] && tx <= b.pool[2] && ty >= b.pool[1] && ty <= b.pool[3] ? b : null; };
 // ---------- v0.46 pool pavilions: outdoor pools and hot tubs on the Platinum estates behave like springs, and the lounge serves you and your followers ----------
 // ---------- v0.46.2 Platinum Resort Beach: activities for you and your followers, once a day each; three different ones make a Beach Day ----------
+// ---------- v0.46.4 Hamayoko Matsuri: every 10th day the Main Street has lanterns and carnival games ----------
+export const festival = () => D.platinum?.festival || null;
+export const festivalOn = () => { const F = festival(); return !!F && S.time.day % F.every === 0 && inHours(hourNow(), F.hours); };
+export const daysToFestival = () => { const F = festival(); return F ? (F.every - (S.time.day % F.every)) % F.every : 0; };
+export function festivalPlay(id) {
+  const F = festival(), g = F?.games.find(x => x.id === id); if (!g) return { ok: false, msg: 'No such game.' };
+  if (!festivalOn()) return { ok: false, msg: F.lines.closed };
+  if (S.gold < g.cost) return { ok: false, msg: F.lines.poor };
+  S.gold -= g.cost; const A = (S.festival ||= { day: 0, played: 0, bondDay: 0 }); A.played++;
+  const win = Math.random() < g.win; let prize = null, r = F.lines.lose;
+  if (win) { let t = Math.random(), acc = 0; for (const [item, p] of g.prizes) { acc += p; if (t < acc) { prize = item; break; } } prize ||= g.prizes[0][0]; give(prize, 1); r = F.lines.win + ' ' + (D.items.items.find(i => i.id === prize)?.name || prize) + '.'; }
+  let bonded = 0; if (g.bond && A.bondDay !== S.time.day) { A.bondDay = S.time.day; for (const pid of partyIds()) { const m = S.markbook?.met?.[pid]; if (m) { m.affection = Math.min(100, (m.affection || 0) + F.lines.bond); bonded++; } } }
+  logEvent(`Hamayoko Matsuri: ${g.name}`); emit('gold'); autosave();
+  return { ok: true, win, prize, bonded, msg: g.text.replace('{r}', r) };
+}
 export const resort = () => D.platinum?.resort || null;
 export const beachActivity = id => resort()?.activities.find(a => a.id === id) || null;
 export function beachDo(id) {

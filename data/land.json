@@ -1359,6 +1359,78 @@
     "hint": "Deepstone must be open to you first."
    },
    "blurb": "A large dwarven castle of whitewashed stone, across the street from Brightvein Jewelers. Ilsa Brightvein holds the lease and wants it lived in. It pays rent, the king will be pleased, and the deed makes you the Lord of Deepstone."
+  },
+  {
+   "id": "hm_home_1",
+   "name": "Hamayoko Machiya",
+   "place": "hamayoko_homes",
+   "rect": [
+    314,
+    316,
+    4,
+    4
+   ],
+   "size": "small",
+   "price": 1800,
+   "seller": "Pat Fishman",
+   "prebuilt": "jp_machiya",
+   "showBuilt": true,
+   "vacantLine": "Hamayoko Machiya. Shutters closed, a paper lantern unlit by the door. A sign: For sale, ask Pat Fishman of the Fishman Bay Resort.",
+   "blurb": "A vacant machiya style home steps from the beach."
+  },
+  {
+   "id": "hm_home_2",
+   "name": "Hamayoko Sukiya House",
+   "place": "hamayoko_homes",
+   "rect": [
+    321,
+    316,
+    5,
+    4
+   ],
+   "size": "medium",
+   "price": 2600,
+   "seller": "Pat Fishman",
+   "prebuilt": "jp_sukiya",
+   "showBuilt": true,
+   "vacantLine": "Hamayoko Sukiya House. Shutters closed, a paper lantern unlit by the door. A sign: For sale, ask Pat Fishman of the Fishman Bay Resort.",
+   "blurb": "A vacant sukiya style home steps from the beach."
+  },
+  {
+   "id": "hm_home_3",
+   "name": "Hamayoko Shoin House",
+   "place": "hamayoko_homes",
+   "rect": [
+    327,
+    316,
+    5,
+    4
+   ],
+   "size": "medium",
+   "price": 2800,
+   "seller": "Pat Fishman",
+   "prebuilt": "jp_shoin",
+   "showBuilt": true,
+   "vacantLine": "Hamayoko Shoin House. Shutters closed, a paper lantern unlit by the door. A sign: For sale, ask Pat Fishman of the Fishman Bay Resort.",
+   "blurb": "A vacant shoin style home steps from the beach."
+  },
+  {
+   "id": "hm_home_4",
+   "name": "Hamayoko Gassho House",
+   "place": "hamayoko_homes",
+   "rect": [
+    333,
+    316,
+    4,
+    4
+   ],
+   "size": "small",
+   "price": 1700,
+   "seller": "Pat Fishman",
+   "prebuilt": "jp_gassho",
+   "showBuilt": true,
+   "vacantLine": "Hamayoko Gassho House. Shutters closed, a paper lantern unlit by the door. A sign: For sale, ask Pat Fishman of the Fishman Bay Resort.",
+   "blurb": "A vacant gassho style home steps from the beach."
   }
  ],
  "blueprints": [
@@ -2844,6 +2916,82 @@
    "stages": [
     {
      "name": "Finished house",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "jp_machiya",
+   "name": "Hamayoko Machiya",
+   "sizes": [
+    "small"
+   ],
+   "level": 1,
+   "roof": "#6a4a3a",
+   "look": "machiya",
+   "blurb": "A Japanese style home, move-in ready. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "jp_sukiya",
+   "name": "Hamayoko Sukiya House",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#4a5a3a",
+   "look": "sukiya",
+   "blurb": "A Japanese style home, move-in ready. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "jp_shoin",
+   "name": "Hamayoko Shoin House",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#3a4a6a",
+   "look": "shoin",
+   "blurb": "A Japanese style home, move-in ready. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "jp_gassho",
+   "name": "Hamayoko Gassho House",
+   "sizes": [
+    "small"
+   ],
+   "level": 1,
+   "roof": "#7a6a4a",
+   "look": "gassho",
+   "blurb": "A Japanese style home, move-in ready. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
      "needs": {},
      "xp": 0,
      "minutes": 0

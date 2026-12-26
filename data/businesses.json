@@ -13546,6 +13546,601 @@
     }
    ],
    "proposed": true
+  },
+  "hm_yakitori": {
+   "keeper": "Goro",
+   "greeting": "Skewers over charcoal, still crackling. Sit. Eat. Tell me which one was your favorite.",
+   "proposed": true,
+   "buys": [
+    "smoked_fish"
+   ],
+   "sells": [
+    {
+     "id": "buy_hm_yakitori_yakitori_skewers",
+     "name": "Yakitori skewers",
+     "price": 18,
+     "give": {
+      "yakitori_skewers": 1
+     }
+    },
+    {
+     "id": "buy_hm_yakitori_rice_crackers",
+     "name": "Rice crackers",
+     "price": 6,
+     "give": {
+      "rice_crackers": 1
+     }
+    },
+    {
+     "id": "buy_hm_yakitori_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ]
+  },
+  "hm_sushi": {
+   "keeper": "Haruka",
+   "greeting": "Fresh from the cove this morning. Quiet fish, loud flavor.",
+   "proposed": true,
+   "buys": [
+    "smoked_fish",
+    "pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_hm_sushi_sushi_plate",
+     "name": "Sushi plate",
+     "price": 30,
+     "give": {
+      "sushi_plate": 1
+     }
+    },
+    {
+     "id": "buy_hm_sushi_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_hm_sushi_sea_salt",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ]
+  },
+  "hm_ramen": {
+   "keeper": "Daichi",
+   "greeting": "Counter seats only. The broth has been going since yesterday.",
+   "proposed": true,
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_hm_ramen_ramen_bowl",
+     "name": "Ramen bowl",
+     "price": 24,
+     "give": {
+      "ramen_bowl": 1
+     }
+    },
+    {
+     "id": "buy_hm_ramen_rice_crackers",
+     "name": "Rice crackers",
+     "price": 6,
+     "give": {
+      "rice_crackers": 1
+     }
+    },
+    {
+     "id": "buy_hm_ramen_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ]
+  },
+  "hm_mixology": {
+   "keeper": "Reiko",
+   "greeting": "No menu. I read your face and make something it would like. Sit.",
+   "proposed": true,
+   "buys": [
+    "honey",
+    "tea_leaves"
+   ],
+   "sells": [
+    {
+     "id": "buy_hm_mixology_tide_pool_fizz",
+     "name": "Tide Pool Fizz",
+     "price": 28,
+     "give": {
+      "tide_pool_fizz": 1
+     }
+    },
+    {
+     "id": "buy_hm_mixology_salt_plum_sour",
+     "name": "Salt and Plum Sour",
+     "price": 34,
+     "give": {
+      "salt_plum_sour": 1
+     }
+    },
+    {
+     "id": "buy_hm_mixology_yuzu_spritz",
+     "name": "Midnight Yuzu Spritz",
+     "price": 36,
+     "give": {
+      "yuzu_spritz": 1
+     }
+    },
+    {
+     "id": "buy_hm_mixology_mixology_flight",
+     "name": "Moonwake Tasting Flight",
+     "price": 95,
+     "give": {
+      "mixology_flight": 1
+     }
+    }
+   ]
+  },
+  "hm_club": {
+   "keeper": "Kenzo",
+   "greeting": "Doors open for the evening crowd. Bring your dancing shoes and your followers.",
+   "proposed": true,
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_hm_club_tide_pool_fizz",
+     "name": "Tide Pool Fizz",
+     "price": 30,
+     "give": {
+      "tide_pool_fizz": 1
+     }
+    },
+    {
+     "id": "buy_hm_club_yuzu_spritz",
+     "name": "Midnight Yuzu Spritz",
+     "price": 38,
+     "give": {
+      "yuzu_spritz": 1
+     }
+    },
+    {
+     "id": "buy_hm_club_rice_crackers",
+     "name": "Rice crackers",
+     "price": 7,
+     "give": {
+      "rice_crackers": 1
+     }
+    }
+   ]
+  },
+  "hm_apothecary": {
+   "keeper": "Mio",
+   "greeting": "Tonics, teas and good advice. The advice is free.",
+   "proposed": true,
+   "buys": [
+    "tea_leaves",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_hm_apothecary_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 30,
+     "give": {
+      "herbal_tonic": 1
+     }
+    },
+    {
+     "id": "buy_hm_apothecary_jamu_tonic",
+     "name": "Jamu tonic",
+     "price": 36,
+     "give": {
+      "jamu_tonic": 1
+     }
+    },
+    {
+     "id": "buy_hm_apothecary_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ]
+  },
+  "cl_unimode_cloth": {
+   "keeper": "Yuna",
+   "greeting": "Simple clothes, made well. Tap a look in the mirror to see it on you before you buy.",
+   "proposed": true,
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    },
+    {
+     "id": "bundle_casual",
+     "name": "Casual capsule: all five everyday looks",
+     "price": 190,
+     "give": {
+      "wd_casual_tee": 1,
+      "wd_casual_flannel": 1,
+      "wd_casual_sporty": 1,
+      "wd_casual_leather": 1,
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_um_tee",
+     "name": "UNIMODE Everyday tee (wardrobe)",
+     "price": 38,
+     "give": {
+      "wd_um_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_um_flannel",
+     "name": "UNIMODE Easy flannel (wardrobe)",
+     "price": 52,
+     "give": {
+      "wd_um_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_um_sport",
+     "name": "UNIMODE Active set (wardrobe)",
+     "price": 48,
+     "give": {
+      "wd_um_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_um_lounge",
+     "name": "UNIMODE Lounge set (wardrobe)",
+     "price": 44,
+     "give": {
+      "wd_um_lounge": 1
+     }
+    }
+   ],
+   "clothing": true
+  },
+  "hm_drygoods": {
+   "keeper": "Satoru",
+   "greeting": "Bread, cheese and sea salt. The whole beach lives off this shelf.",
+   "proposed": true,
+   "buys": [
+    "coconut",
+    "sea_salt"
+   ],
+   "sells": [
+    {
+     "id": "buy_hm_drygoods_bread",
+     "name": "Bread",
+     "price": 10,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_hm_drygoods_cheese",
+     "name": "Cheese",
+     "price": 24,
+     "give": {
+      "cheese": 1
+     }
+    },
+    {
+     "id": "buy_hm_drygoods_coconut",
+     "name": "Coconut",
+     "price": 9,
+     "give": {
+      "coconut": 1
+     }
+    },
+    {
+     "id": "buy_hm_drygoods_sea_salt",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ]
+  },
+  "hm_sweets": {
+   "keeper": "Akemi",
+   "greeting": "Sweets for the beach and gifts for the manor. Fans for the festival.",
+   "proposed": true,
+   "buys": [
+    "honey",
+    "berry_jam"
+   ],
+   "sells": [
+    {
+     "id": "buy_hm_sweets_apple_tart",
+     "name": "Apple tart",
+     "price": 30,
+     "give": {
+      "apple_tart": 1
+     }
+    },
+    {
+     "id": "buy_hm_sweets_berry_jam",
+     "name": "Berry jam",
+     "price": 18,
+     "give": {
+      "berry_jam": 1
+     }
+    },
+    {
+     "id": "buy_hm_sweets_honey",
+     "name": "Honey",
+     "price": 20,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "buy_hm_sweets_matsuri_fan",
+     "name": "Paper fan",
+     "price": 14,
+     "give": {
+      "matsuri_fan": 1
+     }
+    }
+   ]
+  },
+  "cl_shohan_swim": {
+   "keeper": "Taro",
+   "greeting": "Sun, salt and good fabric. Tap a look in the mirror to see it on you before you buy.",
+   "proposed": true,
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "bundle_her_beach",
+     "name": "Her beach bundle: one-piece, two-piece and sport set",
+     "price": 100,
+     "give": {
+      "wd_swim_onepiece": 1,
+      "wd_swim_twopiece": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "bundle_his_beach",
+     "name": "His beach bundle: trunks, board shorts and sport set",
+     "price": 90,
+     "give": {
+      "wd_swim_trunks": 1,
+      "wd_swim_board": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_sh_rash",
+     "name": "SHOHAN Sun rash guard (wardrobe)",
+     "price": 62,
+     "give": {
+      "wd_sh_rash": 1
+     }
+    },
+    {
+     "id": "buy_wd_sh_board",
+     "name": "SHOHAN Sun board shorts (wardrobe)",
+     "price": 54,
+     "give": {
+      "wd_sh_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_sh_wrap",
+     "name": "SHOHAN Sun wrap set (wardrobe)",
+     "price": 66,
+     "give": {
+      "wd_sh_wrap": 1
+     }
+    },
+    {
+     "id": "buy_wd_sh_halter",
+     "name": "SHOHAN Sun halter set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_sh_halter": 1
+     }
+    }
+   ],
+   "swimshop": true
   }
  },
  "investments": [

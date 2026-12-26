@@ -19,7 +19,7 @@ const RS = P.resort; assert.equal(RS.vacationers.length, 8); assert.equal(RS.act
 for (const id of RS.vacationers) { const n = N(id); assert.ok(n && n.proposed && n.resort && n.lines.length >= 2 && seen.has(n.x + ',' + n.y) && tile(n.x, n.y) === 'n', id); assert.ok(D.sprites.people[id].version === 6, id + ' V9'); assert.ok(!/\u2014/.test(JSON.stringify(n.lines))); }
 for (const a of RS.activities) { assert.ok(seen.has(a.x + ',' + a.y) && tile(a.x, a.y) === 'n', a.id + ' reachable on sand'); assert.ok(!/\u2014/.test(a.text)); }
 let sand = 0, cove = 0; for (let y = 264; y <= 297; y++) for (let x = 314; x <= 334; x++) { if (tile(x, y) === 'n') sand++; if (tile(x, y) === '~') cove++; } assert.ok(sand >= 350 && cove >= 90, `a large beach: ${sand} sand, ${cove} cove`);
-for (const [x, y] of [[327, 288], [330, 292]]) { const b = G.waterBodyAt(x, y); assert.equal(tile(x, y), '~'); } for (let x = 313; x <= 335; x++) assert.ok(tile(x, 299) === 'H' || tile(x, 300) === 'H', 'rock rim below'); assert.ok(tile(336, 280) !== '~' && !seen.has('337,280'), 'Sunmere stays sealed');
+for (const [x, y] of [[327, 288], [330, 292]]) { const b = G.waterBodyAt(x, y); assert.equal(tile(x, y), '~'); } for (let x = 313; x <= 333; x++) assert.equal(tile(x, 322), 'H', 'rock rim below the town'); assert.ok(tile(336, 280) !== '~' && !seen.has('337,280'), 'Sunmere stays sealed');
 for (const id of ['rb_grill', 'rb_sundries']) { const b = W.buildings.find(x => x.id === id); assert.ok(b && seen.has(b.door.join(',')) && D.biz.shops[id], id); }
 // activities: once a day, followers warm up, loot, buffs, Beach Day
 S.hp = 5; S.maxHp = 50; S.gold = 0; S.followers.cap = 6; const FID = P.sites.map(s => s.member).slice(0, 2); for (const id of FID) { G.meet(id); assert.ok(G.joinParty(id)); }
