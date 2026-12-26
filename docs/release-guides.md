@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Platinum Followers (v0.45.8)
+
+Platinum Followers.
+
 ## The Jade Court (v0.45.7)
 
 The Jade Court.

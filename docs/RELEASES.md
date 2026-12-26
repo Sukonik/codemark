@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.45.8 Platinum Followers** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.45.8/) · [guide](release-guides.md#platinum-followers-v0458)) 2026-12-26. v0.45.8: Platinum Followers.
+
 **v0.45.7 The Jade Court** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.45.7/) · [guide](release-guides.md#the-jade-court-v0457)) 2026-12-26. v0.45.7: The Jade Court.
 
 **v0.45.6 The Sixteen** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.45.6/) · [guide](release-guides.md#the-sixteen-v0456)) 2026-12-26. v0.45.6: The Sixteen.
@@ -870,7 +872,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.45.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.45.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.45.8** Platinum Followers | 2026-12-26 | Platinum Followers: the sixteen join your party with unique perks | [Play](https://sukonik.github.io/codemark/versions/v0.45.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.8/m/) | [source](https://github.com/Sukonik/codemark/commit/3cd68a8) |
 | **v0.45.7** The Jade Court | 2026-12-26 | The Jade Court: palace, gate, household, standing and titles, the Oldest Log | [Play](https://sukonik.github.io/codemark/versions/v0.45.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.7/m/) | [source](https://github.com/Sukonik/codemark/commit/db29337) |
 | **v0.45.6** The Sixteen | 2026-12-26 | The Sixteen: sixteen manors and owners on the island of Platinum, Meet the Sixteen quest | [Play](https://sukonik.github.io/codemark/versions/v0.45.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.6/m/) | [source](https://github.com/Sukonik/codemark/commit/907a7fa) |
 | **v0.45.5** Outfit Presets | 2026-12-26 | Outfit Presets: six Wardrobe presets for you and your party, default outfits button | [Play](https://sukonik.github.io/codemark/versions/v0.45.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.45.5/m/) | [source](https://github.com/Sukonik/codemark/commit/b5af765) |
