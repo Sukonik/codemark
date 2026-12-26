@@ -628,3 +628,11 @@ body[data-royal="papercraft"] .mbface.big{border-radius:8px}
 
 /* v0.45.2 bank ledger */
 .bk-card{padding:12px;margin:0 0 10px}.bk-card.sel{border-color:var(--gold,#e8c15a)}.bk-card b{display:block;margin-bottom:6px;font-size:15px}
+
+/* v0.45.5 outfit presets */
+.wd-presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0}
+.wd-preset{padding:12px}.wd-preset.full{border-color:var(--gold,#e8c15a)}
+.wd-preset-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}.wd-preset-head small{margin-left:auto;opacity:.7}
+.wd-preset-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.1)}
+.wd-preset.full .wd-preset-n{background:var(--gold,#e8c15a);color:#1a1d18}
+.wd-preset-list{list-style:none;margin:4px 0 8px;padding:0;font-size:13px;display:grid;gap:2px}.wd-preset-list small{opacity:.7}

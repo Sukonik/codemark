@@ -783,15 +783,23 @@ function wdDrawTo(cv, person, st, color) {
   if (!cv || !st) return; const rec = G.outfitPreview(person, st, color || null); if (!rec) return;
   try { const f = v6frame(rec, 'idle', 0), c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height); c.imageSmoothingEnabled = false; c.drawImage(f, 0, 0, cv.width, cv.height); } catch (e) { /* no preview */ }
 }
+function presetsHtml() {
+  const first = id => id === 'you' ? 'You' : G.wardrobeName(id).split(' ')[0], sets = G.WD().sets, ic = id => sets.find(s => s.id === id)?.icon || '';
+  return `<div class="wd-presets">${G.PRESET_SLOTS.map(n => { const p = G.outfitPreset(n);
+    return `<div class="r-card wd-preset${p ? ' full' : ''}"><div class="wd-preset-head"><span class="wd-preset-n">${n}</span><b>Preset ${n}</b><small>${p ? 'Saved on day ' + p.at : 'Empty'}</small></div>${p ? `<ul class="wd-preset-list">${G.presetSummary(p).map(r => `<li><span aria-hidden="true">${ic(r.set)}</span>${esc(r.name)} <small>${esc(sets.find(s => s.id === r.set)?.name || 'Everyday')}</small></li>`).join('')}</ul>` : '<p class="fmeta">Dress everyone the way you like, then save it here.</p>'}
+      <div class="btns"><button class="primary" data-w="preset-apply" data-v="${n}" ${p ? '' : 'disabled'}>Apply ${n}</button><button class="ghost" data-w="preset-save" data-v="${n}">${p ? 'Overwrite' : 'Save'} ${n}</button>${p ? `<button class="ghost" data-w="preset-clear" data-v="${n}" aria-label="Clear preset ${n}">Clear</button>` : ''}</div></div>`; }).join('')}</div>
+    <h3 class="section">Default outfits</h3><div class="btns"><button class="ghost" data-w="wear" data-v="everyday">${G.wornSet('you') === 'everyday' ? 'Wearing Every Day Clothes' : 'Wear Every Day Clothes'}</button><button class="ghost" data-w="partydefault">Return my Party to Default Outfits</button></div><small>Default outfits are everyday clothes in their original colors.</small>`;
+}
 function renderWardrobe() {
   const people = G.wardrobePeople(); if (!people.includes(wdPerson)) wdPerson = 'you';
   const worn = G.wornSet(wdPerson), set = wdSet || worn, sets = G.WD().sets, setDef = sets.find(s => s.id === set) || sets[0], first = id => id === 'you' ? 'You' : G.wardrobeName(id).split(' ')[0];
   let h = `<p class="fmeta">Outfits are cosmetic. Swimwear can be worn anywhere; its swimming XP bonus counts only while the wearer swims (+${G.WD().bonus.swimHeroPct}% for you, +${G.WD().bonus.swimFollowerPct}% for each follower in swimwear, up to +${G.WD().bonus.swimCapPct}%). Right now: <b>+${G.swimBonusPct()}%</b>.</p>`;
   h += `<div class="wd-people" role="tablist" aria-label="Who to dress">${people.map(id => `<button class="wd-person${id === wdPerson ? ' on' : ''}" role="tab" aria-selected="${id === wdPerson}" data-w="person" data-v="${id}"><span class="wd-face" style="--c:${id === 'you' ? '#3a6ab0' : G.npcInfo(id)?.cloak || '#556'}">${esc(first(id)[0])}</span><b>${esc(first(id))}</b><small>${esc(sets.find(s => s.id === G.wornSet(id))?.name || 'Everyday')}</small></button>`).join('')}</div>`;
-  h += `<div class="wd-sets" role="tablist" aria-label="Outfit sets">${sets.map(s => `<button class="wd-set${s.id === set ? ' on' : ''}" role="tab" aria-selected="${s.id === set}" data-w="set" data-v="${s.id}"><span aria-hidden="true">${s.icon || ''}</span><b>${esc(s.name)}</b>${s.id === worn ? '<i>worn</i>' : ''}</button>`).join('')}</div><p class="fmeta wd-blurb">${esc(setDef.blurb)}</p>`;
+  h += `<div class="wd-sets" role="tablist" aria-label="Outfit sets">${sets.map(s => `<button class="wd-set${s.id === set ? ' on' : ''}" role="tab" aria-selected="${s.id === set}" data-w="set" data-v="${s.id}"><span aria-hidden="true">${s.icon || ''}</span><b>${esc(s.name)}</b>${s.id === worn ? '<i>worn</i>' : ''}</button>`).join('')}<button class="wd-set${set === 'presets' ? ' on' : ''}" role="tab" aria-selected="${set === 'presets'}" data-w="set" data-v="presets"><span aria-hidden="true">🤖</span><b>Presets</b></button></div><p class="fmeta wd-blurb">${set === 'presets' ? 'Save what you and your followers are wearing as a preset (six slots), apply it later, or send everyone back to default outfits.' : esc(setDef.blurb)}</p>`;
+  if (set === 'presets') return h + presetsHtml();
   if (set === 'everyday') {
     const own = wdPerson !== 'you' && G.followerWardrobeAvailable(wdPerson), chosen = own ? G.followerWardrobe(wdPerson) : null;
-    h += `<div class="btns" style="margin-top:8px"><button class="${worn === 'everyday' ? 'primary' : 'ghost'}" data-w="wear" data-v="everyday">${worn === 'everyday' ? 'Wearing everyday clothes' : 'Wear everyday clothes'}</button></div>`;
+    h += `<div class="btns" style="margin-top:8px"><button class="${worn === 'everyday' ? 'primary' : 'ghost'}" data-w="wear" data-v="everyday">${worn === 'everyday' ? 'Wearing Every Day Clothes' : 'Wear Every Day Clothes'}</button><button class="ghost" data-w="partydefault">Return my Party to Default Outfits</button></div>`;
     if (own) h += `<div class="fquest"><b>Clothing colors</b><div class="btns"><button class="${!chosen ? 'primary' : 'ghost'}" data-w="ecolor" data-v="original">Original</button>${G.WARDROBE_PRESETS.map(p => `<button class="${chosen?.id === p.id ? 'primary' : 'ghost'}" data-w="ecolor" data-v="${p.id}">${p.name}</button>`).join('')}<label class="ghost" style="padding:6px 10px">Custom <input type="color" data-w="ecustom" value="${chosen?.color || G.D.sprites.people[wdPerson].primary}"></label></div></div>`;
     else h += `<p class="fmeta">Your everyday look comes from your crest colors and your gear.</p>`;
     return h;
@@ -813,11 +821,15 @@ function bindWardrobe(body) {
   body.onchange = e => { const t = e.target; if (t.matches('[data-w="ecustom"]')) { G.setFollowerWardrobe(wdPerson, 'custom', t.value); renderSheet(); } else if (t.matches('[data-w="ccustom"]')) { const set = wdSet || G.wornSet(wdPerson); wdTry = t.value; if (wdPick) G.setOutfit(wdPerson, set, wdPick, t.value); renderSheet(); } };
   body.onclick = e => {
     const b = e.target.closest('[data-w]'); if (!b) return; const a = b.dataset.w, v = b.dataset.v, set = wdSet || G.wornSet(wdPerson);
-    if (a === 'person') { wdPerson = v; wdSet = null; wdPick = null; wdTry = null; }
+    if (a === 'person') { wdPerson = v; if (wdSet !== 'presets') wdSet = null; wdPick = null; wdTry = null; }
     else if (a === 'pick') { wdPick = v; }
     else if (a === 'filter') { wdFilter = v; }
     else if (a === 'set') { wdSet = v; wdPick = null; wdTry = null; if (v === 'everyday') { /* browse only; Wear everyday clothes puts them on */ } }
-    else if (a === 'wear') G.setWornSet(wdPerson, v);
+    else if (a === 'wear') { G.setWornSet(a === 'wear' && wdSet === 'presets' ? 'you' : wdPerson, v); if (wdSet === 'presets') toast('You are wearing every day clothes.', 'good'); }
+    else if (a === 'preset-save') { if (G.savePreset(v)) toast(`Preset ${v} saved: everyone's outfit.`, 'good'); }
+    else if (a === 'preset-apply') { const r = G.applyPreset(v); if (r) toast(r.applied ? `Preset ${v} applied to ${r.applied} ${r.applied === 1 ? 'person' : 'people'}.${r.skipped ? ` ${r.skipped} not here right now.` : ''}` : 'Nobody from that preset is here right now.', r.applied ? 'good' : ''); }
+    else if (a === 'preset-clear') { G.clearPreset(v); toast(`Preset ${v} cleared.`, ''); }
+    else if (a === 'partydefault') { const n = G.partyToDefault(); toast(n ? 'Your party is back in default outfits.' : 'No followers to change.', n ? 'good' : ''); }
     else if (a === 'ecolor') G.setFollowerWardrobe(wdPerson, v);
     else if (a === 'style') { wdPick = v; if (G.setOutfit(wdPerson, set, v)) toast(`${G.wardrobeName(wdPerson).split(' ')[0]} puts on the ${G.WD().styles.find(s => s.id === v).name.toLowerCase()}.`, 'good'); }
     else if (a === 'color') { wdTry = v; if (wdPick) G.setOutfit(wdPerson, set, wdPick, v); }   // preview the color; recolor it too when you own it

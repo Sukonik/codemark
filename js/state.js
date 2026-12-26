@@ -97,7 +97,7 @@ function defaults() {
     guilds: {},
     weapons: [],
     equipped: null,
-    favorites: [], wheelNote: null, destinations: { seen: {} }, dragon: { riding: false }, swim: { on: false, tiles: 0, acc: 0 }, wardrobe: { worn: {}, sets: {} },   // v0.40.9.4: destinations you have walked into
+    favorites: [], wheelNote: null, destinations: { seen: {} }, dragon: { riding: false }, swim: { on: false, tiles: 0, acc: 0 }, wardrobe: { worn: {}, sets: {}, presets: {} },   // v0.45.5: six outfit presets for you and your party. v0.40.9.4: destinations you have walked into
    
     weaponsFound: [],
     seenWeapons: [],
@@ -4610,6 +4610,30 @@ export function outfitFor(id, style, color) {   // the recipe fields an outfit s
 }
 export function outfitPatch(id) { const c = outfitChoice(id); return c ? outfitFor(id, c.style, c.color) : null; }
 const refreshWardrobe = id => { emit(id === 'you' ? 'look' : 'follower-wardrobe', { id }); emit('wardrobe', { id }); autosave(); };
+// ---------- v0.45.5 outfit presets: save what everyone is wearing (up to six), apply it later, or go back to default outfits ----------
+export const PRESET_SLOTS = [1, 2, 3, 4, 5, 6];
+export const outfitPreset = slot => S.wardrobe?.presets?.[slot] || null;
+export function presetSummary(p) { return Object.entries(p.people).map(([id, v]) => ({ id, name: id === 'you' ? 'You' : (npcInfo(id)?.name || id).split(' ')[0], set: v.worn })); }
+export function savePreset(slot) {
+  if (!PRESET_SLOTS.includes(+slot)) return false; const w = (S.wardrobe ||= { worn: {}, sets: {}, presets: {} }); const people = {};
+  for (const id of wardrobePeople()) people[id] = { worn: wornSet(id), sets: JSON.parse(JSON.stringify(w.sets?.[id] || {})), ecolor: id === 'you' ? null : (S.followers.wardrobe?.[id] ? { ...S.followers.wardrobe[id] } : null) };
+  (w.presets ||= {})[slot] = { at: S.time.day, people }; logEvent(`Saved outfit preset ${slot}`); autosave(); return true;
+}
+export function clearPreset(slot) { if (!S.wardrobe?.presets?.[slot]) return false; delete S.wardrobe.presets[slot]; autosave(); return true; }
+export function applyPreset(slot) {   // who is available now gets their saved look; a style you no longer own is skipped; people not saved are left alone
+  const p = outfitPreset(slot); if (!p) return null; const here = new Set(wardrobePeople()); let applied = 0, skipped = 0;
+  for (const [id, v] of Object.entries(p.people)) {
+    if (!here.has(id)) { skipped++; continue; }
+    for (const [set, c] of Object.entries(v.sets || {})) if (c?.style) setOutfit(id, set, c.style, c.color);
+    if (id !== 'you') { if (v.ecolor) setFollowerWardrobe(id, v.ecolor.id === 'custom' ? 'custom' : v.ecolor.id, v.ecolor.color); else setFollowerWardrobe(id, 'original'); }
+    setWornSet(id, v.worn); applied++;
+  }
+  logEvent(`Applied outfit preset ${slot}`); autosave(); return { applied, skipped };
+}
+export function partyToDefault() {   // everyone but you goes back to their own default outfit and colors
+  let n = 0; for (const id of wardrobePeople()) { if (id === 'you') continue; setWornSet(id, 'everyday'); if (S.followers.wardrobe?.[id]) setFollowerWardrobe(id, 'original'); n++; }
+  logEvent('Returned the party to default outfits'); autosave(); return n;
+}
 export function setWornSet(id, set) { if (!WD().sets.some(s => s.id === set)) return false; (S.wardrobe ||= { worn: {}, sets: {} }).worn[id] = set; refreshWardrobe(id); return true; }
 export function setOutfit(id, set, styleId, color) {
   const st = WD().styles.find(s => s.id === styleId && s.set === set); if (!st || !styleFits(st, id) || !styleOwned(st)) return false;
