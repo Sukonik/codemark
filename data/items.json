@@ -5120,12 +5120,12 @@
   },
   {
    "id": "wd_kg_tsu_yakushi_summer",
-   "name": "Tsu's summer outfit",
+   "name": "Tsu's summer white outfit",
    "value": 0,
-   "color": "#f2efe6",
+   "color": "#f6f3ea",
    "icon": "gem",
    "cat": "cosmetic",
-   "blurb": "Tsu's summer outfit. A Kunai Guild outfit for Tsu Yakushi. DRAFT. Open the Wardrobe tab to wear it."
+   "blurb": "Tsu's summer white outfit. A Kunai Guild outfit for Tsu Yakushi. DRAFT. Open the Wardrobe tab to wear it."
   },
   {
    "id": "wd_kg_sake_daien_autumn",
@@ -5270,6 +5270,15 @@
    "icon": "gem",
    "cat": "cosmetic",
    "blurb": "Kuri's white outfit. A Kunai Guild outfit for Kuri Seiren. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_tsu_yakushi_kimono",
+   "name": "Tsu's lilac kimono",
+   "value": 0,
+   "color": "#b8a8d8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Tsu's lilac kimono. A Kunai Guild outfit for Tsu Yakushi. DRAFT. Open the Wardrobe tab to wear it."
   }
  ],
  "fishing": {

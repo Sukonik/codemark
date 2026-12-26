@@ -36888,7 +36888,7 @@
    "species": "human",
    "gender": "female",
    "body": "lean",
-   "hairstyle": "twinlow",
+   "hairstyle": "leftponytail",
    "headwear": "none",
    "face": "soft",
    "expression": "smile",
@@ -36897,7 +36897,7 @@
    "asymmetry": "none",
    "pose": "graceful",
    "flow": "scarf",
-   "primary": "#b8a8d8",
+   "primary": "#2f9a78",
    "accent": "#f4f0e8",
    "shade": "#1a1418",
    "skin": "#e4b48c",
@@ -36927,29 +36927,30 @@
    "age_inferred": true,
    "kingdom": "Platinum (Kingdom 9)",
    "costume": {
-    "top": "robe",
+    "top": "tunic",
     "shoulders": "covered",
-    "sleeves": "none",
-    "skirt": "mini",
-    "legs": "thighhigh",
+    "sleeves": "long",
+    "skirt": "bloomers",
+    "legs": "stockings",
     "boots": "short",
     "cloak": "none",
     "extras": [
-     "obi"
+     "ninjabelt",
+     "armlets"
     ],
     "col": {
-     "top": "#b8a8d8",
-     "skirt": "#b8a8d8",
-     "legs": "#1c1c24",
-     "boots": "#2a2a34",
-     "cloak": "#1f2c58",
-     "sleeves": "#b8a8d8",
+     "top": "#2f9a78",
+     "skirt": "#1f2c58",
+     "legs": "#e4b48c",
+     "boots": "#7a5aa8",
+     "cloak": "#2a4a32",
+     "sleeves": "#3aaa86",
      "trim": "#f4f0e8"
     }
    },
-   "clean": true,
    "smooth": true,
-   "handsForward": true
+   "handsForward": true,
+   "clean": true
   },
   "elder_mori": {
    "version": 6,
@@ -37019,8 +37020,8 @@
      "trim": "#c8a860"
     }
    },
-   "clean": true,
-   "handsForward": true
+   "handsForward": true,
+   "clean": true
   },
   "aiko_kondo": {
    "version": 6,

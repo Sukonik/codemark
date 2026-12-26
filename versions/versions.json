@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.46.14",
+   "name": "Tsu Ponytail",
+   "date": "2026-12-26",
+   "commit": "ca708ca",
+   "summary": "Tsu gets a long side ponytail like Kuri's, mirrored to the left with a curl at the end and a jade tie, and a clear face. Her default outfit is now jade green with navy shorts, bare legs and purple slippers. Her second outfit is a summery white one, and her third is the lilac kimono.",
+   "highlights": [
+    "Tsu: long left side ponytail with a curl and a jade tie",
+    "Outfit one: jade green, navy shorts, bare legs, purple slippers",
+    "Outfit two: summery white; outfit three: the lilac kimono",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "guild-default.png",
+    "guild-alt.png"
+   ]
+  },
+  {
    "version": "v0.46.13",
    "name": "Tsu, Kuri and Tem",
    "date": "2026-12-26",
