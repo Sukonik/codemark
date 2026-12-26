@@ -485,6 +485,46 @@
     "A small board at the village edge: Kagemori. Quiet feet.",
     "You did not hear anyone behind you. You are fairly sure someone is there."
    ]
+  },
+  {
+   "id": "sign_terrace_plot_1",
+   "x": 303,
+   "y": 251,
+   "title": "Terrace plot",
+   "lines": [
+    "Stakes and red cord mark out a wide plot on the south shore. A board: Reserved for an estate town. Surveyors expected.",
+    "A smaller notice below: more land for the houses of Platinum. Not yet built."
+   ]
+  },
+  {
+   "id": "sign_terrace_plot_2",
+   "x": 309,
+   "y": 251,
+   "title": "Terrace plot",
+   "lines": [
+    "Stakes and red cord mark out a wide plot on the south shore. A board: Reserved for an estate town. Surveyors expected.",
+    "A smaller notice below: more land for the houses of Platinum. Not yet built."
+   ]
+  },
+  {
+   "id": "sign_terrace_pier",
+   "x": 305,
+   "y": 258,
+   "title": "Terrace Pier",
+   "lines": [
+    "A weathered board: Platinum Terrace Pier. Sea lane south: closed to private craft.",
+    "Maritime Guild notice: two islands lie along the lane, not yet charted. Kingdom 10 lies beyond them. Soon."
+   ]
+  },
+  {
+   "id": "sign_terrace_bridge",
+   "x": 280,
+   "y": 185,
+   "title": "The Terrace Bridge",
+   "lines": [
+    "A wide plank bridge over the channel, rails of red-lacquered wood.",
+    "A brass plate: To the Platinum Terrace. Pavilions, gardens and the south pier."
+   ]
   }
  ],
  "stones": [
@@ -733,6 +773,430 @@
     231,
     195
    ]
+  },
+  {
+   "id": "pool_01",
+   "estate": "01",
+   "annex": true,
+   "name": "Timberlake Grand Manor Pool Pavilion",
+   "deck": [
+    294,
+    194,
+    305,
+    201
+   ],
+   "pool": [
+    295,
+    195,
+    300,
+    197
+   ],
+   "tub": [
+    302,
+    195,
+    304,
+    197
+   ],
+   "lounge": [
+    296,
+    199,
+    304,
+    200
+   ],
+   "service": [
+    300,
+    200
+   ],
+   "attendant": "rosa_lindgren",
+   "loungers": [
+    [
+     296,
+     199
+    ],
+    [
+     298,
+     199
+    ],
+    [
+     300,
+     199
+    ]
+   ],
+   "umbrella": [
+    304,
+    199
+   ]
+  },
+  {
+   "id": "pool_05",
+   "estate": "05",
+   "annex": true,
+   "name": "Goldhaven Grand Estate Pool Pavilion",
+   "deck": [
+    307,
+    194,
+    318,
+    201
+   ],
+   "pool": [
+    308,
+    195,
+    313,
+    197
+   ],
+   "tub": [
+    315,
+    195,
+    317,
+    197
+   ],
+   "lounge": [
+    309,
+    199,
+    317,
+    200
+   ],
+   "service": [
+    313,
+    200
+   ],
+   "attendant": "hana_norwood",
+   "loungers": [
+    [
+     309,
+     199
+    ],
+    [
+     311,
+     199
+    ],
+    [
+     313,
+     199
+    ]
+   ],
+   "umbrella": [
+    317,
+    199
+   ]
+  },
+  {
+   "id": "pool_10",
+   "estate": "10",
+   "annex": true,
+   "name": "Velvet Theatre Palace Pool Pavilion",
+   "deck": [
+    294,
+    204,
+    305,
+    211
+   ],
+   "pool": [
+    295,
+    205,
+    300,
+    207
+   ],
+   "tub": [
+    302,
+    205,
+    304,
+    207
+   ],
+   "lounge": [
+    296,
+    209,
+    304,
+    210
+   ],
+   "service": [
+    300,
+    210
+   ],
+   "attendant": "priya_tamsin",
+   "loungers": [
+    [
+     296,
+     209
+    ],
+    [
+     298,
+     209
+    ],
+    [
+     300,
+     209
+    ]
+   ],
+   "umbrella": [
+    304,
+    209
+   ]
+  },
+  {
+   "id": "pool_11",
+   "estate": "11",
+   "annex": true,
+   "name": "Diamond Court Estate Pool Pavilion",
+   "deck": [
+    307,
+    204,
+    318,
+    211
+   ],
+   "pool": [
+    308,
+    205,
+    313,
+    207
+   ],
+   "tub": [
+    315,
+    205,
+    317,
+    207
+   ],
+   "lounge": [
+    309,
+    209,
+    317,
+    210
+   ],
+   "service": [
+    313,
+    210
+   ],
+   "attendant": "rafe_fernhill",
+   "loungers": [
+    [
+     309,
+     209
+    ],
+    [
+     311,
+     209
+    ],
+    [
+     313,
+     209
+    ]
+   ],
+   "umbrella": [
+    317,
+    209
+   ]
+  },
+  {
+   "id": "pool_12",
+   "estate": "12",
+   "annex": true,
+   "name": "Lucky Gold Palace Pool Pavilion",
+   "deck": [
+    294,
+    214,
+    305,
+    221
+   ],
+   "pool": [
+    295,
+    215,
+    300,
+    217
+   ],
+   "tub": [
+    302,
+    215,
+    304,
+    217
+   ],
+   "lounge": [
+    296,
+    219,
+    304,
+    220
+   ],
+   "service": [
+    300,
+    220
+   ],
+   "attendant": "wes_bellamy",
+   "loungers": [
+    [
+     296,
+     219
+    ],
+    [
+     298,
+     219
+    ],
+    [
+     300,
+     219
+    ]
+   ],
+   "umbrella": [
+    304,
+    219
+   ]
+  },
+  {
+   "id": "pool_13",
+   "estate": "13",
+   "annex": true,
+   "name": "Ruby Crown Villa Pool Pavilion",
+   "deck": [
+    307,
+    214,
+    318,
+    221
+   ],
+   "pool": [
+    308,
+    215,
+    313,
+    217
+   ],
+   "tub": [
+    315,
+    215,
+    317,
+    217
+   ],
+   "lounge": [
+    309,
+    219,
+    317,
+    220
+   ],
+   "service": [
+    313,
+    220
+   ],
+   "attendant": "ugo_fernhill",
+   "loungers": [
+    [
+     309,
+     219
+    ],
+    [
+     311,
+     219
+    ],
+    [
+     313,
+     219
+    ]
+   ],
+   "umbrella": [
+    317,
+    219
+   ]
+  },
+  {
+   "id": "pool_15",
+   "estate": "15",
+   "annex": true,
+   "name": "Moonlight Caribbean Estate Pool Pavilion",
+   "deck": [
+    294,
+    224,
+    305,
+    231
+   ],
+   "pool": [
+    295,
+    225,
+    300,
+    227
+   ],
+   "tub": [
+    302,
+    225,
+    304,
+    227
+   ],
+   "lounge": [
+    296,
+    229,
+    304,
+    230
+   ],
+   "service": [
+    300,
+    230
+   ],
+   "attendant": "wes_rowan",
+   "loungers": [
+    [
+     296,
+     229
+    ],
+    [
+     298,
+     229
+    ],
+    [
+     300,
+     229
+    ]
+   ],
+   "umbrella": [
+    304,
+    229
+   ]
+  },
+  {
+   "id": "pool_16",
+   "estate": "16",
+   "annex": true,
+   "name": "Golden Orchid Palace Pool Pavilion",
+   "deck": [
+    307,
+    224,
+    318,
+    231
+   ],
+   "pool": [
+    308,
+    225,
+    313,
+    227
+   ],
+   "tub": [
+    315,
+    225,
+    317,
+    227
+   ],
+   "lounge": [
+    309,
+    229,
+    317,
+    230
+   ],
+   "service": [
+    313,
+    230
+   ],
+   "attendant": "pavel_marlow",
+   "loungers": [
+    [
+     309,
+     229
+    ],
+    [
+     311,
+     229
+    ],
+    [
+     313,
+     229
+    ]
+   ],
+   "umbrella": [
+    317,
+    229
+   ]
   }
  ],
  "pavilion": {
@@ -855,6 +1319,56 @@
     280,
     193
    ]
+  },
+  {
+   "id": "eh_16",
+   "estate": "16",
+   "name": "Orchid Market Lane",
+   "shops": [
+    "eh_16_1",
+    "eh_16_2",
+    "eh_16_3"
+   ],
+   "rect": [
+    294,
+    236,
+    316,
+    245
+   ],
+   "annex": true
   }
- ]
+ ],
+ "plots": [
+  {
+   "id": "terrace_plot_1",
+   "rect": [
+    298,
+    245,
+    304,
+    250
+   ],
+   "note": "future estate town"
+  },
+  {
+   "id": "terrace_plot_2",
+   "rect": [
+    308,
+    245,
+    314,
+    250
+   ],
+   "note": "future estate town"
+  }
+ ],
+ "future": {
+  "_note": "v0.46.1 (DRAFT). The Southern Lane leads from the Terrace pier toward the two key islands and Kingdom 10. The gate k10_lane_gate (flag k10Open) stays closed until those slices are built.",
+  "lane": [
+   300,
+   262,
+   312,
+   298
+  ],
+  "gate": "k10_lane_gate",
+  "flag": "k10Open"
+ }
 }

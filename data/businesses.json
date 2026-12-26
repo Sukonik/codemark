@@ -13258,6 +13258,67 @@
     }
    ],
    "proposed": true
+  },
+  "eh_16_1": {
+   "keeper": "Orchid Nursery keeper",
+   "greeting": "Welcome to Orchid Nursery. We are a short walk from the manor and the very long way from the harbor.",
+   "buys": [
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_ham_honey4",
+     "name": "Honey",
+     "price": 19,
+     "give": {
+      "honey": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "eh_16_2": {
+   "keeper": "Night Market Stall keeper",
+   "greeting": "Welcome to Night Market Stall. We are a short walk from the manor and the very long way from the harbor.",
+   "buys": [
+    "pearl",
+    "smoked_fish"
+   ],
+   "sells": [
+    {
+     "id": "buy_ham_tea4",
+     "name": "Green tea",
+     "price": 15,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_ham_tart4",
+     "name": "Apple tart",
+     "price": 32,
+     "give": {
+      "apple_tart": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "eh_16_3": {
+   "keeper": "Lamp and Lute keeper",
+   "greeting": "Welcome to Lamp and Lute. We are a short walk from the manor and the very long way from the harbor.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_ham_bread4",
+     "name": "Bread",
+     "price": 11,
+     "give": {
+      "bread": 1
+     }
+    }
+   ],
+   "proposed": true
   }
  },
  "investments": [

@@ -19036,8 +19036,8 @@
   {
    "id": "rosa_lindgren",
    "name": "Rosa Lindgren",
-   "x": 243,
-   "y": 162,
+   "x": 303,
+   "y": 200,
    "cloak": "#8a4a7a",
    "skin": "#d8a878",
    "role": "Waiter at Timberlake Grand Manor",
@@ -19054,7 +19054,8 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 staff",
    "estate": "01",
-   "staffRole": "Waiter"
+   "staffRole": "Waiter",
+   "pavilion": "pool_01"
   },
   {
    "id": "mei_maddox",
@@ -19476,8 +19477,8 @@
   {
    "id": "hana_norwood",
    "name": "Hana Norwood",
-   "x": 258,
-   "y": 223,
+   "x": 310,
+   "y": 200,
    "cloak": "#c9a43a",
    "skin": "#d8a878",
    "role": "Waiter at Goldhaven Grand Estate",
@@ -19494,7 +19495,8 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 staff",
    "estate": "05",
-   "staffRole": "Waiter"
+   "staffRole": "Waiter",
+   "pavilion": "pool_05"
   },
   {
    "id": "tobias_bellamy",
@@ -20028,8 +20030,8 @@
   {
    "id": "priya_tamsin",
    "name": "Priya Tamsin",
-   "x": 261,
-   "y": 168,
+   "x": 303,
+   "y": 210,
    "cloak": "#a04a6a",
    "skin": "#d8a878",
    "role": "Butler at Velvet Theatre Palace",
@@ -20046,7 +20048,8 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 staff",
    "estate": "10",
-   "staffRole": "Butler"
+   "staffRole": "Butler",
+   "pavilion": "pool_10"
   },
   {
    "id": "thea_norwood",
@@ -20258,8 +20261,8 @@
   {
    "id": "rafe_fernhill",
    "name": "Rafe Fernhill",
-   "x": 270,
-   "y": 149,
+   "x": 310,
+   "y": 210,
    "cloak": "#9ab0c8",
    "skin": "#d8a878",
    "role": "Waiter at Diamond Court Estate",
@@ -20276,7 +20279,8 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 staff",
    "estate": "11",
-   "staffRole": "Waiter"
+   "staffRole": "Waiter",
+   "pavilion": "pool_11"
   },
   {
    "id": "kaia_bellamy",
@@ -20373,8 +20377,8 @@
   {
    "id": "wes_bellamy",
    "name": "Wes Bellamy",
-   "x": 273,
-   "y": 151,
+   "x": 303,
+   "y": 220,
    "cloak": "#d0a030",
    "skin": "#d8a878",
    "role": "Waiter at Lucky Gold Palace",
@@ -20391,7 +20395,8 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 staff",
    "estate": "12",
-   "staffRole": "Waiter"
+   "staffRole": "Waiter",
+   "pavilion": "pool_12"
   },
   {
    "id": "fia_winslow",
@@ -20511,8 +20516,8 @@
   {
    "id": "ugo_fernhill",
    "name": "Ugo Fernhill",
-   "x": 268,
-   "y": 207,
+   "x": 310,
+   "y": 220,
    "cloak": "#a02a3a",
    "skin": "#d8a878",
    "role": "Waiter at Ruby Crown Villa",
@@ -20529,7 +20534,8 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 staff",
    "estate": "13",
-   "staffRole": "Waiter"
+   "staffRole": "Waiter",
+   "pavilion": "pool_13"
   },
   {
    "id": "mei_thornby",
@@ -20696,8 +20702,8 @@
   {
    "id": "wes_rowan",
    "name": "Wes Rowan",
-   "x": 221,
-   "y": 236,
+   "x": 303,
+   "y": 230,
    "cloak": "#5a4a8a",
    "skin": "#d8a878",
    "role": "Waiter at Moonlight Caribbean Estate",
@@ -20714,7 +20720,8 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 staff",
    "estate": "15",
-   "staffRole": "Waiter"
+   "staffRole": "Waiter",
+   "pavilion": "pool_15"
   },
   {
    "id": "kira_bellamy",
@@ -20834,8 +20841,8 @@
   {
    "id": "pavel_marlow",
    "name": "Pavel Marlow",
-   "x": 258,
-   "y": 242,
+   "x": 310,
+   "y": 230,
    "cloak": "#c0802a",
    "skin": "#d8a878",
    "role": "Valet at Golden Orchid Palace",
@@ -20852,7 +20859,8 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 staff",
    "estate": "16",
-   "staffRole": "Valet"
+   "staffRole": "Valet",
+   "pavilion": "pool_16"
   },
   {
    "id": "zoe_winslow",
