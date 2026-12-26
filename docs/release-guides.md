@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Full Guild (v0.46.9)
+
+Full Guild.
+
 ## Kunai Guild (v0.46.8)
 
 Kunai Guild.
