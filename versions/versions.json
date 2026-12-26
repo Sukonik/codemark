@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.46.9",
+   "name": "Full Guild",
+   "date": "2026-12-26",
+   "commit": "61de4a3",
+   "summary": "The Kunai Guild is complete. All eleven names from the plan were already in, but three more ninjas of Kagemori (Elder Mori, Sumi and Ren) were not recruitable. They now are, which makes fourteen members: nine in Kagemori with Tsu and five on the road. Every member's dialogue is now entirely their own: 350 lines, none shared between two people, with eight join lines, four kinship, six romance and more for later.",
+   "highlights": [
+    "Elder Mori, Sumi and Ren are now recruitable followers with their own perks",
+    "Fourteen Guild members: nine in Kagemori, five traveling, eight women and six men",
+    "350 unique lines: no line is shared between two people",
+    "The Guild board and roster list all fourteen",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "tsu-village.png",
+    "tsu-menu.png",
+    "guild-roster.png",
+    "phone-tsu-menu.png",
+    "phone-guild-roster.png"
+   ]
+  },
+  {
    "version": "v0.46.8",
    "name": "Kunai Guild",
    "date": "2026-12-26",

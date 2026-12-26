@@ -83,6 +83,27 @@
    "home": "kingsreach"
   },
   {
+   "id": "elder_mori",
+   "name": "Elder Mori",
+   "where": "Kagemori, Kingdom 9",
+   "stays": "The Elder's House",
+   "home": "village"
+  },
+  {
+   "id": "sumi_tea",
+   "name": "Sumi",
+   "where": "Kagemori, Kingdom 9",
+   "stays": "The rooms behind the Shadowleaf Tea House",
+   "home": "village"
+  },
+  {
+   "id": "ren_yard",
+   "name": "Ren",
+   "where": "Kagemori, Kingdom 9",
+   "stays": "The Training Yard barracks",
+   "home": "village"
+  },
+  {
    "id": "tomoe_kazami",
    "name": "Tomoe Kazami",
    "where": "Nanhai, Kingdom 8",
@@ -96,7 +117,10 @@
   "rikuto_ishizuka",
   "inori_hanamura",
   "tenko_maruyama",
-  "shoji_mushiya"
+  "shoji_mushiya",
+  "elder_mori",
+  "sumi_tea",
+  "ren_yard"
  ],
  "abroad": [
   "nobu_hanabi",
@@ -105,11 +129,7 @@
   "shinjiro_kumo",
   "tomoe_kazami"
  ],
- "staff": [
-  "elder_mori",
-  "sumi_tea",
-  "ren_yard"
- ],
+ "staff": [],
  "lines": {
   "need": "A kunai is only as good as the hand that throws it, and the Guild is more than one hand. Bring me someone from the Guild and I will show you what the storm can do.",
   "ready": "You brought {who}. Good. Then you are ready. Take this. It is the Storm Kunai: it reaches as far as a bow, it stuns what it hits and the shock jumps to the next enemy. Throw it well.",

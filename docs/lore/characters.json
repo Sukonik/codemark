@@ -12954,6 +12954,45 @@
     },
     "setting": "Kingdom 9",
     "proposed": true
+   },
+   {
+    "name": "Elder Mori",
+    "where": "Kagemori, Kingdom 9",
+    "who": "Elder of Kagemori and keeper of the Guild's old stories, age 71. Member of the Kunai Guild.",
+    "unique": "Kunai Guild member and follower. Lives in Kagemori.",
+    "design": {
+     "appearance": "See sprite recipe (V9).",
+     "signature": "Elder Mori",
+     "hook": "Elder of Kagemori and keeper of the Guild's old stories"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Sumi",
+    "where": "Kagemori, Kingdom 9",
+    "who": "Keeper of the Shadowleaf Tea House, age 33. Member of the Kunai Guild.",
+    "unique": "Kunai Guild member and follower. Lives in Kagemori.",
+    "design": {
+     "appearance": "See sprite recipe (V9).",
+     "signature": "Sumi",
+     "hook": "Keeper of the Shadowleaf Tea House"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Ren",
+    "where": "Kagemori, Kingdom 9",
+    "who": "Trainer of the Training Yard, age 28. Member of the Kunai Guild.",
+    "unique": "Kunai Guild member and follower. Lives in Kagemori.",
+    "design": {
+     "appearance": "See sprite recipe (V9).",
+     "signature": "Ren",
+     "hook": "Trainer of the Training Yard"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
    }
   ]
  },

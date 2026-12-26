@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.9 Full Guild** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.9/) · [guide](release-guides.md#full-guild-v0469)) 2026-12-26. v0.46.9: Full Guild.
+
 **v0.46.8 Kunai Guild** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.8/) · [guide](release-guides.md#kunai-guild-v0468)) 2026-12-26. v0.46.8: Kunai Guild.
 
 **v0.46.7 Living Estates** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.7/) · [guide](release-guides.md#living-estates-v0467)) 2026-12-26. v0.46.7: Living Estates.
@@ -892,7 +894,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.9) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.9** Full Guild | 2026-12-26 | Full Guild: fourteen recruitable Kunai Guild members, each with fully unique dialogue | [Play](https://sukonik.github.io/codemark/versions/v0.46.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.9/m/) | [source](https://github.com/Sukonik/codemark/commit/61de4a3) |
 | **v0.46.8** Kunai Guild | 2026-12-26 | Kunai Guild: eleven members across Kagemori and the kingdoms, Tsu as a follower, the Storm Kunai and gift kunai | [Play](https://sukonik.github.io/codemark/versions/v0.46.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.8/m/) | [source](https://github.com/Sukonik/codemark/commit/d87a4eb) |
 | **v0.46.7** Living Estates | 2026-12-26 | Living Estates: Platinum deeds, interiors, 14 adoptable pets and 16 partnerships | [Play](https://sukonik.github.io/codemark/versions/v0.46.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.7/m/) | [source](https://github.com/Sukonik/codemark/commit/7f7028c) |
 | **v0.46.6** Landing and Menus | 2026-12-26 | Landing and Menus: a clear Kagemori pier, the Sunmere Road, full menus and opening hours for the Hamayoko shops | [Play](https://sukonik.github.io/codemark/versions/v0.46.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.6/m/) | [source](https://github.com/Sukonik/codemark/commit/890a2ad) |

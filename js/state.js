@@ -4635,7 +4635,7 @@ export const isKunai = id => kunaiIds().includes(id);
 export function kunaiWhere(m) { const n = npcInfo(m.id); return partyIds().includes(m.id) ? 'Traveling with you' : (S.followers.waiting?.[m.id] ? 'Waiting at one of your properties' : (n?.where || m.where)); }
 export function kunaiRosterLines() {
   const K = D.kunai, name = id => npcInfo(id)?.name || id, grp = ids => ids.map(id => { const m = K.members.find(x => x.id === id); return `${name(id)}: ${kunaiWhere(m)}. Stays: ${m.stays}.`; });
-  return [`The Kunai Guild. Tsu Yakushi leads it from Kagemori. Eleven members, six at home and five on the road.`, 'In the village with Tsu: ' + grp(K.village.filter(i => i !== K.master)).join(' '), 'On the road: ' + grp(K.abroad).join(' '), 'Staff of the village: Elder Mori, Sumi at the tea house, Ren in the training yard.'];
+  return [`The Kunai Guild. Tsu Yakushi leads it from Kagemori. ${K.members.length} members, ${K.village.length} at home and ${K.abroad.length} on the road.`, 'In the village with Tsu: ' + grp(K.village.filter(i => i !== K.master)).join(' '), 'On the road: ' + grp(K.abroad).join(' ')];
 }
 export const kunaiHasStorm = () => !!S.kunai?.claimed || S.weapons.includes(D.kunai?.weapon);
 export const kunaiBrought = () => partyIds().filter(id => isKunai(id) && id !== D.kunai?.master);
