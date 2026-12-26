@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Water Paths (v0.46.5)
+
+Water Paths.
+
 ## Hamayoko (v0.46.4)
 
 Hamayoko.

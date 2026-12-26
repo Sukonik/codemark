@@ -155,6 +155,8 @@ export class WorldScene extends Phaser.Scene {
     // the sea (v0.10): a water mask for boats and sea monsters, the sunken ship, your boat, and the secret purple boxes
     this.water = new Uint8Array(this.cols * this.rows);
     ALLROWS.forEach((r, yy) => [...r].forEach((ch, x) => { const y = yy - this.oy; if (ch === '~') this.water[(y + this.oy) * this.cols + x] = 1; }));
+    this.under = new Uint8Array(this.cols * this.rows);   // v0.46.5: bridges and boardwalks that boats and swimmers pass beneath
+    for (const [x0, y0, x1, y1] of W.underpass || []) for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) this.under[(j + this.oy) * this.cols + i] = 1;
     for (const po of W.pois) if (po.water) {
       for (let j = po.y; j < po.y + po.h; j++) for (let i = po.x; i < po.x + po.w; i++) this.water[(j + this.oy) * this.cols + i] = 0;
       this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
@@ -316,7 +318,7 @@ export class WorldScene extends Phaser.Scene {
     return !this.isSolid(x - hw, y - hh) && !this.isSolid(x + hw, y - hh) && !this.isSolid(x - hw, y + hh) && !this.isSolid(x + hw, y + hh);
   }
   freeWater(x, y, hw = 7, hh = 5) {
-    const w = (px, py) => { const tx = Math.floor(px / T), ty = Math.floor(py / T); return tx >= 0 && ty >= -this.oy && tx < this.cols && ty < this.rows - this.oy && this.water[(ty + this.oy) * this.cols + tx] === 1; };
+    const w = (px, py) => { const tx = Math.floor(px / T), ty = Math.floor(py / T); return tx >= 0 && ty >= -this.oy && tx < this.cols && ty < this.rows - this.oy && (this.water[(ty + this.oy) * this.cols + tx] === 1 || this.under?.[(ty + this.oy) * this.cols + tx] === 1); };
     return w(x - hw, y - hh) && w(x + hw, y - hh) && w(x - hw, y + hh) && w(x + hw, y + hh);
   }
   get sailing() { return !!G.S?.boat?.using; }
@@ -427,7 +429,7 @@ export class WorldScene extends Phaser.Scene {
       if (time > (this.nextWake || 0)) { this.nextWake = time + 330; const r = this.add.image(S.pos.x, S.pos.y + 7, 'swim_ring').setDepth(S.pos.y + 5).setAlpha(.55).setScale(.7); this.tweens.add({ targets: r, scale: 1.7, alpha: 0, duration: 760, onComplete: () => r.destroy() }); }
     }
   }
-  landBoat(silent = false) { cancelNaval(this); G.S.boat.using = null; this.boatImg.setVisible(false); if (!silent) toast('You step ashore. The boat is back in your bag.', 'good'); }
+  landBoat(silent = false) { cancelNaval(this); G.S.boat.using = null; if (G.rentCheck()) toast(G.D.boats.rental.lines.back, 'good'); this.boatImg.setVisible(false); if (!silent) toast('You step ashore. The boat is back in your bag.', 'good'); }
   landSpot() {                                                  // a free land tile next to you, docks first
     const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T); let best = null, bd = 99;
     for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) {

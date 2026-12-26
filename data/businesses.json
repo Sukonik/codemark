@@ -14141,6 +14141,16 @@
     }
    ],
    "swimshop": true
+  },
+  "koso_kusen": {
+   "keeper": "Ayame",
+   "greeting": "Welcome to Koso Kusen. Two speedboats, two jet skis, one rule: wave at the gulls, not the rocks. Rentals are at the piers if you want to try first.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true,
+   "fleet": true,
+   "yardNote": "Koso Kusen Shop: speedboats and jet skis, sold nowhere else. Two to three times walking speed, and they soak hits and hit back.",
+   "proposed": true
   }
  },
  "investments": [

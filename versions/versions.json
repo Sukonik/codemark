@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.46.5",
+   "name": "Water Paths",
+   "date": "2026-12-26",
+   "commit": "50eefb9",
+   "summary": "Kingdom 9 now has water paths. Boats and swimmers pass under the Terrace Bridge and the boardwalks, so the whole island coast is one sea you can sail round. New piers (Resort, Emerald, Orchid and Kagemori Landing) join the harbor and the Terrace pier, and the Platinum Ferry links all six for a flat 20 gold. Rent a speedboat or jet ski for a day at the piers, or buy a Marlin Speedboat, Kaisei Cruiser, Shibuki Jet Ski or Nami GP Jet Ski at the Koso Kusen Shop: two to three times walking speed, they soak sea-monster hits and make yours land harder.",
+   "highlights": [
+    "Boats and swimmers pass under the Terrace Bridge and the boardwalks",
+    "Four new piers and the Platinum Ferry between six stops, 20 gold each way",
+    "Day-hire speedboat (120) and jet ski (90) at four piers",
+    "Koso Kusen Shop: two speedboats and two jet skis, 2.2x to 3x speed",
+    "Hull soak and a damage bonus against sea mobs while you ride",
+    "New speedboat and jet ski art",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "resort-pier.png",
+    "pier-rent-ferry.png",
+    "jetski-under-bridge.png",
+    "koso-kusen-shop.png",
+    "phone-pier-rent-ferry.png",
+    "phone-jetski-under-bridge.png"
+   ]
+  },
+  {
    "version": "v0.46.4",
    "name": "Hamayoko",
    "date": "2026-12-26",

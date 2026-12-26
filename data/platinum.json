@@ -757,6 +757,16 @@
     "Four vacant Japanese style homes face the street, each move-in ready.",
     "A notice: Prices are fair, the sea is free. Ask Pat Fishman of the Fishman Bay Resort for the deeds."
    ]
+  },
+  {
+   "id": "sign_resort_pier",
+   "x": 314,
+   "y": 284,
+   "title": "Resort Pier",
+   "lines": [
+    "Resort Pier. Rentals: speedboats and jet skis for a day. The Platinum Ferry stops here for 20 gold.",
+    "The Koso Kusen Shop is just up the strip. Walk the pier and ask for the key."
+   ]
   }
  ],
  "stones": [
@@ -2216,5 +2226,23 @@
    "closed": "The festival booths are shut. Come back on a festival day.",
    "bond": 2
   }
+ },
+ "watercraft": {
+  "_note": "v0.46.5 (DRAFT). Piers with rentals and the ferry ring.",
+  "ring": [
+   "platinum_pier",
+   "emerald_pier",
+   "orchid_pier",
+   "kagemori_landing",
+   "terrace_pier",
+   "resort_pier"
+  ],
+  "shop": "koso_kusen",
+  "rent": [
+   "platinum_pier",
+   "terrace_pier",
+   "resort_pier",
+   "orchid_pier"
+  ]
  }
 }

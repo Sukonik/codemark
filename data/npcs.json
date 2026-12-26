@@ -22062,8 +22062,8 @@
   {
    "id": "arlo_takeda",
    "name": "Arlo Takeda",
-   "x": 317,
-   "y": 272,
+   "x": 320,
+   "y": 271,
    "cloak": "#8a5a9a",
    "skin": "#d8a878",
    "role": "Dawn jogger",
@@ -22097,8 +22097,8 @@
     {
      "from": 10,
      "to": 5,
-     "x": 317,
-     "y": 272,
+     "x": 320,
+     "y": 271,
      "where": "Resort Promenade, Kingdom 9"
     }
    ]
@@ -22282,8 +22282,8 @@
   {
    "id": "briar_vance",
    "name": "Briar Vance",
-   "x": 314,
-   "y": 274,
+   "x": 317,
+   "y": 280,
    "cloak": "#e0c040",
    "skin": "#d8a878",
    "role": "Party guest",
@@ -22317,8 +22317,8 @@
     {
      "from": 0,
      "to": 18,
-     "x": 314,
-     "y": 274,
+     "x": 317,
+     "y": 280,
      "where": "Resort Promenade, Kingdom 9"
     }
    ]
