@@ -5117,6 +5117,141 @@
    "icon": "gem",
    "cat": "keepsake",
    "blurb": "A hand shaker filled with rice and good intentions. DRAFT."
+  },
+  {
+   "id": "wd_kg_tsu_yakushi_summer",
+   "name": "Tsu's summer outfit",
+   "value": 0,
+   "color": "#f2efe6",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Tsu's summer outfit. A Kunai Guild outfit for Tsu Yakushi. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_sake_daien_autumn",
+   "name": "Sake's autumn haori",
+   "value": 0,
+   "color": "#5a2a2a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Sake's autumn haori. A Kunai Guild outfit for Sake Daien. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_roc_daitoshi_autumn",
+   "name": "Roc's autumn gi",
+   "value": 0,
+   "color": "#8a4a1a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Roc's autumn gi. A Kunai Guild outfit for Roc Daitoshi. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_ina_shinyu_summer",
+   "name": "Ina's summer outfit",
+   "value": 0,
+   "color": "#b8a0d8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Ina's summer outfit. A Kunai Guild outfit for Ina Shinyu. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_ten_nigeki_summer",
+   "name": "Ten's summer outfit",
+   "value": 0,
+   "color": "#fdfaf0",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Ten's summer outfit. A Kunai Guild outfit for Ten Nigeki. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_shi_mushio_combat",
+   "name": "Shi's combat suit",
+   "value": 0,
+   "color": "#101826",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Shi's combat suit. A Kunai Guild outfit for Shi Mushio. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_shi_mushio_winter",
+   "name": "Shi's winter coat",
+   "value": 0,
+   "color": "#4a4030",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Shi's winter coat. A Kunai Guild outfit for Shi Mushio. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_elder_mori_autumn",
+   "name": "Elder Mori's autumn robe",
+   "value": 0,
+   "color": "#7a4a2a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Elder Mori's autumn robe. A Kunai Guild outfit for Elder Mori. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_zumi_moriya_summer",
+   "name": "Zumi's summer outfit",
+   "value": 0,
+   "color": "#e8d8c8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Zumi's summer outfit. A Kunai Guild outfit for Zumi Moriya. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_zen_moriya_autumn",
+   "name": "Zen's autumn outfit",
+   "value": 0,
+   "color": "#8a5a2a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Zen's autumn outfit. A Kunai Guild outfit for Zen Moriya. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_nar_kazama_autumn",
+   "name": "Nar's autumn outfit",
+   "value": 0,
+   "color": "#a8501a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Nar's autumn outfit. A Kunai Guild outfit for Nar Kazama. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_ka_raiden_autumn",
+   "name": "Ka's autumn coat",
+   "value": 0,
+   "color": "#3a4a2a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Ka's autumn coat. A Kunai Guild outfit for Ka Raiden. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_kuri_seiren_summer",
+   "name": "Kuri's summer outfit",
+   "value": 0,
+   "color": "#f0b0c8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Kuri's summer outfit. A Kunai Guild outfit for Kuri Seiren. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_shiko_kageshi_autumn",
+   "name": "Shiko's autumn haori",
+   "value": 0,
+   "color": "#3a3028",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Shiko's autumn haori. A Kunai Guild outfit for Shiko Kageshi. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_kg_tem_ogi_summer",
+   "name": "Tem's summer outfit",
+   "value": 0,
+   "color": "#e8f0f4",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Tem's summer outfit. A Kunai Guild outfit for Tem Ogi. DRAFT. Open the Wardrobe tab to wear it."
   }
  ],
  "fishing": {

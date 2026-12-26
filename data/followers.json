@@ -12839,7 +12839,7 @@
      "Eat before you fight and drink before you faint. That is the whole of my medicine, and I have forty years of it.",
      "I do not throw kunai to hurt people. I throw them so people stop hurting each other. Mostly.",
      "If I tell you to lie down, lie down. Argue afterwards, when you can still talk.",
-     "The Guild will manage without me for a while. Ren will complain. Ren always complains.",
+     "The Guild will manage without me for a while. Zen will complain. Zen always complains.",
      "A good healer listens to the pulse and a better one listens to the silence after it.",
      "Walk beside me, not behind. I would rather see your face when you start to lie about how you feel."
     ],
@@ -12922,61 +12922,6 @@
      ],
      "romance": [
       "At my age, every morning is a gift. Lately, they come wrapped in you."
-     ]
-    }
-   }
-  },
-  {
-   "id": "sumi_tea",
-   "perk": {
-    "xp_cooking": 12,
-    "defense": 2
-   },
-   "perkText": "Sumi earns 12 percent more Cooking XP and takes 2 less damage. She never lets a party go unfed.",
-   "role": "combat",
-   "roleLabel": "Tea keeper",
-   "weapon": "kunai",
-   "hit": 4,
-   "everyMs": 1000,
-   "join": "Sumi. I keep the tea house and I know every secret in Kagemori. Take me along and I will tell you the best ones.",
-   "advice": [],
-   "buffName": "Sumi's Way",
-   "buffText": "Sumi earns 12 percent more Cooking XP and takes 2 less damage. She never lets a party go unfed.",
-   "talk": {
-    "join": [
-     "Sumi. I keep the tea house and I know every secret in Kagemori. Take me along and I will tell you the best ones.",
-     "The tea house will keep itself for a while. The teapots can gossip among themselves.",
-     "I can brew anything, anywhere. Rain, snow, battle. It will taste of patience.",
-     "Please do not lean on the kettle. It is old and has opinions.",
-     "If someone is angry, give them tea. If someone is sad, give them cake. If someone is both, give them both.",
-     "I carry a small pouch of leaves. They are for emergencies, and for Tuesdays.",
-     "I do not like fighting, but I am very good at standing in the way of it.",
-     "Whatever happens, I will make sure we are fed. I treat that as a sacred duty."
-    ],
-    "kinship": [
-     "Shadowleaf tea is bitter at first. You gave it a second cup. I noticed.",
-     "You asked how I take mine. Nobody has asked in years.",
-     "A good guest never rushes the pot. You never rush. I like that in a person.",
-     "I made you a new blend. It is called 'Friend'. It tastes like the second cup."
-    ],
-    "romance": [
-     "Everyone in this village listens. Here, they listen over tea. You listened to the quiet parts, and that is why I trust you.",
-     "I steeped something for you. It is called courage. It is mostly honey.",
-     "I have poured tea for hundreds of faces. Yours is the one I look for at the door.",
-     "Stay a little longer. The water is still warm, and so, rather, am I.",
-     "I never rush a pot, so I will not rush this. But please, do not take years.",
-     "I love you. I said it into the teapot first, to be safe. It did not argue."
-    ],
-    "later": {
-     "any": [
-      "I found a new tea on the road today. It tasted of rain and of you.",
-      "The tea house is quiet without a good audience. Come home soon."
-     ],
-     "kinship": [
-      "I kept your cup on the shelf. It has a little chip, and I like it that way."
-     ],
-     "romance": [
-      "I wrote your favorite blend on the back of my hand. It is smudged, but I know it by heart."
      ]
     }
    }
@@ -13087,7 +13032,7 @@
       "I cannot wait for the next sparring match. It is the best part of every week!"
      ],
      "romance": [
-      "I wrote your name on the training post. Ren says that is not what it is for. I regret nothing."
+      "I wrote your name on the training post. Zen says that is not what it is for. I regret nothing."
      ]
     }
    }
@@ -13478,24 +13423,79 @@
    }
   },
   {
-   "id": "ren_yard",
+   "id": "zumi_moriya",
+   "perk": {
+    "xp_cooking": 12,
+    "defense": 2
+   },
+   "perkText": "Zumi earns 12 percent more Cooking XP and takes 2 less damage. She never lets a party go unfed.",
+   "role": "combat",
+   "roleLabel": "Tea keeper",
+   "weapon": "kunai",
+   "hit": 4,
+   "everyMs": 1000,
+   "join": "Zumi Moriya. I keep the tea house and I know every secret in Kagemori. Take me along and I will tell you the best ones.",
+   "advice": [],
+   "buffName": "Zumi's Way",
+   "buffText": "Zumi earns 12 percent more Cooking XP and takes 2 less damage. She never lets a party go unfed.",
+   "talk": {
+    "join": [
+     "Zumi Moriya. I keep the tea house and I know every secret in Kagemori. Take me along and I will tell you the best ones.",
+     "The tea house will keep itself for a while. The teapots can gossip among themselves.",
+     "I can brew anything, anywhere. Rain, snow, battle. It will taste of patience.",
+     "Please do not lean on the kettle. It is old and has opinions.",
+     "If someone is angry, give them tea. If someone is sad, give them cake. If someone is both, give them both.",
+     "I carry a small pouch of leaves. They are for emergencies, and for Tuesdays.",
+     "I do not like fighting, but I am very good at standing in the way of it.",
+     "Whatever happens, I will make sure we are fed. I treat that as a sacred duty."
+    ],
+    "kinship": [
+     "Shadowleaf tea is bitter at first. You gave it a second cup. I noticed.",
+     "You asked how I take mine. Nobody has asked in years.",
+     "A good guest never rushes the pot. You never rush. I like that in a person.",
+     "I made you a new blend. It is called 'Friend'. It tastes like the second cup."
+    ],
+    "romance": [
+     "Everyone in this village listens. Here, they listen over tea. You listened to the quiet parts, and that is why I trust you.",
+     "I steeped something for you. It is called courage. It is mostly honey.",
+     "I have poured tea for hundreds of faces. Yours is the one I look for at the door.",
+     "Stay a little longer. The water is still warm, and so, rather, am I.",
+     "I never rush a pot, so I will not rush this. But please, do not take years.",
+     "I love you. I said it into the teapot first, to be safe. It did not argue."
+    ],
+    "later": {
+     "any": [
+      "I found a new tea on the road today. It tasted of rain and of you.",
+      "The tea house is quiet without a good audience. Come home soon."
+     ],
+     "kinship": [
+      "I kept your cup on the shelf. It has a little chip, and I like it that way."
+     ],
+     "romance": [
+      "I wrote your favorite blend on the back of my hand. It is smudged, but I know it by heart."
+     ]
+    }
+   }
+  },
+  {
+   "id": "zen_moriya",
    "perk": {
     "unarmedDmg": 2,
     "meleeDmg": 1
    },
-   "perkText": "Ren hits 2 harder unarmed and 1 harder in melee. Every day with him is a drill.",
+   "perkText": "Zen hits 2 harder unarmed and 1 harder in melee. Every day with him is a drill.",
    "role": "combat",
    "roleLabel": "Yard trainer",
    "weapon": "kunai",
    "hit": 6,
    "everyMs": 800,
-   "join": "Ren. I run the training yard. Take me along and I will make sure nobody on your team is out of shape.",
+   "join": "Zen Moriya. I run the training yard. Take me along and I will make sure nobody on your team is out of shape.",
    "advice": [],
-   "buffName": "Ren's Way",
-   "buffText": "Ren hits 2 harder unarmed and 1 harder in melee. Every day with him is a drill.",
+   "buffName": "Zen's Way",
+   "buffText": "Zen hits 2 harder unarmed and 1 harder in melee. Every day with him is a drill.",
    "talk": {
     "join": [
-     "Ren. I run the training yard. Take me along and I will make sure nobody on your team is out of shape.",
+     "Zen Moriya. I run the training yard. Take me along and I will make sure nobody on your team is out of shape.",
      "Again. Slower. Now with your eyes closed. Now with the sun in them. That is all training is.",
      "Speed is only patience that learned to run. It took me ten years to believe that.",
      "I do not boast. I demonstrate. Usually on a post, sometimes on a volunteer.",

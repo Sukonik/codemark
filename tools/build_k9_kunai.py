@@ -23,8 +23,8 @@ MEM = [
  ("ten_nigeki", "Ten Nigeki", "female", 22, "The Double Hit: cute, sharp young weapons master in a neat uniform, two raised buns", "formal_scholar", {"hairstyle": "buns", "hair": "#3a2418", "face": "soft", "expression": "smile", "body": "lean", "primary": "#c8503a", "accent": "#f4ecd8"}, "Kagemori, Kingdom 9", "The forge workshop beside the Guild Hall", "village"),
  ("shi_mushio", "Shi Mushio", "male", 28, "The Bug Lord: spiky black hair, sunglasses, a large jacket, a beetle keeper and tracker", "coat", {"hairstyle": "spiky", "hair": "#0e0e14", "headwear": "shades", "face": "angular", "expression": "calm", "body": "broad", "primary": "#5a5a3a", "accent": "#c8b078"}, "Kagemori, Kingdom 9", "A hut at the forest edge, south of the village", "village"),
  ("elder_mori", "Elder Mori", "male", 71, "Elder of Kagemori and keeper of the Guild's old stories", "coat", None, "Kagemori, Kingdom 9", "The Elder's House", "village"),
- ("sumi_tea", "Sumi", "female", 33, "Keeper of the Shadowleaf Tea House", "apron", None, "Kagemori, Kingdom 9", "The rooms behind the Shadowleaf Tea House", "village"),
- ("ren_yard", "Ren", "male", 28, "Trainer of the Training Yard", "tunic", {"hairstyle": "buzz", "hair": "#3a2a20", "face": "angular", "expression": "confident", "body": "athletic", "primary": "#2a4a6a", "accent": "#c8a860"}, "Kagemori, Kingdom 9", "The Training Yard barracks", "village"),
+ ("zumi_moriya", "Zumi Moriya", "female", 33, "Keeper of the Shadowleaf Tea House and granddaughter of Elder Mori", "apron", None, "Kagemori, Kingdom 9", "The rooms behind the Shadowleaf Tea House", "village"),
+ ("zen_moriya", "Zen Moriya", "male", 28, "Trainer of the Training Yard and grandson of Elder Mori", "tunic", None, "Kagemori, Kingdom 9", "The Training Yard barracks", "village"),
  ("nar_kazama", "Nar Kazama", "male", 22, "Loud, loyal wandering ninja with spiky blond hair who never stops eating", "ranger", {"hairstyle": "spiky", "hair": "#e8b030", "face": "angular", "expression": "smile", "body": "athletic", "primary": "#e07a2a", "accent": "#2a3a5a"}, "Emberwell, Kingdom 1", "A bed at the Lamplit Cup inn", "emberwell"),
  ("ka_raiden", "Ka Raiden", "male", 33, "Lightning ninja and one-eyed scout, older, grey spiky hair, navy and green, always a little late", "ranger", {"hairstyle": "spiky", "hair": "#b4b8c4", "headwear": "eyepatch", "face": "mature", "expression": "calm", "body": "tall", "primary": "#1f2f5a", "accent": "#2f8a4a"}, "Saltby, the frontier", "A rented loft over the Saltby market", "saltby"),
  ("kuri_seiren", "Kuri Seiren", "female", 34, "The Pure Lotus: illusionist and patient teacher, black hair, an old friend of Tsu", "robe", {"hairstyle": "waves", "hair": "#14101a", "face": "mature", "expression": "calm", "body": "lean", "primary": "#7a2a4a", "accent": "#e8d8b8"}, "Lyceria, Kingdom 2", "A guest room at a Lyceria academy", "lyceria"),
@@ -43,8 +43,8 @@ FS = {
  "kuri_seiren": ("Illusionist and teacher", 4, 1000, {"luckPct": 3, "defense": 1}, "brings a little luck and takes 1 less damage. What the enemy sees is not always what is there.", "Kozue Mirei. I teach illusions and I teach patience. Neither is easy. May I join you?", "You see through me. Most pupils never do. It is a very kind thing to be seen.", "I have dazzled kings and fools. You are neither, and I am dazzled.", "Close your eyes. Now open them. What do you see? I hope it is me."),
  "shiko_kageshi": ("Strategist", 4, 1000, {"xp_stewardship": 12, "defense": 1}, "earns 12 percent more Stewardship XP and takes 1 less damage. He plans three moves ahead and hates all of them.", "Shinjiro Kumo. Such a drag. But you look like someone who would get into trouble without a plan. Fine. I will come.", "You do not rush me. That is the nicest thing anyone can do.", "I planned this conversation for three days. I forgot it all the moment you smiled. Troublesome.", "The clouds are slow today. So am I. Stay a while."),
  "elder_mori": ("Village elder and tea sage", 3, 1100, {"luckPct": 4, "defense": 1}, "brings good luck and takes 1 less damage. He has outlived most of the things that could hurt him.", "", "", "", ""),
- "sumi_tea": ("Tea keeper", 4, 1000, {"xp_cooking": 12, "defense": 2}, "earns 12 percent more Cooking XP and takes 2 less damage. She never lets a party go unfed.", "", "", "", ""),
- "ren_yard": ("Yard trainer", 6, 800, {"unarmedDmg": 2, "meleeDmg": 1}, "hits 2 harder unarmed and 1 harder in melee. Every day with him is a drill.", "", "", "", ""),
+ "zumi_moriya": ("Tea keeper", 4, 1000, {"xp_cooking": 12, "defense": 2}, "earns 12 percent more Cooking XP and takes 2 less damage. She never lets a party go unfed.", "", "", "", ""),
+ "zen_moriya": ("Yard trainer", 6, 800, {"unarmedDmg": 2, "meleeDmg": 1}, "hits 2 harder unarmed and 1 harder in melee. Every day with him is a drill.", "", "", "", ""),
  "tem_ogi": ("Wind fan fighter", 6, 850, {"rangedDmg": 2, "sailPct": 6}, "hits 2 harder at range and sails 6 percent faster. The wind is always on her side.", "Tomoe Kazami. Fan, wind and a merchant's sense of timing. Take me along and I will clear the road.", "You do not hold back your opinion. I like that. Most people hold their breath.", "I can stop a storm with one swing. I cannot decide what to say to you.", "The wind brought me a thought about you. I will not tell you. Ask me again later.")}
 GJOIN = ["Guild training says: eyes open, feet light, snacks within reach.", "If I vanish for a second, do not panic. I am probably on the roof.", "Tell me where we are going and I will already have been there.", "I travel with a short list of rules and a long list of exceptions.", "Stay close. I fight better with someone to protect.", "I can throw a kunai through a keyhole. Please do not ask me to.", "The Guild sends its regards. Mostly through me."]
 GKIN = ["Training is easier with someone to train for.", "I did not know I missed having a teammate until I did.", "You make the road shorter. I like that.", "The Guild is my family. You are fast becoming the other half."]
@@ -62,7 +62,9 @@ def spot(rect, bs):
         if free(x, y, bs): return x, y
 OLD = ["hanae_mizuki", "rikuto_ishizuka", "inori_hanamura", "tenko_maruyama", "shoji_mushiya", "nobu_hanabi", "kage_tsukioka", "kozue_mirei", "shinjiro_kumo", "tomoe_kazami"]
 PREV = {n["id"]: n for n in NJ["npcs"]}
-KEEP = {"tsu_yakushi", "elder_mori", "sumi_tea"}
+KEEP = {"tsu_yakushi", "elder_mori"}
+RENAME = {"zumi_moriya": "sumi_tea", "zen_moriya": "ren_yard"}
+OLD += ["sumi_tea", "ren_yard"]
 OLD += [m[0] for m in MEM if m[0] not in KEEP]
 NJ["npcs"] = [n for n in NJ["npcs"] if n["id"] not in OLD]; FJ["followers"] = [f for f in FJ["followers"] if f["id"] not in OLD]
 for _o in OLD: SP["people"].pop(_o, None)
@@ -71,16 +73,27 @@ import sys; sys.path.insert(0, str(R / "tools")); from kunai_lines import L as L
 roster = []
 for mid, name, g, age, role, outfit, look, where, stays, home in MEM:
     if mid in KEEP: roster.append((mid, name, where, stays, home)); continue
-    keep_pos = PREV.get(mid)
+    keep_pos = PREV.get(RENAME.get(mid, mid))
     place = VR if home == "village" else next(p["rect"] for p in WJ["places"] if p["id"] == home)
     sp = (keep_pos["x"], keep_pos["y"]) if keep_pos else spot(place, WJ["buildings"]); assert sp, mid; taken.append(sp)
-    r = copy.deepcopy(SP["people"]["lian_quill" if g == "female" else "bo_vesper"]); r.update({**dict(name=name, variant="exp1_kunai_" + mid, seed=64000 + len(roster) * 19, gender=g, headwear="none", outfit=outfit, age=age, face="mature" if g == "female" else "angular", expression="calm", skin=rng.choice(["#e4b48c", "#d8a878", "#c8946a"]), kingdom="Platinum (Kingdom 9)" if home == "village" else "Kunai Guild traveler"), **look}); SP["people"][mid] = r
+    r = copy.deepcopy(SP["people"]["lian_quill" if g == "female" else "bo_vesper"]); r.update({**dict(name=name, variant="exp1_kunai_" + mid, seed=64000 + len(roster) * 19, gender=g, headwear="none", outfit=outfit, age=age, face="mature" if g == "female" else "angular", expression="calm", skin=rng.choice(["#e4b48c", "#d8a878", "#c8946a"]), kingdom="Platinum (Kingdom 9)" if home == "village" else "Kunai Guild traveler"), **(look or {})}); SP["people"][mid] = r
     upsert(NJ["npcs"], {"id": mid, "name": name, "x": sp[0], "y": sp[1], "cloak": r["primary"], "skin": r["skin"], "role": role, "where": where, "lines": [f"Kunai Guild. {role}.", "Ask the Guild board in Kagemori where the others are staying."], "proposed": True, "still": True, "bio": role + ". Member of the Kunai Guild. PROPOSED character, DRAFT lines.", "likes": ["green_tea"], "tags": "original fantasy RPG Kingdom 9 kunai guild", "guild": "kunai", **({"traveler": True} if home != "village" else {})})
     roster.append((mid, name, where, stays, home))
 # Tsu and the village people: lines and stay text
 NPC["tsu_yakushi"]["guild"] = "kunai"; NPC["tsu_yakushi"]["lines"] = NPC["tsu_yakushi"]["lines"] + ["Bring someone from the Guild to me and I will show you what a kunai can really do."] if not any("Bring someone" in l for l in NPC["tsu_yakushi"]["lines"]) else NPC["tsu_yakushi"]["lines"]
-# the older Kagemori people get real V9 options (the engine only knows eight hairstyles and three faces)
-SP["people"]["elder_mori"].update(face="mature", hairstyle="buzz", body="lean"); SP["people"]["sumi_tea"].update(face="soft", hairstyle="braid")
+NJ_NAME = {m[0]: m[1] for m in MEM}
+# ---- looks: ninja and samurai outfits, no capes, no book or scroll, a kunai or a slim belt (tools/kunai_looks.py)
+from kunai_looks import LOOKS
+IJ = load("data/items.json"); WD = load("data/wardrobe.json")
+WD["styles"] = [s for s in WD["styles"] if not s["id"].startswith("kg_")]
+for mid, lk in LOOKS.items():
+    r = SP["people"][mid]; r.pop("clean", None); r.update(lk["rec"]); r.update(outfit="custom", costume=lk["cost"], flow="scarf", asymmetry="none", headwear=lk["rec"].get("headwear", "none"))
+    for tag, nm, gender, cst in lk["alts"]:
+        sid = f"kg_{mid}_{tag}"; blurb = f"{nm}. A Kunai Guild outfit for {NJ_NAME[mid]}. DRAFT."
+        WD["styles"].append({"id": sid, "set": "casual", "name": nm, "outfit": "custom", "gender": gender, "item": "wd_" + sid, "price": 0, "color": cst["col"]["top"], "blurb": blurb, "free": True, "exclusiveTo": mid, "costume": cst})
+        upsert(IJ["items"], {"id": "wd_" + sid, "name": nm, "value": 0, "color": cst["col"]["top"], "icon": "gem", "cat": "cosmetic", "blurb": blurb + " Open the Wardrobe tab to wear it."})
+SP["people"]["jish_arclayne"]["flow"] = "scarf"          # no cape for the Tikkun Guild head
+CJ["people"]["Kagemori (proposed)"] = [p for p in CJ["people"].get("Kagemori (proposed)", []) if p["name"] not in ("Sumi", "Ren")]
 # ---- followers: every line is the person's own (tools/kunai_lines.py)
 for mid, (label, hit, ms, perk, ptext, _i, _k, _r, _l) in FS.items():
     nm = next(n["name"] for n in NJ["npcs"] if n["id"] == mid); first = nm.split()[0]; ln = LINES[mid]
@@ -111,7 +124,7 @@ doc += ["", "## Travelers abroad", "", "| Member | Role | Town | Stays |", "|---
 for mid, name, where, stays, home in roster:
     if home != "village": doc.append(f"| {name} | {next(m[4] for m in MEM if m[0] == mid)} | {where} | {stays} |")
 (R / "docs/lore/kunai-guild.md").write_text("\n".join(doc) + "\n")
-save("data/npcs.json", NJ); save("data/followers.json", FJ); save("data/weapons.json", WP); save("data/platinum.json", PJ); save("data/world.json", WJ)
+save("data/items.json", IJ); save("data/wardrobe.json", WD); save("data/npcs.json", NJ); save("data/followers.json", FJ); save("data/weapons.json", WP); save("data/platinum.json", PJ); save("data/world.json", WJ)
 txt = (R / "data/sprites.json").read_text(); a = txt.index('\n "people": '); b = txt.index('\n "mobs": ')
 (R / "data/sprites.json").write_text(txt[:a] + '\n "people": ' + json.dumps(SP["people"], indent=1, ensure_ascii=False).replace("\n", "\n ") + "," + txt[b:])
 (R / "docs/lore/characters.json").write_text(json.dumps(CJ, indent=1, ensure_ascii=False) + "\n")
