@@ -13511,7 +13511,12 @@
      }
     }
    ],
-   "proposed": true
+   "proposed": true,
+   "hours": [
+    10,
+    22
+   ],
+   "closed": "The shutters are down. Sandbar Grill keeper opens at 10 am and closes at 10 pm."
   },
   "rb_sundries": {
    "keeper": "Surf and Sundries keeper",
@@ -13545,13 +13550,19 @@
      }
     }
    ],
-   "proposed": true
+   "proposed": true,
+   "hours": [
+    8,
+    20
+   ],
+   "closed": "The shutters are down. Surf and Sundries keeper opens at 8 am and closes at 8 pm."
   },
   "hm_yakitori": {
    "keeper": "Goro",
    "greeting": "Skewers over charcoal, still crackling. Sit. Eat. Tell me which one was your favorite.",
    "proposed": true,
    "buys": [
+    "cheese",
     "smoked_fish"
    ],
    "sells": [
@@ -13578,8 +13589,69 @@
      "give": {
       "green_tea": 1
      }
+    },
+    {
+     "id": "buy_hm_yakitori_tsukune",
+     "name": "Tsukune skewer",
+     "price": 16,
+     "give": {
+      "tsukune": 1
+     }
+    },
+    {
+     "id": "buy_hm_yakitori_negima",
+     "name": "Negima skewer",
+     "price": 17,
+     "give": {
+      "negima": 1
+     }
+    },
+    {
+     "id": "buy_hm_yakitori_butabara",
+     "name": "Butabara skewer",
+     "price": 20,
+     "give": {
+      "butabara": 1
+     }
+    },
+    {
+     "id": "buy_hm_yakitori_torikawa",
+     "name": "Crispy chicken skin",
+     "price": 12,
+     "give": {
+      "torikawa": 1
+     }
+    },
+    {
+     "id": "buy_hm_yakitori_shiitake_skewer",
+     "name": "Grilled shiitake",
+     "price": 14,
+     "give": {
+      "shiitake_skewer": 1
+     }
+    },
+    {
+     "id": "buy_hm_yakitori_tebasaki",
+     "name": "Tebasaki wings",
+     "price": 19,
+     "give": {
+      "tebasaki": 1
+     }
+    },
+    {
+     "id": "buy_hm_yakitori_yakitori_omakase",
+     "name": "Yakitori omakase set",
+     "price": 95,
+     "give": {
+      "yakitori_omakase": 1
+     }
     }
-   ]
+   ],
+   "hours": [
+    11,
+    23
+   ],
+   "closed": "The shutters are down. Goro opens at 11 am and closes at 11 pm."
   },
   "hm_sushi": {
    "keeper": "Haruka",
@@ -13613,8 +13685,93 @@
      "give": {
       "sea_salt": 1
      }
+    },
+    {
+     "id": "buy_hm_sushi_tamago_nigiri",
+     "name": "Tamago nigiri",
+     "price": 12,
+     "give": {
+      "tamago_nigiri": 1
+     }
+    },
+    {
+     "id": "buy_hm_sushi_salmon_nigiri",
+     "name": "Salmon nigiri",
+     "price": 20,
+     "give": {
+      "salmon_nigiri": 1
+     }
+    },
+    {
+     "id": "buy_hm_sushi_tuna_nigiri",
+     "name": "Tuna nigiri",
+     "price": 24,
+     "give": {
+      "tuna_nigiri": 1
+     }
+    },
+    {
+     "id": "buy_hm_sushi_unagi_nigiri",
+     "name": "Unagi nigiri",
+     "price": 28,
+     "give": {
+      "unagi_nigiri": 1
+     }
+    },
+    {
+     "id": "buy_hm_sushi_ebi_nigiri",
+     "name": "Ebi nigiri",
+     "price": 17,
+     "give": {
+      "ebi_nigiri": 1
+     }
+    },
+    {
+     "id": "buy_hm_sushi_uni_nigiri",
+     "name": "Uni nigiri",
+     "price": 36,
+     "give": {
+      "uni_nigiri": 1
+     }
+    },
+    {
+     "id": "buy_hm_sushi_maki_roll",
+     "name": "Maki roll",
+     "price": 18,
+     "give": {
+      "maki_roll": 1
+     }
+    },
+    {
+     "id": "buy_hm_sushi_chirashi_bowl",
+     "name": "Chirashi bowl",
+     "price": 42,
+     "give": {
+      "chirashi_bowl": 1
+     }
+    },
+    {
+     "id": "buy_hm_sushi_sushi_omakase",
+     "name": "Sushi omakase",
+     "price": 115,
+     "give": {
+      "sushi_omakase": 1
+     }
+    },
+    {
+     "id": "buy_hm_sushi_miso_soup",
+     "name": "Miso soup",
+     "price": 9,
+     "give": {
+      "miso_soup": 1
+     }
     }
-   ]
+   ],
+   "hours": [
+    11,
+    22
+   ],
+   "closed": "The shutters are down. Haruka opens at 11 am and closes at 10 pm."
   },
   "hm_ramen": {
    "keeper": "Daichi",
@@ -13645,8 +13802,69 @@
      "give": {
       "green_tea": 1
      }
+    },
+    {
+     "id": "buy_hm_ramen_tonkotsu_ramen",
+     "name": "Tonkotsu ramen",
+     "price": 30,
+     "give": {
+      "tonkotsu_ramen": 1
+     }
+    },
+    {
+     "id": "buy_hm_ramen_miso_ramen",
+     "name": "Miso ramen",
+     "price": 27,
+     "give": {
+      "miso_ramen": 1
+     }
+    },
+    {
+     "id": "buy_hm_ramen_shio_ramen",
+     "name": "Shio ramen",
+     "price": 25,
+     "give": {
+      "shio_ramen": 1
+     }
+    },
+    {
+     "id": "buy_hm_ramen_spicy_ramen",
+     "name": "Spicy ramen",
+     "price": 31,
+     "give": {
+      "spicy_ramen": 1
+     }
+    },
+    {
+     "id": "buy_hm_ramen_veggie_ramen",
+     "name": "Vegetable ramen",
+     "price": 23,
+     "give": {
+      "veggie_ramen": 1
+     }
+    },
+    {
+     "id": "buy_hm_ramen_gyoza",
+     "name": "Gyoza",
+     "price": 12,
+     "give": {
+      "gyoza": 1
+     }
+    },
+    {
+     "id": "buy_hm_ramen_ajitama",
+     "name": "Soft-boiled egg",
+     "price": 5,
+     "give": {
+      "ajitama": 1
+     }
     }
-   ]
+   ],
+   "hours": [
+    11,
+    2
+   ],
+   "closed": "The shutters are down. Daichi opens at 11 am and closes at 2 am."
   },
   "hm_mixology": {
    "keeper": "Reiko",
@@ -13688,8 +13906,53 @@
      "give": {
       "mixology_flight": 1
      }
+    },
+    {
+     "id": "buy_hm_mixology_plum_highball",
+     "name": "Plum Blossom Highball",
+     "price": 30,
+     "give": {
+      "plum_highball": 1
+     }
+    },
+    {
+     "id": "buy_hm_mixology_cedar_old_fashioned",
+     "name": "Smoked Cedar Old Fashioned",
+     "price": 38,
+     "give": {
+      "cedar_old_fashioned": 1
+     }
+    },
+    {
+     "id": "buy_hm_mixology_lychee_rose_fizz",
+     "name": "Lychee Rose Fizz",
+     "price": 29,
+     "give": {
+      "lychee_rose_fizz": 1
+     }
+    },
+    {
+     "id": "buy_hm_mixology_matcha_cloud",
+     "name": "Matcha Cloud",
+     "price": 32,
+     "give": {
+      "matcha_cloud": 1
+     }
+    },
+    {
+     "id": "buy_hm_mixology_sakura_gimlet",
+     "name": "Sakura Gimlet",
+     "price": 34,
+     "give": {
+      "sakura_gimlet": 1
+     }
     }
-   ]
+   ],
+   "hours": [
+    17,
+    3
+   ],
+   "closed": "The shutters are down. Reiko opens at 5 pm and closes at 3 am."
   },
   "hm_club": {
    "keeper": "Kenzo",
@@ -13720,8 +13983,53 @@
      "give": {
       "rice_crackers": 1
      }
+    },
+    {
+     "id": "buy_hm_club_lychee_rose_fizz",
+     "name": "Lychee Rose Fizz",
+     "price": 31,
+     "give": {
+      "lychee_rose_fizz": 1
+     }
+    },
+    {
+     "id": "buy_hm_club_plum_highball",
+     "name": "Plum Blossom Highball",
+     "price": 32,
+     "give": {
+      "plum_highball": 1
+     }
+    },
+    {
+     "id": "buy_hm_club_glow_shot",
+     "name": "Glow shot",
+     "price": 20,
+     "give": {
+      "glow_shot": 1
+     }
+    },
+    {
+     "id": "buy_hm_club_edamame",
+     "name": "Salted edamame",
+     "price": 9,
+     "give": {
+      "edamame": 1
+     }
+    },
+    {
+     "id": "buy_hm_club_club_vip",
+     "name": "VIP bottle service",
+     "price": 150,
+     "give": {
+      "club_vip": 1
+     }
     }
-   ]
+   ],
+   "hours": [
+    21,
+    5
+   ],
+   "closed": "The shutters are down. Kenzo opens at 9 pm and closes at 5 am."
   },
   "hm_apothecary": {
    "keeper": "Mio",
@@ -13756,7 +14064,12 @@
       "green_tea": 1
      }
     }
-   ]
+   ],
+   "hours": [
+    8,
+    18
+   ],
+   "closed": "The shutters are down. Mio opens at 8 am and closes at 6 pm."
   },
   "cl_unimode_cloth": {
    "keeper": "Yuna",
@@ -13857,7 +14170,12 @@
      }
     }
    ],
-   "clothing": true
+   "clothing": true,
+   "hours": [
+    9,
+    21
+   ],
+   "closed": "The shutters are down. Yuna opens at 9 am and closes at 9 pm."
   },
   "hm_drygoods": {
    "keeper": "Satoru",
@@ -13900,7 +14218,12 @@
       "sea_salt": 1
      }
     }
-   ]
+   ],
+   "hours": [
+    7,
+    20
+   ],
+   "closed": "The shutters are down. Satoru opens at 7 am and closes at 8 pm."
   },
   "hm_sweets": {
    "keeper": "Akemi",
@@ -13943,7 +14266,12 @@
       "matsuri_fan": 1
      }
     }
-   ]
+   ],
+   "hours": [
+    9,
+    21
+   ],
+   "closed": "The shutters are down. Akemi opens at 9 am and closes at 9 pm."
   },
   "cl_shohan_swim": {
    "keeper": "Taro",
@@ -14140,7 +14468,12 @@
      }
     }
    ],
-   "swimshop": true
+   "swimshop": true,
+   "hours": [
+    8,
+    20
+   ],
+   "closed": "The shutters are down. Taro opens at 8 am and closes at 8 pm."
   },
   "koso_kusen": {
    "keeper": "Ayame",

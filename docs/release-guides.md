@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Landing and Menus (v0.46.6)
+
+Landing and Menus.
+
 ## Water Paths (v0.46.5)
 
 Water Paths.

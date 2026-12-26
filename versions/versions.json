@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.46.6",
+   "name": "Landing and Menus",
+   "date": "2026-12-26",
+   "commit": "890a2ad",
+   "summary": "Kagemori Landing is now a clear little pier with a path from the village square, a sign and lantern posts. A road at the east end of Hamayoko opens onto Sunmere Isle, so Kingdom 9's Terrace towns and Sunmere are joined by land. The Hamayoko and resort shops now have real menus (the yakitori, sushi and ramen places carry eight to eleven dishes each, the bar and club nine and eight drinks) and keep opening hours: the door says when they open, and outside hours the keeper turns you away.",
+   "highlights": [
+    "Kagemori Landing: a wide short pier, a path from the village square, a sign and lanterns",
+    "The Sunmere Road: walk from Hamayoko onto Sunmere Isle",
+    "Real menus: yakitori, sushi, ramen, mixology and club, 32 new dishes and drinks with meal buffs",
+    "Opening hours for twelve Hamayoko and resort shops, shown on the door",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "kagemori-landing.png",
+    "sunmere-road.png",
+    "sushi-menu.png",
+    "club-closed.png",
+    "phone-kagemori-landing.png",
+    "phone-sushi-menu.png"
+   ]
+  },
+  {
    "version": "v0.46.5",
    "name": "Water Paths",
    "date": "2026-12-26",

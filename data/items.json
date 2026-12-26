@@ -4237,6 +4237,582 @@
    "icon": "gem",
    "cat": "trophy",
    "blurb": "A festival keepsake from the Hamayoko Matsuri. DRAFT."
+  },
+  {
+   "id": "tsukune",
+   "name": "Tsukune skewer",
+   "value": 12,
+   "color": "#c8803a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 38,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 3,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "negima",
+   "name": "Negima skewer",
+   "value": 12,
+   "color": "#b8a05a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 36,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 8,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "butabara",
+   "name": "Butabara skewer",
+   "value": 15,
+   "color": "#c8683a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 44,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 4,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "torikawa",
+   "name": "Crispy chicken skin",
+   "value": 10,
+   "color": "#d8a860",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 28,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 6,
+     "minutes": 20
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "shiitake_skewer",
+   "name": "Grilled shiitake",
+   "value": 9,
+   "color": "#8a6a4a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 30,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 5,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "tebasaki",
+   "name": "Tebasaki wings",
+   "value": 14,
+   "color": "#c87a3a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 42,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 3,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "yakitori_omakase",
+   "name": "Yakitori omakase set",
+   "value": 50,
+   "color": "#d89a4a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 100,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 5,
+     "minutes": 45
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "tamago_nigiri",
+   "name": "Tamago nigiri",
+   "value": 8,
+   "color": "#f0d870",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 26,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 6,
+     "minutes": 20
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "salmon_nigiri",
+   "name": "Salmon nigiri",
+   "value": 12,
+   "color": "#f0906a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 32,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 8,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "tuna_nigiri",
+   "name": "Tuna nigiri",
+   "value": 14,
+   "color": "#c8484a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 36,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 9,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "unagi_nigiri",
+   "name": "Unagi nigiri",
+   "value": 16,
+   "color": "#6a4a3a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 40,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 6,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "ebi_nigiri",
+   "name": "Ebi nigiri",
+   "value": 10,
+   "color": "#f0a88a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 28,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 7,
+     "minutes": 20
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "uni_nigiri",
+   "name": "Uni nigiri",
+   "value": 20,
+   "color": "#e8a83a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 44,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 11,
+     "minutes": 30
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "maki_roll",
+   "name": "Maki roll",
+   "value": 11,
+   "color": "#3a5a3a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 34,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 5,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "chirashi_bowl",
+   "name": "Chirashi bowl",
+   "value": 22,
+   "color": "#e8788a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 62,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 10,
+     "minutes": 30
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "sushi_omakase",
+   "name": "Sushi omakase",
+   "value": 60,
+   "color": "#e87a6a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 110,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 12,
+     "minutes": 45
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "miso_soup",
+   "name": "Miso soup",
+   "value": 6,
+   "color": "#c8a860",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 22,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 4,
+     "minutes": 20
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "tonkotsu_ramen",
+   "name": "Tonkotsu ramen",
+   "value": 16,
+   "color": "#e8d8b0",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 70,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 9,
+     "minutes": 30
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "miso_ramen",
+   "name": "Miso ramen",
+   "value": 15,
+   "color": "#d8a050",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 64,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 3,
+     "minutes": 30
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "shio_ramen",
+   "name": "Shio ramen",
+   "value": 14,
+   "color": "#f0e8c8",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 56,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 8,
+     "minutes": 30
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "spicy_ramen",
+   "name": "Spicy ramen",
+   "value": 17,
+   "color": "#c8403a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 68,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 4,
+     "minutes": 30
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "veggie_ramen",
+   "name": "Vegetable ramen",
+   "value": 13,
+   "color": "#7aa84a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 52,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 7,
+     "minutes": 30
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "gyoza",
+   "name": "Gyoza",
+   "value": 8,
+   "color": "#e8c880",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 30,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 5,
+     "minutes": 20
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "ajitama",
+   "name": "Soft-boiled egg",
+   "value": 3,
+   "color": "#f0c860",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 14,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 4,
+     "minutes": 15
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "plum_highball",
+   "name": "Plum Blossom Highball",
+   "value": 15,
+   "color": "#e8a0b8",
+   "icon": "bottle",
+   "cat": "food",
+   "use": {
+    "heal": 26,
+    "label": "Drink",
+    "meal": {
+     "kind": "swift",
+     "amount": 9,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "cedar_old_fashioned",
+   "name": "Smoked Cedar Old Fashioned",
+   "value": 18,
+   "color": "#8a5a3a",
+   "icon": "mug",
+   "cat": "food",
+   "use": {
+    "heal": 32,
+    "label": "Drink",
+    "meal": {
+     "kind": "might",
+     "amount": 3,
+     "minutes": 30
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "lychee_rose_fizz",
+   "name": "Lychee Rose Fizz",
+   "value": 15,
+   "color": "#f0b0c0",
+   "icon": "bottle",
+   "cat": "food",
+   "use": {
+    "heal": 24,
+    "label": "Drink",
+    "meal": {
+     "kind": "swift",
+     "amount": 10,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "matcha_cloud",
+   "name": "Matcha Cloud",
+   "value": 16,
+   "color": "#8ab85a",
+   "icon": "mug",
+   "cat": "food",
+   "use": {
+    "heal": 28,
+    "label": "Drink",
+    "meal": {
+     "kind": "guard",
+     "amount": 7,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "sakura_gimlet",
+   "name": "Sakura Gimlet",
+   "value": 17,
+   "color": "#f4a8c8",
+   "icon": "bottle",
+   "cat": "food",
+   "use": {
+    "heal": 30,
+    "label": "Drink",
+    "meal": {
+     "kind": "guard",
+     "amount": 6,
+     "minutes": 25
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "edamame",
+   "name": "Salted edamame",
+   "value": 5,
+   "color": "#6aa84a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 16,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 4,
+     "minutes": 15
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "glow_shot",
+   "name": "Glow shot",
+   "value": 12,
+   "color": "#4af0c8",
+   "icon": "bottle",
+   "cat": "food",
+   "use": {
+    "heal": 18,
+    "label": "Drink",
+    "meal": {
+     "kind": "swift",
+     "amount": 14,
+     "minutes": 15
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
+  },
+  {
+   "id": "club_vip",
+   "name": "VIP bottle service",
+   "value": 70,
+   "color": "#d8b84a",
+   "icon": "bottle",
+   "cat": "food",
+   "use": {
+    "heal": 130,
+    "label": "Drink",
+    "meal": {
+     "kind": "might",
+     "amount": 5,
+     "minutes": 60
+    }
+   },
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT."
   }
  ],
  "fishing": {

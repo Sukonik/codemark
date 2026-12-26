@@ -2135,6 +2135,7 @@ function bindSave() {
 // ---------- places ----------
 export function openShop(kind) {
   const cfg = G.D.biz.shops[kind];
+  if (!G.shopOpen(kind)) return dialog([[cfg.keeper, cfg.closed || 'Closed for now.']]);   // v0.46.6: opening hours
   if (cfg.dogs) return openDogShop(kind);
   if (cfg.pets) return openPetShop(kind, cfg.pets);
   if (cfg.horses) return openHorseShop(kind);
