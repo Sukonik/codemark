@@ -4,7 +4,7 @@
    "version": "v0.46.10",
    "name": "Guild Names",
    "date": "2026-12-26",
-   "commit": "pending",
+   "commit": "f96033d",
    "summary": "The Kunai Guild now uses the names from the list. Tsu Yakushi, Ka Raiden and Nar Kazama stay as they were; the ones that came with an English title get Japanese names built from the shorthand: Sake Daien (the Grand Flame), Kuri Seiren (the Pure Lotus), Roc Daitoshi (the Great Fighter), Shiko Kageshi (the Shadow Master), Shi Mushio (the Bug Lord), Ina Shinyu (the Mind Healer), Ten Nigeki (the Double Hit) and Tem Ogi (the Fan). Sake is now a man, the Grand Flame, instead of a healer apprentice. Ren is a man again. Fourteen recruitable members, all with unique dialogue.",
    "highlights": [
     "Names follow the list: Sake Daien, Ka Raiden, Nar Kazama, Kuri Seiren, Roc Daitoshi, Shiko Kageshi, Shi Mushio, Ina Shinyu, Ten Nigeki, Tem Ogi",
