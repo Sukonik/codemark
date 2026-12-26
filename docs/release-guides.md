@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Guild Looks (v0.46.11)
+
+Guild Looks.
+
 ## Guild Names (v0.46.10)
 
 Guild Names.

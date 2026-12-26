@@ -12828,12 +12828,12 @@
    {
     "name": "Sake Daien",
     "where": "Kagemori, Kingdom 9",
-    "who": "The Grand Flame: fire-style ninja, proud and fiercely loyal, age 26. Member of the Kunai Guild.",
+    "who": "The Grand Flame: fire-style ninja, proud, brooding and fiercely loyal, age 26. Member of the Kunai Guild.",
     "unique": "Kunai Guild member and follower. Lives in Kagemori.",
     "design": {
      "appearance": "See sprite recipe (V9).",
      "signature": "Sake Daien",
-     "hook": "The Grand Flame: fire-style ninja, proud and fiercely loyal"
+     "hook": "The Grand Flame: fire-style ninja, proud, brooding and fiercely loyal"
     },
     "setting": "Kingdom 9",
     "proposed": true
@@ -12841,12 +12841,12 @@
    {
     "name": "Roc Daitoshi",
     "where": "Kagemori, Kingdom 9",
-    "who": "The Great Fighter: taijutsu master, relentless and cheerful, age 27. Member of the Kunai Guild.",
+    "who": "The Great Fighter: taijutsu master, relentless and cheerful, black bowl cut and a green training suit, age 27. Member of the Kunai Guild.",
     "unique": "Kunai Guild member and follower. Lives in Kagemori.",
     "design": {
      "appearance": "See sprite recipe (V9).",
      "signature": "Roc Daitoshi",
-     "hook": "The Great Fighter: taijutsu master, relentless and cheerful"
+     "hook": "The Great Fighter: taijutsu master, relentless and cheerful, black bowl cut and a green training suit"
     },
     "setting": "Kingdom 9",
     "proposed": true
@@ -12854,12 +12854,12 @@
    {
     "name": "Ina Shinyu",
     "where": "Kagemori, Kingdom 9",
-    "who": "The Mind Healer: florist, empath and mind-reader of the village, age 25. Member of the Kunai Guild.",
+    "who": "The Mind Healer: blonde ponytail, dark purple, empath and mind-reader, age 25. Member of the Kunai Guild.",
     "unique": "Kunai Guild member and follower. Lives in Kagemori.",
     "design": {
      "appearance": "See sprite recipe (V9).",
      "signature": "Ina Shinyu",
-     "hook": "The Mind Healer: florist, empath and mind-reader of the village"
+     "hook": "The Mind Healer: blonde ponytail, dark purple, empath and mind-reader"
     },
     "setting": "Kingdom 9",
     "proposed": true
@@ -12867,12 +12867,12 @@
    {
     "name": "Ten Nigeki",
     "where": "Kagemori, Kingdom 9",
-    "who": "The Double Hit: weapons master who has never missed a throw, age 26. Member of the Kunai Guild.",
+    "who": "The Double Hit: cute, sharp young weapons master in a neat uniform, two raised buns, age 22. Member of the Kunai Guild.",
     "unique": "Kunai Guild member and follower. Lives in Kagemori.",
     "design": {
      "appearance": "See sprite recipe (V9).",
      "signature": "Ten Nigeki",
-     "hook": "The Double Hit: weapons master who has never missed a throw"
+     "hook": "The Double Hit: cute, sharp young weapons master in a neat uniform, two raised buns"
     },
     "setting": "Kingdom 9",
     "proposed": true
@@ -12880,12 +12880,12 @@
    {
     "name": "Shi Mushio",
     "where": "Kagemori, Kingdom 9",
-    "who": "The Bug Lord: quiet beetle keeper and tracker, age 28. Member of the Kunai Guild.",
+    "who": "The Bug Lord: spiky black hair, sunglasses, a large jacket, a beetle keeper and tracker, age 28. Member of the Kunai Guild.",
     "unique": "Kunai Guild member and follower. Lives in Kagemori.",
     "design": {
      "appearance": "See sprite recipe (V9).",
      "signature": "Shi Mushio",
-     "hook": "The Bug Lord: quiet beetle keeper and tracker"
+     "hook": "The Bug Lord: spiky black hair, sunglasses, a large jacket, a beetle keeper and tracker"
     },
     "setting": "Kingdom 9",
     "proposed": true
@@ -12932,12 +12932,12 @@
    {
     "name": "Nar Kazama",
     "where": "Emberwell, Kingdom 1",
-    "who": "Loud, loyal wandering ninja who never stops eating, age 22. Member of the Kunai Guild.",
+    "who": "Loud, loyal wandering ninja with spiky blond hair who never stops eating, age 22. Member of the Kunai Guild.",
     "unique": "Kunai Guild member and follower. Travels and stays in Emberwell.",
     "design": {
      "appearance": "See sprite recipe (V9).",
      "signature": "Nar Kazama",
-     "hook": "Loud, loyal wandering ninja who never stops eating"
+     "hook": "Loud, loyal wandering ninja with spiky blond hair who never stops eating"
     },
     "setting": "Kingdom 9",
     "proposed": true
@@ -12945,12 +12945,12 @@
    {
     "name": "Ka Raiden",
     "where": "Saltby, the frontier",
-    "who": "Lightning ninja and masked scout who is always a little late, age 33. Member of the Kunai Guild.",
+    "who": "Lightning ninja and one-eyed scout, older, grey spiky hair, navy and green, always a little late, age 33. Member of the Kunai Guild.",
     "unique": "Kunai Guild member and follower. Travels and stays in Saltby.",
     "design": {
      "appearance": "See sprite recipe (V9).",
      "signature": "Ka Raiden",
-     "hook": "Lightning ninja and masked scout who is always a little late"
+     "hook": "Lightning ninja and one-eyed scout, older, grey spiky hair, navy and green, always a little late"
     },
     "setting": "Kingdom 9",
     "proposed": true
@@ -12958,12 +12958,12 @@
    {
     "name": "Kuri Seiren",
     "where": "Lyceria, Kingdom 2",
-    "who": "The Pure Lotus: illusionist and patient teacher, age 36. Member of the Kunai Guild.",
+    "who": "The Pure Lotus: illusionist and patient teacher, black hair, an old friend of Tsu, age 34. Member of the Kunai Guild.",
     "unique": "Kunai Guild member and follower. Travels and stays in Lyceria.",
     "design": {
      "appearance": "See sprite recipe (V9).",
      "signature": "Kuri Seiren",
-     "hook": "The Pure Lotus: illusionist and patient teacher"
+     "hook": "The Pure Lotus: illusionist and patient teacher, black hair, an old friend of Tsu"
     },
     "setting": "Kingdom 9",
     "proposed": true
@@ -12971,12 +12971,12 @@
    {
     "name": "Shiko Kageshi",
     "where": "Kingsreach, Kingdom 3",
-    "who": "The Shadow Master: lazy genius strategist who watches clouds, age 29. Member of the Kunai Guild.",
+    "who": "The Shadow Master: serious, skinny strategist with a spiky black ponytail, age 29. Member of the Kunai Guild.",
     "unique": "Kunai Guild member and follower. Travels and stays in Kingsreach.",
     "design": {
      "appearance": "See sprite recipe (V9).",
      "signature": "Shiko Kageshi",
-     "hook": "The Shadow Master: lazy genius strategist who watches clouds"
+     "hook": "The Shadow Master: serious, skinny strategist with a spiky black ponytail"
     },
     "setting": "Kingdom 9",
     "proposed": true
@@ -12984,12 +12984,12 @@
    {
     "name": "Tem Ogi",
     "where": "Nanhai, Kingdom 8",
-    "who": "The Fan: wind fan fighter and merchant's daughter, age 30. Member of the Kunai Guild.",
+    "who": "The Fan: blonde wind fan fighter with a smirk and a merchant's sense of timing, age 29. Member of the Kunai Guild.",
     "unique": "Kunai Guild member and follower. Travels and stays in Nanhai.",
     "design": {
      "appearance": "See sprite recipe (V9).",
      "signature": "Tem Ogi",
-     "hook": "The Fan: wind fan fighter and merchant's daughter"
+     "hook": "The Fan: blonde wind fan fighter with a smirk and a merchant's sense of timing"
     },
     "setting": "Kingdom 9",
     "proposed": true

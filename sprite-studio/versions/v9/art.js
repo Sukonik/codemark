@@ -12,6 +12,9 @@ bob:'M-17 11 Q-24 -7 -16 -19 Q0 -29 15 -22 Q25 -15 21 8 L17 16 11 12 14 -8 5 -12
 long:'M-18 5 Q-22 -12 -14 -22 Q1 -30 17 -20 Q23 -12 19 8 L13 16 12 -8 5 -14 -3 -7 -9 -13 -14 4Z',
 braid:'M-17 4 Q-24 -11 -13 -22 Q3 -30 17 -19 Q22 -10 18 3 L12 -9 4 -15 -5 -8 -13 -5Z',
 ponytail:'M-17 4 Q-21 -13 -11 -22 Q3 -28 16 -19 L20 -7 15 5 11 -9 3 -14 -6 -6 -13 -3Z',
+bowl:'M-19 6 Q-24 -13 -12 -24 Q0 -31 14 -24 Q25 -14 19 6 L14 4 L14 -6 Q0 -3 -14 -6 L-14 4Z',
+buns:'M-17 4 Q-22 -13 -12 -22 Q0 -28 12 -22 Q22 -13 17 4 L12 -6 Q0 -10 -12 -6Z',
+spikytail:'M-17 2 L-22 -11 -14 -10 -16 -23 -5 -17 1 -29 7 -18 20 -25 17 -13 25 -12 18 3 11 -9 4 -4 -2 -13 -10 -5Z',
 buzz:'M-17 -4 Q-20 -16 -10 -22 Q3 -26 15 -20 L19 -5 10 -10 -9 -10Z',
 waves:'M-18 9 Q-26 0 -21 -9 Q-24 -20 -13 -22 Q-8 -30 3 -26 Q17 -31 20 -19 Q28 -11 22 2 L20 15 13 12 15 -7 6 -12 -1 -5 -9 -12 -14 1Z'};
 function held(c,prop,col,r){const {p,e}=pen(c); // Local origin is the exact grasp point. Hand overlays the handle.
@@ -82,8 +85,10 @@ export function drawPerson(c,r,a,f,n){
  if(elf){p('M-15 -3 L-28 -12 -21 5 -15 7Z',k);p('M15 -3 L28 -12 21 5 15 7Z',k);}else{e(-17,0,4,5,k);e(17,0,4,5,k);}
  const jaw=fe?'M-17 -13 Q0 -23 17 -13 L18 2 Q16 14 0 21 Q-14 15 -18 3Z':ma?'M-17 -13 Q0 -24 17 -13 L18 4 12 16 0 21 -12 16 -18 4Z':'M-17 -13 Q0 -24 17 -13 L18 3 Q15 16 0 21 Q-15 16 -18 3Z';
  p(jaw,k);p('M12 -12 Q19 -6 17 5 Q12 16 0 21 L7 11 10 -1Z',ks,null);p('M-13 -9 Q-9 -15 -4 -13',null,mix(k,'#fff5e1',.4),1.8);
+ if(r.hairstyle==='spikytail')p('M6 -22 L9 -40 15 -30 23 -37 22 -23 30 -27 23 -10Z',h);
  if(r.hairstyle==='ponytail')p('M13 -15 Q28 -18 27 -4 L'+(26+flow)+' 25 19 24 16 4Z',h);
  p(hair[r.hairstyle]||hair.swept,h);p('M-13 -16 Q-4 -23 9 -18 L5 -14 Q-6 -18 -12 -11Z',hs,null);
+ if(r.hairstyle==='buns'){e(-12,-27,6.4,6.2,h);e(12,-27,6.4,6.2,h);e(-13.4,-28.6,2,1.6,hs);e(10.6,-28.6,2,1.6,hs);}
  if(r.hairstyle==='braid')for(let j=0;j<5;j++){e(17+flow*j/7,7+j*4.8,3.8,4.2,h);p('M'+(14+flow*j/7)+' '+(6+j*4.8)+' l4 2',null,hs,1.2);}
  if(r.hairstyle==='waves')for(let j=0;j<3;j++)e(17,5+j*5,4.2,4.2,h);
  if(/^#[0-9a-f]{6}$/i.test(r.hairStreak||'')){p('M-10 -15 Q-14 -6 -11 5',null,r.hairStreak,2.2);p('M5 -19 Q10 -9 9 1',null,r.hairStreak,1.8);p('M-3 -20 Q-5 -13 -4 -8',null,r.hairStreak,1.4);p('M-19 -4 Q-23 12 -20 30',null,r.hairStreak,2.4);p('M19 -4 Q23 12 20 30',null,r.hairStreak,2.4);p('M-16 0 Q-19 14 -17 26',null,r.hairStreak,1.4);}   // v0.43.1: strands of colour in the hair (Cleo Petra)
@@ -99,6 +104,8 @@ export function drawPerson(c,r,a,f,n){
  if(r.headwear==='crown')p('M-15 -19 L-18 -29 -7 -24 0 -33 8 -24 18 -29 15 -19Z',G);
  if(r.headwear==='circlet')p('M-15 -10 Q0 -15 15 -10 L3 -11 0 -7 -3 -11Z',G);
  if(r.headwear==='hat')p('M-22 -16 Q0 -12 22 -16 L15 -20 10 -28 -10 -28 -15 -20Z',base);
+ if(r.headwear==='eyepatch'){e(-7.5,1,6.4,5.4,'#101018',null);p('M-17 -3 Q0 -10 17 -4',null,'#101018',1.7);}
+ if(r.headwear==='shades'){e(-7.5,1,6.6,4.8,'#101018',null);e(7.5,1,6.6,4.8,'#101018',null);p('M-2 0 H2',null,'#101018',1.6);p('M-11 -1 l3 -1.2',null,'#7a8aaa',1);}
  if(r.headwear==='glasses'){const GC=/^#[0-9a-f]{6}$/i.test(r.glassColor||'')?r.glassColor:G;e(-7.5,1,5.7,5,null,GC,1.3);e(7.5,1,5.7,5,null,GC,1.3);p('M-2 0 H2',null,GC,1.3);}
  if(CO&&CO.head)CO.head(X);
  c.restore();

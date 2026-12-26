@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.46.11",
+   "name": "Guild Looks",
+   "date": "2026-12-26",
+   "commit": "3223ecb",
+   "summary": "The Kunai Guild members are now drawn to the brief. Ka Raiden is an older man with grey spiky hair and a black eye patch in navy and green. Shi Mushio has spiky black hair, sunglasses and a large jacket. Roc Daitoshi has a black bowl cut. Shiko Kageshi is skinny and serious with a spiky ponytail. Ina Shinyu has a blonde ponytail and a tight dark purple outfit. Ten Nigeki is cute and in her early twenties with two raised buns. Tem Ogi is blonde with a smirk. Kuri Seiren is a woman in her thirties and an old friend of Tsu. The V9 engine gained three hairstyles (bowl, buns, spiky ponytail) and two headwear options (eye patch, sunglasses).",
+   "highlights": [
+    "Every Guild member drawn to the brief in V9 style",
+    "New V9 hairstyles: bowl cut, two raised buns, spiky ponytail",
+    "New V9 headwear: eye patch and sunglasses",
+    "Kuri Seiren and Tsu are old friends in their lines",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "guild-sheet.png"
+   ]
+  },
+  {
    "version": "v0.46.10",
    "name": "Guild Names",
    "date": "2026-12-26",
