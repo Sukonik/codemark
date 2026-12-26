@@ -22530,7 +22530,7 @@
    "x": 241,
    "y": 292,
    "cloak": "#2a3a4a",
-   "skin": "#c8946a",
+   "skin": "#e4b48c",
    "role": "Trainer of the Training Yard",
    "where": "Kagemori, Kingdom 9",
    "lines": [
@@ -23064,22 +23064,22 @@
    ]
   },
   {
-   "id": "hanae_mizuki",
-   "name": "Hanae Mizuki",
-   "x": 228,
-   "y": 287,
-   "cloak": "#2f9a78",
+   "id": "sake_daien",
+   "name": "Sake Daien",
+   "x": 255,
+   "y": 285,
+   "cloak": "#2a2a4a",
    "skin": "#c8946a",
-   "role": "Healer apprentice with a very heavy punch",
+   "role": "The Grand Flame: fire-style ninja, proud and fiercely loyal",
    "where": "Kagemori, Kingdom 9",
    "lines": [
-    "I mend bones in the morning and break boards in the afternoon. It is a balanced life.",
-    "Tsu says my punches are too honest. I think that is a compliment.",
-    "If you are hurt, say so right away. Pride heals slower than a bruise."
+    "Stay clear of the yard at dawn. The fire is not selective.",
+    "Do not call me the Grand Flame. It is a Guild nickname. It is also accurate, which makes it worse.",
+    "If you have a question, ask it. If you have a complaint, ask Tsu. She enjoys complaints."
    ],
    "proposed": true,
    "still": true,
-   "bio": "Healer apprentice with a very heavy punch. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Grand Flame: fire-style ninja, proud and fiercely loyal. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23087,13 +23087,13 @@
    "guild": "kunai"
   },
   {
-   "id": "rikuto_ishizuka",
-   "name": "Rikuto Ishizuka",
-   "x": 263,
-   "y": 284,
+   "id": "roc_daitoshi",
+   "name": "Roc Daitoshi",
+   "x": 248,
+   "y": 292,
    "cloak": "#e08a2a",
    "skin": "#e4b48c",
-   "role": "Taijutsu trainer, relentless and cheerful",
+   "role": "The Great Fighter: taijutsu master, relentless and cheerful",
    "where": "Kagemori, Kingdom 9",
    "lines": [
     "Again! Again! Strong legs make a strong heart, and a strong heart makes a strong day!",
@@ -23102,7 +23102,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Taijutsu trainer, relentless and cheerful. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Great Fighter: taijutsu master, relentless and cheerful. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23110,13 +23110,13 @@
    "guild": "kunai"
   },
   {
-   "id": "inori_hanamura",
-   "name": "Inori Hanamura",
-   "x": 264,
+   "id": "ina_shinyu",
+   "name": "Ina Shinyu",
+   "x": 245,
    "y": 290,
    "cloak": "#8a5aa8",
    "skin": "#e4b48c",
-   "role": "Florist and mind-reader of the village",
+   "role": "The Mind Healer: florist, empath and mind-reader of the village",
    "where": "Kagemori, Kingdom 9",
    "lines": [
     "The best fertilizer is conversation. The worst is gossip. I use a bit of both.",
@@ -23125,7 +23125,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Florist and mind-reader of the village. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Mind Healer: florist, empath and mind-reader of the village. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23133,13 +23133,13 @@
    "guild": "kunai"
   },
   {
-   "id": "tenko_maruyama",
-   "name": "Tenko Maruyama",
-   "x": 261,
-   "y": 288,
+   "id": "ten_nigeki",
+   "name": "Ten Nigeki",
+   "x": 244,
+   "y": 282,
    "cloak": "#8a3a3a",
    "skin": "#c8946a",
-   "role": "Weaponsmith who has never missed a throw",
+   "role": "The Double Hit: weapons master who has never missed a throw",
    "where": "Kagemori, Kingdom 9",
    "lines": [
     "Never ask a smith whether a blade is sharp. Ask whether it is honest.",
@@ -23148,7 +23148,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Weaponsmith who has never missed a throw. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Double Hit: weapons master who has never missed a throw. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23156,13 +23156,13 @@
    "guild": "kunai"
   },
   {
-   "id": "shoji_mushiya",
-   "name": "Shoji Mushiya",
-   "x": 232,
-   "y": 289,
+   "id": "shi_mushio",
+   "name": "Shi Mushio",
+   "x": 257,
+   "y": 288,
    "cloak": "#4a5a3a",
    "skin": "#d8a878",
-   "role": "Quiet beetle keeper and tracker",
+   "role": "The Bug Lord: quiet beetle keeper and tracker",
    "where": "Kagemori, Kingdom 9",
    "lines": [
     "Quiet. Listen. The forest is talking, and it is saying something about you.",
@@ -23171,7 +23171,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Quiet beetle keeper and tracker. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Bug Lord: quiet beetle keeper and tracker. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23179,10 +23179,10 @@
    "guild": "kunai"
   },
   {
-   "id": "nobu_hanabi",
-   "name": "Nobu Hanabi",
-   "x": 29,
-   "y": 27,
+   "id": "nar_kazama",
+   "name": "Nar Kazama",
+   "x": 26,
+   "y": 10,
    "cloak": "#e07a2a",
    "skin": "#d8a878",
    "role": "Loud, loyal wandering ninja who never stops eating",
@@ -23203,13 +23203,13 @@
    "traveler": true
   },
   {
-   "id": "kage_tsukioka",
-   "name": "Kage Tsukioka",
-   "x": 99,
-   "y": 12,
+   "id": "ka_raiden",
+   "name": "Ka Raiden",
+   "x": 109,
+   "y": 15,
    "cloak": "#3a3a4a",
    "skin": "#d8a878",
-   "role": "Masked scout who is always a little late",
+   "role": "Lightning ninja and masked scout who is always a little late",
    "where": "Saltby, the frontier",
    "lines": [
     "I travel, I scout and I am rarely on time. Saltby is a good place to be late in.",
@@ -23218,7 +23218,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Masked scout who is always a little late. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "Lightning ninja and masked scout who is always a little late. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23227,13 +23227,13 @@
    "traveler": true
   },
   {
-   "id": "kozue_mirei",
-   "name": "Kozue Mirei",
-   "x": 84,
-   "y": 434,
+   "id": "kuri_seiren",
+   "name": "Kuri Seiren",
+   "x": 69,
+   "y": 422,
    "cloak": "#8a2a4a",
    "skin": "#e4b48c",
-   "role": "Illusionist and patient teacher",
+   "role": "The Pure Lotus: illusionist and patient teacher",
    "where": "Lyceria, Kingdom 2",
    "lines": [
     "Everything is real in Lyceria, until it is not. I find that a refreshing quality.",
@@ -23242,7 +23242,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Illusionist and patient teacher. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Pure Lotus: illusionist and patient teacher. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23251,13 +23251,13 @@
    "traveler": true
   },
   {
-   "id": "shinjiro_kumo",
-   "name": "Shinjiro Kumo",
-   "x": 88,
-   "y": 277,
+   "id": "shiko_kageshi",
+   "name": "Shiko Kageshi",
+   "x": 68,
+   "y": 242,
    "cloak": "#4a6a4a",
    "skin": "#d8a878",
-   "role": "Lazy genius strategist who watches clouds",
+   "role": "The Shadow Master: lazy genius strategist who watches clouds",
    "where": "Kingsreach, Kingdom 3",
    "lines": [
     "Kingsreach is a good city for thinking. Everyone else is too busy to bother me.",
@@ -23266,7 +23266,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Lazy genius strategist who watches clouds. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Shadow Master: lazy genius strategist who watches clouds. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -23275,13 +23275,13 @@
    "traveler": true
   },
   {
-   "id": "tomoe_kazami",
-   "name": "Tomoe Kazami",
-   "x": 515,
-   "y": 214,
+   "id": "tem_ogi",
+   "name": "Tem Ogi",
+   "x": 517,
+   "y": 223,
    "cloak": "#4a9aa8",
    "skin": "#c8946a",
-   "role": "Wind fan fighter and merchant's daughter",
+   "role": "The Fan: wind fan fighter and merchant's daughter",
    "where": "Nanhai, Kingdom 8",
    "lines": [
     "Nanhai has the best harbor markets in the kingdom. I have personally haggled with all of them.",
@@ -23290,7 +23290,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Wind fan fighter and merchant's daughter. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
+   "bio": "The Fan: wind fan fighter and merchant's daughter. Member of the Kunai Guild. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
