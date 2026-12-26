@@ -28,5 +28,5 @@ G.setWornSet('you', 'everyday'); for (const id of ['onette_ursula', 'nila_dawnfl
 // dress everyone, previews and people
 G.give('wd_swim_sport', 1); assert.ok(G.dressEveryone('swim', 'swim_sport', '#2aa890') >= 6); const names = G.wardrobePeople(); assert.ok(names[0] === 'you' && names.includes('onette_ursula'));
 assert.ok(G.outfitPreview('tor_kheth', W.styles.find(s => s.id === 'swim_sport'), '#2aa890').outfit === 'swim_sport');
-assert.deepEqual(fresh().wardrobe, { worn: {}, sets: {} }, 'a new game has an empty wardrobe');
+assert.deepEqual(fresh().wardrobe, { worn: {}, sets: {}, presets: {} }, 'a new game has an empty wardrobe');
 console.log('Wardrobe tests passed: 22 swim styles, 7 casual looks, sets, ownership, XP bonus, shops.');

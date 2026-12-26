@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Outfit Presets (v0.45.5)
+
+Outfit Presets.
+
 ## Highlands and Jungle (v0.45.4)
 
 Highlands and Jungle.

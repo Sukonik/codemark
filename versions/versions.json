@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.45.5",
+   "name": "Outfit Presets",
+   "date": "2026-12-26",
+   "commit": "b5af765",
+   "summary": "A small Wardrobe patch. A new Presets tab with a robot icon sits right after Formal: save what you and your followers are wearing into one of six slots, apply it later, overwrite or clear it. The everyday tab now says Wearing Every Day Clothes and has Return my Party to Default Outfits, which sends every follower back to everyday clothes in their original colors.",
+   "highlights": [
+    "Presets tab (robot icon) after Formal: six slots, Save, Apply, Overwrite and Clear",
+    "A preset remembers the set worn, the style and color in each set, and follower everyday colors, for you and every follower",
+    "Apply skips anyone who is not here or a style you no longer own, without errors",
+    "Wear Every Day Clothes / Wearing Every Day Clothes, and Return my Party to Default Outfits",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "wardrobe-tabs.png",
+    "presets.png",
+    "everyday.png",
+    "phone-presets.png",
+    "phone-everyday.png"
+   ]
+  },
+  {
    "version": "v0.45.4",
    "name": "Highlands and Jungle",
    "date": "2026-12-25",
