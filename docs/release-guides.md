@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Tsu Ponytail (v0.46.14)
+
+Tsu Ponytail.
+
 ## Tsu, Kuri and Tem (v0.46.13)
 
 Tsu, Kuri and Tem.
