@@ -12689,6 +12689,86 @@
     "setting": "Kingdom 8",
     "proposed": true
    }
+  ],
+  "Platinum shops and staff (proposed)": [
+   {
+    "name": "Tali Brightwater",
+    "where": "Golden Leash Kennel, Kingdom 9",
+    "who": "Kennel keeper, age about 36.",
+    "unique": "Runs one of the island's companion or clothing shops.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Golden Leash Kennel",
+     "hook": "Kennel keeper"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Neve Ashgrove",
+    "where": "Whisker Court, Kingdom 9",
+    "who": "Cattery keeper, age about 31.",
+    "unique": "Runs one of the island's companion or clothing shops.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Whisker Court",
+     "hook": "Cattery keeper"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Hugo Marlow",
+    "where": "Highperch Aviary, Kingdom 9",
+    "who": "Falconer, age about 45.",
+    "unique": "Runs one of the island's companion or clothing shops.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Highperch Aviary",
+     "hook": "Falconer"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Mira Oakridge",
+    "where": "Pearl Tank Aquarium, Kingdom 9",
+    "who": "Fish keeper, age about 39.",
+    "unique": "Runs one of the island's companion or clothing shops.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Pearl Tank Aquarium",
+     "hook": "Fish keeper"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Priya Rowan",
+    "where": "Silk and Sea Clothiers, Kingdom 9",
+    "who": "Clothier, age about 44.",
+    "unique": "Runs one of the island's companion or clothing shops.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Silk and Sea Clothiers",
+     "hook": "Clothier"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   },
+   {
+    "name": "Rafe Sedgewick",
+    "where": "Orchid Tide Swimwear, Kingdom 9",
+    "who": "Swim shop owner, age about 33.",
+    "unique": "Runs one of the island's companion or clothing shops.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Orchid Tide Swimwear",
+     "hook": "Swim shop owner"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   }
   ]
  },
  "combat_guilds": [

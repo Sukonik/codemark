@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.45.9",
+   "name": "Estate Staff and Shops",
+   "date": "2026-12-26",
+   "commit": "004efcd",
+   "summary": "The island of Platinum fills with people and shops. Every manor now has its permanent household, 85 staff in all (butlers, cooks, waiters, gardeners, drivers, security and more) standing on the grounds, plus about fifteen local islanders in the districts. Six new shops sit beside the island roads: a kennel, a cattery, an aviary, an aquarium, a clothier and a swim shop. The clothier and swim shop use the fitting mirror and sell eight new looks found only here. All new people use the same V9 art as the rest of the cast.",
+   "highlights": [
+    "85 estate staff across the sixteen manors, the numbers from the plan",
+    "About fifteen local islanders in the districts",
+    "Golden Leash Kennel (dogs), Whisker Court (cats), Highperch Aviary (eagles), Pearl Tank Aquarium (fish)",
+    "Silk and Sea Clothiers and Orchid Tide Swimwear with the fitting mirror",
+    "Eight regional looks sold only on the island (orchid silk, pearl swimsuit, coral halter and more)",
+    "All new characters are proposed (DRAFT) and use V9 art; old saves load untouched"
+   ],
+   "screenshots": [
+    "estate-staff.png",
+    "swim-shop-front.png",
+    "swim-shop-mirror.png",
+    "aquarium.png",
+    "phone-estate-staff.png",
+    "phone-swim-shop-mirror.png"
+   ]
+  },
+  {
    "version": "v0.45.8",
    "name": "Platinum Followers",
    "date": "2026-12-26",

@@ -18808,6 +18808,2408 @@
    ],
    "tags": "original fantasy RPG Jade Empire character",
    "jcourt": true
+  },
+  {
+   "id": "tali_brightwater",
+   "name": "Tali Brightwater",
+   "x": 236,
+   "y": 219,
+   "cloak": "#a0703a",
+   "skin": "#d8a878",
+   "role": "Kennel keeper",
+   "where": "Golden Leash Kennel, Kingdom 9",
+   "lines": [
+    "Tali Brightwater. Every dog here has a name, a past and a very firm opinion about the treats.",
+    "Dogs find things. Collectibles, mostly, and the odd glove. Pick the one that picks you.",
+    "Please do not feed the Pomeranian. She will remember."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Kennel keeper. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "neve_ashgrove",
+   "name": "Neve Ashgrove",
+   "x": 254,
+   "y": 220,
+   "cloak": "#6a4a8a",
+   "skin": "#d8a878",
+   "role": "Cattery keeper",
+   "where": "Whisker Court, Kingdom 9",
+   "lines": [
+    "Neve Ashgrove. The cats allow visitors. They do not allow touching without an invitation.",
+    "Cats explore homes and find small things. Dogs find big ones. I keep both sorts of friends.",
+    "The grey one is called Verdict. He has not yet ruled on you."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cattery keeper. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "hugo_marlow",
+   "name": "Hugo Marlow",
+   "x": 231,
+   "y": 179,
+   "cloak": "#3a6a7a",
+   "skin": "#d8a878",
+   "role": "Falconer",
+   "where": "Highperch Aviary, Kingdom 9",
+   "lines": [
+    "Hugo Marlow, falconer. An eagle picks its person. I only hold the door.",
+    "The highland updrafts are the best in the Nine Kingdoms. The eagles know it and are smug.",
+    "Mind the gloves. The leather is old and so is my patience."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Falconer. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "mira_oakridge",
+   "name": "Mira Oakridge",
+   "x": 233,
+   "y": 220,
+   "cloak": "#2a6a9a",
+   "skin": "#d8a878",
+   "role": "Fish keeper",
+   "where": "Pearl Tank Aquarium, Kingdom 9",
+   "lines": [
+    "Mira Oakridge. The tanks are lit by lake light. The fish think it is sunrise all day and are very good-tempered about it.",
+    "Bold fish fight for you. Calm ones bring you little treasures. Both are better company than most people.",
+    "Please do not tap the glass. It is rude, and the big one holds grudges."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Fish keeper. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "priya_rowan",
+   "name": "Priya Rowan",
+   "x": 264,
+   "y": 195,
+   "cloak": "#8a4a7a",
+   "skin": "#d8a878",
+   "role": "Clothier",
+   "where": "Silk and Sea Clothiers, Kingdom 9",
+   "lines": [
+    "Priya Rowan, clothier. Silk from the highlands, linen from the plains, thread from three kingdoms.",
+    "Try anything. Tap a look in the mirror and see it on you, or on whoever you brought along.",
+    "Orchid purple is this season's color. It is also last season's. It does not go out of fashion."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Clothier. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "rafe_sedgewick",
+   "name": "Rafe Sedgewick",
+   "x": 255,
+   "y": 231,
+   "cloak": "#2a9aa0",
+   "skin": "#d8a878",
+   "role": "Swim shop owner",
+   "where": "Orchid Tide Swimwear, Kingdom 9",
+   "lines": [
+    "Rafe Sedgewick. Swim shop, boat shed, shoulder shrug. The water is warm, the sun is warm, and the prices are a little warm.",
+    "The Orchid Coast has the calmest beaches in the nine kingdoms. Pick a set and go and prove it.",
+    "Swimwear counts toward your swimming bonus. I do not make the rules, I just sell the trunks."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Swim shop owner. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 character"
+  },
+  {
+   "id": "lena_pellam",
+   "name": "Lena Pellam",
+   "x": 247,
+   "y": 151,
+   "cloak": "#8a4a7a",
+   "skin": "#d8a878",
+   "role": "Housekeeper at Timberlake Grand Manor",
+   "where": "Timberlake Grand Manor, Kingdom 9",
+   "lines": [
+    "Welcome to Timberlake Grand Manor. Please mind the floors. They have feelings.",
+    "If something is missing, I know where it is. If something is broken, I know who did it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Housekeeper on the staff of the Timberlake Grand Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "01",
+   "staffRole": "Housekeeper"
+  },
+  {
+   "id": "elsa_quillon",
+   "name": "Elsa Quillon",
+   "x": 243,
+   "y": 157,
+   "cloak": "#8a4a7a",
+   "skin": "#d8a878",
+   "role": "Cook at Timberlake Grand Manor",
+   "where": "Timberlake Grand Manor, Kingdom 9",
+   "lines": [
+    "Dinner is at eight. Breakfast is whenever the cook is in a good mood. The cook is me, and I am in a good mood.",
+    "Try the plum cake. It is not on the menu. That is how you know."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cook on the staff of the Timberlake Grand Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "01",
+   "staffRole": "Cook"
+  },
+  {
+   "id": "felix_rowan",
+   "name": "Felix Rowan",
+   "x": 239,
+   "y": 157,
+   "cloak": "#8a4a7a",
+   "skin": "#d8a878",
+   "role": "Groundskeeper at Timberlake Grand Manor",
+   "where": "Timberlake Grand Manor, Kingdom 9",
+   "lines": [
+    "The grounds take a hundred hands. I have six. The rest is stubbornness.",
+    "Stay on the paths if you can. The grass has been told."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Groundskeeper on the staff of the Timberlake Grand Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "01",
+   "staffRole": "Groundskeeper"
+  },
+  {
+   "id": "hana_maddox",
+   "name": "Hana Maddox",
+   "x": 254,
+   "y": 170,
+   "cloak": "#8a4a7a",
+   "skin": "#d8a878",
+   "role": "Driver at Timberlake Grand Manor",
+   "where": "Timberlake Grand Manor, Kingdom 9",
+   "lines": [
+    "If you need to go anywhere on the island, I know a quicker way. Possibly two.",
+    "The cart is polished. The horse is not. The horse refuses."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Driver on the staff of the Timberlake Grand Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "01",
+   "staffRole": "Driver"
+  },
+  {
+   "id": "rosa_lindgren",
+   "name": "Rosa Lindgren",
+   "x": 243,
+   "y": 162,
+   "cloak": "#8a4a7a",
+   "skin": "#d8a878",
+   "role": "Waiter at Timberlake Grand Manor",
+   "where": "Timberlake Grand Manor, Kingdom 9",
+   "lines": [
+    "May I bring you something? The lemonade is very good today.",
+    "Everything is on the house if you are a guest of the house. If you are not, it is still on the house, but I look at you more."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Waiter on the staff of the Timberlake Grand Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "01",
+   "staffRole": "Waiter"
+  },
+  {
+   "id": "mei_maddox",
+   "name": "Mei Maddox",
+   "x": 236,
+   "y": 141,
+   "cloak": "#3a3a5a",
+   "skin": "#d8a878",
+   "role": "Cook at Carnival Grand Palace",
+   "where": "Carnival Grand Palace, Kingdom 9",
+   "lines": [
+    "Dinner is at eight. Breakfast is whenever the cook is in a good mood. The cook is me, and I am in a good mood.",
+    "Try the plum cake. It is not on the menu. That is how you know."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cook on the staff of the Carnival Grand Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "02",
+   "staffRole": "Cook"
+  },
+  {
+   "id": "pavel_whitlock",
+   "name": "Pavel Whitlock",
+   "x": 227,
+   "y": 159,
+   "cloak": "#3a3a5a",
+   "skin": "#d8a878",
+   "role": "Groundskeeper at Carnival Grand Palace",
+   "where": "Carnival Grand Palace, Kingdom 9",
+   "lines": [
+    "The grounds take a hundred hands. I have six. The rest is stubbornness.",
+    "Stay on the paths if you can. The grass has been told."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Groundskeeper on the staff of the Carnival Grand Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "02",
+   "staffRole": "Groundskeeper"
+  },
+  {
+   "id": "mei_ashgrove",
+   "name": "Mei Ashgrove",
+   "x": 219,
+   "y": 148,
+   "cloak": "#3a3a5a",
+   "skin": "#d8a878",
+   "role": "Driver at Carnival Grand Palace",
+   "where": "Carnival Grand Palace, Kingdom 9",
+   "lines": [
+    "If you need to go anywhere on the island, I know a quicker way. Possibly two.",
+    "The cart is polished. The horse is not. The horse refuses."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Driver on the staff of the Carnival Grand Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "02",
+   "staffRole": "Driver"
+  },
+  {
+   "id": "yara_eldridge",
+   "name": "Yara Eldridge",
+   "x": 217,
+   "y": 145,
+   "cloak": "#3a3a5a",
+   "skin": "#d8a878",
+   "role": "Waiter at Carnival Grand Palace",
+   "where": "Carnival Grand Palace, Kingdom 9",
+   "lines": [
+    "May I bring you something? The lemonade is very good today.",
+    "Everything is on the house if you are a guest of the house. If you are not, it is still on the house, but I look at you more."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Waiter on the staff of the Carnival Grand Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "02",
+   "staffRole": "Waiter"
+  },
+  {
+   "id": "pavel_pryor",
+   "name": "Pavel Pryor",
+   "x": 235,
+   "y": 158,
+   "cloak": "#3a3a5a",
+   "skin": "#d8a878",
+   "role": "Gardener at Carnival Grand Palace",
+   "where": "Carnival Grand Palace, Kingdom 9",
+   "lines": [
+    "These are heirloom orchids. If you hear them whisper, it is only the wind.",
+    "Please do not pick the blue ones. They are the owner's favorites and mine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Gardener on the staff of the Carnival Grand Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "02",
+   "staffRole": "Gardener"
+  },
+  {
+   "id": "rhea_brightwater",
+   "name": "Rhea Brightwater",
+   "x": 221,
+   "y": 141,
+   "cloak": "#3a3a5a",
+   "skin": "#d8a878",
+   "role": "Security at Carnival Grand Palace",
+   "where": "Carnival Grand Palace, Kingdom 9",
+   "lines": [
+    "Move along nicely and nothing will happen. Stay nicely and something nice will.",
+    "I am here to be seen. If I am doing it right, nothing else happens."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Security on the staff of the Carnival Grand Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "02",
+   "staffRole": "Security"
+  },
+  {
+   "id": "hana_ashby",
+   "name": "Hana Ashby",
+   "x": 230,
+   "y": 143,
+   "cloak": "#3a3a5a",
+   "skin": "#d8a878",
+   "role": "Valet at Carnival Grand Palace",
+   "where": "Carnival Grand Palace, Kingdom 9",
+   "lines": [
+    "Your coat, sir, madam? I am excellent at coats.",
+    "I will have everything ready by the time you want it. That is the whole job."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Valet on the staff of the Carnival Grand Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "02",
+   "staffRole": "Valet"
+  },
+  {
+   "id": "milo_eldridge",
+   "name": "Milo Eldridge",
+   "x": 232,
+   "y": 140,
+   "cloak": "#3a3a5a",
+   "skin": "#d8a878",
+   "role": "Stable hand at Carnival Grand Palace",
+   "where": "Carnival Grand Palace, Kingdom 9",
+   "lines": [
+    "The horses know everything about everyone. They are very discreet.",
+    "If you plan to ride, ask me. If you plan to feed, definitely ask me."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Stable hand on the staff of the Carnival Grand Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "02",
+   "staffRole": "Stable hand"
+  },
+  {
+   "id": "leo_sedgewick",
+   "name": "Leo Sedgewick",
+   "x": 223,
+   "y": 222,
+   "cloak": "#3a7aa0",
+   "skin": "#d8a878",
+   "role": "Groundskeeper at Fishman Bay Resort",
+   "where": "Fishman Bay Resort, Kingdom 9",
+   "lines": [
+    "The grounds take a hundred hands. I have six. The rest is stubbornness.",
+    "Stay on the paths if you can. The grass has been told."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Groundskeeper on the staff of the Fishman Bay Resort. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "03",
+   "staffRole": "Groundskeeper"
+  },
+  {
+   "id": "neve_bellamy",
+   "name": "Neve Bellamy",
+   "x": 218,
+   "y": 227,
+   "cloak": "#3a7aa0",
+   "skin": "#d8a878",
+   "role": "Driver at Fishman Bay Resort",
+   "where": "Fishman Bay Resort, Kingdom 9",
+   "lines": [
+    "If you need to go anywhere on the island, I know a quicker way. Possibly two.",
+    "The cart is polished. The horse is not. The horse refuses."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Driver on the staff of the Fishman Bay Resort. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "03",
+   "staffRole": "Driver"
+  },
+  {
+   "id": "lena_dunmore",
+   "name": "Lena Dunmore",
+   "x": 240,
+   "y": 222,
+   "cloak": "#3a7aa0",
+   "skin": "#d8a878",
+   "role": "Waiter at Fishman Bay Resort",
+   "where": "Fishman Bay Resort, Kingdom 9",
+   "lines": [
+    "May I bring you something? The lemonade is very good today.",
+    "Everything is on the house if you are a guest of the house. If you are not, it is still on the house, but I look at you more."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Waiter on the staff of the Fishman Bay Resort. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "03",
+   "staffRole": "Waiter"
+  },
+  {
+   "id": "orin_thornby",
+   "name": "Orin Thornby",
+   "x": 236,
+   "y": 236,
+   "cloak": "#3a7aa0",
+   "skin": "#d8a878",
+   "role": "Gardener at Fishman Bay Resort",
+   "where": "Fishman Bay Resort, Kingdom 9",
+   "lines": [
+    "These are heirloom orchids. If you hear them whisper, it is only the wind.",
+    "Please do not pick the blue ones. They are the owner's favorites and mine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Gardener on the staff of the Fishman Bay Resort. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "03",
+   "staffRole": "Gardener"
+  },
+  {
+   "id": "juno_quillon",
+   "name": "Juno Quillon",
+   "x": 231,
+   "y": 236,
+   "cloak": "#3a7aa0",
+   "skin": "#d8a878",
+   "role": "Security at Fishman Bay Resort",
+   "where": "Fishman Bay Resort, Kingdom 9",
+   "lines": [
+    "Move along nicely and nothing will happen. Stay nicely and something nice will.",
+    "I am here to be seen. If I am doing it right, nothing else happens."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Security on the staff of the Fishman Bay Resort. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "03",
+   "staffRole": "Security"
+  },
+  {
+   "id": "yara_tamsin",
+   "name": "Yara Tamsin",
+   "x": 233,
+   "y": 233,
+   "cloak": "#3a7aa0",
+   "skin": "#d8a878",
+   "role": "Valet at Fishman Bay Resort",
+   "where": "Fishman Bay Resort, Kingdom 9",
+   "lines": [
+    "Your coat, sir, madam? I am excellent at coats.",
+    "I will have everything ready by the time you want it. That is the whole job."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Valet on the staff of the Fishman Bay Resort. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "03",
+   "staffRole": "Valet"
+  },
+  {
+   "id": "tali_stroud",
+   "name": "Tali Stroud",
+   "x": 240,
+   "y": 184,
+   "cloak": "#4a6a7a",
+   "skin": "#d8a878",
+   "role": "Driver at Bowman Highland Estate",
+   "where": "Bowman Highland Estate, Kingdom 9",
+   "lines": [
+    "If you need to go anywhere on the island, I know a quicker way. Possibly two.",
+    "The cart is polished. The horse is not. The horse refuses."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Driver on the staff of the Bowman Highland Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "04",
+   "staffRole": "Driver"
+  },
+  {
+   "id": "suki_winslow",
+   "name": "Suki Winslow",
+   "x": 238,
+   "y": 192,
+   "cloak": "#4a6a7a",
+   "skin": "#d8a878",
+   "role": "Waiter at Bowman Highland Estate",
+   "where": "Bowman Highland Estate, Kingdom 9",
+   "lines": [
+    "May I bring you something? The lemonade is very good today.",
+    "Everything is on the house if you are a guest of the house. If you are not, it is still on the house, but I look at you more."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Waiter on the staff of the Bowman Highland Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "04",
+   "staffRole": "Waiter"
+  },
+  {
+   "id": "tobias_underhill",
+   "name": "Tobias Underhill",
+   "x": 225,
+   "y": 177,
+   "cloak": "#4a6a7a",
+   "skin": "#d8a878",
+   "role": "Gardener at Bowman Highland Estate",
+   "where": "Bowman Highland Estate, Kingdom 9",
+   "lines": [
+    "These are heirloom orchids. If you hear them whisper, it is only the wind.",
+    "Please do not pick the blue ones. They are the owner's favorites and mine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Gardener on the staff of the Bowman Highland Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "04",
+   "staffRole": "Gardener"
+  },
+  {
+   "id": "kaia_ashby",
+   "name": "Kaia Ashby",
+   "x": 222,
+   "y": 179,
+   "cloak": "#4a6a7a",
+   "skin": "#d8a878",
+   "role": "Security at Bowman Highland Estate",
+   "where": "Bowman Highland Estate, Kingdom 9",
+   "lines": [
+    "Move along nicely and nothing will happen. Stay nicely and something nice will.",
+    "I am here to be seen. If I am doing it right, nothing else happens."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Security on the staff of the Bowman Highland Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "04",
+   "staffRole": "Security"
+  },
+  {
+   "id": "hana_norwood",
+   "name": "Hana Norwood",
+   "x": 258,
+   "y": 223,
+   "cloak": "#c9a43a",
+   "skin": "#d8a878",
+   "role": "Waiter at Goldhaven Grand Estate",
+   "where": "Goldhaven Grand Estate, Kingdom 9",
+   "lines": [
+    "May I bring you something? The lemonade is very good today.",
+    "Everything is on the house if you are a guest of the house. If you are not, it is still on the house, but I look at you more."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Waiter on the staff of the Goldhaven Grand Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "05",
+   "staffRole": "Waiter"
+  },
+  {
+   "id": "tobias_bellamy",
+   "name": "Tobias Bellamy",
+   "x": 272,
+   "y": 215,
+   "cloak": "#c9a43a",
+   "skin": "#d8a878",
+   "role": "Gardener at Goldhaven Grand Estate",
+   "where": "Goldhaven Grand Estate, Kingdom 9",
+   "lines": [
+    "These are heirloom orchids. If you hear them whisper, it is only the wind.",
+    "Please do not pick the blue ones. They are the owner's favorites and mine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Gardener on the staff of the Goldhaven Grand Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "05",
+   "staffRole": "Gardener"
+  },
+  {
+   "id": "kaia_reeve",
+   "name": "Kaia Reeve",
+   "x": 263,
+   "y": 206,
+   "cloak": "#c9a43a",
+   "skin": "#d8a878",
+   "role": "Security at Goldhaven Grand Estate",
+   "where": "Goldhaven Grand Estate, Kingdom 9",
+   "lines": [
+    "Move along nicely and nothing will happen. Stay nicely and something nice will.",
+    "I am here to be seen. If I am doing it right, nothing else happens."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Security on the staff of the Goldhaven Grand Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "05",
+   "staffRole": "Security"
+  },
+  {
+   "id": "ines_tamsin",
+   "name": "Ines Tamsin",
+   "x": 251,
+   "y": 212,
+   "cloak": "#c9a43a",
+   "skin": "#d8a878",
+   "role": "Valet at Goldhaven Grand Estate",
+   "where": "Goldhaven Grand Estate, Kingdom 9",
+   "lines": [
+    "Your coat, sir, madam? I am excellent at coats.",
+    "I will have everything ready by the time you want it. That is the whole job."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Valet on the staff of the Goldhaven Grand Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "05",
+   "staffRole": "Valet"
+  },
+  {
+   "id": "emil_yarrow",
+   "name": "Emil Yarrow",
+   "x": 270,
+   "y": 220,
+   "cloak": "#c9a43a",
+   "skin": "#d8a878",
+   "role": "Stable hand at Goldhaven Grand Estate",
+   "where": "Goldhaven Grand Estate, Kingdom 9",
+   "lines": [
+    "The horses know everything about everyone. They are very discreet.",
+    "If you plan to ride, ask me. If you plan to feed, definitely ask me."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Stable hand on the staff of the Goldhaven Grand Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "05",
+   "staffRole": "Stable hand"
+  },
+  {
+   "id": "wren_whitlock",
+   "name": "Wren Whitlock",
+   "x": 260,
+   "y": 204,
+   "cloak": "#c9a43a",
+   "skin": "#d8a878",
+   "role": "Butler at Goldhaven Grand Estate",
+   "where": "Goldhaven Grand Estate, Kingdom 9",
+   "lines": [
+    "Good day. The household is at your service.",
+    "Tea is on the terrace, or in the library, or wherever you are standing. Say the word."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Butler on the staff of the Goldhaven Grand Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "05",
+   "staffRole": "Butler"
+  },
+  {
+   "id": "sol_lindgren",
+   "name": "Sol Lindgren",
+   "x": 221,
+   "y": 199,
+   "cloak": "#5a6a3a",
+   "skin": "#d8a878",
+   "role": "Gardener at Bushman Wilderness Lodge",
+   "where": "Bushman Wilderness Lodge, Kingdom 9",
+   "lines": [
+    "These are heirloom orchids. If you hear them whisper, it is only the wind.",
+    "Please do not pick the blue ones. They are the owner's favorites and mine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Gardener on the staff of the Bushman Wilderness Lodge. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "06",
+   "staffRole": "Gardener"
+  },
+  {
+   "id": "lena_carrow",
+   "name": "Lena Carrow",
+   "x": 210,
+   "y": 185,
+   "cloak": "#5a6a3a",
+   "skin": "#d8a878",
+   "role": "Security at Bushman Wilderness Lodge",
+   "where": "Bushman Wilderness Lodge, Kingdom 9",
+   "lines": [
+    "Move along nicely and nothing will happen. Stay nicely and something nice will.",
+    "I am here to be seen. If I am doing it right, nothing else happens."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Security on the staff of the Bushman Wilderness Lodge. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "06",
+   "staffRole": "Security"
+  },
+  {
+   "id": "thea_dunmore",
+   "name": "Thea Dunmore",
+   "x": 209,
+   "y": 204,
+   "cloak": "#5a6a3a",
+   "skin": "#d8a878",
+   "role": "Valet at Bushman Wilderness Lodge",
+   "where": "Bushman Wilderness Lodge, Kingdom 9",
+   "lines": [
+    "Your coat, sir, madam? I am excellent at coats.",
+    "I will have everything ready by the time you want it. That is the whole job."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Valet on the staff of the Bushman Wilderness Lodge. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "06",
+   "staffRole": "Valet"
+  },
+  {
+   "id": "milo_winslow",
+   "name": "Milo Winslow",
+   "x": 206,
+   "y": 186,
+   "cloak": "#5a6a3a",
+   "skin": "#d8a878",
+   "role": "Stable hand at Bushman Wilderness Lodge",
+   "where": "Bushman Wilderness Lodge, Kingdom 9",
+   "lines": [
+    "The horses know everything about everyone. They are very discreet.",
+    "If you plan to ride, ask me. If you plan to feed, definitely ask me."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Stable hand on the staff of the Bushman Wilderness Lodge. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "06",
+   "staffRole": "Stable hand"
+  },
+  {
+   "id": "fia_rowan",
+   "name": "Fia Rowan",
+   "x": 271,
+   "y": 176,
+   "cloak": "#8a2a2a",
+   "skin": "#d8a878",
+   "role": "Security at Thunderwave Palace",
+   "where": "Thunderwave Palace, Kingdom 9",
+   "lines": [
+    "Move along nicely and nothing will happen. Stay nicely and something nice will.",
+    "I am here to be seen. If I am doing it right, nothing else happens."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Security on the staff of the Thunderwave Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "07",
+   "staffRole": "Security"
+  },
+  {
+   "id": "noor_reeve",
+   "name": "Noor Reeve",
+   "x": 279,
+   "y": 174,
+   "cloak": "#8a2a2a",
+   "skin": "#d8a878",
+   "role": "Valet at Thunderwave Palace",
+   "where": "Thunderwave Palace, Kingdom 9",
+   "lines": [
+    "Your coat, sir, madam? I am excellent at coats.",
+    "I will have everything ready by the time you want it. That is the whole job."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Valet on the staff of the Thunderwave Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "07",
+   "staffRole": "Valet"
+  },
+  {
+   "id": "rafe_voss",
+   "name": "Rafe Voss",
+   "x": 271,
+   "y": 157,
+   "cloak": "#8a2a2a",
+   "skin": "#d8a878",
+   "role": "Stable hand at Thunderwave Palace",
+   "where": "Thunderwave Palace, Kingdom 9",
+   "lines": [
+    "The horses know everything about everyone. They are very discreet.",
+    "If you plan to ride, ask me. If you plan to feed, definitely ask me."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Stable hand on the staff of the Thunderwave Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "07",
+   "staffRole": "Stable hand"
+  },
+  {
+   "id": "kira_reeve",
+   "name": "Kira Reeve",
+   "x": 274,
+   "y": 160,
+   "cloak": "#8a2a2a",
+   "skin": "#d8a878",
+   "role": "Butler at Thunderwave Palace",
+   "where": "Thunderwave Palace, Kingdom 9",
+   "lines": [
+    "Good day. The household is at your service.",
+    "Tea is on the terrace, or in the library, or wherever you are standing. Say the word."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Butler on the staff of the Thunderwave Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "07",
+   "staffRole": "Butler"
+  },
+  {
+   "id": "mira_fernhill",
+   "name": "Mira Fernhill",
+   "x": 268,
+   "y": 173,
+   "cloak": "#8a2a2a",
+   "skin": "#d8a878",
+   "role": "Housekeeper at Thunderwave Palace",
+   "where": "Thunderwave Palace, Kingdom 9",
+   "lines": [
+    "Welcome to Thunderwave Palace. Please mind the floors. They have feelings.",
+    "If something is missing, I know where it is. If something is broken, I know who did it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Housekeeper on the staff of the Thunderwave Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "07",
+   "staffRole": "Housekeeper"
+  },
+  {
+   "id": "tobias_ashby",
+   "name": "Tobias Ashby",
+   "x": 265,
+   "y": 169,
+   "cloak": "#8a2a2a",
+   "skin": "#d8a878",
+   "role": "Cook at Thunderwave Palace",
+   "where": "Thunderwave Palace, Kingdom 9",
+   "lines": [
+    "Dinner is at eight. Breakfast is whenever the cook is in a good mood. The cook is me, and I am in a good mood.",
+    "Try the plum cake. It is not on the menu. That is how you know."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cook on the staff of the Thunderwave Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "07",
+   "staffRole": "Cook"
+  },
+  {
+   "id": "hana_carrow",
+   "name": "Hana Carrow",
+   "x": 276,
+   "y": 157,
+   "cloak": "#8a2a2a",
+   "skin": "#d8a878",
+   "role": "Groundskeeper at Thunderwave Palace",
+   "where": "Thunderwave Palace, Kingdom 9",
+   "lines": [
+    "The grounds take a hundred hands. I have six. The rest is stubbornness.",
+    "Stay on the paths if you can. The grass has been told."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Groundskeeper on the staff of the Thunderwave Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "07",
+   "staffRole": "Groundskeeper"
+  },
+  {
+   "id": "lin_yarrow",
+   "name": "Lin Yarrow",
+   "x": 253,
+   "y": 185,
+   "cloak": "#8a7a4a",
+   "skin": "#d8a878",
+   "role": "Valet at Goldsound Villa",
+   "where": "Goldsound Villa, Kingdom 9",
+   "lines": [
+    "Your coat, sir, madam? I am excellent at coats.",
+    "I will have everything ready by the time you want it. That is the whole job."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Valet on the staff of the Goldsound Villa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "08",
+   "staffRole": "Valet"
+  },
+  {
+   "id": "tobias_fernhill",
+   "name": "Tobias Fernhill",
+   "x": 245,
+   "y": 189,
+   "cloak": "#8a7a4a",
+   "skin": "#d8a878",
+   "role": "Stable hand at Goldsound Villa",
+   "where": "Goldsound Villa, Kingdom 9",
+   "lines": [
+    "The horses know everything about everyone. They are very discreet.",
+    "If you plan to ride, ask me. If you plan to feed, definitely ask me."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Stable hand on the staff of the Goldsound Villa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "08",
+   "staffRole": "Stable hand"
+  },
+  {
+   "id": "wren_pellam",
+   "name": "Wren Pellam",
+   "x": 248,
+   "y": 187,
+   "cloak": "#8a7a4a",
+   "skin": "#d8a878",
+   "role": "Butler at Goldsound Villa",
+   "where": "Goldsound Villa, Kingdom 9",
+   "lines": [
+    "Good day. The household is at your service.",
+    "Tea is on the terrace, or in the library, or wherever you are standing. Say the word."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Butler on the staff of the Goldsound Villa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "08",
+   "staffRole": "Butler"
+  },
+  {
+   "id": "priya_yarrow",
+   "name": "Priya Yarrow",
+   "x": 254,
+   "y": 203,
+   "cloak": "#8a7a4a",
+   "skin": "#d8a878",
+   "role": "Housekeeper at Goldsound Villa",
+   "where": "Goldsound Villa, Kingdom 9",
+   "lines": [
+    "Welcome to Goldsound Villa. Please mind the floors. They have feelings.",
+    "If something is missing, I know where it is. If something is broken, I know who did it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Housekeeper on the staff of the Goldsound Villa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "08",
+   "staffRole": "Housekeeper"
+  },
+  {
+   "id": "gael_winslow",
+   "name": "Gael Winslow",
+   "x": 215,
+   "y": 163,
+   "cloak": "#6a8a6a",
+   "skin": "#d8a878",
+   "role": "Stable hand at Moonvale Sanctuary",
+   "where": "Moonvale Sanctuary, Kingdom 9",
+   "lines": [
+    "The horses know everything about everyone. They are very discreet.",
+    "If you plan to ride, ask me. If you plan to feed, definitely ask me."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Stable hand on the staff of the Moonvale Sanctuary. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "09",
+   "staffRole": "Stable hand"
+  },
+  {
+   "id": "lena_brightwater",
+   "name": "Lena Brightwater",
+   "x": 218,
+   "y": 175,
+   "cloak": "#6a8a6a",
+   "skin": "#d8a878",
+   "role": "Butler at Moonvale Sanctuary",
+   "where": "Moonvale Sanctuary, Kingdom 9",
+   "lines": [
+    "Good day. The household is at your service.",
+    "Tea is on the terrace, or in the library, or wherever you are standing. Say the word."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Butler on the staff of the Moonvale Sanctuary. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "09",
+   "staffRole": "Butler"
+  },
+  {
+   "id": "mira_ashgrove",
+   "name": "Mira Ashgrove",
+   "x": 209,
+   "y": 161,
+   "cloak": "#6a8a6a",
+   "skin": "#d8a878",
+   "role": "Housekeeper at Moonvale Sanctuary",
+   "where": "Moonvale Sanctuary, Kingdom 9",
+   "lines": [
+    "Welcome to Moonvale Sanctuary. Please mind the floors. They have feelings.",
+    "If something is missing, I know where it is. If something is broken, I know who did it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Housekeeper on the staff of the Moonvale Sanctuary. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "09",
+   "staffRole": "Housekeeper"
+  },
+  {
+   "id": "priya_tamsin",
+   "name": "Priya Tamsin",
+   "x": 261,
+   "y": 168,
+   "cloak": "#a04a6a",
+   "skin": "#d8a878",
+   "role": "Butler at Velvet Theatre Palace",
+   "where": "Velvet Theatre Palace, Kingdom 9",
+   "lines": [
+    "Good day. The household is at your service.",
+    "Tea is on the terrace, or in the library, or wherever you are standing. Say the word."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Butler on the staff of the Velvet Theatre Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "10",
+   "staffRole": "Butler"
+  },
+  {
+   "id": "thea_norwood",
+   "name": "Thea Norwood",
+   "x": 264,
+   "y": 186,
+   "cloak": "#a04a6a",
+   "skin": "#d8a878",
+   "role": "Housekeeper at Velvet Theatre Palace",
+   "where": "Velvet Theatre Palace, Kingdom 9",
+   "lines": [
+    "Welcome to Velvet Theatre Palace. Please mind the floors. They have feelings.",
+    "If something is missing, I know where it is. If something is broken, I know who did it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Housekeeper on the staff of the Velvet Theatre Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "10",
+   "staffRole": "Housekeeper"
+  },
+  {
+   "id": "ivo_bellamy",
+   "name": "Ivo Bellamy",
+   "x": 249,
+   "y": 181,
+   "cloak": "#a04a6a",
+   "skin": "#d8a878",
+   "role": "Cook at Velvet Theatre Palace",
+   "where": "Velvet Theatre Palace, Kingdom 9",
+   "lines": [
+    "Dinner is at eight. Breakfast is whenever the cook is in a good mood. The cook is me, and I am in a good mood.",
+    "Try the plum cake. It is not on the menu. That is how you know."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cook on the staff of the Velvet Theatre Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "10",
+   "staffRole": "Cook"
+  },
+  {
+   "id": "wren_stroud",
+   "name": "Wren Stroud",
+   "x": 259,
+   "y": 186,
+   "cloak": "#a04a6a",
+   "skin": "#d8a878",
+   "role": "Groundskeeper at Velvet Theatre Palace",
+   "where": "Velvet Theatre Palace, Kingdom 9",
+   "lines": [
+    "The grounds take a hundred hands. I have six. The rest is stubbornness.",
+    "Stay on the paths if you can. The grass has been told."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Groundskeeper on the staff of the Velvet Theatre Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "10",
+   "staffRole": "Groundskeeper"
+  },
+  {
+   "id": "kira_yarrow",
+   "name": "Kira Yarrow",
+   "x": 251,
+   "y": 168,
+   "cloak": "#a04a6a",
+   "skin": "#d8a878",
+   "role": "Driver at Velvet Theatre Palace",
+   "where": "Velvet Theatre Palace, Kingdom 9",
+   "lines": [
+    "If you need to go anywhere on the island, I know a quicker way. Possibly two.",
+    "The cart is polished. The horse is not. The horse refuses."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Driver on the staff of the Velvet Theatre Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "10",
+   "staffRole": "Driver"
+  },
+  {
+   "id": "nico_maddox",
+   "name": "Nico Maddox",
+   "x": 251,
+   "y": 177,
+   "cloak": "#a04a6a",
+   "skin": "#d8a878",
+   "role": "Waiter at Velvet Theatre Palace",
+   "where": "Velvet Theatre Palace, Kingdom 9",
+   "lines": [
+    "May I bring you something? The lemonade is very good today.",
+    "Everything is on the house if you are a guest of the house. If you are not, it is still on the house, but I look at you more."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Waiter on the staff of the Velvet Theatre Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "10",
+   "staffRole": "Waiter"
+  },
+  {
+   "id": "kira_carrow",
+   "name": "Kira Carrow",
+   "x": 268,
+   "y": 145,
+   "cloak": "#9ab0c8",
+   "skin": "#d8a878",
+   "role": "Housekeeper at Diamond Court Estate",
+   "where": "Diamond Court Estate, Kingdom 9",
+   "lines": [
+    "Welcome to Diamond Court Estate. Please mind the floors. They have feelings.",
+    "If something is missing, I know where it is. If something is broken, I know who did it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Housekeeper on the staff of the Diamond Court Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "11",
+   "staffRole": "Housekeeper"
+  },
+  {
+   "id": "emil_fernhill",
+   "name": "Emil Fernhill",
+   "x": 262,
+   "y": 155,
+   "cloak": "#9ab0c8",
+   "skin": "#d8a878",
+   "role": "Cook at Diamond Court Estate",
+   "where": "Diamond Court Estate, Kingdom 9",
+   "lines": [
+    "Dinner is at eight. Breakfast is whenever the cook is in a good mood. The cook is me, and I am in a good mood.",
+    "Try the plum cake. It is not on the menu. That is how you know."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cook on the staff of the Diamond Court Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "11",
+   "staffRole": "Cook"
+  },
+  {
+   "id": "elsa_thornby",
+   "name": "Elsa Thornby",
+   "x": 255,
+   "y": 155,
+   "cloak": "#9ab0c8",
+   "skin": "#d8a878",
+   "role": "Groundskeeper at Diamond Court Estate",
+   "where": "Diamond Court Estate, Kingdom 9",
+   "lines": [
+    "The grounds take a hundred hands. I have six. The rest is stubbornness.",
+    "Stay on the paths if you can. The grass has been told."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Groundskeeper on the staff of the Diamond Court Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "11",
+   "staffRole": "Groundskeeper"
+  },
+  {
+   "id": "rosa_carrow",
+   "name": "Rosa Carrow",
+   "x": 255,
+   "y": 141,
+   "cloak": "#9ab0c8",
+   "skin": "#d8a878",
+   "role": "Driver at Diamond Court Estate",
+   "where": "Diamond Court Estate, Kingdom 9",
+   "lines": [
+    "If you need to go anywhere on the island, I know a quicker way. Possibly two.",
+    "The cart is polished. The horse is not. The horse refuses."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Driver on the staff of the Diamond Court Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "11",
+   "staffRole": "Driver"
+  },
+  {
+   "id": "rafe_fernhill",
+   "name": "Rafe Fernhill",
+   "x": 270,
+   "y": 149,
+   "cloak": "#9ab0c8",
+   "skin": "#d8a878",
+   "role": "Waiter at Diamond Court Estate",
+   "where": "Diamond Court Estate, Kingdom 9",
+   "lines": [
+    "May I bring you something? The lemonade is very good today.",
+    "Everything is on the house if you are a guest of the house. If you are not, it is still on the house, but I look at you more."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Waiter on the staff of the Diamond Court Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "11",
+   "staffRole": "Waiter"
+  },
+  {
+   "id": "kaia_bellamy",
+   "name": "Kaia Bellamy",
+   "x": 251,
+   "y": 149,
+   "cloak": "#9ab0c8",
+   "skin": "#d8a878",
+   "role": "Gardener at Diamond Court Estate",
+   "where": "Diamond Court Estate, Kingdom 9",
+   "lines": [
+    "These are heirloom orchids. If you hear them whisper, it is only the wind.",
+    "Please do not pick the blue ones. They are the owner's favorites and mine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Gardener on the staff of the Diamond Court Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "11",
+   "staffRole": "Gardener"
+  },
+  {
+   "id": "joss_underhill",
+   "name": "Joss Underhill",
+   "x": 259,
+   "y": 171,
+   "cloak": "#d0a030",
+   "skin": "#d8a878",
+   "role": "Cook at Lucky Gold Palace",
+   "where": "Lucky Gold Palace, Kingdom 9",
+   "lines": [
+    "Dinner is at eight. Breakfast is whenever the cook is in a good mood. The cook is me, and I am in a good mood.",
+    "Try the plum cake. It is not on the menu. That is how you know."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cook on the staff of the Lucky Gold Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "12",
+   "staffRole": "Cook"
+  },
+  {
+   "id": "lena_thornby",
+   "name": "Lena Thornby",
+   "x": 267,
+   "y": 152,
+   "cloak": "#d0a030",
+   "skin": "#d8a878",
+   "role": "Groundskeeper at Lucky Gold Palace",
+   "where": "Lucky Gold Palace, Kingdom 9",
+   "lines": [
+    "The grounds take a hundred hands. I have six. The rest is stubbornness.",
+    "Stay on the paths if you can. The grass has been told."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Groundskeeper on the staff of the Lucky Gold Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "12",
+   "staffRole": "Groundskeeper"
+  },
+  {
+   "id": "priya_lindgren",
+   "name": "Priya Lindgren",
+   "x": 256,
+   "y": 167,
+   "cloak": "#d0a030",
+   "skin": "#d8a878",
+   "role": "Driver at Lucky Gold Palace",
+   "where": "Lucky Gold Palace, Kingdom 9",
+   "lines": [
+    "If you need to go anywhere on the island, I know a quicker way. Possibly two.",
+    "The cart is polished. The horse is not. The horse refuses."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Driver on the staff of the Lucky Gold Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "12",
+   "staffRole": "Driver"
+  },
+  {
+   "id": "wes_bellamy",
+   "name": "Wes Bellamy",
+   "x": 273,
+   "y": 151,
+   "cloak": "#d0a030",
+   "skin": "#d8a878",
+   "role": "Waiter at Lucky Gold Palace",
+   "where": "Lucky Gold Palace, Kingdom 9",
+   "lines": [
+    "May I bring you something? The lemonade is very good today.",
+    "Everything is on the house if you are a guest of the house. If you are not, it is still on the house, but I look at you more."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Waiter on the staff of the Lucky Gold Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "12",
+   "staffRole": "Waiter"
+  },
+  {
+   "id": "fia_winslow",
+   "name": "Fia Winslow",
+   "x": 249,
+   "y": 154,
+   "cloak": "#d0a030",
+   "skin": "#d8a878",
+   "role": "Gardener at Lucky Gold Palace",
+   "where": "Lucky Gold Palace, Kingdom 9",
+   "lines": [
+    "These are heirloom orchids. If you hear them whisper, it is only the wind.",
+    "Please do not pick the blue ones. They are the owner's favorites and mine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Gardener on the staff of the Lucky Gold Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "12",
+   "staffRole": "Gardener"
+  },
+  {
+   "id": "lin_underhill",
+   "name": "Lin Underhill",
+   "x": 278,
+   "y": 161,
+   "cloak": "#d0a030",
+   "skin": "#d8a878",
+   "role": "Security at Lucky Gold Palace",
+   "where": "Lucky Gold Palace, Kingdom 9",
+   "lines": [
+    "Move along nicely and nothing will happen. Stay nicely and something nice will.",
+    "I am here to be seen. If I am doing it right, nothing else happens."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Security on the staff of the Lucky Gold Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "12",
+   "staffRole": "Security"
+  },
+  {
+   "id": "nico_ashby",
+   "name": "Nico Ashby",
+   "x": 266,
+   "y": 148,
+   "cloak": "#d0a030",
+   "skin": "#d8a878",
+   "role": "Valet at Lucky Gold Palace",
+   "where": "Lucky Gold Palace, Kingdom 9",
+   "lines": [
+    "Your coat, sir, madam? I am excellent at coats.",
+    "I will have everything ready by the time you want it. That is the whole job."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Valet on the staff of the Lucky Gold Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "12",
+   "staffRole": "Valet"
+  },
+  {
+   "id": "isla_yarrow",
+   "name": "Isla Yarrow",
+   "x": 277,
+   "y": 195,
+   "cloak": "#a02a3a",
+   "skin": "#d8a878",
+   "role": "Groundskeeper at Ruby Crown Villa",
+   "where": "Ruby Crown Villa, Kingdom 9",
+   "lines": [
+    "The grounds take a hundred hands. I have six. The rest is stubbornness.",
+    "Stay on the paths if you can. The grass has been told."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Groundskeeper on the staff of the Ruby Crown Villa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "13",
+   "staffRole": "Groundskeeper"
+  },
+  {
+   "id": "thea_pryor",
+   "name": "Thea Pryor",
+   "x": 272,
+   "y": 208,
+   "cloak": "#a02a3a",
+   "skin": "#d8a878",
+   "role": "Driver at Ruby Crown Villa",
+   "where": "Ruby Crown Villa, Kingdom 9",
+   "lines": [
+    "If you need to go anywhere on the island, I know a quicker way. Possibly two.",
+    "The cart is polished. The horse is not. The horse refuses."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Driver on the staff of the Ruby Crown Villa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "13",
+   "staffRole": "Driver"
+  },
+  {
+   "id": "ugo_fernhill",
+   "name": "Ugo Fernhill",
+   "x": 268,
+   "y": 207,
+   "cloak": "#a02a3a",
+   "skin": "#d8a878",
+   "role": "Waiter at Ruby Crown Villa",
+   "where": "Ruby Crown Villa, Kingdom 9",
+   "lines": [
+    "May I bring you something? The lemonade is very good today.",
+    "Everything is on the house if you are a guest of the house. If you are not, it is still on the house, but I look at you more."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Waiter on the staff of the Ruby Crown Villa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "13",
+   "staffRole": "Waiter"
+  },
+  {
+   "id": "mei_thornby",
+   "name": "Mei Thornby",
+   "x": 261,
+   "y": 199,
+   "cloak": "#a02a3a",
+   "skin": "#d8a878",
+   "role": "Gardener at Ruby Crown Villa",
+   "where": "Ruby Crown Villa, Kingdom 9",
+   "lines": [
+    "These are heirloom orchids. If you hear them whisper, it is only the wind.",
+    "Please do not pick the blue ones. They are the owner's favorites and mine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Gardener on the staff of the Ruby Crown Villa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "13",
+   "staffRole": "Gardener"
+  },
+  {
+   "id": "kaia_tamsin",
+   "name": "Kaia Tamsin",
+   "x": 275,
+   "y": 212,
+   "cloak": "#a02a3a",
+   "skin": "#d8a878",
+   "role": "Security at Ruby Crown Villa",
+   "where": "Ruby Crown Villa, Kingdom 9",
+   "lines": [
+    "Move along nicely and nothing will happen. Stay nicely and something nice will.",
+    "I am here to be seen. If I am doing it right, nothing else happens."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Security on the staff of the Ruby Crown Villa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "13",
+   "staffRole": "Security"
+  },
+  {
+   "id": "tali_dunmore",
+   "name": "Tali Dunmore",
+   "x": 241,
+   "y": 240,
+   "cloak": "#2a8a6a",
+   "skin": "#d8a878",
+   "role": "Driver at Emerald Caribbean Palace",
+   "where": "Emerald Caribbean Palace, Kingdom 9",
+   "lines": [
+    "If you need to go anywhere on the island, I know a quicker way. Possibly two.",
+    "The cart is polished. The horse is not. The horse refuses."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Driver on the staff of the Emerald Caribbean Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "14",
+   "staffRole": "Driver"
+  },
+  {
+   "id": "wes_quillon",
+   "name": "Wes Quillon",
+   "x": 249,
+   "y": 250,
+   "cloak": "#2a8a6a",
+   "skin": "#d8a878",
+   "role": "Waiter at Emerald Caribbean Palace",
+   "where": "Emerald Caribbean Palace, Kingdom 9",
+   "lines": [
+    "May I bring you something? The lemonade is very good today.",
+    "Everything is on the house if you are a guest of the house. If you are not, it is still on the house, but I look at you more."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Waiter on the staff of the Emerald Caribbean Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "14",
+   "staffRole": "Waiter"
+  },
+  {
+   "id": "thea_stroud",
+   "name": "Thea Stroud",
+   "x": 259,
+   "y": 246,
+   "cloak": "#2a8a6a",
+   "skin": "#d8a878",
+   "role": "Gardener at Emerald Caribbean Palace",
+   "where": "Emerald Caribbean Palace, Kingdom 9",
+   "lines": [
+    "These are heirloom orchids. If you hear them whisper, it is only the wind.",
+    "Please do not pick the blue ones. They are the owner's favorites and mine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Gardener on the staff of the Emerald Caribbean Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "14",
+   "staffRole": "Gardener"
+  },
+  {
+   "id": "lin_vale",
+   "name": "Lin Vale",
+   "x": 259,
+   "y": 233,
+   "cloak": "#2a8a6a",
+   "skin": "#d8a878",
+   "role": "Security at Emerald Caribbean Palace",
+   "where": "Emerald Caribbean Palace, Kingdom 9",
+   "lines": [
+    "Move along nicely and nothing will happen. Stay nicely and something nice will.",
+    "I am here to be seen. If I am doing it right, nothing else happens."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Security on the staff of the Emerald Caribbean Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "14",
+   "staffRole": "Security"
+  },
+  {
+   "id": "ivo_norwood",
+   "name": "Ivo Norwood",
+   "x": 243,
+   "y": 235,
+   "cloak": "#2a8a6a",
+   "skin": "#d8a878",
+   "role": "Valet at Emerald Caribbean Palace",
+   "where": "Emerald Caribbean Palace, Kingdom 9",
+   "lines": [
+    "Your coat, sir, madam? I am excellent at coats.",
+    "I will have everything ready by the time you want it. That is the whole job."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Valet on the staff of the Emerald Caribbean Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "14",
+   "staffRole": "Valet"
+  },
+  {
+   "id": "wes_rowan",
+   "name": "Wes Rowan",
+   "x": 221,
+   "y": 236,
+   "cloak": "#5a4a8a",
+   "skin": "#d8a878",
+   "role": "Waiter at Moonlight Caribbean Estate",
+   "where": "Moonlight Caribbean Estate, Kingdom 9",
+   "lines": [
+    "May I bring you something? The lemonade is very good today.",
+    "Everything is on the house if you are a guest of the house. If you are not, it is still on the house, but I look at you more."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Waiter on the staff of the Moonlight Caribbean Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "15",
+   "staffRole": "Waiter"
+  },
+  {
+   "id": "kira_bellamy",
+   "name": "Kira Bellamy",
+   "x": 231,
+   "y": 247,
+   "cloak": "#5a4a8a",
+   "skin": "#d8a878",
+   "role": "Gardener at Moonlight Caribbean Estate",
+   "where": "Moonlight Caribbean Estate, Kingdom 9",
+   "lines": [
+    "These are heirloom orchids. If you hear them whisper, it is only the wind.",
+    "Please do not pick the blue ones. They are the owner's favorites and mine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Gardener on the staff of the Moonlight Caribbean Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "15",
+   "staffRole": "Gardener"
+  },
+  {
+   "id": "vera_dunmore",
+   "name": "Vera Dunmore",
+   "x": 228,
+   "y": 245,
+   "cloak": "#5a4a8a",
+   "skin": "#d8a878",
+   "role": "Security at Moonlight Caribbean Estate",
+   "where": "Moonlight Caribbean Estate, Kingdom 9",
+   "lines": [
+    "Move along nicely and nothing will happen. Stay nicely and something nice will.",
+    "I am here to be seen. If I am doing it right, nothing else happens."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Security on the staff of the Moonlight Caribbean Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "15",
+   "staffRole": "Security"
+  },
+  {
+   "id": "arlo_carrow",
+   "name": "Arlo Carrow",
+   "x": 228,
+   "y": 250,
+   "cloak": "#5a4a8a",
+   "skin": "#d8a878",
+   "role": "Valet at Moonlight Caribbean Estate",
+   "where": "Moonlight Caribbean Estate, Kingdom 9",
+   "lines": [
+    "Your coat, sir, madam? I am excellent at coats.",
+    "I will have everything ready by the time you want it. That is the whole job."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Valet on the staff of the Moonlight Caribbean Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "15",
+   "staffRole": "Valet"
+  },
+  {
+   "id": "ines_pryor",
+   "name": "Ines Pryor",
+   "x": 276,
+   "y": 244,
+   "cloak": "#c0802a",
+   "skin": "#d8a878",
+   "role": "Gardener at Golden Orchid Palace",
+   "where": "Golden Orchid Palace, Kingdom 9",
+   "lines": [
+    "These are heirloom orchids. If you hear them whisper, it is only the wind.",
+    "Please do not pick the blue ones. They are the owner's favorites and mine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Gardener on the staff of the Golden Orchid Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "16",
+   "staffRole": "Gardener"
+  },
+  {
+   "id": "thea_tamsin",
+   "name": "Thea Tamsin",
+   "x": 261,
+   "y": 249,
+   "cloak": "#c0802a",
+   "skin": "#d8a878",
+   "role": "Security at Golden Orchid Palace",
+   "where": "Golden Orchid Palace, Kingdom 9",
+   "lines": [
+    "Move along nicely and nothing will happen. Stay nicely and something nice will.",
+    "I am here to be seen. If I am doing it right, nothing else happens."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Security on the staff of the Golden Orchid Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "16",
+   "staffRole": "Security"
+  },
+  {
+   "id": "pavel_marlow",
+   "name": "Pavel Marlow",
+   "x": 258,
+   "y": 242,
+   "cloak": "#c0802a",
+   "skin": "#d8a878",
+   "role": "Valet at Golden Orchid Palace",
+   "where": "Golden Orchid Palace, Kingdom 9",
+   "lines": [
+    "Your coat, sir, madam? I am excellent at coats.",
+    "I will have everything ready by the time you want it. That is the whole job."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Valet on the staff of the Golden Orchid Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "16",
+   "staffRole": "Valet"
+  },
+  {
+   "id": "zoe_winslow",
+   "name": "Zoe Winslow",
+   "x": 257,
+   "y": 250,
+   "cloak": "#c0802a",
+   "skin": "#d8a878",
+   "role": "Stable hand at Golden Orchid Palace",
+   "where": "Golden Orchid Palace, Kingdom 9",
+   "lines": [
+    "The horses know everything about everyone. They are very discreet.",
+    "If you plan to ride, ask me. If you plan to feed, definitely ask me."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Stable hand on the staff of the Golden Orchid Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "16",
+   "staffRole": "Stable hand"
+  },
+  {
+   "id": "uma_tamsin",
+   "name": "Uma Tamsin",
+   "x": 267,
+   "y": 239,
+   "cloak": "#c0802a",
+   "skin": "#d8a878",
+   "role": "Butler at Golden Orchid Palace",
+   "where": "Golden Orchid Palace, Kingdom 9",
+   "lines": [
+    "Good day. The household is at your service.",
+    "Tea is on the terrace, or in the library, or wherever you are standing. Say the word."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Butler on the staff of the Golden Orchid Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 staff",
+   "estate": "16",
+   "staffRole": "Butler"
+  },
+  {
+   "id": "kira_pryor",
+   "name": "Kira Pryor",
+   "x": 251,
+   "y": 126,
+   "cloak": "#5a6a3a",
+   "skin": "#d8a878",
+   "role": "Dockhand",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "The harbor never sleeps. I do, on alternate Tuesdays.",
+    "Crates in, crates out. The sea does the rest."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Dockhand on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "kira_ashgrove",
+   "name": "Kira Ashgrove",
+   "x": 230,
+   "y": 155,
+   "cloak": "#5a6a3a",
+   "skin": "#d8a878",
+   "role": "Dockhand",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "The harbor never sleeps. I do, on alternate Tuesdays.",
+    "Crates in, crates out. The sea does the rest."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Dockhand on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "noor_marlow",
+   "name": "Noor Marlow",
+   "x": 261,
+   "y": 142,
+   "cloak": "#7a5a3a",
+   "skin": "#d8a878",
+   "role": "Fishmonger",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "Fresh this morning. The fish disagree, but I have the receipt.",
+    "The Shared Sea is the calmest water I have ever worked."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Fishmonger on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "uma_finch",
+   "name": "Uma Finch",
+   "x": 232,
+   "y": 163,
+   "cloak": "#7a5a3a",
+   "skin": "#d8a878",
+   "role": "Tea picker",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "Two leaves and a bud. Anything more is greed.",
+    "The oolong up here is why the island does not need a harbor opinion."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Tea picker on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "wes_norwood",
+   "name": "Wes Norwood",
+   "x": 222,
+   "y": 184,
+   "cloak": "#5a6a3a",
+   "skin": "#d8a878",
+   "role": "Forest guide",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "Boars on the ridge. Stags on the slope. Bears everywhere else, politely.",
+    "Take a camera. The bear does not mind, as long as you are quiet."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Forest guide on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "rosa_yarrow",
+   "name": "Rosa Yarrow",
+   "x": 271,
+   "y": 180,
+   "cloak": "#3a5a8a",
+   "skin": "#d8a878",
+   "role": "Street musician",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "The plaza hums on its own. I just keep time.",
+    "Musicians come from the manors to practice here. I charge nothing and take requests."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Street musician on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "tobias_hartwell",
+   "name": "Tobias Hartwell",
+   "x": 273,
+   "y": 183,
+   "cloak": "#4a7a5a",
+   "skin": "#d8a878",
+   "role": "Courier",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "Letters, parcels and gossip. Priced in that order.",
+    "If a house needs you, I will know before you do."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Courier on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "kaia_underhill",
+   "name": "Kaia Underhill",
+   "x": 269,
+   "y": 184,
+   "cloak": "#4a7a5a",
+   "skin": "#d8a878",
+   "role": "Cliff walker",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "The cliffs hold the island together. I check on them.",
+    "Macaques on the ledge. They are watching you. Say hello."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cliff walker on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "milo_quillon",
+   "name": "Milo Quillon",
+   "x": 215,
+   "y": 207,
+   "cloak": "#3a5a8a",
+   "skin": "#d8a878",
+   "role": "Orchard hand",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "Mandarins and pears. The pears argue. The mandarins just glow.",
+    "Pheasant on the field edge. You are welcome to shoot one. You are also welcome not to."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Orchard hand on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "noor_fernhill",
+   "name": "Noor Fernhill",
+   "x": 212,
+   "y": 217,
+   "cloak": "#7a5a3a",
+   "skin": "#d8a878",
+   "role": "Farmer",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "The soil on the plains is gentle and well-fed. It forgives mistakes.",
+    "Rice, soy and cabbage. A small farm on a great island."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Farmer on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "bram_eldridge",
+   "name": "Bram Eldridge",
+   "x": 236,
+   "y": 211,
+   "cloak": "#8a4a5a",
+   "skin": "#d8a878",
+   "role": "Fisher",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "Carp in the lake. Quiet fish. Quiet work.",
+    "Come at dusk. The lanterns on the water light the whole shore."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Fisher on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "orin_winslow",
+   "name": "Orin Winslow",
+   "x": 237,
+   "y": 196,
+   "cloak": "#5a6a3a",
+   "skin": "#d8a878",
+   "role": "Boatwright",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "I build rowboats for people who say they will not row.",
+    "The ducks on the lake are not mine, but they act as if they are."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Boatwright on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "neve_quillon",
+   "name": "Neve Quillon",
+   "x": 244,
+   "y": 246,
+   "cloak": "#3a5a8a",
+   "skin": "#d8a878",
+   "role": "Beach vendor",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "Coconut water, fresh. Pineapple, fresher.",
+    "The beaches here are the calmest anywhere. We tell the tourists it is magic. It is partly magic."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Beach vendor on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "fia_voss",
+   "name": "Fia Voss",
+   "x": 267,
+   "y": 225,
+   "cloak": "#4a7a5a",
+   "skin": "#d8a878",
+   "role": "Lifeguard",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "I watch the water. If you are drowning, wave. If you are not, wave anyway.",
+    "Pools at the manors, sea at the beach. Two ways to be wet."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Lifeguard on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
+  },
+  {
+   "id": "hugo_norwood",
+   "name": "Hugo Norwood",
+   "x": 247,
+   "y": 223,
+   "cloak": "#7a5a3a",
+   "skin": "#d8a878",
+   "role": "Jungle scout",
+   "where": "Island of Platinum, Kingdom 9",
+   "lines": [
+    "The jungle trails bend twice. After that you are on your own.",
+    "I never talk about the path in the middle. It is not there."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Jungle scout on the island of Platinum. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 local"
   }
  ]
 }

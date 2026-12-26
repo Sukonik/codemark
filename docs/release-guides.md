@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Estate Staff and Shops (v0.45.9)
+
+Estate Staff and Shops.
+
 ## Platinum Followers (v0.45.8)
 
 Platinum Followers.

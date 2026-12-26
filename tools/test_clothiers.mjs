@@ -5,7 +5,7 @@ import * as G from '../js/state.js';
 const rd = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 G.setData(Object.fromEntries(fs.readdirSync(new URL('../data/', import.meta.url)).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).map(f => [f === 'businesses' ? 'biz' : f, rd('data/' + f + '.json')])));
 const D = G.D, W = D.world, N0 = W.north.rows.length, rows = [...W.north.rows, ...W.rows], t = (x, y) => rows[y + N0]?.[x];
-const cl = W.buildings.filter(b => b.id.startsWith('cl_')); assert.equal(cl.length, 24, '12 hubs, a clothing store and a swim shop each');
+const cl = W.buildings.filter(b => b.id.startsWith('cl_')); assert.equal(cl.length, 26, '13 hubs (Platinum added in v0.45.9), a clothing store and a swim shop each');
 const HUB = { kingsreach: 'Aldermark', lyceria: 'Lyceria', voltgard: 'Voltgard', yuhold: 'Yuhold', tirtana: 'Thalassor', lumot: 'Shademere', bluepier: 'Oriomark', nanhai: 'Kingdom 8', dr_tangelo: "Dragon's Reach", ws_city: 'Wisdom', saltby: 'frontier', cairn: 'frontier' };
 for (const hub of Object.keys(HUB)) for (const kind of ['cloth', 'swim']) { const b = cl.find(x => x.id === `cl_${hub}_${kind}`); assert.ok(b && b.kind === 'shop', hub + ' ' + kind); assert.ok(D.biz.shops[b.id]?.sells?.length >= 6, b.id + ' has stock'); }
 const walk = c => '.,:%=nj'.includes(c) && c !== undefined;
@@ -27,4 +27,4 @@ const bundles = cl.filter(b => D.biz.shops[b.id].sells.some(o => o.id.startsWith
 assert.ok(bundles.length >= 8 && disc.length >= 10, 'bundles and discounts exist: ' + bundles.length + ' ' + disc.length);
 const her = D.biz.shops['cl_lyceria_swim'].sells.find(o => o.id === 'bundle_her_beach'); assert.ok(her.price < ['wd_swim_onepiece', 'wd_swim_twopiece', 'wd_swim_sport'].reduce((a, i) => a + WD.styles.find(s => s.item === i).price, 0), 'a bundle is a real saving');
 assert.ok(WD.styles.filter(s => s.only).length >= 12 && WD.styles.filter(s => s.set === 'swim').length >= 22);
-console.log('Clothiers tests passed: 24 shops in 12 hubs, specials, bundles and discounts.');
+console.log('Clothiers tests passed: 26 shops in 13 hubs, specials, bundles and discounts.');
