@@ -3187,6 +3187,7 @@ export const nowMin = () => (S.time.day - 1) * 1440 + S.time.min;
 export const boatDefs = () => D.boats?.boats || [];
 export const boatDef = id => boatDefs().find(b => b.id === id);
 export const hourNow = () => S.time.min / 60;
+export const shopOpen = id => { const h = D.biz?.shops?.[id]?.hours; return !h || inHours(hourNow(), h); };   // v0.46.6: Hamayoko and the resort keep hours
 export const inHours = (h, [from, to]) => from <= to ? h >= from && h < to : h >= from || h < to;
 // v0.27.3: the harbor ferry between two docks that name each other in `ferry.to`. A flat fare, no boat needed.
 export const ferryFare = () => D.boats?.ferry?.fare ?? 40;

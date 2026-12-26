@@ -767,6 +767,26 @@
     "Resort Pier. Rentals: speedboats and jet skis for a day. The Platinum Ferry stops here for 20 gold.",
     "The Koso Kusen Shop is just up the strip. Walk the pier and ask for the key."
    ]
+  },
+  {
+   "id": "sign_kagemori_landing",
+   "x": 235,
+   "y": 292,
+   "title": "Kagemori Landing",
+   "lines": [
+    "A short pier with two lanterns at the foot. A painted board: Kagemori Landing. Visitors, tie up and walk north to the village square.",
+    "Smaller print: The Platinum Ferry stops here. Please do not ask the villagers to carry your bags. They will, and they will remember."
+   ]
+  },
+  {
+   "id": "sign_sunmere_road",
+   "x": 333,
+   "y": 320,
+   "title": "Road to Sunmere Isle",
+   "lines": [
+    "A lantern post and an arrow: East along the beach to Sunmere Isle.",
+    "A farmer's note nailed below: Mind the cows. They have right of way."
+   ]
   }
  ],
  "stones": [
@@ -1984,6 +2004,24 @@
     "kind": "lights",
     "x": 324,
     "y": 296,
+    "hours": [
+     17,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 236,
+    "y": 293,
+    "hours": [
+     17,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 239,
+    "y": 293,
     "hours": [
      17,
      24
