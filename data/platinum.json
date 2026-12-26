@@ -798,6 +798,76 @@
     "The Kunai Guild board.",
     "Every member of the Guild and where they are staying."
    ]
+  },
+  {
+   "id": "sign_coralhearth_pier",
+   "x": 254,
+   "y": 320,
+   "title": "Coralhearth Pier",
+   "lines": [
+    "A weathered board: Coralhearth, the slow island. Harbor Street and the inn are straight ahead.",
+    "Below, in chalk: Please do not run on the pier. The turtles have right of way."
+   ]
+  },
+  {
+   "id": "sign_coralhearth",
+   "x": 250,
+   "y": 332,
+   "title": "Coralhearth Harbor",
+   "lines": [
+    "Harbor Street: Goya Table, Reef and Thread, the Sleeping Turtle Inn, Tideline Swim, Smithton Forge and Cane Sugar Kitchen.",
+    "Back Street: the fish stall and the Harbor Hall. South along the spine is the hamlet of Hearthrow."
+   ]
+  },
+  {
+   "id": "sign_hearthrow",
+   "x": 254,
+   "y": 349,
+   "title": "Hearthrow",
+   "lines": [
+    "Hearthrow, a hamlet of potters and cane growers. Pottery to the west, the cane mill to the east.",
+    "A small board: The kiln is lit when it is lit."
+   ]
+  },
+  {
+   "id": "sign_moonbell_pier",
+   "x": 256,
+   "y": 388,
+   "title": "Moonbell Pier",
+   "lines": [
+    "A painted board: Moonbell, the island of flowers and silk. Harbor Street is straight ahead.",
+    "Below, in white paint: Mind the moths at dusk. They are polite but numerous."
+   ]
+  },
+  {
+   "id": "sign_moonbell",
+   "x": 255,
+   "y": 395,
+   "title": "Moonbell Harbor",
+   "lines": [
+    "Harbor Street: Bell Tea Room, Indigo and Ivy, the Lantern Moth Inn, Mangrove Swim and Flowerbell Gardens.",
+    "Back Street: the Harbor Hall and the market. South along the spine is the hamlet of Silkwood."
+   ]
+  },
+  {
+   "id": "sign_silkwood",
+   "x": 261,
+   "y": 417,
+   "title": "Silkwood",
+   "lines": [
+    "Silkwood, a hamlet of weavers and dyers. The loom house is to the west, the dye house to the east.",
+    "A small board: Blue hands are welcome. Please keep them off the silk."
+   ]
+  },
+  {
+   "id": "sign_southern_gate",
+   "x": 252,
+   "y": 428,
+   "title": "The south chain",
+   "lines": [
+    "Heavy chain across the water, and a Maritime Guild board: Kingdom 10 is not yet charted.",
+    "Someone has pinned a note beneath it: Soon, they say. They have said that for a while."
+   ]
   }
  ],
  "stones": [
@@ -1636,15 +1706,22 @@
   }
  ],
  "future": {
-  "_note": "v0.46.1 (DRAFT). The Southern Lane leads from the Terrace pier toward the two key islands and Kingdom 10. The gate k10_lane_gate (flag k10Open) stays closed until those slices are built.",
+  "_note": "v0.46.16 (DRAFT). The Southern Lane gate (isles_lane_gate, flag islesOpen) opens with the Southern Charter quest. The gate k10_lane_gate (flag k10Open) at the south end of the Southern Sea stays closed until Kingdom 10 is built.",
   "lane": [
    300,
    262,
    312,
    298
   ],
+  "sea": [
+   206,
+   299,
+   294,
+   448
+  ],
   "gate": "k10_lane_gate",
-  "flag": "k10Open"
+  "flag": "k10Open",
+  "opens": "isles_lane_gate"
  },
  "towns": [
   {

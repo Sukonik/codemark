@@ -21,3 +21,6 @@ Nate (2026-12-25). Order of the road: Kingdom 8, Kingdom 9, the two islands, Kin
 
 ## Build order
 1. Kingdom 8 (Edo, Alice, June), 2. Kingdom 9 (Platinum Society, Ninja Village, Tsu, Kunai Guild weapons), 3. Island one, 4. Island two, 5. Kingdom 10 Markmel. Each by the manager-update pattern, one slice per release.
+
+## Built
+- v0.46.16 The Two Islands: Coralhearth (Dan Smithton) and Moonbell (May Flowerbell), the Southern Sea, the Southern Charter and a closed gate for Kingdom 10. See [v0.46.16-the-two-islands.md](v0.46.16-the-two-islands.md).

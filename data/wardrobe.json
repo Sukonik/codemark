@@ -1339,6 +1339,102 @@
      "trim": "#a8b0c8"
     }
    }
+  },
+  {
+   "id": "ch_denim",
+   "set": "casual",
+   "name": "Reef and Thread reef tee",
+   "outfit": "casual_tee",
+   "gender": "any",
+   "item": "wd_ch_denim",
+   "price": 40,
+   "color": "#4a9aa8",
+   "blurb": "A soft tee dyed in reef teal, from Reef and Thread.",
+   "only": "coralhearth"
+  },
+  {
+   "id": "ch_smith",
+   "set": "casual",
+   "name": "Reef and Thread smith's apron",
+   "outfit": "casual_forge",
+   "gender": "any",
+   "item": "wd_ch_smith",
+   "price": 52,
+   "color": "#8a5a3a",
+   "blurb": "A sturdy apron and rolled sleeves in the Coralhearth style.",
+   "only": "coralhearth"
+  },
+  {
+   "id": "mb_flannel",
+   "set": "casual",
+   "name": "Indigo and Ivy indigo flannel",
+   "outfit": "casual_flannel",
+   "gender": "any",
+   "item": "wd_mb_flannel",
+   "price": 54,
+   "color": "#3a4a8a",
+   "blurb": "A warm flannel dyed in Silkwood indigo, from Indigo and Ivy.",
+   "only": "moonbell"
+  },
+  {
+   "id": "mb_night",
+   "set": "night",
+   "name": "Indigo and Ivy moonbell silk",
+   "outfit": "night_silk",
+   "gender": "female",
+   "item": "wd_mb_night",
+   "price": 70,
+   "color": "#6a4a9a",
+   "blurb": "Soft night silk in moonbell violet.",
+   "only": "moonbell"
+  },
+  {
+   "id": "ch_turtle",
+   "set": "swim",
+   "name": "Tideline turtle trunks",
+   "outfit": "swim_trunks",
+   "gender": "male",
+   "item": "wd_ch_turtle",
+   "price": 36,
+   "color": "#3a9a7a",
+   "blurb": "Swim trunks with a small turtle on the hip, from Tideline Swim.",
+   "only": "coralhearth"
+  },
+  {
+   "id": "ch_hibiscus",
+   "set": "swim",
+   "name": "Tideline hibiscus one-piece",
+   "outfit": "swim_floral",
+   "gender": "female",
+   "item": "wd_ch_hibiscus",
+   "price": 52,
+   "color": "#e86a7a",
+   "blurb": "A floral one-piece in hibiscus red.",
+   "only": "coralhearth"
+  },
+  {
+   "id": "mb_mangrove",
+   "set": "swim",
+   "name": "Mangrove Swim sarong set",
+   "outfit": "swim_sarong",
+   "gender": "any",
+   "item": "wd_mb_mangrove",
+   "price": 48,
+   "color": "#2a8a6a",
+   "blurb": "A sarong set in mangrove green.",
+   "only": "moonbell"
+  },
+  {
+   "id": "mb_wing",
+   "set": "swim",
+   "name": "Mangrove Swim moth wing wrap",
+   "outfit": "swim_wrap",
+   "gender": "any",
+   "item": "wd_mb_wing",
+   "price": 56,
+   "color": "#a88ad8",
+   "blurb": "A light wrap in soft moth lilac.",
+   "only": "moonbell"
   }
  ],
  "shops": {
@@ -1379,7 +1475,9 @@
    "cl_saltby_cloth",
    "cl_cairn_cloth",
    "cl_platinum_cloth",
-   "cl_unimode_cloth"
+   "cl_unimode_cloth",
+   "cl_coralhearth_cloth",
+   "cl_moonbell_cloth"
   ],
   "swimshop": [
    "cl_kingsreach_swim",
@@ -1395,7 +1493,9 @@
    "cl_saltby_swim",
    "cl_cairn_swim",
    "cl_platinum_swim",
-   "cl_shohan_swim"
+   "cl_shohan_swim",
+   "cl_coralhearth_swim",
+   "cl_moonbell_swim"
   ]
  }
 }

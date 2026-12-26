@@ -13586,6 +13586,122 @@
      ]
     }
    }
+  },
+  {
+   "id": "dan_smithton",
+   "perk": {
+    "defense": 2,
+    "xp_smithing": 15
+   },
+   "perkText": "Dan takes 2 less damage and earns 15 percent more Smithing XP while he is with you. He works at his own pace and never loses a fight to impatience.",
+   "role": "combat",
+   "roleLabel": "Slow forge hammer",
+   "weapon": "hammer",
+   "hit": 8,
+   "everyMs": 1300,
+   "join": "Dan Smithton. Take me along. I have never seen the rest of the kingdoms, and I do not plan to see them quickly.",
+   "advice": [],
+   "buffName": "Dan's Way",
+   "buffText": "Dan takes 2 less damage and earns 15 percent more Smithing XP while he is with you. He works at his own pace and never loses a fight to impatience.",
+   "talk": {
+    "join": [
+     "Dan Smithton. Take me along. I have never seen the rest of the kingdoms, and I do not plan to see them quickly.",
+     "I carry a hammer and a lot of patience. The hammer is for the road. The patience is for you.",
+     "If you find a good anvil, tell me. I can tell you its whole life from the sound.",
+     "I fight slowly and I do not miss. Do not hurry me, and nobody gets hurt that did not have it coming.",
+     "Keep your sword sharp. Not the edge, the thought. A dull thought chips on the first hit.",
+     "I will walk behind you for the first mile and beside you after. Please do not read anything into that. I am just old and thinking.",
+     "If a thing is worth making, it is worth making twice. The first time teaches you how.",
+     "Right. Lead on, and walk a little slower than you want to. It is a good habit."
+    ],
+    "kinship": [
+     "You do not rush the hammer. That is rare. Most people want the result without the work.",
+     "I have not had a friend who listens to iron in years. You listen to me. It is nearly the same.",
+     "I left the forge for you. I did not think I would. I did not mind.",
+     "When you are tired, say so. I will find a good rock. We will sit. That is plenty."
+    ],
+    "romance": [
+     "I made you something. It is crooked. It is the crooked I meant. Please keep it.",
+     "You make me want to finish things faster, and I have never wanted that before. I am confused and happy.",
+     "Walk with me to the water. I do not need to say anything. I just want you there.",
+     "I have been making horseshoes for luck for thirty years. I think it worked out.",
+     "I am not good with words. I am good with iron. So here is a ring I forged, with no hurry at all, over a very long month.",
+     "Stay. The forge is warm and the work will wait. I would rather you were here."
+    ],
+    "later": {
+     "any": [
+      "Back at the forge, the iron is cool and the quiet is good. Come visit.",
+      "The island is the same. Teru is still telling the story. Gen is still on cup one hundred.",
+      "I kept your cup. It sits on the shelf and I say hello to it."
+     ],
+     "kinship": [
+      "I made a bench by the forge. Two seats. The second is for you.",
+      "Some mornings I wait for your footsteps. They are always late. I always forgive them."
+     ],
+     "romance": [
+      "I carved your name into the handle of the new hammer. Do not tell Teru. He will tell the story.",
+      "The tide is slow tonight. So am I. Stay a little longer."
+     ]
+    }
+   }
+  },
+  {
+   "id": "may_flowerbell",
+   "perk": {
+    "xp_farming": 12,
+    "luckPct": 3
+   },
+   "perkText": "May earns 12 percent more Farming XP and a little luck. Flowers open near her, and so, quietly, do people.",
+   "role": "combat",
+   "roleLabel": "Garden staff caster",
+   "weapon": "staff",
+   "hit": 5,
+   "everyMs": 1100,
+   "join": "May Flowerbell! Take me along, and I will pot a flower in every town. It will be a better world by the end.",
+   "advice": [],
+   "buffName": "May's Way",
+   "buffText": "May earns 12 percent more Farming XP and a little luck. Flowers open near her, and so, quietly, do people.",
+   "talk": {
+    "join": [
+     "May Flowerbell! Take me along, and I will pot a flower in every town. It will be a better world by the end.",
+     "I bring a staff, a trowel and a very small kettle. All three are useful in the right hands.",
+     "Slow is not a flaw. Slow is how you see the little things that matter, like the bud in the crack in the road.",
+     "If you start to worry, say so. I will find something blooming. It always helps.",
+     "I will fight if I have to. I do not enjoy it. I make a face. Please do not tell the flowers.",
+     "I know the name of every plant I have ever met. It is a short list so far. Let us make it longer.",
+     "When you rest, look up. People forget about the sky. It is the best garden there is.",
+     "Right. Let us go. Walk slowly, and the road will give you things."
+    ],
+    "kinship": [
+     "You noticed the bellflower. Most people only see the big flowers. You are quiet, like a good gardener.",
+     "I have only had plants to talk to for years. You answer back, and I like it very much.",
+     "I would have followed you without the staff, the trowel or the kettle. I want you to know that.",
+     "If you are ever lost, find something blooming and follow the bees. They know where the sweet things are."
+    ],
+    "romance": [
+     "I pressed a flower for you. It is not a gift, exactly. It is a promise that I will remember the day.",
+     "You make me feel like a bud that has been waiting. I think I am almost open.",
+     "Sit with me under the willow. We do not need to talk. The flowers do that for us.",
+     "I have grown a lot of things, and I think you are my favorite. Do not tell the roses.",
+     "I planted a row for you in Moonbell. It will not bloom for a year. I do not mind. I like waiting for good things.",
+     "Stay with me. Not forever, if that is too much. Just for the next bloom, and then the one after."
+    ],
+    "later": {
+     "any": [
+      "The gardens are fine without me. They have your name in the third row.",
+      "Moonbell is quiet. The moths ask about you. I tell them you are traveling.",
+      "I kept the first bloom. It rings if you hold it close. I hold it close."
+     ],
+     "kinship": [
+      "Poppy asks about you every morning. I tell her you will come back. She makes extra tea in case.",
+      "I planted a little bench near the bellflowers. Sit whenever you like."
+     ],
+     "romance": [
+      "I wrote your name in the soil with a stick. By spring it will bloom the shape of your smile.",
+      "The night is soft and the moths are out. I wish you were here to see them."
+     ]
+    }
+   }
   }
  ],
  "dance": {

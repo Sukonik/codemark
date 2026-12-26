@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.46.16",
+   "name": "The Two Islands",
+   "date": "2026-12-26",
+   "commit": "5199c78",
+   "summary": "The Southern Lane now leads somewhere. Ask Pell Harrow at the Terrace Pier for the Southern Charter (two harbor stamps) and sail into the new Southern Sea, where two quiet islands wait. Coralhearth, the slow island, has Dan Smithton's forge, a diner, an inn, a clothing store, a swim shop and the hamlet of Hearthrow. Moonbell, the island of flowers and silk, has May Flowerbell's gardens, a tea room, an inn, a clothing store, a swim shop and the hamlet of Silkwood. Dan and May can join your party. Kingdom 10 stays behind a closed gate at the far end of the sea.",
+   "highlights": [
+    "New Southern Sea, opened by the Southern Charter quest (Pell Harrow at the Terrace Pier)",
+    "Coralhearth: Coralhearth Harbor, Hearthrow, Dan Smithton and ten islanders",
+    "Moonbell: Moonbell Harbor, Silkwood, May Flowerbell and nine islanders",
+    "Each island: an inn, a clothing store, a swim shop, regional food and regional wardrobe specials",
+    "Dan's Slow Morning and May's First Bloom, two slow-life quests",
+    "Dan and May are recruitable followers with their own lines",
+    "Kingdom 10 stays closed behind a new gate at the south end of the sea",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "coralhearth-desktop.png",
+    "moonbell-desktop.png",
+    "coralhearth-phone.png",
+    "moonbell-phone.png"
+   ]
+  },
+  {
    "version": "v0.46.15",
    "name": "Slimmer Arms",
    "date": "2026-12-26",

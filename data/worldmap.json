@@ -357,6 +357,42 @@
    "icon": "anchor",
    "kind": "port",
    "major": false
+  },
+  {
+   "id": "coralhearth",
+   "icon": "anchor",
+   "kind": "island",
+   "major": true
+  },
+  {
+   "id": "moonbell",
+   "icon": "anchor",
+   "kind": "island",
+   "major": true
+  },
+  {
+   "id": "coralhearth_harbor",
+   "icon": "anchor",
+   "kind": "port",
+   "major": false
+  },
+  {
+   "id": "moonbell_harbor",
+   "icon": "anchor",
+   "kind": "port",
+   "major": false
+  },
+  {
+   "id": "hearthrow",
+   "icon": "tree",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "silkwood",
+   "icon": "tree",
+   "kind": "town",
+   "major": false
   }
  ],
  "kingdoms": [

@@ -14484,6 +14484,1104 @@
    "fleet": true,
    "yardNote": "Koso Kusen Shop: speedboats and jet skis, sold nowhere else. Two to three times walking speed, and they soak hits and hit back.",
    "proposed": true
+  },
+  "ch_diner": {
+   "keeper": "Hiro Saltmarsh",
+   "greeting": "Sit anywhere. The soup is ready when it is ready, and it is nearly ready.",
+   "proposed": true,
+   "buys": [
+    "smoked_fish",
+    "mackerel",
+    "rice"
+   ],
+   "sells": [
+    {
+     "id": "buy_ch_diner_bitter_melon_stirfry",
+     "name": "Bitter melon stir-fry",
+     "price": 22,
+     "give": {
+      "bitter_melon_stirfry": 1
+     }
+    },
+    {
+     "id": "buy_ch_diner_island_noodle_soup",
+     "name": "Island noodle soup",
+     "price": 26,
+     "give": {
+      "island_noodle_soup": 1
+     }
+    },
+    {
+     "id": "buy_ch_diner_sea_grapes",
+     "name": "Sea grapes",
+     "price": 18,
+     "give": {
+      "sea_grapes": 1
+     }
+    },
+    {
+     "id": "buy_ch_diner_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "hours": [
+    11,
+    21
+   ],
+   "closed": "The shutters are down. Hiro Saltmarsh opens at 11 am and closes at 9 pm."
+  },
+  "ch_sweets": {
+   "keeper": "Rei Canefield",
+   "greeting": "Doughnuts are warm. Cane juice is cold. That is the whole menu, and it is a good one.",
+   "proposed": true,
+   "buys": [
+    "honey",
+    "coconut"
+   ],
+   "sells": [
+    {
+     "id": "buy_ch_sweets_brown_sugar_donut",
+     "name": "Brown sugar doughnut",
+     "price": 12,
+     "give": {
+      "brown_sugar_donut": 1
+     }
+    },
+    {
+     "id": "buy_ch_sweets_cane_juice",
+     "name": "Fresh cane juice",
+     "price": 10,
+     "give": {
+      "cane_juice": 1
+     }
+    },
+    {
+     "id": "buy_ch_sweets_honey",
+     "name": "Honey",
+     "price": 20,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "buy_ch_sweets_coconut",
+     "name": "Coconut",
+     "price": 9,
+     "give": {
+      "coconut": 1
+     }
+    }
+   ],
+   "hours": [
+    9,
+    19
+   ],
+   "closed": "The shutters are down. Rei Canefield opens at 9 am and closes at 7 pm."
+  },
+  "ch_fish": {
+   "keeper": "Nami Netley",
+   "greeting": "Caught this morning, cleaned this morning. Ask Teru how big the one that got away was. It grows.",
+   "proposed": true,
+   "buys": [
+    "mackerel",
+    "snapper",
+    "smoked_fish",
+    "pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_ch_fish_mackerel",
+     "name": "Mackerel",
+     "price": 14,
+     "give": {
+      "mackerel": 1
+     }
+    },
+    {
+     "id": "buy_ch_fish_snapper",
+     "name": "Snapper",
+     "price": 18,
+     "give": {
+      "snapper": 1
+     }
+    },
+    {
+     "id": "buy_ch_fish_smoked_fish",
+     "name": "Smoked fish",
+     "price": 16,
+     "give": {
+      "smoked_fish": 1
+     }
+    },
+    {
+     "id": "buy_ch_fish_sea_salt",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ],
+   "hours": [
+    6,
+    14
+   ],
+   "closed": "The shutters are down. Nami Netley opens at 6 am and closes at 2 pm."
+  },
+  "ch_pottery": {
+   "keeper": "Gen Claybrook",
+   "greeting": "Careful, the cups are still thinking about being clay.",
+   "proposed": true,
+   "buys": [
+    "coral_shard",
+    "stone"
+   ],
+   "sells": [
+    {
+     "id": "buy_ch_pottery_hearthrow_cup",
+     "name": "Hearthrow clay cup",
+     "price": 24,
+     "give": {
+      "hearthrow_cup": 1
+     }
+    },
+    {
+     "id": "buy_ch_pottery_shell_chime",
+     "name": "Shell wind chime",
+     "price": 30,
+     "give": {
+      "shell_chime": 1
+     }
+    },
+    {
+     "id": "buy_ch_pottery_coral_shard",
+     "name": "Coral shard",
+     "price": 14,
+     "give": {
+      "coral_shard": 1
+     }
+    }
+   ],
+   "hours": [
+    9,
+    17
+   ],
+   "closed": "The shutters are down. Gen Claybrook opens at 9 am and closes at 5 pm."
+  },
+  "ch_canemill": {
+   "keeper": "Aya Millward",
+   "greeting": "Press is turning. Walk slow and you can taste the morning in it.",
+   "proposed": true,
+   "buys": [
+    "coconut",
+    "rice",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_ch_canemill_cane_juice",
+     "name": "Fresh cane juice",
+     "price": 9,
+     "give": {
+      "cane_juice": 1
+     }
+    },
+    {
+     "id": "buy_ch_canemill_coconut",
+     "name": "Coconut",
+     "price": 9,
+     "give": {
+      "coconut": 1
+     }
+    },
+    {
+     "id": "buy_ch_canemill_rice",
+     "name": "Rice",
+     "price": 8,
+     "give": {
+      "rice": 1
+     }
+    },
+    {
+     "id": "buy_ch_canemill_honey",
+     "name": "Honey",
+     "price": 20,
+     "give": {
+      "honey": 1
+     }
+    }
+   ],
+   "hours": [
+    8,
+    17
+   ],
+   "closed": "The shutters are down. Aya Millward opens at 8 am and closes at 5 pm."
+  },
+  "mb_tea": {
+   "keeper": "Poppy Steepwell",
+   "greeting": "One pot, three steeps, and no hurry at all. The flowers are from May's gardens.",
+   "proposed": true,
+   "buys": [
+    "tea_leaves",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_mb_tea_bellflower_tea",
+     "name": "Bellflower tea",
+     "price": 14,
+     "give": {
+      "bellflower_tea": 1
+     }
+    },
+    {
+     "id": "buy_mb_tea_indigo_rice_ball",
+     "name": "Indigo rice ball",
+     "price": 18,
+     "give": {
+      "indigo_rice_ball": 1
+     }
+    },
+    {
+     "id": "buy_mb_tea_purple_yam_tart",
+     "name": "Purple yam tart",
+     "price": 22,
+     "give": {
+      "purple_yam_tart": 1
+     }
+    },
+    {
+     "id": "buy_mb_tea_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "hours": [
+    9,
+    21
+   ],
+   "closed": "The shutters are down. Poppy Steepwell opens at 9 am and closes at 9 pm."
+  },
+  "mb_market": {
+   "keeper": "Cobb Marketfield",
+   "greeting": "Bread, honey and whatever the forest sent down today. Take your time, the bread will not mind.",
+   "proposed": true,
+   "buys": [
+    "honey",
+    "berry_jam",
+    "bread"
+   ],
+   "sells": [
+    {
+     "id": "buy_mb_market_bread",
+     "name": "Bread",
+     "price": 10,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_mb_market_mangrove_honey",
+     "name": "Mangrove honey",
+     "price": 24,
+     "give": {
+      "mangrove_honey": 1
+     }
+    },
+    {
+     "id": "buy_mb_market_berry_jam",
+     "name": "Berry jam",
+     "price": 18,
+     "give": {
+      "berry_jam": 1
+     }
+    },
+    {
+     "id": "buy_mb_market_dried_bellflower",
+     "name": "Pressed bellflower",
+     "price": 14,
+     "give": {
+      "dried_bellflower": 1
+     }
+    }
+   ],
+   "hours": [
+    8,
+    19
+   ],
+   "closed": "The shutters are down. Cobb Marketfield opens at 8 am and closes at 7 pm."
+  },
+  "mb_loom": {
+   "keeper": "Pip Loomsley",
+   "greeting": "Mind the shuttle. It has opinions about fingers.",
+   "proposed": true,
+   "buys": [
+    "silk_bolt",
+    "sea_silk"
+   ],
+   "sells": [
+    {
+     "id": "buy_mb_loom_silk_bolt",
+     "name": "Silk bolt",
+     "price": 70,
+     "give": {
+      "silk_bolt": 1
+     }
+    },
+    {
+     "id": "buy_mb_loom_indigo_ribbon",
+     "name": "Indigo silk ribbon",
+     "price": 26,
+     "give": {
+      "indigo_ribbon": 1
+     }
+    },
+    {
+     "id": "buy_mb_loom_sea_silk",
+     "name": "Sea silk",
+     "price": 36,
+     "give": {
+      "sea_silk": 1
+     }
+    }
+   ],
+   "hours": [
+    9,
+    17
+   ],
+   "closed": "The shutters are down. Pip Loomsley opens at 9 am and closes at 5 pm."
+  },
+  "mb_dye": {
+   "keeper": "Asa Vatwright",
+   "greeting": "Indigo takes a day to turn blue, and a lifetime to stop staining your hands.",
+   "proposed": true,
+   "buys": [
+    "silk_bolt",
+    "tea_leaves"
+   ],
+   "sells": [
+    {
+     "id": "buy_mb_dye_indigo_ribbon",
+     "name": "Indigo silk ribbon",
+     "price": 24,
+     "give": {
+      "indigo_ribbon": 1
+     }
+    },
+    {
+     "id": "buy_mb_dye_indigo_rice_ball",
+     "name": "Indigo rice ball",
+     "price": 18,
+     "give": {
+      "indigo_rice_ball": 1
+     }
+    }
+   ],
+   "hours": [
+    9,
+    17
+   ],
+   "closed": "The shutters are down. Asa Vatwright opens at 9 am and closes at 5 pm."
+  },
+  "mb_florist": {
+   "keeper": "May Flowerbell",
+   "greeting": "Everything here was planted by someone who was in no hurry. That is the secret.",
+   "proposed": true,
+   "buys": [
+    "honey",
+    "tea_leaves"
+   ],
+   "sells": [
+    {
+     "id": "buy_mb_florist_dried_bellflower",
+     "name": "Pressed bellflower",
+     "price": 14,
+     "give": {
+      "dried_bellflower": 1
+     }
+    },
+    {
+     "id": "buy_mb_florist_bellflower_tea",
+     "name": "Bellflower tea",
+     "price": 14,
+     "give": {
+      "bellflower_tea": 1
+     }
+    },
+    {
+     "id": "buy_mb_florist_mangrove_honey",
+     "name": "Mangrove honey",
+     "price": 24,
+     "give": {
+      "mangrove_honey": 1
+     }
+    },
+    {
+     "id": "buy_mb_florist_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 30,
+     "give": {
+      "herbal_tonic": 1
+     }
+    }
+   ],
+   "hours": [
+    8,
+    18
+   ],
+   "closed": "The shutters are down. May Flowerbell opens at 8 am and closes at 6 pm."
+  },
+  "ch_forge": {
+   "forge": true,
+   "keeper": "Dan Smithton",
+   "greeting": "Slow work, done well. Sit, have a cup. The iron will wait and so will I.",
+   "proposed": true
+  },
+  "cl_coralhearth_cloth": {
+   "keeper": "Maya Threadgold",
+   "greeting": "Everything here is dyed in the reef colors. Tap a look in the mirror to see it on you before you buy.",
+   "proposed": true,
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    },
+    {
+     "id": "bundle_casual",
+     "name": "Casual capsule: all five everyday looks",
+     "price": 190,
+     "give": {
+      "wd_casual_tee": 1,
+      "wd_casual_flannel": 1,
+      "wd_casual_sporty": 1,
+      "wd_casual_leather": 1,
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_ch_denim",
+     "name": "Reef and Thread reef tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_ch_denim": 1
+     }
+    },
+    {
+     "id": "buy_wd_ch_smith",
+     "name": "Reef and Thread smith's apron (wardrobe)",
+     "price": 52,
+     "give": {
+      "wd_ch_smith": 1
+     }
+    }
+   ],
+   "clothing": true,
+   "hours": [
+    9,
+    20
+   ],
+   "closed": "The shutters are down. Maya Threadgold opens at 9 am and closes at 8 pm."
+  },
+  "cl_moonbell_cloth": {
+   "keeper": "Wren Stitchley",
+   "greeting": "Indigo and ivy, and nothing in a hurry. Tap a look in the mirror to see it on you before you buy.",
+   "proposed": true,
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    },
+    {
+     "id": "bundle_casual",
+     "name": "Casual capsule: all five everyday looks",
+     "price": 190,
+     "give": {
+      "wd_casual_tee": 1,
+      "wd_casual_flannel": 1,
+      "wd_casual_sporty": 1,
+      "wd_casual_leather": 1,
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_mb_flannel",
+     "name": "Indigo and Ivy indigo flannel (wardrobe)",
+     "price": 54,
+     "give": {
+      "wd_mb_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_mb_night",
+     "name": "Indigo and Ivy moonbell silk (wardrobe)",
+     "price": 70,
+     "give": {
+      "wd_mb_night": 1
+     }
+    }
+   ],
+   "clothing": true,
+   "hours": [
+    9,
+    20
+   ],
+   "closed": "The shutters are down. Wren Stitchley opens at 9 am and closes at 8 pm."
+  },
+  "cl_coralhearth_swim": {
+   "keeper": "Sora Waveley",
+   "greeting": "Warm water, slow tide. What are we swimming in today?",
+   "proposed": true,
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "bundle_her_beach",
+     "name": "Her beach bundle: one-piece, two-piece and sport set",
+     "price": 100,
+     "give": {
+      "wd_swim_onepiece": 1,
+      "wd_swim_twopiece": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "bundle_his_beach",
+     "name": "His beach bundle: trunks, board shorts and sport set",
+     "price": 90,
+     "give": {
+      "wd_swim_trunks": 1,
+      "wd_swim_board": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_ch_turtle",
+     "name": "Tideline turtle trunks (wardrobe)",
+     "price": 36,
+     "give": {
+      "wd_ch_turtle": 1
+     }
+    },
+    {
+     "id": "buy_wd_ch_hibiscus",
+     "name": "Tideline hibiscus one-piece (wardrobe)",
+     "price": 52,
+     "give": {
+      "wd_ch_hibiscus": 1
+     }
+    }
+   ],
+   "swimshop": true,
+   "hours": [
+    9,
+    20
+   ],
+   "closed": "The shutters are down. Sora Waveley opens at 9 am and closes at 8 pm."
+  },
+  "cl_moonbell_swim": {
+   "keeper": "Fenn Tidewater",
+   "greeting": "The water is green and quiet today. What are we swimming in?",
+   "proposed": true,
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "bundle_her_beach",
+     "name": "Her beach bundle: one-piece, two-piece and sport set",
+     "price": 100,
+     "give": {
+      "wd_swim_onepiece": 1,
+      "wd_swim_twopiece": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "bundle_his_beach",
+     "name": "His beach bundle: trunks, board shorts and sport set",
+     "price": 90,
+     "give": {
+      "wd_swim_trunks": 1,
+      "wd_swim_board": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_mb_mangrove",
+     "name": "Mangrove Swim sarong set (wardrobe)",
+     "price": 48,
+     "give": {
+      "wd_mb_mangrove": 1
+     }
+    },
+    {
+     "id": "buy_wd_mb_wing",
+     "name": "Mangrove Swim moth wing wrap (wardrobe)",
+     "price": 56,
+     "give": {
+      "wd_mb_wing": 1
+     }
+    }
+   ],
+   "swimshop": true,
+   "hours": [
+    9,
+    20
+   ],
+   "closed": "The shutters are down. Fenn Tidewater opens at 9 am and closes at 8 pm."
+  },
+  "ch_inn": {
+   "keeper": "Kana Hearthwell",
+   "greeting": "Soup is on, the verandah is cool and the room upstairs has a view of the harbor. Nobody has ever been in a hurry here.",
+   "proposed": true,
+   "buys": [
+    "mackerel",
+    "rice",
+    "coconut",
+    "bread"
+   ],
+   "sells": [
+    {
+     "id": "ch_soup",
+     "name": "Island noodle soup (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "buy_ch_inn_tea",
+     "name": "Green tea",
+     "price": 8,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cushion on the verandah",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room for the night",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "mb_inn": {
+   "keeper": "Noor Mothwing",
+   "greeting": "Lanterns are lit, tea is on and the moths are waiting in the garden. Come in, come in.",
+   "proposed": true,
+   "buys": [
+    "honey",
+    "bread",
+    "tea_leaves"
+   ],
+   "sells": [
+    {
+     "id": "mb_stew",
+     "name": "Forest mushroom stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "buy_mb_inn_tea",
+     "name": "Bellflower tea",
+     "price": 10,
+     "give": {
+      "bellflower_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cushion on the verandah",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room for the night",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [
