@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Tsu, Kuri and Tem (v0.46.13)
+
+Tsu, Kuri and Tem.
+
 ## Guild Outfits (v0.46.12)
 
 Guild Outfits.
