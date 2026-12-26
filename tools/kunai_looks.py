@@ -5,10 +5,10 @@ def cos(typ='tunic', sl='long', sk='none', lg='none', bt='short', ex=(), cl='non
     base = {"top": "#597f70", "skirt": "#597f70", "legs": "#597f70", "boots": "#5a3a22", "cloak": "#2a4a32", "sleeves": "#597f70", "trim": "#e0b43c"}
     c["col"] = {**base, **col}; return c
 LOOKS = {
-"tsu_yakushi": dict(rec=dict(hairstyle="twinlow", hair="#f0e4a8", iris="#d8a02a", face="soft", expression="smile", body="lean", prop="none", clean=True, smooth=True, primary="#b8a8d8", accent="#f4f0e8"),
-  cost=cos("robe", "none", "mini", "thighhigh", "short", ["obi"], top="#b8a8d8", sleeves="#b8a8d8", skirt="#b8a8d8", legs="#1c1c24", boots="#2a2a34", cloak="#1f2c58", trim="#f4f0e8"),
-  alts=[("summer", "Tsu's summer outfit", "female", cos("tunic", "short", "bloomers", "none", "short", ["ninjabelt", "armlets"], top="#f2efe6", sleeves="#f2efe6", skirt="#8ad0b0", boots="#d8c8a0", trim="#2f9a78")),
-        ("forest", "Tsu's forest green outfit", "female", cos("tunic", "long", "bloomers", "none", "short", ["ninjabelt", "armlets"], top="#1c4a32", sleeves="#f6f3ea", skirt="#1f2c58", boots="#1f2c58", trim="#2f9a78"))]),
+"tsu_yakushi": dict(rec=dict(hairstyle="leftponytail", hair="#f0e4a8", iris="#d8a02a", face="soft", expression="smile", body="lean", prop="none", clean=True, smooth=True, skin="#e4b48c", primary="#2f9a78", accent="#f4f0e8"),
+  cost=cos("tunic", "long", "bloomers", "stockings", "short", ["ninjabelt", "armlets"], top="#2f9a78", sleeves="#3aaa86", skirt="#1f2c58", legs="#e4b48c", boots="#7a5aa8", trim="#f4f0e8"),
+  alts=[("summer", "Tsu's summer white outfit", "female", cos("tunic", "short", "bloomers", "stockings", "short", ["ninjabelt", "armlets"], top="#f6f3ea", sleeves="#f6f3ea", skirt="#f2efe6", legs="#e4b48c", boots="#b89ad8", trim="#2f9a78")),
+        ("kimono", "Tsu's lilac kimono", "female", cos("robe", "none", "mini", "thighhigh", "short", ["obi"], top="#b8a8d8", sleeves="#b8a8d8", skirt="#b8a8d8", legs="#1c1c24", boots="#2a2a34", cloak="#1f2c58", trim="#f4f0e8"))]),
 "sake_daien": dict(rec=dict(hairstyle="spiky", hair="#101016", face="angular", expression="calm", body="lean", prop="kunai", clean=True, primary="#1c1c36", accent="#c83a2a"),
   cost=cos("tunic", "long", "none", "stockings", "short", ["bracers", "headband"], top="#1c1c36", sleeves="#1c1c36", legs="#14142a", boots="#101018", trim="#c83a2a"),
   alts=[("autumn", "Sake's autumn haori", "male", cos("robe", "long", "tunic", "none", "tall", ["pauldron", "headband"], top="#5a2a2a", sleeves="#5a2a2a", skirt="#2a2030", boots="#1a1418", trim="#c89040"))]),
