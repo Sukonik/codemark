@@ -860,6 +860,17 @@ export function makeSea(scene, boats = []) {
   for (const bt of boats) canvas(scene, 'boat_' + bt.id, 44, 34, ctx => {
     const { hull, trim, shape } = bt.art || { hull: '#8a5a30', trim: '#c49a5a', shape: 'oars' };
     ellipse(ctx, 22, 28, 18, 4, 'rgba(0,0,0,.25)');
+    if (shape === 'speed') {   // v0.46.5: a speedboat, sleek with a windshield and a wake
+      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(0, 22, 8, 2); ctx.fillRect(1, 26, 6, 2);
+      ctx.fillStyle = hull; ctx.beginPath(); ctx.moveTo(6, 18); ctx.lineTo(34, 16); ctx.lineTo(43, 21); ctx.lineTo(34, 28); ctx.lineTo(8, 28); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = trim; ctx.fillRect(8, 21, 30, 2); ctx.fillStyle = '#9ad8f0'; ctx.beginPath(); ctx.moveTo(18, 17); ctx.lineTo(26, 17); ctx.lineTo(29, 11); ctx.lineTo(21, 11); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#2a2a34'; ctx.fillRect(8, 15, 7, 4); return;
+    }
+    if (shape === 'jet') {     // a jet ski: low body, seat and handlebar
+      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(2, 24, 8, 2); ctx.fillRect(3, 28, 6, 2);
+      ctx.fillStyle = hull; ctx.beginPath(); ctx.moveTo(8, 20); ctx.lineTo(32, 18); ctx.lineTo(41, 22); ctx.lineTo(33, 27); ctx.lineTo(10, 27); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = trim; ctx.fillRect(10, 22, 26, 2); ctx.fillStyle = '#2a2a34'; ctx.fillRect(12, 15, 12, 4); ctx.fillStyle = '#4a4a54'; ctx.fillRect(27, 12, 2, 7); ctx.fillRect(25, 11, 6, 2); return;
+    }
     ctx.fillStyle = hull; ctx.beginPath(); ctx.moveTo(2, 18); ctx.lineTo(42, 18); ctx.lineTo(36, 29); ctx.lineTo(8, 29); ctx.closePath(); ctx.fill();
     ctx.fillStyle = trim; ctx.fillRect(2, 16, 40, 3);
     if (bt.art?.flag) { const f = bt.art.flag; ctx.fillStyle = '#4a3220'; ctx.fillRect(21, 0, 2, 4); ctx.fillStyle = f.bg; ctx.fillRect(23, 0, 9, 6); ctx.fillStyle = f.fg; ctx.fillRect(26, 2, 3, 2); }   // v0.22.3: each pirate ship flies its flag

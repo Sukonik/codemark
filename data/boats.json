@@ -641,12 +641,129 @@
      "fg": "#e8d098"
     }
    }
+  },
+  {
+   "id": "kk_marlin",
+   "name": "Marlin Speedboat",
+   "speed": 2.2,
+   "reduce": 0.35,
+   "blurb": "A white fiberglass runabout with a red stripe. The first boat that makes the sea feel small.",
+   "needs": null,
+   "price": 2400,
+   "town": "koso_kusen",
+   "perk": {
+    "ram": 0.25,
+    "text": "Fast and sturdy. Your hits land 25% harder while you ride it."
+   },
+   "art": {
+    "hull": "#f2f2f6",
+    "trim": "#d03a3a",
+    "shape": "speed"
+   }
+  },
+  {
+   "id": "kk_kaisei",
+   "name": "Kaisei Cruiser",
+   "speed": 2.6,
+   "reduce": 0.45,
+   "blurb": "A long, low cruiser with twin engines and a windshield that has opinions about spray.",
+   "needs": null,
+   "price": 3800,
+   "town": "koso_kusen",
+   "perk": {
+    "ram": 0.4,
+    "text": "Twin engines and a reinforced bow. Your hits land 40% harder while you ride it."
+   },
+   "art": {
+    "hull": "#1f3a5a",
+    "trim": "#e8c040",
+    "shape": "speed"
+   }
+  },
+  {
+   "id": "kk_shibuki",
+   "name": "Shibuki Jet Ski",
+   "speed": 3.0,
+   "reduce": 0.2,
+   "blurb": "Spray, speed and a seat that is mostly a suggestion.",
+   "needs": null,
+   "price": 2600,
+   "town": "koso_kusen",
+   "perk": {
+    "ram": 0.2,
+    "evade": 0.1,
+    "text": "Light and quick. Three times walking speed, a small chance to skip a hit, and your hits land 20% harder."
+   },
+   "art": {
+    "hull": "#2ab8c8",
+    "trim": "#f4f4f8",
+    "shape": "jet"
+   }
+  },
+  {
+   "id": "kk_nami",
+   "name": "Nami GP Jet Ski",
+   "speed": 3.0,
+   "reduce": 0.25,
+   "blurb": "The racing model. Narrow, loud and very pleased with itself.",
+   "needs": null,
+   "price": 3400,
+   "town": "koso_kusen",
+   "perk": {
+    "ram": 0.3,
+    "evade": 0.15,
+    "text": "Race tuned. Three times walking speed, a fair chance to skip a hit, and your hits land 30% harder."
+   },
+   "art": {
+    "hull": "#c83a8a",
+    "trim": "#f4f4f8",
+    "shape": "jet"
+   }
+  },
+  {
+   "id": "kk_rent_speed",
+   "name": "Rental Speedboat",
+   "speed": 2.0,
+   "reduce": 0.25,
+   "blurb": "A day-hire runabout with a Koso Kusen decal. Bring it back dry.",
+   "needs": null,
+   "rental": true,
+   "fee": 120,
+   "perk": {
+    "ram": 0.15,
+    "text": "Rented. Your hits land 15% harder."
+   },
+   "art": {
+    "hull": "#e8e8f0",
+    "trim": "#3a7ac8",
+    "shape": "speed"
+   }
+  },
+  {
+   "id": "kk_rent_jet",
+   "name": "Rental Jet Ski",
+   "speed": 2.6,
+   "reduce": 0.15,
+   "blurb": "A day-hire jet ski. The deposit is mostly in your pride.",
+   "needs": null,
+   "rental": true,
+   "fee": 90,
+   "perk": {
+    "ram": 0.1,
+    "text": "Rented. Your hits land 10% harder."
+   },
+   "art": {
+    "hull": "#e8a020",
+    "trim": "#f4f4f8",
+    "shape": "jet"
+   }
   }
  ],
  "sailHint": "Press the action button on the pier to sail. Land by pressing it again next to a beach or dock.",
  "ferry": {
   "fare": 40,
-  "note": "The harbor ferry runs between the Yuhold pier and the Gate Pier. A flat fare each way."
+  "note": "The harbor ferry runs between the Yuhold pier and the Gate Pier. A flat fare each way.",
+  "k9note": "The Platinum Ferry links the harbor, the east coast, the south coast, the jungle coast, the Terrace and the Resort for a flat 20 gold each way."
  },
  "fittings": [
   {
@@ -690,5 +807,16 @@
     "logs": 10
    }
   }
- ]
+ ],
+ "rental": {
+  "_note": "v0.46.5 (DRAFT). Rent at any pier marked `rent`: pay the fee, keep the boat for one game day (24 hours), then it goes back. Edit here.",
+  "minutes": 1440,
+  "lines": {
+   "ok": "The dock hand hands over the key. Back within a day, please.",
+   "poor": "You cannot cover the fee.",
+   "have": "You already have a rental. Finish with it first.",
+   "back": "Your rental has been returned to the pier.",
+   "owned": "You already own that kind of boat."
+  }
+ }
 }

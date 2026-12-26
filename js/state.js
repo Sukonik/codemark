@@ -166,7 +166,8 @@ function defaults() {
     isleNotes: [],   // v0.29.2: ids of the Diver's Logbook pages you have read
     bards: { instrument: null, songs: [], buff: null, cool: {}, played: 0, best: {} },
     deepDive: {},   // v0.34.2: spot id -> the day it was last searched
-    boat: { owned: ['rowboat'], using: null, pick: null, at: null, fits: [] },   // v0.34.1: fits are ship fittings bought at Joko's Yard
+    boat: { owned: ['rowboat'], using: null, pick: null, at: null, fits: [], rent: null },   // v0.46.5: rent is { id, until } for a day-hire boat
+      // v0.34.1: fits are ship fittings bought at Joko's Yard
     sea: { krakenSeen: 0, mermaidTalks: 0 },
     music: { on: true, track: 'hearth', auto: true, volume: 1 },
     tips: {},
@@ -1084,7 +1085,7 @@ export function advance(minutes) {
     const step = Math.min(minutes, 5);
     minutes -= step;
     const before = S.time.min;
-    S.time.min += step;
+    S.time.min += step; if (S.boat?.rent) rentCheck();
     if (S.time.min >= 1440) { S.time.min -= 1440; S.time.day++; emit('day'); }
     if (before < 360 && S.time.min >= 360) dawn();
     produce(step);
@@ -1309,6 +1310,7 @@ export function weaponDamage(rnd = Math.random, opts = {}) {
   if (w.crit && rnd() < w.crit) { d *= 2; crit = true; }
   if (w.mounted && S.mounts?.horse && S.mounts.riding) d = Math.round(d * w.mounted);     // v0.16.1: the Yumi hits twice as hard from horseback
   if (w.hunt && opts.hunt) d = Math.round(d * w.hunt);                                      // and better against game
+  if (S.boat?.using) { const r = activeBoat().perk?.ram; if (r) d = Math.round(d * (1 + r)); }   // v0.46.5: speedboats and jet skis hit harder
   return { dmg: d, crit };
 }
 
@@ -3188,11 +3190,12 @@ export const hourNow = () => S.time.min / 60;
 export const inHours = (h, [from, to]) => from <= to ? h >= from && h < to : h >= from || h < to;
 // v0.27.3: the harbor ferry between two docks that name each other in `ferry.to`. A flat fare, no boat needed.
 export const ferryFare = () => D.boats?.ferry?.fare ?? 40;
+export const ferryFareFor = d => d?.ferry?.fare ?? ferryFare();
 export function ferryRide(dockId, toId) {
   const d = (D.world.docks || []).find(x => x.id === dockId), dests = [].concat(d?.ferry?.to || []), tid = toId || dests[0], to = dests.includes(tid) && (D.world.docks || []).find(x => x.id === tid);
   if (!to) return { ok: false, msg: 'No ferry runs from here.' };
   if (S.boat?.using) return { ok: false, msg: 'Land your boat first. The ferry takes passengers, not boats.' };
-  const fare = ferryFare(); if (S.gold < fare) return { ok: false, msg: `The fare is ${fare} gold.` };
+  const fare = ferryFareFor(d); if (S.gold < fare) return { ok: false, msg: `The fare is ${fare} gold.` };
   S.gold -= fare; logEvent(`Took the harbor ferry to ${to.name}`); emit('inv'); autosave(); return { ok: true, to, fare };
 }
 export const withThe = name => (/^The /.test(name) ? name : 'the ' + name);   // v0.22.5: pirate ships already start with The
@@ -3214,6 +3217,20 @@ export function buildBoat(id) {              // builds from materials, or buys w
 export function boatsFor(shopId) {
   if (D.biz?.shops?.[shopId]?.fleet) return boatDefs().filter(b => b.town === shopId);   // v0.22.3: the shipwright island sells only its 12 unique pirate ships
   return boatDefs().filter(b => b.std || (b.town && b.town === shopId));
+}
+// v0.46.5 day-hire boats: rent at a pier marked `rent`, keep it 24 hours, then it goes back (never while you are sailing it)
+export const rentalDefs = () => boatDefs().filter(b => b.rental);
+export const rentLeft = () => S.boat?.rent ? Math.max(0, S.boat.rent.until - nowMin()) : 0;
+export function rentCheck() {
+  const r = S.boat?.rent; if (!r || nowMin() < r.until || S.boat.using === r.id) return false;
+  S.boat.owned = S.boat.owned.filter(i => i !== r.id); if (S.boat.pick === r.id) S.boat.pick = null; S.boat.rent = null; logEvent('Returned the rental boat'); emit('inv'); return true;
+}
+export function rentBoat(id) {
+  const b = boatDef(id), L = D.boats?.rental?.lines || {}; if (!b?.rental) return { ok: false, msg: 'That boat is not for hire.' };
+  rentCheck(); if (S.boat.rent) return { ok: false, msg: L.have };
+  if (S.gold < b.fee) return { ok: false, msg: L.poor };
+  S.gold -= b.fee; S.boat.owned.push(id); S.boat.pick = id; S.boat.rent = { id, until: nowMin() + (D.boats.rental.minutes || 1440) };
+  logEvent(`Rented ${b.name}`); emit('inv'); autosave(); return { ok: true, msg: L.ok, boat: b };
 }
 export const bestBoat = () => S.boat.owned.map(boatDef).filter(Boolean).sort((a, b) => b.speed - a.speed)[0];
 export function chooseBoat(id) { if (S.boat.owned.includes(id)) { S.boat.pick = id; emit('inv'); autosave(); } }
