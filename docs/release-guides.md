@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Platinum Terrace (v0.46.1)
+
+Platinum Terrace.
+
 ## Pool Pavilions (v0.46)
 
 Pool Pavilions.

@@ -1,0 +1,27 @@
+{
+ "_note": "v0.40.9.4 DRAFT. The 'Inside' tab of a destination (hotel, restaurant, venue, retreat, bath, residence): a painted room (js/venue.js) and the people who work there. Named staff are npcs whose `where` is the building. Generic staff are procedural helpers (first names only, not canon). Actions: rooms or trade open that tab of the shop sheet.",
+ "names": ["Ada", "Bo", "Cei", "Dov", "Eli", "Fay", "Gus", "Hana", "Ivo", "Jun", "Kai", "Lena", "Moe", "Nia", "Oba", "Pru", "Quin", "Rae", "Sol", "Tam", "Uma", "Vik", "Wyn", "Xia", "Yan", "Zed"],
+ "types": {
+  "hotel": {"label": "Lobby", "floor": ["#9a7448", "#8a6640"], "wall": "#5a4a3a", "accent": "#c8603a", "scene": "lobby",
+   "staff": [
+    {"role": "Receptionist", "action": "rooms", "button": "Book a room", "cloak": "#2a4a6a", "lines": ["Welcome in. Keys are on the hooks, and the stairs are the second door on the right.", "Our rooms are small and warm. Most guests say the second night is better than the first."]},
+    {"role": "Porter", "cloak": "#6a4a2a", "lines": ["Bags carried, doors held, directions given. If you need to find the market, it is a left, a right, and a smell of bread.", "Travelers come through all day. I have heard every story, and I never get tired of the good ones."]}]},
+  "restaurant": {"label": "Dining room", "floor": ["#a07a4a", "#926d40"], "wall": "#6a4a38", "accent": "#d8a030", "scene": "dining",
+   "staff": [
+    {"role": "Cook", "action": "trade", "button": "See the menu", "cloak": "#e8e0d0", "lines": ["The pot has been on since dawn. It is better the longer you wait, and nobody ever waits.", "Eat first. Talk after. That is the only rule in this kitchen."]},
+    {"role": "Server", "cloak": "#8a3a3a", "lines": ["Sit anywhere that is not already someone's favorite table.", "The special is whatever the cook is proudest of today. Ask before you order."]}]},
+  "venue": {"label": "The hall", "floor": ["#7a5a3a", "#6c4e32"], "wall": "#3a2a3a", "accent": "#b83a5a", "scene": "stage",
+   "staff": [
+    {"role": "Performer", "cloak": "#6a3a8a", "lines": ["The best seats are the ones too close to be comfortable. Sit there.", "Every show is different. Even the ones that are exactly the same."]},
+    {"role": "Usher", "action": "rooms", "button": "Take a seat", "cloak": "#2a2a3a", "lines": ["Find a seat, any seat, and rest your feet. The show is worth the wait.", "Please keep your hat off in the front rows. Please also keep your opinions in your pocket until the end."]}]},
+  "retreat": {"label": "The garden", "floor": ["#d8cfae", "#cfc5a0"], "wall": "#7a6a4a", "accent": "#4a7a5a", "scene": "garden",
+   "staff": [
+    {"role": "Attendant", "action": "trade", "button": "Ask for tea", "cloak": "#5a7a6a", "lines": ["Shoes by the door, please. Voices can stay, if they are small.", "Sit as long as you like. The stones are patient."]}]},
+  "bath": {"label": "The baths", "floor": ["#8ab0b8", "#7aa2aa"], "wall": "#4a6a72", "accent": "#e8f0f0", "scene": "bath",
+   "staff": [
+    {"role": "Attendant", "action": "rooms", "button": "Take the waters", "cloak": "#3a7a8a", "lines": ["Towels are warm, the water is hot, and nobody here is in a hurry.", "If you feel lightheaded, step out. The spring does not mind being left."]}]},
+  "residence": {"label": "The house", "floor": ["#8a6a4a", "#7c5e40"], "wall": "#5a4a40", "accent": "#a85a3a", "scene": "parlor",
+   "staff": [
+    {"role": "Steward", "action": "rooms", "button": "Take the guest room", "cloak": "#3a3a4a", "lines": ["The family is away, but the house keeps its manners. Make yourself at home.", "The lamps are lit and the bed is made. That is all a house really asks."]}]}
+ }
+}

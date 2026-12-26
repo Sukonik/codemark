@@ -7,6 +7,30 @@
  },
  "zones": [
   {
+   "id": "sz_terrace_lane",
+   "name": "The Southern Lane",
+   "rect": [
+    300,
+    262,
+    312,
+    298
+   ],
+   "level": 2,
+   "blurb": "A straight sea lane south from the Platinum Terrace pier. A chain across it keeps private craft out for now."
+  },
+  {
+   "id": "sz_terrace_channel",
+   "name": "The Terrace Channel",
+   "rect": [
+    290,
+    160,
+    324,
+    261
+   ],
+   "level": 1,
+   "blurb": "Calm water between the island of Platinum and its Terrace, spanned by a bridge."
+  },
+  {
    "id": "sz_jade_passage",
    "name": "The Heron Passage",
    "rect": [
