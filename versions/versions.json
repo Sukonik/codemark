@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.45.8",
+   "name": "Platinum Followers",
+   "date": "2026-12-26",
+   "commit": "pending",
+   "summary": "All sixteen members of the Platinum Society can now join your party. Meet one at their manor and press Join Party, with no quest in the way. Each has a perk of their own (music, commerce, cooking, farming and gem cutting XP, sailing, swimming, luck, night and ranged damage, defense and more), a weapon, a voice, and the usual kinship and optional romance, all adults. They use the wardrobe like everyone else.",
+   "highlights": [
+    "Sixteen new followers, one from every Platinum manor, no quest gate",
+    "Sixteen different perks, weapons and fighting rhythms",
+    "Eight join lines, four kinship lines, six romance lines and later lines each, in their own voices",
+    "Wardrobe, swimwear and outfit presets work for all of them",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "follower-card.png",
+    "party-in-world.png",
+    "phone-follower-card.png"
+   ]
+  },
+  {
    "version": "v0.45.7",
    "name": "The Jade Court",
    "date": "2026-12-26",
