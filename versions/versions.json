@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.46.15",
+   "name": "Slimmer Arms",
+   "date": "2026-12-26",
+   "commit": "pending",
+   "summary": "Tsu and Kuri get slimmer, more natural arms (short sleeves with bare forearms, thin bandage wraps), and every Kunai Guild member's arms hang at the sides, each attached at its own shoulder, instead of the far arm being drawn over the body.",
+   "highlights": [
+    "Slimmer arms for Tsu and Kuri; short sleeves and thin bandage wraps",
+    "Every Guild member's arms hang naturally at the sides",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "guild-default.png",
+    "guild-alt.png"
+   ]
+  },
+  {
    "version": "v0.46.14",
    "name": "Tsu Ponytail",
    "date": "2026-12-26",

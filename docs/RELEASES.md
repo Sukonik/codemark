@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.15 Slimmer Arms** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.15/) · [guide](release-guides.md#slimmer-arms-v04615)) 2026-12-26. v0.46.15: Slimmer Arms.
+
 **v0.46.14 Tsu Ponytail** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.14/) · [guide](release-guides.md#tsu-ponytail-v04614)) 2026-12-26. v0.46.14: Tsu Ponytail.
 
 **v0.46.13 Tsu, Kuri and Tem** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.13/) · [guide](release-guides.md#tsu-kuri-and-tem-v04613)) 2026-12-26. v0.46.13: Tsu, Kuri and Tem.
@@ -904,7 +906,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.14) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.15) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.15** Slimmer Arms | 2026-12-26 | Slimmer Arms: more natural arms for Tsu and Kuri, and natural arm placement for the whole Guild | [Play](https://sukonik.github.io/codemark/versions/v0.46.15/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.15/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.14** Tsu Ponytail | 2026-12-26 | Tsu Ponytail: a side ponytail and three outfits (jade, summery white, lilac kimono) | [Play](https://sukonik.github.io/codemark/versions/v0.46.14/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.14/m/) | [source](https://github.com/Sukonik/codemark/commit/ca708ca) |
 | **v0.46.13** Tsu, Kuri and Tem | 2026-12-26 | Tsu, Kuri and Tem: redrawn from reference art with new hairstyles, mesh and obi, plus hands visible for the whole Guild | [Play](https://sukonik.github.io/codemark/versions/v0.46.13/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.13/m/) | [source](https://github.com/Sukonik/codemark/commit/3986480) |
 | **v0.46.12** Guild Outfits | 2026-12-26 | Guild Outfits: ninja and samurai outfits for the Kunai Guild, a second outfit each, Zumi and Zen Moriya | [Play](https://sukonik.github.io/codemark/versions/v0.46.12/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.12/m/) | [source](https://github.com/Sukonik/codemark/commit/da06d74) |

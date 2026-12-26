@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Slimmer Arms (v0.46.15)
+
+Slimmer Arms.
+
 ## Tsu Ponytail (v0.46.14)
 
 Tsu Ponytail.
