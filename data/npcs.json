@@ -22540,6 +22540,522 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG Kingdom 9 ninja village"
+  },
+  {
+   "id": "aiko_kondo",
+   "name": "Aiko Kondo",
+   "x": 329,
+   "y": 299,
+   "cloak": "#c85a6a",
+   "skin": "#d8a878",
+   "role": "Shopper",
+   "where": "Hamayoko Shop Street, Kingdom 9",
+   "lines": [
+    "Between shifts. Find me on Main Street in the daytime.",
+    "Hamayoko keeps hours, and I keep them with it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Shopper. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 hamayoko",
+   "sched": [
+    {
+     "from": 9,
+     "to": 18,
+     "x": 331,
+     "y": 307,
+     "where": "Hamayoko, Kingdom 9",
+     "street": true,
+     "lines": [
+      "The tonic shop and the sweets shop are my whole personality.",
+      "Check UNIMODE before you check anywhere else. Trust me."
+     ]
+    },
+    {
+     "from": 18,
+     "to": 9,
+     "x": 329,
+     "y": 299,
+     "where": "Hamayoko Shop Street, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "sakura_taniguchi",
+   "name": "Sakura Taniguchi",
+   "x": 338,
+   "y": 311,
+   "cloak": "#4a7aa8",
+   "skin": "#d8a878",
+   "role": "Shopper",
+   "where": "Hamayoko Shop Street, Kingdom 9",
+   "lines": [
+    "Between shifts. Find me on Main Street in the daytime.",
+    "Hamayoko keeps hours, and I keep them with it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Shopper. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 hamayoko",
+   "sched": [
+    {
+     "from": 9,
+     "to": 18,
+     "x": 333,
+     "y": 308,
+     "where": "Hamayoko, Kingdom 9",
+     "street": true,
+     "lines": [
+      "I came for one shirt and left with a lantern and four skewers.",
+      "Hamayoko is the only place on the island where the prices are honest."
+     ]
+    },
+    {
+     "from": 18,
+     "to": 9,
+     "x": 338,
+     "y": 311,
+     "where": "Hamayoko Shop Street, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "akira_aoki",
+   "name": "Akira Aoki",
+   "x": 329,
+   "y": 309,
+   "cloak": "#4a7aa8",
+   "skin": "#d8a878",
+   "role": "Street sweeper",
+   "where": "Hamayoko Shop Street, Kingdom 9",
+   "lines": [
+    "Between shifts. Find me on Main Street in the daytime.",
+    "Hamayoko keeps hours, and I keep them with it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Street sweeper. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 hamayoko",
+   "sched": [
+    {
+     "from": 9,
+     "to": 18,
+     "x": 339,
+     "y": 307,
+     "where": "Hamayoko, Kingdom 9",
+     "street": true,
+     "lines": [
+      "The sand follows me everywhere. I have stopped being offended.",
+      "Festival days are my busiest. Confetti is very sticky."
+     ]
+    },
+    {
+     "from": 18,
+     "to": 9,
+     "x": 329,
+     "y": 309,
+     "where": "Hamayoko Shop Street, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "shun_yoshida",
+   "name": "Shun Yoshida",
+   "x": 325,
+   "y": 299,
+   "cloak": "#4a9a7a",
+   "skin": "#d8a878",
+   "role": "Delivery runner",
+   "where": "Hamayoko Shop Street, Kingdom 9",
+   "lines": [
+    "Between shifts. Find me on Main Street in the daytime.",
+    "Hamayoko keeps hours, and I keep them with it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Delivery runner. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 hamayoko",
+   "sched": [
+    {
+     "from": 9,
+     "to": 18,
+     "x": 336,
+     "y": 308,
+     "where": "Hamayoko, Kingdom 9",
+     "street": true,
+     "lines": [
+      "Crates for the sushi bar, crates for the club. Never the same crate twice.",
+      "Left at the pier, right at the ramen. I have a map in my legs."
+     ]
+    },
+    {
+     "from": 18,
+     "to": 9,
+     "x": 325,
+     "y": 299,
+     "where": "Hamayoko Shop Street, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "chiyo_taniguchi",
+   "name": "Chiyo Taniguchi",
+   "x": 313,
+   "y": 300,
+   "cloak": "#4a9a7a",
+   "skin": "#d8a878",
+   "role": "Fishmonger",
+   "where": "Hamayoko Shop Street, Kingdom 9",
+   "lines": [
+    "Between shifts. Find me on Main Street in the daytime.",
+    "Hamayoko keeps hours, and I keep them with it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Fishmonger. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 hamayoko",
+   "sched": [
+    {
+     "from": 9,
+     "to": 18,
+     "x": 329,
+     "y": 308,
+     "where": "Hamayoko, Kingdom 9",
+     "street": true,
+     "lines": [
+      "Today's catch is in the cove. Today's price is in my head.",
+      "The sushi bar buys the quiet fish. The loud ones go to the club kitchen."
+     ]
+    },
+    {
+     "from": 18,
+     "to": 9,
+     "x": 313,
+     "y": 300,
+     "where": "Hamayoko Shop Street, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "itsuki_fujita",
+   "name": "Itsuki Fujita",
+   "x": 322,
+   "y": 309,
+   "cloak": "#7a5a9a",
+   "skin": "#d8a878",
+   "role": "Street artist",
+   "where": "Hamayoko Shop Street, Kingdom 9",
+   "lines": [
+    "Between shifts. Find me on Main Street in the daytime.",
+    "Hamayoko keeps hours, and I keep them with it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Street artist. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 hamayoko",
+   "sched": [
+    {
+     "from": 9,
+     "to": 18,
+     "x": 316,
+     "y": 308,
+     "where": "Hamayoko, Kingdom 9",
+     "street": true,
+     "lines": [
+      "I sketch the beach for tourists and the tourists for me.",
+      "Hold still. No, not that still. Be natural."
+     ]
+    },
+    {
+     "from": 18,
+     "to": 9,
+     "x": 322,
+     "y": 309,
+     "where": "Hamayoko Shop Street, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "akira_ogawa",
+   "name": "Akira Ogawa",
+   "x": 317,
+   "y": 309,
+   "cloak": "#4a9a7a",
+   "skin": "#d8a878",
+   "role": "Diner",
+   "where": "Hamayoko Shop Street, Kingdom 9",
+   "lines": [
+    "Between shifts. Find me on Main Street after dark.",
+    "Hamayoko keeps hours, and I keep them with it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Diner. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 hamayoko",
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 320,
+     "y": 308,
+     "where": "Hamayoko, Kingdom 9",
+     "street": true,
+     "lines": [
+      "The yakitori here ruined every other skewer for me.",
+      "Counter seats are the best seats. You can watch the fire."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 317,
+     "y": 309,
+     "where": "Hamayoko Shop Street, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "aiko_hayashi",
+   "name": "Aiko Hayashi",
+   "x": 338,
+   "y": 318,
+   "cloak": "#c85a6a",
+   "skin": "#d8a878",
+   "role": "Reveler",
+   "where": "Hamayoko Shop Street, Kingdom 9",
+   "lines": [
+    "Between shifts. Find me on Main Street after dark.",
+    "Hamayoko keeps hours, and I keep them with it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Reveler. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 hamayoko",
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 314,
+     "y": 307,
+     "where": "Hamayoko, Kingdom 9",
+     "street": true,
+     "lines": [
+      "Hamayoko at night is a different island. A louder one.",
+      "I have been to the club three nights in a row. Do not tell my butler."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 338,
+     "y": 318,
+     "where": "Hamayoko Shop Street, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "hinata_aoki",
+   "name": "Hinata Aoki",
+   "x": 335,
+   "y": 309,
+   "cloak": "#d8984a",
+   "skin": "#d8a878",
+   "role": "Reveler",
+   "where": "Hamayoko Shop Street, Kingdom 9",
+   "lines": [
+    "Between shifts. Find me on Main Street after dark.",
+    "Hamayoko keeps hours, and I keep them with it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Reveler. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 hamayoko",
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 318,
+     "y": 307,
+     "where": "Hamayoko, Kingdom 9",
+     "street": true,
+     "lines": [
+      "The bar made me something purple. I did not ask. I loved it.",
+      "If you hear music on Main Street, the answer is yes, you should dance."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 335,
+     "y": 309,
+     "where": "Hamayoko Shop Street, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "yamato_yoshida",
+   "name": "Yamato Yoshida",
+   "x": 332,
+   "y": 312,
+   "cloak": "#4a9a7a",
+   "skin": "#d8a878",
+   "role": "Bar hopper",
+   "where": "Hamayoko Shop Street, Kingdom 9",
+   "lines": [
+    "Between shifts. Find me on Main Street after dark.",
+    "Hamayoko keeps hours, and I keep them with it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Bar hopper. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 hamayoko",
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 331,
+     "y": 307,
+     "where": "Hamayoko, Kingdom 9",
+     "street": true,
+     "lines": [
+      "Mixology, then the club, then ramen. That is the order. It is a law.",
+      "Do not mix the yuzu with the plum. I did. I am fine."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 332,
+     "y": 312,
+     "where": "Hamayoko Shop Street, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "tomoe_kondo",
+   "name": "Tomoe Kondo",
+   "x": 332,
+   "y": 303,
+   "cloak": "#d8984a",
+   "skin": "#d8a878",
+   "role": "Lantern seller",
+   "where": "Hamayoko Shop Street, Kingdom 9",
+   "lines": [
+    "Between shifts. Find me on Main Street after dark.",
+    "Hamayoko keeps hours, and I keep them with it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Lantern seller. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 hamayoko",
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 340,
+     "y": 307,
+     "where": "Hamayoko, Kingdom 9",
+     "street": true,
+     "lines": [
+      "Lanterns for the street, lanterns for the trees, lanterns for your sorrows.",
+      "Festival days I sell out by ten."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 332,
+     "y": 303,
+     "where": "Hamayoko Shop Street, Kingdom 9"
+    }
+   ]
+  },
+  {
+   "id": "itsuki_maeda",
+   "name": "Itsuki Maeda",
+   "x": 335,
+   "y": 299,
+   "cloak": "#4a9a7a",
+   "skin": "#d8a878",
+   "role": "Musician",
+   "where": "Hamayoko Shop Street, Kingdom 9",
+   "lines": [
+    "Between shifts. Find me on Main Street after dark.",
+    "Hamayoko keeps hours, and I keep them with it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Musician. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "coconut"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 hamayoko",
+   "sched": [
+    {
+     "from": 18,
+     "to": 24,
+     "x": 316,
+     "y": 307,
+     "where": "Hamayoko, Kingdom 9",
+     "street": true,
+     "lines": [
+      "Shamisen by the sushi bar. Tips welcome, requests mostly.",
+      "The best crowds clap off the beat. It makes me play better."
+     ]
+    },
+    {
+     "from": 0,
+     "to": 18,
+     "x": 335,
+     "y": 299,
+     "where": "Hamayoko Shop Street, Kingdom 9"
+    }
+   ]
   }
  ]
 }

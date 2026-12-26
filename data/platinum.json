@@ -737,6 +737,26 @@
     "A neat card pinned to the post: Shani Lee has gone to the beach for the evening. Back tomorrow morning.",
     "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
    ]
+  },
+  {
+   "id": "sign_hamayoko",
+   "x": 316,
+   "y": 300,
+   "title": "Hamayoko",
+   "lines": [
+    "A lacquered sign: Hamayoko, the beachfront town. Food and music on Main Street, clothes and sundries on Shop Street, homes for sale at the south end.",
+    "Below, in brush strokes: Hamayoko Matsuri every tenth day. Lanterns, games and fireworks of the mind."
+   ]
+  },
+  {
+   "id": "sign_hamayoko_homes",
+   "x": 316,
+   "y": 320,
+   "title": "Homes for sale",
+   "lines": [
+    "Four vacant Japanese style homes face the street, each move-in ready.",
+    "A notice: Prices are fair, the sea is free. Ask Pat Fishman of the Fishman Bay Resort for the deeds."
+   ]
   }
  ],
  "stones": [
@@ -1986,5 +2006,215 @@
     "text": "A bonfire, string lights and the estate crowd come out to party."
    }
   ]
+ },
+ "festival": {
+  "_note": "v0.46.4 (DRAFT). The Hamayoko Matsuri runs on every 10th day (day % 10 == 0) from 9 am to midnight. Main Street gets lanterns and carnival games. Edit here.",
+  "name": "Hamayoko Matsuri",
+  "every": 10,
+  "hours": [
+   9,
+   24
+  ],
+  "street": [
+   313,
+   306,
+   343,
+   309
+  ],
+  "lanterns": [
+   [
+    315,
+    306
+   ],
+   [
+    318,
+    306
+   ],
+   [
+    321,
+    306
+   ],
+   [
+    324,
+    306
+   ],
+   [
+    327,
+    306
+   ],
+   [
+    330,
+    306
+   ],
+   [
+    333,
+    306
+   ],
+   [
+    336,
+    306
+   ],
+   [
+    339,
+    306
+   ],
+   [
+    342,
+    306
+   ],
+   [
+    317,
+    309
+   ],
+   [
+    320,
+    309
+   ],
+   [
+    323,
+    309
+   ],
+   [
+    326,
+    309
+   ],
+   [
+    329,
+    309
+   ],
+   [
+    332,
+    309
+   ],
+   [
+    335,
+    309
+   ],
+   [
+    338,
+    309
+   ],
+   [
+    341,
+    309
+   ]
+  ],
+  "trees": [
+   [
+    320,
+    309
+   ],
+   [
+    326,
+    309
+   ],
+   [
+    332,
+    309
+   ],
+   [
+    338,
+    309
+   ],
+   [
+    316,
+    309
+   ]
+  ],
+  "games": [
+   {
+    "id": "ringtoss",
+    "name": "Ring toss",
+    "x": 322,
+    "y": 308,
+    "cost": 10,
+    "label": "Play",
+    "win": 0.4,
+    "prizes": [
+     [
+      "honey",
+      0.5
+     ],
+     [
+      "matsuri_fan",
+      0.4
+     ],
+     [
+      "pearl",
+      0.1
+     ]
+    ],
+    "text": "You wind up and toss. {r}"
+   },
+   {
+    "id": "kingyo",
+    "name": "Goldfish scooping",
+    "x": 328,
+    "y": 308,
+    "cost": 8,
+    "label": "Play",
+    "win": 0.55,
+    "prizes": [
+     [
+      "paper_goldfish",
+      0.8
+     ],
+     [
+      "matsuri_fan",
+      0.2
+     ]
+    ],
+    "text": "You dip the paper scoop, slow and steady. {r}"
+   },
+   {
+    "id": "shateki",
+    "name": "Target shooting",
+    "x": 334,
+    "y": 308,
+    "cost": 12,
+    "label": "Play",
+    "win": 0.45,
+    "prizes": [
+     [
+      "matsuri_fan",
+      0.6
+     ],
+     [
+      "berry_jam",
+      0.3
+     ],
+     [
+      "pearl",
+      0.1
+     ]
+    ],
+    "text": "You line up the cork gun and squeeze. {r}"
+   },
+   {
+    "id": "mochi",
+    "name": "Mochi pounding",
+    "x": 340,
+    "y": 308,
+    "cost": 5,
+    "label": "Pound",
+    "win": 1,
+    "prizes": [
+     [
+      "apple_tart",
+      1
+     ]
+    ],
+    "bond": true,
+    "text": "You and your party take turns with the heavy mallet while a very calm old man turns the mochi. {r}"
+   }
+  ],
+  "lines": {
+   "open": "The Hamayoko Matsuri is on! Lanterns on the trees and games on Main Street.",
+   "win": "A prize!",
+   "lose": "No luck. The stall keeper pats your shoulder.",
+   "poor": "You cannot cover the fee.",
+   "closed": "The festival booths are shut. Come back on a festival day.",
+   "bond": 2
+  }
  }
 }

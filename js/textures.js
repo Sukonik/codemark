@@ -737,6 +737,16 @@ export function makeCampKit(scene) {
     ellipse(ctx, 22, 21, 19, 3, 'rgba(0,0,0,.25)'); ctx.fillStyle = '#e8e4d8'; ctx.fillRect(4, 10, 30, 8); ctx.fillStyle = '#d8d2c0'; ctx.fillRect(4, 16, 30, 2);
     ctx.fillStyle = '#6a9ad0'; ctx.beginPath(); ctx.moveTo(28, 10); ctx.lineTo(38, 4); ctx.lineTo(40, 8); ctx.lineTo(32, 14); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#5a4a3a'; ctx.fillRect(6, 18, 2, 4); ctx.fillRect(30, 18, 2, 4);
   });
+  canvas(scene, 'pt_paperlantern', 24, 40, (ctx) => {   // v0.46.4: a red paper lantern on a string
+    ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(12, 10); ctx.stroke();
+    ctx.fillStyle = '#7a2a1a'; ctx.fillRect(7, 9, 10, 3); ctx.fillStyle = '#e04a3a'; ctx.beginPath(); ctx.ellipse(12, 22, 9, 11, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#ffb060'; ctx.beginPath(); ctx.ellipse(12, 22, 5, 8, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#8a2a1a'; for (const y of [17, 22, 27]) { ctx.beginPath(); ctx.moveTo(4, y); ctx.lineTo(20, y); ctx.stroke(); } ctx.fillStyle = '#7a2a1a'; ctx.fillRect(7, 32, 10, 3); ctx.fillStyle = '#f4d878'; ctx.fillRect(11, 35, 2, 5);
+  });
+  canvas(scene, 'pt_booth', 56, 56, (ctx) => {   // a carnival booth with a striped awning
+    ellipse(ctx, 28, 53, 22, 3, 'rgba(0,0,0,.25)'); ctx.fillStyle = '#7a5a3a'; ctx.fillRect(6, 28, 4, 26); ctx.fillRect(46, 28, 4, 26); ctx.fillStyle = '#c8a070'; ctx.fillRect(10, 38, 36, 14); ctx.fillStyle = '#a07848'; ctx.fillRect(10, 38, 36, 3);
+    for (let i = 0; i < 7; i++) { ctx.fillStyle = i % 2 ? '#f4ecd8' : '#d84a4a'; ctx.beginPath(); ctx.moveTo(4 + i * 7, 10); ctx.lineTo(11 + i * 7, 10); ctx.lineTo(11 + i * 7, 30); ctx.lineTo(4 + i * 7, 30); ctx.fill(); }
+    ctx.fillStyle = '#e8b030'; ctx.beginPath(); ctx.arc(28, 22, 4, 0, 7); ctx.fill(); ctx.fillStyle = '#f4ecd8'; ctx.fillRect(16, 43, 6, 6); ctx.fillStyle = '#e07a8a'; ctx.fillRect(26, 43, 6, 6); ctx.fillStyle = '#4ab8c8'; ctx.fillRect(36, 43, 6, 6);
+  });
   canvas(scene, 'pt_bonfire', 40, 40, (ctx) => {   // v0.46.3: the evening bonfire
     ellipse(ctx, 20, 36, 15, 3, 'rgba(0,0,0,.3)'); ctx.fillStyle = '#5a3a22'; ctx.save(); ctx.translate(20, 34); ctx.rotate(.5); ctx.fillRect(-12, -2, 24, 4); ctx.rotate(-1); ctx.fillRect(-12, -2, 24, 4); ctx.restore();
     ctx.fillStyle = '#e8601a'; ctx.beginPath(); ctx.moveTo(8, 32); ctx.quadraticCurveTo(10, 14, 20, 4); ctx.quadraticCurveTo(30, 14, 32, 32); ctx.closePath(); ctx.fill();

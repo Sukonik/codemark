@@ -1,6 +1,33 @@
 {
  "versions": [
   {
+   "version": "v0.46.4",
+   "name": "Hamayoko",
+   "date": "2026-12-26",
+   "commit": "d8dfe14",
+   "summary": "South of the Resort Beach, a new beachfront town: Hamayoko. Main Street has Kemuri Yakitori, Shio Sushi, Nami Ramen Bar, the unique Moonwake Mixology Bar and the Neon Tide Club. Shop Street has UNIMODE (everyday clothing), SHOHAN SUN (swimwear), an apothecary, dry goods and a sweets shop. Four vacant Japanese style homes are for sale. Day shoppers and evening revelers walk the street. Every tenth day the Hamayoko Matsuri turns Main Street into a festival with lanterns on the trees and four carnival games.",
+   "highlights": [
+    "Hamayoko: a beachfront town of ten shops, bars and restaurants",
+    "Kemuri Yakitori, Shio Sushi, Nami Ramen Bar, Moonwake Mixology Bar and Neon Tide Club",
+    "UNIMODE clothing and SHOHAN SUN swimwear, each with the fitting mirror and four exclusive looks",
+    "Four vacant Japanese style homes for sale",
+    "Day shoppers and evening revelers",
+    "Hamayoko Matsuri every 10th day: lanterns on the trees and four carnival games",
+    "New foods and drinks with meal buffs",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "main-street-day.png",
+    "main-street-evening.png",
+    "shop-street.png",
+    "matsuri.png",
+    "matsuri-games.png",
+    "homes-for-sale.png",
+    "phone-matsuri.png",
+    "phone-shop-street.png"
+   ]
+  },
+  {
    "version": "v0.46.3",
    "name": "Beach Life",
    "date": "2026-12-26",

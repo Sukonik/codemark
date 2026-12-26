@@ -4008,6 +4008,235 @@
    "icon": "gem",
    "cat": "cosmetic",
    "blurb": "Midnight blue silk for the lakeside nights. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_um_tee",
+   "name": "UNIMODE Everyday tee",
+   "value": 0,
+   "color": "#e8e8ee",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A plain, soft tee and easy trousers from UNIMODE. No logo, no fuss. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_um_flannel",
+   "name": "UNIMODE Easy flannel",
+   "value": 0,
+   "color": "#9a6a4a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A warm checked shirt in soft cotton from UNIMODE. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_um_sport",
+   "name": "UNIMODE Active set",
+   "value": 0,
+   "color": "#4a8ac8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Stretch layers for the dawn crew, from UNIMODE. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_um_lounge",
+   "name": "UNIMODE Lounge set",
+   "value": 0,
+   "color": "#b8b8d0",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Soft lounge wear for evenings in, from UNIMODE. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_sh_rash",
+   "name": "SHOHAN Sun rash guard",
+   "value": 0,
+   "color": "#2a6aa8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A long-sleeve rash guard that keeps the sun off, from SHOHAN SUN. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_sh_board",
+   "name": "SHOHAN Sun board shorts",
+   "value": 0,
+   "color": "#e8a020",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Quick-dry board shorts in sunrise orange. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_sh_wrap",
+   "name": "SHOHAN Sun wrap set",
+   "value": 0,
+   "color": "#e07a6a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A light beach wrap over simple swimwear. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_sh_halter",
+   "name": "SHOHAN Sun halter set",
+   "value": 0,
+   "color": "#2a9aa0",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A halter set in lagoon teal. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "yakitori_skewers",
+   "name": "Yakitori skewers",
+   "value": 14,
+   "color": "#c87a3a",
+   "icon": "pile",
+   "cat": "food",
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT.",
+   "use": {
+    "heal": 40,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 3,
+     "minutes": 25
+    }
+   }
+  },
+  {
+   "id": "sushi_plate",
+   "name": "Sushi plate",
+   "value": 16,
+   "color": "#e87a6a",
+   "icon": "bowl",
+   "cat": "food",
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT.",
+   "use": {
+    "heal": 36,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 10,
+     "minutes": 25
+    }
+   }
+  },
+  {
+   "id": "ramen_bowl",
+   "name": "Ramen bowl",
+   "value": 14,
+   "color": "#d8a85a",
+   "icon": "bowl",
+   "cat": "food",
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT.",
+   "use": {
+    "heal": 60,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 8,
+     "minutes": 30
+    }
+   }
+  },
+  {
+   "id": "rice_crackers",
+   "name": "Rice crackers",
+   "value": 4,
+   "color": "#e8d8a8",
+   "icon": "pile",
+   "cat": "food",
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT.",
+   "use": {
+    "heal": 12,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "tide_pool_fizz",
+   "name": "Tide Pool Fizz",
+   "value": 14,
+   "color": "#4ab8c8",
+   "icon": "bottle",
+   "cat": "food",
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT.",
+   "use": {
+    "heal": 24,
+    "label": "Drink",
+    "meal": {
+     "kind": "swift",
+     "amount": 8,
+     "minutes": 20
+    }
+   }
+  },
+  {
+   "id": "salt_plum_sour",
+   "name": "Salt and Plum Sour",
+   "value": 17,
+   "color": "#a84a6a",
+   "icon": "bottle",
+   "cat": "food",
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT.",
+   "use": {
+    "heal": 30,
+    "label": "Drink",
+    "meal": {
+     "kind": "guard",
+     "amount": 6,
+     "minutes": 25
+    }
+   }
+  },
+  {
+   "id": "yuzu_spritz",
+   "name": "Midnight Yuzu Spritz",
+   "value": 18,
+   "color": "#e8c840",
+   "icon": "bottle",
+   "cat": "food",
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT.",
+   "use": {
+    "heal": 28,
+    "label": "Drink",
+    "meal": {
+     "kind": "swift",
+     "amount": 12,
+     "minutes": 25
+    }
+   }
+  },
+  {
+   "id": "mixology_flight",
+   "name": "Moonwake Tasting Flight",
+   "value": 40,
+   "color": "#6a5aa8",
+   "icon": "bottle",
+   "cat": "food",
+   "blurb": "Sold in Hamayoko, the beachfront town. DRAFT.",
+   "use": {
+    "heal": 90,
+    "label": "Drink",
+    "meal": {
+     "kind": "might",
+     "amount": 4,
+     "minutes": 40
+    }
+   }
+  },
+  {
+   "id": "matsuri_fan",
+   "name": "Paper fan",
+   "value": 5,
+   "color": "#e87a8a",
+   "icon": "pile",
+   "cat": "trophy",
+   "blurb": "A festival keepsake from the Hamayoko Matsuri. DRAFT."
+  },
+  {
+   "id": "paper_goldfish",
+   "name": "Paper goldfish charm",
+   "value": 8,
+   "color": "#f08a3a",
+   "icon": "gem",
+   "cat": "trophy",
+   "blurb": "A festival keepsake from the Hamayoko Matsuri. DRAFT."
   }
  ],
  "fishing": {

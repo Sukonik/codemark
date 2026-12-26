@@ -160,7 +160,7 @@ export class WorldScene extends Phaser.Scene {
       this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
     }
     this.makeSprings();   // v0.43.1/2: after the water map exists
-    this.makeStones(); this.makeSigns(); this.makePavilions(); this.makeBeach();   // v0.45.4, v0.46
+    this.makeStones(); this.makeSigns(); this.makePavilions(); this.makeBeach(); this.makeFestival();   // v0.45.4, v0.46
     this.refreshCamp(); this.time.delayedCall(2600, () => this.campGiftNote());   // v0.44
     this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
     this.deepSpots = G.deepSpots().map(sp => ({ ...sp, s: this.add.image(sp.x * T + 16, sp.y * T + 20, 'glow').setBlendMode('ADD').setScale(0.9 + 0.15 * sp.tier).setTint([0x9fe8ff, 0x9fb8ff, 0xc89fff][sp.tier] || 0x9fe8ff).setDepth(5000).setVisible(false) }));   // v0.34.2
@@ -357,6 +357,7 @@ export class WorldScene extends Phaser.Scene {
       if (e.lines) { n.homeLines ||= n.lines; n.lines = e.lines; n.i = -1; if (d) d.lines = e.lines; } else if (n.homeLines) { n.lines = n.homeLines; n.i = -1; if (d) d.lines = n.homeLines; n.homeLines = null; }   // v0.46.3: beach talk
       if (n.s) n.s.setPosition(e.x * T + 16, e.y * T + 28).setDepth(e.y * T + 28);
     }
+    this.festivalTick();
     for (const [im, d] of this.beachDecor || []) im.setVisible(G.inHours(hr, d.hours));      // v0.46.3: the bonfire and string lights come out in the evening
     for (const sg of this.allSigns()) if (sg.away) this.signSprites?.[sg.id]?.setVisible(G.awayAtBeach(sg.away));
   }
@@ -1327,6 +1328,7 @@ export class WorldScene extends Phaser.Scene {
     if (!this.swimming) { const bt = G.bathAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (bt) consider({ kind: 'bathexit', ref: bt, label: 'Leave' }, dist(bt.exit[0] * T + 16, bt.exit[1] * T + 16), 56); }   // v0.43.2
     if (!this.swimming) for (const sp of G.springList()) if (sp.drinkTile) consider({ kind: 'spring', ref: sp, label: 'Spring' }, dist(sp.drinkTile[0] * T + 16, sp.drinkTile[1] * T + 16), 40);   // v0.43.1
     for (const id of G.missingIds()) { const k = G.missingInfo(id); if (k.cleared || G.kidnapLeft(id) === 0) consider({ kind: 'captive', ref: id, label: 'Free' }, dist(k.x * T + 34, k.y * T + 16), 54); }   // v0.44.5
+    if (G.festivalOn()) for (const g of G.festival().games) consider({ kind: 'festival', ref: g, label: g.label + ` (${g.cost}g)` }, dist(g.x * T + 16, g.y * T + 16), 56);   // v0.46.4
     for (const a of G.resort()?.activities || []) if (!a.hours || G.inHours(G.hourNow(), a.hours)) consider({ kind: 'beach', ref: a, label: a.label }, dist(a.x * T + 16, a.y * T + 16), 56);   // v0.46.2
     for (const p of G.pavilions()) consider({ kind: 'pavilion', ref: p, label: 'Relax' }, dist(p.service[0] * T + 16, p.service[1] * T + 16), 60);   // v0.46
     for (const st of this.stones || []) if (!S.flags[st.flag]) { consider({ kind: 'stone', ref: st, label: 'Push' }, dist(st.x * T + 16, st.y * T + 16), 54); if (dist(st.x * T + 16, st.y * T + 16) < 120) this.tip('k9stone', st.hint); }   // v0.45.4
@@ -1408,6 +1410,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'stone') return this.pushStone(t.ref);
     if (t.kind === 'pavilion') return this.pavilionMenu(t.ref);
     if (t.kind === 'beach') return this.beachSpot(t.ref);
+    if (t.kind === 'festival') return this.festivalSpot(t.ref);
     if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); return dialog([[sg.title, sg.lines[0]], ['', sg.lines.slice(1).join(' ')]], () => { if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; G.logEvent(`Read ${sg.title}`); G.autosave(); toast('The log is saved on your device.', 'gold'); } }); }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
@@ -3057,6 +3060,22 @@ export class WorldScene extends Phaser.Scene {
     const RS = G.resort(); if (!RS) return;
     this.beachDecor = []; for (const d of G.D.platinum.beachlife?.decor || []) { const im = d.kind === 'bonfire' ? this.add.image(d.x * T + 16, d.y * T + 30, 'pt_bonfire').setOrigin(0.5, 1) : this.add.image(d.x * T + 16, d.y * T + 30, 'pt_lightpost').setOrigin(0.5, 1); im.setDepth(d.y * T + 30).setVisible(false); if (d.kind === 'bonfire') this.tweens.add({ targets: im, scaleY: { from: 0.94, to: 1.06 }, duration: 260, yoyo: true, repeat: -1 }); this.beachDecor.push([im, d]); }
     for (const d of RS.decor) { const k = d.kind === 'umbrella' ? 'pt_umbrella' : 'pt_lounger'; this.add.image(d.x * T + 16, d.y * T + (d.kind === 'umbrella' ? 30 : 28), k).setOrigin(0.5, 1).setDepth(d.y * T + 28); }
+  }
+  // v0.46.4 Hamayoko Matsuri: lanterns on the trees and street, carnival booths with games, on every 10th day
+  makeFestival() {
+    const F = G.festival(); this.festSprites = []; if (!F) return;
+    for (const [x, y] of F.lanterns) this.festSprites.push(this.add.image(x * T + 16, y * T + 6, 'pt_paperlantern').setOrigin(0.5, 0).setDepth(y * T + 40).setVisible(false));
+    for (const [x, y] of F.trees) this.festSprites.push(this.add.image(x * T + 16, y * T - 20, 'pt_paperlantern').setOrigin(0.5, 0).setDepth(y * T + 60).setScale(1.2).setVisible(false));
+    for (const g of F.games) this.festSprites.push(this.add.image(g.x * T + 16, g.y * T + 30, 'pt_booth').setOrigin(0.5, 1).setDepth(g.y * T + 30).setVisible(false));
+    this.festWas = false;
+  }
+  festivalTick() {
+    const on = G.festivalOn(); if (on === this.festWas) return; this.festWas = on; for (const s of this.festSprites || []) s.setVisible(on);
+    const F = G.festival(); if (on && G.S.pos.x > 313 * T && G.S.pos.y > 296 * T && G.S.pos.y < 325 * T) toast(F.lines.open, 'good');
+  }
+  festivalSpot(g) {
+    const r = G.festivalPlay(g.id); if (!r.ok) return toast(r.msg, ''); if (r.win) this.cameras.main.flash(120, 255, 230, 160);
+    dialog([[g.name, r.msg]], () => { if (r.bonded) toast('Your followers warm to you.', 'good'); refreshHud(); });
   }
   beachSpot(a) {
     const RS = G.resort();

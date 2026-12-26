@@ -652,6 +652,102 @@
    "color": "#4a6ab0",
    "blurb": "Midnight blue silk for the lakeside nights.",
    "only": "platinum"
+  },
+  {
+   "id": "um_tee",
+   "set": "casual",
+   "name": "UNIMODE Everyday tee",
+   "outfit": "casual_tee",
+   "gender": "any",
+   "item": "wd_um_tee",
+   "price": 38,
+   "color": "#e8e8ee",
+   "blurb": "A plain, soft tee and easy trousers from UNIMODE. No logo, no fuss.",
+   "only": "unimode"
+  },
+  {
+   "id": "um_flannel",
+   "set": "casual",
+   "name": "UNIMODE Easy flannel",
+   "outfit": "casual_flannel",
+   "gender": "any",
+   "item": "wd_um_flannel",
+   "price": 52,
+   "color": "#9a6a4a",
+   "blurb": "A warm checked shirt in soft cotton from UNIMODE.",
+   "only": "unimode"
+  },
+  {
+   "id": "um_sport",
+   "set": "casual",
+   "name": "UNIMODE Active set",
+   "outfit": "casual_sporty",
+   "gender": "any",
+   "item": "wd_um_sport",
+   "price": 48,
+   "color": "#4a8ac8",
+   "blurb": "Stretch layers for the dawn crew, from UNIMODE.",
+   "only": "unimode"
+  },
+  {
+   "id": "um_lounge",
+   "set": "night",
+   "name": "UNIMODE Lounge set",
+   "outfit": "night_sleep",
+   "gender": "any",
+   "item": "wd_um_lounge",
+   "price": 44,
+   "color": "#b8b8d0",
+   "blurb": "Soft lounge wear for evenings in, from UNIMODE.",
+   "only": "unimode"
+  },
+  {
+   "id": "sh_rash",
+   "set": "swim",
+   "name": "SHOHAN Sun rash guard",
+   "outfit": "swim_longrash",
+   "gender": "any",
+   "item": "wd_sh_rash",
+   "price": 62,
+   "color": "#2a6aa8",
+   "blurb": "A long-sleeve rash guard that keeps the sun off, from SHOHAN SUN.",
+   "only": "shohan"
+  },
+  {
+   "id": "sh_board",
+   "set": "swim",
+   "name": "SHOHAN Sun board shorts",
+   "outfit": "swim_board",
+   "gender": "male",
+   "item": "wd_sh_board",
+   "price": 54,
+   "color": "#e8a020",
+   "blurb": "Quick-dry board shorts in sunrise orange.",
+   "only": "shohan"
+  },
+  {
+   "id": "sh_wrap",
+   "set": "swim",
+   "name": "SHOHAN Sun wrap set",
+   "outfit": "swim_wrap",
+   "gender": "any",
+   "item": "wd_sh_wrap",
+   "price": 66,
+   "color": "#e07a6a",
+   "blurb": "A light beach wrap over simple swimwear.",
+   "only": "shohan"
+  },
+  {
+   "id": "sh_halter",
+   "set": "swim",
+   "name": "SHOHAN Sun halter set",
+   "outfit": "swim_halter",
+   "gender": "female",
+   "item": "wd_sh_halter",
+   "price": 60,
+   "color": "#2a9aa0",
+   "blurb": "A halter set in lagoon teal.",
+   "only": "shohan"
   }
  ],
  "shops": {
@@ -691,7 +787,8 @@
    "cl_ws_city_cloth",
    "cl_saltby_cloth",
    "cl_cairn_cloth",
-   "cl_platinum_cloth"
+   "cl_platinum_cloth",
+   "cl_unimode_cloth"
   ],
   "swimshop": [
    "cl_kingsreach_swim",
@@ -706,7 +803,8 @@
    "cl_ws_city_swim",
    "cl_saltby_swim",
    "cl_cairn_swim",
-   "cl_platinum_swim"
+   "cl_platinum_swim",
+   "cl_shohan_swim"
   ]
  }
 }
