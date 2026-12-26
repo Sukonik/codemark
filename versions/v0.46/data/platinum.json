@@ -1,0 +1,860 @@
+{
+ "_note": "v0.45.4 (DRAFT). Kingdom 9 planning data. The sixteen Platinum Society estate sites are staked out and empty; the members, manors, staff and gold per day are proposed and are built in later slices. Names are our own proposals. Edit here, not in code.",
+ "sites": [
+  {
+   "id": "01",
+   "member": "jon_timber",
+   "name": "Jon Timber",
+   "district": "central",
+   "manor": "Timberlake Grand Manor",
+   "staff": 5,
+   "gold": [
+    120,
+    180
+   ],
+   "rect": [
+    246,
+    158,
+    255,
+    164
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "jon_timber",
+   "staffIds": [
+    "lena_pellam",
+    "elsa_quillon",
+    "felix_rowan",
+    "hana_maddox",
+    "rosa_lindgren"
+   ]
+  },
+  {
+   "id": "02",
+   "member": "sean_carnival",
+   "name": "Sean Carnival",
+   "district": "harbor",
+   "manor": "Carnival Grand Palace",
+   "staff": 8,
+   "gold": [
+    200,
+    300
+   ],
+   "rect": [
+    224,
+    146,
+    233,
+    152
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "sean_carnival",
+   "staffIds": [
+    "mei_maddox",
+    "pavel_whitlock",
+    "mei_ashgrove",
+    "yara_eldridge",
+    "pavel_pryor",
+    "rhea_brightwater",
+    "hana_ashby",
+    "milo_eldridge"
+   ]
+  },
+  {
+   "id": "03",
+   "member": "pat_fishman",
+   "name": "Pat Fishman",
+   "district": "orchid",
+   "manor": "Fishman Bay Resort",
+   "staff": 6,
+   "gold": [
+    130,
+    200
+   ],
+   "rect": [
+    226,
+    224,
+    235,
+    230
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "pat_fishman",
+   "staffIds": [
+    "leo_sedgewick",
+    "neve_bellamy",
+    "lena_dunmore",
+    "orin_thornby",
+    "juno_quillon",
+    "yara_tamsin"
+   ]
+  },
+  {
+   "id": "04",
+   "member": "gene_bowman",
+   "name": "Gene Bowman",
+   "district": "highlands",
+   "manor": "Bowman Highland Estate",
+   "staff": 4,
+   "gold": [
+    90,
+    140
+   ],
+   "rect": [
+    228,
+    182,
+    237,
+    188
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "gene_bowman",
+   "staffIds": [
+    "tali_stroud",
+    "suki_winslow",
+    "tobias_underhill",
+    "kaia_ashby"
+   ]
+  },
+  {
+   "id": "05",
+   "member": "nako_gold",
+   "name": "Nako Gold",
+   "district": "moonwater",
+   "manor": "Goldhaven Grand Estate",
+   "staff": 6,
+   "gold": [
+    180,
+    260
+   ],
+   "rect": [
+    257,
+    212,
+    266,
+    218
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "nako_gold",
+   "staffIds": [
+    "hana_norwood",
+    "tobias_bellamy",
+    "kaia_reeve",
+    "ines_tamsin",
+    "emil_yarrow",
+    "wren_whitlock"
+   ]
+  },
+  {
+   "id": "06",
+   "member": "hank_bushman",
+   "name": "Hank Bushman",
+   "district": "plains",
+   "manor": "Bushman Wilderness Lodge",
+   "staff": 4,
+   "gold": [
+    85,
+    130
+   ],
+   "rect": [
+    207,
+    192,
+    216,
+    198
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "hank_bushman",
+   "staffIds": [
+    "sol_lindgren",
+    "lena_carrow",
+    "thea_dunmore",
+    "milo_winslow"
+   ]
+  },
+  {
+   "id": "07",
+   "member": "harold_scoot",
+   "name": "Harold Scoot",
+   "district": "emerald",
+   "manor": "Thunderwave Palace",
+   "staff": 7,
+   "gold": [
+    160,
+    240
+   ],
+   "rect": [
+    268,
+    164,
+    277,
+    170
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "harold_scoot",
+   "staffIds": [
+    "fia_rowan",
+    "noor_reeve",
+    "rafe_voss",
+    "kira_reeve",
+    "mira_fernhill",
+    "tobias_ashby",
+    "hana_carrow"
+   ]
+  },
+  {
+   "id": "08",
+   "member": "benji_goldman",
+   "name": "Benji Goldman",
+   "district": "moonwater",
+   "manor": "Goldsound Villa",
+   "staff": 4,
+   "gold": [
+    100,
+    160
+   ],
+   "rect": [
+    251,
+    190,
+    260,
+    196
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "benji_goldman",
+   "staffIds": [
+    "lin_yarrow",
+    "tobias_fernhill",
+    "wren_pellam",
+    "priya_yarrow"
+   ]
+  },
+  {
+   "id": "09",
+   "member": "willow_moonvale",
+   "name": "Willow Moonvale",
+   "district": "highlands",
+   "manor": "Moonvale Sanctuary",
+   "staff": 3,
+   "gold": [
+    80,
+    120
+   ],
+   "rect": [
+    210,
+    166,
+    219,
+    172
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "willow_moonvale",
+   "staffIds": [
+    "gael_winslow",
+    "lena_brightwater",
+    "mira_ashgrove"
+   ]
+  },
+  {
+   "id": "10",
+   "member": "amy_zandy",
+   "name": "Amy Zandy",
+   "district": "central",
+   "manor": "Velvet Theatre Palace",
+   "staff": 6,
+   "gold": [
+    150,
+    220
+   ],
+   "rect": [
+    254,
+    174,
+    263,
+    180
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "amy_zandy",
+   "staffIds": [
+    "priya_tamsin",
+    "thea_norwood",
+    "ivo_bellamy",
+    "wren_stroud",
+    "kira_yarrow",
+    "nico_maddox"
+   ]
+  },
+  {
+   "id": "11",
+   "member": "dia_valentine",
+   "name": "Dia Valentine",
+   "district": "harbor",
+   "manor": "Diamond Court Estate",
+   "staff": 6,
+   "gold": [
+    160,
+    240
+   ],
+   "rect": [
+    254,
+    146,
+    263,
+    152
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "dia_valentine",
+   "staffIds": [
+    "kira_carrow",
+    "emil_fernhill",
+    "elsa_thornby",
+    "rosa_carrow",
+    "rafe_fernhill",
+    "kaia_bellamy"
+   ]
+  },
+  {
+   "id": "12",
+   "member": "alice_lucky",
+   "name": "Alice Lucky",
+   "district": "central",
+   "manor": "Lucky Gold Palace",
+   "staff": 7,
+   "gold": [
+    170,
+    250
+   ],
+   "rect": [
+    258,
+    158,
+    267,
+    164
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "alice_lucky",
+   "staffIds": [
+    "joss_underhill",
+    "lena_thornby",
+    "priya_lindgren",
+    "wes_bellamy",
+    "fia_winslow",
+    "lin_underhill",
+    "nico_ashby"
+   ]
+  },
+  {
+   "id": "13",
+   "member": "ruby_rose",
+   "name": "Ruby Rose",
+   "district": "emerald",
+   "manor": "Ruby Crown Villa",
+   "staff": 5,
+   "gold": [
+    120,
+    180
+   ],
+   "rect": [
+    268,
+    198,
+    277,
+    204
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "ruby_rose",
+   "staffIds": [
+    "isla_yarrow",
+    "thea_pryor",
+    "ugo_fernhill",
+    "mei_thornby",
+    "kaia_tamsin"
+   ]
+  },
+  {
+   "id": "14",
+   "member": "jade_ash",
+   "name": "Jade Ash",
+   "district": "orchid",
+   "manor": "Emerald Caribbean Palace",
+   "staff": 5,
+   "gold": [
+    130,
+    200
+   ],
+   "rect": [
+    246,
+    236,
+    255,
+    242
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "jade_ash",
+   "staffIds": [
+    "tali_dunmore",
+    "wes_quillon",
+    "thea_stroud",
+    "lin_vale",
+    "ivo_norwood"
+   ]
+  },
+  {
+   "id": "15",
+   "member": "ashley_luna",
+   "name": "Ashley Luna",
+   "district": "orchid",
+   "manor": "Moonlight Caribbean Estate",
+   "staff": 4,
+   "gold": [
+    110,
+    175
+   ],
+   "rect": [
+    215,
+    244,
+    224,
+    250
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "ashley_luna",
+   "staffIds": [
+    "wes_rowan",
+    "kira_bellamy",
+    "vera_dunmore",
+    "arlo_carrow"
+   ]
+  },
+  {
+   "id": "16",
+   "member": "shani_lee",
+   "name": "Shani Lee",
+   "district": "orchid",
+   "manor": "Golden Orchid Palace",
+   "staff": 5,
+   "gold": [
+    150,
+    225
+   ],
+   "rect": [
+    264,
+    244,
+    273,
+    250
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "shani_lee",
+   "staffIds": [
+    "ines_pryor",
+    "thea_tamsin",
+    "pavel_marlow",
+    "zoe_winslow",
+    "uma_tamsin"
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "id": "sign_jungle_w",
+   "x": 223,
+   "y": 252,
+   "title": "The Southern Jungle",
+   "lines": [
+    "A weathered board: The Southern Jungle. The trail bends. Keep to it.",
+    "Someone has scratched underneath: it ends somewhere. Look closer."
+   ]
+  },
+  {
+   "id": "sign_jungle_e",
+   "x": 265,
+   "y": 252,
+   "title": "The Southern Jungle",
+   "lines": [
+    "A weathered board: The Southern Jungle. The trail bends. Keep to it.",
+    "Someone has scratched underneath: the other trail has the same joke."
+   ]
+  },
+  {
+   "id": "sign_village",
+   "x": 249,
+   "y": 285,
+   "title": "Kagemori Village",
+   "lines": [
+    "A small board at the village edge: Kagemori. Quiet feet.",
+    "You did not hear anyone behind you. You are fairly sure someone is there."
+   ]
+  }
+ ],
+ "stones": [
+  {
+   "id": "hidden_stone",
+   "x": 245,
+   "y": 264,
+   "flag": "k9StoneMoved",
+   "toast": "The stone grinds aside. A path runs on into the jungle.",
+   "hint": "A grey stone sits in the wall of jungle, too neat to be an accident. Behind it, faintly, you can see a path."
+  }
+ ],
+ "jungle": {
+  "entrances": [
+   {
+    "id": "west",
+    "x": 224,
+    "y": 252,
+    "estate": "15"
+   },
+   {
+    "id": "east",
+    "x": 263,
+    "y": 252,
+    "estate": "16"
+   }
+  ],
+  "glade": [
+   243,
+   257,
+   248,
+   263
+  ],
+  "village": [
+   224,
+   279,
+   266,
+   295
+  ]
+ },
+ "pools": [
+  {
+   "id": "pool_03",
+   "estate": "03",
+   "name": "Fishman Bay Resort Pool Pavilion",
+   "deck": [
+    228,
+    237,
+    239,
+    244
+   ],
+   "pool": [
+    229,
+    238,
+    234,
+    240
+   ],
+   "tub": [
+    236,
+    238,
+    238,
+    240
+   ],
+   "lounge": [
+    230,
+    242,
+    238,
+    243
+   ],
+   "service": [
+    234,
+    243
+   ],
+   "attendant": "lena_dunmore",
+   "loungers": [
+    [
+     230,
+     242
+    ],
+    [
+     232,
+     242
+    ],
+    [
+     234,
+     242
+    ]
+   ],
+   "umbrella": [
+    238,
+    242
+   ]
+  },
+  {
+   "id": "pool_14",
+   "estate": "14",
+   "name": "Emerald Caribbean Palace Pool Pavilion",
+   "deck": [
+    232,
+    246,
+    243,
+    253
+   ],
+   "pool": [
+    233,
+    247,
+    238,
+    249
+   ],
+   "tub": [
+    240,
+    247,
+    242,
+    249
+   ],
+   "lounge": [
+    234,
+    251,
+    242,
+    252
+   ],
+   "service": [
+    238,
+    252
+   ],
+   "attendant": "wes_quillon",
+   "loungers": [
+    [
+     234,
+     251
+    ],
+    [
+     236,
+     251
+    ],
+    [
+     238,
+     251
+    ]
+   ],
+   "umbrella": [
+    242,
+    251
+   ]
+  },
+  {
+   "id": "pool_02",
+   "estate": "02",
+   "name": "Carnival Grand Palace Pool Pavilion",
+   "deck": [
+    214,
+    154,
+    225,
+    161
+   ],
+   "pool": [
+    215,
+    155,
+    220,
+    157
+   ],
+   "tub": [
+    222,
+    155,
+    224,
+    157
+   ],
+   "lounge": [
+    216,
+    159,
+    224,
+    160
+   ],
+   "service": [
+    220,
+    160
+   ],
+   "attendant": "yara_eldridge",
+   "loungers": [
+    [
+     216,
+     159
+    ],
+    [
+     218,
+     159
+    ],
+    [
+     220,
+     159
+    ]
+   ],
+   "umbrella": [
+    224,
+    159
+   ]
+  },
+  {
+   "id": "pool_04",
+   "estate": "04",
+   "name": "Bowman Highland Estate Pool Pavilion",
+   "deck": [
+    221,
+    190,
+    232,
+    197
+   ],
+   "pool": [
+    222,
+    191,
+    227,
+    193
+   ],
+   "tub": [
+    229,
+    191,
+    231,
+    193
+   ],
+   "lounge": [
+    223,
+    195,
+    231,
+    196
+   ],
+   "service": [
+    227,
+    196
+   ],
+   "attendant": "suki_winslow",
+   "loungers": [
+    [
+     223,
+     195
+    ],
+    [
+     225,
+     195
+    ],
+    [
+     227,
+     195
+    ]
+   ],
+   "umbrella": [
+    231,
+    195
+   ]
+  }
+ ],
+ "pavilion": {
+  "_note": "v0.46 (DRAFT). The relaxation menu at a pool pavilion: the estate staff serve you and your followers. Prices are gold. You need to have met the owner of the house. Edit here.",
+  "needMet": true,
+  "bond": 2,
+  "services": [
+   {
+    "id": "refreshments",
+    "name": "Iced tea and fruit",
+    "cost": 15,
+    "hp": 0.15,
+    "mana": 10,
+    "buff": {
+     "kind": "regen",
+     "pct": 25,
+     "minutes": 30,
+     "label": "Refreshed"
+    },
+    "text": "{att} brings iced tea and a fruit platter for {who}."
+   },
+   {
+    "id": "towels",
+    "name": "Cool towels and a foot rub",
+    "cost": 30,
+    "hp": 0.25,
+    "mana": 20,
+    "cure": true,
+    "buff": {
+     "kind": "regen",
+     "pct": 40,
+     "minutes": 45,
+     "label": "Pampered"
+    },
+    "text": "{att} and a maid bring cool towels and a gentle foot rub for {who}."
+   },
+   {
+    "id": "massage",
+    "name": "Shoulder massage",
+    "cost": 60,
+    "hp": 0.4,
+    "mana": 40,
+    "cure": true,
+    "buff": {
+     "kind": "regen",
+     "pct": 60,
+     "minutes": 60,
+     "label": "Pampered"
+    },
+    "text": "A masseuse comes out from the manor and works the knots out of {who}."
+   },
+   {
+    "id": "full",
+    "name": "Full pavilion service",
+    "cost": 120,
+    "hp": 1,
+    "mana": 100,
+    "cure": true,
+    "buff": {
+     "kind": "regen",
+     "pct": 80,
+     "minutes": 90,
+     "label": "Pavilion service"
+    },
+    "bond": true,
+    "text": "The staff of the house serve {who} everything: tea, fruit, towels, a massage and a quiet corner. Nobody asks for anything."
+   }
+  ],
+  "lines": {
+   "closed": "The pavilion is for guests of the house. Meet {owner} first, and the staff will be happy to serve you.",
+   "poor": "You cannot cover that today.",
+   "menu": "{att} bows. What would you like by the water?",
+   "done": "You feel wonderful."
+  }
+ },
+ "hamlets": [
+  {
+   "id": "eh_03",
+   "estate": "03",
+   "name": "Fishman Bay Boardwalk",
+   "shops": [
+    "eh_03_1",
+    "eh_03_2",
+    "eh_03_3"
+   ],
+   "rect": [
+    223,
+    202,
+    254,
+    251
+   ]
+  },
+  {
+   "id": "eh_04",
+   "estate": "04",
+   "name": "Highland Tea Row",
+   "shops": [
+    "eh_04_1",
+    "eh_04_2",
+    "eh_04_3"
+   ],
+   "rect": [
+    219,
+    163,
+    252,
+    201
+   ]
+  },
+  {
+   "id": "eh_05",
+   "estate": "05",
+   "name": "Goldhaven Workshop Row",
+   "shops": [
+    "eh_05_1",
+    "eh_05_2"
+   ],
+   "rect": [
+    208,
+    172,
+    280,
+    193
+   ]
+  }
+ ]
+}
