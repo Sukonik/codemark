@@ -371,6 +371,18 @@
    ],
    "level": 1,
    "blurb": "Calm, bright water between the Jade Sea and the Island of Platinum. Lanterns on buoys mark the lanes."
+  },
+  {
+   "id": "sz_southern_sea",
+   "name": "The Southern Sea",
+   "rect": [
+    206,
+    299,
+    311,
+    448
+   ],
+   "level": 1,
+   "blurb": "Calm, warm water between two quiet islands. Buoys with paper lanterns mark the lane."
   }
  ],
  "hazardNote": "v0.45.1 (DRAFT). Zone hazards while sailing: current (a slow push), fog (slower at the listed hours), squall and scrape (a hit now and then, softened by your boat; never below 1 health). Edit numbers here."

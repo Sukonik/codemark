@@ -5369,6 +5369,337 @@
      ]
     }
    ]
+  },
+  {
+   "id": "southern_charter",
+   "title": "The Southern Charter",
+   "giver": "pell_harrow",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "k9AcrossSeaDone"
+    }
+   ],
+   "hint": "Pell Harrow, the Lane Warden at the Terrace Pier, can open the Southern Lane.",
+   "steps": [
+    {
+     "text": "Talk to Pell Harrow at the Terrace Pier.",
+     "trigger": {
+      "type": "talk",
+      "npc": "pell_harrow"
+     },
+     "dialog": [
+      [
+       "Pell Harrow",
+       "The Southern Lane is chained to private craft. A charter opens it, and a charter wants two stamps."
+      ],
+      [
+       "Pell Harrow",
+       "The first from the Harbormaster of Northern Platinum, Ning Marlowe. The second from Wen Halloran at Customs. Take your time. Nobody here is rushing you."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Ning Marlowe for the harbor stamp.",
+     "trigger": {
+      "type": "talk",
+      "npc": "ning_marlowe"
+     },
+     "dialog": [
+      [
+       "Ning Marlowe",
+       "Pell sent you? Then you are going south. The water there is quiet and the islands are quieter."
+      ],
+      [
+       "Ning Marlowe",
+       "Stamped. The Harbor Office says the lane is yours as far as I am concerned. Do not feed the turtles. They know."
+      ]
+     ],
+     "wait": [
+      [
+       "Pell Harrow",
+       "Ning Marlowe at the Northern Platinum Harbor Office first. The stamp is hers."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Wen Halloran for the customs stamp.",
+     "trigger": {
+      "type": "talk",
+      "npc": "wen_halloran"
+     },
+     "dialog": [
+      [
+       "Wen Halloran",
+       "Anything to declare for the south? A mood? A rumor? Good, those are free."
+      ],
+      [
+       "Wen Halloran",
+       "Stamped twice, for luck. Tell Pell I said hello, and that I still owe him a tea."
+      ]
+     ],
+     "wait": [
+      [
+       "Pell Harrow",
+       "The customs stamp is Wen Halloran's, in Northern Platinum. He will want to know if you have anything to declare."
+      ]
+     ]
+    },
+    {
+     "text": "Bring both stamps back to Pell Harrow.",
+     "trigger": {
+      "type": "talk",
+      "npc": "pell_harrow"
+     },
+     "dialog": [
+      [
+       "Pell Harrow",
+       "Two stamps and a very patient face. That is all the Guild asks."
+      ],
+      [
+       "Pell Harrow",
+       "The Southern Lane Charter. The chain is unhooked for you. Two islands lie ahead, Coralhearth and Moonbell. Go slowly. They would prefer it."
+      ]
+     ],
+     "wait": [
+      [
+       "Pell Harrow",
+       "Both stamps, please. Ning Marlowe and Wen Halloran."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 0,
+    "give": {
+     "lane_charter": 1
+    },
+    "flags": {
+     "islesOpen": true,
+     "southernCharterDone": true
+    }
+   }
+  },
+  {
+   "id": "dans_slow_morning",
+   "title": "Dan's Slow Morning",
+   "giver": "dan_smithton",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "coralhearth"
+    }
+   ],
+   "hint": "Dan Smithton at the Smithton Forge in Coralhearth wants company for a slow morning.",
+   "steps": [
+    {
+     "text": "Talk to Dan Smithton at the forge.",
+     "trigger": {
+      "type": "talk",
+      "npc": "dan_smithton"
+     },
+     "dialog": [
+      [
+       "Dan Smithton",
+       "I have a horseshoe half done. I could finish it in an hour, or in a week. I want to finish it the slow way, and I want a witness."
+      ],
+      [
+       "Dan Smithton",
+       "Walk the island first. Ask Teru Netley at the Harbor Hall about the big one that got away, then Gen Claybrook at Hearthrow how he knows when a cup is done."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Teru Netley about the big one that got away.",
+     "trigger": {
+      "type": "talk",
+      "npc": "teru_netley"
+     },
+     "dialog": [
+      [
+       "Teru Netley",
+       "Dan sent you? He thinks I tell the story too often. I tell it exactly as often as it is true."
+      ],
+      [
+       "Teru Netley",
+       "The big one was as long as my boat, and it looked at me, and it decided to let me live. I thanked it. That is the whole story. The rest is Nami being kind."
+      ]
+     ],
+     "wait": [
+      [
+       "Dan Smithton",
+       "Teru Netley, at the Harbor Hall. Bring a stool."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Gen Claybrook how he knows a cup is done.",
+     "trigger": {
+      "type": "talk",
+      "npc": "gen_claybrook"
+     },
+     "dialog": [
+      [
+       "Gen Claybrook",
+       "Dan wants to know? Tell him a cup is done when you stop wanting to fix it."
+      ],
+      [
+       "Gen Claybrook",
+       "Seventy years of cups, and the best one is the one I stopped touching. Tell Dan that."
+      ]
+     ],
+     "wait": [
+      [
+       "Dan Smithton",
+       "Gen Claybrook, in Hearthrow. Walk south along the spine. Do not run."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Dan what you heard.",
+     "trigger": {
+      "type": "talk",
+      "npc": "dan_smithton"
+     },
+     "dialog": [
+      [
+       "Dan Smithton",
+       "So it is done when you stop wanting to fix it. Hm. I thought that was just me being lazy."
+      ],
+      [
+       "Dan Smithton",
+       "Take this. I finished it while you were gone. It took the whole morning, which is exactly how long it should have taken."
+      ]
+     ],
+     "wait": [
+      [
+       "Dan Smithton",
+       "Teru first, then Gen. There is no rush. I mean that."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 400,
+    "give": {
+     "dans_horseshoe": 1
+    },
+    "flags": {
+     "coralhearthDone": true
+    }
+   }
+  },
+  {
+   "id": "mays_first_bloom",
+   "title": "May's First Bloom",
+   "giver": "may_flowerbell",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "moonbell"
+    }
+   ],
+   "hint": "May Flowerbell at Flowerbell Gardens in Moonbell has a bellflower that has not opened yet.",
+   "steps": [
+    {
+     "text": "Talk to May Flowerbell at the gardens.",
+     "trigger": {
+      "type": "talk",
+      "npc": "may_flowerbell"
+     },
+     "dialog": [
+      [
+       "May Flowerbell",
+       "See that bellflower, third row? It has been a bud for nine days. I have been told it will open when it is ready."
+      ],
+      [
+       "May Flowerbell",
+       "Ask Poppy at the Bell Tea Room what she waits for, and Asa at the dye house how long blue takes to turn. Then come back and wait with me."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Poppy Steepwell what she waits for.",
+     "trigger": {
+      "type": "talk",
+      "npc": "poppy_steepwell"
+     },
+     "dialog": [
+      [
+       "Poppy Steepwell",
+       "May sent you? I wait for the third steep. Nothing good happens before it."
+      ],
+      [
+       "Poppy Steepwell",
+       "Tell her the bud is not late. It is early for the next thing."
+      ]
+     ],
+     "wait": [
+      [
+       "May Flowerbell",
+       "Poppy Steepwell at the Bell Tea Room. Have the tea, it is part of the answer."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Asa Vatwright how long blue takes to turn.",
+     "trigger": {
+      "type": "talk",
+      "npc": "asa_vatwright"
+     },
+     "dialog": [
+      [
+       "Asa Vatwright",
+       "A day for the first blue. A week for the good blue. A lifetime for the blue that makes people stop and look."
+      ],
+      [
+       "Asa Vatwright",
+       "Tell May the bud is a week in. She is fine."
+      ]
+     ],
+     "wait": [
+      [
+       "May Flowerbell",
+       "Asa Vatwright at the Silkwood Dye House, south along the spine."
+      ]
+     ]
+    },
+    {
+     "text": "Wait with May at the gardens.",
+     "trigger": {
+      "type": "talk",
+      "npc": "may_flowerbell"
+     },
+     "dialog": [
+      [
+       "May Flowerbell",
+       "Nine days, and then you walked in. Look. It opened."
+      ],
+      [
+       "May Flowerbell",
+       "Take it. I pressed the first one for you. It rings if you hold it close, a little."
+      ]
+     ],
+     "wait": [
+      [
+       "May Flowerbell",
+       "Poppy and Asa first. Then come and sit with me. We will see."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 400,
+    "give": {
+     "mays_bellflower": 1
+    },
+    "flags": {
+     "moonbellDone": true
+    }
+   }
   }
  ]
 }

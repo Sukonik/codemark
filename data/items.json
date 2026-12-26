@@ -5279,6 +5279,304 @@
    "icon": "gem",
    "cat": "cosmetic",
    "blurb": "Tsu's lilac kimono. A Kunai Guild outfit for Tsu Yakushi. DRAFT. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "bitter_melon_stirfry",
+   "name": "Bitter melon stir-fry",
+   "value": 14,
+   "color": "#7a9a4a",
+   "icon": "bowl",
+   "cat": "food",
+   "blurb": "A specialty of Coralhearth. DRAFT.",
+   "use": {
+    "heal": 52,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 6,
+     "minutes": 30
+    }
+   }
+  },
+  {
+   "id": "island_noodle_soup",
+   "name": "Island noodle soup",
+   "value": 16,
+   "color": "#e0c890",
+   "icon": "bowl",
+   "cat": "food",
+   "blurb": "A specialty of Coralhearth. DRAFT.",
+   "use": {
+    "heal": 62,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 3,
+     "minutes": 30
+    }
+   }
+  },
+  {
+   "id": "sea_grapes",
+   "name": "Sea grapes",
+   "value": 8,
+   "color": "#7ac86a",
+   "icon": "pile",
+   "cat": "food",
+   "blurb": "A specialty of Coralhearth. DRAFT.",
+   "use": {
+    "heal": 22,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 6,
+     "minutes": 20
+    }
+   }
+  },
+  {
+   "id": "brown_sugar_donut",
+   "name": "Brown sugar doughnut",
+   "value": 8,
+   "color": "#b8803a",
+   "icon": "pile",
+   "cat": "food",
+   "blurb": "A specialty of Coralhearth. DRAFT.",
+   "use": {
+    "heal": 30,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 6,
+     "minutes": 20
+    }
+   }
+  },
+  {
+   "id": "cane_juice",
+   "name": "Fresh cane juice",
+   "value": 7,
+   "color": "#d8e888",
+   "icon": "bottle",
+   "cat": "food",
+   "blurb": "A specialty of Coralhearth. DRAFT.",
+   "use": {
+    "heal": 24,
+    "label": "Drink",
+    "meal": {
+     "kind": "swift",
+     "amount": 8,
+     "minutes": 20
+    }
+   }
+  },
+  {
+   "id": "bellflower_tea",
+   "name": "Bellflower tea",
+   "value": 9,
+   "color": "#a88ad8",
+   "icon": "mug",
+   "cat": "food",
+   "blurb": "A specialty of Moonbell. DRAFT.",
+   "use": {
+    "heal": 26,
+    "label": "Drink",
+    "meal": {
+     "kind": "guard",
+     "amount": 5,
+     "minutes": 25
+    }
+   }
+  },
+  {
+   "id": "indigo_rice_ball",
+   "name": "Indigo rice ball",
+   "value": 10,
+   "color": "#6a7ab8",
+   "icon": "pile",
+   "cat": "food",
+   "blurb": "A specialty of Moonbell. DRAFT.",
+   "use": {
+    "heal": 40,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 6,
+     "minutes": 25
+    }
+   }
+  },
+  {
+   "id": "purple_yam_tart",
+   "name": "Purple yam tart",
+   "value": 12,
+   "color": "#9a6ab8",
+   "icon": "pile",
+   "cat": "food",
+   "blurb": "A specialty of Moonbell. DRAFT.",
+   "use": {
+    "heal": 34,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 7,
+     "minutes": 25
+    }
+   }
+  },
+  {
+   "id": "mangrove_honey",
+   "name": "Mangrove honey",
+   "value": 14,
+   "color": "#e0a830",
+   "icon": "bottle",
+   "cat": "food",
+   "blurb": "A specialty of Moonbell. DRAFT.",
+   "use": {
+    "heal": 28,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 3,
+     "minutes": 25
+    }
+   }
+  },
+  {
+   "id": "hearthrow_cup",
+   "name": "Hearthrow clay cup",
+   "value": 12,
+   "color": "#b87a4a",
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A little glazed cup from the Hearthrow kiln. A keepsake. DRAFT."
+  },
+  {
+   "id": "shell_chime",
+   "name": "Shell wind chime",
+   "value": 12,
+   "color": "#8ac8d8",
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A chime of shells and thin clay. It sounds like a slow tide. DRAFT."
+  },
+  {
+   "id": "dried_bellflower",
+   "name": "Pressed bellflower",
+   "value": 12,
+   "color": "#a88ad8",
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A bellflower pressed flat between two pages. DRAFT."
+  },
+  {
+   "id": "indigo_ribbon",
+   "name": "Indigo silk ribbon",
+   "value": 12,
+   "color": "#2a3a8a",
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A silk ribbon dyed deep blue in Silkwood. DRAFT."
+  },
+  {
+   "id": "dans_horseshoe",
+   "name": "Dan's lucky horseshoe",
+   "value": 0,
+   "color": "#8a8a96",
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A horseshoe Dan Smithton made slowly and kept for luck. Quest keepsake. DRAFT."
+  },
+  {
+   "id": "mays_bellflower",
+   "name": "May's first bloom",
+   "value": 0,
+   "color": "#d88ab8",
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A bellflower from May Flowerbell's first row, kept in a little glass. Quest keepsake. DRAFT."
+  },
+  {
+   "id": "lane_charter",
+   "name": "Southern Lane Charter",
+   "value": 0,
+   "color": "#c9a43a",
+   "icon": "gem",
+   "cat": "trophy",
+   "blurb": "A Maritime Guild charter stamped for the Southern Lane. It lets you pass the iron chain into the Southern Sea. DRAFT.",
+   "quest": true
+  },
+  {
+   "id": "wd_ch_denim",
+   "name": "Reef and Thread reef tee",
+   "value": 0,
+   "color": "#4a9aa8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A soft tee dyed in reef teal, from Reef and Thread. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_ch_smith",
+   "name": "Reef and Thread smith's apron",
+   "value": 0,
+   "color": "#8a5a3a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A sturdy apron and rolled sleeves in the Coralhearth style. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_mb_flannel",
+   "name": "Indigo and Ivy indigo flannel",
+   "value": 0,
+   "color": "#3a4a8a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A warm flannel dyed in Silkwood indigo, from Indigo and Ivy. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_mb_night",
+   "name": "Indigo and Ivy moonbell silk",
+   "value": 0,
+   "color": "#6a4a9a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Soft night silk in moonbell violet. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_ch_turtle",
+   "name": "Tideline turtle trunks",
+   "value": 0,
+   "color": "#3a9a7a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Swim trunks with a small turtle on the hip, from Tideline Swim. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_ch_hibiscus",
+   "name": "Tideline hibiscus one-piece",
+   "value": 0,
+   "color": "#e86a7a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A floral one-piece in hibiscus red. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_mb_mangrove",
+   "name": "Mangrove Swim sarong set",
+   "value": 0,
+   "color": "#2a8a6a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A sarong set in mangrove green. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_mb_wing",
+   "name": "Mangrove Swim moth wing wrap",
+   "value": 0,
+   "color": "#a88ad8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A light wrap in soft moth lilac. Open the Wardrobe tab to wear it. Never used up. DRAFT."
   }
  ],
  "fishing": {

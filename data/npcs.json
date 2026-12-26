@@ -23297,6 +23297,451 @@
    "tags": "original fantasy RPG Kingdom 9 kunai guild",
    "guild": "kunai",
    "traveler": true
+  },
+  {
+   "id": "dan_smithton",
+   "name": "Dan Smithton",
+   "x": 272,
+   "y": 333,
+   "cloak": "#8a4a2a",
+   "skin": "#c89468",
+   "role": "Blacksmith of Coralhearth",
+   "where": "Coralhearth, the Southern Sea",
+   "lines": [
+    "Dan Smithton. I make horseshoes, hinges and the odd sword, in about that order of how often people ask.",
+    "People think a forge is all fire and noise. Mostly it is waiting. You learn to like the waiting.",
+    "Come by when the tide is out. The iron cools better then. I have no proof. It is a feeling."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Blacksmith of Coralhearth. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands",
+   "quest": "dans_slow_morning"
+  },
+  {
+   "id": "kana_hearthwell",
+   "name": "Kana Hearthwell",
+   "x": 260,
+   "y": 333,
+   "cloak": "#a8402a",
+   "skin": "#c89468",
+   "role": "Innkeeper of the Sleeping Turtle Inn",
+   "where": "Coralhearth, the Southern Sea",
+   "lines": [
+    "Kana Hearthwell. The turtle shell over the door belonged to a turtle named Sunday. She lived to be ninety.",
+    "The beds are soft and the breakfast is late. Both are on purpose.",
+    "If you cannot sleep, sit on the verandah. The harbor is better than counting sheep."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Innkeeper of the Sleeping Turtle Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "maya_threadgold",
+   "name": "Maya Threadgold",
+   "x": 244,
+   "y": 333,
+   "cloak": "#4a8a9a",
+   "skin": "#c89468",
+   "role": "Keeper of Reef and Thread",
+   "where": "Coralhearth, the Southern Sea",
+   "lines": [
+    "Maya Threadgold. Everything here is dyed in the reef colors, teal, coral and sand.",
+    "I learned to dye from my grandmother. She said the sea teaches you color, if you are patient.",
+    "Try anything on in the mirror. The only wrong choice is rushing."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of Reef and Thread. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "sora_waveley",
+   "name": "Sora Waveley",
+   "x": 266,
+   "y": 333,
+   "cloak": "#2a8ac8",
+   "skin": "#b8845a",
+   "role": "Keeper of Tideline Swim",
+   "where": "Coralhearth, the Southern Sea",
+   "lines": [
+    "Sora Waveley. Tideline Swim, where nobody has ever been told to swim faster.",
+    "The water here is warm and flat in the morning. I float until the shop opens.",
+    "Pick something comfortable. A swimsuit you like is worth ten you do not."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of Tideline Swim. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "hiro_saltmarsh",
+   "name": "Hiro Saltmarsh",
+   "x": 238,
+   "y": 333,
+   "cloak": "#b0452a",
+   "skin": "#c89468",
+   "role": "Cook at Goya Table",
+   "where": "Coralhearth, the Southern Sea",
+   "lines": [
+    "Hiro Saltmarsh. The bitter melon is bitter on purpose. That is the whole joke.",
+    "Soup takes the time it takes. I tried to make it faster once. It insulted me.",
+    "Sit. Eat. Tell me what you taste. I like hearing it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cook at Goya Table. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "rei_canefield",
+   "name": "Rei Canefield",
+   "x": 278,
+   "y": 333,
+   "cloak": "#c87a5a",
+   "skin": "#c89468",
+   "role": "Keeper of Cane Sugar Kitchen",
+   "where": "Coralhearth, the Southern Sea",
+   "lines": [
+    "Rei Canefield. Brown sugar, cane juice and a bad habit of giving the first doughnut away.",
+    "The cane comes down from Hearthrow every morning. My cousin Aya presses it.",
+    "Take two. The second one is for whoever you are walking with."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of Cane Sugar Kitchen. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "nami_netley",
+   "name": "Nami Netley",
+   "x": 242,
+   "y": 341,
+   "cloak": "#5a6a7a",
+   "skin": "#c89468",
+   "role": "Keeper of the Netley Fish Stall",
+   "where": "Coralhearth, the Southern Sea",
+   "lines": [
+    "Nami Netley. Today's fish was in the sea at dawn and in my hands at breakfast.",
+    "My husband Teru says the big one got away. Teru has said that for forty years. The fish is now enormous.",
+    "I do not rush the cleaning. A fish deserves some manners."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Netley Fish Stall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "teru_netley",
+   "name": "Teru Netley",
+   "x": 264,
+   "y": 341,
+   "cloak": "#5a7a9a",
+   "skin": "#b8845a",
+   "role": "Harbormaster of Coralhearth",
+   "where": "Coralhearth, the Southern Sea",
+   "lines": [
+    "Teru Netley, Harbormaster, for want of anyone who wants the job. Boats tie up wherever there is rope.",
+    "The big one got away in the year of the long calm. My wife says it was a minnow. She was not there.",
+    "A good harbor is one where nothing happens, slowly. This is a very good harbor."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Harbormaster of Coralhearth. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "gen_claybrook",
+   "name": "Gen Claybrook",
+   "x": 248,
+   "y": 352,
+   "cloak": "#8a5a3a",
+   "skin": "#c89468",
+   "role": "Potter of Hearthrow",
+   "where": "Hearthrow, Coralhearth",
+   "lines": [
+    "Gen Claybrook. Seventy years of clay and I still do not know what it wants. I just listen.",
+    "The kiln is older than the road. I light it when the clay is ready, not before.",
+    "A cup should feel like it has been in your hand before you pick it up."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Potter of Hearthrow. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "aya_millward",
+   "name": "Aya Millward",
+   "x": 264,
+   "y": 352,
+   "cloak": "#7a8a4a",
+   "skin": "#c89468",
+   "role": "Keeper of the Hearthrow Cane Mill",
+   "where": "Hearthrow, Coralhearth",
+   "lines": [
+    "Aya Millward. The press turns slowly, and so do I. It saves the machinery.",
+    "Rei makes the doughnuts from my sugar and takes all the credit. We trade jokes about it.",
+    "Stand here a minute and smell the cane. Better than any perfume in the kingdoms."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Hearthrow Cane Mill. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "may_flowerbell",
+   "name": "May Flowerbell",
+   "x": 271,
+   "y": 396,
+   "cloak": "#6a8a5a",
+   "skin": "#d8a878",
+   "role": "Florist of Moonbell",
+   "where": "Moonbell, the Southern Sea",
+   "lines": [
+    "May Flowerbell. Everything here was planted by someone in no hurry. That is the whole secret.",
+    "Flowers do not like being rushed or being watched. I pretend to look at the sky.",
+    "Take a bellflower. They ring in the wind if you listen. Not out loud. More inside."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Florist of Moonbell. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea",
+    "honey"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands",
+   "quest": "mays_first_bloom"
+  },
+  {
+   "id": "noor_mothwing",
+   "name": "Noor Mothwing",
+   "x": 246,
+   "y": 396,
+   "cloak": "#6a4a8a",
+   "skin": "#c89468",
+   "role": "Innkeeper of the Lantern Moth Inn",
+   "where": "Moonbell, the Southern Sea",
+   "lines": [
+    "Noor Mothwing. The lanterns are for the moths. The moths are for the guests. The guests are for me.",
+    "Please do not catch them. They come to see the lights, the same as you.",
+    "The back rooms face the forest. At night you can hear it breathing."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Innkeeper of the Lantern Moth Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "wren_stitchley",
+   "name": "Wren Stitchley",
+   "x": 240,
+   "y": 396,
+   "cloak": "#3a4a7a",
+   "skin": "#d8a878",
+   "role": "Keeper of Indigo and Ivy",
+   "where": "Moonbell, the Southern Sea",
+   "lines": [
+    "Wren Stitchley. Indigo from Silkwood, ivy from the forest edge, and thread from whoever has the patience.",
+    "Blue is a slow color. It takes a day to turn. I like clothes that took their time.",
+    "Try a few. The mirror in the corner is honest, but kind."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of Indigo and Ivy. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "fenn_tidewater",
+   "name": "Fenn Tidewater",
+   "x": 265,
+   "y": 396,
+   "cloak": "#2a9a7a",
+   "skin": "#c89468",
+   "role": "Keeper of Mangrove Swim",
+   "where": "Moonbell, the Southern Sea",
+   "lines": [
+    "Fenn Tidewater. The mangroves clean the water and the water cleans me. We have an arrangement.",
+    "The water here is green and very still. I swim out to the roots at dawn.",
+    "Take anything that fits the mood. The mood is always quiet."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of Mangrove Swim. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "poppy_steepwell",
+   "name": "Poppy Steepwell",
+   "x": 234,
+   "y": 396,
+   "cloak": "#4a7a5a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Bell Tea Room",
+   "where": "Moonbell, the Southern Sea",
+   "lines": [
+    "Poppy Steepwell. The first steep is hello, the second is the story, the third is goodbye.",
+    "May grows the flowers and I drink them. We call it a partnership.",
+    "Bellflower tea tastes like a quiet afternoon. I cannot explain it better. Try it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Bell Tea Room. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "lio_marshby",
+   "name": "Lio Marshby",
+   "x": 238,
+   "y": 404,
+   "cloak": "#4a7a6a",
+   "skin": "#c89468",
+   "role": "Harbormaster and mangrove guide of Moonbell",
+   "where": "Moonbell, the Southern Sea",
+   "lines": [
+    "Lio Marshby. I tie boats up and I guide people through the mangroves, in whichever order they ask.",
+    "The roots look like a maze, but they only go one way. You follow the water.",
+    "If you see a moth bigger than your hand, that is just Moonbell saying hello."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Harbormaster and mangrove guide of Moonbell. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "cobb_marketfield",
+   "name": "Cobb Marketfield",
+   "x": 268,
+   "y": 404,
+   "cloak": "#7a5a3a",
+   "skin": "#c89468",
+   "role": "Keeper of Moonbell Market",
+   "where": "Moonbell, the Southern Sea",
+   "lines": [
+    "Cobb Marketfield. Bread at dawn, honey at noon, and the forest takes the rest of the day.",
+    "Prices are fair and the bread is better. I keep both things simple.",
+    "Ask me about the moths. I have a long story. It involves a pie."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of Moonbell Market. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "pip_loomsley",
+   "name": "Pip Loomsley",
+   "x": 242,
+   "y": 420,
+   "cloak": "#8a4a6a",
+   "skin": "#d8a878",
+   "role": "Weaver of Silkwood",
+   "where": "Silkwood, Moonbell",
+   "lines": [
+    "Pip Loomsley. The loom has been running since I was a boy. I just keep it company.",
+    "Silk is patient. You learn from it, or you tangle.",
+    "Look at this one. Silver thread, blue border. Took me a month. Worth every day."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Weaver of Silkwood. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "asa_vatwright",
+   "name": "Asa Vatwright",
+   "x": 268,
+   "y": 420,
+   "cloak": "#2a3a6a",
+   "skin": "#d8a878",
+   "role": "Dyer of Silkwood",
+   "where": "Silkwood, Moonbell",
+   "lines": [
+    "Asa Vatwright. See my hands? Blue to the wrist. It is not dirt, it is experience.",
+    "Indigo is alive. You keep the vat warm, you talk to it, and it gives you blue.",
+    "A good blue comes in layers. Do not rush a layer."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Dyer of Silkwood. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands"
+  },
+  {
+   "id": "pell_harrow",
+   "name": "Pell Harrow",
+   "x": 308,
+   "y": 255,
+   "cloak": "#2a4a6a",
+   "skin": "#d8a878",
+   "role": "Lane Warden of the Maritime Guild at the Terrace Pier",
+   "where": "Platinum Terrace Pier, Kingdom 9",
+   "lines": [
+    "Pell Harrow, Lane Warden. The Southern Lane has been closed to private craft since before the pier was painted.",
+    "Two quiet islands lie along it. The Guild never charted them, and nobody has complained, which is how you know they are good.",
+    "If you want the charter, ask me about the Southern Charter. It is mostly stamps."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Lane Warden of the Maritime Guild at the Terrace Pier. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 9 southern islands",
+   "quest": "southern_charter"
   }
  ]
 }

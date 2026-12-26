@@ -12968,6 +12968,268 @@
     "setting": "Kingdom 9",
     "proposed": true
    }
+  ],
+  "The Southern Sea (proposed)": [
+   {
+    "name": "Dan Smithton",
+    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "who": "Blacksmith of Coralhearth.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Kana Hearthwell",
+    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "who": "Innkeeper of the Sleeping Turtle Inn.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Maya Threadgold",
+    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "who": "Keeper of Reef and Thread.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Sora Waveley",
+    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "who": "Keeper of Tideline Swim.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Hiro Saltmarsh",
+    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "who": "Cook at Goya Table.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Rei Canefield",
+    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "who": "Keeper of Cane Sugar Kitchen.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Nami Netley",
+    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "who": "Keeper of the Netley Fish Stall.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Teru Netley",
+    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "who": "Harbormaster of Coralhearth.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Gen Claybrook",
+    "where": "Hearthrow, Coralhearth, Kingdom 9",
+    "who": "Potter of Hearthrow.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Aya Millward",
+    "where": "Hearthrow, Coralhearth, Kingdom 9",
+    "who": "Keeper of the Hearthrow Cane Mill.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "May Flowerbell",
+    "where": "Moonbell, the Southern Sea, Kingdom 9",
+    "who": "Florist of Moonbell.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Noor Mothwing",
+    "where": "Moonbell, the Southern Sea, Kingdom 9",
+    "who": "Innkeeper of the Lantern Moth Inn.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Wren Stitchley",
+    "where": "Moonbell, the Southern Sea, Kingdom 9",
+    "who": "Keeper of Indigo and Ivy.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Fenn Tidewater",
+    "where": "Moonbell, the Southern Sea, Kingdom 9",
+    "who": "Keeper of Mangrove Swim.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Poppy Steepwell",
+    "where": "Moonbell, the Southern Sea, Kingdom 9",
+    "who": "Keeper of the Bell Tea Room.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Lio Marshby",
+    "where": "Moonbell, the Southern Sea, Kingdom 9",
+    "who": "Harbormaster and mangrove guide of Moonbell.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Cobb Marketfield",
+    "where": "Moonbell, the Southern Sea, Kingdom 9",
+    "who": "Keeper of Moonbell Market.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Pip Loomsley",
+    "where": "Silkwood, Moonbell, Kingdom 9",
+    "who": "Weaver of Silkwood.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Asa Vatwright",
+    "where": "Silkwood, Moonbell, Kingdom 9",
+    "who": "Dyer of Silkwood.",
+    "unique": "Lives on one of the two quiet islands before Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A slow, unhurried manner",
+     "hook": "The Southern Sea"
+    },
+    "setting": "Kingdom 9, the Southern Sea",
+    "proposed": true
+   },
+   {
+    "name": "Pell Harrow",
+    "where": "Platinum Terrace Pier, Kingdom 9",
+    "who": "Lane Warden of the Maritime Guild.",
+    "unique": "Opens the Southern Lane with the Southern Charter.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Stamps",
+     "hook": "The Southern Lane"
+    },
+    "setting": "Kingdom 9",
+    "proposed": true
+   }
   ]
  },
  "combat_guilds": [
