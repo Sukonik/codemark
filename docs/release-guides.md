@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Lost Rune (v0.46.26)
+
+The Lost Rune.
+
 ## The Palace Conspiracy (v0.46.25)
 
 The Palace Conspiracy.
