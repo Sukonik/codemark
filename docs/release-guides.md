@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Rune Guild (v0.46.22)
+
+The Rune Guild.
+
 ## The Ash River Affair (v0.46.21)
 
 The Ash River Affair.
