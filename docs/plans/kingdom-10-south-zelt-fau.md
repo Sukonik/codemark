@@ -1,5 +1,17 @@
 # The south of Kingdom 10: Zelt City, Fau City and the Felt Kingdom (PLAN, DRAFT until Nate reviews)
-Nate (2026-12-26). Planning only; nothing here is built yet. Inspirations stay in docs; in-game names, art and lines are our own.
+Nate (2026-12-26, clarified 2026-12-27). Planning only; nothing here is built yet and this is not authorization to implement or to merge into `main`. Inspirations stay in docs; in-game names, art and lines are our own.
+
+## Established names and continuity (applies to every Kingdom 10 document, dialogue, faction, quest and future implementation)
+| Earlier or provisional name | Established name |
+|---|---|
+| Queen Mirellia | **Queen Mari Melos** |
+| Princess Malty | **Princess Malt Melos** |
+| Melromarc | **Markmel Kingdom** |
+"Mirellia" is **not** a separate character or commander. She is Queen Mari Melos, so the purple army is **Queen Mari's Royal Purple Army**. Cross-check [kingdom-10-markmel-crowns.md](kingdom-10-markmel-crowns.md) (confirmed names, roles and pathways) before adding any new character or place. The southern leaders and commanders below (Corvane, Hale, Brandt, Linden, Voss and the generals) are **working names only**.
+
+## What is established and what is still open
+**Established (Nate):** Open War is the central storyline, with intrigue, family tension, diplomacy and defections as supporting elements. Winning three battles alone does not win the war (four steps below). The player's army is 200 troops, plus up to 20 from each of Kingdoms 1 to 7 (340 at most at the start), in 5 divisions (up to 10), five Markmel unit types, followers cannot die in battle, and the south fields 600 troops in three groups of 200 with Fau holding a distinctive elite force and a cautious faction. The Rough Rider defection is its own mechanic, separate from the 10 percent Fau roll.
+**Open (everything else, including all numbers and mechanics proposed below):** battle retries and the cost of defeat, reinforcements between battles, division combat and troop counters, whether Malt can truly be persuaded to betray Mari, the southern leaders' and commanders' final names, and the postwar settlement and the Felt Kingdom. Where this document proposes an answer, it is a proposal to react to, not a rule.
 
 ## Shape of Kingdom 10
 - **Markmel (north).** A partly transferred kingdom, carried into the world by the Rift Cataclysm (see [kingdom-10-markmel-crowns.md](kingdom-10-markmel-crowns.md)).
@@ -12,13 +24,13 @@ Nate (2026-12-26). Planning only; nothing here is built yet. Inspirations stay i
 - **Trigger:** if the player rises to power in Markmel, Zelt and Fau sense a chance to test them and declare war on Markmel. They attack when they believe they can defeat the player in battle. It does not have to happen, but very possibly will.
 - **Warning:** the player gets **5 days** to prepare (about; tune in playtests).
 - **Sides:** Zelt and Fau align against the player. **Fau has about a 10 percent chance to partly take the player's side.**
-- **Chances:** the player has **three chances to win**.
+- **Chances:** the player has **three chances to win** (how those chances work is an **open question**).
 - **If you win:** the south can be united and the **Felt Kingdom** built (the name reads as Fau plus Zelt joined; confirm with Nate). Only a victory unlocks it.
 
 ## Open questions for Nate
 1. Felt Kingdom: is the name final, and who rules it (the player, a council, both city rulers)?
 2. What does "rise to power" mean in play: the crown ending, the knighting, or a power score?
-3. What counts as one of the three chances: a lost battle, a lost campaign day, or a lost war phase? What happens after a third loss?
+3. What counts as one of the three chances: a lost battle, a lost campaign day, or a lost war phase? What happens after a third loss? (Still open.)
 4. Does a partial Fau side (10 percent) swap their knights into the player's army for one battle, or split the city?
 5. Should the war be skippable by treaty, and can it be fought with followers and Entourage as in the Kingdom 7 cycle?
 6. Zelt and Fau rulers and key people: new characters (to be proposed and registered, never named from inspirations).
@@ -72,7 +84,7 @@ In the war she wants **evacuation and talk first**. She will not order a first s
 - *Proposal:* the war fires when you **take a crown (King or Emperor)**. Knight alone does not, because a knight is not a rival. A hidden **Southern Threat** value tracks how strong you look (party strength, followers, champions, gold, fortifications) against how strong the south thinks it is.
 - The south **attacks only when it believes it can win**. If you are strong, they wait, spy and scheme (path A). If you look weak, they march. This means **the war does not have to happen**, exactly as you described.
 
-**3. The three chances.**
+**3. The three chances (OPEN).**
 - *Proposal:* the war is **three declared engagements**. Each is a battle you may fight, and a **loss does not end the war**. You have **three attempts to turn it around**, and winning two of three, or winning the final battle after one loss, counts as victory. (Alternative: three full retries of the whole war.)
 - *A loss costs something real but never permanent:* a district's goods, income for some days, Mari's or Malt's trust, a champion wounded for a day. Never items, followers or saves.
 - *After a third loss:* Markmel is **occupied, not destroyed**. You are offered the **Southern Accord** (a humiliating treaty). The player can accept it, or go underground and rebuild a **Liberation Arc** later. No game over, and no lost progress.
@@ -115,34 +127,38 @@ The south wants Mari's *power*. The truth is Mari's *authority* comes from being
 ---
 
 # The war design (Nate, 2026-12-27) (PROPOSED, DRAFT)
-**Open War is the key plot.** The sections above (the five plot options, the "three chances" sketch) are superseded where they conflict with this one. Names are working titles; every new character is proposed, adult and unregistered until built.
+**Open War is the central storyline.** Political intrigue, family tension, diplomacy and defections are supporting elements. The sections above (the five plot options, the "three chances" sketch) are superseded where they conflict with this one. Names are working titles; every new character is proposed, adult and unregistered until built. Anything not listed under "Established" at the top is an open proposal.
 
-## How the war is won
-- Winning is **not** a matter of battle victories alone. You must **capture Zelt City and Fau City** to end the war.
-- To reach them you must **bring down the generals who lead their armies**, and that is only possible if you **drive back their militaries** first.
-- So the war is a chain: *break an army, capture its general, advance, repeat*, and the last step is the two city leaders (Grand Syndic Vesna Corvane and High Marshal Torben Hale, working titles).
-- "Three chances to win" reads as the **three battles**, one per enemy group (see below). Confirm whether a lost battle can be retried (see open questions).
+## How the war is won (established)
+Winning three battles alone does **not** win the war. The player must:
+1. **Drive back the southern armies.**
+2. **Defeat or capture their commanding generals.**
+3. **Capture Zelt City and Fau City.**
+4. **Establish a postwar political settlement** (the shape of it is open; the Felt Kingdom is one proposal).
+The three battles are the three groups of 200 (below). Whether a lost battle can be retried, and what defeat costs, are **open**.
 
 ## The enemy: Fau Silver and Zelt Gold
-- **600 troops, in 3 groups of 200.** Each group leads one battle, under its own general.
-- Units: **crossbowmen, riflemen, gunmen, bombardiers, trebuchets, mages, mounted knights, foot soldiers, pikemen and Rough Rider gunmen.**
-- **Fau has a unique, highly capable force** of its own (a working idea: the **Silver Vanguard**, elite knights with forge-made arms and a gunline), but **a smaller faction prefers caution**. That faction is Knight-Commander Ilsa Brandt's, and it is the reason Fau may partly take your side (the hidden 10 percent roll).
+- **600 troops (Zelt Gold and Fau Silver combined), in 3 groups of 200** (established). Each group leads one of the three principal battles, under its own general.
+- Units (established): **crossbowmen, riflemen, gunmen, bombardiers, trebuchets, mages, mounted knights, foot soldiers, pikemen and Rough Rider gunmen.**
+- **Fau has its own distinctive, highly capable elite force** (established). *Proposal:* the **Silver Vanguard**, elite knights with forge-made arms and a gunline. **A smaller faction prefers caution and might cooperate with Markmel** (established). That faction is Knight-Commander Ilsa Brandt's, and it is the reason Fau may partly take your side (the hidden 10 percent roll).
 - Suggested split (to tune): Battle 1 **Zelt Gold** (mercenary guns and bombardiers, the money), Battle 2 **Fau Silver** (knights, pikes and trebuchets, the steel), Battle 3 **Silver and Gold together** (mages, the best of both, and the two leaders close behind).
-- **Rough Rider gunmen defect on a few occasions.** Their leader (working title **Captain Renna Voss**, a woman) can be persuaded across the war, one chance per battle. She will follow you **only if you grant her safety in Markmel, and only if you are King or Emperor** (a Knight cannot promise it). Each defection takes real units out of the enemy's ranks.
+- **Rough Rider defection (established).** The player has **several opportunities** across the campaign to persuade the Rough Rider gunmen to defect. Their female commander (working title **Captain Renna Voss**) becomes a **recruitable follower** if the player **holds the title of King or Emperor, successfully negotiates her defection and guarantees her safety within Markmel**. This is a **separate mechanic from the 10 percent chance that Fau's cautious faction sides with Markmel**. *Proposal:* one chance per battle, and each defection takes real units out of the enemy's ranks.
 
-## Your army: the Imperial Army of Markmel
-- Five unit types: **Mounted Knights, Spearmen, Foot Knights, Mages and Long Bowmen.**
-- **You choose one army color** (blue, green, red, and a few more; suggested: blue, green, red, orange, teal, black, white). Gold and silver are left to the enemy and purple to Mirellia. Picking a color grants a new **General Uniform in that color** (a wardrobe outfit, free, never used up). **Your leaders wear your crest.**
-- **Numbers (assumed): 200 units to start**, plus whatever your followers can supply.
-- **Divisions:** followers who have **followed you before** (they need not be in your party now) can **lead divisions**. Normally **5 divisions**, up to **10**. A follower's perks and role can shape their division (a smith's division is better armed, a healer's holds longer).
-- **Allied recruits:** you can recruit from **Kingdoms 1 to 7, up to 20 troops each (140 at most)**. It is better to have **estate owners with you** when you negotiate (a bonus from your estates and the Union of Houses / Nine Kingdoms Covenant planned for Kingdom 9).
-- **Preparation:** the five days (or more) are used to equip, train, place and plan. Preparation is data-driven and uses existing systems (gold, followers, crafting, estates).
-- **Knight path alternative:** if you chose to be a **Knight, Mirellia's Purple army** will offer to make you a General in a similar way (same units, her purple, your own General Uniform in purple). *(Mirellia is not yet in the registry or the Markmel plan; see open questions.)*
+## Your army (established unless marked as a proposal)
+- **Which army you lead depends on your political path:**
+  - **King or Emperor:** you create the **Imperial Army of Markmel**, bearing **your crest** and **your chosen military color**.
+  - **Knight:** **Queen Mari offers you the rank of General within her Royal Purple Army.**
+  - Both paths get **comparable army command mechanics** and a **unique General Uniform** (a wardrobe outfit, free, never used up). On the King or Emperor path the uniform is in your chosen color and your leaders wear your crest; on the Knight path it is in Royal Purple.
+- *Proposal for the color list:* blue, green, red, orange, teal, black and white, with **gold and silver left to the enemy and purple to Queen Mari's Royal Purple Army**.
+- **Base army: 200 troops.** **Recruits from Kingdoms 1 to 7: up to 20 each**, so the **maximum initial strength is 340**. **Estate-owning followers improve recruitment negotiations.** (Link to the Union of Houses and the Nine Kingdoms Covenant planned for Kingdom 9 is a proposal.)
+- **Divisions:** **5 by default, expandable to 10.** **Previously recruited followers can return as division commanders, even when outside the active party.** **Followers cannot permanently die in battle.** A follower who loses a fight is carried back to where you left them, or to Markmel's main inn (proposal).
+- **Markmel units (established):** Mounted Knights, Foot Knights, Spearmen, Mages and Longbowmen.
+- *Proposal:* a follower's perks and role shape their division (a smith's division is better armed, a healer's holds longer). Preparation uses existing systems (gold, followers, crafting, estates).
 
-## What the battles look like
+## What the battles look like (all OPEN, a first sketch)
 - **Not thousands on screen.** Each battle is a small tableau: a few squads per side, each squad standing for a division, with the generals and key followers visible.
-- Two layers (a working idea): a **command table** where you assign divisions to a line (a counter system: knights beat bowmen, pikes beat knights, guns beat pikes, mages beat guns, bowmen beat mages), then **key fights** where you and your party take on an enemy general or an elite squad. Winning key fights shifts the odds for the divisions; breaking all divisions breaks the army and exposes the general.
-- **Followers never die in battle.** A follower who loses a fight is **carried back to where you left them, or to Markmel's main inn**, and rejoins afterwards. A lost fight costs a delay, never a person.
+- Two layers (a working idea; **the exact division combat and troop counters are not decided**): a **command table** where you assign divisions to a line (one possible counter system: knights beat bowmen, pikes beat knights, guns beat pikes, mages beat guns, bowmen beat mages), then **key fights** where you and your party take on an enemy general or an elite squad. Winning key fights shifts the odds for the divisions; breaking all divisions breaks the army and exposes the general.
+- **Followers never die in battle** (established). A follower who loses a fight is carried back to where you left them, or to Markmel's main inn (proposal), and rejoins afterwards.
 - **Enemy generals** also fight key fights and each leads a group. Capturing one ends that group.
 - Division strength (a first sketch): units x type matchup x morale x commander bonus, with the follower's perk and the preparation checklist as modifiers.
 
@@ -152,10 +168,10 @@ The south wants Mari's *power*. The truth is Mari's *authority* comes from being
 | 1 | Zelt Gold | A mercenary general (to name) | Guns and bombardiers; bribable. Renna Voss's first chance to defect. |
 | 2 | Fau Silver | A knight-general (to name) | The Silver Vanguard; Ilsa's cautious faction may stand aside here. |
 | 3 | Silver and Gold | Both leaders close behind | Mages and the best of both; last Rough Rider chance; then the capture of Zelt and Fau. |
-Your army **carries its losses between battles**, with a few days to rest and refill. That makes your **200 plus up to 140 allies plus division leaders** a resource to spend across the whole war, against the south's 600 over three fights.
+**Open:** whether the army carries its losses between battles or is reinforced or refilled between them, and what a lost battle costs. One proposal is that losses carry over with a few days to rest, which would make your 200 plus up to 140 allies a resource spent across the whole war against the south's 600.
 
 ## Mari, Malt and the war (carried over)
-Mari wants evacuation and talk first, and she is the one who can stop the war on the first days if the family is whole. Malt wants to prove herself, and Zelt's envoy tries to reach her (see above). Both can serve as **commanders or advisers**. Purple and the Knight path: Mirellia's offer is the quiet alternative for a Knight who does not want a crown.
+Mari wants evacuation and talk first, and she is the one who can stop the war on the first days if the family is whole. Malt wants to prove herself, and Zelt's envoy tries to reach her (see above). Both can serve as **commanders or advisers**. On the Knight path, Queen Mari herself offers the rank of General in her Royal Purple Army, the quieter alternative for a Knight who does not want a crown. Whether Malt can genuinely be persuaded to betray Mari is **open** (see below).
 
 ## Build slices (proposed order)
 1. **Imperial Army data:** units, colors, General Uniforms (data in `data/*.json`, wardrobe styles).
@@ -165,10 +181,11 @@ Mari wants evacuation and talk first, and she is the one who can stop the war on
 5. **The war chain:** the trigger, the five days, the three battles, capture, and the Felt Kingdom.
 Each slice by the manager-update pattern; old saves load untouched.
 
-## Open questions this raises (for Nate)
-1. **Mirellia:** who is she? A Markmel commander, Mari's royal name, or a separate figure outside Markmel? She is not in the repo yet.
-2. **Three chances:** does a lost battle mean you may retry that battle (up to three tries across the war), or does the enemy simply advance?
-3. **Army size:** is the 200 plus allies pool shared across all three battles, or refilled before each?
-4. **Divisions:** should each division have a fixed size (about 40 each for 5, about 20 each for 10), so more leaders means smaller divisions?
-5. **Captured generals:** do they stay prisoners, join you later as followers, or are they part of the Felt Kingdom's Council of Two?
-6. **Gold and silver:** keep both off the player's color list (reserved for the enemy)?
+## Open design questions (not yet decided)
+1. **Battle retries and defeat:** can a lost battle be retried, and what does a loss cost (never items, followers or saves is the proposal)? What happens after repeated losses?
+2. **Reinforcements:** are there reinforcements or a refill between battles, or do losses carry over?
+3. **Division combat and counters:** the exact rules (division size, type matchups, morale, commander bonuses).
+4. **Malt:** can she genuinely be persuaded to betray Mari, or is the temptation only a scene?
+5. **Southern leaders and commanders:** final names (Corvane, Hale, Brandt, Linden, Voss and the three generals are working names).
+6. **Postwar settlement:** the political structure and whether the **Felt Kingdom** is formed, who rules it and what happens to the captured leaders.
+7. **Color list:** confirm gold, silver and purple stay off the player's choices.
