@@ -14167,6 +14167,107 @@
     }
    },
    "species": "Dark Elf"
+  },
+  {
+   "id": "yu_ashmark",
+   "perk": {
+    "swordDmg": 1
+   },
+   "perkText": "Yu hits 1 harder with a sword. His rune enchantments add more in a fight.",
+   "role": "combat",
+   "roleLabel": "Silver Spellblade",
+   "weapon": "ashmark_runeblade",
+   "hit": 8,
+   "everyMs": 850,
+   "join": "Yu Ashmark, founder of the Rune Guild. If you are taking me with you, I will do what I do best: hit things with a sword and make everyone around me a little better at it.",
+   "advice": [],
+   "buffName": "Rune Enchantments",
+   "buffText": "Yu casts four timed enchantments in turn during a fight: Power Surge (more damage), Guardian Enchantment (more defense), Swiftstep (faster movement) and Arcane Blade (a sharper sword). Each only refreshes itself, so none stacks with itself.",
+   "power": {
+    "kind": "rune",
+    "everyMs": 6500,
+    "radius": 240,
+    "order": [
+     "power_surge",
+     "guardian_enchantment",
+     "swiftstep",
+     "arcane_blade"
+    ]
+   },
+   "runes": {
+    "power_surge": {
+     "name": "Power Surge",
+     "ms": 14000,
+     "perk": {
+      "meleeDmg": 3,
+      "rangedDmg": 3
+     },
+     "color": 13158640
+    },
+    "guardian_enchantment": {
+     "name": "Guardian Enchantment",
+     "ms": 14000,
+     "perk": {
+      "defense": 8
+     },
+     "color": 10927340
+    },
+    "swiftstep": {
+     "name": "Swiftstep",
+     "ms": 12000,
+     "speedPct": 15,
+     "color": 13165567
+    },
+    "arcane_blade": {
+     "name": "Arcane Blade",
+     "ms": 10000,
+     "perk": {
+      "swordDmg": 3
+     },
+     "color": 11588840
+    }
+   },
+   "talk": {
+    "join": [
+     "Yu Ashmark, founder of the Rune Guild. If you are taking me with you, I will do what I do best: hit things with a sword and make everyone around me a little better at it.",
+     "I cast enchantments in the middle of a fight. Please do not ask me to explain it during one.",
+     "Power, protection, speed, and a sharper edge for my blade. I rotate through them. They never overlap, so you cannot hold me to a promise of more.",
+     "Mara will tell you I always take a plan too seriously. Rai will tell you I never read the map. Sia will tell you both of them are right.",
+     "The silver on my armor is real. The runes engraved in it are older than the guild. They glow when I cast, so you can always tell when to stand behind me.",
+     "I was in Goldstone Keep for a long time. Thank you. That is all I can say about it, and I mean it more than I can say.",
+     "I would like to see the Rune Guild whole again. Help me with that and I will help you with anything.",
+     "Lead on. I will take the front, and I will keep my promises."
+    ],
+    "kinship": [
+     "Out here, nobody asks me for a speech. It is an unfamiliar kind of rest.",
+     "You treat the guild as ours and not yours. That is the best thing a friend can do for a leader.",
+     "I used to think the best defense was to be right. These days I am happier being near you.",
+     "If I fall behind, shout. If I fall behind often, I will have a long talk with myself."
+    ],
+    "romance": [
+     "I wrote a line about you in my journal. Then I crossed it out. Then I wrote it again.",
+     "Walk with me while the lamps come on. I would like to be unremarkable for an hour.",
+     "My armor is full of runes. None of them are for this. I have nothing prepared.",
+     "You make me braver without casting anything. I find that deeply unfair.",
+     "I carry a sword and a great many spells. None of them are as useful as hearing your voice at the end of a long day.",
+     "Stay close. When this is over, I would like to introduce you to the guild properly, as someone dear to me."
+    ],
+    "later": {
+     "any": [
+      "The runes held through that fight. I think they enjoyed it.",
+      "Mind the ground ahead. I have a feeling about the next stretch.",
+      "Whatever the day brings, I am glad to be walking it."
+     ],
+     "kinship": [
+      "I still use the first lesson you taught me. Wait, that was not a lesson. That was a nap. It worked.",
+      "If I fall in a trench, tell the others I was heroic."
+     ],
+     "romance": [
+      "I forgot what I was about to say. You do that to me.",
+      "When the war is a story and the guild is a hall, I would like to be on that bench beside you."
+     ]
+    }
+   }
   }
  ],
  "dance": {
@@ -14614,6 +14715,108 @@
      [
       "Rai",
       "It is not shy. It is magic. I would like to look."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "yu_ashmark",
+   "b": "mara_ironpetal",
+   "talks": [
+    [
+     [
+      "Mara",
+      "I counted forty-one days. I kept a tally on the training post."
+     ],
+     [
+      "Yu",
+      "The post will need a new coat of paint."
+     ],
+     [
+      "Mara",
+      "I regret nothing."
+     ]
+    ],
+    [
+     [
+      "Yu",
+      "You are standing in front of me in the fight again, Mara."
+     ],
+     [
+      "Mara",
+      "Somebody has to take the first hit."
+     ],
+     [
+      "Yu",
+      "That is what the armor is for."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "yu_ashmark",
+   "b": "rai_bluewell",
+   "talks": [
+    [
+     [
+      "Rai",
+      "The third inscription was wrong in every translation they made."
+     ],
+     [
+      "Yu",
+      "And right in yours."
+     ],
+     [
+      "Rai",
+      "Obviously."
+     ]
+    ],
+    [
+     [
+      "Yu",
+      "You are reading while we walk again."
+     ],
+     [
+      "Rai",
+      "I am walking while I read. It is different."
+     ],
+     [
+      "Yu",
+      "Mind the trench."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "yu_ashmark",
+   "b": "sia_ambergale",
+   "talks": [
+    [
+     [
+      "Sia",
+      "You owe me a better trail than the one you left."
+     ],
+     [
+      "Yu",
+      "They moved me in the night."
+     ],
+     [
+      "Sia",
+      "I will accept that as an apology. Barely."
+     ]
+    ],
+    [
+     [
+      "Yu",
+      "Your bow has a new string."
+     ],
+     [
+      "Sia",
+      "It has a new owner. Me. Again."
+     ],
+     [
+      "Yu",
+      "Good."
      ]
     ]
    ]

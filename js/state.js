@@ -4793,7 +4793,21 @@ export const wardrobeName = id => id === 'you' ? (S.hero || 'You') : (npcInfo(id
 
 // ---------- v0.41 follower perks: every character brings one unique bonus while traveling with you (data/followers.json `perk`, shown on their card) ----------
 // kinds: swordDmg, meleeDmg, unarmedDmg (fists and glove weapons), rangedDmg, nightDmg (after dark), defense (percent points), luckPct, sailPct, swimXpPct, xp_<skill> (percent)
-export const partyPerk = kind => { let t = 0; for (const id of partyIds()) t += followerDef(id)?.perk?.[kind] || 0; return t; };
+// v0.46.26 Yu Ashmark's rune enchantments: four timed buffs while he fights beside you. Casting one again only refreshes it, so no buff ever stacks with itself. Transient (not saved).
+const RUNE = {};
+export const runeActive = id => (RUNE[id] || 0) > Date.now();
+export const castRune = (id, ms) => { RUNE[id] = Date.now() + ms; };
+export const clearRunes = () => { for (const k of Object.keys(RUNE)) delete RUNE[k]; };
+export const runeDef = () => { const y = followerDef('yu_ashmark'); return y && partyIds().includes('yu_ashmark') ? y.runes || null : null; };
+const runeBonus = kind => { const rd = runeDef(); if (!rd) return 0; let t = 0; for (const [id, b] of Object.entries(rd)) if (runeActive(id)) t += b.perk?.[kind] || 0; return t; };
+export const runeSpeed = () => { const rd = runeDef(); return rd && runeActive('swiftstep') ? rd.swiftstep.speedPct || 0 : 0; };
+export const partyPerk = kind => { let t = 0; for (const id of partyIds()) t += followerDef(id)?.perk?.[kind] || 0; return t + runeBonus(kind); };
+// v0.46.26 the lines of a prison cell scene: the cell's own lines, then one exchange for each reunited friend who is in your party (data: cell.reunion[npcId]); sets reunion_<id> so the same talk is not repeated later at home
+export function cellLines(c) {
+  const out = [...(c.freeLines || [])]; for (const [id, lines] of Object.entries(c.reunion || {})) if (partyIds().includes(id)) { out.push(...lines); if (c.reunionFlag) S.flags[c.reunionFlag + id] = true; }
+  if (c.reunionEnd && Object.keys(c.reunion || {}).some(id => partyIds().includes(id))) out.push(...c.reunionEnd);
+  return out;
+}
 export const isSwordWeapon = w => /sword/i.test(`${w?.family || ''} ${w?.id || ''} ${w?.type || ''}`);
 export const isUnarmedWeapon = w => !!w && (w.id === 'fists' || !!w.fists || /gauntlet|glove/i.test(`${w.family || ''} ${w.id || ''}`));
 export function perkDamage(w = equippedWeapon()) {   // the flat damage a party perk adds to your swing

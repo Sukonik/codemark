@@ -25859,7 +25859,34 @@
     "x": 270,
     "y": 388,
     "where": "The Rune Guild, Mori Island"
-   }
+   },
+   "stages": [
+    {
+     "if": [
+      "yuFreed"
+     ],
+     "unless": [
+      "rune_reunion_mara_ironpetal"
+     ],
+     "set": [
+      "rune_reunion_mara_ironpetal"
+     ],
+     "lines": [
+      [
+       "",
+       "Mara Ironpetal sees Yu at last."
+      ],
+      [
+       "Mara Ironpetal",
+       "You took your time! We were starting to think we'd have to conquer Zelt ourselves."
+      ],
+      [
+       "Yu Ashmark",
+       "I see nothing has changed. I'm very glad."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "rai_bluewell",
@@ -25912,7 +25939,36 @@
        "We have a small guild hall on the north-east meadow, past the harbor plaza. It is empty without him, but it is ours. Come and see it. Mara will be there already, talking."
       ]
      ]
+    },
+    {
+     "if": [
+      "yuFreed"
+     ],
+     "unless": [
+      "rune_reunion_rai_bluewell"
+     ],
+     "set": [
+      "rune_reunion_rai_bluewell"
+     ],
+     "lines": [
+      [
+       "",
+       "Rai Bluewell sees Yu at last."
+      ],
+      [
+       "Rai Bluewell",
+       "Your notes survived. Most of them. I can explain the missing pages later."
+      ],
+      [
+       "Yu Ashmark",
+       "I see nothing has changed. I'm very glad."
+      ]
+     ]
     }
+   ],
+   "questChain": [
+    "the_lost_rune",
+    "a_letter_for_benji"
    ]
   },
   {
@@ -25965,6 +26021,54 @@
        "Talk to Rai next. She is the one who knows why Zelt wanted him."
       ]
      ]
+    },
+    {
+     "atQuest": [
+      "the_lost_rune",
+      3
+     ],
+     "set": [
+      "runeSiaPlan"
+     ],
+     "lines": [
+      [
+       "Sia Ambergale",
+       "I scouted Goldstone Keep for nine days. A walled compound on the Goldstone Road, north-west of Zelt City. A guarded gate, a courtyard full of sentries and a stair arch in the north wall."
+      ],
+      [
+       "Sia Ambergale",
+       "Under the courtyard are the cells, an interrogation room, an armory of confiscated gear, a research chamber and an archive. The commander is Captain Viktor Lockward. He keeps the cell key."
+      ],
+      [
+       "Sia Ambergale",
+       "Reis Chat signs the warrants and never comes to the Keep. That is good news. We can win without starting a war. Bring the sword, and watch the corridors."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "yuFreed"
+     ],
+     "unless": [
+      "rune_reunion_sia_ambergale"
+     ],
+     "set": [
+      "rune_reunion_sia_ambergale"
+     ],
+     "lines": [
+      [
+       "",
+       "Sia Ambergale sees Yu at last."
+      ],
+      [
+       "Sia Ambergale",
+       "Next time you disappear, leave a better trail."
+      ],
+      [
+       "Yu Ashmark",
+       "I see nothing has changed. I'm very glad."
+      ]
+     ]
     }
    ],
    "species": "Dark Elf"
@@ -25989,6 +26093,27 @@
     "Benji Timberwell, Master Builder of Mori. I built half this harbor, the guild hall and the bench you are looking at.",
     "Plenty of room on this meadow for more than one small hall. If the guild ever grows, I would be glad to be the one to raise it.",
     "Good timber, good stone and a patient crew. That is all a builder needs, and a customer who pays on the day they promise."
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "a_letter_for_benji",
+      1
+     ],
+     "set": [
+      "benjiLetter"
+     ],
+     "lines": [
+      [
+       "Benji Timberwell",
+       "A letter from Yu Ashmark? Give it here. Hmm. A bigger hall, a keep, a house, a forge and an office. On this meadow. Yes. That I can do."
+      ],
+      [
+       "Benji Timberwell",
+       "One thousand gold, and a day to put it up once I have the timber. I will draw the plans first. Come back when your purse is ready and the drawings are finished."
+      ]
+     ]
+    }
    ]
   },
   {
@@ -26052,6 +26177,71 @@
       ]
      ]
     }
+   ]
+  },
+  {
+   "id": "yu_ashmark",
+   "name": "Yu Ashmark",
+   "x": 274,
+   "y": 383,
+   "cloak": "#2f56a8",
+   "skin": "#e0b898",
+   "role": "Founder of the Rune Guild, the Silver Spellblade",
+   "where": "The Rune Guild, Mori Island",
+   "needsFlag": "yuFreed",
+   "proposed": true,
+   "still": true,
+   "bio": "Founder and leader of the Rune Guild, a human spellblade with black hair and blue and silver armor engraved with runes. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Rune Guild",
+   "lines": [
+    "Yu Ashmark. Mara talks about me too much, Rai talks about me too little, and Sia counts the days. They are good friends.",
+    "The runes on my armor are older than the Rune Guild. They hum, a little, when we are near something that remembers.",
+    "I will rebuild what Zelt took. It will not be quick. It will be ours."
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "the_lost_rune",
+      5
+     ],
+     "set": [
+      "runeHome"
+     ],
+     "lines": [
+      [
+       "Yu Ashmark",
+       "The hearth. The stumps. The empty chair is mine, and for once it is not empty."
+      ],
+      [
+       "Yu Ashmark",
+       "I have a lot to say. Most of it is thank you."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "viktor_lockward",
+   "name": "Captain Viktor Lockward",
+   "x": 458,
+   "y": 791,
+   "cloak": "#4a4030",
+   "skin": "#c89468",
+   "role": "Commander of Goldstone Keep",
+   "where": "Goldstone Keep",
+   "needsFlag": "viktorNeverShown",
+   "proposed": true,
+   "still": true,
+   "bio": "Loyal Zelt officer who commands Goldstone Keep and distrusts independent guilds. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt",
+   "lines": [
+    "..."
    ]
   }
  ]

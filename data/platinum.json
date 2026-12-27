@@ -1317,6 +1317,197 @@
    ],
    "setFlag": "palTail",
    "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_dig_1",
+   "x": 484,
+   "y": 791,
+   "title": "The sealed trench",
+   "lines": [
+    "A trench cut deep in the Highland earth, edged with the cracked remains of an inscribed stone. The inscription is Rai's third line, the one she says the king's scholars translated wrongly.",
+    "Fresh boot prints crowd the lip of the trench. Whoever took the stone left in a hurry, and they dragged it."
+   ],
+   "needFlag": "runeGuildJoined",
+   "needText": "A cut in the Highland earth, roped off. Nothing here concerns you yet.",
+   "setFlag": "runeDig1",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_dig_2",
+   "x": 488,
+   "y": 795,
+   "title": "A scatter of broken tablets",
+   "lines": [
+    "Fragments of stone tablets are heaped in a corner of the dig, each marked with a chalk number and a place name. The numbers run from one to ninety. Only forty tablets remain.",
+    "A tally board is nailed to a post: Rune Guild survey, signed Y. Ashmark. Below it, in someone else's hand: Collected by order of the Crown."
+   ],
+   "needFlag": "runeDig1",
+   "needText": "The next part of the dig. You have not seen the trench yet.",
+   "setFlag": "runeDig2",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_dig_3",
+   "x": 492,
+   "y": 793,
+   "title": "The empty crates",
+   "lines": [
+    "Packing crates lie in a row beside the trench, empty, stamped with a gilt and tallow crest. Straw is scattered on the grass.",
+    "The crates held relics from this dig. They were carried off in one night."
+   ],
+   "needFlag": "runeDig2",
+   "needText": "The last stretch of the dig. You must see the tablets first.",
+   "setFlag": "runeDigDone",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "altFlag": "crateB",
+   "altLines": [
+    "These are the same crates you saw in the Ash River warehouse. The relic numbers on the straw match the tablet numbers on the post: Gilt and Tallow carried the Rune Guild's excavation away to Ashbridge."
+   ]
+  },
+  {
+   "id": "sign_registry_1",
+   "x": 442,
+   "y": 832,
+   "title": "The charter roll",
+   "lines": [
+    "The Registry's window shows the charter roll, a long list of guild names in black ink. The Rune Guild is the last entry, struck through with a red line and a stamp: Revoked, unlicensed excavation.",
+    "The stamp is three weeks newer than the charter. Somebody wrote the offense after they decided on the punishment."
+   ],
+   "needFlag": "runeDigDone",
+   "needText": "The Registry window. You have no reason to look yet.",
+   "setFlag": "runeLic1",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_registry_2",
+   "x": 444,
+   "y": 832,
+   "title": "The complaint on file",
+   "lines": [
+    "A complaint is pinned inside the next window. Complainant: the Royal Scholars of Zelt. Accused: Yu Ashmark, founder of the Rune Guild. Charge: stealing the Crown's relics.",
+    "Every date on the complaint falls after the dig was emptied. The Rune Guild could not have stolen what was already gone."
+   ],
+   "needFlag": "runeLic1",
+   "needText": "The next window. You have not read the roll.",
+   "setFlag": "runeLic2",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "altFlag": "ledgerA",
+   "altLines": [
+    "The complaint is endorsed at the foot with an approval: H.F. It is the same hand that approved the payments in the Golden Ledger."
+   ]
+  },
+  {
+   "id": "sign_registry_3",
+   "x": 446,
+   "y": 832,
+   "title": "The arrest warrant",
+   "lines": [
+    "The warrant is plain: Yu Ashmark, to be held without hearing at Goldstone Keep until the Crown decides. Prison commander: Captain Viktor Lockward. Countersigned: R. Chat, Overseer of Royal Prisons.",
+    "A smaller note below it: The guild's research is to be seized and delivered to the Keep for the Crown's use."
+   ],
+   "needFlag": "runeLic2",
+   "needText": "The last window. You must read the complaint first.",
+   "setFlag": "runeLic3",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_keep_gate",
+   "x": 452,
+   "y": 809,
+   "title": "Goldstone Keep notice",
+   "lines": [
+    "A painted board by the road: GOLDSTONE KEEP, A ROYAL PRISON. Visitors by writ of the Crown only. Overseer: R. Chat. Commander: Captain V. Lockward.",
+    "The gate is watched by the garrison. The only other way in is the stair arch in the north wall of the courtyard, and there are sentries between you and it."
+   ],
+   "setFlag": "keepSeen"
+  },
+  {
+   "id": "sign_keep_cells",
+   "x": 64,
+   "y": 675,
+   "title": "The carved cell walls",
+   "lines": [
+    "The walls of the cells are covered in tally marks and short messages in a dozen hands. One reads: They say my guild is a crime. They have never met my guild.",
+    "Another, in neat letters: Hold on. Yu."
+   ],
+   "toast": "You take note of what is here."
+  },
+  {
+   "id": "sign_keep_interrogation",
+   "x": 95,
+   "y": 677,
+   "title": "The interrogation ledger",
+   "lines": [
+    "A ledger of questions and answers lies on the interrogator's table. Every page asks the same thing: where did the guild hide the stone? Every answer is the same: it was never ours.",
+    "At the bottom of each page is a line for the prisoner's signature. It is blank every time."
+   ],
+   "toast": "You take note of what is here.",
+   "setFlag": "keepInterrog"
+  },
+  {
+   "id": "sign_keep_armory",
+   "x": 89,
+   "y": 686,
+   "title": "Confiscated equipment",
+   "lines": [
+    "Racks of seized weapons and armor, each tagged with the owner's name. A cracked staff is tagged Bluewell. A bow with a scratched emblem is tagged Ambergale. A pair of silver bracers is tagged Ironpetal.",
+    "A tag on the crate by the door reads Z.A.S., for the Zelt Army Stores, and a note: Study runed construction for issue to the infantry."
+   ],
+   "toast": "You take note of what is here.",
+   "altFlag": "crateA",
+   "altLines": [
+    "Z.A.S. again. Zelt Army Stores, the same mark you saw on the crates of weapons in the Ash River warehouse. The Crown does not only want the relics. It wants armies carrying them."
+   ],
+   "setFlag": "keepArmory"
+  },
+  {
+   "id": "sign_keep_research",
+   "x": 108,
+   "y": 676,
+   "title": "Rai's research folio",
+   "lines": [
+    "A locked-open desk holds a thick folio labeled Bluewell, Highland Inscriptions. Rai's neat hand fills the margins: three translations, each corrected by a second, bolder ink that gets the third line wrong.",
+    "You take the folio. The pages are all there, though a few have been torn out and replaced with a note: Retained for the Crown's use."
+   ],
+   "toast": "You take note of what is here.",
+   "altFlag": "crateB",
+   "altLines": [
+    "The folio's catalog numbers match the relics from the Ash River crates. The research was seized, and the relics were moved: one team took the pages, the other took the stones."
+   ],
+   "setFlag": "raiResearchFound",
+   "give": {
+    "rai_research": 1
+   }
+  },
+  {
+   "id": "sign_keep_archive",
+   "x": 106,
+   "y": 661,
+   "title": "The charge files",
+   "lines": [
+    "Files in a restricted archive, bound in grey ribbon. The first file is Yu Ashmark's: the charge, the sworn statements and the signatures. Every witness is a Royal Scholar. Every date is wrong.",
+    "A second shelf holds the Crown's wish list: a rune-enhanced blade for every officer, rune plates for the infantry, and a map of every excavation site in the south."
+   ],
+   "toast": "You take note of what is here.",
+   "altFlag": "ledgerA",
+   "altLines": [
+    "Each file bears an approval stamp: H.F. And the supply list for the rune plates is addressed to Zelt Army Stores, the same line the Golden Ledger shows paid in gold."
+   ],
+   "setFlag": "keepArchive"
+  },
+  {
+   "id": "sign_rune_yustump",
+   "x": 283,
+   "y": 386,
+   "title": "The guild fire circle",
+   "needFlag": "yuFreed",
+   "needText": "Four mismatched stumps around a ring of stones, with a battered kettle. One stump is empty.",
+   "lines": [
+    "Four stumps around the fire, all of them in use at last. The one that was carved Come home soon has a kettle of tea steaming on it.",
+    "Somebody has added a fifth set of initials to the stump. It is yours."
+   ],
+   "setFlag": "runeHome",
+   "toast": "The Rune Guild is together again."
   }
  ],
  "stones": [

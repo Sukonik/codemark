@@ -5694,6 +5694,26 @@
    "icon": "gem",
    "cat": "quest",
    "blurb": "Three pages copied from the Golden Ledger in Zelt City: payments, names and dates. DRAFT."
+  },
+  {
+   "id": "goldstone_cell_key",
+   "name": "Goldstone cell key",
+   "value": 0,
+   "color": "#c8a838",
+   "quest": true,
+   "icon": "gem",
+   "cat": "quest",
+   "blurb": "A heavy brass key with a gold tag from the belt of the Goldstone Keep commander. It opens the large cell. DRAFT."
+  },
+  {
+   "id": "rai_research",
+   "name": "Rai's research folio",
+   "value": 0,
+   "color": "#cfe4f4",
+   "quest": true,
+   "icon": "gem",
+   "cat": "quest",
+   "blurb": "Rai Bluewell's Highland inscription translations, taken back from the Keep's research chamber. DRAFT."
   }
  ],
  "fishing": {
@@ -9652,6 +9672,29 @@
      }
     ]
    }
+  },
+  "goldstone_sentry": {
+   "like": "bandit",
+   "name": "Goldstone Sentry",
+   "hp": 26,
+   "damage": 3,
+   "speed": 50,
+   "xp": 42,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive"
+  },
+  "goldstone_warden": {
+   "like": "bandit",
+   "name": "Goldstone Warden",
+   "hp": 36,
+   "damage": 4,
+   "speed": 52,
+   "xp": 60,
+   "aggro": 200,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "tactical"
   }
  },
  "enemyTiers": {
