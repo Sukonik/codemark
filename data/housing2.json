@@ -76,6 +76,49 @@
    },
    "comfort": 3,
    "gives": {}
+  },
+  {
+   "id": "rune_hearth",
+   "name": "Rune Hearth",
+   "blurb": "A broad stone hearth cut with a ring of silver runes. A whetstone is left on the mantel each morning.",
+   "price": 180,
+   "needs": {
+    "stone": 4
+   },
+   "comfort": 2,
+   "gives": {
+    "whetstone": 1
+   },
+   "plots": [
+    "rg_rune_house"
+   ]
+  },
+  {
+   "id": "guild_table",
+   "name": "The Long Table",
+   "blurb": "A table long enough for the whole guild, and four mismatched chairs. A loaf is on it every morning.",
+   "price": 240,
+   "needs": {
+    "plank": 4
+   },
+   "comfort": 2,
+   "gives": {
+    "bread": 1
+   },
+   "plots": [
+    "rg_rune_house"
+   ]
+  },
+  {
+   "id": "reading_nook",
+   "name": "Rai's Reading Nook",
+   "blurb": "A window seat, a lamp and a shelf for the guild's translations. Quiet and lived-in.",
+   "price": 150,
+   "needs": {},
+   "comfort": 1,
+   "plots": [
+    "rg_rune_house"
+   ]
   }
  ],
  "party": {

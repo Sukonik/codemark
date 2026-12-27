@@ -2484,6 +2484,7 @@ export function openPlotHome(plotId) {
   if (bp.castle) return openCastle(def.name, [upgradesTab(plotId)]);
   if (bp.income) return dialog([[def.name, `A roofed stall with a rented hand. It earns ${bp.income} gold every morning, paid when the day turns.`]]);
   const ups = upgradesTab(plotId);
+  if (def.furnish) return openSheet(def.name, [homeTab('Home', `${bp.name}. Rest here to heal and pass the time, share the table with the guild and furnish it.`), ups, furnishTab(plotId)]);   // v0.46.28: the Rune House takes furniture
   if (def.place === G.H2().place) return openSheet(def.name, [homeTab(), ups, furnishTab(plotId), neighborsTab()]);   // v0.26.3: Yuhold homes
   openSheet(def.name, [homeTab('Home', `${bp.name}. Rest here to heal and pass the time.`), ups]);   // v0.27.1: every home shows what you have added to it
 }
@@ -2505,7 +2506,7 @@ function furnishTab(plotId) {
     id: 'furnish', label: 'Furnish',
     render: () => {
       const own = G.furnishedSets(plotId), H = G.H2();
-      const rows = H.sets.map(s => { const has = own.includes(s.id), why = has ? '' : G.furnishWhy(plotId, s.id);
+      const rows = G.furnishSetsFor(plotId).map(s => { const has = own.includes(s.id), why = has ? '' : G.furnishWhy(plotId, s.id);
         return `<li class="row"><span class="grow"><b>${esc(s.name)}</b><small>${esc(s.blurb)}<br>Comfort +${s.comfort} · ${Object.entries(s.needs || {}).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ')} · ${G.deal(s.price, 'property')} gold</small>${why && !has ? `<small class="note">${esc(why)}</small>` : ''}</span>${has ? '<span class="num">In the home</span>' : `<button class="primary" data-furn="${s.id}" ${why ? 'disabled' : ''}>Furnish</button>`}</li>`; }).join('');
       return `<p>Comfort in this home: <b>${G.plotComfort(plotId)}</b>. All Yuhold homes together: <b>${G.yhComfort()}</b>. Comfort is what makes a block party worth it.</p><ul class="list">${rows}</ul>`;
     },

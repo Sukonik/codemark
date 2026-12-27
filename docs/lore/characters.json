@@ -14167,6 +14167,123 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Elric Salvewick",
+    "where": "Markmel City",
+    "who": "Royal Physician.",
+    "unique": "A person of Markmel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Markmel"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Corliss Coinwright",
+    "where": "Markmel City",
+    "who": "Royal Treasurer.",
+    "unique": "A person of Markmel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Markmel"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Odilia Quillmark",
+    "where": "Markmel City",
+    "who": "Royal Historian.",
+    "unique": "A person of Markmel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Markmel"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ela Veyrune",
+    "where": "Markmel City",
+    "who": "Royal Knight and sword instructor.",
+    "unique": "A person of Markmel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Markmel"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Sada Tidebreaker",
+    "where": "Markmel City",
+    "who": "Coastal beastfolk warrior.",
+    "unique": "A person of Markmel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Markmel"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Fal Whiteclaw",
+    "where": "Markmel City",
+    "who": "Tigerfolk martial artist.",
+    "unique": "A person of Markmel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Markmel"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Asha Whiteclaw",
+    "where": "Markmel City",
+    "who": "Tigerfolk healer.",
+    "unique": "A person of Markmel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Markmel"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Syna Threadwell",
+    "where": "Markmel City",
+    "who": "Rune tailor and magical artisan.",
+    "unique": "A person of Markmel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Markmel"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Oma Hengen",
+    "where": "Markmel City",
+    "who": "Veteran martial arts instructor.",
+    "unique": "A person of Markmel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Markmel"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },

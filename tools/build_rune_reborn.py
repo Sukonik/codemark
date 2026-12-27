@@ -36,6 +36,7 @@ hx, hy, hx1, hy1 = S2["rune_house"]
 upsert(WJ["buildings"], {"id": "rune_house_site", "name": "Rune Guild building site", "kind": "hall", "look": "leanto", "x": hx, "y": hy, "w": hx1 - hx + 1, "h": hy1 - hy + 1, "roof": "#8a6a3a", "door": [hx + 3, hy1 + 1], "keeper": "Nobody", "needFlag": "runeBuilding", "hideFlag": "runeGuildBuilt",
                          "lines": ["The shared house is going up. A frame, a roof half tiled and a pile of window glass wrapped in straw."]})
 RG["facilities"] = {k: {"footprint": fp, "building": bid} for bid, _, fp, *_ in FAC for k in [fp]}; RG["facilities"]["rune_house"] = {"footprint": "rune_house", "plot": "rg_rune_house"}
+RG["occupation"] = {"refuge": "rune_keep", "fallback": "rune_guild_hall", "note": "During the future Mori liberation the Rune Keep (if built) is the resistance headquarters; players who never rebuilt use the original hall. Guild ownership, payments and construction state are never changed by it."}
 RG["build"] = {"cost": 1000, "minutes": 1440, "builder": "benji_timberwell"}
 RG["mail"] = {
   "offer": {"from": "Benji Timberwell", "place": "Mori Island", "subject": "Reconstruction of the Rune Guild", "body": [
@@ -103,8 +104,14 @@ BZ["shops"]["rune_blacksmith"] = {"keeper": "Mara Ironpetal", "greeting": "The a
 # ---- 4. the Rune House: a granted plot (rest, storage, furnishing), and the quests
 hx0, hy0, hx2, hy2 = S2["rune_house"]
 upsert(LJ["plots"], {"id": "rg_rune_house", "name": "The Rune House", "place": "rune_guild", "rect": [hx0, hy0, hx2 - hx0 + 1, hy2 - hy0 + 1], "size": "medium", "price": 0, "seller": "Benji Timberwell", "prebuilt": "rune_house", "grant": "runeGuildBuilt", "needFlag": "runeGuildBuilt", "unique": True,
-  "blurb": "The shared house of the Rune Guild, built on the east side of the meadow. Free to stay in. Rest and sleep here, keep your things here, furnish it, and share the table with Yu, Mara, Rai and Sia. It does not count against your estates."})
+  "furnish": True, "blurb": "The shared house of the Rune Guild, built on the east side of the meadow. Free to stay in. Rest and sleep here, keep your things here, furnish it, and share the table with Yu, Mara, Rai and Sia. It does not count against your estates."})
 upsert(LJ["blueprints"], {"id": "rune_house", "name": "The Rune House", "sizes": ["medium"], "level": 2, "roof": BLUE, "site": "rg_rune_house", "blurb": "A broad stone house with a blue roof, silver runes over the door and a table long enough for the whole guild. Rest and sleep here.", "stages": [{"name": "Finished by Benji's crew", "needs": {}, "xp": 0, "minutes": 0}]})
+H2 = load("data/housing2.json")
+for s in ({"id": "rune_hearth", "name": "Rune Hearth", "blurb": "A broad stone hearth cut with a ring of silver runes. A whetstone is left on the mantel each morning.", "price": 180, "needs": {"stone": 4}, "comfort": 2, "gives": {"whetstone": 1}, "plots": ["rg_rune_house"]},
+          {"id": "guild_table", "name": "The Long Table", "blurb": "A table long enough for the whole guild, and four mismatched chairs. A loaf is on it every morning.", "price": 240, "needs": {"plank": 4}, "comfort": 2, "gives": {"bread": 1}, "plots": ["rg_rune_house"]},
+          {"id": "reading_nook", "name": "Rai's Reading Nook", "blurb": "A window seat, a lamp and a shelf for the guild's translations. Quiet and lived-in.", "price": 150, "needs": {}, "comfort": 1, "plots": ["rg_rune_house"]}):
+    H2["sets"] = [x for x in H2["sets"] if x["id"] != s["id"]] + [s]
+save("data/housing2.json", H2)
 QID = "rune_guild_reborn"
 upsert(QZ["quests"], {"id": QID, "title": "The Rune Guild Reborn", "giver": "benji_timberwell", "kind": "chain", "mapPin": True, "appearsWhen": [{"type": "flag", "id": "runeOffered"}],
  "hint": "Benji Timberwell has the plans. The Rune Guild expansion needs 1,000 gold.",
