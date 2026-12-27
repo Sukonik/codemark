@@ -1534,14 +1534,6 @@
      }
     },
     {
-     "id": "sell_map_aldermark",
-     "name": "Chart of Aldermark",
-     "price": 80,
-     "give": {
-      "map_aldermark": 1
-     }
-    },
-    {
      "id": "buy_wd_formal",
      "name": "Court formal (wardrobe)",
      "price": 150,
@@ -1587,6 +1579,14 @@
      "price": 35,
      "give": {
       "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "sell_map_aldermark",
+     "name": "Chart of Aldermark",
+     "price": 80,
+     "give": {
+      "map_aldermark": 1
      }
     }
    ]
@@ -1946,14 +1946,6 @@
      }
     },
     {
-     "id": "sell_map_lyceria",
-     "name": "Chart of Lyceria",
-     "price": 100,
-     "give": {
-      "map_lyceria": 1
-     }
-    },
-    {
      "id": "buy_wd_casual_tee",
      "name": "Jeans and tee (wardrobe)",
      "price": 40,
@@ -1991,6 +1983,14 @@
      "price": 35,
      "give": {
       "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "sell_map_lyceria",
+     "name": "Chart of Lyceria",
+     "price": 100,
+     "give": {
+      "map_lyceria": 1
      }
     }
    ],
@@ -2210,14 +2210,6 @@
      }
     },
     {
-     "id": "sell_map_voltgard",
-     "name": "Chart of Voltgard and the Barren Reach",
-     "price": 120,
-     "give": {
-      "map_voltgard": 1
-     }
-    },
-    {
      "id": "buy_wd_casual_tee",
      "name": "Jeans and tee (wardrobe)",
      "price": 40,
@@ -2271,6 +2263,14 @@
      "price": 10,
      "give": {
       "spring_water": 1
+     }
+    },
+    {
+     "id": "sell_map_voltgard",
+     "name": "Chart of Voltgard and the Barren Reach",
+     "price": 120,
+     "give": {
+      "map_voltgard": 1
      }
     }
    ]
@@ -3368,14 +3368,6 @@
      }
     },
     {
-     "id": "sell_map_yuhold",
-     "name": "Chart of Yuhold and Hammerdeep",
-     "price": 140,
-     "give": {
-      "map_yuhold": 1
-     }
-    },
-    {
      "id": "buy_wd_swim_onepiece",
      "name": "Halter one-piece (wardrobe)",
      "price": 45,
@@ -3549,6 +3541,14 @@
      "price": 35,
      "give": {
       "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "sell_map_yuhold",
+     "name": "Chart of Yuhold and Hammerdeep",
+     "price": 140,
+     "give": {
+      "map_yuhold": 1
      }
     }
    ]
@@ -15582,6 +15582,1409 @@
      "blurb": "Sleep until 6 am. Open after 6 pm."
     }
    ]
+  },
+  "mk_armory": {
+   "forge": true,
+   "keeper": "Brann Hammerfield",
+   "greeting": "Welcome to the Royal Armory. Bring coin and a story.",
+   "proposed": true
+  },
+  "mk_inn": {
+   "keeper": "Edda Brightwell",
+   "greeting": "Welcome to The Crown Inn. There is a hot meal and a soft bed for anyone with coin and manners.",
+   "proposed": true,
+   "buys": [
+    "bread",
+    "rice",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "mk_inn_stew",
+     "name": "Hearty stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "buy_mk_inn_tea",
+     "name": "Green tea",
+     "price": 8,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A seat by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room for the night",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "mk_market": {
+   "keeper": "Olin Cartwright",
+   "greeting": "Everything on the table is today's. Help yourself to a smell.",
+   "proposed": true,
+   "buys": [
+    "honey",
+    "berry_jam"
+   ],
+   "sells": [
+    {
+     "id": "buy_mk_market_bread",
+     "name": "Bread",
+     "price": 10,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_mk_market_cheese",
+     "name": "Cheese",
+     "price": 24,
+     "give": {
+      "cheese": 1
+     }
+    },
+    {
+     "id": "buy_mk_market_honey",
+     "name": "Honey",
+     "price": 20,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "buy_mk_market_apple_tart",
+     "name": "Apple tart",
+     "price": 30,
+     "give": {
+      "apple_tart": 1
+     }
+    }
+   ],
+   "hours": [
+    7,
+    19
+   ],
+   "closed": "The shutters are down. Olin Cartwright opens at 7 am and closes at 7 pm."
+  },
+  "mh_fish": {
+   "keeper": "Nell Brinewood",
+   "greeting": "Caught this morning, laid out on ice.",
+   "proposed": true,
+   "buys": [
+    "mackerel",
+    "snapper",
+    "smoked_fish",
+    "pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_mh_fish_mackerel",
+     "name": "Mackerel",
+     "price": 14,
+     "give": {
+      "mackerel": 1
+     }
+    },
+    {
+     "id": "buy_mh_fish_snapper",
+     "name": "Snapper",
+     "price": 18,
+     "give": {
+      "snapper": 1
+     }
+    },
+    {
+     "id": "buy_mh_fish_smoked_fish",
+     "name": "Smoked fish",
+     "price": 16,
+     "give": {
+      "smoked_fish": 1
+     }
+    },
+    {
+     "id": "buy_mh_fish_sea_salt",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ],
+   "hours": [
+    6,
+    15
+   ],
+   "closed": "The shutters are down. Nell Brinewood opens at 6 am and closes at 3 pm."
+  },
+  "tw_nets": {
+   "keeper": "Ansel Netter",
+   "greeting": "Caught this morning, laid out on ice.",
+   "proposed": true,
+   "buys": [
+    "mackerel",
+    "snapper",
+    "smoked_fish",
+    "pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_tw_nets_mackerel",
+     "name": "Mackerel",
+     "price": 14,
+     "give": {
+      "mackerel": 1
+     }
+    },
+    {
+     "id": "buy_tw_nets_snapper",
+     "name": "Snapper",
+     "price": 18,
+     "give": {
+      "snapper": 1
+     }
+    },
+    {
+     "id": "buy_tw_nets_smoked_fish",
+     "name": "Smoked fish",
+     "price": 16,
+     "give": {
+      "smoked_fish": 1
+     }
+    },
+    {
+     "id": "buy_tw_nets_sea_salt",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ],
+   "hours": [
+    6,
+    15
+   ],
+   "closed": "The shutters are down. Ansel Netter opens at 6 am and closes at 3 pm."
+  },
+  "oe_orchard": {
+   "keeper": "Fern Applegate",
+   "greeting": "Fresh from the fields. Welcome to Applegate Orchard.",
+   "proposed": true,
+   "buys": [
+    "rice",
+    "honey",
+    "berry_jam"
+   ],
+   "sells": [
+    {
+     "id": "buy_oe_orchard_rice",
+     "name": "Rice",
+     "price": 8,
+     "give": {
+      "rice": 1
+     }
+    },
+    {
+     "id": "buy_oe_orchard_honey",
+     "name": "Honey",
+     "price": 20,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "buy_oe_orchard_berry_jam",
+     "name": "Berry jam",
+     "price": 18,
+     "give": {
+      "berry_jam": 1
+     }
+    },
+    {
+     "id": "buy_oe_orchard_apple_tart",
+     "name": "Apple tart",
+     "price": 30,
+     "give": {
+      "apple_tart": 1
+     }
+    }
+   ],
+   "hours": [
+    7,
+    18
+   ],
+   "closed": "The shutters are down. Fern Applegate opens at 7 am and closes at 6 pm."
+  },
+  "oe_barn": {
+   "keeper": "Wat Barleycorn",
+   "greeting": "Fresh from the fields. Welcome to Barleycorn Farm.",
+   "proposed": true,
+   "buys": [
+    "rice",
+    "honey",
+    "berry_jam"
+   ],
+   "sells": [
+    {
+     "id": "buy_oe_barn_rice",
+     "name": "Rice",
+     "price": 8,
+     "give": {
+      "rice": 1
+     }
+    },
+    {
+     "id": "buy_oe_barn_honey",
+     "name": "Honey",
+     "price": 20,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "buy_oe_barn_berry_jam",
+     "name": "Berry jam",
+     "price": 18,
+     "give": {
+      "berry_jam": 1
+     }
+    },
+    {
+     "id": "buy_oe_barn_apple_tart",
+     "name": "Apple tart",
+     "price": 30,
+     "give": {
+      "apple_tart": 1
+     }
+    }
+   ],
+   "hours": [
+    7,
+    18
+   ],
+   "closed": "The shutters are down. Wat Barleycorn opens at 7 am and closes at 6 pm."
+  },
+  "gf_inn": {
+   "keeper": "Dessa Greenleaf",
+   "greeting": "Welcome to The Reed and Barley Inn. There is a hot meal and a soft bed for anyone with coin and manners.",
+   "proposed": true,
+   "buys": [
+    "bread",
+    "rice",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "gf_inn_stew",
+     "name": "Hearty stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "buy_gf_inn_tea",
+     "name": "Green tea",
+     "price": 8,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A seat by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room for the night",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "gf_granary": {
+   "keeper": "Hob Furrow",
+   "greeting": "Fresh from the fields. Welcome to Greenford Granary.",
+   "proposed": true,
+   "buys": [
+    "rice",
+    "honey",
+    "berry_jam"
+   ],
+   "sells": [
+    {
+     "id": "buy_gf_granary_rice",
+     "name": "Rice",
+     "price": 8,
+     "give": {
+      "rice": 1
+     }
+    },
+    {
+     "id": "buy_gf_granary_honey",
+     "name": "Honey",
+     "price": 20,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "buy_gf_granary_berry_jam",
+     "name": "Berry jam",
+     "price": 18,
+     "give": {
+      "berry_jam": 1
+     }
+    },
+    {
+     "id": "buy_gf_granary_apple_tart",
+     "name": "Apple tart",
+     "price": 30,
+     "give": {
+      "apple_tart": 1
+     }
+    }
+   ],
+   "hours": [
+    7,
+    18
+   ],
+   "closed": "The shutters are down. Hob Furrow opens at 7 am and closes at 6 pm."
+  },
+  "ab_inn": {
+   "keeper": "Ivy Rushton",
+   "greeting": "Welcome to The Stone Arch Inn. There is a hot meal and a soft bed for anyone with coin and manners.",
+   "proposed": true,
+   "buys": [
+    "bread",
+    "rice",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "ab_inn_stew",
+     "name": "Hearty stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "buy_ab_inn_tea",
+     "name": "Green tea",
+     "price": 8,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A seat by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room for the night",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "ab_ferry": {
+   "keeper": "Pol Ashworth",
+   "greeting": "Welcome to Ashbridge Ferry and Barge. Take your time.",
+   "proposed": true,
+   "buys": [
+    "honey",
+    "rice"
+   ],
+   "sells": [
+    {
+     "id": "buy_ab_ferry_bread",
+     "name": "Bread",
+     "price": 10,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_ab_ferry_cheese",
+     "name": "Cheese",
+     "price": 24,
+     "give": {
+      "cheese": 1
+     }
+    },
+    {
+     "id": "buy_ab_ferry_rice",
+     "name": "Rice",
+     "price": 8,
+     "give": {
+      "rice": 1
+     }
+    },
+    {
+     "id": "buy_ab_ferry_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "hours": [
+    8,
+    19
+   ],
+   "closed": "The shutters are down. Pol Ashworth opens at 8 am and closes at 7 pm."
+  },
+  "gw_inn": {
+   "keeper": "Cora Pennywise",
+   "greeting": "Welcome to The Counting Table Inn. There is a hot meal and a soft bed for anyone with coin and manners.",
+   "proposed": true,
+   "buys": [
+    "bread",
+    "rice",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "gw_inn_stew",
+     "name": "Hearty stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "buy_gw_inn_tea",
+     "name": "Green tea",
+     "price": 8,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A seat by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room for the night",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "gw_arcade": {
+   "keeper": "Sera Goldsby",
+   "greeting": "Welcome to Merchants' Arcade. Everything has a price and I will tell you honestly what it is.",
+   "proposed": true,
+   "buys": [
+    "pearl",
+    "silk_bolt",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_gw_arcade_silk_bolt",
+     "name": "Silk bolt",
+     "price": 70,
+     "give": {
+      "silk_bolt": 1
+     }
+    },
+    {
+     "id": "buy_gw_arcade_sea_salt",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    },
+    {
+     "id": "buy_gw_arcade_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_gw_arcade_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 30,
+     "give": {
+      "herbal_tonic": 1
+     }
+    }
+   ],
+   "hours": [
+    9,
+    19
+   ],
+   "closed": "The shutters are down. Sera Goldsby opens at 9 am and closes at 7 pm."
+  },
+  "gw_exchange": {
+   "keeper": "Dov Tallyman",
+   "greeting": "Welcome to Goldwick Exchange. Everything has a price and I will tell you honestly what it is.",
+   "proposed": true,
+   "buys": [
+    "pearl",
+    "silk_bolt",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_gw_exchange_silk_bolt",
+     "name": "Silk bolt",
+     "price": 70,
+     "give": {
+      "silk_bolt": 1
+     }
+    },
+    {
+     "id": "buy_gw_exchange_sea_salt",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    },
+    {
+     "id": "buy_gw_exchange_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_gw_exchange_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 30,
+     "give": {
+      "herbal_tonic": 1
+     }
+    }
+   ],
+   "hours": [
+    9,
+    19
+   ],
+   "closed": "The shutters are down. Dov Tallyman opens at 9 am and closes at 7 pm."
+  },
+  "sb_inn": {
+   "keeper": "Wick Tinker",
+   "greeting": "Welcome to The Cold Anvil Inn. There is a hot meal and a soft bed for anyone with coin and manners.",
+   "proposed": true,
+   "buys": [
+    "bread",
+    "rice",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "sb_inn_stew",
+     "name": "Hearty stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "buy_sb_inn_tea",
+     "name": "Green tea",
+     "price": 8,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A seat by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room for the night",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "sb_armorers": {
+   "keeper": "Hild Forgewright",
+   "greeting": "Welcome to Forgewright Armorers. Take your time.",
+   "proposed": true,
+   "buys": [
+    "honey",
+    "rice"
+   ],
+   "sells": [
+    {
+     "id": "buy_sb_armorers_bread",
+     "name": "Bread",
+     "price": 10,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_sb_armorers_cheese",
+     "name": "Cheese",
+     "price": 24,
+     "give": {
+      "cheese": 1
+     }
+    },
+    {
+     "id": "buy_sb_armorers_rice",
+     "name": "Rice",
+     "price": 8,
+     "give": {
+      "rice": 1
+     }
+    },
+    {
+     "id": "buy_sb_armorers_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "hours": [
+    8,
+    19
+   ],
+   "closed": "The shutters are down. Hild Forgewright opens at 8 am and closes at 7 pm."
+  },
+  "sb_smithy": {
+   "forge": true,
+   "keeper": "Garrick Anvilson",
+   "greeting": "Welcome to the Silverbrook Smithy. Bring coin and a story.",
+   "proposed": true
+  },
+  "om_inn": {
+   "keeper": "Bess Millpond",
+   "greeting": "Welcome to The Lakeside Oak Inn. There is a hot meal and a soft bed for anyone with coin and manners.",
+   "proposed": true,
+   "buys": [
+    "bread",
+    "rice",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "om_inn_stew",
+     "name": "Hearty stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "buy_om_inn_tea",
+     "name": "Green tea",
+     "price": 8,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A seat by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room for the night",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "om_mill": {
+   "keeper": "Tuck Hazel",
+   "greeting": "Fresh from the fields. Welcome to Millpond Mill.",
+   "proposed": true,
+   "buys": [
+    "rice",
+    "honey",
+    "berry_jam"
+   ],
+   "sells": [
+    {
+     "id": "buy_om_mill_rice",
+     "name": "Rice",
+     "price": 8,
+     "give": {
+      "rice": 1
+     }
+    },
+    {
+     "id": "buy_om_mill_honey",
+     "name": "Honey",
+     "price": 20,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "buy_om_mill_berry_jam",
+     "name": "Berry jam",
+     "price": 18,
+     "give": {
+      "berry_jam": 1
+     }
+    },
+    {
+     "id": "buy_om_mill_apple_tart",
+     "name": "Apple tart",
+     "price": 30,
+     "give": {
+      "apple_tart": 1
+     }
+    }
+   ],
+   "hours": [
+    7,
+    18
+   ],
+   "closed": "The shutters are down. Tuck Hazel opens at 7 am and closes at 6 pm."
+  },
+  "wh_inn": {
+   "keeper": "Ruth Waymark",
+   "greeting": "Welcome to The Wayfarer's Rest. There is a hot meal and a soft bed for anyone with coin and manners.",
+   "proposed": true,
+   "buys": [
+    "bread",
+    "rice",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "wh_inn_stew",
+     "name": "Hearty stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "buy_wh_inn_tea",
+     "name": "Green tea",
+     "price": 8,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A seat by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room for the night",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "wh_maps": {
+   "keeper": "Ola Roadwise",
+   "greeting": "A chart is cheaper than getting lost. Usually.",
+   "proposed": true,
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wh_maps_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 30,
+     "give": {
+      "herbal_tonic": 1
+     }
+    },
+    {
+     "id": "buy_wh_maps_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "sell_map_kingdom_10",
+     "name": "Chart of Kingdom 10",
+     "price": 120,
+     "give": {
+      "map_kingdom_10": 1
+     }
+    }
+   ],
+   "hours": [
+    8,
+    18
+   ],
+   "closed": "The shutters are down. Ola Roadwise opens at 8 am and closes at 6 pm."
+  },
+  "wh_traders": {
+   "keeper": "Kit Packwell",
+   "greeting": "Welcome to Westhaven Trading Post. Everything has a price and I will tell you honestly what it is.",
+   "proposed": true,
+   "buys": [
+    "pearl",
+    "silk_bolt",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_wh_traders_silk_bolt",
+     "name": "Silk bolt",
+     "price": 70,
+     "give": {
+      "silk_bolt": 1
+     }
+    },
+    {
+     "id": "buy_wh_traders_sea_salt",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    },
+    {
+     "id": "buy_wh_traders_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_wh_traders_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 30,
+     "give": {
+      "herbal_tonic": 1
+     }
+    }
+   ],
+   "hours": [
+    9,
+    19
+   ],
+   "closed": "The shutters are down. Kit Packwell opens at 9 am and closes at 7 pm."
+  },
+  "zc_inn": {
+   "keeper": "Odette Gilder",
+   "greeting": "Welcome to The Gilded Lantern Inn. There is a hot meal and a soft bed for anyone with coin and manners.",
+   "proposed": true,
+   "buys": [
+    "bread",
+    "rice",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "zc_inn_stew",
+     "name": "Hearty stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "buy_zc_inn_tea",
+     "name": "Green tea",
+     "price": 8,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A seat by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room for the night",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "zc_arcade": {
+   "keeper": "Cosima Velvet",
+   "greeting": "Welcome to The Velvet Arcade. Everything has a price and I will tell you honestly what it is.",
+   "proposed": true,
+   "buys": [
+    "pearl",
+    "silk_bolt",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_zc_arcade_silk_bolt",
+     "name": "Silk bolt",
+     "price": 70,
+     "give": {
+      "silk_bolt": 1
+     }
+    },
+    {
+     "id": "buy_zc_arcade_sea_salt",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    },
+    {
+     "id": "buy_zc_arcade_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_zc_arcade_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 30,
+     "give": {
+      "herbal_tonic": 1
+     }
+    }
+   ],
+   "hours": [
+    9,
+    19
+   ],
+   "closed": "The shutters are down. Cosima Velvet opens at 9 am and closes at 7 pm."
+  },
+  "zc_ledger": {
+   "keeper": "Fabian Ledger",
+   "greeting": "Welcome to Ledger and Co. Bank. Everything has a price and I will tell you honestly what it is.",
+   "proposed": true,
+   "buys": [
+    "pearl",
+    "silk_bolt",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_zc_ledger_silk_bolt",
+     "name": "Silk bolt",
+     "price": 70,
+     "give": {
+      "silk_bolt": 1
+     }
+    },
+    {
+     "id": "buy_zc_ledger_sea_salt",
+     "name": "Sea salt",
+     "price": 8,
+     "give": {
+      "sea_salt": 1
+     }
+    },
+    {
+     "id": "buy_zc_ledger_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_zc_ledger_herbal_tonic",
+     "name": "Herbal tonic",
+     "price": 30,
+     "give": {
+      "herbal_tonic": 1
+     }
+    }
+   ],
+   "hours": [
+    9,
+    19
+   ],
+   "closed": "The shutters are down. Fabian Ledger opens at 9 am and closes at 7 pm."
+  },
+  "fc_inn": {
+   "keeper": "Gwen Stonehearth",
+   "greeting": "Welcome to The Silver Shield Inn. There is a hot meal and a soft bed for anyone with coin and manners.",
+   "proposed": true,
+   "buys": [
+    "bread",
+    "rice",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "fc_inn_stew",
+     "name": "Hearty stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "buy_fc_inn_tea",
+     "name": "Green tea",
+     "price": 8,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A seat by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room for the night",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "fc_smithy": {
+   "forge": true,
+   "keeper": "Dunstan Silverhand",
+   "greeting": "Welcome to the Silver Forge. Bring coin and a story.",
+   "proposed": true
+  },
+  "cl_markmel_cloth": {
+   "keeper": "Lena Hartwick",
+   "greeting": "Court cuts and country comfort. Tap a look in the mirror to see it on you before you buy.",
+   "proposed": true,
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_casual_tee",
+     "name": "Jeans and tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_casual_tee": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_flannel",
+     "name": "Ripped jeans and flannel (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_casual_flannel": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_sporty",
+     "name": "Tight sporty look (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_casual_sporty": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_leather",
+     "name": "Leather jacket and navy jeans (wardrobe)",
+     "price": 85,
+     "give": {
+      "wd_casual_leather": 1
+     }
+    },
+    {
+     "id": "buy_wd_casual_tank",
+     "name": "Tank, shorts and sandals (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_formal",
+     "name": "Court formal (wardrobe)",
+     "price": 150,
+     "give": {
+      "wd_formal": 1
+     }
+    },
+    {
+     "id": "bundle_casual",
+     "name": "Casual capsule: all five everyday looks",
+     "price": 190,
+     "give": {
+      "wd_casual_tee": 1,
+      "wd_casual_flannel": 1,
+      "wd_casual_sporty": 1,
+      "wd_casual_leather": 1,
+      "wd_casual_tank": 1
+     }
+    },
+    {
+     "id": "buy_wd_mk_harvest",
+     "name": "Melos Fashions harvest tee (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_mk_harvest": 1
+     }
+    },
+    {
+     "id": "buy_wd_mk_rider",
+     "name": "Melos Fashions rider's leathers (wardrobe)",
+     "price": 80,
+     "give": {
+      "wd_mk_rider": 1
+     }
+    }
+   ],
+   "clothing": true,
+   "hours": [
+    9,
+    20
+   ],
+   "closed": "The shutters are down. Lena Hartwick opens at 9 am and closes at 8 pm."
+  },
+  "cl_markmel_swim": {
+   "keeper": "Cade Seaborne",
+   "greeting": "The bay is gentle today. What are we swimming in?",
+   "proposed": true,
+   "buys": [],
+   "sells": [
+    {
+     "id": "buy_wd_swim_onepiece",
+     "name": "Halter one-piece (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_onepiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_twopiece",
+     "name": "Athletic two-piece (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_twopiece": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sport",
+     "name": "Sport rash top and shorts (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_trunks",
+     "name": "Swim trunks (wardrobe)",
+     "price": 30,
+     "give": {
+      "wd_swim_trunks": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_board",
+     "name": "Board shorts and open shirt (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_board": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_halter",
+     "name": "Halter two-piece (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_halter": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_retro",
+     "name": "Retro high-neck (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_retro": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_sarong",
+     "name": "Sarong set (wardrobe)",
+     "price": 60,
+     "give": {
+      "wd_swim_sarong": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_racer",
+     "name": "Racerback suit (wardrobe)",
+     "price": 45,
+     "give": {
+      "wd_swim_racer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_ruffle",
+     "name": "Ruffle top and high waist (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_ruffle": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_surf",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_surf": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_jammer",
+     "name": "Racing jammers (wardrobe)",
+     "price": 40,
+     "give": {
+      "wd_swim_jammer": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_brief",
+     "name": "Racing brief (wardrobe)",
+     "price": 35,
+     "give": {
+      "wd_swim_brief": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_longrash",
+     "name": "Long-sleeve rash guard (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_longrash": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_wetsuit",
+     "name": "Surf shorty (wardrobe)",
+     "price": 65,
+     "give": {
+      "wd_swim_wetsuit": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_floral",
+     "name": "Floral open shirt (wardrobe)",
+     "price": 55,
+     "give": {
+      "wd_swim_floral": 1
+     }
+    },
+    {
+     "id": "buy_wd_swim_cargo",
+     "name": "Cargo shorts and tank (wardrobe)",
+     "price": 50,
+     "give": {
+      "wd_swim_cargo": 1
+     }
+    },
+    {
+     "id": "bundle_her_beach",
+     "name": "Her beach bundle: one-piece, two-piece and sport set",
+     "price": 100,
+     "give": {
+      "wd_swim_onepiece": 1,
+      "wd_swim_twopiece": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "bundle_his_beach",
+     "name": "His beach bundle: trunks, board shorts and sport set",
+     "price": 90,
+     "give": {
+      "wd_swim_trunks": 1,
+      "wd_swim_board": 1,
+      "wd_swim_sport": 1
+     }
+    },
+    {
+     "id": "buy_wd_mk_bay",
+     "name": "Melos Bay trunks (wardrobe)",
+     "price": 34,
+     "give": {
+      "wd_mk_bay": 1
+     }
+    },
+    {
+     "id": "buy_wd_mk_wrap",
+     "name": "Melos Bay beach wrap (wardrobe)",
+     "price": 52,
+     "give": {
+      "wd_mk_wrap": 1
+     }
+    }
+   ],
+   "swimshop": true,
+   "hours": [
+    9,
+    20
+   ],
+   "closed": "The shutters are down. Cade Seaborne opens at 9 am and closes at 8 pm."
   }
  },
  "investments": [

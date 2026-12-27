@@ -383,6 +383,18 @@
    ],
    "level": 1,
    "blurb": "Calm, warm water between two quiet islands. Buoys with paper lanterns mark the lane."
+  },
+  {
+   "id": "sz_k10_north_coast",
+   "name": "The Kingdom 10 coast",
+   "rect": [
+    262,
+    649,
+    912,
+    668
+   ],
+   "level": 2,
+   "blurb": "Open water off the north coast of Kingdom 10. Fishing boats and the Southern Ferry keep to the buoys."
   }
  ],
  "hazardNote": "v0.45.1 (DRAFT). Zone hazards while sailing: current (a slow push), fog (slower at the listed hours), squall and scrape (a hit now and then, softened by your boat; never below 1 health). Edit numbers here."

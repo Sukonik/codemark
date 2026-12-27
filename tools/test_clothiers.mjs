@@ -5,7 +5,7 @@ import * as G from '../js/state.js';
 const rd = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 G.setData(Object.fromEntries(fs.readdirSync(new URL('../data/', import.meta.url)).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).map(f => [f === 'businesses' ? 'biz' : f, rd('data/' + f + '.json')])));
 const D = G.D, W = D.world, N0 = W.north.rows.length, rows = [...W.north.rows, ...W.rows], t = (x, y) => rows[y + N0]?.[x];
-const cl = W.buildings.filter(b => b.id.startsWith('cl_')); assert.equal(cl.length, 32, '13 hubs plus UNIMODE and SHOHAN SUN (v0.46.4) and four island shops (v0.46.16)');
+const cl = W.buildings.filter(b => b.id.startsWith('cl_')); assert.equal(cl.length, 34, '13 hubs plus UNIMODE and SHOHAN SUN (v0.46.4), four island shops (v0.46.16) and Markmel (v0.46.17)');
 const HUB = { kingsreach: 'Aldermark', lyceria: 'Lyceria', voltgard: 'Voltgard', yuhold: 'Yuhold', tirtana: 'Thalassor', lumot: 'Shademere', bluepier: 'Oriomark', nanhai: 'Kingdom 8', dr_tangelo: "Dragon's Reach", ws_city: 'Wisdom', saltby: 'frontier', cairn: 'frontier' };
 for (const hub of Object.keys(HUB)) for (const kind of ['cloth', 'swim']) { const b = cl.find(x => x.id === `cl_${hub}_${kind}`); assert.ok(b && b.kind === 'shop', hub + ' ' + kind); assert.ok(D.biz.shops[b.id]?.sells?.length >= 6, b.id + ' has stock'); }
 const walk = c => '.,:%=nj'.includes(c) && c !== undefined;

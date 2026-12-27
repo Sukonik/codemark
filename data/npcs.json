@@ -23742,6 +23742,1287 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 southern islands",
    "quest": "southern_charter"
+  },
+  {
+   "id": "lena_hartwick",
+   "name": "Lena Hartwick",
+   "x": 408,
+   "y": 724,
+   "cloak": "#7a4a8a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Melos Fashions",
+   "where": "Markmel City, Kingdom 10",
+   "lines": [
+    "Lena here, at the Melos Fashions. Court cuts and country comfort, side by side. Open 9 am to 8 pm.",
+    "The whole city is watching the south. We say nothing and sharpen everything."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Melos Fashions. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "steward_percy_vane",
+   "name": "Percy Vane",
+   "x": 399,
+   "y": 724,
+   "cloak": "#5a2a7a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Markmel Royal Palace",
+   "where": "Markmel City, Kingdom 10",
+   "lines": [
+    "Percy here, at the Markmel Royal Palace. The palace came through the Rift without a cracked tile. Please do not be the first to crack one.",
+    "Ask anyone in Markmel City about the war and you get a different answer every time. Mine is: be ready, and be kind while you can."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Markmel Royal Palace. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "brann_hammerfield",
+   "name": "Brann Hammerfield",
+   "x": 417,
+   "y": 724,
+   "cloak": "#6a3a2a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Royal Armory",
+   "where": "Markmel City, Kingdom 10",
+   "lines": [
+    "Brann here, at the Royal Armory. The armory lost half its stock in the Rift. We are making it again, slowly.",
+    "I have kept the Royal Armory open through worse than this, and I plan to keep it open through whatever comes next."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Royal Armory. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "captain_alda_stone",
+   "name": "Captain Alda Stone",
+   "x": 425,
+   "y": 724,
+   "cloak": "#4a5a7a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Champions' Hall",
+   "where": "Markmel City, Kingdom 10",
+   "lines": [
+    "Captain here, at the Champions' Hall. The Royal Guard drills in the yard behind this hall. Visitors are welcome to watch and not to comment.",
+    "Markmel City is small, but it remembers who treated it well."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Champions' Hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "cade_seaborne",
+   "name": "Cade Seaborne",
+   "x": 408,
+   "y": 732,
+   "cloak": "#2a8ac8",
+   "skin": "#d8a878",
+   "role": "Keeper of the Melos Bay Swim",
+   "where": "Markmel City, Kingdom 10",
+   "lines": [
+    "Cade here, at the Melos Bay Swim. The bay is gentle in the mornings and the royal beach is open to everyone. Open 9 am to 8 pm.",
+    "Stay a while in Markmel City. Everyone here has a story, and most of them are quite short."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Melos Bay Swim. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "edda_brightwell",
+   "name": "Edda Brightwell",
+   "x": 401,
+   "y": 732,
+   "cloak": "#a8402a",
+   "skin": "#d8a878",
+   "role": "Keeper of the The Crown Inn",
+   "where": "Markmel City, Kingdom 10",
+   "lines": [
+    "Edda here, at the The Crown Inn. The Crown Inn has been the kingdom's front room since before the Rift. Everyone ends up here sooner or later.",
+    "Edda is my name and the The Crown Inn is my living. Between them they keep me out of trouble."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the The Crown Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "olin_cartwright",
+   "name": "Olin Cartwright",
+   "x": 417,
+   "y": 732,
+   "cloak": "#7a5a3a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Crown Market",
+   "where": "Markmel City, Kingdom 10",
+   "lines": [
+    "Olin here, at the Crown Market. Orchard fruit, river fish and the best bread north of the Ash.",
+    "A little advice for Markmel City: be polite to the guards and kinder to the cooks."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Crown Market. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "rector_aldous_penn",
+   "name": "Rector Aldous Penn",
+   "x": 424,
+   "y": 732,
+   "cloak": "#5a6a8a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Council House",
+   "where": "Markmel City, Kingdom 10",
+   "lines": [
+    "Rector here, at the Council House. The Council House is where Markmel argues politely. It is a skill we have in abundance.",
+    "If you hear horns in Markmel City, find a wall and stand behind it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Council House. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "josse_tidewell",
+   "name": "Josse Tidewell",
+   "x": 372,
+   "y": 729,
+   "cloak": "#3a5a7a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Melos Harbor Office",
+   "where": "Melos Harbor, Kingdom 10",
+   "lines": [
+    "Josse here, at the Melos Harbor Office. Berths, tolls and the Southern Ferry timetable, all in the same drawer. Ask politely and I will find the right one.",
+    "Every boat that comes in is a rumor with a hull. Most of the rumors are about the south."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Melos Harbor Office. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "tobin_oarsley",
+   "name": "Tobin Oarsley",
+   "x": 381,
+   "y": 729,
+   "cloak": "#4a6a8a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Southern Ferry House",
+   "where": "Melos Harbor, Kingdom 10",
+   "lines": [
+    "Tobin here, at the Southern Ferry House. The ferry runs to Coralhearth and Moonbell when the weather is polite. I have never known it to be rude.",
+    "Ask anyone in Melos Harbor about the war and you get a different answer every time. Mine is: be ready, and be kind while you can."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Southern Ferry House. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "nell_brinewood",
+   "name": "Nell Brinewood",
+   "x": 372,
+   "y": 737,
+   "cloak": "#5a7a8a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Brinewood Fish Stall",
+   "where": "Melos Harbor, Kingdom 10",
+   "lines": [
+    "Nell here, at the Brinewood Fish Stall. Whatever the boats brought in, fresh and cold. Ask what is best today and I will tell you the truth.",
+    "I have kept the Brinewood Fish Stall open through worse than this, and I plan to keep it open through whatever comes next."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Brinewood Fish Stall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "ansel_netter",
+   "name": "Ansel Netter",
+   "x": 379,
+   "y": 754,
+   "cloak": "#5a6a7a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Tidewatch Net House",
+   "where": "Tidewatch, Kingdom 10",
+   "lines": [
+    "Ansel here, at the Tidewatch Net House. Nets, floats and a good view of every boat that has ever come home late.",
+    "The sea sends us the first news and the worst weather, usually together."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Tidewatch Net House. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "mara_shellcomb",
+   "name": "Mara Shellcomb",
+   "x": 379,
+   "y": 762,
+   "cloak": "#8a6a4a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Tidewatch Hall",
+   "where": "Tidewatch, Kingdom 10",
+   "lines": [
+    "Mara here, at the Tidewatch Hall. Tidewatch Hall hosts every wedding, wake and argument in the village. Sometimes in one afternoon.",
+    "Ask anyone in Tidewatch about the war and you get a different answer every time. Mine is: be ready, and be kind while you can."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Tidewatch Hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "fern_applegate",
+   "name": "Fern Applegate",
+   "x": 463,
+   "y": 730,
+   "cloak": "#7a8a4a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Applegate Orchard",
+   "where": "Orchard End, Kingdom 10",
+   "lines": [
+    "Fern here, at the Applegate Orchard. The apple trees came through the Rift fine. It was the bees we worried about, and they are back.",
+    "Orchards do not care about crowns. That is why we like them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Applegate Orchard. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "wat_barleycorn",
+   "name": "Wat Barleycorn",
+   "x": 463,
+   "y": 738,
+   "cloak": "#7a6a3a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Barleycorn Farm",
+   "where": "Orchard End, Kingdom 10",
+   "lines": [
+    "Wat here, at the Barleycorn Farm. Grain, milk and a rooster that has never been right about the time.",
+    "Ask anyone in Orchard End about the war and you get a different answer every time. Mine is: be ready, and be kind while you can."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Barleycorn Farm. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "dessa_greenleaf",
+   "name": "Dessa Greenleaf",
+   "x": 609,
+   "y": 710,
+   "cloak": "#7a8a4a",
+   "skin": "#d8a878",
+   "role": "Keeper of the The Reed and Barley Inn",
+   "where": "Greenford, Kingdom 10",
+   "lines": [
+    "Dessa here, at the The Reed and Barley Inn. Greenford feeds half the territories. The other half pays us in compliments.",
+    "Markmel, Zelt and Fau each asked us to choose a side this year. We chose lunch."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the The Reed and Barley Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "tam_reeve",
+   "name": "Tam Reeve",
+   "x": 618,
+   "y": 710,
+   "cloak": "#5a6a4a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Reeve's House",
+   "where": "Greenford, Kingdom 10",
+   "lines": [
+    "Tam here, at the Reeve's House. I keep the ledgers and the peace, in that order. Most days I do not have to choose.",
+    "Ask anyone in Greenford about the war and you get a different answer every time. Mine is: be ready, and be kind while you can."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Reeve's House. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "hob_furrow",
+   "name": "Hob Furrow",
+   "x": 609,
+   "y": 718,
+   "cloak": "#9a8a4a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Greenford Granary",
+   "where": "Greenford, Kingdom 10",
+   "lines": [
+    "Hob here, at the Greenford Granary. Every kingdom wants our grain and none of them wants to say please.",
+    "I have kept the Greenford Granary open through worse than this, and I plan to keep it open through whatever comes next."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Greenford Granary. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "ivy_rushton",
+   "name": "Ivy Rushton",
+   "x": 541,
+   "y": 740,
+   "cloak": "#6a6a7a",
+   "skin": "#d8a878",
+   "role": "Keeper of the The Stone Arch Inn",
+   "where": "Ashbridge, Kingdom 10",
+   "lines": [
+    "Ivy here, at the The Stone Arch Inn. Everyone crosses the Ash here sooner or later. I have fed armies and I have fed ducks.",
+    "A bridge belongs to whoever is crossing it. Remember that if anyone tries to claim it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the The Stone Arch Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "pol_ashworth",
+   "name": "Pol Ashworth",
+   "x": 550,
+   "y": 740,
+   "cloak": "#5a7a8a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Ashbridge Ferry and Barge",
+   "where": "Ashbridge, Kingdom 10",
+   "lines": [
+    "Pol here, at the Ashbridge Ferry and Barge. Barges, ropes and good advice about the current. The advice is free, the ropes are not.",
+    "Ask anyone in Ashbridge about the war and you get a different answer every time. Mine is: be ready, and be kind while you can."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Ashbridge Ferry and Barge. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "joss_bridgewater",
+   "name": "Joss Bridgewater",
+   "x": 541,
+   "y": 748,
+   "cloak": "#5a5a6a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Bridge Wardens' Lodge",
+   "where": "Ashbridge, Kingdom 10",
+   "lines": [
+    "Joss here, at the Bridge Wardens' Lodge. The bridge is free to anyone who minds their manners and their weapons. We say so on a sign.",
+    "I have kept the Bridge Wardens' Lodge open through worse than this, and I plan to keep it open through whatever comes next."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Bridge Wardens' Lodge. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "cora_pennywise",
+   "name": "Cora Pennywise",
+   "x": 543,
+   "y": 791,
+   "cloak": "#b89028",
+   "skin": "#d8a878",
+   "role": "Keeper of the The Counting Table Inn",
+   "where": "Goldwick, Kingdom 10",
+   "lines": [
+    "Cora here, at the The Counting Table Inn. Goldwick runs on credit, gossip and good beds. The beds are the honest part.",
+    "We will trade with anyone who pays. Whether we will fight for anyone is a different price."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the The Counting Table Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "sera_goldsby",
+   "name": "Sera Goldsby",
+   "x": 552,
+   "y": 791,
+   "cloak": "#9a7a28",
+   "skin": "#d8a878",
+   "role": "Keeper of the Merchants' Arcade",
+   "where": "Goldwick, Kingdom 10",
+   "lines": [
+    "Sera here, at the Merchants' Arcade. Silks, spices and rumors, all priced by the pound. The rumors are heavier.",
+    "Ask anyone in Goldwick about the war and you get a different answer every time. Mine is: be ready, and be kind while you can."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Merchants' Arcade. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "dov_tallyman",
+   "name": "Dov Tallyman",
+   "x": 543,
+   "y": 799,
+   "cloak": "#b89028",
+   "skin": "#d8a878",
+   "role": "Keeper of the Goldwick Exchange",
+   "where": "Goldwick, Kingdom 10",
+   "lines": [
+    "Dov here, at the Goldwick Exchange. Zelt would like us in its pocket. We would like to remain a purse of our own.",
+    "I have kept the Goldwick Exchange open through worse than this, and I plan to keep it open through whatever comes next."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Goldwick Exchange. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "wick_tinker",
+   "name": "Wick Tinker",
+   "x": 689,
+   "y": 816,
+   "cloak": "#6a7a8a",
+   "skin": "#d8a878",
+   "role": "Keeper of the The Cold Anvil Inn",
+   "where": "Silverbrook, Kingdom 10",
+   "lines": [
+    "Wick here, at the The Cold Anvil Inn. You can hear the hammers from the beds. After a night or two you stop noticing.",
+    "A smith sells the same sword to both sides and hopes they never meet. That hope is wearing thin."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the The Cold Anvil Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "hild_forgewright",
+   "name": "Hild Forgewright",
+   "x": 698,
+   "y": 816,
+   "cloak": "#7a7a8a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Forgewright Armorers",
+   "where": "Silverbrook, Kingdom 10",
+   "lines": [
+    "Hild here, at the Forgewright Armorers. Plate, mail and straps. Everything fits someone, if you are patient.",
+    "Ask anyone in Silverbrook about the war and you get a different answer every time. Mine is: be ready, and be kind while you can."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Forgewright Armorers. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "garrick_anvilson",
+   "name": "Garrick Anvilson",
+   "x": 689,
+   "y": 824,
+   "cloak": "#5a5a6a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Silverbrook Smithy",
+   "where": "Silverbrook, Kingdom 10",
+   "lines": [
+    "Garrick here, at the Silverbrook Smithy. Fau wants our steel and Zelt wants our prices. We would like to keep both.",
+    "I have kept the Silverbrook Smithy open through worse than this, and I plan to keep it open through whatever comes next."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Silverbrook Smithy. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "bess_millpond",
+   "name": "Bess Millpond",
+   "x": 683,
+   "y": 755,
+   "cloak": "#6a5a3a",
+   "skin": "#d8a878",
+   "role": "Keeper of the The Lakeside Oak Inn",
+   "where": "Oakmere, Kingdom 10",
+   "lines": [
+    "Bess here, at the The Lakeside Oak Inn. The lake is quiet, the fish are loud and the beds are warm.",
+    "If the horns blow, we answer. The question is whose horns."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the The Lakeside Oak Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "tuck_hazel",
+   "name": "Tuck Hazel",
+   "x": 692,
+   "y": 755,
+   "cloak": "#7a6a3a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Millpond Mill",
+   "where": "Oakmere, Kingdom 10",
+   "lines": [
+    "Tuck here, at the Millpond Mill. Flour, feed and every rumor that comes in on a farmer's boots.",
+    "Ask anyone in Oakmere about the war and you get a different answer every time. Mine is: be ready, and be kind while you can."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Millpond Mill. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "ned_oakley",
+   "name": "Ned Oakley",
+   "x": 683,
+   "y": 763,
+   "cloak": "#5a4a2a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Oakmere Muster Hall",
+   "where": "Oakmere, Kingdom 10",
+   "lines": [
+    "Ned here, at the Oakmere Muster Hall. When the horns blow, the farms of Oakmere become an army. Nobody enjoys that, but everybody knows their line.",
+    "I have kept the Oakmere Muster Hall open through worse than this, and I plan to keep it open through whatever comes next."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Oakmere Muster Hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "ruth_waymark",
+   "name": "Ruth Waymark",
+   "x": 561,
+   "y": 772,
+   "cloak": "#7a5a4a",
+   "skin": "#d8a878",
+   "role": "Keeper of the The Wayfarer's Rest",
+   "where": "Westhaven, Kingdom 10",
+   "lines": [
+    "Ruth here, at the The Wayfarer's Rest. Every road in the territories passes my door. I know all of them and recommend two.",
+    "Travelers talk. This season they talk about three armies and no road home."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the The Wayfarer's Rest. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "ola_roadwise",
+   "name": "Ola Roadwise",
+   "x": 570,
+   "y": 772,
+   "cloak": "#6a5a4a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Roadwise Map Stall",
+   "where": "Westhaven, Kingdom 10",
+   "lines": [
+    "Ola here, at the Roadwise Map Stall. Maps of Kingdom 10, drawn by people who actually walked it. Some of them even came back.",
+    "Ask anyone in Westhaven about the war and you get a different answer every time. Mine is: be ready, and be kind while you can."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Roadwise Map Stall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "kit_packwell",
+   "name": "Kit Packwell",
+   "x": 561,
+   "y": 780,
+   "cloak": "#8a6a3a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Westhaven Trading Post",
+   "where": "Westhaven, Kingdom 10",
+   "lines": [
+    "Kit here, at the Westhaven Trading Post. Pack animals, packed goods and no questions about where either one has been.",
+    "I have kept the Westhaven Trading Post open through worse than this, and I plan to keep it open through whatever comes next."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Westhaven Trading Post. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "odette_gilder",
+   "name": "Odette Gilder",
+   "x": 472,
+   "y": 839,
+   "cloak": "#c8a028",
+   "skin": "#d8a878",
+   "role": "Keeper of the The Gilded Lantern Inn",
+   "where": "Zelt City, Kingdom 10",
+   "lines": [
+    "Odette here, at the The Gilded Lantern Inn. Zelt is the richest city in the territories. The inn is the only place in it where that does not matter.",
+    "Everything in Zelt has a price, and we have lately started to price each other."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the The Gilded Lantern Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "cosima_velvet",
+   "name": "Cosima Velvet",
+   "x": 472,
+   "y": 847,
+   "cloak": "#a87a38",
+   "skin": "#d8a878",
+   "role": "Keeper of the The Velvet Arcade",
+   "where": "Zelt City, Kingdom 10",
+   "lines": [
+    "Cosima here, at the The Velvet Arcade. Everything here is for sale, and the prices are printed in a smaller type than the names.",
+    "Ask anyone in Zelt City about the war and you get a different answer every time. Mine is: be ready, and be kind while you can."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the The Velvet Arcade. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "fabian_ledger",
+   "name": "Fabian Ledger",
+   "x": 489,
+   "y": 847,
+   "cloak": "#b8a048",
+   "skin": "#d8a878",
+   "role": "Keeper of the Ledger and Co. Bank",
+   "where": "Zelt City, Kingdom 10",
+   "lines": [
+    "Fabian here, at the Ledger and Co. Bank. Zelt will lend to anyone. We are just very particular about getting it back.",
+    "I have kept the Ledger and Co. Bank open through worse than this, and I plan to keep it open through whatever comes next."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Ledger and Co. Bank. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "aldous_rampart",
+   "name": "Aldous Rampart",
+   "x": 765,
+   "y": 838,
+   "cloak": "#8a94a8",
+   "skin": "#d8a878",
+   "role": "Keeper of the The Silver Academy",
+   "where": "Fau City, Kingdom 10",
+   "lines": [
+    "Aldous here, at the The Silver Academy. The Academy trains knights, strategists and, once in a while, a poet. The poets are our best officers.",
+    "Fau trains soldiers. We do not train them to enjoy it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the The Silver Academy. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "gwen_stonehearth",
+   "name": "Gwen Stonehearth",
+   "x": 783,
+   "y": 838,
+   "cloak": "#7a8aa0",
+   "skin": "#d8a878",
+   "role": "Keeper of the The Silver Shield Inn",
+   "where": "Fau City, Kingdom 10",
+   "lines": [
+    "Gwen here, at the The Silver Shield Inn. Fau is a city of soldiers. At the inn we try to remember it is also a city.",
+    "Ask anyone in Fau City about the war and you get a different answer every time. Mine is: be ready, and be kind while you can."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the The Silver Shield Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "dunstan_silverhand",
+   "name": "Dunstan Silverhand",
+   "x": 781,
+   "y": 846,
+   "cloak": "#5a6478",
+   "skin": "#d8a878",
+   "role": "Keeper of the Silver Forge",
+   "where": "Fau City, Kingdom 10",
+   "lines": [
+    "Dunstan here, at the Silver Forge. Fau steel is the best in the territories. I say it with the modesty of someone who made half of it.",
+    "I have kept the Silver Forge open through worse than this, and I plan to keep it open through whatever comes next."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Silver Forge. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "queen_mari_melos",
+   "name": "Queen Mari Melos",
+   "x": 403,
+   "y": 724,
+   "cloak": "#5a2a7a",
+   "skin": "#e4b48c",
+   "role": "Queen of Markmel",
+   "where": "Markmel Royal Palace, Markmel Kingdom",
+   "lines": [
+    "I am Mari Melos. This kingdom came through the Rift whole, and I intend to keep it that way.",
+    "A crown is only worth what the people standing under it believe. I try to earn it each morning.",
+    "Do not mistake my patience for weakness. I have simply learned how loud a quiet word can be."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Queen of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "princess_malt_melos",
+   "name": "Princess Malt Melos",
+   "x": 405,
+   "y": 732,
+   "cloak": "#7a4a6a",
+   "skin": "#e4b48c",
+   "role": "Princess of Markmel",
+   "where": "Markmel City, Markmel Kingdom",
+   "lines": [
+    "Malt Melos. Yes, that Malt. The one the court stopped talking about. I am still here, and I am still learning.",
+    "People remember the worst thing you did and forget the next hundred. I am working on the hundred.",
+    "If you are headed to the inn, tell them I said hello. They are finally starting to say it back."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Princess of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "reno_cutman",
+   "name": "Reno Cutman",
+   "x": 422,
+   "y": 724,
+   "cloak": "#4a5a7a",
+   "skin": "#d8a878",
+   "role": "Sword Champion of Markmel",
+   "where": "Markmel City, Markmel Kingdom",
+   "lines": [
+    "Reno Cutman, Sword Champion. I keep the blade sharp and the oath sharper.",
+    "Two of us are left to hold the line. Ivan and me. It is a small line, but it is ours.",
+    "If you want my sword, ask the Queen. If you want my respect, ask the practice yard."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Sword Champion of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "ivan_arowknee",
+   "name": "Ivan Arowknee",
+   "x": 428,
+   "y": 724,
+   "cloak": "#3a6a4a",
+   "skin": "#d8a878",
+   "role": "Bow Champion of Markmel",
+   "where": "Markmel City, Markmel Kingdom",
+   "lines": [
+    "Ivan Arowknee, Bow Champion. I shot the old war banner off its pole once. Nobody has let me forget it.",
+    "The shield and the spear are missing from our line. We do not say where they went. We just keep looking.",
+    "A good archer is mostly a patient person with a good eye. The eye is the easy part."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Bow Champion of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "talia_coontree",
+   "name": "Talia Coontree",
+   "x": 565,
+   "y": 772,
+   "cloak": "#6a4a2a",
+   "skin": "#c89468",
+   "role": "Traveling warrior",
+   "where": "Westhaven, the Central Territories",
+   "lines": [
+    "Talia Coontree. I wander, I help, and I owe a few people a shield and a spear.",
+    "Markmel's defenders went missing in the Rift. I am looking for the rest of the line, one road at a time.",
+    "Travel with me if you like. Just do not promise to take me home. I have not decided where that is yet."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Traveling warrior. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "rachel_greenstone",
+   "name": "Rachel Greenstone",
+   "x": 428,
+   "y": 732,
+   "cloak": "#3a5a4a",
+   "skin": "#e4b48c",
+   "role": "Strategist",
+   "where": "Markmel City, Markmel Kingdom",
+   "lines": [
+    "Rachel Greenstone, strategist. I do not win fights. I make sure other people do.",
+    "Every kingdom has a map and a second map that shows who actually decides things. I draw the second one.",
+    "If this ever turns to open war, come find me first. Plans are cheaper than funerals."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Strategist. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "prince_luke_urode",
+   "name": "Prince Luke Urode de Fau",
+   "x": 755,
+   "y": 838,
+   "cloak": "#8a94a8",
+   "skin": "#e4b48c",
+   "role": "The Silver Prince of Fau",
+   "where": "The Silver Keep, Fau City",
+   "lines": [
+    "Luke Urode de Fau. I lead the Silver Army, and I have never once been told no by a person I respected. Until recently.",
+    "I know what they say about me and Princess Malt. They are not wrong, and they are not kind. I am trying to be both.",
+    "My generals are better men than I am. I would like to be worthy of the way they follow me."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "The Silver Prince of Fau. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "prince_henri_mercant",
+   "name": "Prince Henri Mercant de Zelt",
+   "x": 462,
+   "y": 839,
+   "cloak": "#c8a028",
+   "skin": "#e4b48c",
+   "role": "The Golden Prince of Zelt",
+   "where": "The Gold Hall, Zelt City",
+   "lines": [
+    "Henri Mercant de Zelt. Everything in this city has a price, and I have never found the end of mine.",
+    "Queen Mari is a remarkable woman. She will understand, eventually, that a crown goes to whoever can afford to hold it.",
+    "You look like a person who values a good deal. Sit. Let us see what you are worth."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "The Golden Prince of Zelt. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "bailian_ibel",
+   "name": "Bailian Ibel de Fau",
+   "x": 765,
+   "y": 846,
+   "cloak": "#8a94a8",
+   "skin": "#d8a878",
+   "role": "General of Silver, elite knights and heavy cavalry",
+   "where": "Cavalry Hall, Fau City",
+   "lines": [
+    "Bailian Ibel de Fau. I command the knights of Fau, and I would rather command them in a better cause.",
+    "I follow Prince Luke because I swore to. I have not stopped asking whether the oath was fair.",
+    "If you fight my riders, fight them well. I would hate to be remembered for beating someone who was not trying."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "General of Silver, elite knights and heavy cavalry. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "tiberias_jeru",
+   "name": "Tiberias Jeru de Fau",
+   "x": 774,
+   "y": 846,
+   "cloak": "#5a6478",
+   "skin": "#d8a878",
+   "role": "General of Silver, cavalry strategy and military intelligence",
+   "where": "Rough Rider Camp, Fau City",
+   "lines": [
+    "Tiberias Jeru de Fau. I read terrain, rumors and tempers, in that order.",
+    "I do not like this war. I like winning wars even less when they should not have been started.",
+    "The Rough Riders listen to me, and I listen to them. That is more than most generals can say."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "General of Silver, cavalry strategy and military intelligence. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "sibila_grey",
+   "name": "Sibila Grey de Fau",
+   "x": 778,
+   "y": 846,
+   "cloak": "#6a7a8a",
+   "skin": "#d8a878",
+   "role": "General of Silver, Rough Riders and mounted ranged combat",
+   "where": "Rough Rider Camp, Fau City",
+   "lines": [
+    "Sibila Grey de Fau. I ride fast and I shoot from the saddle, and I do not make promises I cannot keep.",
+    "Some of us follow orders because we agree. Some because we are afraid to be the only one who does not. I am tired of the second kind.",
+    "I care about one man in this army more than I care about the war. I will not say his name where the walls can hear."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "General of Silver, Rough Riders and mounted ranged combat. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "firuz_afra",
+   "name": "Firuz Afra de Fau",
+   "x": 757,
+   "y": 846,
+   "cloak": "#7a8494",
+   "skin": "#6a4a38",
+   "role": "General of Silver, veteran infantry and versatile melee combat",
+   "where": "Silver Barracks, Fau City",
+   "lines": [
+    "Firuz Afra de Fau. I have fought on every kind of ground there is. This is a better road than most.",
+    "I am a soldier. Give me a line, a flank and a reason, and I will hold them all.",
+    "I have buried more friends than I can name. That is why I do not waste a battle."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "General of Silver, veteran infantry and versatile melee combat. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "odo_germa",
+   "name": "Odo Germa de Fau",
+   "x": 761,
+   "y": 846,
+   "cloak": "#7a8090",
+   "skin": "#e4b48c",
+   "role": "General of Silver, heavy infantry and two-handed weapons",
+   "where": "Silver Barracks, Fau City",
+   "lines": [
+    "Odo Germa de Fau. I hit hard, I laugh loud and I do not retreat. Ask anyone.",
+    "A good two-handed weapon is a conversation that ends the argument. I am never in a mood to argue.",
+    "You have a stout look about you. If we meet on the field, I will try not to enjoy it too much."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "General of Silver, heavy infantry and two-handed weapons. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "almaric_velbi",
+   "name": "Almaric Velbi de Fau",
+   "x": 769,
+   "y": 838,
+   "cloak": "#6a7a8a",
+   "skin": "#d8a878",
+   "role": "General of Silver, infantry command, defensive formations and siege defense",
+   "where": "The Silver Academy, Fau City",
+   "lines": [
+    "Almaric Velbi de Fau. I build walls out of soldiers, and the walls stay up.",
+    "A formation is a promise that nobody will be left alone. I keep that promise for a living.",
+    "I do not think the prince is wrong to want peace. I think he is wrong about how to get it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "General of Silver, infantry command, defensive formations and siege defense. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "godric_ibel",
+   "name": "Godric Ibel de Fau",
+   "x": 775,
+   "y": 838,
+   "cloak": "#7a8498",
+   "skin": "#e4b48c",
+   "role": "Senior General of Silver, grand strategy and combined arms",
+   "where": "The Brotherhood Hall, Fau City",
+   "lines": [
+    "Godric Ibel de Fau. I am old enough to remember when strength was for protecting people.",
+    "Bailian is my kin, and the best of us. I would be proud to see him lead without us.",
+    "A general who forgets why he draws his sword has already lost the war. I am trying to remember."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Senior General of Silver, grand strategy and combined arms. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "hospin_thewel",
+   "name": "Hospin Thewel de Fau",
+   "x": 779,
+   "y": 838,
+   "cloak": "#8a94a8",
+   "skin": "#d8a878",
+   "role": "General of Silver, protective infantry and battlefield healing",
+   "where": "The Brotherhood Hall, Fau City",
+   "lines": [
+    "Hospin Thewel de Fau. I carry a shield for them and a prayer for you. I will give either one to anyone who asks.",
+    "Nobody here wants more suffering than the war already guarantees. We simply have no one to say so to.",
+    "If the day comes for a surrender, send for me. There is an honorable way to do it, and I know the words."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "General of Silver, protective infantry and battlefield healing. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "reis_chat",
+   "name": "Reis Chat de Zelt",
+   "x": 482,
+   "y": 839,
+   "cloak": "#b89028",
+   "skin": "#e4b48c",
+   "role": "General of Gold, bombardiers and siege warfare",
+   "where": "The Siege Yard, Zelt City",
+   "lines": [
+    "Reis Chat de Zelt. I make the walls fall, and the prince pays for the noise.",
+    "Gunpowder is the only honest argument. It does not care who you are.",
+    "Surrender early and I will be bored. Surrender late and I will be furious. Pick one."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "General of Gold, bombardiers and siege warfare. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "guy_luis",
+   "name": "Guy Luis de Zelt",
+   "x": 482,
+   "y": 847,
+   "cloak": "#c8a028",
+   "skin": "#e4b48c",
+   "role": "General of Gold, heavy cavalry and offensive infantry",
+   "where": "Gilded Barracks, Zelt City",
+   "lines": [
+    "Guy Luis de Zelt. My horse is worth more than your house, and so is my saddle.",
+    "I do not hold a line. I charge through one and make the line explain itself afterward.",
+    "Prince Henri says the crown is ours. I never argue with someone who pays me this well."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "General of Gold, heavy cavalry and offensive infantry. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "temar_thom",
+   "name": "Temar Thom de Zelt",
+   "x": 490,
+   "y": 839,
+   "cloak": "#a88820",
+   "skin": "#d8a878",
+   "role": "General of Gold, commander of the Golden Guard",
+   "where": "The Golden Guard Hall, Zelt City",
+   "lines": [
+    "Temar Thom de Zelt. The Golden Guard answers to me and to the prince, in that order.",
+    "Markmel was not meant to survive the Rift. We are only correcting an accident.",
+    "I am not cruel. I am simply certain. Those two feel the same from the other side."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "General of Gold, commander of the Golden Guard. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "heron_finch",
+   "name": "Heron Finch de Zelt",
+   "x": 465,
+   "y": 847,
+   "cloak": "#8a6a28",
+   "skin": "#e4b48c",
+   "role": "General of Gold, mercenaries, financing and artillery logistics",
+   "where": "Zelt Counting House, Zelt City",
+   "lines": [
+    "Heron Finch de Zelt. I pay the army, so I technically own about half of the war.",
+    "Every soldier has a price, and most of them are lower than they think. It is a sad, useful fact.",
+    "A war that costs more than it earns is just an expensive argument. I would end this one early if the prince listened."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "General of Gold, mercenaries, financing and artillery logistics. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "renna_voss",
+   "name": "Renna Voss",
+   "x": 770,
+   "y": 846,
+   "cloak": "#6a7a5a",
+   "skin": "#c89468",
+   "role": "Rough Rider commander (working name)",
+   "where": "Rough Rider Camp, Fau City",
+   "lines": [
+    "Renna Voss. I command the Rough Riders, and I answer to a better rule than the one we are riding for.",
+    "Tiberias keeps us honest and Sibila keeps us laughing. Between them, I have stayed a decent person through this whole mess.",
+    "If you ever want my guns, you will have to offer us something worth defecting for. Safety, mostly."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Rough Rider commander (working name). PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
   }
  ]
 }

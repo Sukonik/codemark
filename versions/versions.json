@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.46.17",
+   "name": "Kingdom 10: The Land",
+   "date": "2026-12-27",
+   "commit": "44c624c",
+   "summary": "Kingdom 10 now has land. A new continent opens in the south: Markmel with its royal capital and harbor, six independent towns in the Central Territories with three wide open grasslands, and the cities of Zelt and Fau. Queen Mari, Princess Malt, the two southern princes and all twelve generals stand in their places. Sail along the new north coast or take the Southern Ferry from Coralhearth or Moonbell. The war itself comes later.",
+   "highlights": [
+    "A new continent about 87,000 tiles large: Markmel 30%, Central Territories 35%, Zelt 18%, Fau 17%",
+    "Markmel City with the Royal Palace, the Crown Inn, a clothing store and a swim shop, plus Melos Harbor, Tidewatch and Orchard End",
+    "Six independent towns: Greenford, Ashbridge, Goldwick, Silverbrook, Oakmere and Westhaven",
+    "Zelt City and Fau City, the two princes, eight Generals of Silver and four of Gold",
+    "Three open battlefields and five wild biomes (Verdant Plains, Amber Marshes, Silverwood, Golden Highlands, Moonlit Lakes)",
+    "Southern Ferry from both islands, and two new boat piers on the north coast",
+    "Six Crown Estates reserved for the postwar slice",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "mk_palace-desktop.png",
+    "field-desktop.png",
+    "fc_keep-desktop.png",
+    "mk_palace-phone.png"
+   ]
+  },
+  {
    "version": "v0.46.16",
    "name": "The Two Islands",
    "date": "2026-12-26",

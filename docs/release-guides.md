@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Kingdom 10: The Land (v0.46.17)
+
+Kingdom 10: The Land.
+
 ## The Two Islands (v0.46.16)
 
 The Two Islands.

@@ -1435,6 +1435,54 @@
    "color": "#a88ad8",
    "blurb": "A light wrap in soft moth lilac.",
    "only": "moonbell"
+  },
+  {
+   "id": "mk_harvest",
+   "set": "casual",
+   "name": "Melos Fashions harvest tee",
+   "outfit": "casual_tee",
+   "gender": "any",
+   "item": "wd_mk_harvest",
+   "price": 40,
+   "color": "#c8a838",
+   "blurb": "A soft tee in harvest gold, from Melos Fashions.",
+   "only": "markmel"
+  },
+  {
+   "id": "mk_rider",
+   "set": "casual",
+   "name": "Melos Fashions rider's leathers",
+   "outfit": "casual_leather",
+   "gender": "any",
+   "item": "wd_mk_rider",
+   "price": 80,
+   "color": "#6a4a3a",
+   "blurb": "Worn leathers cut for long roads and short tempers.",
+   "only": "markmel"
+  },
+  {
+   "id": "mk_bay",
+   "set": "swim",
+   "name": "Melos Bay trunks",
+   "outfit": "swim_trunks",
+   "gender": "male",
+   "item": "wd_mk_bay",
+   "price": 34,
+   "color": "#2a8ac8",
+   "blurb": "Swim trunks in bay blue, from Melos Bay Swim.",
+   "only": "markmel"
+  },
+  {
+   "id": "mk_wrap",
+   "set": "swim",
+   "name": "Melos Bay beach wrap",
+   "outfit": "swim_wrap",
+   "gender": "any",
+   "item": "wd_mk_wrap",
+   "price": 52,
+   "color": "#a05a8a",
+   "blurb": "A light wrap in royal plum.",
+   "only": "markmel"
   }
  ],
  "shops": {
@@ -1477,7 +1525,8 @@
    "cl_platinum_cloth",
    "cl_unimode_cloth",
    "cl_coralhearth_cloth",
-   "cl_moonbell_cloth"
+   "cl_moonbell_cloth",
+   "cl_markmel_cloth"
   ],
   "swimshop": [
    "cl_kingsreach_swim",
@@ -1495,7 +1544,8 @@
    "cl_platinum_swim",
    "cl_shohan_swim",
    "cl_coralhearth_swim",
-   "cl_moonbell_swim"
+   "cl_moonbell_swim",
+   "cl_markmel_swim"
   ]
  }
 }
