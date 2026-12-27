@@ -19,6 +19,7 @@ const OTHER = {
   apeTyrantSlain: S => { S.flags.apeTyrantSlain = true; }, brynFreed: S => { S.flags.brynFreed = true; },   // v0.40.9.5: set by the boss fight and by the cell, not by a person
   lanternTrailEnd: S => { S.flags.lanternTrailEnd = true; }, towerFound: S => { S.flags.towerFound = true; }, towerHidden: S => { S.flags.towerHidden = true; }, lanternLetter: S => { S.flags.lanternLetter = true; G.give('encrypted_letter', 1); },   // v0.46.20: the night lanterns and the tower
   ashManifests: S => { S.flags.ashManifests = true; }, ashWatch: S => { S.flags.ashWatch = true; }, warehouseKey: S => { S.flags.warehouseKey = true; G.give('warehouse_key', 1); }, ashEvidence: S => { S.flags.ashEvidence = true; },   // v0.46.21: the Ash River Affair
+  runeBoardRead: S => { S.flags.runeBoardRead = true; },   // v0.46.22: the Rune Guild's contract board
   ferryPlank: S => { S.flags.ferryPlank = true; }, ferryWreckFound: S => { S.flags.ferryWreckFound = true; }, ferryLedger: S => { S.flags.ferryLedger = true; G.give('smugglers_ledger', 1); },   // v0.46.19: the clue objects on Kairo Island
   raceWin_oasis_dash: S => { S.flags.raceWin_oasis_dash = true; }, raceWin_glass_crags: S => { S.flags.raceWin_glass_crags = true; },
 };

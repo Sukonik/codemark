@@ -352,6 +352,9 @@ export class WorldScene extends Phaser.Scene {
     if (time < (this.nextSched || 0)) return; this.nextSched = time + 1500;
     const hr = G.hourNow(), party = G.partyIds(), wait = G.S.followers.waiting || {};
     for (const n of this.npcs) {
+      if (n.relocate && G.S.flags[n.relocate.flag] && n.relocKey !== n.relocate.flag && !party.includes(n.id) && !wait[n.id]) {   // v0.46.22: a person who moves house when a flag is set (the Rune Guild women move to their guild hall)
+        n.relocKey = n.relocate.flag; n.x = n.relocate.x; n.y = n.relocate.y; n.where = n.relocate.where || n.where; n.rx = undefined; n.ry = undefined; const d0 = G.D.npcs.npcs.find(q => q.id === n.id); if (d0 && d0 !== n) { d0.x = n.x; d0.y = n.y; d0.where = n.where; } if (n.s) n.s.setPosition(n.x * T + 16, n.y * T + 28).setDepth(n.y * T + 28); continue;
+      }
       if (!n.sched || party.includes(n.id) || wait[n.id]) continue;
       const e = n.sched.find(q => q.from < q.to ? hr >= q.from && hr < q.to : hr >= q.from || hr < q.to); if (!e || n.schedKey === e.where) continue;
       n.schedKey = e.where; n.x = e.x; n.y = e.y; n.where = e.where; n.rx = undefined; n.ry = undefined;

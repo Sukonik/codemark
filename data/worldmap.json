@@ -465,6 +465,12 @@
    "icon": "tree",
    "kind": "town",
    "major": false
+  },
+  {
+   "id": "rune_guild",
+   "icon": "anvil",
+   "kind": "town",
+   "major": false
   }
  ],
  "kingdoms": [

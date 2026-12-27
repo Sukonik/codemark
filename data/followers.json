@@ -13992,6 +13992,180 @@
      ]
     }
    }
+  },
+  {
+   "id": "mara_ironpetal",
+   "perk": {
+    "meleeDmg": 2,
+    "defense": 1
+   },
+   "perkText": "Mara hits 2 harder in melee and takes 1 less damage. She charges first and talks afterwards.",
+   "role": "combat",
+   "roleLabel": "Crimson swordswoman",
+   "weapon": "sword",
+   "hit": 7,
+   "everyMs": 850,
+   "join": "Mara Ironpetal, the Crimson Blade! Yu believed in us before anyone else did, and I am not leaving him behind. Can I come with you?",
+   "advice": [],
+   "buffName": "Mara's Way",
+   "buffText": "Mara hits 2 harder in melee and takes 1 less damage. She charges first and talks afterwards.",
+   "talk": {
+    "join": [
+     "Mara Ironpetal, the Crimson Blade! Yu believed in us before anyone else did, and I am not leaving him behind. Can I come with you?",
+     "I have a sword, a very good plan and about four terrible ones. Ask Rai which is which.",
+     "If a fight starts, point me at the biggest one. If it is a duel, point me at the one with the most expensive boots.",
+     "Prince Henri still owes me two hundred gold, an apology and a new pair of boots. I will take them in any order.",
+     "I am the loudest one in the guild and also the fastest. Those two facts are connected.",
+     "Do not worry about me getting hurt. I am wearing a great deal of silver, and I have excellent luck.",
+     "Rai thinks. Sia scouts. I charge. It has worked so far, mostly.",
+     "Right! Lead on. And if you see a guard who looks bored, let me know. I have a duel to offer."
+    ],
+    "kinship": [
+     "You listen when I talk about Yu. Most people nod and look away. You asked how he laughs. Thank you.",
+     "I get loud when I am scared. I noticed you did not tell me to be quiet. That helps more than you know.",
+     "You fought beside me and did not try to take the credit. Yu would have liked you. I like you.",
+     "When we find him, I am going to hug him so hard his armor dents. You are invited to watch."
+    ],
+    "romance": [
+     "You make my heart do a thing and I would very much like it to stop being so loud.",
+     "Come watch the sunrise with me. I will not talk the whole time. I will try, at least.",
+     "I put a red ribbon in your pack. It is mine. Do not lose it, or I will have to give you a duel.",
+     "I am brave in a fight. Right now I am brave about you, and that is much harder.",
+     "Here is a flower I picked on the road. It is not a very good flower. It is the best one I found.",
+     "Stay close to me, please. When Yu is home I want him to meet you properly. I think he would say good choice."
+    ],
+    "later": {
+     "any": [
+      "The guild feels quiet. I practice with the training dummy and give it a name every day. Today it was Henri.",
+      "Rai wrote a plan on three pages. I wrote one on a napkin. We will see whose works.",
+      "I kept the first duel challenge note you gave me. It is on the wall by my bed."
+     ],
+     "kinship": [
+      "Come back soon. I have a new move to show you and I want to see your face when it works.",
+      "I told Sia about the day you saved my sword. She pretended not to be impressed. She was."
+     ],
+     "romance": [
+      "I wrote your name on the practice post. It is the only post I never hit.",
+      "The red ribbon is on my sword now. For luck. Mostly for you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "rai_bluewell",
+   "perk": {
+    "luckPct": 3,
+    "nightDmg": 1
+   },
+   "perkText": "Rai brings a little luck and hits 1 harder after dark. She reads every rune before she trusts it.",
+   "role": "combat",
+   "roleLabel": "Sapphire elemental mage",
+   "weapon": "staff",
+   "hit": 5,
+   "everyMs": 1100,
+   "join": "Rai Bluewell, Sapphire Mage. There is still so much we have not discovered together. We have to bring Yu home. May I come with you?",
+   "advice": [],
+   "buffName": "Rai's Way",
+   "buffText": "Rai brings a little luck and hits 1 harder after dark. She reads every rune before she trusts it.",
+   "talk": {
+    "join": [
+     "Rai Bluewell, Sapphire Mage. There is still so much we have not discovered together. We have to bring Yu home. May I come with you?",
+     "I can read most runes and fix most small spells. I cannot fix Mara's plans. Nobody can.",
+     "If you find an inscription, please tell me before you touch it. Some of them are polite. Some are not.",
+     "King Hugo's scholars translated the third inscription wrongly. I will be annoyed about it until I am old.",
+     "I am a little shy at first. It passes. I promise to be very loud once I trust you.",
+     "Keep your questions coming. I will tell you if I do not know. Then I will find out.",
+     "I carry a journal, a staff and a very small umbrella. The umbrella has saved the journal more times than the staff has saved me.",
+     "Right. Lead on. I will keep the barrier ready."
+    ],
+    "kinship": [
+     "You asked what the runes mean, and then you listened to the answer. I did not expect that from a fighter.",
+     "I have not had a real conversation about magic in months. Thank you for letting me ramble.",
+     "When we find a new inscription, you are the first person I want to show. That seems important.",
+     "Yu once told me that curiosity is a kind of courage. I am starting to see it in you."
+    ],
+    "romance": [
+     "I read a poem about quiet people last night, and I thought of you. I did not know why until this morning.",
+     "Walk with me by the water. I will not explain the stars. I will only point.",
+     "I made a small charm out of sapphire dust. It is for keeping. I hope you like it.",
+     "I do not say much, but I think about you more than I think about runes. That is new.",
+     "Here is a page from my journal. It is the one I would save first, and it has your name in it.",
+     "Stay with me. There is still so much we have not discovered together, and I would like you to be part of it."
+    ],
+    "later": {
+     "any": [
+      "I am working on a translation of the first inscription. It is going slowly, and I am enjoying every line.",
+      "Mara asked me to make a plan. I made six. She chose the one with the shortest word count.",
+      "The library at the guild is small, but I have arranged it well. I would be glad to show you."
+     ],
+     "kinship": [
+      "I saved a chair beside the window. It is the best place for reading. It is yours when you come back.",
+      "Sia said you were worth waiting for. I said I already knew."
+     ],
+     "romance": [
+      "I wrote your name in the margin of the oldest book I own. It is the only margin I have ever used.",
+      "The sapphire charm glows a little at night. I like to think it is thinking of you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "sia_ambergale",
+   "perk": {
+    "rangedDmg": 3,
+    "springSense": 4
+   },
+   "perkText": "Sia hits 3 harder at range and senses springs 4 tiles further. She finds the quiet way through.",
+   "role": "combat",
+   "roleLabel": "Amber arcane archer",
+   "weapon": "bow",
+   "hit": 6,
+   "everyMs": 950,
+   "join": "Sia Ambergale. Ranger, archer, and the only one in the guild who reads maps right. I will come along.",
+   "advice": [],
+   "buffName": "Sia's Way",
+   "buffText": "Sia hits 3 harder at range and senses springs 4 tiles further. She finds the quiet way through.",
+   "talk": {
+    "join": [
+     "Sia Ambergale. Ranger, archer, and the only one in the guild who reads maps right. I will come along.",
+     "I do not follow many people. Yu happens to be worth following. So far you are not worse.",
+     "Keep behind me when we cross rough ground. It is not a rule. It is just good tracking.",
+     "Henri wanted my bow for his collection. I told him he would need a bigger sunset. He did not laugh.",
+     "I notice things. A broken twig, a lie, a tired friend. Mostly the last one.",
+     "Do not touch the arrows. Especially the odd ones. They are odd on purpose.",
+     "I like quiet, small jokes and fair deals. Bring me those and we will get on.",
+     "Right. Lead on. I will tell you when something is wrong. Usually before it is."
+    ],
+    "kinship": [
+     "You pay attention. That is rare. I have decided to like you.",
+     "I laughed at your joke. Do not mention it. I am very careful about my reputation.",
+     "When we camp, I will take the first watch. I sleep lightly anyway, and I like the stars better than the dreams.",
+     "Yu once said a good friend is someone who makes the silence comfortable. You are good at that."
+    ],
+    "romance": [
+     "I am not an easy person to be near. You keep standing near anyway. I find I do not mind.",
+     "Walk with me while the light turns gold. I do not need to talk. I want you to see it.",
+     "I carved a small arrow for you from amber wood. It does not fly. It is just for keeping.",
+     "I used to think I did not need anyone. Then you came along and made a very strong case.",
+     "I do not say this twice, so listen. I trust you more than almost anyone.",
+     "Stay. The stars are good tonight, and I would like you to be under them with me."
+    ],
+    "later": {
+     "any": [
+      "I scouted the northern ridge today. No trouble. It was lovely, and I would like to tell somebody about it.",
+      "Mara bought another sword. Rai bought more books. I bought something we should not discuss.",
+      "The bow is well. So am I. Do not worry on my account. Worry on Yu's."
+     ],
+     "kinship": [
+      "There is a good tree outside the guild with a branch just right for sitting. It is yours whenever you visit.",
+      "I told Mara you were worth following. She said she already knew."
+     ],
+     "romance": [
+      "I looked at the stars last night. One of them was the exact color of your eyes. I will not say which one.",
+      "I left a lamp lit on the north path. It is for you. Come home, if you can."
+     ]
+    }
+   }
   }
  ],
  "dance": {
@@ -14313,6 +14487,132 @@
      [
       "Lima",
       "That is exactly what I was afraid of."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "mara_ironpetal",
+   "b": "sia_ambergale",
+   "talks": [
+    [
+     [
+      "Mara",
+      "When we take Zelt, do I finally get my two hundred gold?"
+     ],
+     [
+      "Sia",
+      "That is a very specific future."
+     ],
+     [
+      "Mara",
+      "I am a very specific person."
+     ],
+     [
+      "Sia",
+      "With interest, I would charge forty extra."
+     ]
+    ],
+    [
+     [
+      "Sia",
+      "You are standing in my arrow lane again."
+     ],
+     [
+      "Mara",
+      "I am standing in front. It is what a sword does."
+     ],
+     [
+      "Sia",
+      "A sword that gets shot is a very loud sword."
+     ],
+     [
+      "Mara",
+      "Then shoot more carefully."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "mara_ironpetal",
+   "b": "rai_bluewell",
+   "talks": [
+    [
+     [
+      "Rai",
+      "Please do not charge the gate. I have three alternatives and one of them does not involve a gate."
+     ],
+     [
+      "Mara",
+      "Which one is the fun one?"
+     ],
+     [
+      "Rai",
+      "None. They are alternatives."
+     ],
+     [
+      "Mara",
+      "Then I will take the gate."
+     ]
+    ],
+    [
+     [
+      "Mara",
+      "I bought a sword."
+     ],
+     [
+      "Rai",
+      "I bought three books."
+     ],
+     [
+      "Mara",
+      "Yu is going to ask where the treasury went."
+     ],
+     [
+      "Rai",
+      "We will tell him it is invested."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "rai_bluewell",
+   "b": "sia_ambergale",
+   "talks": [
+    [
+     [
+      "Rai",
+      "That inscription is wrong. The third glyph is upside down."
+     ],
+     [
+      "Sia",
+      "You can tell from here?"
+     ],
+     [
+      "Rai",
+      "I can tell from anywhere. It is a gift and a curse."
+     ],
+     [
+      "Sia",
+      "Mostly a curse. For the rest of us."
+     ]
+    ],
+    [
+     [
+      "Sia",
+      "I found a new arrow today. It sings."
+     ],
+     [
+      "Rai",
+      "May I see it?"
+     ],
+     [
+      "Sia",
+      "No. It is shy."
+     ],
+     [
+      "Rai",
+      "It is not shy. It is magic. I would like to look."
      ]
     ]
    ]
