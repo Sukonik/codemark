@@ -1,0 +1,159 @@
+{
+ "_note": "v0.46.22 (DRAFT). The Rune Guild on Mori Island. One guild identity and one set of coordinates for both stages: Stage I (small guild) stands on the southern edge of the meadow; the reserved area stays natural grass and decor until the Stage II expansion (1,000 G, after Yu Ashmark is rescued). Planned footprints are x0,y0,x1,y1 tiles.",
+ "id": "rune",
+ "name": "The Rune Guild",
+ "stage": 1,
+ "meadow": [
+  261,
+  365,
+  293,
+  389
+ ],
+ "reserved": [
+  262,
+  365,
+  292,
+  380
+ ],
+ "decor": [
+  [
+   265,
+   375,
+   "Z"
+  ],
+  [
+   269,
+   378,
+   "ψ"
+  ],
+  [
+   270,
+   370,
+   "ƒ"
+  ],
+  [
+   271,
+   368,
+   "ʒ"
+  ],
+  [
+   278,
+   377,
+   "c"
+  ],
+  [
+   279,
+   378,
+   "c"
+  ],
+  [
+   280,
+   376,
+   "ʒ"
+  ],
+  [
+   284,
+   375,
+   "ʒ"
+  ],
+  [
+   285,
+   378,
+   "ƒ"
+  ],
+  [
+   286,
+   372,
+   "ψ"
+  ],
+  [
+   286,
+   375,
+   "ʒ"
+  ],
+  [
+   286,
+   378,
+   "c"
+  ],
+  [
+   289,
+   377,
+   "Z"
+  ]
+ ],
+ "stage1": {
+  "hall": [
+   266,
+   380,
+   273,
+   384
+  ],
+  "workshop": [
+   276,
+   381,
+   280,
+   384
+  ],
+  "board": [
+   268,
+   385
+  ],
+  "sitting": [
+   283,
+   386
+  ]
+ },
+ "stage1Footprint": [
+  266,
+  380,
+  280,
+  388
+ ],
+ "stage2": {
+  "hall_expansion": [
+   266,
+   375,
+   273,
+   379
+  ],
+  "rune_keep": [
+   271,
+   366,
+   279,
+   372
+  ],
+  "rune_house": [
+   282,
+   369,
+   288,
+   374
+  ],
+  "ruin_office": [
+   265,
+   370,
+   270,
+   374
+  ],
+  "blacksmith": [
+   283,
+   380,
+   288,
+   384
+  ],
+  "courtyard": [
+   274,
+   375,
+   283,
+   379
+  ]
+ },
+ "investment": 1000,
+ "builder": "benji_timberwell",
+ "founders": [
+  "yu_ashmark",
+  "mara_ironpetal",
+  "rai_bluewell",
+  "sia_ambergale"
+ ]
+}
