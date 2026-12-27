@@ -393,6 +393,78 @@
    "icon": "tree",
    "kind": "town",
    "major": false
+  },
+  {
+   "id": "markmel_city",
+   "icon": "crown",
+   "kind": "kingdom",
+   "major": true
+  },
+  {
+   "id": "melos_harbor",
+   "icon": "anchor",
+   "kind": "port",
+   "major": true
+  },
+  {
+   "id": "zelt_city",
+   "icon": "crown",
+   "kind": "kingdom",
+   "major": true
+  },
+  {
+   "id": "fau_city",
+   "icon": "crown",
+   "kind": "kingdom",
+   "major": true
+  },
+  {
+   "id": "greenford",
+   "icon": "tree",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "ashbridge",
+   "icon": "tree",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "goldwick",
+   "icon": "tree",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "silverbrook",
+   "icon": "tree",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "oakmere",
+   "icon": "tree",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "westhaven",
+   "icon": "tree",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "tidewatch",
+   "icon": "tree",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "orchard_end",
+   "icon": "tree",
+   "kind": "town",
+   "major": false
   }
  ],
  "kingdoms": [
@@ -446,6 +518,12 @@
    "y": 410,
    "unknown": true,
    "sea": true
+  },
+  {
+   "text": "Kingdom 10",
+   "seat": "markmel_city",
+   "x": 430,
+   "y": 700
   }
  ],
  "kingdomNames": {
@@ -454,7 +532,8 @@
   "voltgard": "Voltgard",
   "yuhold": "Yuhold",
   "tidegate": "The Tidegate",
-  "kawayan": "Shademere"
+  "kawayan": "Shademere",
+  "markmel_city": "Markmel"
  },
  "regions": [
   {
@@ -651,6 +730,21 @@
     "lm_post"
    ],
    "blurb": "The sea lane north, the gulf, Kawayan, the swamp boardwalk, Lumot and Merienda Green on the outer border."
+  },
+  {
+   "id": "kingdom_10",
+   "name": "Chart of Kingdom 10",
+   "rect": [
+    292,
+    649,
+    912,
+    906
+   ],
+   "price": 120,
+   "sold": [
+    "wh_maps"
+   ],
+   "blurb": "Markmel, the Central Territories, Zelt and Fau."
   }
  ],
  "plan": {

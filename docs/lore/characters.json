@@ -13230,6 +13230,788 @@
     "setting": "Kingdom 9",
     "proposed": true
    }
+  ],
+  "Kingdom 10 (proposed)": [
+   {
+    "name": "Lena Hartwick",
+    "where": "Markmel City, Kingdom 10",
+    "who": "Keeper of the Melos Fashions.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Percy Vane",
+    "where": "Markmel City, Kingdom 10",
+    "who": "Keeper of the Markmel Royal Palace.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Brann Hammerfield",
+    "where": "Markmel City, Kingdom 10",
+    "who": "Keeper of the Royal Armory.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Captain Alda Stone",
+    "where": "Markmel City, Kingdom 10",
+    "who": "Keeper of the Champions' Hall.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Cade Seaborne",
+    "where": "Markmel City, Kingdom 10",
+    "who": "Keeper of the Melos Bay Swim.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Edda Brightwell",
+    "where": "Markmel City, Kingdom 10",
+    "who": "Keeper of the The Crown Inn.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Olin Cartwright",
+    "where": "Markmel City, Kingdom 10",
+    "who": "Keeper of the Crown Market.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Rector Aldous Penn",
+    "where": "Markmel City, Kingdom 10",
+    "who": "Keeper of the Council House.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Josse Tidewell",
+    "where": "Melos Harbor, Kingdom 10",
+    "who": "Keeper of the Melos Harbor Office.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Tobin Oarsley",
+    "where": "Melos Harbor, Kingdom 10",
+    "who": "Keeper of the Southern Ferry House.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Nell Brinewood",
+    "where": "Melos Harbor, Kingdom 10",
+    "who": "Keeper of the Brinewood Fish Stall.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ansel Netter",
+    "where": "Tidewatch, Kingdom 10",
+    "who": "Keeper of the Tidewatch Net House.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Mara Shellcomb",
+    "where": "Tidewatch, Kingdom 10",
+    "who": "Keeper of the Tidewatch Hall.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Fern Applegate",
+    "where": "Orchard End, Kingdom 10",
+    "who": "Keeper of the Applegate Orchard.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Wat Barleycorn",
+    "where": "Orchard End, Kingdom 10",
+    "who": "Keeper of the Barleycorn Farm.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Dessa Greenleaf",
+    "where": "Greenford, Kingdom 10",
+    "who": "Keeper of the The Reed and Barley Inn.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Tam Reeve",
+    "where": "Greenford, Kingdom 10",
+    "who": "Keeper of the Reeve's House.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Hob Furrow",
+    "where": "Greenford, Kingdom 10",
+    "who": "Keeper of the Greenford Granary.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ivy Rushton",
+    "where": "Ashbridge, Kingdom 10",
+    "who": "Keeper of the The Stone Arch Inn.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Pol Ashworth",
+    "where": "Ashbridge, Kingdom 10",
+    "who": "Keeper of the Ashbridge Ferry and Barge.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Joss Bridgewater",
+    "where": "Ashbridge, Kingdom 10",
+    "who": "Keeper of the Bridge Wardens' Lodge.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Cora Pennywise",
+    "where": "Goldwick, Kingdom 10",
+    "who": "Keeper of the The Counting Table Inn.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Sera Goldsby",
+    "where": "Goldwick, Kingdom 10",
+    "who": "Keeper of the Merchants' Arcade.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Dov Tallyman",
+    "where": "Goldwick, Kingdom 10",
+    "who": "Keeper of the Goldwick Exchange.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Wick Tinker",
+    "where": "Silverbrook, Kingdom 10",
+    "who": "Keeper of the The Cold Anvil Inn.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Hild Forgewright",
+    "where": "Silverbrook, Kingdom 10",
+    "who": "Keeper of the Forgewright Armorers.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Garrick Anvilson",
+    "where": "Silverbrook, Kingdom 10",
+    "who": "Keeper of the Silverbrook Smithy.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Bess Millpond",
+    "where": "Oakmere, Kingdom 10",
+    "who": "Keeper of the The Lakeside Oak Inn.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Tuck Hazel",
+    "where": "Oakmere, Kingdom 10",
+    "who": "Keeper of the Millpond Mill.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ned Oakley",
+    "where": "Oakmere, Kingdom 10",
+    "who": "Keeper of the Oakmere Muster Hall.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ruth Waymark",
+    "where": "Westhaven, Kingdom 10",
+    "who": "Keeper of the The Wayfarer's Rest.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ola Roadwise",
+    "where": "Westhaven, Kingdom 10",
+    "who": "Keeper of the Roadwise Map Stall.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Kit Packwell",
+    "where": "Westhaven, Kingdom 10",
+    "who": "Keeper of the Westhaven Trading Post.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Odette Gilder",
+    "where": "Zelt City, Kingdom 10",
+    "who": "Keeper of the The Gilded Lantern Inn.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Cosima Velvet",
+    "where": "Zelt City, Kingdom 10",
+    "who": "Keeper of the The Velvet Arcade.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Fabian Ledger",
+    "where": "Zelt City, Kingdom 10",
+    "who": "Keeper of the Ledger and Co. Bank.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Aldous Rampart",
+    "where": "Fau City, Kingdom 10",
+    "who": "Keeper of the The Silver Academy.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Gwen Stonehearth",
+    "where": "Fau City, Kingdom 10",
+    "who": "Keeper of the The Silver Shield Inn.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Dunstan Silverhand",
+    "where": "Fau City, Kingdom 10",
+    "who": "Keeper of the Silver Forge.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Queen Mari Melos",
+    "where": "Markmel Royal Palace, Markmel Kingdom",
+    "who": "Queen of Markmel.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Princess Malt Melos",
+    "where": "Markmel City, Markmel Kingdom",
+    "who": "Princess of Markmel.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Reno Cutman",
+    "where": "Markmel City, Markmel Kingdom",
+    "who": "Sword Champion of Markmel.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ivan Arowknee",
+    "where": "Markmel City, Markmel Kingdom",
+    "who": "Bow Champion of Markmel.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Talia Coontree",
+    "where": "Westhaven, the Central Territories",
+    "who": "Traveling warrior.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Rachel Greenstone",
+    "where": "Markmel City, Markmel Kingdom",
+    "who": "Strategist.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Prince Luke Urode de Fau",
+    "where": "The Silver Keep, Fau City",
+    "who": "The Silver Prince of Fau.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Prince Henri Mercant de Zelt",
+    "where": "The Gold Hall, Zelt City",
+    "who": "The Golden Prince of Zelt.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Bailian Ibel de Fau",
+    "where": "Cavalry Hall, Fau City",
+    "who": "General of Silver, elite knights and heavy cavalry.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Tiberias Jeru de Fau",
+    "where": "Rough Rider Camp, Fau City",
+    "who": "General of Silver, cavalry strategy and military intelligence.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Sibila Grey de Fau",
+    "where": "Rough Rider Camp, Fau City",
+    "who": "General of Silver, Rough Riders and mounted ranged combat.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Firuz Afra de Fau",
+    "where": "Silver Barracks, Fau City",
+    "who": "General of Silver, veteran infantry and versatile melee combat.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Odo Germa de Fau",
+    "where": "Silver Barracks, Fau City",
+    "who": "General of Silver, heavy infantry and two-handed weapons.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Almaric Velbi de Fau",
+    "where": "The Silver Academy, Fau City",
+    "who": "General of Silver, infantry command, defensive formations and siege defense.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Godric Ibel de Fau",
+    "where": "The Brotherhood Hall, Fau City",
+    "who": "Senior General of Silver, grand strategy and combined arms.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Hospin Thewel de Fau",
+    "where": "The Brotherhood Hall, Fau City",
+    "who": "General of Silver, protective infantry and battlefield healing.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Reis Chat de Zelt",
+    "where": "The Siege Yard, Zelt City",
+    "who": "General of Gold, bombardiers and siege warfare.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Guy Luis de Zelt",
+    "where": "Gilded Barracks, Zelt City",
+    "who": "General of Gold, heavy cavalry and offensive infantry.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Temar Thom de Zelt",
+    "where": "The Golden Guard Hall, Zelt City",
+    "who": "General of Gold, commander of the Golden Guard.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Heron Finch de Zelt",
+    "where": "Zelt Counting House, Zelt City",
+    "who": "General of Gold, mercenaries, financing and artillery logistics.",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Renna Voss",
+    "where": "Rough Rider Camp, Fau City",
+    "who": "Rough Rider commander (working name).",
+    "unique": "A person of the three territories and the two southern powers.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   }
   ]
  },
  "combat_guilds": [

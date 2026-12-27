@@ -5577,6 +5577,55 @@
    "icon": "gem",
    "cat": "cosmetic",
    "blurb": "A light wrap in soft moth lilac. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_mk_harvest",
+   "name": "Melos Fashions harvest tee",
+   "value": 0,
+   "color": "#c8a838",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A soft tee in harvest gold, from Melos Fashions. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_mk_rider",
+   "name": "Melos Fashions rider's leathers",
+   "value": 0,
+   "color": "#6a4a3a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Worn leathers cut for long roads and short tempers. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_mk_bay",
+   "name": "Melos Bay trunks",
+   "value": 0,
+   "color": "#2a8ac8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Swim trunks in bay blue, from Melos Bay Swim. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "wd_mk_wrap",
+   "name": "Melos Bay beach wrap",
+   "value": 0,
+   "color": "#a05a8a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "A light wrap in royal plum. Open the Wardrobe tab to wear it. Never used up. DRAFT."
+  },
+  {
+   "id": "map_kingdom_10",
+   "name": "Chart of Kingdom 10",
+   "value": 0,
+   "color": "#d8c9a0",
+   "icon": "pile",
+   "cat": "other",
+   "use": {
+    "map": "kingdom_10",
+    "label": "Unfold"
+   },
+   "blurb": "A folded chart. Markmel, the Central Territories, Zelt and Fau. Unfold it to open this part of your World Map and see which places are worth finding."
   }
  ],
  "fishing": {
