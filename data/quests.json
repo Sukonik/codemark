@@ -6049,6 +6049,224 @@
      ]
     }
    ]
+  },
+  {
+   "id": "ash_river_affair",
+   "title": "The Ash River Affair",
+   "giver": "ray_mercer",
+   "kind": "chain",
+   "case": true,
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "caseLanternDone"
+    }
+   ],
+   "hint": "Ray Mercer has traced the encrypted letter's seal to the toll papers at Ashbridge.",
+   "done": [
+    [
+     "Ray Mercer",
+     "Gilt and Tallow Trading, a countersignature of H.F., and a cellar of weapons and runes. Whoever is behind this is shipping a quiet army through the neutral towns. I will chase the money next."
+    ]
+   ],
+   "reward": {
+    "gold": 800,
+    "flags": {
+     "caseAshDone": true,
+     "ashbridgeContacts": true
+    }
+   },
+   "clues": [
+    {
+     "flag": "ashJoss",
+     "text": "Joss Bridgewater: three caravans from Gilt and Tallow Trading of Goldwick, declared as farm goods, far too heavy for their cargo."
+    },
+    {
+     "flag": "ashPol",
+     "text": "Pol Ashworth: unlit caravans on the east bank road after dark, a two-note whistle, and a warehouse that answers."
+    },
+    {
+     "flag": "ashManifests",
+     "text": "All three manifests are countersigned H.F., with the stamp of the Zelt Counting House."
+    },
+    {
+     "flag": "ashWatch",
+     "text": "From the reed blind: a night caravan of five low wagons, three guards and a captain, going into the warehouse on the Ash."
+    },
+    {
+     "flag": "warehouseKey",
+     "text": "The captain's iron key opens the warehouse."
+    },
+    {
+     "flag": "crateA",
+     "text": "Crates of enchanted blades and rifles marked for the Zelt Army Stores."
+    },
+    {
+     "flag": "crateB",
+     "text": "Unregistered magical crystals labeled 'for the Highland works'."
+    },
+    {
+     "flag": "ashEvidence",
+     "text": "Runed relics from the Golden Highlands, with inscriptions that look like stolen research."
+    }
+   ],
+   "suspects": [
+    {
+     "npc": "joss_bridgewater",
+     "note": "Honest warden. Told to stop checking weights."
+    },
+    {
+     "npc": "pol_ashworth",
+     "note": "Bargeman. Hears the signals."
+    }
+   ],
+   "steps": [
+    {
+     "text": "Hear Ray Mercer out at Kairo Harbor.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "The letter's seal matches a stamp I have seen on toll papers at Ashbridge. Whoever signs those papers is also running the lanterns. Ashbridge is where the river meets the road, so everything crosses it."
+      ],
+      [
+       "Ray Mercer",
+       "Go to Ashbridge. Joss Bridgewater keeps the toll books at the Bridge Wardens' Lodge. Mind your questions. The people moving these goods have friends in strange places."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Joss Bridgewater about the toll books at the Bridge Wardens' Lodge in Ashbridge.",
+     "wait": {
+      "flag": "ashJoss"
+     },
+     "mapTargets": [
+      {
+       "npc": "joss_bridgewater"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Ashbridge, the Bridge Wardens' Lodge. Joss Bridgewater. Take the Southern Ferry to Greenford Landing, then the road west."
+      ]
+     ]
+    },
+    {
+     "text": "Talk to Pol Ashworth, who runs the barge.",
+     "wait": {
+      "flag": "ashPol"
+     },
+     "mapTargets": [
+      {
+       "npc": "pol_ashworth"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The bargeman, Pol Ashworth, sits by the ferry house. People who work at night hear things."
+      ]
+     ]
+    },
+    {
+     "text": "Read the three toll manifests in the lodge archive.",
+     "wait": {
+      "flag": "ashManifests"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        541,
+        750
+       ],
+       "name": "The toll books"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The books are on the shelves behind the Wardens' Lodge. Read all three. The pattern is the point."
+      ]
+     ]
+    },
+    {
+     "text": "After dark, watch the bridge road from the reed blind.",
+     "wait": {
+      "flag": "ashWatch"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        536,
+        726
+       ],
+       "name": "The reed blind"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The caravans move at night. Wait in the reeds on the east bank and watch."
+      ]
+     ]
+    },
+    {
+     "text": "Defeat the caravan captain at the warehouse and take the key.",
+     "wait": {
+      "flag": "warehouseKey"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        541,
+        714
+       ],
+       "name": "The warehouse yard"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The captain has the key and his guards walk the yard at night. If you are beaten, rest and try again tomorrow night. They will be back."
+      ]
+     ]
+    },
+    {
+     "text": "Open the warehouse and inspect the three stacks of crates.",
+     "wait": {
+      "flag": "ashEvidence"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        541,
+        713
+       ],
+       "name": "The warehouse doors"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Open the doors with the key and look at every stack. I want to know what is in them."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Ray Mercer what you found.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "Weapons, unregistered crystals and relics from the Highlands. That is not smuggling, that is a supply line for something large."
+      ],
+      [
+       "Ray Mercer",
+       "Gilt and Tallow Trading, a Goldwick address and the initials H.F. I know where that trail goes: the money. Eight hundred gold for the night's work, and you now have friends among the neutral towns' wardens."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }
