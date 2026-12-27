@@ -189,3 +189,120 @@ Each slice by the manager-update pattern; old saves load untouched.
 5. **Southern leaders and commanders:** final names (Corvane, Hale, Brandt, Linden, Voss and the three generals are working names).
 6. **Postwar settlement:** the political structure and whether the **Felt Kingdom** is formed, who rules it and what happens to the captured leaders.
 7. **Color list:** confirm gold, silver and purple stay off the player's choices.
+
+---
+
+# Kingdom 10: The Legacy of the Crown (PROPOSED, DRAFT)
+Nate, 2026-12-27. **Central victory and defeat mechanics are the foundation** (the Open War above). The three endings, governance, Crown Estates, banners, rebellion quests, achievements, act titles and romance/consort options below are **proposed additions, not established canon.** This remains planning only (not authorization to implement or to merge into `main`). Names use the established set (Queen Mari Melos, Princess Malt Melos, Markmel Kingdom, Queen Mari's Royal Purple Army). Southern names stay working names.
+
+Kingdom 10 is **one central storyline with three paths to power**, not three campaigns. It gives CODEMARK its first major **world-altering ending** instead of only a title, achievement or item.
+
+## Three endgame states
+| Ending | Shape |
+|---|---|
+| **I. The Eternal Knight** | Indefinite royal service. No forced ending, coronation or southern war. |
+| **II. The Sovereign's Triumph** | Victory in the war, territorial rule over two kingdoms. |
+| **III. The Fallen Crown** | Defeat, exile and rebellion; an exclusive storyline, never a game over or a forced reload. |
+
+### Ending I: The Eternal Knight
+- Serve Queen Mari as a Knight or General; command the Royal Purple Army when required; keep adventuring.
+- Romance Mari or Malt without ascending; own estates; keep followers.
+- Ascend to King or Emperor **later**, when (or if) the player wants. The player decides when sovereignty happens.
+- It must **not feel like an inferior ending**: prestige, command and relationships without governing.
+
+### Ending II: The Sovereign's Triumph
+After defeating both southern armies and their generals and capturing Zelt and Fau, the player rules two territories: **Markmel Kingdom** (the original royal land) and the **Felt Kingdom** (the former Zelt and Fau territories).
+- **Postwar decision (proposed):** the **Dual Crown** (Markmel and Felt stay separate kingdoms under the player's authority) or the **United Crown** (both united under one name the player picks).
+- **Governance menu** (new, from the royal palace or the planned EndGame menu; see [endgame-age-of-legacy.md](endgame-age-of-legacy.md)): any follower you have recruited, **even from Kingdom 1**, can be appointed **Regional Governor, Royal Chancellor, Military Commander, Estate Lord or Lady, Royal Ambassador or City Steward**. (An old companion from the start of CODEMARK as governor of Fau is the point: the whole journey becomes consequential.)
+- **The Six Crown Estates** (former southern aristocracy and merchant class):
+  | Estate | Region | Proposed identity |
+  |---|---|---|
+  | I | Zelt | Merchant's Manor |
+  | II | Zelt | Golden Vineyard |
+  | III | Zelt | Coastal Residence |
+  | IV | Fau | Commander's Estate |
+  | V | Fau | Highland Manor |
+  | VI | Fau | Cavalry Estate |
+  You can keep them, grant them to followers, and visit and manage them with the established estate mechanics. Appointed followers normally stand outside their estates, can still be talked to, and can be recruited back into the active party.
+- **A kingdom that reflects your victory:** your **crest and army color** appear on castle banners, town squares, royal soldiers, Crown Estates, castles and government buildings, inns and town entrances, gates and outposts, guards and patrols, estate banners and military uniforms. **NPC dialogue recognizes you as the reigning King or Emperor.**
+
+### Ending III: The Fallen Crown
+Losing the war unlocks an **exclusive concluding storyline with permanent consequences**, not unlimited retries.
+- **Part 1, The Exiled Sovereign:** after Markmel's army falls, you and selected key followers escape into hiding. Loyalist rebels shelter you at a secluded estate on the outskirts of Markmel, which becomes the resistance headquarters. Markmel falls under southern military occupation. **You keep your inventory, abilities and relationships.** Zelt and Fau become **permanently unavailable for conquest on this playthrough.**
+- **Part 2, The Return of the Crown:** a shorter, more personal campaign that relies on followers, loyalists and personal combat, not a second army campaign. Proposed quests: *The Hidden Crown* (reconnect with loyalists), *Gathering the Resistance* (rally former followers), *The Occupied Kingdom* (undermine the regime), *Return to Markmel* (challenge the occupiers), *The Last General* (defeat the general who maintains the occupation), *The Restored Crown* (reclaim Markmel).
+- **Liberation outcome:**
+  | Endgame reward | Original victory | Successful rebellion |
+  |---|---|---|
+  | Markmel sovereignty | Yes | Yes |
+  | Felt Kingdom | Yes | No |
+  | Kingdom unification | Available | Unavailable |
+  | Six southern estates | Available | Unavailable |
+  | Southern governorships | Available | Unavailable |
+  | Personal crest in Markmel | Yes | Yes |
+  | Exclusive storyline achievement | Yes | Yes |
+
+## The story in six acts (proposed titles)
+**Act I, A Kingdom in Waiting.** You arrive in Markmel, meet Mari (stability, diplomacy, established authority) and Malt (ambition, renewal, a wish for recognition). Zelt has money and wants royal legitimacy; Fau has force and wants political dominance. The south tolerates Markmel's leadership but fears a stronger, expansionist Markmel.
+**Act II, The Ascension.** Royal quests, reputation and alliances. You may align with Mari (stability) or Malt (renewal), then choose a path to power:
+| | Knight | King | Emperor |
+|---|---|---|---|
+| Governing authority | Limited | Royal | Imperial |
+| Military | Royal Purple Army | Royal Army | Imperial Army |
+| Army crest | Markmel | Player's crest | Player's crest |
+| Army color | Purple | Custom | Custom |
+| War automatically triggered | No | Yes | Yes |
+| Military rank | General | Sovereign | Supreme Commander |
+| Territorial ambitions | Defensive | Kingdom expansion | Imperial expansion |
+**Act III, Royal Romance and Succession.** Romance with Mari or Malt is **independent of political alignment**. *The Royal Union* (Mari): a gradual relationship; marriage can share royal authority; you may stay a royal consort or formally ascend. *The New Dynasty* (Malt): a relationship of loyalty and growth; marriage opens a succession path and Mari may eventually recognize the couple's claim. **Romance never triggers the war; formal ascension to King or Emperor does.**
+**Act IV, The Southern Ultimatum.** After the coronation, Zelt and Fau issue a shared ultimatum demanding concessions. You get **five in-game days**:
+| Day | Quest |
+|---|---|
+| 1 | The Southern Ultimatum: meet the Royal Council. |
+| 2 | Raising the Banners: establish your military identity. |
+| 3 | Calling Old Friends: recruit former followers as commanders. |
+| 4 | The Seven Kingdoms: negotiate allied reinforcements. |
+| 5 | The Gathering Storm: finalize divisions and prepare. |
+**Act V, The War of Two Banners.** Zelt Gold (wealth, military technology) and Fau Silver (military strength, elite warriors), 600 troops. Battle I, *The Golden Offensive* (200); Battle II, *The Silver Advance* (200, Fau's elite); Battle III, *The United Banners* (200). Then *The Fall of the South*: defeat the generals and capture both cities. The Rough Rider defection, Fau's cautious faction, intrigue and family tension are **optional developments inside this campaign**, not separate storylines.
+**Act VI, The New Order.** The player's title shapes the settlement (proposed): **King** unifies Markmel, Zelt and Fau under one crown with regional autonomy; **Emperor** builds a multi-territory empire with regional governors and more central authority; **Knight** keeps serving Mari and may ascend later, which unlocks the war. The Knight path stays available after the main story, so the war can be postponed indefinitely.
+
+## World states and the save model (recommendation)
+Keep the ending system to a **small number of persistent world states**, in one new state object added to `defaults()` (old saves load untouched), with independent progression values for political alignment, romance, royal title and war status. **Only acquiring sovereign authority triggers the war.**
+| World state | Description |
+|---|---|
+| Royal Service | Knight path; no war started |
+| Coronation | King or Emperor; the southern conflict is triggered |
+| Open War | Active military campaign |
+| Dual Kingdoms | Victory; separate territories |
+| United Kingdom | Victory; unified territories |
+| Occupied Markmel | Defeat; rebellion available |
+| Restored Markmel | Rebellion complete; southern conquest locked |
+Fits the planned **EndGame, Legacy** menu and keeps exploration, relationships, estates and follower interactions available after the story ends.
+
+## Journal structure (proposed)
+*The Crown of Markmel* (main story and politics), *Service to the Crown* (Knight progression), *The Royal Union* (Mari romance), *The New Dynasty* (Malt romance), *Ascension* (becoming King or Emperor), *The Southern Ultimatum* (war preparation), *The War of Two Banners* (campaign), *The New Order* (postwar governance and endgame). For the Fallen Crown: *The Hidden Crown* through *The Restored Crown*.
+
+## Proposed achievements
+| Achievement | Requirement |
+|---|---|
+| The Eternal Knight | Attain the rank of Royal General without ascending. |
+| The Crown of Markmel | Become King. |
+| The Imperial Age | Become Emperor. |
+| Conqueror of Two Banners | Capture Zelt and Fau. |
+| The Dual Crown | Maintain Markmel and Felt as separate kingdoms. |
+| One Crown, One Kingdom | Unite both territories. |
+| The Sovereign's Gift | Grant an estate to a follower. |
+| The Crownless King | Begin the rebellion storyline. |
+| The Crown Restored | Liberate occupied Markmel. |
+(Icons are a later UI decision. There is no achievements system in the game yet, so these would ride on the existing crest awards or a new small list.)
+
+## Points to reconcile with what is already written (for Nate)
+1. **War trigger.** Earlier: the south attacks only when it senses it can win, and the war "does not have to happen". Here: a coronation **automatically** triggers it through an ultimatum. Reconcile: is the ultimatum always issued, and can the player accept its concessions to avoid war, or does the hidden threat value only decide how and when it arrives?
+2. **Defeat resolves the retry question, but not what counts as losing.** Losing the war leads to the Fallen Crown with no retries. Does one lost battle lose the war, two of three, or a failed final defense? (This replaces the earlier "three chances" and the "occupation, then a treaty" sketch.)
+3. **King versus Emperor versus the player's choice.** Ending II lets the player choose the Dual or United Crown; Act VI ties the settlement to the title (King unifies, Emperor builds an empire). Is the title the default and the Dual or United choice a separate decision, or does the title decide?
+4. **"Felt Kingdom".** Here it names the conquered southern territory. The earlier text used it for the combined state. Which is final?
+5. **Romance, consort and the existing crown pathways.** The Markmel doc has Knight, King (Mari remains Queen, needing max romance, the Gold Union Ring and two endorsements), King (Malt crowned) and Emperor (Rachel). The royal consort option, and "Mari may recognize the couple's claim" for Malt, are new. How do they sit with those gates?
+6. **Emperor path and the army.** The Emperor path already needs Mari and Malt as advisers and four Royal Guards. Is the Imperial Army available only at that point, or at coronation?
+7. **Knight and the war.** If a Knight ascends later, does the war start then, with a Royal Purple Army that becomes the Imperial Army or Royal Army?
+8. **Scale of the banner and crest rendering.** Crest and color on every castle, inn, gate, guard and uniform is a large rendering and data slice of its own. Proposed as one slice after the war.
+9. **Governance and follower homes.** Appointed followers stand at their estates; the follower "home" and estate systems would need a small "post" field. Proposed as data-first.
+10. **Malt's betrayal** and the **final southern names** stay open as before.
