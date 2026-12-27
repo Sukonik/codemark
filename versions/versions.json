@@ -4,7 +4,7 @@
    "version": "v0.46.18",
    "name": "Kairo and Mori",
    "date": "2026-12-27",
-   "commit": "pending",
+   "commit": "863b635",
    "summary": "The two islands have their new names: Coralhearth is now Kairo Island and Moonbell is now Mori Island, with their geography, people, ferry routes and quests exactly as before. The north-coast piers of Kingdom 10 are shorter now, so the Southern Ferry puts you down on the shore instead of in the middle of the water. The v0.46.17 deployment was checked and the ferry was tested from every pier.",
    "highlights": [
     "Coralhearth is now Kairo Island and Moonbell is now Mori Island (towns Kairo Harbor and Mori Harbor)",
