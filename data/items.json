@@ -5636,6 +5636,44 @@
    "icon": "gem",
    "cat": "quest",
    "blurb": "A battered ledger tied in oilcloth. It lists the Errand's crossings and names a buyer on Mori and a contact in Ashbridge. DRAFT."
+  },
+  {
+   "id": "moon_gel",
+   "name": "Moon gel",
+   "value": 12,
+   "color": "#7ad8ff",
+   "icon": "gem",
+   "cat": "material",
+   "blurb": "Pale gel from a Moonlight Slime. It glows faintly in the dark. DRAFT."
+  },
+  {
+   "id": "glow_gland",
+   "name": "Glow gland",
+   "value": 16,
+   "color": "#7ad8ff",
+   "icon": "gem",
+   "cat": "material",
+   "blurb": "The lure gland of a Lantern Frog. It keeps its light for a night. DRAFT."
+  },
+  {
+   "id": "courier_pouch",
+   "name": "Courier's pouch",
+   "value": 0,
+   "color": "#c8b878",
+   "icon": "gem",
+   "cat": "quest",
+   "blurb": "A sealed pouch taken from the unknown courier. DRAFT.",
+   "quest": true
+  },
+  {
+   "id": "encrypted_letter",
+   "name": "Encrypted letter",
+   "value": 0,
+   "color": "#c8b878",
+   "icon": "gem",
+   "cat": "quest",
+   "blurb": "A letter in a neat cipher, sealed with an unfamiliar mark. DRAFT.",
+   "quest": true
   }
  ],
  "fishing": {
@@ -9431,6 +9469,111 @@
    "xp": 0,
    "aggro": 220,
    "hitMs": 1000,
+   "drops": {
+    "every": 99,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 100
+     }
+    ]
+   }
+  },
+  "moonlight_slime": {
+   "like": "slime",
+   "name": "Moonlight Slime",
+   "hp": 11,
+   "damage": 2,
+   "speed": 40,
+   "xp": 30,
+   "drop": "moon_gel",
+   "dropChance": 0.7,
+   "tier": "weak"
+  },
+  "lantern_frog": {
+   "tactics": "defensive",
+   "name": "Lantern Frog",
+   "sprite": "lantern_frog",
+   "tier": "common",
+   "hp": 18,
+   "damage": 3,
+   "speed": 54,
+   "xp": 44,
+   "aggro": 150,
+   "hitMs": 1300,
+   "drop": "glow_gland",
+   "dropChance": 0.6,
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 30
+     },
+     {
+      "kind": "ok",
+      "w": 60
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   }
+  },
+  "nightwood_wolf": {
+   "tactics": "tactical",
+   "name": "Nightwood Wolf",
+   "sprite": "nightwood_wolf",
+   "tier": "epic",
+   "hp": 38,
+   "damage": 5,
+   "speed": 60,
+   "xp": 120,
+   "aggro": 220,
+   "hitMs": 1300,
+   "drops": {
+    "every": 2,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 60
+     },
+     {
+      "kind": "super",
+      "w": 15
+     },
+     {
+      "kind": "buzzstone",
+      "w": 25
+     }
+    ]
+   }
+  },
+  "unknown_courier": {
+   "like": "bandit",
+   "name": "Unknown Courier",
+   "hp": 16,
+   "damage": 1,
+   "speed": 118,
+   "xp": 60,
+   "aggro": 240,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive",
+   "flee": {
+    "range": 320,
+    "speedMul": 1
+   },
+   "onKill": {
+    "flags": [
+     "courierCaught"
+    ],
+    "give": {
+     "courier_pouch": 1
+    },
+    "toast": "You catch the courier. A sealed pouch hangs from the belt."
+   },
    "drops": {
     "every": 99,
     "table": [

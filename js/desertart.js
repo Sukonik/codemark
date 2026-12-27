@@ -438,17 +438,19 @@ function galah(c, f) {
   eye(c, 33, 39, 1.8, '#1a1008'); c.strokeStyle = '#f6f2ea'; c.lineWidth = .6; c.beginPath(); c.arc(33, 39, 2.6, 0, T); c.stroke();
   c.restore();
 }
-function frog(c, f) {
+const FROG_PAL = { a: '#7a8a46', b: '#8c9c52', c: '#5a6a2e', d: '#e8e0b0', e: '#6a7a3a', f: '#94a458', g: '#f0ead0', h: '#f2d860', i: '#1a1008', j: '#3a4a1e' };
+function frog(c, f, p = FROG_PAL) {
   const ph = f.ph, walk = f.a === 'walk', act = f.a === 'action', hop = walk ? Math.abs(Math.sin(ph * T)) * 14 : act ? Math.sin(ph * Math.PI) * 8 : 0, pulse = 1 + Math.sin(ph * T) * .08;
   c.save(); c.translate(0, -hop);
-  P(c, g => { g.moveTo(58, 66); g.quadraticCurveTo(84, 62, 84, 84 + hop); g.lineTo(72 - (walk ? 7 : 0), 86 + hop); g.quadraticCurveTo(66, 74, 54, 76); g.closePath(); }, '#7a8a46');
-  P(c, g => ell(c, 50, 66, 22, 14 * pulse), '#8c9c52');
-  c.fillStyle = '#5a6a2e'; for (const [x, y, r] of [[44, 58, 4], [56, 62, 5], [64, 70, 3.4], [38, 66, 3]]) { c.beginPath(); c.arc(x, y, r, 0, T); c.fill(); }
-  P(c, g => ell(c, 40, 74, 12, 6), '#e8e0b0', { w: 0 });
-  limb(c, [[36, 74], [28, 80], [22, 85]], 3.4, '#7a8a46'); for (const k of [-1, 0, 1]) limb(c, [[22, 85], [17, 85 + k * 1.4]], 1.4, '#6a7a3a');
-  P(c, g => ell(c, 30, 58, 13, 9), '#94a458'); P(c, g => ell(c, 24, 64, 8, 4 * pulse), '#f0ead0', { w: .4 });
-  for (const dx of [0, 9]) { P(c, g => ell(c, 28 + dx, 48, 4.6, 4.6), '#94a458'); dot(c, 28 + dx - .6, 48, 2.8, '#f2d860'); dot(c, 28 + dx - 1, 48, 1.6, '#1a1008'); }
-  c.strokeStyle = '#3a4a1e'; c.lineWidth = .9; c.beginPath(); c.moveTo(17, 62); c.quadraticCurveTo(26, 66, 38, 62); c.stroke();
+  P(c, g => { g.moveTo(58, 66); g.quadraticCurveTo(84, 62, 84, 84 + hop); g.lineTo(72 - (walk ? 7 : 0), 86 + hop); g.quadraticCurveTo(66, 74, 54, 76); g.closePath(); }, p.a);
+  P(c, g => ell(c, 50, 66, 22, 14 * pulse), p.b);
+  c.fillStyle = p.c; for (const [x, y, r] of [[44, 58, 4], [56, 62, 5], [64, 70, 3.4], [38, 66, 3]]) { c.beginPath(); c.arc(x, y, r, 0, T); c.fill(); }
+  P(c, g => ell(c, 40, 74, 12, 6), p.d, { w: 0 });
+  limb(c, [[36, 74], [28, 80], [22, 85]], 3.4, p.a); for (const k of [-1, 0, 1]) limb(c, [[22, 85], [17, 85 + k * 1.4]], 1.4, p.e);
+  P(c, g => ell(c, 30, 58, 13, 9), p.f); P(c, g => ell(c, 24, 64, 8, 4 * pulse), p.g, { w: .4 });
+  for (const dx of [0, 9]) { P(c, g => ell(c, 28 + dx, 48, 4.6, 4.6), p.f); dot(c, 28 + dx - .6, 48, 2.8, p.h); dot(c, 28 + dx - 1, 48, 1.6, p.i); }
+  c.strokeStyle = p.j; c.lineWidth = .9; c.beginPath(); c.moveTo(17, 62); c.quadraticCurveTo(26, 66, 38, 62); c.stroke();
+  if (p.lamp) { const gl = 0.55 + Math.sin(ph * T) * 0.25; c.save(); c.globalAlpha = gl; dot(c, 27, 36, 9, p.lamp); c.restore(); dot(c, 27, 36, 3.4, '#f4fbff'); c.strokeStyle = p.j; c.lineWidth = .9; c.beginPath(); c.moveTo(29, 44); c.quadraticCurveTo(32, 40, 27, 36); c.stroke(); }   // the glowing lure of the Lantern Frog
   c.restore();
 }
 
@@ -539,7 +541,7 @@ for (const [id, o] of Object.entries(HORSE)) ART['horse_' + id] = (c, f) => quad
 for (const [id, o] of Object.entries(CAT)) ART[id] = (c, f) => quad(c, f, o);
 for (const [id, o] of Object.entries(HUNT)) ART[id] = (c, f) => quad(c, f, o);
 for (const [id, o] of Object.entries(MOBQ)) ART[id] = (c, f) => quad(c, f, o);
-Object.assign(ART, { cerberus, cinder_wyrm: (c, f) => deathWorm(c, f, { sand: '#4a3a40', b1: '#3a2a30', b2: '#5a3a3a', head: '#4a2a2a', horn: '#ff9a2a', maw: '#ff5a10', eye: '#ffe070', spit: '#ff8a20', dust: '#ff9a40' }), slag_golem: slagGolem, magma_snake: (c, f) => viperCoil(c, f, { c: '#3a2a2e', p: '#ff7a1a' }), death_worm: deathWorm, dune_wraith: wraith, saxaul_treant: treant, bone_vulture: vulture, sand_stalker: stalker, horned_viper: (c, f) => viperCoil(c, f, { c: '#cdaa6a', p: '#6a4a26' }), dune_viper: viperSide, sand_jerboa: jerboa, galah_cockatoo: galah, sahara_frog: frog });
+Object.assign(ART, { lantern_frog: (c, f) => frog(c, f, { a: '#2f5a6a', b: '#3a7080', c: '#1e3e4e', d: '#cfe8f0', e: '#274c5a', f: '#4a8898', g: '#e8f4fa', h: '#9af0ff', i: '#06121a', j: '#14303c', lamp: '#7ad8ff' }), cerberus, cinder_wyrm: (c, f) => deathWorm(c, f, { sand: '#4a3a40', b1: '#3a2a30', b2: '#5a3a3a', head: '#4a2a2a', horn: '#ff9a2a', maw: '#ff5a10', eye: '#ffe070', spit: '#ff8a20', dust: '#ff9a40' }), slag_golem: slagGolem, magma_snake: (c, f) => viperCoil(c, f, { c: '#3a2a2e', p: '#ff7a1a' }), death_worm: deathWorm, dune_wraith: wraith, saxaul_treant: treant, bone_vulture: vulture, sand_stalker: stalker, horned_viper: (c, f) => viperCoil(c, f, { c: '#cdaa6a', p: '#6a4a26' }), dune_viper: viperSide, sand_jerboa: jerboa, galah_cockatoo: galah, sahara_frog: frog });
 export const hasArt = id => !!ART[id];
 // returns a 384x384 canvas (96 units at 4x) with a cream paper edge; the caller halves it down to 96 so every edge is smooth
 export function artFrame(id, action, i, n = 4) {
