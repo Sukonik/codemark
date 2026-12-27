@@ -32,6 +32,11 @@ assert.ok(D.world.spawns.filter(s => s.rect[1] >= 649).length >= 8, 'creatures l
 // ---- the islands' access routes are kept, and the ferry joins them to Kingdom 10
 for (const id of ['ch_pier', 'mb_pier']) { const d = W.docks.find(x => x.id === id); assert.ok(d.ferry.to.includes('melos_harbor_pier') && d.ferry.to.includes('greenford_landing'), id + ' ferry'); assert.ok(tile(...d.launch) === '~'); }
 assert.ok(mp.ferry.to.includes('ch_pier') && mp.ferry.to.includes('mb_pier') && mp.ferry.fare === 30); assert.ok(W.gates.find(g => g.id === 'isles_lane_gate') && W.gates.find(g => g.id === 'k10_lane_gate'), 'both island gates are kept');
+// the ferry really runs: from an island pier to Melos Harbor for the fare, and back
+{ const S = G.S; S.gold = 100; const r = G.ferryRide('ch_pier', 'melos_harbor_pier'); assert.ok(r.ok, 'ferry: ' + r.msg); assert.equal(S.gold, 70, 'the fare is 30'); S.gold = 100; assert.ok(G.ferryRide('melos_harbor_pier', 'mb_pier').ok); S.gold = 100; assert.ok(G.ferryRide('greenford_landing', 'ch_pier').ok); S.gold = 5; assert.ok(!G.ferryRide('ch_pier', 'melos_harbor_pier').ok, 'no ferry without the fare'); S.gold = 20; }
+// the islands are named Kairo Island and Mori Island, and no old name is left in player text
+assert.equal(place('coralhearth').name, 'Kairo Island'); assert.equal(place('moonbell').name, 'Mori Island'); assert.equal(place('coralhearth_harbor').name, 'Kairo Harbor'); assert.equal(place('moonbell_harbor').name, 'Mori Harbor');
+for (const f of ['world', 'npcs', 'quests', 'businesses', 'items', 'wardrobe', 'followers', 'platinum']) assert.ok(!/Coralhearth|Moonbell/.test(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8')), 'old island name left in ' + f);
 // ---- the six Crown Estates are reserved, three in Zelt and three in Fau, each in its own kingdom
 assert.equal(K.crownEstates.length, 6); assert.equal(K.crownEstates.filter(e => e.kingdom === 'Zelt').length, 3); for (const e of K.crownEstates) { const b = W.buildings.find(x => x.id === e.id); assert.ok(b && walk(...b.door) && seen.has(b.door.join(',')), e.id + ' reachable'); }
 // ---- the royal rivals and the twelve generals

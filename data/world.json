@@ -10018,7 +10018,7 @@
    "roof": "#b0452a",
    "keeper": "Hiro Saltmarsh",
    "lines": [
-    "Goya Table, on Harbor Street in Coralhearth.",
+    "Goya Table, on Harbor Street in Kairo.",
     "Bitter melon, island noodles and sea grapes. Open 11 am to 9 pm."
    ],
    "door": [
@@ -10038,7 +10038,7 @@
    "roof": "#4a8a9a",
    "keeper": "Maya Threadgold",
    "lines": [
-    "Reef and Thread, on Harbor Street in Coralhearth.",
+    "Reef and Thread, on Harbor Street in Kairo.",
     "Clothes dyed in the island's own colors. Open 9 am to 8 pm."
    ],
    "door": [
@@ -10058,7 +10058,7 @@
    "roof": "#a8402a",
    "keeper": "Kana Hearthwell",
    "lines": [
-    "The Sleeping Turtle Inn, by the plaza in Coralhearth.",
+    "The Sleeping Turtle Inn, by the plaza in Kairo.",
     "A red tile roof, a cool verandah and a very old turtle shell over the door."
    ],
    "door": [
@@ -10078,7 +10078,7 @@
    "roof": "#2a8ac8",
    "keeper": "Sora Waveley",
    "lines": [
-    "Tideline Swim, on Harbor Street in Coralhearth.",
+    "Tideline Swim, on Harbor Street in Kairo.",
     "Swimwear for a lazy shore. Open 9 am to 8 pm."
    ],
    "door": [
@@ -10098,7 +10098,7 @@
    "roof": "#6a3a2f",
    "keeper": "Dan Smithton",
    "lines": [
-    "Smithton Forge, on Harbor Street in Coralhearth.",
+    "Smithton Forge, on Harbor Street in Kairo.",
     "Slow work done well. Dan opens when the tide is right, usually 8 am to 6 pm."
    ],
    "door": [
@@ -10118,7 +10118,7 @@
    "roof": "#c87a5a",
    "keeper": "Rei Canefield",
    "lines": [
-    "Cane Sugar Kitchen, on Harbor Street in Coralhearth.",
+    "Cane Sugar Kitchen, on Harbor Street in Kairo.",
     "Brown sugar doughnuts, cane juice and island sweets."
    ],
    "door": [
@@ -10138,7 +10138,7 @@
    "roof": "#5a6a7a",
    "keeper": "Nami Netley",
    "lines": [
-    "Netley Fish Stall, on Back Street in Coralhearth.",
+    "Netley Fish Stall, on Back Street in Kairo.",
     "The catch of the morning, laid out on ice and banana leaves."
    ],
    "door": [
@@ -10148,7 +10148,7 @@
   },
   {
    "id": "ch_hall",
-   "name": "Coralhearth Harbor Hall",
+   "name": "Kairo Harbor Hall",
    "kind": "hall",
    "look": "forum",
    "x": 262,
@@ -10158,7 +10158,7 @@
    "roof": "#d8c8a0",
    "keeper": "Teru Netley",
    "lines": [
-    "Coralhearth Harbor Hall. The town notice board hangs by the door.",
+    "Kairo Harbor Hall. The town notice board hangs by the door.",
     "A card: Nobody here has ever been late. Time is not that kind of thing."
    ],
    "door": [
@@ -10218,7 +10218,7 @@
    "roof": "#4a7a5a",
    "keeper": "Poppy Steepwell",
    "lines": [
-    "Bell Tea Room, on Harbor Street in Moonbell.",
+    "Bell Tea Room, on Harbor Street in Mori.",
     "Flower teas and rice balls, served slowly. Open 9 am to 9 pm."
    ],
    "door": [
@@ -10238,7 +10238,7 @@
    "roof": "#3a4a7a",
    "keeper": "Wren Stitchley",
    "lines": [
-    "Indigo and Ivy, on Harbor Street in Moonbell.",
+    "Indigo and Ivy, on Harbor Street in Mori.",
     "Clothes dyed in deep blues and soft greens. Open 9 am to 8 pm."
    ],
    "door": [
@@ -10258,7 +10258,7 @@
    "roof": "#6a4a8a",
    "keeper": "Noor Mothwing",
    "lines": [
-    "The Lantern Moth Inn, by the plaza in Moonbell.",
+    "The Lantern Moth Inn, by the plaza in Mori.",
     "Paper lanterns in every window, and the moths wait their turn."
    ],
    "door": [
@@ -10278,7 +10278,7 @@
    "roof": "#2a9a7a",
    "keeper": "Fenn Tidewater",
    "lines": [
-    "Mangrove Swim, on Harbor Street in Moonbell.",
+    "Mangrove Swim, on Harbor Street in Mori.",
     "Swimwear for the quiet green water. Open 9 am to 8 pm."
    ],
    "door": [
@@ -10298,7 +10298,7 @@
    "roof": "#c85a8a",
    "keeper": "May Flowerbell",
    "lines": [
-    "Flowerbell Gardens, on Harbor Street in Moonbell.",
+    "Flowerbell Gardens, on Harbor Street in Mori.",
     "Cut flowers, bulbs and seedlings. May opens at 8 am and closes at 6 pm."
    ],
    "door": [
@@ -10308,7 +10308,7 @@
   },
   {
    "id": "mb_hall",
-   "name": "Moonbell Harbor Hall",
+   "name": "Mori Harbor Hall",
    "kind": "hall",
    "look": "forum",
    "x": 236,
@@ -10318,7 +10318,7 @@
    "roof": "#d8d0b0",
    "keeper": "Lio Marshby",
    "lines": [
-    "Moonbell Harbor Hall. The harbor board hangs by the door.",
+    "Mori Harbor Hall. The harbor board hangs by the door.",
     "A card: Boats are welcome, hurry is not."
    ],
    "door": [
@@ -10328,7 +10328,7 @@
   },
   {
    "id": "mb_market",
-   "name": "Moonbell Market",
+   "name": "Mori Market",
    "kind": "shop",
    "look": "lodge",
    "x": 266,
@@ -10338,7 +10338,7 @@
    "roof": "#7a5a3a",
    "keeper": "Cobb Marketfield",
    "lines": [
-    "Moonbell Market, on Back Street in Moonbell.",
+    "Mori Market, on Back Street in Mori.",
     "Bread, honey and whatever the forest sent down today."
    ],
    "door": [
@@ -10583,7 +10583,7 @@
    "keeper": "Tobin Oarsley",
    "lines": [
     "Southern Ferry House, in Melos Harbor.",
-    "The ferry runs to Coralhearth and Moonbell when the weather is polite."
+    "The ferry runs to Kairo and Mori when the weather is polite."
    ]
   },
   {
@@ -16491,7 +16491,7 @@
   },
   {
    "id": "coralhearth",
-   "name": "Coralhearth",
+   "name": "Kairo Island",
    "rect": [
     222,
     314,
@@ -16501,7 +16501,7 @@
   },
   {
    "id": "coralhearth_harbor",
-   "name": "Coralhearth Harbor",
+   "name": "Kairo Harbor",
    "rect": [
     229,
     319,
@@ -16521,7 +16521,7 @@
   },
   {
    "id": "moonbell",
-   "name": "Moonbell",
+   "name": "Mori Island",
    "rect": [
     213,
     380,
@@ -16531,7 +16531,7 @@
   },
   {
    "id": "moonbell_harbor",
-   "name": "Moonbell Harbor",
+   "name": "Mori Harbor",
    "rect": [
     224,
     385,
@@ -17409,7 +17409,7 @@
   },
   {
    "id": "ch_pier",
-   "name": "Coralhearth Pier",
+   "name": "Kairo Pier",
    "rect": [
     252,
     314,
@@ -17432,7 +17432,7 @@
   },
   {
    "id": "mb_pier",
-   "name": "Moonbell Pier",
+   "name": "Mori Pier",
    "rect": [
     258,
     380,
@@ -17458,13 +17458,13 @@
    "name": "Melos Harbor Pier",
    "rect": [
     402,
-    660,
+    703,
     403,
     712
    ],
    "launch": [
-    402,
-    658
+    405,
+    707
    ],
    "rent": true,
    "ferry": {
@@ -17482,13 +17482,13 @@
    "name": "Greenford Landing",
    "rect": [
     640,
-    662,
+    677,
     641,
     686
    ],
    "launch": [
-    640,
-    660
+    643,
+    681
    ],
    "rent": true,
    "ferry": {

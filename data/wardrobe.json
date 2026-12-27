@@ -1361,7 +1361,7 @@
    "item": "wd_ch_smith",
    "price": 52,
    "color": "#8a5a3a",
-   "blurb": "A sturdy apron and rolled sleeves in the Coralhearth style.",
+   "blurb": "A sturdy apron and rolled sleeves in the Kairo style.",
    "only": "coralhearth"
   },
   {
@@ -1379,13 +1379,13 @@
   {
    "id": "mb_night",
    "set": "night",
-   "name": "Indigo and Ivy moonbell silk",
+   "name": "Indigo and Ivy Mori silk",
    "outfit": "night_silk",
    "gender": "female",
    "item": "wd_mb_night",
    "price": 70,
    "color": "#6a4a9a",
-   "blurb": "Soft night silk in moonbell violet.",
+   "blurb": "Soft night silk in Mori violet.",
    "only": "moonbell"
   },
   {
