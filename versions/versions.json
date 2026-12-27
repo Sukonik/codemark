@@ -4,7 +4,7 @@
    "version": "v0.46.19",
    "name": "The Missing Ferry",
    "date": "2026-12-27",
-   "commit": "pending",
+   "commit": "5b4fd47",
    "summary": "The first Southern Mystery opens on Kairo Island. Detective Ray Mercer is looking into a ferry that vanished on the way to Mori: interview the harbormaster and a worried merchant, inspect a cut plank, find the stripped ferry on a lonely beach and search a smugglers' cove (bandits guard it). A new Cases page in the menu keeps your clues and persons of interest. Five new recruits arrive: Ray, Vera Ironspur and May Coldstone of Fau, Pri Goldleaf and Cana Ivycourt, with a Moon Guild reunion scene for May. Also fixed: the island quests could not be finished before, so the Southern Charter never opened the Southern Lane. They now work.",
    "highlights": [
     "Case I, The Missing Ferry: five clues, a smugglers' cove with real-time bandits, 500 gold",
