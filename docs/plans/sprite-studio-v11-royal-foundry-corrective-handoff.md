@@ -158,3 +158,6 @@ The owner approved the independent [Wood Elf female/male pair](../design/regal-v
 
 
 Owner-approved High Elf primary pair registered on December 27, 2026: [Elven ancestry registry](../design/regal-v11/elves/README.md). All three elf ancestry pair concepts now approved; supplementary four-person High Elf diversity study requested. Human age and body diversity review remains a separate visual step. No runtime or modular-kit completion inferred.
+
+
+Owner approved both four-person [human ancestry references](../design/regal-v11/humans/README.md) December 27, 2026, and requested transparent PNG derivatives and additional four-person age studies (19–24, 24–34, 60–74). Existing character identities, age, and equipment remain unchanged. No runtime integration claimed.
