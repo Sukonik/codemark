@@ -1181,6 +1181,74 @@
     "Four mismatched stumps around a ring of stones, with a battered kettle and one empty stump that nobody sits on. It is Yu's.",
     "Carved into the empty stump with a small knife: Come home soon. Underneath, in three different hands, three sets of initials."
    ]
+  },
+  {
+   "id": "sign_ledger_lamp",
+   "x": 547,
+   "y": 800,
+   "title": "The Exchange window lamp",
+   "look": "lantern",
+   "night": true,
+   "needFlag": "ledDov",
+   "needText": "A lamp burns in a high window of the Goldwick Exchange. Nothing about it looks unusual yet.",
+   "dayText": "The Exchange window is dark in daylight. Dov said the lamp is lit only after hours. Come back at night.",
+   "lines": [
+    "A lamp burns in the back window of the Exchange, long after closing. A shape stands against it, then the lamp goes out.",
+    "Minutes later a covered cart rolls out of the lane behind the building. A bound book rides in a locked box on the seat. The driver takes the Zelt road, west and south, with no lantern at all."
+   ],
+   "setFlag": "ledLamp",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ledger_page_1",
+   "x": 463,
+   "y": 840,
+   "title": "A back window, first page",
+   "lines": [
+    "Through the back window of the Counting House you can read the open ledger on the desk. Column one is a list of payments from the Gilt and Tallow Trading Company to the Zelt Army Stores, month by month, rounded to the coin.",
+    "At the foot of the page, in a heavy hand: approved, H.F. The same two letters that were on the toll papers at Ashbridge."
+   ],
+   "needFlag": "ledFabian",
+   "needText": "A shuttered window at the back of the Counting House. You are not yet allowed to look.",
+   "night": true,
+   "dayText": "In daylight the back windows are shuttered and a clerk sits at each one. Come back after the Counting House closes.",
+   "setFlag": "ledgerA",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ledger_page_2",
+   "x": 465,
+   "y": 840,
+   "title": "A back window, second page",
+   "lines": [
+    "The second page is headed Friends in the South. Silver coin, paid quarterly, to eight names, all of them captains of Fau. The names are written as numbers, but the numbers are the same as the ranks on the Fau muster rolls.",
+    "Beside the seventh entry, a note: Cheaper than a war. Then, in a different ink: Until it is not."
+   ],
+   "needFlag": "ledgerA",
+   "needText": "The next window is dark. You have not seen the first page yet.",
+   "night": true,
+   "dayText": "In daylight the back windows are shuttered and a clerk sits at each one. Come back after the Counting House closes.",
+   "setFlag": "ledgerB",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ledger_page_3",
+   "x": 467,
+   "y": 840,
+   "title": "A back window, third page",
+   "lines": [
+    "The last page is headed The Prince's Fund. A large sum goes out every month to a house in Markmel City, signed for by a hand that is not a merchant's: someone with access to the royal court.",
+    "The page ends with a line that has been scraped away and written over: the Golden Ledger never leaves Zelt. You copy what you can. The hand inside the palace will need another investigation."
+   ],
+   "needFlag": "ledgerB",
+   "needText": "The last window. You must see the second page first.",
+   "night": true,
+   "dayText": "In daylight the back windows are shuttered and a clerk sits at each one. Come back after the Counting House closes.",
+   "setFlag": "ledgerRead",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "give": {
+    "ledger_copy": 1
+   }
   }
  ],
  "stones": [

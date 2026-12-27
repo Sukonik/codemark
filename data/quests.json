@@ -6380,6 +6380,224 @@
      ]
     }
    ]
+  },
+  {
+   "id": "golden_ledger",
+   "title": "The Golden Ledger",
+   "giver": "ray_mercer",
+   "kind": "chain",
+   "case": true,
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "caseAshDone"
+    }
+   ],
+   "hint": "Ray Mercer wants to follow the money behind the Ash River warehouse to Goldwick and Zelt City.",
+   "done": [
+    [
+     "Ray Mercer",
+     "Heron Finch pays for an army, Fau captains are on a retainer, and someone in the Markmel court takes a monthly cut. Three cases, one hand. The palace is next."
+    ]
+   ],
+   "reward": {
+    "gold": 1000,
+    "flags": {
+     "caseLedgerDone": true,
+     "zeltFinanceKnown": true
+    }
+   },
+   "clues": [
+    {
+     "flag": "ledDov",
+     "text": "Dov Tallyman: Gilt and Tallow pays through the Goldwick Exchange. A lamp in the back window means the book is moving."
+    },
+    {
+     "flag": "ledSera",
+     "text": "Sera Goldsby: envelopes on the first of the month keep Arcade stalls quiet and army prices low."
+    },
+    {
+     "flag": "ledPri",
+     "text": "Pri Goldleaf: three times the price for her crop if she sealed every crate with a gilt stamp she did not make. The offer slip is marked H.F."
+    },
+    {
+     "flag": "ledLamp",
+     "text": "At night a covered cart leaves the Exchange lane with the bound book, bound for Zelt City."
+    },
+    {
+     "flag": "ledFabian",
+     "text": "Fabian Ledger: the real books are at the Counting House, and the back windows are unshuttered after midnight."
+    },
+    {
+     "flag": "ledgerA",
+     "text": "Page one: payments from Gilt and Tallow to the Zelt Army Stores, approved H.F."
+    },
+    {
+     "flag": "ledgerB",
+     "text": "Page two: silver paid quarterly to eight Fau captains, written as muster numbers."
+    },
+    {
+     "flag": "ledgerRead",
+     "text": "Page three: the Prince's Fund pays a house in Markmel City, signed by a hand with access to the royal court."
+    }
+   ],
+   "suspects": [
+    {
+     "npc": "dov_tallyman",
+     "note": "Frightened clerk. Keeps two sets of books."
+    },
+    {
+     "npc": "sera_goldsby",
+     "note": "Knows every envelope in the Arcade."
+    },
+    {
+     "npc": "fabian_ledger",
+     "note": "Banker. Tells you where to look and swears he did not."
+    },
+    {
+     "npc": "heron_finch",
+     "note": "General of Gold. The initials H.F. on every approval."
+    }
+   ],
+   "steps": [
+    {
+     "text": "Hear Ray Mercer out at Kairo Harbor.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "A warehouse of weapons, crystals and relics, and a countersignature of H.F. One caravan is a crime. A supply line is a budget, and a budget leaves paper behind."
+      ],
+      [
+       "Ray Mercer",
+       "Follow the money. Gilt and Tallow Trading pays through the Goldwick Exchange. Start with Dov Tallyman there, then ask around the Arcade. Take the Southern Ferry to Greenford Landing, then the road south."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Dov Tallyman at the Goldwick Exchange about Gilt and Tallow's payments.",
+     "wait": {
+      "flag": "ledDov"
+     },
+     "mapTargets": [
+      {
+       "npc": "dov_tallyman"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Goldwick Exchange. Dov Tallyman keeps the books. He is the nervous one."
+      ]
+     ]
+    },
+    {
+     "text": "Talk to Sera Goldsby at the Merchants' Arcade.",
+     "wait": {
+      "flag": "ledSera"
+     },
+     "mapTargets": [
+      {
+       "npc": "sera_goldsby"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The Arcade is next door to the Exchange. Sera Goldsby hears every rumor in Goldwick."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Pri Goldleaf about the offer she was made for her orchard crop.",
+     "wait": {
+      "flag": "ledPri"
+     },
+     "mapTargets": [
+      {
+       "npc": "pri_goldleaf"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Pri Goldleaf has orchards outside Goldwick. Sera says she turned down the Gilt and Tallow offer."
+      ]
+     ]
+    },
+    {
+     "text": "After dark, watch the lamp in the Exchange's back window.",
+     "wait": {
+      "flag": "ledLamp"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        547,
+        800
+       ],
+       "name": "The Exchange window lamp"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Dov said the lamp is only lit after hours. Wait for dark and watch the back window."
+      ]
+     ]
+    },
+    {
+     "text": "Take what you have to Fabian Ledger at the Ledger and Co. Bank in Zelt City.",
+     "wait": {
+      "flag": "ledFabian"
+     },
+     "mapTargets": [
+      {
+       "npc": "fabian_ledger"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The cart went to Zelt City, so go to Zelt City. Fabian Ledger runs the bank. He will want to know what you carry before he tells you anything."
+      ]
+     ]
+    },
+    {
+     "text": "At night, read the three pages of the Golden Ledger through the back windows of the Zelt Counting House.",
+     "wait": {
+      "flag": "ledgerRead"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        465,
+        840
+       ],
+       "name": "The Counting House back windows"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The Counting House is in Zelt City. Go at night. Fabian says the back windows are unshuttered after midnight. Read all three pages in order."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Ray Mercer what the ledger says.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "Heron Finch approves the army payments. Eight Fau captains are on a quarterly retainer. And a monthly sum leaves for a hand inside the Markmel court, signed for by someone nobody has named."
+      ],
+      [
+       "Ray Mercer",
+       "Three cases, one hand. Zelt is not preparing for a war by accident. It is buying one. The palace is next. Rachel Greenstone knows the court better than anyone, and I want her with me for the next case."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }
