@@ -5385,10 +5385,6 @@
    "steps": [
     {
      "text": "Talk to Pell Harrow at the Terrace Pier.",
-     "trigger": {
-      "type": "talk",
-      "npc": "pell_harrow"
-     },
      "dialog": [
       [
        "Pell Harrow",
@@ -5402,21 +5398,15 @@
     },
     {
      "text": "Ask Ning Marlowe for the harbor stamp.",
-     "trigger": {
-      "type": "talk",
-      "npc": "ning_marlowe"
+     "wait": {
+      "flag": "charterNing"
      },
-     "dialog": [
-      [
-       "Ning Marlowe",
-       "Pell sent you? Then you are going south. The water there is quiet and the islands are quieter."
-      ],
-      [
-       "Ning Marlowe",
-       "Stamped. The Harbor Office says the lane is yours as far as I am concerned. Do not feed the turtles. They know."
-      ]
+     "mapTargets": [
+      {
+       "npc": "ning_marlowe"
+      }
      ],
-     "wait": [
+     "again": [
       [
        "Pell Harrow",
        "Ning Marlowe at the Northern Platinum Harbor Office first. The stamp is hers."
@@ -5425,21 +5415,15 @@
     },
     {
      "text": "Ask Wen Halloran for the customs stamp.",
-     "trigger": {
-      "type": "talk",
-      "npc": "wen_halloran"
+     "wait": {
+      "flag": "charterWen"
      },
-     "dialog": [
-      [
-       "Wen Halloran",
-       "Anything to declare for the south? A mood? A rumor? Good, those are free."
-      ],
-      [
-       "Wen Halloran",
-       "Stamped twice, for luck. Tell Pell I said hello, and that I still owe him a tea."
-      ]
+     "mapTargets": [
+      {
+       "npc": "wen_halloran"
+      }
      ],
-     "wait": [
+     "again": [
       [
        "Pell Harrow",
        "The customs stamp is Wen Halloran's, in Northern Platinum. He will want to know if you have anything to declare."
@@ -5448,10 +5432,6 @@
     },
     {
      "text": "Bring both stamps back to Pell Harrow.",
-     "trigger": {
-      "type": "talk",
-      "npc": "pell_harrow"
-     },
      "dialog": [
       [
        "Pell Harrow",
@@ -5460,12 +5440,6 @@
       [
        "Pell Harrow",
        "The Southern Lane Charter. The chain is unhooked for you. Two islands lie ahead, Kairo and Mori. Go slowly. They would prefer it."
-      ]
-     ],
-     "wait": [
-      [
-       "Pell Harrow",
-       "Both stamps, please. Ning Marlowe and Wen Halloran."
       ]
      ]
     }
@@ -5479,7 +5453,14 @@
      "islesOpen": true,
      "southernCharterDone": true
     }
-   }
+   },
+   "kind": "chain",
+   "done": [
+    [
+     "Pell Harrow",
+     "The Southern Lane Charter. The chain is unhooked for you. Two islands lie ahead, Kairo and Mori. Go slowly. They would prefer it."
+    ]
+   ]
   },
   {
    "id": "dans_slow_morning",
@@ -5496,10 +5477,6 @@
    "steps": [
     {
      "text": "Talk to Dan Smithton at the forge.",
-     "trigger": {
-      "type": "talk",
-      "npc": "dan_smithton"
-     },
      "dialog": [
       [
        "Dan Smithton",
@@ -5513,21 +5490,15 @@
     },
     {
      "text": "Ask Teru Netley about the big one that got away.",
-     "trigger": {
-      "type": "talk",
-      "npc": "teru_netley"
+     "wait": {
+      "flag": "danTeru"
      },
-     "dialog": [
-      [
-       "Teru Netley",
-       "Dan sent you? He thinks I tell the story too often. I tell it exactly as often as it is true."
-      ],
-      [
-       "Teru Netley",
-       "The big one was as long as my boat, and it looked at me, and it decided to let me live. I thanked it. That is the whole story. The rest is Nami being kind."
-      ]
+     "mapTargets": [
+      {
+       "npc": "teru_netley"
+      }
      ],
-     "wait": [
+     "again": [
       [
        "Dan Smithton",
        "Teru Netley, at the Harbor Hall. Bring a stool."
@@ -5536,21 +5507,15 @@
     },
     {
      "text": "Ask Gen Claybrook how he knows a cup is done.",
-     "trigger": {
-      "type": "talk",
-      "npc": "gen_claybrook"
+     "wait": {
+      "flag": "danGen"
      },
-     "dialog": [
-      [
-       "Gen Claybrook",
-       "Dan wants to know? Tell him a cup is done when you stop wanting to fix it."
-      ],
-      [
-       "Gen Claybrook",
-       "Seventy years of cups, and the best one is the one I stopped touching. Tell Dan that."
-      ]
+     "mapTargets": [
+      {
+       "npc": "gen_claybrook"
+      }
      ],
-     "wait": [
+     "again": [
       [
        "Dan Smithton",
        "Gen Claybrook, in Hearthrow. Walk south along the spine. Do not run."
@@ -5559,10 +5524,6 @@
     },
     {
      "text": "Tell Dan what you heard.",
-     "trigger": {
-      "type": "talk",
-      "npc": "dan_smithton"
-     },
      "dialog": [
       [
        "Dan Smithton",
@@ -5571,12 +5532,6 @@
       [
        "Dan Smithton",
        "Take this. I finished it while you were gone. It took the whole morning, which is exactly how long it should have taken."
-      ]
-     ],
-     "wait": [
-      [
-       "Dan Smithton",
-       "Teru first, then Gen. There is no rush. I mean that."
       ]
      ]
     }
@@ -5589,7 +5544,14 @@
     "flags": {
      "coralhearthDone": true
     }
-   }
+   },
+   "kind": "chain",
+   "done": [
+    [
+     "Dan Smithton",
+     "Take this. I finished it while you were gone. It took the whole morning, which is exactly how long it should have taken."
+    ]
+   ]
   },
   {
    "id": "mays_first_bloom",
@@ -5606,10 +5568,6 @@
    "steps": [
     {
      "text": "Talk to May Flowerbell at the gardens.",
-     "trigger": {
-      "type": "talk",
-      "npc": "may_flowerbell"
-     },
      "dialog": [
       [
        "May Flowerbell",
@@ -5623,21 +5581,15 @@
     },
     {
      "text": "Ask Poppy Steepwell what she waits for.",
-     "trigger": {
-      "type": "talk",
-      "npc": "poppy_steepwell"
+     "wait": {
+      "flag": "mayPoppy"
      },
-     "dialog": [
-      [
-       "Poppy Steepwell",
-       "May sent you? I wait for the third steep. Nothing good happens before it."
-      ],
-      [
-       "Poppy Steepwell",
-       "Tell her the bud is not late. It is early for the next thing."
-      ]
+     "mapTargets": [
+      {
+       "npc": "poppy_steepwell"
+      }
      ],
-     "wait": [
+     "again": [
       [
        "May Flowerbell",
        "Poppy Steepwell at the Bell Tea Room. Have the tea, it is part of the answer."
@@ -5646,21 +5598,15 @@
     },
     {
      "text": "Ask Asa Vatwright how long blue takes to turn.",
-     "trigger": {
-      "type": "talk",
-      "npc": "asa_vatwright"
+     "wait": {
+      "flag": "mayAsa"
      },
-     "dialog": [
-      [
-       "Asa Vatwright",
-       "A day for the first blue. A week for the good blue. A lifetime for the blue that makes people stop and look."
-      ],
-      [
-       "Asa Vatwright",
-       "Tell May the bud is a week in. She is fine."
-      ]
+     "mapTargets": [
+      {
+       "npc": "asa_vatwright"
+      }
      ],
-     "wait": [
+     "again": [
       [
        "May Flowerbell",
        "Asa Vatwright at the Silkwood Dye House, south along the spine."
@@ -5669,10 +5615,6 @@
     },
     {
      "text": "Wait with May at the gardens.",
-     "trigger": {
-      "type": "talk",
-      "npc": "may_flowerbell"
-     },
      "dialog": [
       [
        "May Flowerbell",
@@ -5681,12 +5623,6 @@
       [
        "May Flowerbell",
        "Take it. I pressed the first one for you. It rings if you hold it close, a little."
-      ]
-     ],
-     "wait": [
-      [
-       "May Flowerbell",
-       "Poppy and Asa first. Then come and sit with me. We will see."
       ]
      ]
     }
@@ -5699,7 +5635,202 @@
     "flags": {
      "moonbellDone": true
     }
-   }
+   },
+   "kind": "chain",
+   "done": [
+    [
+     "May Flowerbell",
+     "Take it. I pressed the first one for you. It rings if you hold it close, a little."
+    ]
+   ]
+  },
+  {
+   "id": "missing_ferry",
+   "title": "The Missing Ferry",
+   "giver": "ray_mercer",
+   "kind": "chain",
+   "case": true,
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "coralhearth"
+    }
+   ],
+   "hint": "Ray Mercer, an independent investigator at Kairo Harbor, is looking into a ferry that never arrived.",
+   "done": [
+    [
+     "Ray Mercer",
+     "Case closed, for now. The Southern Ferry is running as normal, and I have a ledger that says the Errand was only the first boat. Come and find me when you are ready for the next one."
+    ]
+   ],
+   "reward": {
+    "gold": 500,
+    "flags": {
+     "caseFerryDone": true
+    }
+   },
+   "clues": [
+    {
+     "flag": "ferryTeru",
+     "text": "Teru Netley: the Gull's Errand left at dusk with a single lantern lit, against harbor rules."
+    },
+    {
+     "flag": "ferryCorin",
+     "text": "Corin Palewick: forty crates of lamp oil, paid for in full by a stranger who insisted on the Errand."
+    },
+    {
+     "flag": "ferryPlank",
+     "text": "A plank cut cleanly from the hull, with an Errand scrap in the grain. It did not break; it was taken."
+    },
+    {
+     "flag": "ferryWreckFound",
+     "text": "The Gull's Errand beached on the south-west coast, stripped, with many boot prints leading east."
+    },
+    {
+     "flag": "ferryLedger",
+     "text": "A smugglers' ledger naming a buyer on Mori Island and a contact in Ashbridge."
+    }
+   ],
+   "suspects": [
+    {
+     "npc": "corin_palewick",
+     "note": "Nervous, and the one who paid up front."
+    },
+    {
+     "npc": "teru_netley",
+     "note": "Saw the ferry leave. Knows the coast."
+    }
+   ],
+   "steps": [
+    {
+     "text": "Hear Ray Mercer out at Kairo Harbor.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "Ray Mercer, independent. A merchant ferry called the Gull's Errand left Kairo for Mori three nights ago and never arrived. The harbor office has already filed it as lost to the sea."
+      ],
+      [
+       "Ray Mercer",
+       "The sea does not usually take boats that politely. Start with the harbormaster, Teru Netley, then talk to the merchants who are waiting on cargo. I will meet you at the pier."
+      ]
+     ]
+    },
+    {
+     "text": "Interview the harbormaster, Teru Netley.",
+     "wait": {
+      "flag": "ferryTeru"
+     },
+     "mapTargets": [
+      {
+       "npc": "teru_netley"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Teru Netley, at the Harbor Hall. He sees every boat that leaves. Ask what he noticed."
+      ]
+     ]
+    },
+    {
+     "text": "Speak with Corin Palewick, a merchant waiting for cargo at the fish stall.",
+     "wait": {
+      "flag": "ferryCorin"
+     },
+     "mapTargets": [
+      {
+       "npc": "corin_palewick"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "A merchant named Corin Palewick is waiting on a cargo near the fish stall. Ask who booked the crossing."
+      ]
+     ]
+    },
+    {
+     "text": "Inspect the recovered plank on the beach near the pier.",
+     "wait": {
+      "flag": "ferryPlank"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        246,
+        320
+       ],
+       "name": "The splintered plank"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "A plank washed up on the beach north-west of the pier. Look at it closely."
+      ]
+     ]
+    },
+    {
+     "text": "Find the abandoned ferry along the south-west coast.",
+     "wait": {
+      "flag": "ferryWreckFound"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        228,
+        350
+       ],
+       "name": "The Gull's Errand"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "If the boat was left rather than lost, it is on the coast somewhere. The south-west shore is quiet enough to hide one."
+      ]
+     ]
+    },
+    {
+     "text": "Search the smugglers' cove on the south-east coast. Expect company.",
+     "wait": {
+      "flag": "ferryLedger"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        286,
+        347
+       ],
+       "name": "The smugglers' cache"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The boot prints lead east to a cove. Those men will not be friendly. Mind yourself."
+      ]
+     ]
+    },
+    {
+     "text": "Show Ray Mercer the ledger.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "A ledger, an oilskin and a smuggler with a guilty conscience. This is the real thing."
+      ],
+      [
+       "Ray Mercer",
+       "The margin names a buyer on Mori and a contact in Ashbridge. Whoever it is, they run more than one boat. I will work from the notes."
+      ],
+      [
+       "Ray Mercer",
+       "Thank you. The ferry runs again, the merchants get their oil, and you have my gratitude and five hundred gold. I may have more work, if you care for it."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

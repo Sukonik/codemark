@@ -615,6 +615,13 @@ function bindProperty(body) {
     else if (q('hassign')) { const [dest, where] = q('hassign').split('|'), sel = body.querySelector(`[data-hpick="${dest}"]`); if (sel) say(G.householdAssign(sel.value, G.homeOfDest(dest), where)); }
   };
 }
+function renderCases() {                                       // v0.46.19: Investigation, the cases you have opened, their clues and persons of interest (data/quests.json "case": true)
+  const all = (G.D.quests?.quests || []).filter(q => q.case), mine = all.filter(q => G.S.quests?.[q.id]);
+  if (!mine.length) return `<p class="note">No cases yet. Investigators in Kingdom 10 take cases when you meet them. Clues you find are written down here.</p>`;
+  const one = q => { const st = G.S.quests[q.id], done = !!st.done, step = q.steps?.[st.step], clues = (q.clues || []).filter(c => G.S.flags[c.flag]), who = (q.suspects || []).filter(s => G.S.markbook?.met?.[s.npc]);
+    return `<section class="card"><h3 class="section">${esc(q.title)} <small>${done ? 'Closed' : 'Open'}</small></h3>${done ? '' : `<p class="note">Next: ${esc(step?.text || '')}</p>`}<h4>Clues <small>${clues.length} of ${(q.clues || []).length}</small></h4><ul class="list">${clues.map(c => `<li class="row"><span class="grow">${esc(c.text)}</span></li>`).join('') || '<li class="row"><span class="grow"><small>Nothing yet.</small></span></li>'}</ul>${who.length ? `<h4>Persons of interest</h4><ul class="list">${who.map(s => `<li class="row"><span class="grow"><b>${esc(G.npcInfo(s.npc)?.name || s.npc)}</b> <small>${esc(s.note)}</small></span></li>`).join('')}</ul>` : ''}</section>`; };
+  return mine.map(one).join('');
+}
 function renderRings() {                                      // v0.38.21: the 16 signature rings, their perks, and the two that have controls
   const all = (G.D.gear?.gear || []).filter(g => g.perk), RPd = G.RP(), mine = all.filter(g => G.S.gearOwned.includes(g.id)), worn = new Set(G.wornIds());
   const row = g => { const own = G.S.gearOwned.includes(g.id), n = G.npcInfo(g.member), q = G.romanceQuest(g.member), st = G.questState(g.member);
@@ -1208,7 +1215,7 @@ const MENU = [
   { id: 'gear', label: 'Backpack', pages: ['bag', 'equip'] },
   { id: 'arms', label: 'Weapons', pages: ['weapons', 'enh', 'buffs'] },
   { id: 'spells', label: 'Magic', pages: ['magic'] },
-  { id: 'quests', label: 'Quests', pages: ['quests', 'questCompass', 'jobs', 'story'] },
+  { id: 'quests', label: 'Quests', pages: ['quests', 'cases', 'questCompass', 'jobs', 'story'] },
   { id: 'status', label: 'Status', pages: ['status'] },
   { id: 'world', label: 'World', pages: ['worldmap', 'guide', 'map', 'land', 'farm', 'guilds', 'teaparty', 'houses', 'bestiary', 'adapt', 'log'] },
   { id: 'property', label: 'Property', pages: ['property'] },
@@ -1261,6 +1268,7 @@ export function openMenu(active) {
     { id: 'lamp', label: 'Lamp', render: renderLamp, bind: bindLamp },
     { id: 'markbook', label: 'MarkBook', render: renderMarkBook, bind: bindMarkBook },
     { id: 'rings', label: 'Rings', render: renderRings, bind: bindRings },
+    { id: 'cases', label: 'Cases', render: renderCases },   // v0.46.19: the MarkBook's Investigation section
     { id: 'phone', label: 'Phone', render: renderPhone, bind: bindPhone, on: jd },
     { id: 'save', label: 'Save and Load', render: renderSave, bind: bindSave },
     { id: 'settings', label: 'Settings', render: renderSettings, bind: bindSettings },

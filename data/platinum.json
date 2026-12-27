@@ -868,6 +868,54 @@
     "Heavy chain across the water, and a Maritime Guild board: Kingdom 10 is not yet charted.",
     "Someone has pinned a note beneath it: Soon, they say. They have said that for a while."
    ]
+  },
+  {
+   "id": "sign_ferry_plank",
+   "x": 246,
+   "y": 320,
+   "title": "A splintered plank",
+   "lines": [
+    "A piece of planking from the ferry, washed up against the pier stones.",
+    "The end is cut flat and clean, with fresh saw marks. Somebody took this off the hull on purpose. Ray would want to know.",
+    "Tucked in the grain is a scrap of oilcloth stamped with a small gull and the word Errand."
+   ],
+   "needFlag": "ferryCorin",
+   "needText": "Nothing here yet. You have not spoken to enough people to know what to look for.",
+   "setFlag": "ferryPlank",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ferry_wreck",
+   "x": 228,
+   "y": 350,
+   "title": "The Gull's Errand",
+   "lines": [
+    "The Gull's Errand lies beached on a lonely stretch of the south-west coast. No crew, no cargo, no cargo marks left on the hull.",
+    "The deck has been swept and the lanterns taken. Somebody planned this to look like a wreck, and did a tidy job.",
+    "In the mud there are many boot prints, all leading east along the shore, toward the cove."
+   ],
+   "needFlag": "ferryPlank",
+   "needText": "A lonely stretch of beach. You have no reason to search it yet.",
+   "setFlag": "ferryWreckFound",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ferry_cache",
+   "x": 286,
+   "y": 347,
+   "title": "A smugglers' cache",
+   "lines": [
+    "Behind the canvas is a damp cache: crates of lamp oil, rolled charts and a battered ledger tied in oilcloth.",
+    "The ledger lists every crossing the Errand made this season, with a second set of figures in the margin. The margin names a buyer on Mori Island and a contact in Ashbridge.",
+    "You take the ledger. Whoever runs this operation is bigger than a few boatmen."
+   ],
+   "needFlag": "ferryWreckFound",
+   "needText": "A dark hollow in the rocks. You are not sure why you would search it.",
+   "setFlag": "ferryLedger",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "give": {
+    "smugglers_ledger": 1
+   }
   }
  ],
  "stones": [
