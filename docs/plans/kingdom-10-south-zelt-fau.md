@@ -550,3 +550,63 @@ Wildlife reacts to war without being permanently removed, and **warfare must nev
 
 ## Build notes (proposed)
 The land is being built first (geography, roads, towns, people). The central region's biomes should be laid out to match these five areas (open Verdant Plains with the battlefields, Amber Marshes south-central, Silverwood on the Fau side, Golden Highlands toward Zelt, Moonlit Lakes around Oakmere and the river towns). New creatures need data (and art) first, so the first release can place the biomes and use the closest existing mobs as placeholders.
+
+---
+
+# Kairo and Mori, the Southern Mysteries, Ray Mercer and the royal roster (Nate, 2026-12-27) (PROPOSED, DRAFT)
+**Established:** the island names (Kairo Island, formerly Coralhearth; Mori Island, formerly Moonbell), now shipped in v0.46.18 with ids and progression unchanged. **Proposals:** everything else below (the mysteries, Ray Mercer, Pri Hearthwell and Cana Ivycourt, the candidate pool and the new pathways). The priorities Nate set: confirm the v0.46.17 deployment (done), accessibility testing (done for the ferry and reachability), screenshots (done) and further settlement refinement, **before** building any of the mystery quests.
+
+## The Southern Mysteries (proposed)
+Interconnected adventures across Kingdom 10, **independent of the royal succession and the war**, so Kingdom 10 stands alone as an RPG region even for a player who stays a Knight. A fantasy political-thriller layer under the exploration and the military campaign.
+| Quest | Location | Concept |
+|---|---|---|
+| The Missing Ferry | Kairo Island | A vessel vanished along the southern route. |
+| The Lantern at Midnight | Mori Island | Strange lights in the forest. |
+| The Ash River Affair | Ashbridge | Who is disrupting trade between the neutral towns? |
+| The Golden Ledger | Goldwick | A clandestine network of corrupt merchants. |
+| The Silver Stranger | Silverbrook | A mysterious former military commander. |
+| The Midnight Riders | Verdant Plains | An unidentified group of mounted gunmen. |
+| The Palace Conspiracy | Markmel City | Suspicious activity inside the royal court. |
+| The Moonlit Manor | Moonlit Lakes | An abandoned estate with an unusual history. |
+**Foreshadowing the war (optional, never required for Knight, King or Emperor):** Zelt merchants secretly financing military operations; Fau commanders questioning orders; Rough Riders turning up in odd places; quarrels among the neutral town leaders; attempts to undermine Queen Mari's government. A player who finishes a case before the coronation could gain extra dialogue, **intelligence and negotiation options during the five-day preparation**.
+
+## Ray Mercer (proposed character)
+An independent investigator travelling the Central Territories: offers mystery quests, investigates disappearances, corruption and smuggling, keeps running into trouble, politically independent unless recruited, **can become a follower**. An original fantasy detective, **not an adaptation of a film character** (the mystery tone is a documentation-only inspiration). He complements **Rachel Greenstone** (royal strategist; builds political alliances and secures support; conventional Imperial progression) rather than replacing her: Ray collects evidence and witnesses and uncovers secrets, an alternative political progression. They could cooperate in a proposed arc, *The Crown Behind the Curtain*.
+
+## Investigation mechanics (lightweight; reuse existing systems)
+Interview NPCs; inspect suspicious objects; collect letters and evidence; follow people or tracks; visit places at particular times of day; find hidden entrances; fight in real time; confront suspects and resolve the case. **A small Investigation section in the MarkBook** lists active cases, discovered clues and persons of interest. Implementation notes: reuse quest steps, dialogue and the real-time combat; the new behavior is limited to an `inspect` trigger, a time-of-day condition, a clue list and the MarkBook tab; new state (`cases`, `clues`) goes in `defaults()` so old saves load untouched.
+
+## The pathways: preserved, plus a new route
+| Existing path | Requirements in the Markmel plan (planning values, not shipped) |
+|---|---|
+| Knight | Max Kinship with Mari |
+| King with Mari | Romance with Mari, the Gold Union Ring, endorsements from Reno and Ivan |
+| King with Malt | Romance with Malt, support from Reno and Ivan, a succession audience with Mari |
+| Emperor | Rachel's Kinship or Romance, recruit Mari and Malt, the allegiance of four Royal Guards |
+| **Political Ascension (new)** | An investigation pathway through Ray Mercer |
+| **New Dynasty (new)** | A pathway with an eligible royal candidate |
+Palace income stays as planned (King with Mari 2,400, King with Malt 2,100, Emperor 2,800 gold a day). **Every King or Emperor route, new ones included, still triggers the southern conflict**; the Knight route does not. The original Rachel, Mari, Malt, Reno and Ivan requirements stay intact.
+
+## The Markmel six (verified: all six are in the game since v0.46.17)
+Queen Mari Melos (royal secrets, protection, succession), Princess Malt Melos (rehabilitation, restored status, loyalty), Talia Coontree (witness, independent ally, the missing defenders), Rachel Greenstone (strategist, architect of the Imperial path), Reno Cutman (military endorsement, legitimacy), Ivan Arowknee (political endorsement, justice, accountability).
+
+## The royal candidate pool (21 featured, proposed)
+Every character below **already exists** as an NPC with a follower card in the repo (verified), except the two new proposals.
+| Category | Candidates |
+|---|---|
+| House Melos | Mari Melos, Malt Melos |
+| Noble and commercial queens | Silvia Melas (29, Lady of the Rainbow House; magic and diplomacy), Margi Cinderwheel (34, spiral-flame forger; industry and military), **Pri Hearthwell (new)**, **Cana Ivycourt (new)** |
+| Military queens | Nora Valcrest (Moon Guild commander, Yuhold), Lima Thorne (27, senior Moon Guild knight; defense and administration) |
+| Warrior kings | Lasso Davidson (38, Captain of the Lion Watch), Teo Coronado (33, Sea Lord of Great Blue) |
+| Kunai queens | Tsu Yakushi (healing, recovery), Kuri Seiren (intelligence, diplomacy), Ina Shinyu (morale, mediation), Ten Nigeki (weapons, equipment), Tem Ogi (trade, battlefield support) |
+| Kunai kings | Ka Raiden (reconnaissance), Nar Kazama (morale, loyalty), Sake Daien (military power), Roc Daitoshi (infantry training), Shiko Kageshi (strategy, administration), Shi Mushio (tracking, intelligence) |
+Also eligible, under the existing relationship and recruitment systems: the Kunai Guild's Elder Mori, Zumi Moriya and Zen Moriya and the **broader eligible adult follower roster**.
+- **Pri Hearthwell (new, proposed):** merchant and entrepreneur, a potential Queen of Commerce (commerce, agriculture, estate income, prosperity). **Cana Ivycourt (new, proposed):** noble diplomat, a potential Queen of the Court (diplomacy, alliances, royal administration). Both are recruitable adult NPCs in Kingdom 10, not only royal candidates; names follow the short-first-name plus role-surname convention. (Pri Hearthwell sits close to Kairo's "Hearthwell" innkeeper surname; confirm no clash.)
+- **Rules for the build:** reuse existing ids, sprites, follower dialogue and relationships; candidates **stay at their current homes until appointed to the royal household**; royal wardrobe **variants** instead of duplicate characters; allow eligible followers to become **royal partners or co-rulers**; never duplicate a person.
+
+## Open questions (new)
+1. When a candidate other than Mari or Malt becomes consort or co-ruler, **does Mari stay Queen**, retire, or advise? What happens to the Melos succession?
+2. Does **Political Ascension** (via Ray) replace the Mari or Malt endorsements, or add to them? Which of Reno, Ivan and Rachel are still needed?
+3. Are the **mystery quests available from the start** of Kingdom 10 or unlocked by reputation? Where does Ray Mercer first appear (suggested: Westhaven)?
+4. The **mystery rewards** (intelligence in the five-day preparation, town reputation, a case-closed bonus) and how many cases are required for the Political Ascension.
+5. Does **The Crown Behind the Curtain** replace the Palace Conspiracy case or follow it?
