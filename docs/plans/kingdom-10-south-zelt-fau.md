@@ -490,3 +490,63 @@ The southern factions draw broad **thematic** inspiration from the 2005 film *Ki
 5. Replace Lucan with **Prince Luke Urode de Fau**; add **Prince Henri Mercant de Zelt**.
 6. Lock in the twelve approved general names (8 Fau, 4 Zelt) and their relationships.
 7. **Geography, accessibility, settlements and NPC incorporation first; the full war campaign later.**
+
+---
+
+# The war timeline, the Seven-Day War and the Crownlands wildlife (Nate, 2026-12-27) (PROPOSED, DRAFT)
+Defaults and mechanics here are proposals; troop recovery rates and reinforcement limits are still to be finalized.
+
+## Standard war timeline (one full in-game day between battles)
+| Day | Event |
+|---|---|
+| 1 to 5 | Military preparation, recruitment and diplomacy |
+| 6 | Battle I, The Golden Offensive |
+| 7 | Recovery and reinforcement |
+| 8 | Battle II, The Silver Advance |
+| 9 | Recovery and reinforcement |
+| 10 | Battle III, The Crown's Last Stand |
+| 11 onward | Pursuit of enemy generals, sieges, and the capture of Zelt and Fau |
+The **False Peace route adds four days before day 1**. That is a **minimum 10-day campaign (14 days by the False Peace route)** followed by an open-ended conquest phase. The one-day gap applies to the **three scheduled major battles only**; pursuing generals, taking settlements, sieges and small patrol fights happen in real time as the player moves.
+**Recovery days:** rest and heal, reorganize divisions, replace or reassign commanders, recruit remaining allied reinforcements, negotiate defections, visit friendly or neutral towns, repair and resupply, talk with Mari, Malt and the commanders, and keep exploring and hunting. **Troop losses persist between battles** (no automatic full refill), which makes the first two battles consequential. This resolves the earlier open question about reinforcements: limited, not a full refill (recovery rates still open).
+
+## The Seven-Day War (optional speed challenge)
+The player keeps the five-day preparation window but may declare the army **Ready for War** early from the military command menu. The enemy still musters its planned forces; starting early is an opportunity, not an easier campaign.
+| Day | Standard | Seven-Day |
+|---|---|---|
+| 1 | Preparation | Preparation |
+| 2 | Preparation | Preparation |
+| 3 | Preparation | Battle I |
+| 4 | Preparation | Recovery |
+| 5 | Preparation | Battle II |
+| 6 | Battle I | Recovery |
+| 7 | Recovery | Battle III and the attempt on the south |
+| 8 to 11+ | Battle II, recovery, Battle III, conquest | none |
+To win within seven days the player must complete all three real-time battles, defeat or capture the necessary generals, and **capture both Zelt and Fau before day 7 ends**. Crushing victories, defections and negotiated surrenders can make it possible (for example, securing Fau's leading generals could persuade Prince Luke to surrender the city). The achievement clock **starts when military preparation begins, not during the False Peace**. A player who needs longer still wins normally and keeps the main rewards.
+**Proposed achievements:** The Seven-Day War (finish the war in seven days); The Silver Surrender (secure Fau's surrender through its commanders); The Unbroken Crown (win all three battles without defeat); The Lightning Sovereign (win the Seven-Day War without losing a major engagement).
+
+## The Crownlands Frontier (the Central Territories as an adventuring region)
+The central region needs reasons to explore, hunt, quest and earn even for a player who stays a Knight forever. Collective name (proposed): **The Crownlands Frontier**, with five biomes (names and creatures are proposals; the creature concepts are references, not approved sprite art):
+| Biome | Character | Creatures (proposed) |
+|---|---|---|
+| The Verdant Plains | Large peaceful grassland linking the towns; ideal for major battles | Green Slime (common), Giant Grass Frog (common), Horned Hare (peaceful); wild horses, deer, field boars, wild sheep, grassland foxes |
+| The Amber Marshes | Wetlands between the central river and the south; more dangerous | Venom Frog, Marsh Slime (aggressive), Marsh Crocodile (dangerous); giant dragonflies, mud crabs, freshwater turtles, water serpents, herons; reeds, mushrooms, water lilies, fish |
+| The Silverwood Forest | Dense forest between Markmel and Fau; guard towers, hunting lodges, small Beastfolk communities | Greywood Wolf (pack), Forest Bear (territorial), Sporeling (magical); silver foxes, owls, red deer, boars, giant spiders |
+| The Golden Highlands | Elevated grassland and rocky valleys near Zelt; mining and rare minerals | Gold Slime (rare), Highland Ram (territorial), Stone Golem (elite) |
+| The Moonlit Lakes | Lakes, ponds and rivers near the neutral towns; fishing and gathering | Azure Frog (uncommon), Water Slime (peaceful until provoked), Pearlback Turtle (peaceful) |
+**Signature families:** *Slimes* (Green, Water, Venom, Gold, Ember, Shadow, Pearl, Prismatic: each with its own behavior and drop) and *Giant Frogs* (Grass, Bullfrog, Venom, Azure, Golden, Mossback Toad). **Regional Alpha Beasts** (four roaming mini-bosses, separate from the twelve Sovereign Beasts): **Glutamor** the Great Slime (splits into slimes), **Brogath** the Marsh Lord (leaps, tongue, shockwaves), **Silvarn** the Silver Stag (peaceful unless provoked), **Granok** the Highland Guardian (stone guardian, heavy area attacks).
+**Hunting boards:** each of the six neutral towns may host a hunting board or guild representative (clear frogs near farms, collect slime gel, protect livestock from wolves, find a Golden Frog, clear trade roads, track an Alpha Beast, gather medicinal herbs). Completing contracts raises **local reputation**, which can later help persuade a town to align with the player in the war.
+
+## The Regional Wildlife Response System
+Wildlife reacts to war without being permanently removed, and **warfare must never permanently replace ordinary RPG exploration.**
+- **Behavior (by mob type, all local):** peaceful animals flee to forests and quiet areas; green slimes scatter away from battlefields; giant frogs retreat to marshes and rivers; wolves grow bolder around isolated travelers; bears stay territorial and avoid armies; giant spiders gather around abandoned buildings; stone golems hold their territory; Alpha Beasts keep their habitats unless provoked; magical mobs follow their own aggression.
+- **Dynamic battlefield zones:** a temporary active zone forms around the engagement; creatures outside it carry on normally. Wildlife returns to old battlefields during recovery days, so the whole central region never has to be closed to hunting.
+- **Mobs can interfere:** aggressive creatures can attack soldiers of either side (frogs on a division in marshland, wolves on stragglers, a bear on cavalry in its den). Divisions defend themselves and keep their mission; they do not chase wildlife.
+- **Wartime hunting:** slime colonies form away from battlefields, frogs gather in quiet waterways, abandoned camps fill with aggressive wildlife, forests and valleys become refuges. No war-exclusive creatures are needed.
+- **Alpha Beasts and battle planning:** scouts may warn that a beast lies near the planned battlefield ("an enormous creature near the eastern marshes"); the player can pick another field or deal with it first. An occasional complication, never mandatory.
+- **Recovery after a local battle:** immediately, reduced wildlife and abandoned positions; 1 day, small creatures and slimes return; 2 to 3 days, frogs, deer and ordinary wildlife; 4 to 5 days, normal density. Only politics, settlements, estates and military works change permanently; the environment recovers whether the player wins, loses or later liberates Markmel.
+- **Performance (mobile and desktop):** during a large real-time battle, reduce nonessential mob AI in the battlefield: peaceful creatures relocate or despawn there, a small number of hostile creatures stay active, spawning is suspended inside the combat zone, and the world outside simulates normally. Reuse the existing mob aggression, territory, spawning and Enemy Intelligence systems.
+- During the war, town hunting contracts may change (occupation, wartime needs); peaceful mobs stay protected from followers' automatic aggression.
+**Recommendation (Nate's collaborator):** make Slimes and Giant Frogs the signature creature families of Kingdom 10; they vary widely without new architecture and contrast with the complex human factions.
+
+## Build notes (proposed)
+The land is being built first (geography, roads, towns, people). The central region's biomes should be laid out to match these five areas (open Verdant Plains with the battlefields, Amber Marshes south-central, Silverwood on the Fau side, Golden Highlands toward Zelt, Moonlit Lakes around Oakmere and the river towns). New creatures need data (and art) first, so the first release can place the biomes and use the closest existing mobs as placeholders.
