@@ -5684,6 +5684,16 @@
    "icon": "gem",
    "cat": "quest",
    "blurb": "A heavy iron key taken from the caravan captain. It opens the Gilt and Tallow warehouse on the Ash. DRAFT."
+  },
+  {
+   "id": "ledger_copy",
+   "name": "Copied ledger pages",
+   "value": 0,
+   "color": "#c8a838",
+   "quest": true,
+   "icon": "gem",
+   "cat": "quest",
+   "blurb": "Three pages copied from the Golden Ledger in Zelt City: payments, names and dates. DRAFT."
   }
  ],
  "fishing": {

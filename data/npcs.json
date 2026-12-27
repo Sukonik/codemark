@@ -24471,7 +24471,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "golden_ledger",
+      2
+     ],
+     "set": [
+      "ledSera"
+     ],
+     "lines": [
+      [
+       "Sera Goldsby",
+       "Dov sent you? That boy is brave. The Arcade is full of people who owe someone a favor, and every stall that sells Gilt and Tallow's goods gets an envelope on the first of the month. We do not ask what is in it."
+      ],
+      [
+       "Sera Goldsby",
+       "I can tell you what the envelopes do. They keep prices low for the army stores, and they keep stalls like mine quiet. The ones who spoke up were bought out within the season."
+      ],
+      [
+       "Sera Goldsby",
+       "If you want a farmer's view of the same coin, ask Pri Goldleaf. She was offered three times the price for her whole orchard crop and she is the only one who asked why."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "dov_tallyman",
@@ -24492,7 +24517,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "golden_ledger",
+      1
+     ],
+     "set": [
+      "ledDov"
+     ],
+     "lines": [
+      [
+       "Dov Tallyman",
+       "You are Ray Mercer's friend? Keep your voice down. I keep the Exchange's accounts, and for a year I have kept two sets: the one that is shown and the one that is not."
+      ],
+      [
+       "Dov Tallyman",
+       "Gilt and Tallow Trading pays through us every month, a great deal more than any trader ought to. The real ledger is never here. But in the evenings, when the cart comes, a lamp in the back window means the book is on the move."
+      ],
+      [
+       "Dov Tallyman",
+       "Come back at night and watch the window. Talk to Sera in the Arcade as well. She sees what the market sees."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "wick_tinker",
@@ -24744,7 +24794,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "golden_ledger",
+      5
+     ],
+     "set": [
+      "ledFabian"
+     ],
+     "lines": [
+      [
+       "Fabian Ledger",
+       "The Ledger and Company Bank does not discuss accounts. We discuss reputations, and mine is spotless. May I ask who sent you, and what you have brought as proof of your good faith?"
+      ],
+      [
+       "Fabian Ledger",
+       "Dov's lamp, Sera's envelopes and an offer slip from Pri Goldleaf? That is a great deal of paper for a stranger. I will say this and no more. The real books are kept at the Counting House, on the second floor, and nobody reads them in daylight."
+      ],
+      [
+       "Fabian Ledger",
+       "The clerks leave the back windows unshuttered after midnight to air the room. I would not mention that to anyone. I have not."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "aldous_rampart",
@@ -25426,7 +25501,8 @@
    "questChain": [
     "missing_ferry",
     "lantern_midnight",
-    "ash_river_affair"
+    "ash_river_affair",
+    "golden_ledger"
    ],
    "stages": [
     {
@@ -25474,7 +25550,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "golden_ledger",
+      3
+     ],
+     "set": [
+      "ledPri"
+     ],
+     "lines": [
+      [
+       "Pri Goldleaf",
+       "A detective? Sera sent you. Good. Someone ought to look. A Gilt and Tallow agent offered me triple the going rate for the entire orchard crop, with one condition: every crate sealed with a gilt stamp I did not make."
+      ],
+      [
+       "Pri Goldleaf",
+       "I refused. Business is business, but I will not put my seal on someone else's lie. Here, take the offer slip. It carries the agent's mark and the same initials Dov mentioned: H.F."
+      ],
+      [
+       "Pri Goldleaf",
+       "Whoever is paying that much is not buying apples. They are buying quiet, and they can afford a great deal of it. Ask the banker in Zelt City who the money really belongs to."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "cana_ivycourt",
