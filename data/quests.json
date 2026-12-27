@@ -6267,6 +6267,119 @@
      ]
     }
    ]
+  },
+  {
+   "id": "the_broken_guild",
+   "title": "The Broken Guild",
+   "giver": "mara_ironpetal",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "moonbell"
+    }
+   ],
+   "hint": "Three adventurers outside Mori Harbor's inn are looking for their missing guild leader.",
+   "done": [
+    [
+     "Mara Ironpetal",
+     "Welcome to the Rune Guild! Make yourself at home. We will find Yu. I have a very good idea, and four terrible ones."
+    ]
+   ],
+   "reward": {
+    "gold": 100,
+    "flags": {
+     "runeGuildJoined": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear the three adventurers out at Mori Harbor's inn.",
+     "dialog": [
+      [
+       "Mara Ironpetal",
+       "Mara Ironpetal, Crimson Blade, and I am furious. Our guild leader, Yu Ashmark, is locked in a Zelt prison, and Rai wants a plan and Sia wants a map and I want to kick a door in."
+      ],
+      [
+       "Mara Ironpetal",
+       "Yu believed in us before anyone else did. I am not leaving him behind! Talk to Sia and Rai. They will tell you what happened. Then come to the guild hall, on the north-east meadow. We cannot do this alone."
+      ]
+     ]
+    },
+    {
+     "text": "Talk to Sia Ambergale, the archer, about the routes to Zelt.",
+     "wait": {
+      "flag": "runeSia"
+     },
+     "mapTargets": [
+      {
+       "npc": "sia_ambergale"
+      }
+     ],
+     "again": [
+      [
+       "Mara Ironpetal",
+       "Sia is the one with the maps. She will not say much. Listen to the silences."
+      ]
+     ]
+    },
+    {
+     "text": "Talk to Rai Bluewell, the mage, about why Zelt wanted Yu.",
+     "wait": {
+      "flag": "runeRaiTalk"
+     },
+     "mapTargets": [
+      {
+       "npc": "rai_bluewell"
+      }
+     ],
+     "again": [
+      [
+       "Mara Ironpetal",
+       "Rai will explain it better than I will. I tend to just shout the part about the prince."
+      ]
+     ]
+    },
+    {
+     "text": "Visit the Rune Guild hall on the north-east meadow and read the contract board.",
+     "wait": {
+      "flag": "runeBoardRead"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        268,
+        385
+       ],
+       "name": "The Rune Guild contract board"
+      }
+     ],
+     "again": [
+      [
+       "Mara Ironpetal",
+       "The guild is on the north-east meadow. Take the road north from the harbor plaza and you cannot miss us. I will be the loud one."
+      ]
+     ]
+    },
+    {
+     "text": "Speak to Mara Ironpetal at the Rune Guild and join the guild.",
+     "dialog": [
+      [
+       "Mara Ironpetal",
+       "You came! Welcome to the Rune Guild. It is small, but it is ours, and it has a very good hearth."
+      ],
+      [
+       "Mara Ironpetal",
+       "We will find Yu. In the meantime you are one of us. Any of us can come with you if you like, and we will have jobs for you when the contract board fills."
+      ],
+      [
+       "Mara Ironpetal",
+       "Take this for the road. It is a little gold from the guild jar. We are not rich. We are loyal."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

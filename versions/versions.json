@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.46.22",
+   "name": "The Rune Guild",
+   "date": "2026-12-27",
+   "commit": "2ff5704",
+   "summary": "Mori Island gets a new meadow on its north-east shore and the small Rune Guild stands on its edge: a hall, a workshop, a contract board and a fire circle. Mara Ironpetal, Rai Bluewell and Sia Ambergale, three adventurers searching for their imprisoned leader Yu Ashmark, wait outside the harbor inn and can join you as followers. Their first chapter, The Broken Guild, sends you to the guild and makes you a member. The rest of the meadow is reserved as natural grass for the big expansion later, planned on the same ground. Benji Timberwell, Master Builder of Mori, is here too.",
+   "highlights": [
+    "A new north-east meadow on Mori, with a road and signpost from Mori Harbor, found through the Quest Compass",
+    "The small Rune Guild: hall, workshop, contract board and fire circle, with the whole future compound planned on the same coordinates",
+    "Mara Ironpetal, Rai Bluewell and Sia Ambergale (Dark Elf, with a new beret) as followers, with party banter",
+    "The Broken Guild: they move into the guild hall when you have heard their story, and you join",
+    "Benji Timberwell, Master Builder of Mori",
+    "Meeting Rai now lights up the extra line on the last Ash River crate",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "site-plan.png",
+    "inn-trio-desktop.png",
+    "guild-trio-desktop.png",
+    "guild-stage1-phone.png"
+   ]
+  },
+  {
    "version": "v0.46.21",
    "name": "The Ash River Affair",
    "date": "2026-12-27",

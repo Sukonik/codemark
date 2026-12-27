@@ -25544,6 +25544,164 @@
      ]
     }
    ]
+  },
+  {
+   "id": "mara_ironpetal",
+   "name": "Mara Ironpetal",
+   "x": 251,
+   "y": 397,
+   "cloak": "#c8ccd8",
+   "skin": "#e0b898",
+   "role": "The Crimson Blade of the Rune Guild",
+   "where": "Mori Harbor, the Southern Sea",
+   "lines": [
+    "Mara Ironpetal, Crimson Blade of the Rune Guild. Yu Ashmark is our leader, and Zelt has him. We are going to get him back.",
+    "Sia says I should wait for a plan. Rai says the plan is nearly ready. I say we go now. We have not settled it.",
+    "If a Zelt soldier is in town, tell me. I am not looking for trouble. I am just looking."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "The Crimson Blade of the Rune Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Rune Guild",
+   "quest": "the_broken_guild",
+   "relocate": {
+    "flag": "runeRaiTalk",
+    "x": 270,
+    "y": 388,
+    "where": "The Rune Guild, Mori Island"
+   }
+  },
+  {
+   "id": "rai_bluewell",
+   "name": "Rai Bluewell",
+   "x": 254,
+   "y": 399,
+   "cloak": "#cfe4f4",
+   "skin": "#f0d8c0",
+   "role": "The Sapphire Mage of the Rune Guild",
+   "where": "Mori Harbor, the Southern Sea",
+   "lines": [
+    "Rai Bluewell, Sapphire Mage of the Rune Guild. I decode runes, and I am trying to get my confiscated research back.",
+    "They stole six months of my work. And they translated the third inscription incorrectly.",
+    "If you see a Zelt scholar quoting my notes, tell them to cite the source. It would be polite."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "The Sapphire Mage of the Rune Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Rune Guild",
+   "relocate": {
+    "flag": "runeRaiTalk",
+    "x": 273,
+    "y": 388,
+    "where": "The Rune Guild, Mori Island"
+   },
+   "stages": [
+    {
+     "atQuest": [
+      "the_broken_guild",
+      2
+     ],
+     "set": [
+      "runeRaiTalk",
+      "raiBluewellMet"
+     ],
+     "lines": [
+      [
+       "Rai Bluewell",
+       "Rai Bluewell. I decoded the inscriptions in the Golden Highlands, and the king's scholars took the research, put their own names on it and translated the third line wrongly."
+      ],
+      [
+       "Rai Bluewell",
+       "Yu refused to sign a false report. That is why he is in a prison, and it is also why our charter was revoked. We cannot go home, and we cannot ask for help from anyone with a royal seal."
+      ],
+      [
+       "Rai Bluewell",
+       "We have a small guild hall on the north-east meadow, past the harbor plaza. It is empty without him, but it is ours. Come and see it. Mara will be there already, talking."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sia_ambergale",
+   "name": "Sia Ambergale",
+   "x": 250,
+   "y": 400,
+   "cloak": "#1f2c4a",
+   "skin": "#c8a070",
+   "role": "The Amber Archer of the Rune Guild",
+   "where": "Mori Harbor, the Southern Sea",
+   "lines": [
+    "Sia Ambergale, Amber Archer of the Rune Guild. I scout, I shoot, and I carry a bow that a prince wanted for his shelf.",
+    "Apparently everything beautiful in Zelt belongs to the prince. Perhaps someone should explain that to the sunset.",
+    "I have been looking for routes across the mainland to Yu's prison. Some of them are even legal."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "The Amber Archer of the Rune Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Rune Guild",
+   "relocate": {
+    "flag": "runeRaiTalk",
+    "x": 276,
+    "y": 388,
+    "where": "The Rune Guild, Mori Island"
+   },
+   "stages": [
+    {
+     "atQuest": [
+      "the_broken_guild",
+      1
+     ],
+     "set": [
+      "runeSia"
+     ],
+     "lines": [
+      [
+       "Sia Ambergale",
+       "Sia Ambergale. I have been counting ferry crossings and walking the coasts for a week. Zelt will not let a boat near Goldstone Keep, and the roads on the mainland are tolled and watched."
+      ],
+      [
+       "Sia Ambergale",
+       "I do not follow many people. Yu happens to be worth following. If you can help us find a way in, I will owe you something rare: a favor."
+      ],
+      [
+       "Sia Ambergale",
+       "Talk to Rai next. She is the one who knows why Zelt wanted him."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benji_timberwell",
+   "name": "Benji Timberwell",
+   "x": 281,
+   "y": 388,
+   "cloak": "#8a6a3a",
+   "skin": "#c89468",
+   "role": "Master Builder of Mori",
+   "where": "The Rune Guild, Mori Island",
+   "proposed": true,
+   "still": true,
+   "bio": "Master Builder of Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 builder",
+   "lines": [
+    "Benji Timberwell, Master Builder of Mori. I built half this harbor, the guild hall and the bench you are looking at.",
+    "Plenty of room on this meadow for more than one small hall. If the guild ever grows, I would be glad to be the one to raise it.",
+    "Good timber, good stone and a patient crew. That is all a builder needs, and a customer who pays on the day they promise."
+   ]
   }
  ]
 }

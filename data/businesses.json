@@ -16985,6 +16985,46 @@
     20
    ],
    "closed": "The shutters are down. Cade Seaborne opens at 9 am and closes at 8 pm."
+  },
+  "rune_workshop": {
+   "keeper": "Rai Bluewell",
+   "greeting": "Rune stones, whetstones and a good deal of chalk. Take what you need.",
+   "proposed": true,
+   "buys": [
+    "coral_shard",
+    "stone"
+   ],
+   "sells": [
+    {
+     "id": "buy_rune_whet",
+     "name": "Whetstone",
+     "price": 16,
+     "give": {
+      "whetstone": 1
+     }
+    },
+    {
+     "id": "buy_rune_bar",
+     "name": "Iron bar",
+     "price": 8,
+     "give": {
+      "iron_bar": 1
+     }
+    },
+    {
+     "id": "buy_rune_nails",
+     "name": "Nails",
+     "price": 5,
+     "give": {
+      "nails": 1
+     }
+    }
+   ],
+   "hours": [
+    9,
+    18
+   ],
+   "closed": "The shutters are down. Rai opens at 9 am and closes at 6 pm."
   }
  },
  "investments": [

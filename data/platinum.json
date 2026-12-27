@@ -1147,6 +1147,40 @@
    "altLines": [
     "The inscriptions are carefully cut, and you realize you have seen a few of these symbols in somebody else's notes. Rai Bluewell would recognize them in a heartbeat. Her missing research is here."
    ]
+  },
+  {
+   "id": "sign_rune_road",
+   "x": 262,
+   "y": 391,
+   "title": "To the Rune Guild",
+   "lines": [
+    "A new painted board: The Rune Guild, independent adventurers, north-east meadow. Follow the road north from the harbor plaza.",
+    "Beneath it, someone has added in smaller letters: We have cake. It is not very good cake. Mara baked it."
+   ]
+  },
+  {
+   "id": "sign_rune_board",
+   "x": 268,
+   "y": 385,
+   "title": "The Rune Guild contract board",
+   "lines": [
+    "A cork board with a single pinned note and many empty pins. The note reads: Find Yu Ashmark. Leader of the guild, imprisoned by Zelt. Reward: everything we have.",
+    "Underneath, in a neat hand: Ruin survey contracts will return when the guild is whole. Rai Bluewell."
+   ],
+   "needFlag": "runeRaiTalk",
+   "needText": "A cork board with a single pinned note. You have not yet heard why the guild needs you.",
+   "setFlag": "runeBoardRead",
+   "toast": "You read the contract board."
+  },
+  {
+   "id": "sign_rune_sitting",
+   "x": 283,
+   "y": 386,
+   "title": "The guild fire circle",
+   "lines": [
+    "Four mismatched stumps around a ring of stones, with a battered kettle and one empty stump that nobody sits on. It is Yu's.",
+    "Carved into the empty stump with a small knife: Come home soon. Underneath, in three different hands, three sets of initials."
+   ]
   }
  ],
  "stones": [

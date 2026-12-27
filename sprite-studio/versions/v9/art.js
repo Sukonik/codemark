@@ -119,6 +119,7 @@ export function drawPerson(c,r,a,f,n){
  if(r.headwear==='crown')p('M-15 -19 L-18 -29 -7 -24 0 -33 8 -24 18 -29 15 -19Z',G);
  if(r.headwear==='circlet')p('M-15 -10 Q0 -15 15 -10 L3 -11 0 -7 -3 -11Z',G);
  if(r.headwear==='hat')p('M-22 -16 Q0 -12 22 -16 L15 -20 10 -28 -10 -28 -15 -20Z',base);
+ if(r.headwear==='beret'){p('M-17 -13 Q-14 -24 2 -24 Q16 -23 18 -15 Q8 -9 -17 -13Z',base);p('M-12 -13 Q0 -15 14 -13',null,'#101018',0.8);e(10,-17,2.2,2.2,G,null);}   // v0.46.22: a soft beret with a small gilded emblem (Sia Ambergale)
  if(r.headwear==='eyepatch'){e(-7.5,1,6.4,5.4,'#101018',null);p('M-17 -3 Q0 -10 17 -4',null,'#101018',1.7);}
  if(r.headwear==='shades'){e(-7.5,1,6.6,4.8,'#101018',null);e(7.5,1,6.6,4.8,'#101018',null);p('M-2 0 H2',null,'#101018',1.6);p('M-11 -1 l3 -1.2',null,'#7a8aaa',1);}
  if(r.headwear==='glasses'){const GC=/^#[0-9a-f]{6}$/i.test(r.glassColor||'')?r.glassColor:G;e(-7.5,1,5.7,5,null,GC,1.3);e(7.5,1,5.7,5,null,GC,1.3);p('M-2 0 H2',null,GC,1.3);}

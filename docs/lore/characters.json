@@ -14076,6 +14076,58 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Mara Ironpetal",
+    "where": "Mori Island",
+    "who": "The Crimson Blade of the Rune Guild.",
+    "unique": "A person of Mori Island and the Rune Guild.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Lost Rune"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Rai Bluewell",
+    "where": "Mori Island",
+    "who": "The Sapphire Mage of the Rune Guild.",
+    "unique": "A person of Mori Island and the Rune Guild.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Lost Rune"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Sia Ambergale",
+    "where": "Mori Island",
+    "who": "The Amber Archer of the Rune Guild, a Dark Elf.",
+    "unique": "A person of Mori Island and the Rune Guild.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Lost Rune"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Benji Timberwell",
+    "where": "Mori Island",
+    "who": "Master Builder of Mori.",
+    "unique": "A person of Mori Island and the Rune Guild.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Lost Rune"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },
