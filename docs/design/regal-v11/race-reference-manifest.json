@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "scope": "Regal Papercraft V11 visual references only",
+  "updated": "2026-12-27",
+  "note": "Design registry relative paths, not runtime race IDs or implemented creator modules. Existing masters retained as supplied; alpha status not universally validated.",
+  "ancestries": [
+    {
+      "name": "Human",
+      "documentation": "humans/README.md",
+      "assets": [
+        "humans/human-19-24-approved.png",
+        "humans/human-20-30-approved.png",
+        "humans/human-24-34-approved.png",
+        "humans/human-35-55-approved.png",
+        "humans/human-60-74-approved.png"
+      ],
+      "status": "approved",
+      "formatStatus": "transparent_png_verified",
+      "ageStudies": [
+        {
+          "ageRange": "19-24",
+          "asset": "humans/human-19-24-approved.png",
+          "female": 2,
+          "male": 2,
+          "sha256": "d574ee2e05c495eb270dac7e28f0487a5e1a0b119d16b8613473364d048aff7b"
+        },
+        {
+          "ageRange": "20-30",
+          "asset": "humans/human-20-30-approved.png",
+          "female": 2,
+          "male": 2,
+          "sha256": "3719f5e9d79e454888bf26a17e25c2d60a6510e9316a32b136f6e0636a0dfdbb"
+        },
+        {
+          "ageRange": "24-34",
+          "asset": "humans/human-24-34-approved.png",
+          "female": 2,
+          "male": 2,
+          "sha256": "c79e5e2136c26d0b7293c99bb54f316f8384c0def3f1cfca334d5ce6be97a9cf"
+        },
+        {
+          "ageRange": "35-55",
+          "asset": "humans/human-35-55-approved.png",
+          "female": 2,
+          "male": 2,
+          "sha256": "593ac78d290977d2b6748f5f362474f63648e712666824e5e81464c7d51f47fc"
+        },
+        {
+          "ageRange": "60-74",
+          "asset": "humans/human-60-74-approved.png",
+          "female": 2,
+          "male": 2,
+          "sha256": "03a9fae1b628745d6422416552863a80bc672a4b5b19c5ed20259dd8a5073882"
+        }
+      ]
+    },
+    {
+      "name": "Dark Elf",
+      "documentation": "elves/README.md",
+      "assets": [
+        "elves/dark-elf-approved-pair.webp"
+      ],
+      "status": "approved",
+      "formatStatus": "existing_master"
+    },
+    {
+      "name": "Wood Elf",
+      "documentation": "elves/README.md",
+      "assets": [
+        "elves/wood-elf-approved-pair.webp"
+      ],
+      "status": "approved",
+      "formatStatus": "existing_master"
+    },
+    {
+      "name": "High Elf",
+      "documentation": "elves/README.md",
+      "assets": [
+        "elves/high-elf-approved-pair.webp"
+      ],
+      "status": "approved",
+      "formatStatus": "existing_master"
+    },
+    {
+      "name": "Dwarf",
+      "documentation": "dwarves/README.md",
+      "assets": [
+        "dwarves/hammerdeep-approved-pair.png"
+      ],
+      "status": "approved",
+      "formatStatus": "background_master"
+    },
+    {
+      "name": "Blue Goblin",
+      "documentation": "goblins/README.md",
+      "assets": [
+        "goblins/teahaven-blue-goblins-approved.png"
+      ],
+      "status": "approved",
+      "formatStatus": "existing_master"
+    },
+    {
+      "name": "Raccoonfolk",
+      "documentation": "forest-beastfolk/README.md",
+      "assets": [
+        "forest-beastfolk/raccoonfolk-approved-pair.webp"
+      ],
+      "status": "approved",
+      "formatStatus": "existing_master"
+    },
+    {
+      "name": "Foxfolk",
+      "documentation": "forest-beastfolk/README.md",
+      "assets": [
+        "forest-beastfolk/foxfolk-approved-pair.webp"
+      ],
+      "status": "approved",
+      "formatStatus": "existing_master"
+    },
+    {
+      "name": "Minkfolk",
+      "documentation": "forest-beastfolk/README.md",
+      "assets": [
+        "forest-beastfolk/minkfolk-approved-pair.webp"
+      ],
+      "status": "approved",
+      "formatStatus": "existing_master"
+    },
+    {
+      "name": "Catfolk",
+      "documentation": "forest-beastfolk/README.md",
+      "assets": [
+        "forest-beastfolk/catfolk-approved-pair.webp"
+      ],
+      "status": "approved",
+      "formatStatus": "existing_master"
+    },
+    {
+      "name": "Dogfolk",
+      "documentation": "forest-beastfolk/README.md",
+      "assets": [
+        "forest-beastfolk/dogfolk-approved-pair.webp"
+      ],
+      "status": "approved",
+      "formatStatus": "existing_master"
+    },
+    {
+      "name": "Tigerfolk",
+      "documentation": "tigerfolk/README.md",
+      "assets": [
+        "tigerfolk/tigerfolk-approved-pair.webp"
+      ],
+      "status": "approved",
+      "formatStatus": "existing_master"
+    },
+    {
+      "name": "Avianfolk",
+      "documentation": "avianfolk/README.md",
+      "assets": [
+        "avianfolk/avianfolk-approved-pair.webp"
+      ],
+      "status": "approved",
+      "formatStatus": "existing_master"
+    },
+    {
+      "name": "Werewolf",
+      "documentation": "werewolves/README.md",
+      "assets": [
+        "werewolves/human-form-approved-pair.png",
+        "werewolves/young-adult-approved-lineup.webp",
+        "werewolves/white-wolf-approved-pair.webp"
+      ],
+      "status": "approved",
+      "formatStatus": "mixed_existing_masters"
+    }
+  ],
+  "supplementary": [
+    {
+      "name": "High Elf quartet",
+      "asset": "elves/high-elf-quartet-reference.png",
+      "status": "review_pending"
+    },
+    {
+      "name": "Wild green Goober Goblin",
+      "asset": "goblins/goober-goblin-approved.png",
+      "status": "approved",
+      "category": "mob_not_playable_race"
+    },
+    {
+      "name": "Older Dogfolk direction",
+      "asset": "forest-beastfolk/dogfolk-approved-direction.webp",
+      "status": "superseded"
+    }
+  ]
+}
