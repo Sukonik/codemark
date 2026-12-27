@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Golden Ledger (v0.46.24)
+
+The Golden Ledger.
+
 ## The Rune Guild (v0.46.22)
 
 The Rune Guild.

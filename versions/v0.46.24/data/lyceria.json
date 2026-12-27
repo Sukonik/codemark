@@ -1,0 +1,66 @@
+{
+ "_note": "DRAFT. v0.19.0 Lyceria, the Arcanum. Kingdom 2. Names come from docs/lore/characters.json; every number and line is proposed (DRAFT).",
+ "royal": "rasheed_sahrani",
+ "lairs": {
+  "ninja": {
+   "name": "Ninja Keep and Temple",
+   "flags": [
+    "ninjaKeepFree",
+    "ninjaTempleFree"
+   ],
+   "standing": 10,
+   "toast": "The ninjas are gone"
+  },
+  "lion": {
+   "name": "Lion Stronghold",
+   "flags": [
+    "lionBeaten"
+   ],
+   "standing": 10,
+   "toast": "The bandits are gone"
+  },
+  "tiger": {
+   "name": "Tiger Mansion",
+   "flags": [
+    "tigerBeaten"
+   ],
+   "standing": 10,
+   "toast": "The cossacks have fled"
+  }
+ },
+ "tiers": [
+  [
+   0,
+   "Stranger to Lyceria"
+  ],
+  [
+   10,
+   "Friend of the Sahrani"
+  ],
+  [
+   20,
+   "Guest of the Court"
+  ],
+  [
+   30,
+   "Lord Protector of the Plaza"
+  ]
+ ],
+ "duke": {
+  "gold": 20000,
+  "standing": 30,
+  "titles": {
+   "male": "Duke of Lyceria",
+   "female": "Duchess of Lyceria"
+  },
+  "bonus": {
+   "goods": 0.05,
+   "weapons": 0.05,
+   "property": 0.1
+  },
+  "lines": [
+   "Rasheed Sahrani: Three lairs cleared, and not one coin of mine spent. The Sahrani do not forget a debt.",
+   "Rasheed Sahrani: By the old right of the caravans, I name House {house} {title}. Twenty thousand gold with it. Spend it on something that lasts."
+  ]
+ }
+}

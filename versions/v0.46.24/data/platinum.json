@@ -1,0 +1,2776 @@
+{
+ "_note": "v0.45.4 (DRAFT). Kingdom 9 planning data. The sixteen Platinum Society estate sites are staked out and empty; the members, manors, staff and gold per day are proposed and are built in later slices. Names are our own proposals. Edit here, not in code.",
+ "sites": [
+  {
+   "id": "01",
+   "member": "jon_timber",
+   "name": "Jon Timber",
+   "district": "central",
+   "manor": "Timberlake Grand Manor",
+   "staff": 5,
+   "gold": [
+    120,
+    180
+   ],
+   "rect": [
+    246,
+    158,
+    255,
+    164
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "jon_timber",
+   "staffIds": [
+    "lena_pellam",
+    "elsa_quillon",
+    "felix_rowan",
+    "hana_maddox",
+    "rosa_lindgren"
+   ],
+   "beachSlot": "dawn"
+  },
+  {
+   "id": "02",
+   "member": "sean_carnival",
+   "name": "Sean Carnival",
+   "district": "harbor",
+   "manor": "Carnival Grand Palace",
+   "staff": 8,
+   "gold": [
+    200,
+    300
+   ],
+   "rect": [
+    224,
+    146,
+    233,
+    152
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "sean_carnival",
+   "staffIds": [
+    "mei_maddox",
+    "pavel_whitlock",
+    "mei_ashgrove",
+    "yara_eldridge",
+    "pavel_pryor",
+    "rhea_brightwater",
+    "hana_ashby",
+    "milo_eldridge"
+   ],
+   "beachSlot": "eve"
+  },
+  {
+   "id": "03",
+   "member": "pat_fishman",
+   "name": "Pat Fishman",
+   "district": "orchid",
+   "manor": "Fishman Bay Resort",
+   "staff": 6,
+   "gold": [
+    130,
+    200
+   ],
+   "rect": [
+    226,
+    224,
+    235,
+    230
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "pat_fishman",
+   "staffIds": [
+    "leo_sedgewick",
+    "neve_bellamy",
+    "lena_dunmore",
+    "orin_thornby",
+    "juno_quillon",
+    "yara_tamsin"
+   ],
+   "beachSlot": "noon"
+  },
+  {
+   "id": "04",
+   "member": "gene_bowman",
+   "name": "Gene Bowman",
+   "district": "highlands",
+   "manor": "Bowman Highland Estate",
+   "staff": 4,
+   "gold": [
+    90,
+    140
+   ],
+   "rect": [
+    228,
+    182,
+    237,
+    188
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "gene_bowman",
+   "staffIds": [
+    "tali_stroud",
+    "suki_winslow",
+    "tobias_underhill",
+    "kaia_ashby"
+   ],
+   "beachSlot": "dawn"
+  },
+  {
+   "id": "05",
+   "member": "nako_gold",
+   "name": "Nako Gold",
+   "district": "moonwater",
+   "manor": "Goldhaven Grand Estate",
+   "staff": 6,
+   "gold": [
+    180,
+    260
+   ],
+   "rect": [
+    257,
+    212,
+    266,
+    218
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "nako_gold",
+   "staffIds": [
+    "hana_norwood",
+    "tobias_bellamy",
+    "kaia_reeve",
+    "ines_tamsin",
+    "emil_yarrow",
+    "wren_whitlock"
+   ],
+   "beachSlot": "noon"
+  },
+  {
+   "id": "06",
+   "member": "hank_bushman",
+   "name": "Hank Bushman",
+   "district": "plains",
+   "manor": "Bushman Wilderness Lodge",
+   "staff": 4,
+   "gold": [
+    85,
+    130
+   ],
+   "rect": [
+    207,
+    192,
+    216,
+    198
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "hank_bushman",
+   "staffIds": [
+    "sol_lindgren",
+    "lena_carrow",
+    "thea_dunmore",
+    "milo_winslow"
+   ],
+   "beachSlot": "dawn"
+  },
+  {
+   "id": "07",
+   "member": "harold_scoot",
+   "name": "Harold Scoot",
+   "district": "emerald",
+   "manor": "Thunderwave Palace",
+   "staff": 7,
+   "gold": [
+    160,
+    240
+   ],
+   "rect": [
+    268,
+    164,
+    277,
+    170
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "harold_scoot",
+   "staffIds": [
+    "fia_rowan",
+    "noor_reeve",
+    "rafe_voss",
+    "kira_reeve",
+    "mira_fernhill",
+    "tobias_ashby",
+    "hana_carrow"
+   ],
+   "beachSlot": "eve"
+  },
+  {
+   "id": "08",
+   "member": "benji_goldman",
+   "name": "Benji Goldman",
+   "district": "moonwater",
+   "manor": "Goldsound Villa",
+   "staff": 4,
+   "gold": [
+    100,
+    160
+   ],
+   "rect": [
+    251,
+    190,
+    260,
+    196
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "benji_goldman",
+   "staffIds": [
+    "lin_yarrow",
+    "tobias_fernhill",
+    "wren_pellam",
+    "priya_yarrow"
+   ],
+   "beachSlot": "eve"
+  },
+  {
+   "id": "09",
+   "member": "willow_moonvale",
+   "name": "Willow Moonvale",
+   "district": "highlands",
+   "manor": "Moonvale Sanctuary",
+   "staff": 3,
+   "gold": [
+    80,
+    120
+   ],
+   "rect": [
+    210,
+    166,
+    219,
+    172
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "willow_moonvale",
+   "staffIds": [
+    "gael_winslow",
+    "lena_brightwater",
+    "mira_ashgrove"
+   ],
+   "beachSlot": "dawn"
+  },
+  {
+   "id": "10",
+   "member": "amy_zandy",
+   "name": "Amy Zandy",
+   "district": "central",
+   "manor": "Velvet Theatre Palace",
+   "staff": 6,
+   "gold": [
+    150,
+    220
+   ],
+   "rect": [
+    254,
+    174,
+    263,
+    180
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "amy_zandy",
+   "staffIds": [
+    "priya_tamsin",
+    "thea_norwood",
+    "ivo_bellamy",
+    "wren_stroud",
+    "kira_yarrow",
+    "nico_maddox"
+   ],
+   "beachSlot": "noon"
+  },
+  {
+   "id": "11",
+   "member": "dia_valentine",
+   "name": "Dia Valentine",
+   "district": "harbor",
+   "manor": "Diamond Court Estate",
+   "staff": 6,
+   "gold": [
+    160,
+    240
+   ],
+   "rect": [
+    254,
+    146,
+    263,
+    152
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "dia_valentine",
+   "staffIds": [
+    "kira_carrow",
+    "emil_fernhill",
+    "elsa_thornby",
+    "rosa_carrow",
+    "rafe_fernhill",
+    "kaia_bellamy"
+   ],
+   "beachSlot": "noon"
+  },
+  {
+   "id": "12",
+   "member": "alice_lucky",
+   "name": "Alice Lucky",
+   "district": "central",
+   "manor": "Lucky Gold Palace",
+   "staff": 7,
+   "gold": [
+    170,
+    250
+   ],
+   "rect": [
+    258,
+    158,
+    267,
+    164
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "alice_lucky",
+   "staffIds": [
+    "joss_underhill",
+    "lena_thornby",
+    "priya_lindgren",
+    "wes_bellamy",
+    "fia_winslow",
+    "lin_underhill",
+    "nico_ashby"
+   ],
+   "beachSlot": "eve"
+  },
+  {
+   "id": "13",
+   "member": "ruby_rose",
+   "name": "Ruby Rose",
+   "district": "emerald",
+   "manor": "Ruby Crown Villa",
+   "staff": 5,
+   "gold": [
+    120,
+    180
+   ],
+   "rect": [
+    268,
+    198,
+    277,
+    204
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "ruby_rose",
+   "staffIds": [
+    "isla_yarrow",
+    "thea_pryor",
+    "ugo_fernhill",
+    "mei_thornby",
+    "kaia_tamsin"
+   ],
+   "beachSlot": "dawn"
+  },
+  {
+   "id": "14",
+   "member": "jade_ash",
+   "name": "Jade Ash",
+   "district": "orchid",
+   "manor": "Emerald Caribbean Palace",
+   "staff": 5,
+   "gold": [
+    130,
+    200
+   ],
+   "rect": [
+    246,
+    236,
+    255,
+    242
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "jade_ash",
+   "staffIds": [
+    "tali_dunmore",
+    "wes_quillon",
+    "thea_stroud",
+    "lin_vale",
+    "ivo_norwood"
+   ],
+   "beachSlot": "eve"
+  },
+  {
+   "id": "15",
+   "member": "ashley_luna",
+   "name": "Ashley Luna",
+   "district": "orchid",
+   "manor": "Moonlight Caribbean Estate",
+   "staff": 4,
+   "gold": [
+    110,
+    175
+   ],
+   "rect": [
+    215,
+    244,
+    224,
+    250
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "ashley_luna",
+   "staffIds": [
+    "wes_rowan",
+    "kira_bellamy",
+    "vera_dunmore",
+    "arlo_carrow"
+   ],
+   "beachSlot": "noon"
+  },
+  {
+   "id": "16",
+   "member": "shani_lee",
+   "name": "Shani Lee",
+   "district": "orchid",
+   "manor": "Golden Orchid Palace",
+   "staff": 5,
+   "gold": [
+    150,
+    225
+   ],
+   "rect": [
+    264,
+    244,
+    273,
+    250
+   ],
+   "built": true,
+   "proposed": true,
+   "npc": "shani_lee",
+   "staffIds": [
+    "ines_pryor",
+    "thea_tamsin",
+    "pavel_marlow",
+    "zoe_winslow",
+    "uma_tamsin"
+   ],
+   "beachSlot": "eve"
+  }
+ ],
+ "signs": [
+  {
+   "id": "sign_jungle_w",
+   "x": 223,
+   "y": 252,
+   "title": "The Southern Jungle",
+   "lines": [
+    "A weathered board: The Southern Jungle. The trail bends. Keep to it.",
+    "Someone has scratched underneath: it ends somewhere. Look closer."
+   ]
+  },
+  {
+   "id": "sign_jungle_e",
+   "x": 265,
+   "y": 252,
+   "title": "The Southern Jungle",
+   "lines": [
+    "A weathered board: The Southern Jungle. The trail bends. Keep to it.",
+    "Someone has scratched underneath: the other trail has the same joke."
+   ]
+  },
+  {
+   "id": "sign_village",
+   "x": 249,
+   "y": 285,
+   "title": "Kagemori Village",
+   "lines": [
+    "A small board at the village edge: Kagemori. Quiet feet.",
+    "You did not hear anyone behind you. You are fairly sure someone is there."
+   ]
+  },
+  {
+   "id": "sign_terrace_plot_1",
+   "x": 303,
+   "y": 251,
+   "title": "Estate town gate",
+   "lines": [
+    "The red cord is gone and a boardwalk runs south from here to Seaview Row and Coral Lane, the Terrace's two estate towns.",
+    "A brass plate: Open to guests of the houses. Mind the gulls."
+   ]
+  },
+  {
+   "id": "sign_terrace_plot_2",
+   "x": 309,
+   "y": 251,
+   "title": "Resort Gate",
+   "lines": [
+    "A boardwalk leads south to the Platinum Resort Beach, with a promenade, shops and a swimming cove.",
+    "A chalk board: Beach day every day."
+   ]
+  },
+  {
+   "id": "sign_terrace_pier",
+   "x": 305,
+   "y": 258,
+   "title": "Terrace Pier",
+   "lines": [
+    "A weathered board: Platinum Terrace Pier. Sea lane south: closed to private craft.",
+    "Maritime Guild notice: two islands lie along the lane, not yet charted. Kingdom 10 lies beyond them. Soon."
+   ]
+  },
+  {
+   "id": "sign_terrace_bridge",
+   "x": 280,
+   "y": 185,
+   "title": "The Terrace Bridge",
+   "lines": [
+    "A wide plank bridge over the channel, rails of red-lacquered wood.",
+    "A brass plate: To the Platinum Terrace. Pavilions, gardens and the south pier."
+   ]
+  },
+  {
+   "id": "sign_resort_gate",
+   "x": 316,
+   "y": 270,
+   "title": "Platinum Resort Beach",
+   "lines": [
+    "A varnished sign over the boardwalk: Platinum Resort Beach. Sand, surf, a swimming cove and a very long lunch.",
+    "Guests may play volleyball, build sandcastles, hunt shells, lounge and mingle. Followers welcome. Pets must be on a leash or very well behaved."
+   ]
+  },
+  {
+   "id": "sign_town_gate_w",
+   "x": 300,
+   "y": 247,
+   "title": "Seaview Row and Coral Lane",
+   "lines": [
+    "Two estate towns lie south by the boardwalk: Seaview Row and Coral Lane, serving the houses of Bushman, Scoot, Goldman and Moonvale.",
+    "Shops, tea and gossip, all a short walk from the manors."
+   ]
+  },
+  {
+   "id": "notice_01",
+   "x": 249,
+   "y": 164,
+   "away": "jon_timber",
+   "title": "Notice from Timberlake Grand Manor",
+   "lines": [
+    "A neat card pinned to the post: Jon Timber has gone to the beach at dawn. Back late morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_02",
+   "x": 227,
+   "y": 152,
+   "away": "sean_carnival",
+   "title": "Notice from Carnival Grand Palace",
+   "lines": [
+    "A neat card pinned to the post: Sean Carnival has gone to the beach for the evening. Back tomorrow morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_03",
+   "x": 229,
+   "y": 230,
+   "away": "pat_fishman",
+   "title": "Notice from Fishman Bay Resort",
+   "lines": [
+    "A neat card pinned to the post: Pat Fishman has gone to the beach around noon. Back the evening.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_04",
+   "x": 231,
+   "y": 188,
+   "away": "gene_bowman",
+   "title": "Notice from Bowman Highland Estate",
+   "lines": [
+    "A neat card pinned to the post: Gene Bowman has gone to the beach at dawn. Back late morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_05",
+   "x": 260,
+   "y": 218,
+   "away": "nako_gold",
+   "title": "Notice from Goldhaven Grand Estate",
+   "lines": [
+    "A neat card pinned to the post: Nako Gold has gone to the beach around noon. Back the evening.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_06",
+   "x": 210,
+   "y": 198,
+   "away": "hank_bushman",
+   "title": "Notice from Bushman Wilderness Lodge",
+   "lines": [
+    "A neat card pinned to the post: Hank Bushman has gone to the beach at dawn. Back late morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_07",
+   "x": 271,
+   "y": 170,
+   "away": "harold_scoot",
+   "title": "Notice from Thunderwave Palace",
+   "lines": [
+    "A neat card pinned to the post: Harold Scoot has gone to the beach for the evening. Back tomorrow morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_08",
+   "x": 254,
+   "y": 196,
+   "away": "benji_goldman",
+   "title": "Notice from Goldsound Villa",
+   "lines": [
+    "A neat card pinned to the post: Benji Goldman has gone to the beach for the evening. Back tomorrow morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_09",
+   "x": 213,
+   "y": 172,
+   "away": "willow_moonvale",
+   "title": "Notice from Moonvale Sanctuary",
+   "lines": [
+    "A neat card pinned to the post: Willow Moonvale has gone to the beach at dawn. Back late morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_10",
+   "x": 257,
+   "y": 180,
+   "away": "amy_zandy",
+   "title": "Notice from Velvet Theatre Palace",
+   "lines": [
+    "A neat card pinned to the post: Amy Zandy has gone to the beach around noon. Back the evening.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_11",
+   "x": 257,
+   "y": 152,
+   "away": "dia_valentine",
+   "title": "Notice from Diamond Court Estate",
+   "lines": [
+    "A neat card pinned to the post: Dia Valentine has gone to the beach around noon. Back the evening.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_12",
+   "x": 261,
+   "y": 164,
+   "away": "alice_lucky",
+   "title": "Notice from Lucky Gold Palace",
+   "lines": [
+    "A neat card pinned to the post: Alice Lucky has gone to the beach for the evening. Back tomorrow morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_13",
+   "x": 271,
+   "y": 204,
+   "away": "ruby_rose",
+   "title": "Notice from Ruby Crown Villa",
+   "lines": [
+    "A neat card pinned to the post: Ruby Rose has gone to the beach at dawn. Back late morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_14",
+   "x": 249,
+   "y": 242,
+   "away": "jade_ash",
+   "title": "Notice from Emerald Caribbean Palace",
+   "lines": [
+    "A neat card pinned to the post: Jade Ash has gone to the beach for the evening. Back tomorrow morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_15",
+   "x": 218,
+   "y": 250,
+   "away": "ashley_luna",
+   "title": "Notice from Moonlight Caribbean Estate",
+   "lines": [
+    "A neat card pinned to the post: Ashley Luna has gone to the beach around noon. Back the evening.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "notice_16",
+   "x": 267,
+   "y": 250,
+   "away": "shani_lee",
+   "title": "Notice from Golden Orchid Palace",
+   "lines": [
+    "A neat card pinned to the post: Shani Lee has gone to the beach for the evening. Back tomorrow morning.",
+    "Below it, in smaller handwriting: Find us on the sand. Bring a towel."
+   ]
+  },
+  {
+   "id": "sign_hamayoko",
+   "x": 316,
+   "y": 300,
+   "title": "Hamayoko",
+   "lines": [
+    "A lacquered sign: Hamayoko, the beachfront town. Food and music on Main Street, clothes and sundries on Shop Street, homes for sale at the south end.",
+    "Below, in brush strokes: Hamayoko Matsuri every tenth day. Lanterns, games and fireworks of the mind."
+   ]
+  },
+  {
+   "id": "sign_hamayoko_homes",
+   "x": 316,
+   "y": 320,
+   "title": "Homes for sale",
+   "lines": [
+    "Four vacant Japanese style homes face the street, each move-in ready.",
+    "A notice: Prices are fair, the sea is free. Ask Pat Fishman of the Fishman Bay Resort for the deeds."
+   ]
+  },
+  {
+   "id": "sign_resort_pier",
+   "x": 314,
+   "y": 284,
+   "title": "Resort Pier",
+   "lines": [
+    "Resort Pier. Rentals: speedboats and jet skis for a day. The Platinum Ferry stops here for 20 gold.",
+    "The Koso Kusen Shop is just up the strip. Walk the pier and ask for the key."
+   ]
+  },
+  {
+   "id": "sign_kagemori_landing",
+   "x": 235,
+   "y": 292,
+   "title": "Kagemori Landing",
+   "lines": [
+    "A short pier with two lanterns at the foot. A painted board: Kagemori Landing. Visitors, tie up and walk north to the village square.",
+    "Smaller print: The Platinum Ferry stops here. Please do not ask the villagers to carry your bags. They will, and they will remember."
+   ]
+  },
+  {
+   "id": "sign_sunmere_road",
+   "x": 333,
+   "y": 320,
+   "title": "Road to Sunmere Isle",
+   "lines": [
+    "A lantern post and an arrow: East along the beach to Sunmere Isle.",
+    "A farmer's note nailed below: Mind the cows. They have right of way."
+   ]
+  },
+  {
+   "id": "sign_kunai_board",
+   "x": 233,
+   "y": 284,
+   "title": "Kunai Guild notice board",
+   "dynamic": "kunai",
+   "lines": [
+    "The Kunai Guild board.",
+    "Every member of the Guild and where they are staying."
+   ]
+  },
+  {
+   "id": "sign_coralhearth_pier",
+   "x": 254,
+   "y": 320,
+   "title": "Kairo Pier",
+   "lines": [
+    "A weathered board: Kairo, the slow island. Harbor Street and the inn are straight ahead.",
+    "Below, in chalk: Please do not run on the pier. The turtles have right of way."
+   ]
+  },
+  {
+   "id": "sign_coralhearth",
+   "x": 250,
+   "y": 332,
+   "title": "Kairo Harbor",
+   "lines": [
+    "Harbor Street: Goya Table, Reef and Thread, the Sleeping Turtle Inn, Tideline Swim, Smithton Forge and Cane Sugar Kitchen.",
+    "Back Street: the fish stall and the Harbor Hall. South along the spine is the hamlet of Hearthrow."
+   ]
+  },
+  {
+   "id": "sign_hearthrow",
+   "x": 254,
+   "y": 349,
+   "title": "Hearthrow",
+   "lines": [
+    "Hearthrow, a hamlet of potters and cane growers. Pottery to the west, the cane mill to the east.",
+    "A small board: The kiln is lit when it is lit."
+   ]
+  },
+  {
+   "id": "sign_moonbell_pier",
+   "x": 256,
+   "y": 388,
+   "title": "Mori Pier",
+   "lines": [
+    "A painted board: Mori, the island of flowers and silk. Harbor Street is straight ahead.",
+    "Below, in white paint: Mind the moths at dusk. They are polite but numerous."
+   ]
+  },
+  {
+   "id": "sign_moonbell",
+   "x": 255,
+   "y": 395,
+   "title": "Mori Harbor",
+   "lines": [
+    "Harbor Street: Bell Tea Room, Indigo and Ivy, the Lantern Moth Inn, Mangrove Swim and Flowerbell Gardens.",
+    "Back Street: the Harbor Hall and the market. South along the spine is the hamlet of Silkwood."
+   ]
+  },
+  {
+   "id": "sign_silkwood",
+   "x": 261,
+   "y": 417,
+   "title": "Silkwood",
+   "lines": [
+    "Silkwood, a hamlet of weavers and dyers. The loom house is to the west, the dye house to the east.",
+    "A small board: Blue hands are welcome. Please keep them off the silk."
+   ]
+  },
+  {
+   "id": "sign_southern_gate",
+   "x": 252,
+   "y": 428,
+   "title": "The south chain",
+   "lines": [
+    "Heavy chain across the water, and a Maritime Guild board: Kingdom 10 is not yet charted.",
+    "Someone has pinned a note beneath it: Soon, they say. They have said that for a while."
+   ]
+  },
+  {
+   "id": "sign_ferry_plank",
+   "x": 246,
+   "y": 320,
+   "title": "A splintered plank",
+   "lines": [
+    "A piece of planking from the ferry, washed up against the pier stones.",
+    "The end is cut flat and clean, with fresh saw marks. Somebody took this off the hull on purpose. Ray would want to know.",
+    "Tucked in the grain is a scrap of oilcloth stamped with a small gull and the word Errand."
+   ],
+   "needFlag": "ferryCorin",
+   "needText": "Nothing here yet. You have not spoken to enough people to know what to look for.",
+   "setFlag": "ferryPlank",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ferry_wreck",
+   "x": 228,
+   "y": 350,
+   "title": "The Gull's Errand",
+   "lines": [
+    "The Gull's Errand lies beached on a lonely stretch of the south-west coast. No crew, no cargo, no cargo marks left on the hull.",
+    "The deck has been swept and the lanterns taken. Somebody planned this to look like a wreck, and did a tidy job.",
+    "In the mud there are many boot prints, all leading east along the shore, toward the cove."
+   ],
+   "needFlag": "ferryPlank",
+   "needText": "A lonely stretch of beach. You have no reason to search it yet.",
+   "setFlag": "ferryWreckFound",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ferry_cache",
+   "x": 286,
+   "y": 347,
+   "title": "A smugglers' cache",
+   "lines": [
+    "Behind the canvas is a damp cache: crates of lamp oil, rolled charts and a battered ledger tied in oilcloth.",
+    "The ledger lists every crossing the Errand made this season, with a second set of figures in the margin. The margin names a buyer on Mori Island and a contact in Ashbridge.",
+    "You take the ledger. Whoever runs this operation is bigger than a few boatmen."
+   ],
+   "needFlag": "ferryWreckFound",
+   "needText": "A dark hollow in the rocks. You are not sure why you would search it.",
+   "setFlag": "ferryLedger",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "give": {
+    "smugglers_ledger": 1
+   }
+  },
+  {
+   "id": "sign_lantern_1",
+   "x": 246,
+   "y": 425,
+   "title": "A blue lantern",
+   "lines": [
+    "A blue glass lantern burns on its post, steady and pale. The glass is dyed with Silkwood indigo, you would swear to it.",
+    "The flame never flickers in the wind. Another blue light glows to the south-west, deeper in the forest. This is a trail."
+   ],
+   "needFlag": "lanternAsa",
+   "needText": "A cold glass lantern hangs from a post at the edge of the forest. You have no reason to follow it yet.",
+   "night": true,
+   "dayText": "The lantern hangs cold and unlit in the daylight. It looks like it only burns after dark. Come back at night.",
+   "setFlag": "lantern1",
+   "toast": "You follow the blue lights deeper into the forest.",
+   "look": "lantern"
+  },
+  {
+   "id": "sign_lantern_2",
+   "x": 237,
+   "y": 426,
+   "title": "A blue lantern",
+   "lines": [
+    "A second lantern, set at exactly the height of a rider's hand. Whoever hung it knew the path in the dark.",
+    "Between the trees you can make out a third light to the west. The ground here is trodden flat, as if people pass often and quietly."
+   ],
+   "needFlag": "lantern1",
+   "needText": "A cold glass lantern on a post. Nothing about it matters yet.",
+   "night": true,
+   "dayText": "The lantern hangs cold and unlit in the daylight. It looks like it only burns after dark. Come back at night.",
+   "setFlag": "lantern2",
+   "toast": "You follow the blue lights deeper into the forest.",
+   "look": "lantern"
+  },
+  {
+   "id": "sign_lantern_3",
+   "x": 230,
+   "y": 416,
+   "title": "A blue lantern",
+   "lines": [
+    "The third lantern hangs from a nail on a stump. Under it, in the soil, are the prints of boots, a cart wheel, and a small, hard-edged heel. A courier's boot.",
+    "The next light is close. Past it you can see the black shape of an old tower."
+   ],
+   "needFlag": "lantern2",
+   "needText": "A cold glass lantern on a post. It does not seem important yet.",
+   "night": true,
+   "dayText": "The lantern hangs cold and unlit in the daylight. It looks like it only burns after dark. Come back at night.",
+   "setFlag": "lantern3",
+   "toast": "You follow the blue lights deeper into the forest.",
+   "look": "lantern"
+  },
+  {
+   "id": "sign_lantern_4",
+   "x": 228,
+   "y": 411,
+   "title": "A blue lantern",
+   "lines": [
+    "The last lantern is a lamp with a shutter, set so it can be covered from the tower side. This is not a ghost story. It is a signal post.",
+    "The tower looms just ahead, stones black against the sky. Somewhere in the dark, quick footsteps move away from you."
+   ],
+   "needFlag": "lantern3",
+   "needText": "A cold glass lantern on a post. It means nothing to you yet.",
+   "night": true,
+   "dayText": "The lantern hangs cold and unlit in the daylight. It looks like it only burns after dark. Come back at night.",
+   "setFlag": "lanternTrailEnd",
+   "toast": "The trail ends at an abandoned watchtower.",
+   "look": "lantern"
+  },
+  {
+   "id": "sign_tower_door",
+   "x": 224,
+   "y": 411,
+   "title": "The watchtower door",
+   "lines": [
+    "The old watchtower stands in a clearing, its door bricked up and its windows boarded. The bricks are older than the mortar, and the mortar is fresh.",
+    "Candle wax on the step. A scrap of blue glass in the weeds. Somebody uses this place and does not want anyone to know."
+   ],
+   "needFlag": "lanternTrailEnd",
+   "needText": "A tower of old stone in the dark forest. You have not worked out why you would come here.",
+   "setFlag": "towerFound",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_tower_stones",
+   "x": 229,
+   "y": 407,
+   "title": "Loose stones",
+   "lines": [
+    "Running your hand along the east wall you find one stone that is a little too clean. It gives under your thumb and a latch clicks inside the wall.",
+    "A hidden hatch has opened at the foot of the tower, on the north side."
+   ],
+   "needFlag": "towerFound",
+   "needText": "Grey stone wall. Nothing about it looks unusual.",
+   "setFlag": "towerHidden",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_tower_hatch",
+   "x": 222,
+   "y": 403,
+   "title": "The hidden hatch",
+   "lines": [
+    "Inside the hatch is a small signal room: a shuttered lamp, a table, a bundle of blue glass and a rack of folded papers. Whoever sat here counted the boats and sent word south.",
+    "On the table lies a letter in a neat cipher, sealed with a mark you do not know. You take it. Ray might read it where you cannot."
+   ],
+   "needFlag": "towerHidden",
+   "needText": "A low dark space under the wall. You have no idea how to open it.",
+   "setFlag": "lanternLetter",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "give": {
+    "encrypted_letter": 1
+   }
+  },
+  {
+   "id": "sign_ash_manifest_1",
+   "x": 538,
+   "y": 749,
+   "title": "Toll manifest: first caravan",
+   "lines": [
+    "The Bridge Wardens' toll book, first caravan of the month. Cargo declared: forty sacks of barley, four wagons, signed Gilt and Tallow Trading, Goldwick.",
+    "The wardens weighed the wagons at the bridge: three and a half tons each. Forty sacks of barley weigh a fraction of that. Somebody wrote the weight in a different hand."
+   ],
+   "needFlag": "ashPol",
+   "needText": "A shelf of toll books in the Bridge Wardens' Lodge. You have not been given a reason to read them yet.",
+   "setFlag": "manifestA",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ash_manifest_2",
+   "x": 541,
+   "y": 750,
+   "title": "Toll manifest: second caravan",
+   "lines": [
+    "The second caravan, a fortnight later: orchard crates, apples and pears, five wagons, the same company. Declared weight is light, measured weight is very heavy.",
+    "Beside each entry, in the margin, the clerk wrote the same two letters in pencil and later rubbed them out: 'no'. Somebody told the clerk not to ask."
+   ],
+   "needFlag": "manifestA",
+   "needText": "The next shelf of the toll books. Read the first one before you start here.",
+   "setFlag": "manifestB",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ash_manifest_3",
+   "x": 546,
+   "y": 749,
+   "title": "Toll manifest: third caravan",
+   "lines": [
+    "The third caravan: wool bales, six wagons. Wool is light, and this one rode so low that the axles scraped the bridge stones. All three are countersigned in the same ink with the initials H.F. and the stamp of the Zelt Counting House.",
+    "Three caravans, three false cargos, one signature. Whatever crosses the Ash is not barley, apples or wool."
+   ],
+   "needFlag": "manifestB",
+   "needText": "The last of the toll books. Read the earlier ones first.",
+   "setFlag": "ashManifests",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ash_blind",
+   "x": 536,
+   "y": 726,
+   "title": "A reed blind",
+   "lines": [
+    "A low screen of reeds on the east bank, high enough to hide a person lying down. From here you can watch the bridge road and the warehouse landing without being seen.",
+    "Close to midnight a caravan crosses: five wagons, riding low, with no lamps. A guard whistles two notes. Someone at the warehouse whistles back. Then the doors open and the wagons roll in. You count at least three armed guards and a captain."
+   ],
+   "needFlag": "ashManifests",
+   "needText": "A screen of reeds beside the river. You do not yet know what you would be watching for.",
+   "night": true,
+   "dayText": "Reeds and mud and a quiet bridge. Whatever you came to watch only happens after dark.",
+   "setFlag": "ashWatch",
+   "toast": "You note the whistle signal and the guards."
+  },
+  {
+   "id": "sign_ash_door",
+   "x": 541,
+   "y": 713,
+   "title": "The warehouse doors",
+   "lines": [
+    "You use the captain's key. The bar lifts, the great doors swing, and the smell of oil, metal and old stone rolls out into the night.",
+    "Inside are stacks of crates stamped with the gilt and tallow crest. Look in all three stacks."
+   ],
+   "needFlag": "warehouseKey",
+   "needText": "Barred and padlocked. The padlock is heavy and the key is nowhere near. The captain of the caravan guards would carry it.",
+   "setFlag": "warehouseOpen",
+   "toast": "The warehouse is open."
+  },
+  {
+   "id": "sign_ash_crate_1",
+   "x": 539,
+   "y": 715,
+   "title": "Crates of weapons",
+   "lines": [
+    "Crates of crossbows, spears and rifles, packed in straw and labeled 'orchard tools'. A gilt tag on each reads 'Z.A.S.', for the Zelt Army Stores.",
+    "Enchanted blades lie wrapped in oilcloth, each cut with a faint, glowing line along the fuller. Somebody is arming a lot of people quietly."
+   ],
+   "needFlag": "warehouseOpen",
+   "needText": "A stack of crates, not yet within your reach.",
+   "setFlag": "crateA",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ash_crate_2",
+   "x": 542,
+   "y": 716,
+   "title": "Crates of crystals",
+   "lines": [
+    "Crates of raw magical crystals, unregistered and uncut, the size of fists. Each hums when you touch it. Kingdom law requires every such stone to be recorded at a guild hall. These have no record at all.",
+    "A label in a clerk's hand reads: 'for the Highland works'. The Golden Highlands are a long way from any orchard."
+   ],
+   "needFlag": "crateA",
+   "needText": "A stack of crates, not yet within your reach.",
+   "setFlag": "crateB",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ash_crate_3",
+   "x": 545,
+   "y": 715,
+   "title": "Crates of runed relics",
+   "lines": [
+    "The last stack holds ancient relics wrapped in felt, stone tablets and bronze discs covered in runic inscriptions. Someone has recorded a number on each one and a place name: the Golden Highlands.",
+    "These did not come out of a barn. They came out of a ruin. Somebody is digging up the old runes and sending them south."
+   ],
+   "needFlag": "crateB",
+   "needText": "A stack of crates, not yet within your reach.",
+   "setFlag": "ashEvidence",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "altFlag": "raiBluewellMet",
+   "altLines": [
+    "The inscriptions are carefully cut, and you realize you have seen a few of these symbols in somebody else's notes. Rai Bluewell would recognize them in a heartbeat. Her missing research is here."
+   ]
+  },
+  {
+   "id": "sign_rune_road",
+   "x": 262,
+   "y": 391,
+   "title": "To the Rune Guild",
+   "lines": [
+    "A new painted board: The Rune Guild, independent adventurers, north-east meadow. Follow the road north from the harbor plaza.",
+    "Beneath it, someone has added in smaller letters: We have cake. It is not very good cake. Mara baked it."
+   ]
+  },
+  {
+   "id": "sign_rune_board",
+   "x": 268,
+   "y": 385,
+   "title": "The Rune Guild contract board",
+   "lines": [
+    "A cork board with a single pinned note and many empty pins. The note reads: Find Yu Ashmark. Leader of the guild, imprisoned by Zelt. Reward: everything we have.",
+    "Underneath, in a neat hand: Ruin survey contracts will return when the guild is whole. Rai Bluewell."
+   ],
+   "needFlag": "runeRaiTalk",
+   "needText": "A cork board with a single pinned note. You have not yet heard why the guild needs you.",
+   "setFlag": "runeBoardRead",
+   "toast": "You read the contract board."
+  },
+  {
+   "id": "sign_rune_sitting",
+   "x": 283,
+   "y": 386,
+   "title": "The guild fire circle",
+   "lines": [
+    "Four mismatched stumps around a ring of stones, with a battered kettle and one empty stump that nobody sits on. It is Yu's.",
+    "Carved into the empty stump with a small knife: Come home soon. Underneath, in three different hands, three sets of initials."
+   ]
+  },
+  {
+   "id": "sign_ledger_lamp",
+   "x": 547,
+   "y": 800,
+   "title": "The Exchange window lamp",
+   "look": "lantern",
+   "night": true,
+   "needFlag": "ledDov",
+   "needText": "A lamp burns in a high window of the Goldwick Exchange. Nothing about it looks unusual yet.",
+   "dayText": "The Exchange window is dark in daylight. Dov said the lamp is lit only after hours. Come back at night.",
+   "lines": [
+    "A lamp burns in the back window of the Exchange, long after closing. A shape stands against it, then the lamp goes out.",
+    "Minutes later a covered cart rolls out of the lane behind the building. A bound book rides in a locked box on the seat. The driver takes the Zelt road, west and south, with no lantern at all."
+   ],
+   "setFlag": "ledLamp",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ledger_page_1",
+   "x": 463,
+   "y": 840,
+   "title": "A back window, first page",
+   "lines": [
+    "Through the back window of the Counting House you can read the open ledger on the desk. Column one is a list of payments from the Gilt and Tallow Trading Company to the Zelt Army Stores, month by month, rounded to the coin.",
+    "At the foot of the page, in a heavy hand: approved, H.F. The same two letters that were on the toll papers at Ashbridge."
+   ],
+   "needFlag": "ledFabian",
+   "needText": "A shuttered window at the back of the Counting House. You are not yet allowed to look.",
+   "night": true,
+   "dayText": "In daylight the back windows are shuttered and a clerk sits at each one. Come back after the Counting House closes.",
+   "setFlag": "ledgerA",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ledger_page_2",
+   "x": 465,
+   "y": 840,
+   "title": "A back window, second page",
+   "lines": [
+    "The second page is headed Friends in the South. Silver coin, paid quarterly, to eight names, all of them captains of Fau. The names are written as numbers, but the numbers are the same as the ranks on the Fau muster rolls.",
+    "Beside the seventh entry, a note: Cheaper than a war. Then, in a different ink: Until it is not."
+   ],
+   "needFlag": "ledgerA",
+   "needText": "The next window is dark. You have not seen the first page yet.",
+   "night": true,
+   "dayText": "In daylight the back windows are shuttered and a clerk sits at each one. Come back after the Counting House closes.",
+   "setFlag": "ledgerB",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ledger_page_3",
+   "x": 467,
+   "y": 840,
+   "title": "A back window, third page",
+   "lines": [
+    "The last page is headed The Prince's Fund. A large sum goes out every month to a house in Markmel City, signed for by a hand that is not a merchant's: someone with access to the royal court.",
+    "The page ends with a line that has been scraped away and written over: the Golden Ledger never leaves Zelt. You copy what you can. The hand inside the palace will need another investigation."
+   ],
+   "needFlag": "ledgerB",
+   "needText": "The last window. You must see the second page first.",
+   "night": true,
+   "dayText": "In daylight the back windows are shuttered and a clerk sits at each one. Come back after the Counting House closes.",
+   "setFlag": "ledgerRead",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "give": {
+    "ledger_copy": 1
+   }
+  }
+ ],
+ "stones": [
+  {
+   "id": "hidden_stone",
+   "x": 245,
+   "y": 264,
+   "flag": "k9StoneMoved",
+   "toast": "The stone grinds aside. A path runs on into the jungle.",
+   "hint": "A grey stone sits in the wall of jungle, too neat to be an accident. Behind it, faintly, you can see a path."
+  }
+ ],
+ "jungle": {
+  "entrances": [
+   {
+    "id": "west",
+    "x": 224,
+    "y": 252,
+    "estate": "15"
+   },
+   {
+    "id": "east",
+    "x": 263,
+    "y": 252,
+    "estate": "16"
+   }
+  ],
+  "glade": [
+   243,
+   257,
+   248,
+   263
+  ],
+  "village": [
+   224,
+   279,
+   266,
+   295
+  ]
+ },
+ "pools": [
+  {
+   "id": "pool_03",
+   "estate": "03",
+   "name": "Fishman Bay Resort Pool Pavilion",
+   "deck": [
+    228,
+    237,
+    239,
+    244
+   ],
+   "pool": [
+    229,
+    238,
+    234,
+    240
+   ],
+   "tub": [
+    236,
+    238,
+    238,
+    240
+   ],
+   "lounge": [
+    230,
+    242,
+    238,
+    243
+   ],
+   "service": [
+    234,
+    243
+   ],
+   "attendant": "lena_dunmore",
+   "loungers": [
+    [
+     230,
+     242
+    ],
+    [
+     232,
+     242
+    ],
+    [
+     234,
+     242
+    ]
+   ],
+   "umbrella": [
+    238,
+    242
+   ]
+  },
+  {
+   "id": "pool_14",
+   "estate": "14",
+   "name": "Emerald Caribbean Palace Pool Pavilion",
+   "deck": [
+    232,
+    246,
+    243,
+    253
+   ],
+   "pool": [
+    233,
+    247,
+    238,
+    249
+   ],
+   "tub": [
+    240,
+    247,
+    242,
+    249
+   ],
+   "lounge": [
+    234,
+    251,
+    242,
+    252
+   ],
+   "service": [
+    238,
+    252
+   ],
+   "attendant": "wes_quillon",
+   "loungers": [
+    [
+     234,
+     251
+    ],
+    [
+     236,
+     251
+    ],
+    [
+     238,
+     251
+    ]
+   ],
+   "umbrella": [
+    242,
+    251
+   ]
+  },
+  {
+   "id": "pool_02",
+   "estate": "02",
+   "name": "Carnival Grand Palace Pool Pavilion",
+   "deck": [
+    214,
+    154,
+    225,
+    161
+   ],
+   "pool": [
+    215,
+    155,
+    220,
+    157
+   ],
+   "tub": [
+    222,
+    155,
+    224,
+    157
+   ],
+   "lounge": [
+    216,
+    159,
+    224,
+    160
+   ],
+   "service": [
+    220,
+    160
+   ],
+   "attendant": "yara_eldridge",
+   "loungers": [
+    [
+     216,
+     159
+    ],
+    [
+     218,
+     159
+    ],
+    [
+     220,
+     159
+    ]
+   ],
+   "umbrella": [
+    224,
+    159
+   ]
+  },
+  {
+   "id": "pool_04",
+   "estate": "04",
+   "name": "Bowman Highland Estate Pool Pavilion",
+   "deck": [
+    221,
+    190,
+    232,
+    197
+   ],
+   "pool": [
+    222,
+    191,
+    227,
+    193
+   ],
+   "tub": [
+    229,
+    191,
+    231,
+    193
+   ],
+   "lounge": [
+    223,
+    195,
+    231,
+    196
+   ],
+   "service": [
+    227,
+    196
+   ],
+   "attendant": "suki_winslow",
+   "loungers": [
+    [
+     223,
+     195
+    ],
+    [
+     225,
+     195
+    ],
+    [
+     227,
+     195
+    ]
+   ],
+   "umbrella": [
+    231,
+    195
+   ]
+  },
+  {
+   "id": "pool_01",
+   "estate": "01",
+   "annex": true,
+   "name": "Timberlake Grand Manor Pool Pavilion",
+   "deck": [
+    294,
+    194,
+    305,
+    201
+   ],
+   "pool": [
+    295,
+    195,
+    300,
+    197
+   ],
+   "tub": [
+    302,
+    195,
+    304,
+    197
+   ],
+   "lounge": [
+    296,
+    199,
+    304,
+    200
+   ],
+   "service": [
+    300,
+    200
+   ],
+   "attendant": "rosa_lindgren",
+   "loungers": [
+    [
+     296,
+     199
+    ],
+    [
+     298,
+     199
+    ],
+    [
+     300,
+     199
+    ]
+   ],
+   "umbrella": [
+    304,
+    199
+   ]
+  },
+  {
+   "id": "pool_05",
+   "estate": "05",
+   "annex": true,
+   "name": "Goldhaven Grand Estate Pool Pavilion",
+   "deck": [
+    307,
+    194,
+    318,
+    201
+   ],
+   "pool": [
+    308,
+    195,
+    313,
+    197
+   ],
+   "tub": [
+    315,
+    195,
+    317,
+    197
+   ],
+   "lounge": [
+    309,
+    199,
+    317,
+    200
+   ],
+   "service": [
+    313,
+    200
+   ],
+   "attendant": "hana_norwood",
+   "loungers": [
+    [
+     309,
+     199
+    ],
+    [
+     311,
+     199
+    ],
+    [
+     313,
+     199
+    ]
+   ],
+   "umbrella": [
+    317,
+    199
+   ]
+  },
+  {
+   "id": "pool_10",
+   "estate": "10",
+   "annex": true,
+   "name": "Velvet Theatre Palace Pool Pavilion",
+   "deck": [
+    294,
+    204,
+    305,
+    211
+   ],
+   "pool": [
+    295,
+    205,
+    300,
+    207
+   ],
+   "tub": [
+    302,
+    205,
+    304,
+    207
+   ],
+   "lounge": [
+    296,
+    209,
+    304,
+    210
+   ],
+   "service": [
+    300,
+    210
+   ],
+   "attendant": "priya_tamsin",
+   "loungers": [
+    [
+     296,
+     209
+    ],
+    [
+     298,
+     209
+    ],
+    [
+     300,
+     209
+    ]
+   ],
+   "umbrella": [
+    304,
+    209
+   ]
+  },
+  {
+   "id": "pool_11",
+   "estate": "11",
+   "annex": true,
+   "name": "Diamond Court Estate Pool Pavilion",
+   "deck": [
+    307,
+    204,
+    318,
+    211
+   ],
+   "pool": [
+    308,
+    205,
+    313,
+    207
+   ],
+   "tub": [
+    315,
+    205,
+    317,
+    207
+   ],
+   "lounge": [
+    309,
+    209,
+    317,
+    210
+   ],
+   "service": [
+    313,
+    210
+   ],
+   "attendant": "rafe_fernhill",
+   "loungers": [
+    [
+     309,
+     209
+    ],
+    [
+     311,
+     209
+    ],
+    [
+     313,
+     209
+    ]
+   ],
+   "umbrella": [
+    317,
+    209
+   ]
+  },
+  {
+   "id": "pool_12",
+   "estate": "12",
+   "annex": true,
+   "name": "Lucky Gold Palace Pool Pavilion",
+   "deck": [
+    294,
+    214,
+    305,
+    221
+   ],
+   "pool": [
+    295,
+    215,
+    300,
+    217
+   ],
+   "tub": [
+    302,
+    215,
+    304,
+    217
+   ],
+   "lounge": [
+    296,
+    219,
+    304,
+    220
+   ],
+   "service": [
+    300,
+    220
+   ],
+   "attendant": "wes_bellamy",
+   "loungers": [
+    [
+     296,
+     219
+    ],
+    [
+     298,
+     219
+    ],
+    [
+     300,
+     219
+    ]
+   ],
+   "umbrella": [
+    304,
+    219
+   ]
+  },
+  {
+   "id": "pool_13",
+   "estate": "13",
+   "annex": true,
+   "name": "Ruby Crown Villa Pool Pavilion",
+   "deck": [
+    307,
+    214,
+    318,
+    221
+   ],
+   "pool": [
+    308,
+    215,
+    313,
+    217
+   ],
+   "tub": [
+    315,
+    215,
+    317,
+    217
+   ],
+   "lounge": [
+    309,
+    219,
+    317,
+    220
+   ],
+   "service": [
+    313,
+    220
+   ],
+   "attendant": "ugo_fernhill",
+   "loungers": [
+    [
+     309,
+     219
+    ],
+    [
+     311,
+     219
+    ],
+    [
+     313,
+     219
+    ]
+   ],
+   "umbrella": [
+    317,
+    219
+   ]
+  },
+  {
+   "id": "pool_15",
+   "estate": "15",
+   "annex": true,
+   "name": "Moonlight Caribbean Estate Pool Pavilion",
+   "deck": [
+    294,
+    224,
+    305,
+    231
+   ],
+   "pool": [
+    295,
+    225,
+    300,
+    227
+   ],
+   "tub": [
+    302,
+    225,
+    304,
+    227
+   ],
+   "lounge": [
+    296,
+    229,
+    304,
+    230
+   ],
+   "service": [
+    300,
+    230
+   ],
+   "attendant": "wes_rowan",
+   "loungers": [
+    [
+     296,
+     229
+    ],
+    [
+     298,
+     229
+    ],
+    [
+     300,
+     229
+    ]
+   ],
+   "umbrella": [
+    304,
+    229
+   ]
+  },
+  {
+   "id": "pool_16",
+   "estate": "16",
+   "annex": true,
+   "name": "Golden Orchid Palace Pool Pavilion",
+   "deck": [
+    307,
+    224,
+    318,
+    231
+   ],
+   "pool": [
+    308,
+    225,
+    313,
+    227
+   ],
+   "tub": [
+    315,
+    225,
+    317,
+    227
+   ],
+   "lounge": [
+    309,
+    229,
+    317,
+    230
+   ],
+   "service": [
+    313,
+    230
+   ],
+   "attendant": "pavel_marlow",
+   "loungers": [
+    [
+     309,
+     229
+    ],
+    [
+     311,
+     229
+    ],
+    [
+     313,
+     229
+    ]
+   ],
+   "umbrella": [
+    317,
+    229
+   ]
+  }
+ ],
+ "pavilion": {
+  "_note": "v0.46 (DRAFT). The relaxation menu at a pool pavilion: the estate staff serve you and your followers. Prices are gold. You need to have met the owner of the house. Edit here.",
+  "needMet": true,
+  "bond": 2,
+  "services": [
+   {
+    "id": "refreshments",
+    "name": "Iced tea and fruit",
+    "cost": 15,
+    "hp": 0.15,
+    "mana": 10,
+    "buff": {
+     "kind": "regen",
+     "pct": 25,
+     "minutes": 30,
+     "label": "Refreshed"
+    },
+    "text": "{att} brings iced tea and a fruit platter for {who}."
+   },
+   {
+    "id": "towels",
+    "name": "Cool towels and a foot rub",
+    "cost": 30,
+    "hp": 0.25,
+    "mana": 20,
+    "cure": true,
+    "buff": {
+     "kind": "regen",
+     "pct": 40,
+     "minutes": 45,
+     "label": "Pampered"
+    },
+    "text": "{att} and a maid bring cool towels and a gentle foot rub for {who}."
+   },
+   {
+    "id": "massage",
+    "name": "Shoulder massage",
+    "cost": 60,
+    "hp": 0.4,
+    "mana": 40,
+    "cure": true,
+    "buff": {
+     "kind": "regen",
+     "pct": 60,
+     "minutes": 60,
+     "label": "Pampered"
+    },
+    "text": "A masseuse comes out from the manor and works the knots out of {who}."
+   },
+   {
+    "id": "full",
+    "name": "Full pavilion service",
+    "cost": 120,
+    "hp": 1,
+    "mana": 100,
+    "cure": true,
+    "buff": {
+     "kind": "regen",
+     "pct": 80,
+     "minutes": 90,
+     "label": "Pavilion service"
+    },
+    "bond": true,
+    "text": "The staff of the house serve {who} everything: tea, fruit, towels, a massage and a quiet corner. Nobody asks for anything."
+   }
+  ],
+  "lines": {
+   "closed": "The pavilion is for guests of the house. Meet {owner} first, and the staff will be happy to serve you.",
+   "poor": "You cannot cover that today.",
+   "menu": "{att} bows. What would you like by the water?",
+   "done": "You feel wonderful."
+  }
+ },
+ "hamlets": [
+  {
+   "id": "eh_03",
+   "estate": "03",
+   "name": "Fishman Bay Boardwalk",
+   "shops": [
+    "eh_03_1",
+    "eh_03_2",
+    "eh_03_3"
+   ],
+   "rect": [
+    223,
+    202,
+    254,
+    251
+   ]
+  },
+  {
+   "id": "eh_04",
+   "estate": "04",
+   "name": "Highland Tea Row",
+   "shops": [
+    "eh_04_1",
+    "eh_04_2",
+    "eh_04_3"
+   ],
+   "rect": [
+    219,
+    163,
+    252,
+    201
+   ]
+  },
+  {
+   "id": "eh_05",
+   "estate": "05",
+   "name": "Goldhaven Workshop Row",
+   "shops": [
+    "eh_05_1",
+    "eh_05_2"
+   ],
+   "rect": [
+    208,
+    172,
+    280,
+    193
+   ]
+  },
+  {
+   "id": "eh_16",
+   "estate": "16",
+   "name": "Orchid Market Lane",
+   "shops": [
+    "eh_16_1",
+    "eh_16_2",
+    "eh_16_3"
+   ],
+   "rect": [
+    294,
+    236,
+    316,
+    245
+   ],
+   "annex": true
+  }
+ ],
+ "plots": [
+  {
+   "id": "terrace_plot_1",
+   "rect": [
+    298,
+    245,
+    304,
+    250
+   ],
+   "note": "estate town gate (built in v0.46.2)",
+   "built": true
+  },
+  {
+   "id": "terrace_plot_2",
+   "rect": [
+    308,
+    245,
+    314,
+    250
+   ],
+   "note": "estate town gate (built in v0.46.2)",
+   "built": true
+  }
+ ],
+ "future": {
+  "_note": "v0.46.16 (DRAFT). The Southern Lane gate (isles_lane_gate, flag islesOpen) opens with the Southern Charter quest. The gate k10_lane_gate (flag k10Open) at the south end of the Southern Sea stays closed until Kingdom 10 is built.",
+  "lane": [
+   300,
+   262,
+   312,
+   298
+  ],
+  "sea": [
+   206,
+   299,
+   294,
+   448
+  ],
+  "gate": "k10_lane_gate",
+  "flag": "k10Open",
+  "opens": "isles_lane_gate"
+ },
+ "towns": [
+  {
+   "id": "ct_seaview",
+   "name": "Seaview Row",
+   "estates": [
+    "06",
+    "07"
+   ],
+   "shops": [
+    "ct_seaview_1",
+    "ct_seaview_2",
+    "ct_seaview_3"
+   ],
+   "rect": [
+    290,
+    265,
+    299,
+    281
+   ],
+   "locals": [
+    "keala_tidewell",
+    "tamsin_brightsand"
+   ]
+  },
+  {
+   "id": "ct_coral",
+   "name": "Coral Lane",
+   "estates": [
+    "08",
+    "09"
+   ],
+   "shops": [
+    "ct_coral_1",
+    "ct_coral_2",
+    "ct_coral_3"
+   ],
+   "rect": [
+    290,
+    282,
+    299,
+    298
+   ],
+   "locals": [
+    "milo_harlow",
+    "dario_corall"
+   ]
+  }
+ ],
+ "resort": {
+  "_note": "v0.46.2 (DRAFT). The Platinum Resort Beach: activities at spots on the sand. Each activity pays out once per game day. Do three different ones in a day for the Beach Day buff. Edit here.",
+  "name": "Platinum Resort Beach",
+  "gate": [
+   314,
+   264,
+   319,
+   269
+  ],
+  "boardwalk": [
+   314,
+   251,
+   315,
+   263
+  ],
+  "sand": [
+   [
+    320,
+    264,
+    334,
+    284
+   ],
+   [
+    320,
+    285,
+    325,
+    297
+   ]
+  ],
+  "cove": [
+   326,
+   286,
+   334,
+   297
+  ],
+  "decor": [
+   {
+    "kind": "lounger",
+    "x": 321,
+    "y": 288
+   },
+   {
+    "kind": "lounger",
+    "x": 323,
+    "y": 288
+   },
+   {
+    "kind": "lounger",
+    "x": 321,
+    "y": 291
+   },
+   {
+    "kind": "lounger",
+    "x": 323,
+    "y": 291
+   },
+   {
+    "kind": "umbrella",
+    "x": 322,
+    "y": 287
+   },
+   {
+    "kind": "umbrella",
+    "x": 322,
+    "y": 290
+   },
+   {
+    "kind": "lounger",
+    "x": 329,
+    "y": 267
+   },
+   {
+    "kind": "lounger",
+    "x": 331,
+    "y": 267
+   },
+   {
+    "kind": "umbrella",
+    "x": 330,
+    "y": 266
+   }
+  ],
+  "vacationers": [
+   "yara_dunmere",
+   "elowen_tidewell",
+   "dario_whitcomb",
+   "odette_kestrel",
+   "keala_brightsand",
+   "tomas_quay",
+   "sunny_corall",
+   "nico_harlow"
+  ],
+  "bond": 2,
+  "activities": [
+   {
+    "id": "volley",
+    "name": "Beach volleyball",
+    "x": 330,
+    "y": 273,
+    "label": "Play",
+    "hp": 0.1,
+    "mana": 15,
+    "bond": true,
+    "text": "You split into teams with the regulars. {who} laugh, dive and lose count of the score. Somebody wins. Nobody cares.",
+    "gold": 0
+   },
+   {
+    "id": "castle",
+    "name": "Sandcastle contest",
+    "x": 331,
+    "y": 280,
+    "label": "Build",
+    "hp": 0.05,
+    "mana": 10,
+    "bond": true,
+    "text": "You build a keep with a moat and a very serious gate. {who} add towers. The judges, two toddlers and the lifeguard, award a prize.",
+    "gold": 25
+   },
+   {
+    "id": "shells",
+    "name": "Seashell hunt",
+    "x": 324,
+    "y": 294,
+    "label": "Search",
+    "hp": 0,
+    "mana": 0,
+    "bond": false,
+    "text": "You wade the strand at the edge of the cove with {who} and sift the foam for shells.",
+    "loot": [
+     [
+      "pearl",
+      0.25
+     ],
+     [
+      "sea_salt",
+      1
+     ]
+    ],
+    "gold": 0
+   },
+   {
+    "id": "sun",
+    "name": "Lounge in the sun",
+    "x": 322,
+    "y": 289,
+    "label": "Relax",
+    "hp": 0.3,
+    "mana": 25,
+    "bond": false,
+    "buff": {
+     "kind": "regen",
+     "pct": 40,
+     "minutes": 45,
+     "label": "Sun-kissed"
+    },
+    "text": "You settle onto a lounger under the umbrella. {who} stretch out beside you and the afternoon forgets to end.",
+    "gold": 0
+   },
+   {
+    "id": "mingle",
+    "name": "Mingle at the beach circle",
+    "x": 328,
+    "y": 270,
+    "label": "Mingle",
+    "hp": 0,
+    "mana": 0,
+    "bond": true,
+    "text": "You join the circle of beach regulars. Everyone shares a snack, a story and a terrible joke. {who} fit right in.",
+    "gold": 0
+   },
+   {
+    "id": "workout",
+    "name": "Dawn workout",
+    "x": 327,
+    "y": 268,
+    "label": "Join",
+    "hours": [
+     5,
+     10
+    ],
+    "hp": 0.15,
+    "mana": 20,
+    "bond": true,
+    "text": "You join the dawn crew for stretches, a jog along the tide line and a very slow count of breaths. {who} keep pace. The sea is the color of pearl and nobody talks above a whisper.",
+    "gold": 0
+   },
+   {
+    "id": "dance",
+    "name": "Dance by the bonfire",
+    "x": 326,
+    "y": 283,
+    "label": "Dance",
+    "hours": [
+     18,
+     24
+    ],
+    "hp": 0.1,
+    "mana": 25,
+    "bond": true,
+    "text": "The band plays, the bonfire pops and the whole beach dances badly together. {who} dance until their feet give out.",
+    "gold": 0
+   }
+  ],
+  "beachDay": {
+   "need": 3,
+   "buff": {
+    "kind": "regen",
+    "pct": 80,
+    "minutes": 120,
+    "label": "Beach Day"
+   },
+   "text": "A whole day on the sand. You feel completely reset."
+  },
+  "lines": {
+   "done": "You already did that today, but it is just as nice the second time.",
+   "mingle": "{name} grins. ",
+   "day": "Beach Day!"
+  }
+ },
+ "notices": [
+  "notice_01",
+  "notice_02",
+  "notice_03",
+  "notice_04",
+  "notice_05",
+  "notice_06",
+  "notice_07",
+  "notice_08",
+  "notice_09",
+  "notice_10",
+  "notice_11",
+  "notice_12",
+  "notice_13",
+  "notice_14",
+  "notice_15",
+  "notice_16"
+ ],
+ "beachlife": {
+  "_note": "v0.46.3 (DRAFT). Time of day at the Platinum Resort Beach. Society members have slots (dawn 5 to 10, noon 11 to 17, evening 18 to 24); notices by their estates show while they are away. Decor has hours.",
+  "slots": {
+   "dawn": [
+    5,
+    10
+   ],
+   "noon": [
+    11,
+    17
+   ],
+   "eve": [
+    18,
+    24
+   ]
+  },
+  "members": {
+   "jon_timber": "dawn",
+   "sean_carnival": "eve",
+   "pat_fishman": "noon",
+   "gene_bowman": "dawn",
+   "nako_gold": "noon",
+   "hank_bushman": "dawn",
+   "harold_scoot": "eve",
+   "benji_goldman": "eve",
+   "willow_moonvale": "dawn",
+   "amy_zandy": "noon",
+   "dia_valentine": "noon",
+   "alice_lucky": "eve",
+   "ruby_rose": "dawn",
+   "jade_ash": "eve",
+   "ashley_luna": "noon",
+   "shani_lee": "eve"
+  },
+  "decor": [
+   {
+    "kind": "bonfire",
+    "x": 324,
+    "y": 281,
+    "hours": [
+     18,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 321,
+    "y": 266,
+    "hours": [
+     17,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 321,
+    "y": 276,
+    "hours": [
+     17,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 333,
+    "y": 266,
+    "hours": [
+     17,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 333,
+    "y": 276,
+    "hours": [
+     17,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 324,
+    "y": 296,
+    "hours": [
+     17,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 236,
+    "y": 293,
+    "hours": [
+     17,
+     24
+    ]
+   },
+   {
+    "kind": "lights",
+    "x": 239,
+    "y": 293,
+    "hours": [
+     17,
+     24
+    ]
+   }
+  ],
+  "moods": [
+   {
+    "hours": [
+     5,
+     10
+    ],
+    "name": "Dawn",
+    "text": "Quiet. Terns, gulls and small crabs on the sand; the dawn crew exercises by the water."
+   },
+   {
+    "hours": [
+     10,
+     18
+    ],
+    "name": "Day",
+    "text": "Locals, vacationers and the estate crowd fill the beach."
+   },
+   {
+    "hours": [
+     18,
+     24
+    ],
+    "name": "Evening",
+    "text": "A bonfire, string lights and the estate crowd come out to party."
+   }
+  ]
+ },
+ "festival": {
+  "_note": "v0.46.4 (DRAFT). The Hamayoko Matsuri runs on every 10th day (day % 10 == 0) from 9 am to midnight. Main Street gets lanterns and carnival games. Edit here.",
+  "name": "Hamayoko Matsuri",
+  "every": 10,
+  "hours": [
+   9,
+   24
+  ],
+  "street": [
+   313,
+   306,
+   343,
+   309
+  ],
+  "lanterns": [
+   [
+    315,
+    306
+   ],
+   [
+    318,
+    306
+   ],
+   [
+    321,
+    306
+   ],
+   [
+    324,
+    306
+   ],
+   [
+    327,
+    306
+   ],
+   [
+    330,
+    306
+   ],
+   [
+    333,
+    306
+   ],
+   [
+    336,
+    306
+   ],
+   [
+    339,
+    306
+   ],
+   [
+    342,
+    306
+   ],
+   [
+    317,
+    309
+   ],
+   [
+    320,
+    309
+   ],
+   [
+    323,
+    309
+   ],
+   [
+    326,
+    309
+   ],
+   [
+    329,
+    309
+   ],
+   [
+    332,
+    309
+   ],
+   [
+    335,
+    309
+   ],
+   [
+    338,
+    309
+   ],
+   [
+    341,
+    309
+   ]
+  ],
+  "trees": [
+   [
+    320,
+    309
+   ],
+   [
+    326,
+    309
+   ],
+   [
+    332,
+    309
+   ],
+   [
+    338,
+    309
+   ],
+   [
+    316,
+    309
+   ]
+  ],
+  "games": [
+   {
+    "id": "ringtoss",
+    "name": "Ring toss",
+    "x": 322,
+    "y": 308,
+    "cost": 10,
+    "label": "Play",
+    "win": 0.4,
+    "prizes": [
+     [
+      "honey",
+      0.5
+     ],
+     [
+      "matsuri_fan",
+      0.4
+     ],
+     [
+      "pearl",
+      0.1
+     ]
+    ],
+    "text": "You wind up and toss. {r}"
+   },
+   {
+    "id": "kingyo",
+    "name": "Goldfish scooping",
+    "x": 328,
+    "y": 308,
+    "cost": 8,
+    "label": "Play",
+    "win": 0.55,
+    "prizes": [
+     [
+      "paper_goldfish",
+      0.8
+     ],
+     [
+      "matsuri_fan",
+      0.2
+     ]
+    ],
+    "text": "You dip the paper scoop, slow and steady. {r}"
+   },
+   {
+    "id": "shateki",
+    "name": "Target shooting",
+    "x": 334,
+    "y": 308,
+    "cost": 12,
+    "label": "Play",
+    "win": 0.45,
+    "prizes": [
+     [
+      "matsuri_fan",
+      0.6
+     ],
+     [
+      "berry_jam",
+      0.3
+     ],
+     [
+      "pearl",
+      0.1
+     ]
+    ],
+    "text": "You line up the cork gun and squeeze. {r}"
+   },
+   {
+    "id": "mochi",
+    "name": "Mochi pounding",
+    "x": 340,
+    "y": 308,
+    "cost": 5,
+    "label": "Pound",
+    "win": 1,
+    "prizes": [
+     [
+      "apple_tart",
+      1
+     ]
+    ],
+    "bond": true,
+    "text": "You and your party take turns with the heavy mallet while a very calm old man turns the mochi. {r}"
+   }
+  ],
+  "lines": {
+   "open": "The Hamayoko Matsuri is on! Lanterns on the trees and games on Main Street.",
+   "win": "A prize!",
+   "lose": "No luck. The stall keeper pats your shoulder.",
+   "poor": "You cannot cover the fee.",
+   "closed": "The festival booths are shut. Come back on a festival day.",
+   "bond": 2
+  }
+ },
+ "watercraft": {
+  "_note": "v0.46.5 (DRAFT). Piers with rentals and the ferry ring.",
+  "ring": [
+   "platinum_pier",
+   "emerald_pier",
+   "orchid_pier",
+   "kagemori_landing",
+   "terrace_pier",
+   "resort_pier"
+  ],
+  "shop": "koso_kusen",
+  "rent": [
+   "platinum_pier",
+   "terrace_pier",
+   "resort_pier",
+   "orchid_pier"
+  ]
+ },
+ "partnerships": {
+  "_note": "v0.46.7 (DRAFT). Each Society member offers a partnership when you talk to them (at home, on the beach, anywhere you meet them while they are not in your party). It pays every dawn.",
+  "ids": [
+   "pt_jon_timber",
+   "pt_sean_carnival",
+   "pt_pat_fishman",
+   "pt_gene_bowman",
+   "pt_nako_gold",
+   "pt_hank_bushman",
+   "pt_harold_scoot",
+   "pt_benji_goldman",
+   "pt_willow_moonvale",
+   "pt_amy_zandy",
+   "pt_dia_valentine",
+   "pt_alice_lucky",
+   "pt_ruby_rose",
+   "pt_jade_ash",
+   "pt_ashley_luna",
+   "pt_shani_lee"
+  ]
+ }
+}

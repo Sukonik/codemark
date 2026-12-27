@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.24 The Golden Ledger** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.24/) · [guide](release-guides.md#the-golden-ledger-v04624)) 2026-12-27. v0.46.24: The Golden Ledger.
+
 **v0.46.22 The Rune Guild** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.22/) · [guide](release-guides.md#the-rune-guild-v04622)) 2026-12-27. v0.46.22: The Rune Guild.
 
 **v0.46.21 The Ash River Affair** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.21/) · [guide](release-guides.md#the-ash-river-affair-v04621)) 2026-12-27. v0.46.21: The Ash River Affair.
@@ -920,7 +922,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.22) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.24) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.24** The Golden Ledger | 2026-12-27 | The Golden Ledger: Case IV, follow the money from Goldwick to the Zelt Counting House | [Play](https://sukonik.github.io/codemark/versions/v0.46.24/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.24/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.22** The Rune Guild | 2026-12-27 | The Rune Guild: a reserved north-east meadow on Mori, the small guild, three recruitable companions and Chapter I | [Play](https://sukonik.github.io/codemark/versions/v0.46.22/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.22/m/) | [source](https://github.com/Sukonik/codemark/commit/2ff5704) |
 | **v0.46.21** The Ash River Affair | 2026-12-27 | The Ash River Affair: Case III, with a night stakeout, a warehouse fight and the new glowing lanterns | [Play](https://sukonik.github.io/codemark/versions/v0.46.21/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.21/m/) | [source](https://github.com/Sukonik/codemark/commit/ba3e5ca) |
 | **v0.46.20** The Lantern at Midnight | 2026-12-27 | The Lantern at Midnight: Case II, a night investigation on Mori with a courier chase and three night creatures | [Play](https://sukonik.github.io/codemark/versions/v0.46.20/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.20/m/) | [source](https://github.com/Sukonik/codemark/commit/fa544a4) |
