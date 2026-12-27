@@ -14041,7 +14041,7 @@
    {
     "name": "Pri Goldleaf",
     "where": "Goldwick, the Central Territories",
-    "who": "Orchard merchant and entrepreneur.",
+    "who": "Merchant of House Goldleaf, orchard owner and entrepreneur.",
     "unique": "A person of Kingdom 10.",
     "design": {
      "appearance": "See sprite recipe.",
@@ -14054,7 +14054,7 @@
    {
     "name": "Cana Ivycourt",
     "where": "Markmel City, Markmel Kingdom",
-    "who": "Noble diplomat of the Markmel court.",
+    "who": "Baroness of House Ivycourt and noble diplomat of the Markmel court.",
     "unique": "A person of Kingdom 10.",
     "design": {
      "appearance": "See sprite recipe.",
@@ -14106,7 +14106,7 @@
    {
     "name": "Sia Ambergale",
     "where": "Mori Island",
-    "who": "The Amber Archer of the Rune Guild, a Dark Elf.",
+    "who": "The Amber Archer of the Rune Guild, a Dark Elf ranger.",
     "unique": "A person of Mori Island and the Rune Guild.",
     "design": {
      "appearance": "See sprite recipe.",

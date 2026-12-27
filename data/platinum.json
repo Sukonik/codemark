@@ -1181,6 +1181,16 @@
     "Four mismatched stumps around a ring of stones, with a battered kettle and one empty stump that nobody sits on. It is Yu's.",
     "Carved into the empty stump with a small knife: Come home soon. Underneath, in three different hands, three sets of initials."
    ]
+  },
+  {
+   "id": "sign_rift_stakes",
+   "x": 274,
+   "y": 421,
+   "title": "Surveyors' stakes",
+   "lines": [
+    "Painted stakes and rope mark out a wide green shore south of the Silkwood road. A weathered board is nailed to the nearest stake: LAND HELD IN RESERVE. Enquire at Mori Harbor.",
+    "Nobody has built here yet. The grass is thick, the sea is close, and the whole shoreline is open to the south."
+   ]
   }
  ],
  "stones": [

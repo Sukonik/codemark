@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.46.23",
+   "name": "Reserved Lands",
+   "date": "2026-12-27",
+   "commit": "5909d96",
+   "summary": "Land first, buildings later. The whole south shore of Mori Island is now reserved for the Rift Guild: a wide green shore with a new road and a surveyors' signboard, and room planned for a hall, an embassy, training grounds, barracks, a duel courtyard and a battle ground. Three sites in the Central Territories are reserved for the rival houses of Ivycourt and Goldleaf and the estate they will argue over. Sia Ambergale is now named as a Dark Elf on her follower card and in the MarkBook, and Cana Ivycourt is a Baroness.",
+   "highlights": [
+    "Southern Mori: a new road and 988 acres of natural shore set aside for the Rift Guild, nothing built yet",
+    "Ten planned footprints for the Rift Guild on one set of coordinates, away from the ferry, the Rune meadow and the lantern trail",
+    "Reserved estate sites for House Ivycourt, House Goldleaf and the disputed estate",
+    "Sia Ambergale is a Dark Elf on her card and in the MarkBook; Cana is a Baroness",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "rift-site-plan.png",
+    "houses-site-plan.png",
+    "south-shore-road-desktop.png",
+    "south-shore-strip-phone.png"
+   ]
+  },
+  {
    "version": "v0.46.22",
    "name": "The Rune Guild",
    "date": "2026-12-27",
