@@ -610,3 +610,36 @@ Also eligible, under the existing relationship and recruitment systems: the Kuna
 3. Are the **mystery quests available from the start** of Kingdom 10 or unlocked by reputation? Where does Ray Mercer first appear (suggested: Westhaven)?
 4. The **mystery rewards** (intelligence in the five-day preparation, town reputation, a case-closed bonus) and how many cases are required for the Political Ascension.
 5. Does **The Crown Behind the Curtain** replace the Palace Conspiracy case or follow it?
+
+---
+
+# The Frost and Gunpowder Alliance, the investigation campaign and the royal household rules (Nate, 2026-12-27) (PROPOSED, DRAFT)
+**Established:** the names **Vera Ironspur de Fau** (replaces Renna Voss and Rena Silverstride) and **May Coldstone de Fau** (replaces Melony Coldstone), both **separate from the Eight Generals of Silver**; **Pri Goldleaf** (replaces Pri Hearthwell); Cana Ivycourt and Ray Mercer approved; Nora Valcrest and Lima Thorne keep their identities. **Built in v0.46.19:** the five characters as recruitable followers, May's reunion scenes and the first case (The Missing Ferry). **Proposed:** ages, abilities, quest chapters, achievements and rewards below.
+
+## Vera Ironspur de Fau (32) and May Coldstone de Fau (29)
+- **Vera:** commander of the Rough Riders (the Free Riders of Fau), a mounted gunfighter and independent commander, close friend of Sibila Grey, trusted ally of Tiberias Jeru. Her riders respect Prince Luke but are tired of risking their lives for his ambitions, and she distrusts Prince Henri's growing influence over Fau. Negotiable before or during each of the three battles. As King or Emperor, if you guarantee her faction protection in Markmel, she may defect and bring the surviving Rough Rider units.
+- **May:** the Frost Commander, short icy-blue hair, frost magic and spear. A former Moon Guild trainee who trained beside **Nora Valcrest** and **Lima Thorne** in Yuhold, then left and rose in Fau. She serves Fau's reigning King and Prince Luke, but her loyalty is to the **people of Fau**. With Nora or Lima in your active party, speaking with May plays a reunion (built).
+- **Achievements (proposed):** The Free Riders (recruit Vera); The Forgotten Moon (reunite May with Nora or Lima); **The Three Moons** (recruit Nora, Lima and May); Frost and Gunpowder (win both Vera and May during the war); The Silver Accord (win Vera, May, Sibila and Tiberias).
+- **Abilities (proposed, for the battle slice):** Vera: Ironspur Volley (rapid mounted shots), Rider's Rally (nearby cavalry move faster). May: Frostpiercer (ice spear), Winter's Guard (slows hostile mobs, protects allies), Frozen Crescent (wide frost attack). Both also work as ordinary followers.
+- **Postwar (proposed):** military commanders, estate owners, governors, royal advisors, companions or royal consorts. Vera could run a cavalry estate or Rough Rider academy; May a Frost Guard or a new Moon Guild branch.
+
+## The Frost and Gunpowder questline (proposed; playable before any coronation)
+I, Riders on the Frontier (meet Vera and her riders protecting a neutral town from mobs and probing suspicious mercenaries). II, The Forgotten Moon (meet May; Nora or Lima unlocks the reunion; both open a longer talk about her leaving Yuhold and her worry about the Fau and Zelt alliance). III, A Dangerous Alliance (Vera finds Zelt generals undermining Fau's independent forces and turns to Sibila, Tiberias and May; Ray Mercer can join if his storyline is open; evidence of corruption and secret mercenary contracts). IV, The Silver Division (if war begins, the earlier cases shape each commander's choice: Vera defects with the Rough Riders, May stays loyal, withdraws or joins, Tiberias supports Vera, Sibila defects and asks mercy for Bailian, Bailian may be captured and recruited). V, The Frost and Gunpowder Alliance (if you win Vera and May: a distinctive division in your army in real time, Vera with mobile ranged cavalry, May with elite frost infantry, Tiberias and Sibila in support, in Real Battles VI: Crowns at War).
+
+## The six-case investigation campaign (proposed; Case I is built)
+| Case | Location | Theme | Reward |
+|---|---|---|---|
+| 1. The Missing Ferry (built) | Kairo | Disappearance | 500 G |
+| 2. The Lantern at Midnight | Mori | Mystery and exploration | 650 G |
+| 3. The Ash River Affair | Central Territories | Smuggling and corruption | 800 G |
+| 4. The Golden Ledger | Goldwick and Zelt | Political financing | 1,000 G |
+| 5. The Palace Conspiracy | Markmel | Royal secrets | 1,500 G |
+| 6. The Crown Behind the Curtain | Markmel | Succession and political power | Royal progression |
+Ordinary rewards total 4,450 G (plus equipment, discoveries and special rewards), comparable to the 4,000 G of recruitment and endorsements on Mari's conventional King path; the detective route's difficulty is the quests and fights, not payments. Progression: early cases are exploration, interviews and ordinary mobs; central cases add pursuits, hideouts, elite enemies and evidence; southern cases bring military conspiracies and faction relationships; royal cases bring sensitive political choices. Initial cases are open on arrival in Kingdom 10; advanced cases unlock on finishing earlier ones. Knights can investigate forever without starting the war. Ray should be a **recurring companion**, not a shortcut to the throne. Rewards: gold, unique equipment, reputation, intelligence and political leverage. **The Crown Behind the Curtain follows the Palace Conspiracy** and unlocks options on Malt's rehabilitation and restored status, Mari's secrets and request for protection, the alternative Political Ascension and a new royal household. Finishing it never triggers war; **formally accepting the title of King or Emperor triggers the Southern Ultimatum.**
+
+## Royal household rules (proposed)
+- If the player founds a new royal household and appoints another follower as reigning Queen or King, **Mari gives up her sovereign position** and may keep an honorary title, serve as an advisor, become a follower or retire to an estate. **Malt** may stay Princess and give up an independent claim. Appointing only a **consort** does not replace Mari; the player chooses the arrangement explicitly. **One active sovereign government, no duplicated palace ownership or income.**
+- **Political Ascension** (via Ray Mercer) is an alternative route with its own requirements and does not repeat every Reno, Ivan and Rachel prerequisite. Reno and Ivan can still endorse and support, Rachel stays an important strategist, relationships shape conversations and outcomes, and the original routes stay for players who skip investigations. It must take real effort.
+
+## Status of earlier open questions
+Mari's role: resolved as above. Political Ascension: alternative path. Mystery access: initial cases open, advanced ones unlocked. Rewards: as the table. Crown Behind the Curtain: after the Palace Conspiracy. **Still open:** abilities and numbers; exact rewards after case 6; how many cases Political Ascension needs; whether a King ruling beside a consort other than Mari or Malt changes palace income.
