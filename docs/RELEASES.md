@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.17 Kingdom 10: The Land** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.17/) · [guide](release-guides.md#kingdom-10-the-land-v04617)) 2026-12-27. v0.46.17: Kingdom 10, the land.
+
 **v0.46.16 The Two Islands** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.16/) · [guide](release-guides.md#the-two-islands-v04616)) 2026-12-26. v0.46.16: The Two Islands.
 
 **v0.46.15 Slimmer Arms** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.15/) · [guide](release-guides.md#slimmer-arms-v04615)) 2026-12-26. v0.46.15: Slimmer Arms.
@@ -908,7 +910,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.16) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.17) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.17** Kingdom 10: The Land | 2026-12-27 | Kingdom 10: the land: a new continent with Markmel, six neutral towns, Zelt and Fau, the royal rivals and the twelve generals | [Play](https://sukonik.github.io/codemark/versions/v0.46.17/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.17/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.16** The Two Islands | 2026-12-26 | The Two Islands: the Southern Sea, Coralhearth (Dan Smithton) and Moonbell (May Flowerbell), with inns, clothing and swim shops, regional specials and a closed gate for Kingdom 10 | [Play](https://sukonik.github.io/codemark/versions/v0.46.16/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.16/m/) | [source](https://github.com/Sukonik/codemark/commit/5199c78) |
 | **v0.46.15** Slimmer Arms | 2026-12-26 | Slimmer Arms: more natural arms for Tsu and Kuri, and natural arm placement for the whole Guild | [Play](https://sukonik.github.io/codemark/versions/v0.46.15/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.15/m/) | [source](https://github.com/Sukonik/codemark/commit/abebef2) |
 | **v0.46.14** Tsu Ponytail | 2026-12-26 | Tsu Ponytail: a side ponytail and three outfits (jade, summery white, lilac kimono) | [Play](https://sukonik.github.io/codemark/versions/v0.46.14/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.14/m/) | [source](https://github.com/Sukonik/codemark/commit/ca708ca) |
