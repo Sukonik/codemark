@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Ash River Affair (v0.46.21)
+
+The Ash River Affair.
+
 ## The Lantern at Midnight (v0.46.20)
 
 The Lantern at Midnight.

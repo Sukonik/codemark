@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.46.21",
+   "name": "The Ash River Affair",
+   "date": "2026-12-27",
+   "commit": "pending",
+   "summary": "Case III of the Southern Mysteries is a different kind of investigation. At Ashbridge, read falsified toll manifests, watch a lampless caravan from a reed blind at night, beat its guards and captain for the warehouse key, and open the Gilt and Tallow warehouse to find weapons, magic crystals and runed relics bound for Zelt. The blue lanterns on Mori are now real lanterns: cold glass by day, glowing blue at night along the trail you have earned. The case pays 800 gold.",
+   "highlights": [
+    "Case III, The Ash River Affair: toll manifests, a night stakeout, a guard fight for the key, the warehouse and three crates, 800 gold",
+    "If beaten, rest and try again: the guards come back each night, so a defeat never blocks the case",
+    "Real blue lanterns: cold glass by day, glowing at night, lit one by one along the trail",
+    "The last crate has extra lines ready for a player who has met Rai Bluewell (Rune Guild crossover)",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "lantern-night-desktop.png",
+    "warehouse-night-desktop.png",
+    "toll-day-desktop.png",
+    "lantern-night-phone.png"
+   ]
+  },
+  {
    "version": "v0.46.20",
    "name": "The Lantern at Midnight",
    "date": "2026-12-27",
