@@ -23854,8 +23854,8 @@
   {
    "id": "asa_vatwright",
    "name": "Asa Vatwright",
-   "x": 268,
-   "y": 420,
+   "x": 271,
+   "y": 417,
    "cloak": "#2a3a6a",
    "skin": "#d8a878",
    "role": "Dyer of Silkwood",
@@ -25461,7 +25461,7 @@
    "y": 799,
    "cloak": "#7a8a3a",
    "skin": "#d8a878",
-   "role": "Orchard merchant and entrepreneur",
+   "role": "Orchard merchant, entrepreneur and estate owner of House Goldleaf",
    "where": "Goldwick, the Central Territories",
    "lines": [
     "Pri Goldleaf. I run orchards and a little trade out of Goldwick, and I do both fairly.",
@@ -25470,7 +25470,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Orchard merchant and entrepreneur. PROPOSED character, DRAFT lines.",
+   "bio": "Merchant of House Goldleaf, owner of orchards and estates near Goldwick. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -25483,7 +25483,7 @@
    "y": 732,
    "cloak": "#4a7a5a",
    "skin": "#e4b48c",
-   "role": "Noble diplomat of the Markmel court",
+   "role": "Baroness of House Ivycourt and noble diplomat of the Markmel court",
    "where": "Markmel City, Markmel Kingdom",
    "lines": [
     "Cana Ivycourt. I advise people who prefer not to be told how much they need advising.",
@@ -25492,7 +25492,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "Noble diplomat of the Markmel court. PROPOSED character, DRAFT lines.",
+   "bio": "Baroness of House Ivycourt, landowner and noble diplomat who keeps her ties to the Markmel court. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -25635,7 +25635,7 @@
    "y": 400,
    "cloak": "#1f2c4a",
    "skin": "#c8a070",
-   "role": "The Amber Archer of the Rune Guild",
+   "role": "The Amber Archer of the Rune Guild, a Dark Elf ranger",
    "where": "Mori Harbor, the Southern Sea",
    "lines": [
     "Sia Ambergale, Amber Archer of the Rune Guild. I scout, I shoot, and I carry a bow that a prince wanted for his shelf.",
@@ -25644,7 +25644,7 @@
    ],
    "proposed": true,
    "still": true,
-   "bio": "The Amber Archer of the Rune Guild. PROPOSED character, DRAFT lines.",
+   "bio": "Dark Elf ranger and archer of the Rune Guild, with the Ambermoon Bow. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
@@ -25679,7 +25679,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "species": "Dark Elf"
   },
   {
    "id": "benji_timberwell",

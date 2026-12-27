@@ -14117,7 +14117,7 @@
    },
    "perkText": "Sia hits 3 harder at range and senses springs 4 tiles further. She finds the quiet way through.",
    "role": "combat",
-   "roleLabel": "Amber arcane archer",
+   "roleLabel": "Dark Elf amber archer",
    "weapon": "bow",
    "hit": 6,
    "everyMs": 950,
@@ -14165,7 +14165,8 @@
       "I left a lamp lit on the north path. It is for you. Come home, if you can."
      ]
     }
-   }
+   },
+   "species": "Dark Elf"
   }
  ],
  "dance": {
