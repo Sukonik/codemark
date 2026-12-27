@@ -20,6 +20,7 @@ const OTHER = {
   lanternTrailEnd: S => { S.flags.lanternTrailEnd = true; }, towerFound: S => { S.flags.towerFound = true; }, towerHidden: S => { S.flags.towerHidden = true; }, lanternLetter: S => { S.flags.lanternLetter = true; G.give('encrypted_letter', 1); },   // v0.46.20: the night lanterns and the tower
   ashManifests: S => { S.flags.ashManifests = true; }, ashWatch: S => { S.flags.ashWatch = true; }, warehouseKey: S => { S.flags.warehouseKey = true; G.give('warehouse_key', 1); }, ashEvidence: S => { S.flags.ashEvidence = true; },   // v0.46.21: the Ash River Affair
   ledLamp: S => { S.flags.ledLamp = true; }, ledgerA: S => { S.flags.ledgerA = true; }, ledgerB: S => { S.flags.ledgerB = true; }, ledgerRead: S => { S.flags.ledgerRead = true; G.give('ledger_copy', 1); },   // v0.46.24: the Golden Ledger signs
+  palMin1: S => { S.flags.palMin1 = true; }, palMin2: S => { S.flags.palMin2 = true; }, palMinutes: S => { S.flags.palMinutes = true; }, palTail: S => { S.flags.palTail = true; },   // v0.46.25: the Council minute book and the tail
   runeBoardRead: S => { S.flags.runeBoardRead = true; },   // v0.46.22: the Rune Guild's contract board
   ferryPlank: S => { S.flags.ferryPlank = true; }, ferryWreckFound: S => { S.flags.ferryWreckFound = true; }, ferryLedger: S => { S.flags.ferryLedger = true; G.give('smugglers_ledger', 1); },   // v0.46.19: the clue objects on Kairo Island
   raceWin_oasis_dash: S => { S.flags.raceWin_oasis_dash = true; }, raceWin_glass_crags: S => { S.flags.raceWin_glass_crags = true; },

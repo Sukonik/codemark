@@ -21,7 +21,7 @@ assert.ok(talk('fabian_ledger')); assert.equal(S.quests[q.id].step, 6);
 const P = [1, 2, 3].map(i => SG('sign_ledger_page_' + i)); assert.deepEqual(P.map(s => s.needFlag), ['ledFabian', 'ledgerA', 'ledgerB']); assert.deepEqual(P.map(s => s.setFlag), ['ledgerA', 'ledgerB', 'ledgerRead']); assert.ok(P.every(s => s.night && s.dayText), 'the pages are read at night'); assert.deepEqual(P[2].give, { ledger_copy: 1 });
 for (const s of P) { S.flags[s.setFlag] = true; G.questWaitCheck(); } assert.equal(S.quests[q.id].step, 7); const g0 = S.gold; assert.equal(G.chainAdvance(q), 'done'); assert.equal(S.gold - g0, 1000); assert.ok(S.flags.caseLedgerDone && S.flags.zeltFinanceKnown);
 // ---- places and people are the established ones; H.F. is Heron Finch
-assert.equal(N('heron_finch').name, 'Heron Finch de Zelt'); assert.match(JSON.stringify(P.map(s => s.lines)), /H\.F\./); assert.ok(N('ray_mercer').questChain.at(-1) === 'golden_ledger');
+assert.equal(N('heron_finch').name, 'Heron Finch de Zelt'); assert.match(JSON.stringify(P.map(s => s.lines)), /H\.F\./); assert.ok(N('ray_mercer').questChain.includes('golden_ledger'));
 const ex = W.buildings.find(b => b.id === 'gw_exchange'), cc = W.buildings.find(b => b.id === 'zc_counting');
 assert.ok(Math.hypot(lamp.x - ex.door[0], lamp.y - ex.door[1]) < 6, 'the lamp is at the Exchange'); for (const s of P) { assert.ok(s.y === cc.y - 1 && s.x >= cc.x && s.x < cc.x + cc.w, s.id + ' is against the back wall of the Counting House'); assert.ok('.,'.includes(tile(s.x, s.y))); }
 for (const s of [lamp, ...P]) assert.ok(tile(s.x, s.y) !== '~'); for (const id of ['dov_tallyman', 'sera_goldsby', 'pri_goldleaf', 'fabian_ledger']) assert.ok(N(id), id);
