@@ -1,0 +1,65 @@
+{
+ "_note": "v0.46.23 (DRAFT). The rival houses of the Central Territories. Sites are reserved ground only: nothing is built, no road, shop or quest object stands inside a footprint. Planned contents are listed so later builds use the same ground.",
+ "houses": [
+  {
+   "id": "ivycourt",
+   "name": "House Ivycourt",
+   "identity": "Established aristocracy and diplomacy",
+   "settlement": "silverbrook",
+   "members": [
+    "cana_ivycourt",
+    "romina_ivycourt"
+   ],
+   "seat": "ivycourt_manor"
+  },
+  {
+   "id": "goldleaf",
+   "name": "House Goldleaf",
+   "identity": "Rising commercial wealth and earned prestige",
+   "settlement": "goldwick",
+   "members": [
+    "pri_goldleaf",
+    "ona_goldleaf"
+   ],
+   "seat": "goldleaf_estate"
+  }
+ ],
+ "sites": [
+  {
+   "id": "ivycourt_manor",
+   "name": "Ivycourt Manor",
+   "near": "silverbrook",
+   "rect": [
+    655,
+    807,
+    682,
+    826
+   ],
+   "plan": "Formal gardens, a manor house, servants' quarters, private guards and a small council chamber."
+  },
+  {
+   "id": "goldleaf_estate",
+   "name": "Goldleaf Estate",
+   "near": "goldwick",
+   "rect": [
+    544,
+    801,
+    571,
+    820
+   ],
+   "plan": "Orchards, warehouses, merchant stalls and Ona's private training courtyard."
+  },
+  {
+   "id": "disputed_estate",
+   "name": "The Disputed Estate",
+   "near": "between",
+   "rect": [
+    599,
+    807,
+    626,
+    826
+   ],
+   "plan": "Fertile farmland, a small vineyard, a freshwater pond, a strategic trade road and space for future estate construction."
+  }
+ ]
+}

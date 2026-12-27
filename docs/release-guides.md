@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Markmel: The Royal Capital (v0.46.28)
+
+Markmel: The Royal Capital.
+
 ## The Rune Guild Reborn (v0.46.27)
 
 The Rune Guild Reborn.
