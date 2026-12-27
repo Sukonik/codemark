@@ -948,6 +948,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, cfg = G.enemyDef(sp.enemy), cave = sp.cave && G.D.world.caves?.find(c => c.id === sp.cave);
     if (sp.night && !G.isTrollTime()) return;                                // the troll only comes out at sunset and at night
     if (sp.hours && !G.inHours(G.hourNow(), sp.hours)) return;               // super mobs of the Gloomwild keep to their own hours
+    if (sp.needFlag && !S.flags[sp.needFlag]) return; if (sp.unlessFlag && S.flags[sp.unlessFlag]) return;   // v0.46.20: a spawn that waits for a quest flag (the courier)
     if (sp.whileBase && !G.baseUp(sp.whileBase)) return;                     // v0.20.3.7: lane loiterers come only while their camp stands
     if (G.nowMin() < (sp.coolUntil || 0)) return;                            // and stay away for a while after a fight
     if (cfg.jungle || cfg.desert) { const px = S.pos.x / T, py = S.pos.y / T, r = sp.rect; if (px < r[0] - 6 || px > r[2] + 6 || py < r[1] - 6 || py > r[3] + 6) return; }   // only while you are in or beside the Gloomwild
@@ -1050,6 +1051,12 @@ export class WorldScene extends Phaser.Scene {
           vx = tx * (near ? 0.1 : 0.7) - ty * sl.packSide * 0.8; vy = ty * (near ? 0.1 : 0.7) + tx * sl.packSide * 0.8;
           if(intel && cfg.tactics){[vx,vy]=tacticalPursuit(tx,ty,d,sl.packSide||1,sl.hp/(sl.maxHp||cfg.hp),cfg);}
           for (const o of this.slimes) if (o !== sl && o.kind === sl.kind) { const od = Math.hypot(o.x - sl.x, o.y - sl.y); if (od > 0 && od < cfg.pack.spread) { vx += (sl.x - o.x) / od * 1.4; vy += (sl.y - o.y) / od * 1.4; } }
+        }
+        else if (cfg.flee && d < cfg.flee.range && !stunned) {                                                // v0.46.20: the courier runs from you, and turns aside when a tree or the shore blocks the way
+          let ax = (sl.x - S.pos.x) / (d || 1), ay = (sl.y - S.pos.y) / (d || 1);
+          if (time < (sl.fleeTurnUntil || 0)) { const c = Math.cos(sl.fleeTurn), s = Math.sin(sl.fleeTurn); [ax, ay] = [ax * c - ay * s, ax * s + ay * c]; }
+          else if (sl.fx !== undefined && Math.hypot(sl.x - sl.fx, sl.y - sl.fy) < 0.5) { sl.fleeTurn = (Math.random() < .5 ? -1 : 1) * (1 + Math.random() * .6); sl.fleeTurnUntil = time + 600; }
+          sl.fx = sl.x; sl.fy = sl.y; vx = ax; vy = ay; spd *= cfg.flee.speedMul || 1;
         }
         else if (!calm && d < aggro && can && !out) { vx = (S.pos.x - sl.x) / (d||1); vy = (S.pos.y - sl.y) / (d||1); if(intel){[vx,vy]=tacticalPursuit(vx,vy,d,sl.packSide||1,sl.hp/(sl.maxHp||cfg.hp),cfg);} if (cfg.erratic) { const a = time / 230 + sl.x * 0.37; vx += Math.cos(a) * cfg.erratic; vy += Math.sin(a * 1.3) * cfg.erratic; } }
         else if (out) { const mx = (x0 + x1 + 1) * T / 2, my = (y0 + y1 + 1) * T / 2, dm = Math.hypot(mx - sl.x, my - sl.y) || 1; vx = (mx - sl.x) / dm * 0.6; vy = (my - sl.y) / dm * 0.6; }
@@ -1414,7 +1421,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'beach') return this.beachSpot(t.ref);
     if (t.kind === 'festival') return this.festivalSpot(t.ref);
     if (t.kind === 'psign' && t.ref.dynamic === 'kunai') { const L = G.kunaiRosterLines(); return dialog(L.map((l, i) => [i ? '' : t.ref.title, l])); }
-    if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); return dialog([[sg.title, sg.lines[0]], ['', sg.lines.slice(1).join(' ')]], () => { if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; for (const [k, n] of Object.entries(sg.give || {})) G.give(k, n); G.logEvent(sg.give ? `Found: ${sg.title}` : `Read ${sg.title}`); G.questWaitCheck(); G.autosave(); refreshQuest(); toast(sg.toast || 'The log is saved on your device.', 'gold'); } }); }
+    if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); if (sg.night && !G.isNight()) return dialog([[sg.title, sg.dayText || 'There is nothing to see here in the daylight.']]); return dialog([[sg.title, sg.lines[0]], ['', sg.lines.slice(1).join(' ')]], () => { if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; for (const [k, n] of Object.entries(sg.give || {})) G.give(k, n); G.logEvent(sg.give ? `Found: ${sg.title}` : `Read ${sg.title}`); G.questWaitCheck(); G.autosave(); refreshQuest(); toast(sg.toast || 'The log is saved on your device.', 'gold'); } }); }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
@@ -1651,7 +1658,7 @@ export class WorldScene extends Phaser.Scene {
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
       if(sl.sovereignOwner)return; // transient adds grant no kills, XP, loot or binding
       if (sl.covenant && this.time.now < sl.covenant) { const cv = G.covenantBind(sl.kind, sl.cfg); if (cv.ok) { toast(G.OR().covenant.bound.replace('{name}', cv.name), 'gold big'); } }   // v0.20.2: the Black Covenant
-      G.noteMob(sl.kind, 'kills'); if(sl.legend&&G.intelligenceOn())G.noteMob(legendKey(sl.legend),'kills'); G.countWeaponKill(sl.by); if (sl.cfg?.yield) toast(sl.cfg.yield, 'gold big');   // v0.25.4.1: Zevi yields, nobody dies
+      G.noteMob(sl.kind, 'kills'); if(sl.legend&&G.intelligenceOn())G.noteMob(legendKey(sl.legend),'kills'); if (sl.cfg?.onKill) { const ok = sl.cfg.onKill; for (const f of ok.flags || []) G.S.flags[f] = true; for (const [k, n] of Object.entries(ok.give || {})) G.give(k, n); if (ok.toast) toast(ok.toast, 'gold big'); G.questWaitCheck(); refreshQuest(); } G.countWeaponKill(sl.by); if (sl.cfg?.yield) toast(sl.cfg.yield, 'gold big');   // v0.25.4.1: Zevi yields, nobody dies
       if (sl.sp?.kidnap) { const r = G.kidnapKill(sl.sp.kidnap), T2 = G.KD().text; if (r.cleared) toast(T2.none.replace('{name}', G.npcInfo(sl.sp.kidnap)?.name || 'them'), 'gold big'); else if (r.left) toast(T2.left.replace('{n}', r.left).replace('{camp}', G.missingInfo(sl.sp.kidnap)?.name.toLowerCase() || 'hideout'), ''); }   // v0.44.3
       if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
       { const bid = sl.sp?.base || G.rescueDef(sl.sp?.rescue || '')?.base;   // v0.20.3: base guards and hostage captors are the same men
@@ -2152,6 +2159,7 @@ export class WorldScene extends Phaser.Scene {
     if (!skipKunai && G.isKunai(n.id) && (G.partyIds().includes(n.id) || n.id === G.kunaiData().master) && this.kunaiMenu(n)) return;   // v0.46.8
     if (G.partyIds().includes(n.id) && !G.npcQuestAction(n)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
     // The lamp hand-in shows actual inventory counts and finishes in one interaction.
+    G.syncQuestChains();   // v0.46.20: a person who gives a run of cases offers the next one
     if (n.id === 'tala_mangubat' && n.quest === 'lit_lamp' && !G.S.quests.lit_lamp?.done && (G.S.quests.lit_lamp || G.questAvailable(G.quest('lit_lamp')))) return this.litLampTalk(n);
     const stage = G.npcStage(n);
     if (stage) return dialog(G.stageLines(stage).map(l => Array.isArray(l) ? l : [n.name, l]), () => { if (G.applyStage(stage, n) === false) return toast('Required materials are no longer in your Backpack.'); if (stage.jeweler) toast(G.jewelerToast(), 'gold big'); else if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });

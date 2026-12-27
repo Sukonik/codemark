@@ -23780,7 +23780,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 southern islands"
+   "tags": "original fantasy RPG Kingdom 9 southern islands",
+   "stages": [
+    {
+     "atQuest": [
+      "lantern_midnight",
+      1
+     ],
+     "set": [
+      "lanternLio"
+     ],
+     "lines": [
+      [
+       "Lio Marshby",
+       "The blue lanterns? Everyone on Mori has a story. Two weeks ago the first one appeared in the forest after dark, a pale light on a post that nobody put there."
+      ],
+      [
+       "Lio Marshby",
+       "Three of our people tried to follow it. Every one of them lost the trail near the old west tower and came home ashamed and quiet. That tower was bricked up before my father was born."
+      ],
+      [
+       "Lio Marshby",
+       "It is not a ghost. Ghosts do not need lamp oil, and the bottle I found in the weeds was recent. Ask in Silkwood. The dyers know blue better than anyone."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "cobb_marketfield",
@@ -23864,6 +23889,29 @@
       [
        "Asa Vatwright",
        "Tell May the bud is a week in. She is fine."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "lantern_midnight",
+      2
+     ],
+     "set": [
+      "lanternAsa"
+     ],
+     "lines": [
+      [
+       "Asa Vatwright",
+       "Blue glass lanterns? Ray's helper, is it? Somebody has been buying my deepest indigo by the crate. Paid in Zelt-minted coin, no haggling, collected after dark."
+      ],
+      [
+       "Asa Vatwright",
+       "The buyer never gave a name and never took off a cloak. I asked what the dye was for. They said signals. I laughed. They did not."
+      ],
+      [
+       "Asa Vatwright",
+       "If you want to see what a signal looks like, walk the forest edge south of the hamlet after nightfall. The lanterns start there."
       ]
      ]
     }
@@ -25324,7 +25372,36 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG Kingdom 10",
-   "quest": "missing_ferry"
+   "quest": "missing_ferry",
+   "questChain": [
+    "missing_ferry",
+    "lantern_midnight"
+   ],
+   "stages": [
+    {
+     "if": [
+      "caseLanternDone",
+      "courierCaught"
+     ],
+     "unless": [
+      "courierBonusPaid"
+     ],
+     "set": [
+      "courierBonusPaid"
+     ],
+     "gold": 150,
+     "lines": [
+      [
+       "Ray Mercer",
+       "You caught the courier? Then you have the pouch. I can read the courier's route from the wax alone."
+      ],
+      [
+       "Ray Mercer",
+       "Take another hundred and fifty. Catching a runner on foot in the dark is worth a lot more than a ledger."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "pri_goldleaf",

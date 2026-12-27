@@ -17,6 +17,7 @@ const OTHER = {
   vexenSlain: S => { S.flags.vexenSlain = true; }, hdManorBought: S => { S.flags.hdManorBought = true; }, springs3Found: S => { S.flags.springs3Found = true; }, eighthProof: S => { S.flags.eighthProof = true; }, ptMet8: S => { S.flags.ptMet8 = true; }, ptMet16: S => { S.flags.ptMet16 = true; }, bankOwned: S => { S.flags.bankOwned = true; }, minerals3Drunk: S => { S.flags.minerals3Drunk = true; }, firstSoak: S => { S.flags.firstSoak = true; }, springsKingdomDone: S => { S.flags.springsKingdomDone = true; }, springs3Dipped: S => { S.flags.springs3Dipped = true; }, springs5Drank: S => { S.flags.springs5Drank = true; }, ilsaContractExtended: S => { S.flags.ilsaContractExtended = true; }, wulffSistersFreed: S => { S.flags.wulffSistersFreed = true; }, vesraSlain: S => { S.flags.vesraSlain = true; }, claraFreed: S => { S.flags.claraFreed = true; },   // v0.42.3: set by the boss fight and the cell
   lionheartJoined: S => { S.flags.lionheartJoined = true; }, purslaneSlain: S => { S.flags.purslaneSlain = true; },   // v0.40.9.6
   apeTyrantSlain: S => { S.flags.apeTyrantSlain = true; }, brynFreed: S => { S.flags.brynFreed = true; },   // v0.40.9.5: set by the boss fight and by the cell, not by a person
+  lanternTrailEnd: S => { S.flags.lanternTrailEnd = true; }, towerFound: S => { S.flags.towerFound = true; }, towerHidden: S => { S.flags.towerHidden = true; }, lanternLetter: S => { S.flags.lanternLetter = true; G.give('encrypted_letter', 1); },   // v0.46.20: the night lanterns and the tower
   ferryPlank: S => { S.flags.ferryPlank = true; }, ferryWreckFound: S => { S.flags.ferryWreckFound = true; }, ferryLedger: S => { S.flags.ferryLedger = true; G.give('smugglers_ledger', 1); },   // v0.46.19: the clue objects on Kairo Island
   raceWin_oasis_dash: S => { S.flags.raceWin_oasis_dash = true; }, raceWin_glass_crags: S => { S.flags.raceWin_glass_crags = true; },
 };
@@ -35,7 +36,7 @@ function playQuest(q) {
   // prerequisites: whatever the appearsWhen needs, reached the way the game does it
   for (const c of q.appearsWhen) { if (c.type === 'flag') { const prod = stagesSetting(c.id); if (prod.length) { const [n, st] = prod[0]; satisfy(n, st, q, 0); assert.ok(G.npcStage(n), q.id + ': ' + n.id + ' gives ' + c.id); G.applyStage(G.npcStage(n), n); } else S.flags[c.id] = true; } else if (c.type === 'quest') { G.completeQuest(G.quest(c.id)); } else if (c.type === 'discovered') S.discovered.push(c.id); }
   assert.ok(G.questAvailable(q), q.id + ' is available');
-  const giver = NPC(q.giver); assert.ok(giver && giver.quest === q.id, q.id + ' giver is linked');
+  G.syncQuestChains(); const giver = NPC(q.giver); assert.ok(giver && giver.quest === q.id, q.id + ' giver is linked');
   if (q.kind !== 'chain') { assert.ok(G.npcQuestAction(giver), q.id + ' the giver has the quest to give'); const gold0 = S.gold; assert.ok(G.completeQuest(q)); assert.equal(G.completeQuest(q), false, 'no second reward'); return { steps: 1, gold: S.gold - gold0 }; }
   assert.ok(G.npcQuestAction(giver), q.id + ' the giver offers the quest');
   G.acceptQuest(q); const st = S.quests[q.id]; let guard = 0, gold0 = S.gold;

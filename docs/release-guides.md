@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Lantern at Midnight (v0.46.20)
+
+The Lantern at Midnight.
+
 ## The Missing Ferry (v0.46.19)
 
 The Missing Ferry.

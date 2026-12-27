@@ -1,0 +1,84 @@
+{
+ "_note": "v0.38.24 (DRAFT): jobs for people living at your homes. Output only ever uses what the game already has: grain into bread, the garden watered, a horse fed. One person per job per home, one job per person.",
+ "jobs": [
+  {
+   "id": "steward",
+   "name": "Steward",
+   "fit": [
+    "advice"
+   ],
+   "estatesOnly": true,
+   "text": "Keeps the books: the estate pays 10 percent more each morning.",
+   "mult": 1.1
+  },
+  {
+   "id": "cook",
+   "name": "Cook",
+   "fit": [
+    "any"
+   ],
+   "text": "Turns up to 2 grain from your pack into 2 bread each morning.",
+   "grain": 2
+  },
+  {
+   "id": "gardener",
+   "name": "Gardener",
+   "fit": [
+    "any"
+   ],
+   "text": "Waters every one of your garden beds each morning."
+  },
+  {
+   "id": "guard",
+   "name": "Guard",
+   "fit": [
+    "combat"
+   ],
+   "text": "Keeps watch: repairs any damage to your buildings each morning, and says all is quiet."
+  },
+  {
+   "id": "librarian",
+   "name": "Librarian",
+   "fit": [
+    "advice",
+    "medic"
+   ],
+   "text": "Tidies the records: a little Stewardship experience each morning.",
+   "xp": 15
+  },
+  {
+   "id": "bard",
+   "name": "Bard",
+   "fit": [
+    "bard"
+   ],
+   "text": "Plays for the household: everyone living at this home grows a little fonder of you each morning.",
+   "aff": 1
+  },
+  {
+   "id": "stable",
+   "name": "Stable keeper",
+   "fit": [
+    "any"
+   ],
+   "text": "Feeds and brushes your horse each morning, and the bond grows.",
+   "bond": 2
+  },
+  {
+   "id": "housekeeper",
+   "name": "Housekeeper",
+   "fit": [
+    "any"
+   ],
+   "text": "Keeps the house in order: +8 Comfort here.",
+   "comfort": 8
+  }
+ ],
+ "bardIds": [
+  "bella_kingsley",
+  "mya_thalia_storm",
+  "madi_bellrose",
+  "dara_lyravale",
+  "vera_highgarden"
+ ]
+}

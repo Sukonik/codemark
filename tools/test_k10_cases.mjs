@@ -38,6 +38,11 @@ play('mays_first_bloom', S => { S.discovered.push('moonbell'); }, ['poppy_steepw
   assert.ok(W.spawns.some(s => s.enemy === 'bandit' && s.rect[0] >= cove.rect[0] && s.rect[2] <= cove.rect[2]), 'smugglers guard the cove'); assert.ok(W.docks.find(d => d.id === 'ch_pier').ferry.to.length >= 2, 'the Southern Ferry keeps running');
   for (const m of q.steps.flatMap(s => s.mapTargets || [])) if (m.npc) assert.ok(N(m.npc), m.npc); else assert.ok(W.rows[m.xy[1]][m.xy[0]] !== '~');
 }
+// ---- an existing save (made before this fix, with the quest accepted) keeps playing: load a real old save, put the island quests in the state v0.46.16 to v0.46.18 saved, and finish them
+{ const files = fs.readdirSync(new URL('./saves/', import.meta.url)).sort(); const before = G.fromPacket(rd('tools/saves/' + files.at(-1))); G.setState(before); const S = G.S; S.flags.k9AcrossSeaDone = true;
+  S.quests.southern_charter = { step: 1, done: false }; S.quests.dans_slow_morning = { step: 1, done: false }; S.discovered.push('coralhearth'); G.questWaitCheck();
+  assert.ok(talk('ning_marlowe') && talk('wen_halloran'), 'the stages answer an old save'); const q = G.quest('southern_charter'); assert.equal(S.quests.southern_charter.step, 3); assert.equal(G.chainAdvance(q), 'done'); assert.ok(S.flags.islesOpen, 'the lane opens on an old save');
+  const again = G.fromPacket(JSON.parse(JSON.stringify(G.toPacket()))); assert.ok(again.quests.southern_charter.done && again.flags.islesOpen && again.quests.dans_slow_morning.step === 1, 'and the progress is kept in the next save'); }
 // ---- the five new recruits: art, follower cards, unique lines, homes
 const NEW = ['ray_mercer', 'vera_ironspur', 'may_coldstone', 'pri_goldleaf', 'cana_ivycourt'];
 for (const id of NEW) { const n = N(id), f = D.followers.followers.find(x => x.id === id), r = D.sprites.people[id]; assert.ok(n && n.proposed && f && r && r.version === 6 && r.age >= 19, id); assert.ok(f.talk.join.length === 8 && f.talk.kinship.length === 4 && f.talk.romance.length === 6 && f.talk.later.any.length >= 2 && f.talk.later.kinship.length && f.talk.later.romance.length, id + ' lines'); assert.ok(n.x > 0 && n.y > 0 && W.rows[n.y][n.x] !== '~', id + ' stands on land'); }

@@ -316,6 +316,7 @@ export const hasJumpDrive = () => !!S?.flags.jumpDrive;
 // v0.21.4: chain quests (kind "chain") have several steps. A step with a `wait.flag` moves on by itself when that flag is set (for example when a base is cleared).
 export function questWaitCheck() {
   let moved = false;
+  syncQuestChains();
   retroForge(S);   // v0.40.7
   followerLifeCheck();   // v0.40.9.3
   if (partyHasTag('lionheart')) S.flags.lionheartJoined = true;   // v0.40.9.6
@@ -2547,8 +2548,13 @@ export function checkDeeds() {
 }
 // v0.12: a person (or a hall keeper) can say different things as flags change. The first stage whose 'if' flags are all set, 'unless' flags are all clear and 'has' items are in the bag wins.
 // v0.25.3.3: does this person have a quest step or story stage to give you right now? Follower chatter and guild nudges must not swallow it.
+// v0.46.20: a person can give a run of quests (npc.questChain, in order). npc.quest always points at the first one not finished, so the old single-quest code keeps working.
+export function syncQuestChains() {   // the latest case that is open to you and not finished, else the first unfinished one, else the last
+  for (const n of D.npcs?.npcs || []) if (n.questChain) { const open = id => { const q = D.quests?.quests?.find(x => x.id === id); return q && !S.quests?.[id]?.done && (S.quests?.[id] || questAvailable(q)); }; n.quest = [...n.questChain].reverse().find(open) || n.questChain.find(id => !S.quests?.[id]?.done) || n.questChain[n.questChain.length - 1]; }
+}
 export function npcQuestAction(n) {
   if (!n) return false;
+  syncQuestChains();
   if (npcStage(n)) return true;
   const q = n.quest && D.quests?.quests?.find(x => x.id === n.quest); if (!q) return false;
   const st = S.quests?.[q.id];

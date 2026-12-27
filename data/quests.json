@@ -5831,6 +5831,224 @@
      ]
     }
    ]
+  },
+  {
+   "id": "lantern_midnight",
+   "title": "The Lantern at Midnight",
+   "giver": "ray_mercer",
+   "kind": "chain",
+   "case": true,
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "caseFerryDone"
+    }
+   ],
+   "hint": "Ray Mercer has a new lead: the smugglers' ledger points to Mori Island, where blue lanterns burn in the forest at night.",
+   "done": [
+    [
+     "Ray Mercer",
+     "The encrypted letter points to the Central Territories, and the work to be done there is bigger than one island. I will be in touch about Ashbridge."
+    ]
+   ],
+   "reward": {
+    "gold": 650,
+    "flags": {
+     "caseLanternDone": true,
+     "southernIntel": true
+    }
+   },
+   "clues": [
+    {
+     "flag": "lanternLio",
+     "text": "Lio Marshby: the lights appeared two weeks ago; people who followed them lost the trail near an old, bricked-up tower."
+    },
+    {
+     "flag": "lanternAsa",
+     "text": "Asa Vatwright: someone buys deep indigo by the crate, pays in Zelt-minted coin and collects after dark."
+    },
+    {
+     "flag": "lantern1",
+     "text": "A blue lantern burns steady after dark, dyed with Silkwood indigo."
+    },
+    {
+     "flag": "lanternTrailEnd",
+     "text": "The lanterns are signal posts that lead to an old watchtower in the west forest."
+    },
+    {
+     "flag": "towerHidden",
+     "text": "A hidden latch in the tower wall opens a hatch into a signal room."
+    },
+    {
+     "flag": "lanternLetter",
+     "text": "An encrypted letter in the signal room, sealed with an unknown mark."
+    },
+    {
+     "flag": "courierCaught",
+     "text": "You caught the unknown courier and took their sealed pouch."
+    }
+   ],
+   "suspects": [
+    {
+     "npc": "asa_vatwright",
+     "note": "Sold the indigo. Never saw the buyer's face."
+    },
+    {
+     "npc": "lio_marshby",
+     "note": "Saw the lights first. Knows the forest."
+    }
+   ],
+   "steps": [
+    {
+     "text": "Hear Ray Mercer out at Kairo Harbor.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "The ledger from the cove names a buyer on Mori. Mori's folk have their own tale: pale blue lanterns in the forest after dark, and nobody who follows them comes home with an answer."
+      ],
+      [
+       "Ray Mercer",
+       "I think they are signals, placed on purpose. Take the Southern Ferry to Mori. Ask at the harbor, then in Silkwood. Go into the forest at night. Bring a weapon."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Lio Marshby, the harbormaster of Mori, about the lights.",
+     "wait": {
+      "flag": "lanternLio"
+     },
+     "mapTargets": [
+      {
+       "npc": "lio_marshby"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Lio Marshby at Mori Harbor will know who saw them first. Take the Southern Ferry from Kairo Pier."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Asa Vatwright at the Silkwood dye house about the blue glass.",
+     "wait": {
+      "flag": "lanternAsa"
+     },
+     "mapTargets": [
+      {
+       "npc": "asa_vatwright"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Blue glass comes from blue dye. The Silkwood dye house, south of the harbor."
+      ]
+     ]
+    },
+    {
+     "text": "After dark, follow the blue lanterns from the forest south of Silkwood.",
+     "wait": {
+      "flag": "lanternTrailEnd"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        246,
+        425
+       ],
+       "name": "The first lantern"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The lanterns only burn after dark. Start at the edge of the forest south of Silkwood and follow them. Watch for things that come out at night."
+      ]
+     ]
+    },
+    {
+     "text": "Find a way into the abandoned watchtower. A courier may be about. Catch them if you can.",
+     "wait": {
+      "flag": "towerFound"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        224,
+        411
+       ],
+       "name": "The watchtower"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The trail should end at an old tower on the west side. If someone runs from you, run after them."
+      ]
+     ]
+    },
+    {
+     "text": "Look for a hidden way into the tower.",
+     "wait": {
+      "flag": "towerHidden"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        229,
+        407
+       ],
+       "name": "The east wall"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "A bricked-up tower with fresh wax on the step has another way in. Check the walls."
+      ]
+     ]
+    },
+    {
+     "text": "Search the signal room for evidence.",
+     "wait": {
+      "flag": "lanternLetter"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        222,
+        403
+       ],
+       "name": "The hidden hatch"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Inside, find whatever they use to send word. Do not read the letter. I will. Bring it."
+      ]
+     ]
+    },
+    {
+     "text": "Take the encrypted letter back to Ray Mercer at Kairo Harbor.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "A signal room, a cipher and a courier who runs when found. That is not smuggling. That is a network, and it reaches the mainland."
+      ],
+      [
+       "Ray Mercer",
+       "The letter is sealed with a stamp I have seen on toll papers at Ashbridge. Whoever sends these is coordinating the islands and the Central Territories from the south. I cannot tell who yet."
+      ],
+      [
+       "Ray Mercer",
+       "Six hundred and fifty gold, and my thanks. You are very good at being in the dark, which is rarer than people think."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

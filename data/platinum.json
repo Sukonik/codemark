@@ -916,6 +916,115 @@
    "give": {
     "smugglers_ledger": 1
    }
+  },
+  {
+   "id": "sign_lantern_1",
+   "x": 246,
+   "y": 425,
+   "title": "A blue lantern",
+   "lines": [
+    "A blue glass lantern burns on its post, steady and pale. The glass is dyed with Silkwood indigo, you would swear to it.",
+    "The flame never flickers in the wind. Another blue light glows to the south-west, deeper in the forest. This is a trail."
+   ],
+   "needFlag": "lanternAsa",
+   "needText": "A cold glass lantern hangs from a post at the edge of the forest. You have no reason to follow it yet.",
+   "night": true,
+   "dayText": "The lantern hangs cold and unlit in the daylight. It looks like it only burns after dark. Come back at night.",
+   "setFlag": "lantern1",
+   "toast": "You follow the blue lights deeper into the forest."
+  },
+  {
+   "id": "sign_lantern_2",
+   "x": 237,
+   "y": 426,
+   "title": "A blue lantern",
+   "lines": [
+    "A second lantern, set at exactly the height of a rider's hand. Whoever hung it knew the path in the dark.",
+    "Between the trees you can make out a third light to the west. The ground here is trodden flat, as if people pass often and quietly."
+   ],
+   "needFlag": "lantern1",
+   "needText": "A cold glass lantern on a post. Nothing about it matters yet.",
+   "night": true,
+   "dayText": "The lantern hangs cold and unlit in the daylight. It looks like it only burns after dark. Come back at night.",
+   "setFlag": "lantern2",
+   "toast": "You follow the blue lights deeper into the forest."
+  },
+  {
+   "id": "sign_lantern_3",
+   "x": 230,
+   "y": 416,
+   "title": "A blue lantern",
+   "lines": [
+    "The third lantern hangs from a nail on a stump. Under it, in the soil, are the prints of boots, a cart wheel, and a small, hard-edged heel. A courier's boot.",
+    "The next light is close. Past it you can see the black shape of an old tower."
+   ],
+   "needFlag": "lantern2",
+   "needText": "A cold glass lantern on a post. It does not seem important yet.",
+   "night": true,
+   "dayText": "The lantern hangs cold and unlit in the daylight. It looks like it only burns after dark. Come back at night.",
+   "setFlag": "lantern3",
+   "toast": "You follow the blue lights deeper into the forest."
+  },
+  {
+   "id": "sign_lantern_4",
+   "x": 228,
+   "y": 411,
+   "title": "A blue lantern",
+   "lines": [
+    "The last lantern is a lamp with a shutter, set so it can be covered from the tower side. This is not a ghost story. It is a signal post.",
+    "The tower looms just ahead, stones black against the sky. Somewhere in the dark, quick footsteps move away from you."
+   ],
+   "needFlag": "lantern3",
+   "needText": "A cold glass lantern on a post. It means nothing to you yet.",
+   "night": true,
+   "dayText": "The lantern hangs cold and unlit in the daylight. It looks like it only burns after dark. Come back at night.",
+   "setFlag": "lanternTrailEnd",
+   "toast": "The trail ends at an abandoned watchtower."
+  },
+  {
+   "id": "sign_tower_door",
+   "x": 224,
+   "y": 411,
+   "title": "The watchtower door",
+   "lines": [
+    "The old watchtower stands in a clearing, its door bricked up and its windows boarded. The bricks are older than the mortar, and the mortar is fresh.",
+    "Candle wax on the step. A scrap of blue glass in the weeds. Somebody uses this place and does not want anyone to know."
+   ],
+   "needFlag": "lanternTrailEnd",
+   "needText": "A tower of old stone in the dark forest. You have not worked out why you would come here.",
+   "setFlag": "towerFound",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_tower_stones",
+   "x": 229,
+   "y": 407,
+   "title": "Loose stones",
+   "lines": [
+    "Running your hand along the east wall you find one stone that is a little too clean. It gives under your thumb and a latch clicks inside the wall.",
+    "A hidden hatch has opened at the foot of the tower, on the north side."
+   ],
+   "needFlag": "towerFound",
+   "needText": "Grey stone wall. Nothing about it looks unusual.",
+   "setFlag": "towerHidden",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_tower_hatch",
+   "x": 222,
+   "y": 403,
+   "title": "The hidden hatch",
+   "lines": [
+    "Inside the hatch is a small signal room: a shuttered lamp, a table, a bundle of blue glass and a rack of folded papers. Whoever sat here counted the boats and sent word south.",
+    "On the table lies a letter in a neat cipher, sealed with a mark you do not know. You take it. Ray might read it where you cannot."
+   ],
+   "needFlag": "towerHidden",
+   "needText": "A low dark space under the wall. You have no idea how to open it.",
+   "setFlag": "lanternLetter",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "give": {
+    "encrypted_letter": 1
+   }
   }
  ],
  "stones": [
