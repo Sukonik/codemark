@@ -18,7 +18,7 @@ Markmel was transported into CodeMark's world in a catastrophic magical event ca
 | Princess Malt Melos | Disgraced daughter, rehabilitation and alternate coronation | Name confirmed; art and adult age pending |
 | Reno Cutman | Sword Champion | Name confirmed; art and adult age pending |
 | Ivan Arowknee | Bow Champion | Name confirmed; art and adult age pending |
-| Talia Coontree | Traveling warrior, independent ally, missing defender equipment quest | Name confirmed; art and adult age pending |
+| Talia Coontree | Traveling warrior, independent ally, missing defender equipment quest | Age 24; Raccoonfolk; first Woodland Wanderer art approved |
 | Rachel Greenstone | Strategist, Imperial pathway | Name confirmed; art and adult age pending |
 
 House Melos is the royal family. These names supersede provisional Marielle Veyran, Maelis Veyran, Aren Kest, Iven Farrow, Eira Mossward and Liora Fenwick. Avoid copying character likenesses, signature costumes, identities, powers or lore; the confirmed CodeMark names are not authorizations to reproduce another work.
@@ -47,7 +47,7 @@ Recruit Rachel and max Kinship OR Romance. She offers the Imperial quest. Recrui
 
 ## 6. Talia's independent recruitment
 
-Talia offers companionship if the player agrees to travel together and take responsibility for the missing defenders. She grants a unique high-power shield and spear; names and tuning pending. She supports all crown pathways without requiring political allegiance. One-time grants, even after dismiss/re-recruit, reload or path change. Weapon balance and use of existing shield/spear combat must be tested.
+Talia is a 24-year-old Raccoonfolk independent traveler who favors casual robes and personally prefers a shortsword or katana; her defender equipment gifts are separate from her own loadout. Talia offers companionship if the player agrees to travel together and take responsibility for the missing defenders. She grants a unique high-power shield and spear; names and tuning pending. She supports all crown pathways without requiring political allegiance. One-time grants, even after dismiss/re-recruit, reload or path change. Weapon balance and use of existing shield/spear combat must be tested.
 
 ## 7. Palace state and economy
 

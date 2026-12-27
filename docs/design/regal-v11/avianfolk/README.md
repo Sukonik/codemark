@@ -1,0 +1,5 @@
+# Avianfolk — Regal Papercraft V11
+
+Approved by the creative director December 23, 2026. [Male/female approved reference](avianfolk-approved-pair.webp).
+
+Avianfolk are Beastkin (collectively Beastfolk), alongside Tigerfolk. Unlike humanlike Dogfolk, Catfolk and Raccoonfolk, they have avian heads and beaks, feathered bodies, upright humanoid stance, dexterous clawed hands, taloned feet, tail feathers and separate wings. The male sample uses golden-eagle brown/gold plumage and an olive traveler tunic; the female sample uses white/charcoal sea-eagle-inspired plumage and teal/cream robes. Neither outfit nor plumage is a restriction on gender. Other bird-inspired lineages may vary in silhouette, beak, plumage and tail shapes. Keep wing and arm attachments separate, manage wing depth and wardrobe fit, and provide a compact folded-wing world-scale pose to avoid clipping. These are approved concept illustrations, not a verified modular sprite kit or flight implementation. Flight, if any, remains a gameplay decision. Grand Wardok remains a separate Sovereign Beast, not automatically a representative NPC.
