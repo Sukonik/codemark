@@ -11340,7 +11340,7 @@
     774,
     844
    ],
-   "keeper": "Renna Voss",
+   "keeper": "Vera Ironspur de Fau",
    "lines": [
     "Rough Rider Camp, in Fau City.",
     "Tents, picket lines and the smell of woodsmoke and gun oil."
@@ -14775,6 +14775,17 @@
  ],
  "places": [
   {
+   "id": "kairo_smuggler_cove",
+   "name": "The Smugglers' Cove",
+   "rect": [
+    277,
+    342,
+    291,
+    356
+   ],
+   "wild": true
+  },
+  {
    "id": "emberwell",
    "name": "Emberwell",
    "rect": [
@@ -16837,17 +16848,6 @@
    ]
   },
   {
-   "id": "central_territories",
-   "name": "The Central Territories",
-   "rect": [
-    519,
-    673,
-    815,
-    887
-   ],
-   "wild": true
-  },
-  {
    "id": "zelt",
    "name": "Zelt",
    "rect": [
@@ -16866,6 +16866,17 @@
     864,
     887
    ]
+  },
+  {
+   "id": "central_territories",
+   "name": "The Central Territories",
+   "rect": [
+    519,
+    673,
+    815,
+    887
+   ],
+   "wild": true
   },
   {
    "id": "kingdom_10",
@@ -29469,6 +29480,19 @@
     872
    ],
    "max": 3
+  },
+  {
+   "enemy": "bandit",
+   "rect": [
+    278,
+    343,
+    290,
+    355
+   ],
+   "max": 4,
+   "near": 640,
+   "roam": 5,
+   "note": "ferry cove"
   }
  ],
  "lampPosts": [

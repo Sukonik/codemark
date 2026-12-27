@@ -14000,10 +14000,75 @@
     "proposed": true
    },
    {
-    "name": "Renna Voss",
+    "name": "Vera Ironspur de Fau",
     "where": "Rough Rider Camp, Fau City",
-    "who": "Rough Rider commander (working name).",
-    "unique": "A person of the three territories and the two southern powers.",
+    "who": "Commander of the Rough Riders of Fau.",
+    "unique": "A person of Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "May Coldstone de Fau",
+    "where": "The Silver Academy, Fau City",
+    "who": "The Frost Commander of Fau, a former Moon Guild trainee.",
+    "unique": "A person of Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ray Mercer",
+    "where": "Kairo Harbor, the Southern Sea",
+    "who": "Independent investigator.",
+    "unique": "A person of Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Pri Goldleaf",
+    "where": "Goldwick, the Central Territories",
+    "who": "Orchard merchant and entrepreneur.",
+    "unique": "A person of Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Cana Ivycourt",
+    "where": "Markmel City, Markmel Kingdom",
+    "who": "Noble diplomat of the Markmel court.",
+    "unique": "A person of Kingdom 10.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Kingdom 10"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Corin Palewick",
+    "where": "Kairo Harbor, the Southern Sea",
+    "who": "Merchant waiting for cargo.",
+    "unique": "A person of Kingdom 10.",
     "design": {
      "appearance": "See sprite recipe.",
      "signature": "Their own manner",

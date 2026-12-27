@@ -18216,7 +18216,28 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "stages": [
+    {
+     "atQuest": [
+      "southern_charter",
+      1
+     ],
+     "set": [
+      "charterNing"
+     ],
+     "lines": [
+      [
+       "Ning Marlowe",
+       "Pell sent you? Then you are going south. The water there is quiet and the islands are quieter."
+      ],
+      [
+       "Ning Marlowe",
+       "Stamped. The Harbor Office says the lane is yours as far as I am concerned. Do not feed the turtles. They know."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "wen_halloran",
@@ -18238,7 +18259,28 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 character"
+   "tags": "original fantasy RPG Kingdom 9 character",
+   "stages": [
+    {
+     "atQuest": [
+      "southern_charter",
+      2
+     ],
+     "set": [
+      "charterWen"
+     ],
+     "lines": [
+      [
+       "Wen Halloran",
+       "Anything to declare for the south? A mood? A rumor? Good, those are free."
+      ],
+      [
+       "Wen Halloran",
+       "Stamped twice, for luck. Tell Pell I said hello, and that I still owe him a tea."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "suyin_plumlane",
@@ -23474,7 +23516,51 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 southern islands"
+   "tags": "original fantasy RPG Kingdom 9 southern islands",
+   "stages": [
+    {
+     "atQuest": [
+      "dans_slow_morning",
+      1
+     ],
+     "set": [
+      "danTeru"
+     ],
+     "lines": [
+      [
+       "Teru Netley",
+       "Dan sent you? He thinks I tell the story too often. I tell it exactly as often as it is true."
+      ],
+      [
+       "Teru Netley",
+       "The big one was as long as my boat, and it looked at me, and it decided to let me live. I thanked it. That is the whole story. The rest is Nami being kind."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "missing_ferry",
+      1
+     ],
+     "set": [
+      "ferryTeru"
+     ],
+     "lines": [
+      [
+       "Teru Netley",
+       "Ray sent you? Good. Somebody ought to ask. The Gull's Errand left at dusk three nights ago with a single lantern lit, which is against every rule I have ever enforced."
+      ],
+      [
+       "Teru Netley",
+       "Her captain, a fellow named Hobb, was a careful man. He did not set out on a bad night. And he did not look at me when he cast off. Hobb always looked at me."
+      ],
+      [
+       "Teru Netley",
+       "Ask the merchants. Someone booked that crossing, and someone paid well enough to make a careful man careless."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "gen_claybrook",
@@ -23496,7 +23582,28 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 southern islands"
+   "tags": "original fantasy RPG Kingdom 9 southern islands",
+   "stages": [
+    {
+     "atQuest": [
+      "dans_slow_morning",
+      2
+     ],
+     "set": [
+      "danGen"
+     ],
+     "lines": [
+      [
+       "Gen Claybrook",
+       "Dan wants to know? Tell him a cup is done when you stop wanting to fix it."
+      ],
+      [
+       "Gen Claybrook",
+       "Seventy years of cups, and the best one is the one I stopped touching. Tell Dan that."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "aya_millward",
@@ -23630,7 +23737,28 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 southern islands"
+   "tags": "original fantasy RPG Kingdom 9 southern islands",
+   "stages": [
+    {
+     "atQuest": [
+      "mays_first_bloom",
+      1
+     ],
+     "set": [
+      "mayPoppy"
+     ],
+     "lines": [
+      [
+       "Poppy Steepwell",
+       "May sent you? I wait for the third steep. Nothing good happens before it."
+      ],
+      [
+       "Poppy Steepwell",
+       "Tell her the bud is not late. It is early for the next thing."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "lio_marshby",
@@ -23718,7 +23846,28 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 9 southern islands"
+   "tags": "original fantasy RPG Kingdom 9 southern islands",
+   "stages": [
+    {
+     "atQuest": [
+      "mays_first_bloom",
+      2
+     ],
+     "set": [
+      "mayAsa"
+     ],
+     "lines": [
+      [
+       "Asa Vatwright",
+       "A day for the first blue. A week for the good blue. A lifetime for the blue that makes people stop and look."
+      ],
+      [
+       "Asa Vatwright",
+       "Tell May the bud is a week in. She is fine."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "pell_harrow",
@@ -25003,26 +25152,270 @@
    "tags": "original fantasy RPG Kingdom 10"
   },
   {
-   "id": "renna_voss",
-   "name": "Renna Voss",
+   "id": "vera_ironspur",
+   "name": "Vera Ironspur de Fau",
    "x": 770,
    "y": 846,
    "cloak": "#6a7a5a",
    "skin": "#c89468",
-   "role": "Rough Rider commander (working name)",
+   "role": "Commander of the Rough Riders of Fau",
    "where": "Rough Rider Camp, Fau City",
    "lines": [
-    "Renna Voss. I command the Rough Riders, and I answer to a better rule than the one we are riding for.",
-    "Tiberias keeps us honest and Sibila keeps us laughing. Between them, I have stayed a decent person through this whole mess.",
-    "If you ever want my guns, you will have to offer us something worth defecting for. Safety, mostly."
+    "Vera Ironspur, Rough Rider commander. My riders are free folk and we mean to stay that way.",
+    "Prince Luke is a decent man being led by his own ambitions. I will ride for Fau. I will not ride for his heartbreak.",
+    "Prince Henri's coin is spreading into Fau's camps. I do not like where that road goes."
    ],
    "proposed": true,
    "still": true,
-   "bio": "Rough Rider commander (working name). PROPOSED character, DRAFT lines.",
+   "bio": "Commander of the Rough Riders of Fau. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
    "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "may_coldstone",
+   "name": "May Coldstone de Fau",
+   "x": 761,
+   "y": 838,
+   "cloak": "#7aa8d0",
+   "skin": "#eed2bc",
+   "role": "The Frost Commander of Fau",
+   "where": "The Silver Academy, Fau City",
+   "lines": [
+    "May Coldstone de Fau. I command the frost spears of Fau, and I used to train beside the Moon Guild in Yuhold.",
+    "Fau's soldiers are loyal to Fau. Whether that includes every one of the prince's decisions is a harder question.",
+    "If you know Nora Valcrest or Lima Thorne, tell them May still has the cloak they lent her. She is not giving it back."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "The Frost Commander of Fau. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "party": [
+      "nora_valcrest",
+      "lima_thorne"
+     ],
+     "unless": [
+      "mayReunionBoth"
+     ],
+     "set": [
+      "mayReunionBoth",
+      "mayReunionNora",
+      "mayReunionLima"
+     ],
+     "lines": [
+      [
+       "Nora Valcrest",
+       "May Coldstone. We heard you were in Fau and did not believe it."
+      ],
+      [
+       "Lima Thorne",
+       "We believed it. We just wanted to see your face when we turned up."
+      ],
+      [
+       "May Coldstone",
+       "Both of you. In the same room. Yuhold must have gone very quiet."
+      ],
+      [
+       "May Coldstone",
+       "I left because the Guild had begun to value discipline over people. I do not regret it. I miss you both every winter."
+      ],
+      [
+       "Nora Valcrest",
+       "Then come back to us, even for a visit. The door is not locked."
+      ],
+      [
+       "May Coldstone",
+       "I serve Fau and its people. Whatever happens, I will not forget the Moon. Thank you for finding me."
+      ]
+     ]
+    },
+    {
+     "party": [
+      "nora_valcrest"
+     ],
+     "unless": [
+      "mayReunionNora"
+     ],
+     "set": [
+      "mayReunionNora"
+     ],
+     "lines": [
+      [
+       "Nora Valcrest",
+       "May Coldstone. I stood at the Moon Guild gate for a week after you left."
+      ],
+      [
+       "May Coldstone",
+       "Nora. I know. I walked past on my way out and could not look at you. It was the worst winter of my life."
+      ],
+      [
+       "Nora Valcrest",
+       "You could have told me where you were going."
+      ],
+      [
+       "May Coldstone",
+       "I did not know. I only knew I could not stay. Now I do know, and it is Fau, and it suits me."
+      ],
+      [
+       "Nora Valcrest",
+       "Then I am glad. Bring tea next time. And bring Lima."
+      ]
+     ]
+    },
+    {
+     "party": [
+      "lima_thorne"
+     ],
+     "unless": [
+      "mayReunionLima"
+     ],
+     "set": [
+      "mayReunionLima"
+     ],
+     "lines": [
+      [
+       "Lima Thorne",
+       "May. You carry a spear now. It suits you far better than the training blade."
+      ],
+      [
+       "May Coldstone",
+       "Lima Thorne. Still the one who noticed things first. How is the Guild?"
+      ],
+      [
+       "Lima Thorne",
+       "Strict, proud and short of people like you."
+      ],
+      [
+       "May Coldstone",
+       "Then I am sorry for the shortage, and I am not sorry for the road. Tell Nora I am well."
+      ],
+      [
+       "Lima Thorne",
+       "Tell her yourself. She would like that more than anything."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ray_mercer",
+   "name": "Ray Mercer",
+   "x": 260,
+   "y": 341,
+   "cloak": "#5a4a3a",
+   "skin": "#d8a878",
+   "role": "Independent investigator",
+   "where": "Kairo Harbor, the Southern Sea",
+   "lines": [
+    "Ray Mercer. I look into things. Missing boats, missing money, missing people, in that order of how often it happens.",
+    "If you hear something strange, bring it to me before you tell anyone else. Secrets spoil when they are shared too widely.",
+    "I am not with the Guild, the crown or any of the towns. That is how I get anyone to tell me the truth."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Independent investigator. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10",
+   "quest": "missing_ferry"
+  },
+  {
+   "id": "pri_goldleaf",
+   "name": "Pri Goldleaf",
+   "x": 547,
+   "y": 799,
+   "cloak": "#7a8a3a",
+   "skin": "#d8a878",
+   "role": "Orchard merchant and entrepreneur",
+   "where": "Goldwick, the Central Territories",
+   "lines": [
+    "Pri Goldleaf. I run orchards and a little trade out of Goldwick, and I do both fairly.",
+    "Zelt would like to buy every merchant in the territories. I would like to sell them something better than themselves.",
+    "If you have a good idea and a little capital, come and see me. If you have a good idea and no capital, come and see me anyway."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Orchard merchant and entrepreneur. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "cana_ivycourt",
+   "name": "Cana Ivycourt",
+   "x": 420,
+   "y": 732,
+   "cloak": "#4a7a5a",
+   "skin": "#e4b48c",
+   "role": "Noble diplomat of the Markmel court",
+   "where": "Markmel City, Markmel Kingdom",
+   "lines": [
+    "Cana Ivycourt. I advise people who prefer not to be told how much they need advising.",
+    "Markmel's court is polite on the surface and tense underneath. I am fond of both, in different ways.",
+    "If you ever need an introduction, a quiet word or a well-timed absence, find me. I excel at all three."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Noble diplomat of the Markmel court. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10"
+  },
+  {
+   "id": "corin_palewick",
+   "name": "Corin Palewick",
+   "x": 246,
+   "y": 341,
+   "cloak": "#8a7a4a",
+   "skin": "#d8a878",
+   "role": "Merchant waiting for cargo",
+   "where": "Kairo Harbor, the Southern Sea",
+   "proposed": true,
+   "still": true,
+   "bio": "Merchant waiting for cargo. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 mystery",
+   "lines": [
+    "Corin Palewick. I have forty crates of lamp oil somewhere out there on the sea, and a very short temper about it.",
+    "I paid in full and in advance. The sea is not supposed to take deposits.",
+    "If you find my oil, tell me. If you find the ferry, tell Ray. If you find the thief, tell no one and let me know first."
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "missing_ferry",
+      2
+     ],
+     "set": [
+      "ferryCorin"
+     ],
+     "lines": [
+      [
+       "Corin Palewick",
+       "Ray's helper, is it? I will tell you what I told the harbor office, and they wrote down none of it."
+      ],
+      [
+       "Corin Palewick",
+       "Forty crates of lamp oil, paid for in full by a stranger in a grey coat who insisted on the Errand and nothing else. Not the other ferries. The Errand."
+      ],
+      [
+       "Corin Palewick",
+       "He had a bandage on his left hand and he never gave his name. Find that coat and you have found my oil."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

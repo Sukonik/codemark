@@ -5626,6 +5626,16 @@
     "label": "Unfold"
    },
    "blurb": "A folded chart. Markmel, the Central Territories, Zelt and Fau. Unfold it to open this part of your World Map and see which places are worth finding."
+  },
+  {
+   "id": "smugglers_ledger",
+   "name": "Smugglers' ledger",
+   "value": 0,
+   "color": "#6a4a2a",
+   "quest": true,
+   "icon": "gem",
+   "cat": "quest",
+   "blurb": "A battered ledger tied in oilcloth. It lists the Errand's crossings and names a buyer on Mori and a contact in Ashbridge. DRAFT."
   }
  ],
  "fishing": {
