@@ -643,3 +643,26 @@ Ordinary rewards total 4,450 G (plus equipment, discoveries and special rewards)
 
 ## Status of earlier open questions
 Mari's role: resolved as above. Political Ascension: alternative path. Mystery access: initial cases open, advanced ones unlocked. Rewards: as the table. Crown Behind the Curtain: after the Palace Conspiracy. **Still open:** abilities and numbers; exact rewards after case 6; how many cases Political Ascension needs; whether a King ruling beside a consort other than Mari or Malt changes palace income.
+
+---
+
+# Case II and the Political Ascension requirements (Ari, 2026-12-27) (PROPOSED, DRAFT)
+**Built in v0.46.20:** Case II, The Lantern at Midnight (650 G), with night-only clue objects, a courier who runs from you (catching them is a 150 G bonus; escape does not block the case), three night creatures in Mori's wilds (Moonlight Slime, Lantern Frog, Nightwood Wolf), and Ray giving a run of cases. **Proposed (not yet built):** everything below.
+
+## Political Ascension: all six principal cases
+The **complete** alternative pathway needs **all six** principal investigations; earlier cases unlock things gradually. Finishing six unlocks the **opportunity** to ascend; it never grants the crown, and the player can stay a Knight indefinitely with all mystery content open. No coronation or royal appointment happens without an explicit choice.
+| Cases completed | Unlock |
+|---|---|
+| 1 | Ray Mercer and the Cases system |
+| 2 | Southern intelligence network (flag `southernIntel` already set by Case II) |
+| 3 | Neutral-town political contacts |
+| 4 | Evidence of southern corruption |
+| 5 | Private royal audiences and sensitive investigations |
+| 6 | Political Ascension and royal replacement options |
+
+## Final reward table (supersedes the earlier one)
+The Missing Ferry 500 G; The Lantern at Midnight 650 G; The Ash River Affair 800 G; The Golden Ledger 1,000 G; The Palace Conspiracy 1,500 G; **The Crown Behind the Curtain 2,000 G** (was a royal progression with no figure). Total **6,450 G**. The final case also unlocks: the political pathway to King or Emperor, Malt's alternative rehabilitation, Mari's request for protection, alternative royal household candidates and unique investigation achievements. It must **not** trigger a coronation or the war.
+
+## Roadmap (proposed)
+v0.46.20 The Lantern at Midnight (built); v0.46.21 The Ash River Affair; v0.46.22 The Golden Ledger; v0.46.23 Frost and Gunpowder (Vera and May's investigation); v0.46.24 The Palace Conspiracy; v0.46.25 The Crown Behind the Curtain. **Frost and Gunpowder is an optional connected storyline** (Vera Ironspur, May Coldstone, Nora, Lima, Sibila, Tiberias), **not a seventh mandatory case**. Design intent: an increasingly interconnected detective adventure where ordinary island incidents slowly reveal Kingdom 10's political instability (the ferry ledger leads to Mori, the Mori letter leads to Ashbridge, and so on).
+**Open:** how the unlock table maps onto flags and menus (a `casesDone` count versus per-case flags); whether Frost and Gunpowder pays gold or gear.
