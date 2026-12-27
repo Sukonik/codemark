@@ -6388,6 +6388,19 @@
     "hint": "Bring a Kunai Guild member to Tsu Yakushi in Kagemori"
    },
    "blurb": "Blades that carry the storm. Bow range, a stun on every hit and a shock that arcs to the next enemy."
+  },
+  {
+   "id": "ashmark_runeblade",
+   "name": "Ashmark Runeblade",
+   "family": "sword",
+   "tier": "super",
+   "color": "#9fb8e8",
+   "unique": true,
+   "source": {
+    "kind": "follower",
+    "hint": "Carried by Yu Ashmark, founder of the Rune Guild"
+   },
+   "blurb": "A silver-bladed sword with a line of runes down the fuller. The runes brighten when Yu casts his enchantments. DRAFT."
   }
  ],
  "guilds": [

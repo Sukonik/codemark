@@ -14141,6 +14141,32 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Yu Ashmark",
+    "where": "The Rune Guild, Mori Island",
+    "who": "Founder of the Rune Guild, the Silver Spellblade.",
+    "unique": "Casts rune enchantments mid-fight and never stacks them.",
+    "design": {
+     "appearance": "Black spiky hair, blue and silver plate armor with engraved silver runes.",
+     "signature": "Glowing silver runes",
+     "hook": "The Lost Rune"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Captain Viktor Lockward",
+    "where": "Goldstone Keep",
+    "who": "Commander of Goldstone Keep, a loyal Zelt officer.",
+    "unique": "Considers independent guilds a threat to royal authority.",
+    "design": {
+     "appearance": "Broad, stern, in gold and umber.",
+     "signature": "A shield and a heavy longsword",
+     "hook": "The Lost Rune"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },

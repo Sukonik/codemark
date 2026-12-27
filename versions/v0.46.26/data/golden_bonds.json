@@ -1,0 +1,309 @@
+{
+ "_note": "v0.38.28 (DRAFT): a deeper tier of lines for the 16 Golden Society members. Kinship lines open after 40 days of kinship, romance lines after 60 days of romance. Overheard scenes when group-mates live in the same home. Politics shape lines only.",
+ "kinshipAt": 40,
+ "romanceAt": 60,
+ "members": {
+  "gia_rosavelle": {
+   "kinship2": [
+    "A hundred days of your company and I still catch myself saving you the best chair.",
+    "You never ask me to sell you anything. It is the nicest thing anyone has done for my business.",
+    "I have started cutting stones for the person I trust, not the customer I want."
+   ],
+   "romance2": [
+    "I measure everything in carats and you are somehow off the scale.",
+    "Stay for supper. The emeralds can wait. They always do.",
+    "I used to keep one stone in my pocket for luck. I have swapped it for a person."
+   ]
+  },
+  "bella_kingsley": {
+   "kinship2": [
+    "The crown gets heavier on the days you are not in the room. Odd, that.",
+    "When I cannot find the note, I think of you and it appears.",
+    "Everybody wants a song. You ask me how I am. I wrote a verse about that."
+   ],
+   "romance2": [
+    "I wrote you a song and then I threw it away because it was not good enough. Then I wrote another.",
+    "If I forget the lyrics, just hold my hand. The words usually come back.",
+    "You hear the note under the note. Nobody has done that before."
+   ]
+  },
+  "jenna_larkwood": {
+   "kinship2": [
+    "I rehearsed a speech for you. It was a lot of metaphors about squirrels. I am sparing you.",
+    "You laugh in the right places. That is rarer than gold.",
+    "The theatre in the woods has a new rule: you always get the front row, even when there is a squirrel in it."
+   ],
+   "romance2": [
+    "I do not need a script with you, and that scares me and delights me.",
+    "Every performance ends. I would very much like this one not to.",
+    "The light finds you first. I noticed, and I am saying it out loud."
+   ]
+  },
+  "rena_hartwell": {
+   "kinship2": [
+    "There is always a place set at my table for you, and nobody has to be told.",
+    "Hospitality is mostly listening. You are very good at being listened to.",
+    "My gran would have liked you. She did not like anyone, so that is a lot."
+   ],
+   "romance2": [
+    "I saved the last of the good soup for you. That is the most romantic thing I own.",
+    "Stay till the lamps go low. The inn can run itself for one night.",
+    "I have always fed people. You are the first one I wanted to feed forever."
+   ]
+  },
+  "cora_kestrel": {
+   "kinship2": [
+    "You are the only thing in my collection that does not need a label.",
+    "I have stopped checking whether you are real. That is progress.",
+    "The third shelf has gone quiet around you. It knows."
+   ],
+   "romance2": [
+    "I found something rare today, and for once I did not want to keep it. I wanted to show you.",
+    "Everything I collect is a story. You are the one I would like to read twice.",
+    "The curiosities are fine. You are the thing I want on the first shelf."
+   ]
+  },
+  "mya_thalia_storm": {
+   "kinship2": [
+    "You are the one person I would let sit down in my hall.",
+    "Storms do not ask permission. You never asked either, and you stayed.",
+    "I have a drum for most feelings. For this one I am still looking."
+   ],
+   "romance2": [
+    "There is a rhythm only the two of us can hear. I would like it to keep going.",
+    "I never keep time for anyone. I keep time for you.",
+    "If I stop dancing, I want it to be next to you."
+   ]
+  },
+  "vera_highgarden": {
+   "kinship2": [
+    "A moon-stitch holds the longest when the person you sew for is nearby. That is you.",
+    "I stitched a spell into your cloak. Please do not ask what it does.",
+    "My sister says I hum when you are around. My sister notices things."
+   ],
+   "romance2": [
+    "I put a little moonlight in the hem of your sleeve. When the night is long, look at it.",
+    "You make the little magic feel less little.",
+    "Stay for the late light. I am better after dark, and so is the sky."
+   ]
+  },
+  "stella_highgarden": {
+   "kinship2": [
+    "I made you a pin and then I made you three more. One of them is secretly useful.",
+    "Vera says I accessorize because I cannot say things. I would like to say this one properly: thank you.",
+    "The smallest things are the ones that matter. You taught me that, and I decorated it."
+   ],
+   "romance2": [
+    "I put a star on a ring for you and then I could not stop. A whole sky, now.",
+    "You look at my small shiny things like they are important. They are, but it is lovely that you know it.",
+    "If you are ever lost, follow the glitter. I will be at the end of it."
+   ]
+  },
+  "gina_castellan": {
+   "kinship2": [
+    "I do not say this often: I am glad you are on my side of the mat.",
+    "You hit like you mean it and you ask me if I am all right. It is a rare combination.",
+    "Gerald has met you and approves. Gerald has never approved of anyone."
+   ],
+   "romance2": [
+    "I would take a hit for you and not even look at who threw it.",
+    "Stay with me on the mat. The rest of the day can wait.",
+    "I am a lot of iron. You are the first one who found the warm part."
+   ]
+  },
+  "gala_goldshield": {
+   "kinship2": [
+    "A shield is a conversation about where the blow lands. You are who I want to be talking to.",
+    "The horses know when you are near. So do I.",
+    "I do not shine for anyone. I shine near you and it is not a decision."
+   ],
+   "romance2": [
+    "Stand behind me for a minute. Then stand beside me. Then stay.",
+    "I polished the old shield for you. It has one dent. It is yours too now.",
+    "Golden things do not need a reason. You are one anyway."
+   ]
+  },
+  "priya_chandara": {
+   "kinship2": [
+    "A good silk is a promise the thread keeps. I keep mine, and I would like you to know that.",
+    "I send you the best of every shipment. I should have told you that earlier.",
+    "Trade is diplomacy. You are my favourite negotiation."
+   ],
+   "romance2": [
+    "I wove a pattern that does not repeat. It is you.",
+    "The perfume I will not sell smells like rain on stone. It is also you.",
+    "Whatever road you take, I would like to be on the manifest."
+   ]
+  },
+  "kira_kingswell": {
+   "kinship2": [
+    "Ambition is easier when someone knows what you are after. You do. Thank you.",
+    "I have never trusted a partner without a contract. I am drafting one for you with no clauses.",
+    "My sisters tease me that you are my only unprofitable investment. They are right and I do not mind."
+   ],
+   "romance2": [
+    "I would trade a fortune for the next ten honest days with you.",
+    "The books are balanced. The other ledger, the one I keep for you, will never be.",
+    "Be careful. I am not used to wanting something I cannot negotiate."
+   ]
+  },
+  "klea_kingswell": {
+   "kinship2": [
+    "You are the only one who runs with me without complaining. Or without winning. It is good for me.",
+    "The gong has been quiet around you. I think it is shy.",
+    "A strong body is a gift. A steady friend is a better one."
+   ],
+   "romance2": [
+    "Race me home. Lose on purpose. I will know and I will say nothing.",
+    "I trained for ten years to run fast. I want to run slowly with you.",
+    "Stay for the cool-down. It is the best part."
+   ]
+  },
+  "kora_kingswell": {
+   "kinship2": [
+    "I put a sprig of thyme in your pack. It is the best I have to give, and it is good.",
+    "Herbs grow where they are loved. I am amazed how well you have grown here.",
+    "The tea I make for you has a secret ingredient. It is patience, mostly."
+   ],
+   "romance2": [
+    "The spring is warm tonight. I would like you to see it with me.",
+    "Everything I grow takes time. I would like to give you the long time.",
+    "Soup first. Then the stars. Then, maybe, the rest of the year."
+   ]
+  },
+  "madi_bellrose": {
+   "kinship2": [
+    "Every unfinished song has your name pencilled in the margin. I will not erase it.",
+    "I used to hide the songbook. I would like to read you one page.",
+    "You are the reason a few of the verses rhyme."
+   ],
+   "romance2": [
+    "I wrote a chorus and it is only your name, over and over. I think it is the best thing I have written.",
+    "Stay for the next verse. I do not know how it ends, and I would like you to be here when it does.",
+    "The roses bloomed early this year. I think they heard."
+   ]
+  },
+  "dara_lyravale": {
+   "kinship2": [
+    "I draw a chart for every place I leave. I have not drawn one for this place, because I am not leaving.",
+    "The sea is generous, and you are generous with the sea in me.",
+    "You are the only person I would show my three-seas map to without it being a lesson."
+   ],
+   "romance2": [
+    "I would sail anywhere, but I like where we are best.",
+    "I tied a tiny ship to your wrist in a drawing. It points home. It points to you.",
+    "The tide comes back. I always come back to you."
+   ]
+  }
+ },
+ "overhear": {
+  "The Kingswell sisters": [
+   [
+    [
+     "Kira",
+     "I did not say rest is a strategy. I said rest is a line item."
+    ],
+    [
+     "Klea",
+     "Rest is a strategy. Kora made soup, if you want to be strategic about it."
+    ]
+   ],
+   [
+    [
+     "Kora",
+     "Who put kale in the ledger?"
+    ],
+    [
+     "Kira",
+     "It is called diversification."
+    ]
+   ],
+   [
+    [
+     "Klea",
+     "Ten more reps."
+    ],
+    [
+     "Kira",
+     "Is that an order or a suggestion?"
+    ]
+   ]
+  ],
+  "The Highgarden sisters": [
+   [
+    [
+     "Vera",
+     "Did you borrow my thimble?"
+    ],
+    [
+     "Stella",
+     "It is a lockpick now. You will love it."
+    ]
+   ],
+   [
+    [
+     "Stella",
+     "Sing something for the guest."
+    ],
+    [
+     "Vera",
+     "I am sewing. The hem is listening."
+    ]
+   ]
+  ],
+  "The Golden Voices": [
+   [
+    [
+     "Bella",
+     "One note. Hold it."
+    ],
+    [
+     "Mya",
+     "Hold it? I will break it."
+    ]
+   ],
+   [
+    [
+     "Madi",
+     "I have a verse."
+    ],
+    [
+     "Dara",
+     "Does it rhyme this time?"
+    ]
+   ],
+   [
+    [
+     "Mya",
+     "Nobody sits down."
+    ],
+    [
+     "Bella",
+     "I sit. It is a crown, not a rule."
+    ]
+   ]
+  ],
+  "The Iron Roses": [
+   [
+    [
+     "Gina",
+     "Spar?"
+    ],
+    [
+     "Gala",
+     "Only if you bring Gerald."
+    ]
+   ],
+   [
+    [
+     "Gala",
+     "The shield has a dent."
+    ],
+    [
+     "Gina",
+     "Everything good has a dent."
+    ]
+   ]
+  ]
+ }
+}

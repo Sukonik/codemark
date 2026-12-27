@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.26 The Lost Rune** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.26/) · [guide](release-guides.md#the-lost-rune-v04626)) 2026-12-27. v0.46.26: The Lost Rune.
+
 **v0.46.25 The Palace Conspiracy** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.25/) · [guide](release-guides.md#the-palace-conspiracy-v04625)) 2026-12-27. v0.46.25: The Palace Conspiracy.
 
 **v0.46.23 Reserved Lands** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.23/) · [guide](release-guides.md#reserved-lands-v04623)) 2026-12-27. v0.46.23: Reserved Lands.
@@ -924,7 +926,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.25) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.26) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.26** The Lost Rune | 2026-12-27 | The Lost Rune: Goldstone Keep, Captain Viktor Lockward and Yu Ashmark as a follower | [Play](https://sukonik.github.io/codemark/versions/v0.46.26/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.26/m/) | [source](https://github.com/Sukonik/codemark/commit/5cf8ee1) |
 | **v0.46.25** The Palace Conspiracy | 2026-12-27 | The Palace Conspiracy: Case V in Markmel City, the royal messenger and the Council Rector | [Play](https://sukonik.github.io/codemark/versions/v0.46.25/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.25/m/) | [source](https://github.com/Sukonik/codemark/commit/7d0c514) |
 | **v0.46.23** Reserved Lands | 2026-12-27 | Reserved Lands: southern Mori for the Rift Guild and three Central Territories estate sites | [Play](https://sukonik.github.io/codemark/versions/v0.46.23/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.23/m/) | [source](https://github.com/Sukonik/codemark/commit/5909d96) |
 | **v0.46.22** The Rune Guild | 2026-12-27 | The Rune Guild: a reserved north-east meadow on Mori, the small guild, three recruitable companions and Chapter I | [Play](https://sukonik.github.io/codemark/versions/v0.46.22/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.22/m/) | [source](https://github.com/Sukonik/codemark/commit/2ff5704) |

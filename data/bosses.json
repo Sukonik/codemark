@@ -1090,6 +1090,72 @@
      "n": 1
     }
    ]
+  },
+  {
+   "id": "viktor_lockward",
+   "name": "Captain Viktor Lockward",
+   "dungeon": "goldstone_keep",
+   "since": "v0.46.26",
+   "flag": "viktorDefeated",
+   "hp": 520,
+   "damage": 7,
+   "speed": 64,
+   "xp": 1400,
+   "hitMs": 1300,
+   "meleeMult": 0.4,
+   "mechanic": "duel",
+   "art": "viktor_lockward",
+   "paper": true,
+   "npc": "viktor_lockward",
+   "size": [
+    44,
+    62
+   ],
+   "duel": {
+    "waveEvery": 3800,
+    "waveRange": 230,
+    "waveDmg": 5,
+    "dashEvery": 5400,
+    "dashRange": 220,
+    "dashWindup": 560,
+    "dashMult": 3.0,
+    "dashDmg": 8,
+    "guardMs": 1500,
+    "openMs": 2100
+   },
+   "intro": [
+    [
+     "Captain Viktor Lockward",
+     "You are a long way inside my keep for someone who is not on my roster. Independent adventurers. A guild with no license, and now you."
+    ],
+    [
+     "Captain Viktor Lockward",
+     "I do not hate you. I hate what a thousand of you could do to a kingdom that has finally learned to keep order. Put down your weapons and I will see you home."
+    ],
+    [
+     "",
+     "He draws a heavy longsword and raises his shield. He guards behind a wall of steel and sends a shockwave along the floor. After a dash his guard drops. Strike then."
+    ]
+   ],
+   "defeat": [
+    [
+     "Captain Viktor Lockward",
+     "Good steel. Better than I expected. Take the key. I will say this once: I follow the Crown's orders. I did not choose them."
+    ],
+    [
+     "",
+     "The captain lowers his sword. The brass cell key hangs from his belt, and he unhooks it without a word."
+    ]
+   ],
+   "gold": 400,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.46.26",
+     "item": "goldstone_cell_key",
+     "n": 1
+    }
+   ]
   }
  ]
 }

@@ -6888,6 +6888,233 @@
      ]
     }
    ]
+  },
+  {
+   "id": "the_lost_rune",
+   "title": "The Lost Rune",
+   "giver": "rai_bluewell",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "runeGuildJoined"
+    }
+   ],
+   "hint": "Rai Bluewell wants to retrace Yu's last dig and find out why Zelt took him.",
+   "done": [
+    [
+     "Rai Bluewell",
+     "The guild is whole again. Yu wrote a letter to Benji Timberwell. Go and read it. We have a lot of building to do."
+    ]
+   ],
+   "reward": {
+    "gold": 400,
+    "flags": {
+     "runeLostRuneDone": true,
+     "yuRescued": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Rai out at the Rune Guild hall on Mori.",
+     "dialog": [
+      [
+       "Rai Bluewell",
+       "Yu was arrested after the last excavation. I have been through his notes a hundred times. Something is wrong with the story the Crown tells."
+      ],
+      [
+       "Rai Bluewell",
+       "Start where he started. The dig site on the Golden Highlands. Look at the trench, the tablets and the crates. Then we will go to Zelt."
+      ]
+     ]
+    },
+    {
+     "text": "The Forbidden Runes: look over the dig site on the Golden Highlands.",
+     "wait": {
+      "flag": "runeDigDone"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        488,
+        795
+       ],
+       "name": "The Highland Excavation"
+      }
+     ],
+     "again": [
+      [
+       "Rai Bluewell",
+       "The dig is on the Golden Highlands, north of the Zelt road. Look at the trench, the tablets and the crates, in that order."
+      ]
+     ]
+    },
+    {
+     "text": "A Guild Without a License: read the three windows of the Zelt Guild Registry.",
+     "wait": {
+      "flag": "runeLic3"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        444,
+        832
+       ],
+       "name": "The Zelt Guild Registry"
+      }
+     ],
+     "again": [
+      [
+       "Rai Bluewell",
+       "The Zelt Guild Registry is on the west side of Zelt City. Read the roll, the complaint and the warrant."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Sia Ambergale what she has learned about Goldstone Keep.",
+     "wait": {
+      "flag": "runeSiaPlan"
+     },
+     "mapTargets": [
+      {
+       "npc": "sia_ambergale"
+      }
+     ],
+     "again": [
+      [
+       "Rai Bluewell",
+       "Sia has been scouting the Keep. She is at the guild hall."
+      ]
+     ]
+    },
+    {
+     "text": "The Golden Prison: enter Goldstone Keep, defeat Captain Viktor Lockward and free Yu Ashmark.",
+     "wait": {
+      "flag": "yuFreed"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        452,
+        788
+       ],
+       "name": "Goldstone Keep stair"
+      }
+     ],
+     "again": [
+      [
+       "Rai Bluewell",
+       "Goldstone Keep is north-west of Zelt City, on the Goldstone Road. The stair is in the north wall of the courtyard. The captain carries the cell key."
+      ]
+     ]
+    },
+    {
+     "text": "Four Together Again: take Yu home to the Rune Guild on Mori.",
+     "wait": {
+      "flag": "runeHome"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        283,
+        386
+       ],
+       "name": "The Rune Guild fire circle"
+      }
+     ],
+     "again": [
+      [
+       "Rai Bluewell",
+       "Bring him home. The guild hall is on the north-east meadow of Mori Island."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Rai the guild is whole again.",
+     "dialog": [
+      [
+       "Rai Bluewell",
+       "Four of us at the hearth. I did not think I would see it. Thank you for everything."
+      ],
+      [
+       "Yu Ashmark",
+       "The guild is ours again. Thank you. Whatever we build next, you have a place at the table."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a_letter_for_benji",
+   "title": "A Letter for Benji",
+   "giver": "rai_bluewell",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "runeLostRuneDone"
+    }
+   ],
+   "hint": "Yu wrote a letter to Benji Timberwell, Master Builder of Mori.",
+   "done": [
+    [
+     "Rai Bluewell",
+     "Benji is drawing the plans. When they are ready, the guild can grow."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "benjiPlansDrawn": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Read Yu Ashmark's letter.",
+     "dialog": [
+      [
+       "Yu Ashmark",
+       "Benji, old friend. The guild hall is too small for the four of us, and it will be too small for the people who come next."
+      ],
+      [
+       "Yu Ashmark",
+       "I want a larger hall, a keep for the guild's archive, a home for the four of us, a forge and an office for ruin recovery. I have written down what I think it will cost: one thousand gold."
+      ],
+      [
+       "Yu Ashmark",
+       "I know it is a large sum for a young guild. The friend who brought me home has offered to invest. Speak to them. Draw the plans, and we will build together."
+      ]
+     ]
+    },
+    {
+     "text": "Deliver the letter to Benji Timberwell at the Rune Guild yard.",
+     "wait": {
+      "flag": "benjiLetter"
+     },
+     "mapTargets": [
+      {
+       "npc": "benji_timberwell"
+      }
+     ],
+     "again": [
+      [
+       "Rai Bluewell",
+       "Benji is in the guild yard. He has the best builder's hands on Mori."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Rai that Benji has the letter.",
+     "dialog": [
+      [
+       "Rai Bluewell",
+       "Benji will draw the plans before the next season. Whatever the cost, Yu says the guild is worth it. We will let you know when it is time."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

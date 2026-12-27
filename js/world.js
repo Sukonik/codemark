@@ -632,7 +632,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.moving) setCompassHeading(Math.atan2(vx, -vy) * 180 / Math.PI);   // v0.25.3.5: the compass ribbon follows the way you walk
     tickCompassRibbon(time);
     if (this.moving) {
-      const spd = SPEED * (this.flying ? 1.6 : 1) * (this.swimming ? G.swimSpeed() : 1) * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) * (1 + G.partyPerk('sailPct') / 100) * (this.hazSlow || 1) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1) * (G.underwater() ? 1 + 0.06 * G.diveUpgrades() : 1);
+      const spd = SPEED * (1 + G.runeSpeed() / 100) * (this.flying ? 1.6 : 1) * (this.swimming ? G.swimSpeed() : 1) * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) * (1 + G.partyPerk('sailPct') / 100) * (this.hazSlow || 1) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1) * (G.underwater() ? 1 + 0.06 * G.diveUpgrades() : 1);
       if (this.time.now >= this.webUntil && this.time.now >= this.stunUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
       this.aimX = vx; this.aimY = vy;   // the way you last flew or walked: where Borook's fire goes
@@ -2949,6 +2949,13 @@ export class WorldScene extends Phaser.Scene {
       const t = foes(p.radius || 160).sort((a, b) => Math.hypot(a.x - S.pos.x, a.y - S.pos.y) - Math.hypot(b.x - S.pos.x, b.y - S.pos.y)).slice(0, p.count || 3); if (!t.length) return;
       n.powerAt = time + p.everyMs; this.float(n.s.x, n.s.y - 50, 'Daybreak', '#ffd890');
       for (const m of t) { m.by = null; ring(m.x, m.y, 0xffd890); this.hurtSlime(m, p.amount); }
+    } else if (p.kind === 'rune') {                                        // v0.46.26 Yu Ashmark, Rune Enchantments: in a fight he casts one of four timed buffs in turn. A cast only refreshes its own timer, so nothing stacks with itself.
+      if (!foes(p.radius || 240).length) return;
+      const rd = def.runes, order = p.order || Object.keys(rd), id = order[(n.runeI = ((n.runeI ?? -1) + 1) % order.length)], b = rd[id];
+      n.powerAt = time + p.everyMs; G.castRune(id, b.ms || p.durationMs || 14000);
+      const col = b.color || 0xc8d8f0, glow = (x, y, r) => { const c = this.add.circle(x, y, 10).setStrokeStyle(2, col).setDepth(9000); this.tweens.add({ targets: c, scale: r, alpha: 0, duration: 650, onComplete: () => c.destroy() }); };
+      glow(S.pos.x, S.pos.y, 5); for (const f of this.npcs) if (f !== n && G.partyIds().includes(f.id) && f.s) glow(f.s.x, f.s.y, 4);   // blue and silver rings around the party, nothing that lingers
+      n.s.setTint(0xcfe0ff); this.time.delayedCall(380, () => n.s.clearTint?.()); this.float(n.s.x, n.s.y - 54, b.name, '#cfe0ff');
     } else if (p.kind === 'encore') {                                      // v0.36.6 Misa, Encore: the song holds every nearby foe for a moment and warms you a little
       const t = foes(p.radius || 190); if (!t.length) return;
       n.powerAt = time + p.everyMs; ring(n.s.x, n.s.y, 0xffc0e0); this.float(n.s.x, n.s.y - 50, 'Encore!', '#ffd0f0');
