@@ -1615,12 +1615,14 @@ export const furnishSet = id => H2().sets.find(s => s.id === id);
 export const furnishedSets = plotId => S.land.plots[plotId]?.furnish || [];
 export const plotComfort = plotId => furnishedSets(plotId).reduce((n, id) => n + (furnishSet(id)?.comfort || 0), 0);
 export const yhHomes = () => (D.land?.plots || []).filter(p => p.place === H2().place && S.land.plots[p.id]?.done);
+export const furnishHomes = () => (D.land?.plots || []).filter(p => p.furnish && S.land.plots[p.id]?.done);   // v0.46.28: a plot with `furnish` (the Rune House) takes furniture and its morning gifts, but is not a Yuhold home
+export const furnishSetsFor = plotId => { const d = plotDef(plotId); return H2().sets.filter(s => s.plots ? s.plots.includes(plotId) : d?.place === H2().place); };
 export const yhComfort = () => yhHomes().reduce((n, p) => n + plotComfort(p.id), 0);
 export const yhNeighbors = () => H2().neighbors.filter(n => S.flags[n.flag]);
 export function furnishWhy(plotId, setId) {
   const p = S.land.plots[plotId], def = plotDef(plotId), set = furnishSet(setId);
   if (!p?.done || !def || !set) return 'Finish the home first';
-  if (def.place !== H2().place) return 'These sets are made for Yuhold homes';
+  if (!(set.plots ? set.plots.includes(plotId) : def.place === H2().place)) return 'This set is made for other homes';
   if (furnishedSets(plotId).includes(setId)) return 'Already in the home';
   if (S.gold < deal(set.price, 'property') + offsiteFee(def)) return `Needs ${deal(set.price, 'property') + offsiteFee(def)} gold`;
   for (const [k, n] of Object.entries(set.needs || {})) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;
@@ -1659,7 +1661,7 @@ function yuholdDawn() {   // neighbors move in as homes finish, leave a gift eve
     if (S.flags[n.flag] && (S.time.day + i) % 3 === 0) for (const [k, v] of Object.entries(n.gift || {})) give(k, v);
   });
   const got = {};
-  for (const p of yhHomes()) for (const id of furnishedSets(p.id)) for (const [k, v] of Object.entries(furnishSet(id)?.gives || {})) got[k] = (got[k] || 0) + v;
+  for (const p of [...yhHomes(), ...furnishHomes()]) for (const id of furnishedSets(p.id)) for (const [k, v] of Object.entries(furnishSet(id)?.gives || {})) got[k] = (got[k] || 0) + v;
   for (const [k, v] of Object.entries(got)) give(k, v);
   if (Object.keys(got).length) logEvent('Your furnished homes stocked: ' + Object.entries(got).map(([k, v]) => `${v} ${item(k)?.name || k}`).join(', '));
 }

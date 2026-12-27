@@ -1449,6 +1449,7 @@
    "grant": "runeGuildBuilt",
    "needFlag": "runeGuildBuilt",
    "unique": true,
+   "furnish": true,
    "blurb": "The shared house of the Rune Guild, built on the east side of the meadow. Free to stay in. Rest and sleep here, keep your things here, furnish it, and share the table with Yu, Mara, Rai and Sia. It does not count against your estates."
   }
  ],

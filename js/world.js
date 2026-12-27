@@ -1460,6 +1460,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'dungeon' || t.kind === 'dungeonExit' || t.kind === 'valve' || t.kind === 'cell') return useDungeonTarget(this, t);
     if (t.kind === 'door') {
       const k = t.ref.kind;
+      if (t.ref.lockedUnless && !G.S.flags[t.ref.lockedUnless]) return dialog([['', t.ref.closedText || 'The door is closed for now.']]);   // v0.46.28: palace rooms that open with royal progress
       if (t.ref.id === 'silver_shop' && !G.mansionOwned()) dialog([['Notice', 'The Silver Shop is vacant. Boards on the windows. A notice: "To let, through the owner of the Silver Mansion next door."']]);
       else if (k === 'shop' && G.bathFor(t.ref.id)) this.bathDoor(t.ref);   // v0.43.2: the bathhouses are walk-in now
       else if (k === 'store' || k === 'tavern' || k === 'shop') { const sc = G.D.biz?.shops?.[t.ref.id]; if (sc?.needsFlag && !G.S.flags[sc.needsFlag]) return toast(sc.locked || 'Closed to you for now.', ''); openShop(t.ref.id); }

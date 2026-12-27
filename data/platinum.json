@@ -1510,6 +1510,19 @@
    "toast": "The Rune Guild is together again."
   },
   {
+   "id": "sign_rune_keep_archive",
+   "x": 275,
+   "y": 374,
+   "title": "The Rune Keep archive",
+   "needFlag": "runeGuildBuilt",
+   "needText": "The keep is not finished yet.",
+   "lines": [
+    "The archive on the Rune Keep's upper floor: shelves of Rai's translations, Yu's survey maps and the recovered Highland tablets, each in its own sleeve.",
+    "The shelf nearest the stairs is labelled: For the guild, for Mori, for whoever needs a safe place. Nothing in here is for sale."
+   ],
+   "toast": "You look through the archive."
+  },
+  {
    "id": "sign_rune_cy_post",
    "x": 275,
    "y": 377,
@@ -1536,17 +1549,84 @@
    "toast": "You read the courtyard notices."
   },
   {
-   "id": "sign_rune_keep_archive",
-   "x": 275,
-   "y": 374,
-   "title": "The Rune Keep archive",
-   "needFlag": "runeGuildBuilt",
-   "needText": "The keep is not finished yet.",
+   "id": "sign_mk_roads_w",
+   "x": 387,
+   "y": 721,
+   "title": "Roads out of Markmel: west",
    "lines": [
-    "The archive on the Rune Keep's upper floor: shelves of Rai's translations, Yu's survey maps and the recovered Highland tablets, each in its own sleeve.",
-    "The shelf nearest the stairs is labelled: For the guild, for Mori, for whoever needs a safe place. Nothing in here is for sale."
-   ],
-   "toast": "You look through the archive."
+    "Painted arms on a post: WEST to Melos Harbor and the Southern Ferry. SOUTH to Tidewatch. NORTH-EAST to the Royal Palace.",
+    "A cart lane runs beside the road for wagons. Please keep the footpath clear for the Guard."
+   ]
+  },
+  {
+   "id": "sign_mk_roads_e",
+   "x": 437,
+   "y": 725,
+   "title": "Roads out of Markmel: east",
+   "lines": [
+    "Painted arms on a post: EAST to Orchard End. NORTH to the Barracks and the Royal Stables. WEST to the city.",
+    "A note tacked below: Orchard End cider, by the barrel. Ask at the barn."
+   ]
+  },
+  {
+   "id": "sign_mk_districts",
+   "x": 414,
+   "y": 725,
+   "title": "The districts of Markmel",
+   "lines": [
+    "A carved map by the plaza: ROYAL DISTRICT to the north, the Palace and its gardens. CHAMPIONS' DISTRICT to the east, with the training grounds and the Guard. MERCHANT and GARDEN districts to the south. RESIDENTIAL to the south-west. The TEMPLE DISTRICT and the Healing House to the south-east.",
+    "The Palace Courtyard is the wide paved square just north of the plaza. Please do not park carts there."
+   ]
+  },
+  {
+   "id": "sign_mk_training",
+   "x": 437,
+   "y": 719,
+   "title": "The Royal Training Grounds",
+   "lines": [
+    "A broad yard of beaten earth with practice posts, a sparring ring marked in chalk and a rack of wooden swords. A board reads: Instruction by Ela Veyrune. Reno Cutman and the Guard practice here in the afternoons.",
+    "Anyone is welcome to watch. Fighters are asked to bandage their own wounds."
+   ]
+  },
+  {
+   "id": "sign_mk_archery",
+   "x": 443,
+   "y": 711,
+   "title": "The Archery Grounds",
+   "lines": [
+    "Straw targets at forty, sixty and eighty paces and a bench for the archers. Ivan Arowknee keeps the range.",
+    "A small notice: Retrieve your own arrows. Ivan will know if you do not."
+   ]
+  },
+  {
+   "id": "sign_mk_fountain",
+   "x": 418,
+   "y": 737,
+   "title": "The Garden fountain",
+   "lines": [
+    "A round stone fountain with a bronze lion that has lost its tail, which the children say it did to a dragon.",
+    "Coins in the basin are collected each spring for the Healing House."
+   ]
+  },
+  {
+   "id": "sign_mk_royal_gardens",
+   "x": 395,
+   "y": 704,
+   "title": "The Royal Gardens",
+   "lines": [
+    "Clipped hedges, a rose walk and a fountain in the middle of a stone lawn. The Queen walks here in the evenings, and the guards pretend not to see when she takes off her shoes.",
+    "A small brass plaque: This garden belongs to everyone who treats it kindly."
+   ]
+  },
+  {
+   "id": "sign_mk_courtyard",
+   "x": 403,
+   "y": 715,
+   "title": "The Palace Courtyard",
+   "lines": [
+    "A wide paved court between the palace and the Council wing. Banners are hung here for festivals and the Guard parades here at dawn.",
+    "The stones around the middle are paler than the rest. Old Percy says that is where kings are crowned, and where, long ago, a rebel once stood on a barrel."
+   ]
   }
  ],
  "stones": [

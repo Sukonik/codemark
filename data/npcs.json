@@ -24159,6 +24159,24 @@
        "I will stop. I will tell the Queen myself, and I will not run. Ivan Arowknee can keep an eye on me until the court decides what a rector who sold the guard rotation is worth."
       ]
      ]
+    },
+    {
+     "if": [
+      "palPenn"
+     ],
+     "unless": [
+      "palaceConspiracyKnownDone"
+     ],
+     "lines": [
+      [
+       "Rector Aldous Penn",
+       "I sit at the foot of the table now, and Ivan Arowknee sits behind me. I deserve it. I vote on nothing that touches the Guard or the harbor."
+      ],
+      [
+       "Rector Aldous Penn",
+       "The Queen has not dismissed me. I do not know whether to be grateful or afraid. I try to be useful, which is the only thing left that is mine."
+      ]
+     ]
     }
    ]
   },
@@ -24983,6 +25001,22 @@
       ]
      ]
     }
+   ],
+   "sched": [
+    {
+     "from": 8,
+     "to": 19,
+     "x": 401,
+     "y": 724,
+     "where": "The Throne Room, the Royal Palace"
+    },
+    {
+     "from": 19,
+     "to": 8,
+     "x": 395,
+     "y": 705,
+     "where": "The Royal Gardens"
+    }
    ]
   },
   {
@@ -25029,6 +25063,22 @@
        "I do not know who wrote them. I only know they were sent through the same channel that carries every sealed letter in this palace. If you find the one who carries the letters, you will find the road back to me."
       ]
      ]
+    }
+   ],
+   "sched": [
+    {
+     "from": 8,
+     "to": 17,
+     "x": 405,
+     "y": 732,
+     "where": "The Crown Inn"
+    },
+    {
+     "from": 17,
+     "to": 8,
+     "x": 424,
+     "y": 740,
+     "where": "The public gardens"
     }
    ]
   },
@@ -25077,6 +25127,29 @@
       ]
      ]
     }
+   ],
+   "sched": [
+    {
+     "from": 6,
+     "to": 12,
+     "x": 422,
+     "y": 724,
+     "where": "The Champions' Hall"
+    },
+    {
+     "from": 12,
+     "to": 18,
+     "x": 438,
+     "y": 718,
+     "where": "The Royal Training Grounds"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 422,
+     "y": 724,
+     "where": "The Champions' Hall"
+    }
    ]
   },
   {
@@ -25099,7 +25172,23 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "sched": [
+    {
+     "from": 6,
+     "to": 18,
+     "x": 442,
+     "y": 709,
+     "where": "The Archery Grounds"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 428,
+     "y": 724,
+     "where": "The Champions' Hall"
+    }
+   ]
   },
   {
    "id": "talia_coontree",
@@ -25167,6 +25256,22 @@
        "Cana Ivycourt dines in every great house in the Territories. Ask her whose table the Rector has been sitting at. Then read the Council's minute book, east side of the Council House."
       ]
      ]
+    }
+   ],
+   "sched": [
+    {
+     "from": 8,
+     "to": 17,
+     "x": 428,
+     "y": 732,
+     "where": "The Council House"
+    },
+    {
+     "from": 17,
+     "to": 8,
+     "x": 431,
+     "y": 703,
+     "where": "The Palace Archives"
     }
    ]
   },
@@ -26207,8 +26312,8 @@
   {
    "id": "dalan_wrenfield",
    "name": "Dalan Wrenfield",
-   "x": 406,
-   "y": 716,
+   "x": 411,
+   "y": 719,
    "cloak": "#5a4a6a",
    "skin": "#c89468",
    "role": "Royal Messenger of Markmel",
@@ -26224,8 +26329,8 @@
     {
      "from": 6,
      "to": 19,
-     "x": 406,
-     "y": 716,
+     "x": 411,
+     "y": 719,
      "where": "Markmel Royal Palace gate, Markmel City"
     },
     {
@@ -26418,6 +26523,210 @@
     "We are putting the shared house on the east side. Four bedrooms, one big kitchen and a very long table.",
     "A guild that eats together stays together. That is Benji's rule, and mine."
    ]
+  },
+  {
+   "id": "elric_salvewick",
+   "name": "Elric Salvewick",
+   "x": 437,
+   "y": 740,
+   "cloak": "#3a7a6a",
+   "skin": "#d8a878",
+   "role": "Royal Physician",
+   "where": "Markmel City, Markmel Kingdom",
+   "proposed": true,
+   "still": true,
+   "bio": "Royal Physician of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel",
+   "lines": [
+    "Elric Salvewick, Royal Physician. If it bleeds, aches or itches, I have an opinion.",
+    "The Healing House is open to everyone. The only rule is that I get to be right about the tea.",
+    "Mind the herbs by the gate. One of them is a salve and one of them is an unpleasant surprise. I would rather you did not test which."
+   ]
+  },
+  {
+   "id": "corliss_coinwright",
+   "name": "Corliss Coinwright",
+   "x": 417,
+   "y": 712,
+   "cloak": "#7a6a2a",
+   "skin": "#d8a878",
+   "role": "Royal Treasurer",
+   "where": "Markmel City, Markmel Kingdom",
+   "proposed": true,
+   "still": true,
+   "bio": "Royal Treasurer of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel",
+   "lines": [
+    "Corliss Coinwright, Royal Treasurer. I count what Markmel has and what Markmel owes, and the second number is always bigger.",
+    "A kingdom is a ledger with a flag on it. Nobody likes the ledger, and everybody likes the flag.",
+    "If you ever find a coin in the palace that is not in my books, kindly bring it to me. It will be a very interesting day."
+   ]
+  },
+  {
+   "id": "odilia_quillmark",
+   "name": "Odilia Quillmark",
+   "x": 427,
+   "y": 710,
+   "cloak": "#5a6a8a",
+   "skin": "#e0b898",
+   "role": "Royal Historian",
+   "where": "Markmel City, Markmel Kingdom",
+   "proposed": true,
+   "still": true,
+   "bio": "Royal Historian of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel",
+   "lines": [
+    "Odilia Quillmark, Royal Historian. I write down what happened, which is quite different from what people remember.",
+    "The Rift Cataclysm filled four volumes. The shelf by the door holds the volume nobody has asked for yet.",
+    "History is not what the victors say. It is what the clerks kept, and I keep everything."
+   ]
+  },
+  {
+   "id": "ela_veyrune",
+   "name": "Ela Veyrune",
+   "x": 434,
+   "y": 716,
+   "cloak": "#3a4a7a",
+   "skin": "#e0b898",
+   "role": "Royal Knight and sword instructor",
+   "where": "Markmel City, Markmel Kingdom",
+   "proposed": true,
+   "still": true,
+   "bio": "Royal Knight and sword instructor of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel",
+   "lines": [
+    "Ela Veyrune, Royal Knight. I teach the Guard the sword, and anyone else who can stand still long enough.",
+    "A sword is not about strength. It is about the half-second before the other person has decided. I teach the half-second.",
+    "If you want a duel, say so plainly. If you want a lesson, bring your own bandages."
+   ],
+   "prospect": true
+  },
+  {
+   "id": "sada_tidebreaker",
+   "name": "Sada Tidebreaker",
+   "x": 408,
+   "y": 712,
+   "cloak": "#2a6a8a",
+   "skin": "#8a9aa8",
+   "role": "Coastal beastfolk warrior",
+   "where": "Markmel City, Markmel Kingdom",
+   "proposed": true,
+   "still": true,
+   "bio": "Coastal beastfolk warrior of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel",
+   "lines": [
+    "Sada Tidebreaker. I come from the cold coast, where you swim before you can walk and fight before you can swim.",
+    "A spear and a strong current will do more than a ship's captain with a speech. Ask me about the reefs, if you like.",
+    "The bay is calm now, but I have seen it go grey in a quarter of an hour. Never trust still water."
+   ],
+   "prospect": true
+  },
+  {
+   "id": "fal_whiteclaw",
+   "name": "Fal Whiteclaw",
+   "x": 445,
+   "y": 725,
+   "cloak": "#8a5a2a",
+   "skin": "#d8a060",
+   "role": "Tigerfolk martial artist",
+   "where": "Markmel City, Markmel Kingdom",
+   "proposed": true,
+   "still": true,
+   "bio": "Tigerfolk martial artist of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel",
+   "lines": [
+    "Fal Whiteclaw. I fight with my hands and my feet, and I fight for my family. That is the whole list.",
+    "My sister heals people. I make sure they do not need it more than once. We make a good pair.",
+    "Do not mistake the quiet for peace. I am only waiting for someone who will make me stand up."
+   ],
+   "prospect": true
+  },
+  {
+   "id": "asha_whiteclaw",
+   "name": "Asha Whiteclaw",
+   "x": 441,
+   "y": 739,
+   "cloak": "#3a7a6a",
+   "skin": "#d8a060",
+   "role": "Tigerfolk healer",
+   "where": "Markmel City, Markmel Kingdom",
+   "proposed": true,
+   "still": true,
+   "bio": "Tigerfolk healer of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel",
+   "lines": [
+    "Asha Whiteclaw, healer. Fal is my older brother, and the loudest of my patients.",
+    "A ward is a small, kind wall around somebody. I have built a great many of them.",
+    "If you are hurt, sit. If you are tired, sit. If you are fine, sit anyway. Nobody here is that fine."
+   ],
+   "prospect": true
+  },
+  {
+   "id": "syna_threadwell",
+   "name": "Syna Threadwell",
+   "x": 409,
+   "y": 741,
+   "cloak": "#5a3a8a",
+   "skin": "#e0b898",
+   "role": "Rune tailor and magical artisan",
+   "where": "Markmel City, Markmel Kingdom",
+   "proposed": true,
+   "still": true,
+   "bio": "Rune tailor and magical artisan of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel",
+   "lines": [
+    "Syna Threadwell. I sew a charm into every hem, and the best charms are the ones that nobody notices.",
+    "A coat that keeps the cold off is craft. A coat that keeps the cold off and the worry off is magic. I do both for the same price.",
+    "Bring me thread, bring me a good idea and a little patience. I will bring the needle."
+   ],
+   "prospect": true
+  },
+  {
+   "id": "oma_hengen",
+   "name": "Oma Hengen",
+   "x": 420,
+   "y": 742,
+   "cloak": "#6a5a4a",
+   "skin": "#d8a878",
+   "role": "Veteran martial arts instructor",
+   "where": "Markmel City, Markmel Kingdom",
+   "proposed": true,
+   "still": true,
+   "bio": "Veteran martial arts instructor of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel",
+   "lines": [
+    "Oma Hengen. I have been hitting things and being hit since before your grandmother was born. It is a long and bruised career.",
+    "The fist is the last argument. The first is a calm face and open hands. I have never lost a calm face.",
+    "Come to the gardens at dawn. I am doing my forms there, and I will correct yours for free if you are wrong. You will be wrong."
+   ],
+   "prospect": true
   }
  ]
 }

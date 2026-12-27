@@ -176,5 +176,10 @@
     "The Rune Guild Restored. Achievement unlocked. Expanded facilities available."
    ]
   }
+ },
+ "occupation": {
+  "refuge": "rune_keep",
+  "fallback": "rune_guild_hall",
+  "note": "During the future Mori liberation the Rune Keep (if built) is the resistance headquarters; players who never rebuilt use the original hall. Guild ownership, payments and construction state are never changed by it."
  }
 }
