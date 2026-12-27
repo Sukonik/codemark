@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Rune Guild Reborn (v0.46.27)
+
+The Rune Guild Reborn.
+
 ## The Lost Rune (v0.46.26)
 
 The Lost Rune.

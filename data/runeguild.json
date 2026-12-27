@@ -22,36 +22,6 @@
    "Z"
   ],
   [
-   269,
-   378,
-   "ψ"
-  ],
-  [
-   270,
-   370,
-   "ƒ"
-  ],
-  [
-   271,
-   368,
-   "ʒ"
-  ],
-  [
-   278,
-   377,
-   "c"
-  ],
-  [
-   279,
-   378,
-   "c"
-  ],
-  [
-   280,
-   376,
-   "ʒ"
-  ],
-  [
    284,
    375,
    "ʒ"
@@ -60,11 +30,6 @@
    285,
    378,
    "ƒ"
-  ],
-  [
-   286,
-   372,
-   "ψ"
   ],
   [
    286,
@@ -155,5 +120,61 @@
   "mara_ironpetal",
   "rai_bluewell",
   "sia_ambergale"
- ]
+ ],
+ "facilities": {
+  "hall_expansion": {
+   "footprint": "hall_expansion",
+   "building": "rune_guild_wing"
+  },
+  "rune_keep": {
+   "footprint": "rune_keep",
+   "building": "rune_keep"
+  },
+  "ruin_office": {
+   "footprint": "ruin_office",
+   "building": "rune_ruin_office"
+  },
+  "blacksmith": {
+   "footprint": "blacksmith",
+   "building": "rune_blacksmith"
+  },
+  "rune_house": {
+   "footprint": "rune_house",
+   "plot": "rg_rune_house"
+  }
+ },
+ "build": {
+  "cost": 1000,
+  "minutes": 1440,
+  "builder": "benji_timberwell"
+ },
+ "mail": {
+  "offer": {
+   "from": "Benji Timberwell",
+   "place": "Mori Island",
+   "subject": "Reconstruction of the Rune Guild",
+   "body": [
+    "I've received Yu Ashmark's letter regarding the expansion of the Rune Guild.",
+    "He tells me we have you to thank for bringing him home. I've completed my inspection of the grounds, and our builders are ready to commence development.",
+    "We can double the size of the existing guild hall and construct a keep, shared residence, blacksmith station and artifact recovery office.",
+    "With your contribution of 1,000 gold, we can begin construction immediately.",
+    "You may visit me on Mori Island or wire your contribution directly through the banking network. There is no need to interrupt your travels. Type bank in this Terminal to see the details.",
+    "I'll notify you when construction is complete.",
+    "Benji Timberwell"
+   ]
+  },
+  "done": {
+   "from": "Benji Timberwell",
+   "place": "Mori Island",
+   "subject": "The Rune Guild Reborn",
+   "body": [
+    "Construction is complete!",
+    "The new guild hall, Rune Keep, residence, blacksmith station and Ruin Recovery Office are ready for use.",
+    "Yu and his companions are already settling into their new home.",
+    "Your contribution made this possible. Return to Mori whenever your travels allow.",
+    "Benji Timberwell",
+    "The Rune Guild Restored. Achievement unlocked. Expanded facilities available."
+   ]
+  }
+ }
 }

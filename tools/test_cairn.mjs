@@ -19,7 +19,7 @@ assert.equal(W.width, 920);   // v0.27.4 Gate Isles +110 columns, v0.29 Twelve I
 assert.equal(W.rows[21][18], 'P'); assert.equal(W.buildings.find(b => b.id === 'store').x, 24); assert.equal(W.buildings.find(b => b.id === 'tavern').x, 8);   // Emberwell did not move; Saltby and Cairn were widened
 const solid = new Set('TRWb~H'), seen = new Set(), q = [[W.spawn[0], W.spawn[1]]];
 const blocked = new Set();
-for (const b of W.buildings) for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) blocked.add(y * W.width + x);
+for (const b of W.buildings.filter(b => !b.hideFlag)) for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) blocked.add(y * W.width + x);
 while (q.length) { const [x, y] = q.pop(), k = y * W.width + x; if (x < 0 || y < -NH || x >= W.width || y >= W.height || seen.has(k) || solid.has(tile(x, y)) || blocked.has(k)) continue; seen.add(k); q.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
 const cairn = W.places.find(p => p.id === 'cairn'); assert.ok(cairn);
 for (const b of W.buildings.filter(b => b.y >= 50 && b.x < 124)) assert.ok(seen.has(b.door[1] * W.width + b.door[0]), `${b.id} reachable on foot from the spawn`);

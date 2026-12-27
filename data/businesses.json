@@ -17025,6 +17025,34 @@
     18
    ],
    "closed": "The shutters are down. Rai opens at 9 am and closes at 6 pm."
+  },
+  "rune_ruin_office": {
+   "keeper": "Rai Bluewell",
+   "greeting": "Bring me what the ruins gave up. I will tell you what it is, and Sia will tell you where to look for more.",
+   "proposed": true,
+   "ruin": true,
+   "buys": [
+    "weathered_rune_fragment",
+    "ancient_rune_fragment",
+    "ruined_jewelry",
+    "runic_tablet",
+    "enchanted_relic",
+    "royal_ruin_insignia",
+    "prismatic_rune_core"
+   ],
+   "sells": [],
+   "hours": [
+    6,
+    22
+   ],
+   "closed": "The shutters are down."
+  },
+  "rune_blacksmith": {
+   "keeper": "Mara Ironpetal",
+   "greeting": "The anvil is warm. Choose a blade, or ask me what the runes do to it.",
+   "proposed": true,
+   "buys": [],
+   "sells": []
   }
  },
  "investments": [

@@ -1521,6 +1521,18 @@
     "type": "guild",
     "id": "swamp_guides"
    }
+  },
+  {
+   "id": "quest:rune_guild_restored",
+   "category": "quest",
+   "name": "The Rune Guild Restored",
+   "icon": "tower",
+   "description": "Fund the Rune Guild's reconstruction and see it rebuilt on Mori Island.",
+   "text": "The Rune Guild Restored. Benji's builders finished the new hall, keep, house, forge and office on Mori Island.",
+   "when": {
+    "type": "flag",
+    "id": "runeGuildBuilt"
+   }
   }
  ],
  "box": {

@@ -5714,6 +5714,78 @@
    "icon": "gem",
    "cat": "quest",
    "blurb": "Rai Bluewell's Highland inscription translations, taken back from the Keep's research chamber. DRAFT."
+  },
+  {
+   "id": "weathered_rune_fragment",
+   "name": "Weathered Rune Fragment",
+   "value": 15,
+   "color": "#8a8a98",
+   "icon": "gem",
+   "cat": "other",
+   "blurb": "A chip of old stone with half a rune on it. The Ruin Recovery Office buys it for 15 gold. DRAFT."
+  },
+  {
+   "id": "ancient_rune_fragment",
+   "name": "Ancient Rune Fragment",
+   "value": 35,
+   "color": "#a8a8c0",
+   "icon": "gem",
+   "cat": "other",
+   "blurb": "A clean fragment of an older script, still faintly warm. The Ruin Recovery Office buys it for 35 gold. DRAFT."
+  },
+  {
+   "id": "ruined_jewelry",
+   "name": "Ruined Jewelry",
+   "value": 60,
+   "color": "#c8a858",
+   "icon": "gem",
+   "cat": "other",
+   "blurb": "A tarnished ring or brooch from a ruin, worth restoring. The Ruin Recovery Office buys it for 60 gold. DRAFT."
+  },
+  {
+   "id": "runic_tablet",
+   "name": "Runic Tablet",
+   "value": 100,
+   "color": "#8a98b8",
+   "icon": "gem",
+   "cat": "other",
+   "blurb": "A flat stone tablet with a legible line of runes. The Ruin Recovery Office buys it for 100 gold. DRAFT."
+  },
+  {
+   "id": "enchanted_relic",
+   "name": "Enchanted Relic",
+   "value": 180,
+   "color": "#6a8ae0",
+   "icon": "gem",
+   "cat": "other",
+   "blurb": "A relic that still hums with an old enchantment. The Ruin Recovery Office buys it for 180 gold. DRAFT."
+  },
+  {
+   "id": "royal_ruin_insignia",
+   "name": "Royal Ruin Insignia",
+   "value": 250,
+   "color": "#d8b848",
+   "icon": "gem",
+   "cat": "other",
+   "blurb": "A badge of a long-lost royal house, cut in gold and silver. The Ruin Recovery Office buys it for 250 gold. DRAFT."
+  },
+  {
+   "id": "prismatic_rune_core",
+   "name": "Prismatic Rune Core",
+   "value": 500,
+   "color": "#c88af0",
+   "icon": "gem",
+   "cat": "other",
+   "blurb": "A crystal core that throws every color of light. The Rune Guild prizes these above all. The Ruin Recovery Office buys it for 500 gold. DRAFT."
+  },
+  {
+   "id": "ruin_find",
+   "name": "Unsorted ruin find",
+   "value": 0,
+   "color": "#a8a090",
+   "icon": "pile",
+   "cat": "other",
+   "blurb": "A bundle of fragments from a chest or a ruin boss. Rai Bluewell identifies them at the Ruin Recovery Office. DRAFT."
   }
  ],
  "fishing": {

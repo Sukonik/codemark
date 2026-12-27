@@ -84,7 +84,8 @@ export class WorldScene extends Phaser.Scene {
     this.solid = new Uint8Array(this.cols * this.rows);
     ALLROWS.forEach((r, yy) => [...r].forEach((ch, x) => { const y = yy - this.oy; if (SOLID.has(ch)) this.solid[(y + this.oy) * this.cols + x] = 1; }));
     const block = (x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[(j + this.oy) * this.cols + i] = 1; };
-    W.buildings.forEach(b => block(b.x, b.y, b.w, b.h));
+    this.bldOn = b => (!b.needFlag || !!G.S.flags[b.needFlag]) && !(b.hideFlag && G.S.flags[b.hideFlag]);   // v0.46.27: Rune Guild construction sites and finished buildings appear when their flags say so
+    this.blockTiles = block; W.buildings.forEach(b => { if (this.bldOn(b)) block(b.x, b.y, b.w, b.h); });
     W.pois.forEach(p => block(p.x, p.y, p.w, p.h));
 
     // Towns can be re-laid out between versions. If a saved position is now inside a wall, step out to the nearest open tile.
@@ -125,7 +126,8 @@ export class WorldScene extends Phaser.Scene {
     this.nudgePlayerOut();
 
     // buildings, lamps, shrine
-    W.buildings.forEach(b => { this.add.image(b.x * T - 4, b.y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((b.y + b.h) * T); if (b.crest === 'lion') this.add.image((b.door[0] + 0.5) * T + 38, (b.y + b.h) * T - 42, 'crest_lion').setDepth((b.y + b.h) * T + 1).setScale(0.78); });   // v0.40.9.6: the Lion's Mane Inn and the Lionheart Guild wear the lion crest
+    this.gated = [];
+    W.buildings.forEach(b => { const gim = this.add.image(b.x * T - 4, b.y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((b.y + b.h) * T); if (b.needFlag || b.hideFlag) { this.gated.push({ b, im: gim, on: this.bldOn(b) }); gim.setVisible(this.bldOn(b)); } if (b.crest === 'lion') this.add.image((b.door[0] + 0.5) * T + 38, (b.y + b.h) * T - 42, 'crest_lion').setDepth((b.y + b.h) * T + 1).setScale(0.78); });   // v0.40.9.6: the Lion's Mane Inn and the Lionheart Guild wear the lion crest
     this.lamps = W.lamps.map(([x, y]) => {
       this.add.image(x * T + 16, y * T + 30, 'lamp').setOrigin(0.5, 1).setDepth(y * T + 30);
       return this.add.image(x * T + 16, y * T + 6, 'glow').setBlendMode('ADD').setScale(0.6).setDepth(5000).setAlpha(0);
@@ -356,12 +358,13 @@ export class WorldScene extends Phaser.Scene {
         n.relocKey = n.relocate.flag; n.x = n.relocate.x; n.y = n.relocate.y; n.where = n.relocate.where || n.where; n.rx = undefined; n.ry = undefined; const d0 = G.D.npcs.npcs.find(q => q.id === n.id); if (d0 && d0 !== n) { d0.x = n.x; d0.y = n.y; d0.where = n.where; } if (n.s) n.s.setPosition(n.x * T + 16, n.y * T + 28).setDepth(n.y * T + 28); continue;
       }
       if (!n.sched || party.includes(n.id) || wait[n.id]) continue;
-      const e = n.sched.find(q => q.from < q.to ? hr >= q.from && hr < q.to : hr >= q.from || hr < q.to); if (!e || n.schedKey === e.where) continue;
+      const e = n.sched.find(q => (!q.needFlag || G.S.flags[q.needFlag]) && (q.from < q.to ? hr >= q.from && hr < q.to : hr >= q.from || hr < q.to)); if (!e || n.schedKey === e.where) continue;
       n.schedKey = e.where; n.x = e.x; n.y = e.y; n.where = e.where; n.rx = undefined; n.ry = undefined;
       const d = G.D.npcs.npcs.find(q => q.id === n.id); if (d) { d.x = e.x; d.y = e.y; d.where = e.where; }
       if (e.lines) { n.homeLines ||= n.lines; n.lines = e.lines; n.i = -1; if (d) d.lines = e.lines; } else if (n.homeLines) { n.lines = n.homeLines; n.i = -1; if (d) d.lines = n.homeLines; n.homeLines = null; }   // v0.46.3: beach talk
       if (n.s) n.s.setPosition(e.x * T + 16, e.y * T + 28).setDepth(e.y * T + 28);
     }
+    for (const g of this.gated || []) { const on = this.bldOn(g.b); if (on !== g.on) { g.on = on; g.im.setVisible(on); for (let j = g.b.y; j < g.b.y + g.b.h; j++) for (let i = g.b.x; i < g.b.x + g.b.w; i++) this.solid[(j + this.oy) * this.cols + i] = on ? 1 : 0; } }   // v0.46.27
     this.festivalTick();
     for (const [im, d] of this.beachDecor || []) im.setVisible(G.inHours(hr, d.hours));      // v0.46.3: the bonfire and string lights come out in the evening
     for (const sg of this.allSigns()) if (sg.away) this.signSprites?.[sg.id]?.setVisible(G.awayAtBeach(sg.away));
@@ -1361,7 +1364,7 @@ export class WorldScene extends Phaser.Scene {
     for (const n of this.npcs) if (n.s.visible && !S.markbook.met[n.id] && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
     if (!best) dungeonTargets(this, consider, dist);
     if (!best) for (const b of G.D.world.buildings) if (b.kind === 'base') consider({ kind: 'base', ref: b, label: 'Scout' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 56);
-    if (!best) for (const b of [...G.D.world.buildings.filter(x => x.kind !== 'base'), ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
+    if (!best) for (const b of [...G.D.world.buildings.filter(x => x.kind !== 'base' && this.bldOn(x)), ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
     if (!best) for (const n of G.notesList()) consider({ kind: 'note', ref: n, label: 'Read' }, dist(n.x * T + 16, n.y * T + 16), 44);
     if (!best) for (const d of G.D.land?.plots || []) consider({ kind: 'sign', ref: d, label: 'Read' }, dist((d.rect[0]) * T + 16, (d.rect[1] + d.rect[3]) * T + 8), 40);
     if (!best) consider({ kind: 'shrine', label: 'Touch' }, dist(this.shrine.x, this.shrine.y + T + 8), 56);
@@ -2023,6 +2026,7 @@ export class WorldScene extends Phaser.Scene {
     this.plotObjs = []; this.plotDoors = [];
     const keep = (o) => { this.plotObjs.push(o); return o; };
     for (const def of defs) {
+      if (def.needFlag && !S.flags[def.needFlag] && !S.land?.plots[def.id]) continue;   // v0.46.27: the Rune House does not appear until the guild is built
       const [x, y, w, h] = def.rect, own = S.land?.plots[def.id];
       keep(this.add.image(x * T + 16, (y + h) * T + 34, own ? 'sign_own' : def.marked === false ? 'sign_island' : 'sign').setOrigin(0.5, 1).setDepth((y + h) * T + 34));
       for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[(j + this.oy) * this.cols + i] = own?.done || def.showBuilt ? 1 : 0;

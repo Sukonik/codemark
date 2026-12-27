@@ -9,7 +9,7 @@ const out = (...lines) => ({ lines });
 
 const COMMANDS = {
   help: () => out('Commands:', '  help          this list', '  status        who and what you are', '  spells        your terminal entries',
-    '  learn <id>    learn an entry you have been given', '  use <id>      choose the spell your magic key casts', '  cast <id>     cast a learned spell', '  clear         clear the screen'),
+    '  learn <id>    learn an entry you have been given', '  use <id>      choose the spell your magic key casts', '  cast <id>     cast a learned spell', '  mail          your incoming correspondence', '  read <n>      read a message', '  bank          the Banking Network', '  wire <amount> send a payment', '  clear         clear the screen'),
   status: () => {
     const S = G.S, p = S.profile;
     return out(`House ${S.house}, ${S.hero}`, `Origin: ${p.originCity || 'unrecorded'}`, `Path: ${p.path ? G.pathInfo(p.path).name : 'undecided'}`,
@@ -33,6 +33,31 @@ const COMMANDS = {
     if (!G.S.magic.known.includes(id)) return out(`You have not learned ${sp.name}.`);
     G.S.magic.active = id; G.autosave(); return out(`Your magic key now casts ${sp.name}.`);
   },
+  mail: () => {
+    const L = G.mailList(); if (!L.length) return out('CODEMARK Terminal', 'Incoming correspondence', '', 'No messages.');
+    return out('CODEMARK Terminal', 'Incoming correspondence', '', ...L.map((m, i) => `${i + 1}. ${m.read ? '     ' : '[NEW]'} From: ${m.from}  Subject: ${m.subject}`), '', 'Type: read <number>');
+  },
+  read: args => {
+    const n = Number(args[0]); if (!n) return out('Usage: read <number>   (type mail for the list)');
+    const m = G.readMail(n); if (!m) return out(`No message ${n}.`);
+    return out('CODEMARK Terminal', `${m.from} · ${m.place}`, '', `Subject: ${m.subject}`, '', ...m.body.flatMap(p => [p, '']));
+  },
+  bank: () => {
+    const R = G.S.runeGuild, st = G.runeStatus(), c = G.RGB().cost;
+    const base = ['Banking Network', '', `Available balance   ${G.S.gold.toLocaleString('en-US')} G`];
+    if (st === 'none') return out(...base, '', 'No payments are waiting for you.');
+    if (st === 'offered') return out(...base, `Required investment  ${c.toLocaleString('en-US')} G`, 'Recipient            Benji Timberwell, Mori Construction', 'Project              Rune Guild Expansion', '', `Type: wire ${c}     to send it from here`, 'Type: later         to decide later', 'Or pay Benji in person at the Rune Guild.');
+    if (st === 'building') return out(...base, '', `Rune Guild Expansion: paid (${R.via === 'wire' ? 'by wire' : 'in person'}). Construction finishes in about ${G.runeHoursLeft()} hours.`);
+    return out(...base, '', 'Rune Guild Expansion: paid and complete.');
+  },
+  wire: args => {
+    const n = Number(args[0]); const st = G.runeStatus(); if (st === 'none') return out('There is nothing to wire money to yet.');
+    if (st !== 'offered') return out('That project is already paid for. You will not be charged twice.');
+    if (n !== G.RGB().cost) return out(`The Rune Guild Expansion needs exactly ${G.RGB().cost} G. Type: wire ${G.RGB().cost}`);
+    const r = G.runeInvest('wire'); if (!r.ok) return out(r.msg);
+    return out('Banking Network', '', `Wired ${G.RGB().cost} G to Benji Timberwell, Mori Construction.`, 'Project: Rune Guild Expansion', 'Construction begins now and takes one day. I will message you when it is done.');
+  },
+  later: () => G.runeStatus() === 'offered' ? out('Postponed. The Rune Guild stays open as it is. Type bank when you are ready.') : out('Nothing is waiting for a decision.'),
   cast: (args, ctx) => {
     const id = args[0]; if (!id) return out('Usage: cast <id>');
     const sp = G.spell(id); if (!sp) return out(`Unknown entry: ${id}`);

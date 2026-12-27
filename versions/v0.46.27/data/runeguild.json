@@ -1,0 +1,180 @@
+{
+ "_note": "v0.46.22 (DRAFT). The Rune Guild on Mori Island. One guild identity and one set of coordinates for both stages: Stage I (small guild) stands on the southern edge of the meadow; the reserved area stays natural grass and decor until the Stage II expansion (1,000 G, after Yu Ashmark is rescued). Planned footprints are x0,y0,x1,y1 tiles.",
+ "id": "rune",
+ "name": "The Rune Guild",
+ "stage": 1,
+ "meadow": [
+  261,
+  365,
+  293,
+  389
+ ],
+ "reserved": [
+  262,
+  365,
+  292,
+  380
+ ],
+ "decor": [
+  [
+   265,
+   375,
+   "Z"
+  ],
+  [
+   284,
+   375,
+   "ʒ"
+  ],
+  [
+   285,
+   378,
+   "ƒ"
+  ],
+  [
+   286,
+   375,
+   "ʒ"
+  ],
+  [
+   286,
+   378,
+   "c"
+  ],
+  [
+   289,
+   377,
+   "Z"
+  ]
+ ],
+ "stage1": {
+  "hall": [
+   266,
+   380,
+   273,
+   384
+  ],
+  "workshop": [
+   276,
+   381,
+   280,
+   384
+  ],
+  "board": [
+   268,
+   385
+  ],
+  "sitting": [
+   283,
+   386
+  ]
+ },
+ "stage1Footprint": [
+  266,
+  380,
+  280,
+  388
+ ],
+ "stage2": {
+  "hall_expansion": [
+   266,
+   375,
+   273,
+   379
+  ],
+  "rune_keep": [
+   271,
+   366,
+   279,
+   372
+  ],
+  "rune_house": [
+   282,
+   369,
+   288,
+   374
+  ],
+  "ruin_office": [
+   265,
+   370,
+   270,
+   374
+  ],
+  "blacksmith": [
+   283,
+   380,
+   288,
+   384
+  ],
+  "courtyard": [
+   274,
+   375,
+   283,
+   379
+  ]
+ },
+ "investment": 1000,
+ "builder": "benji_timberwell",
+ "founders": [
+  "yu_ashmark",
+  "mara_ironpetal",
+  "rai_bluewell",
+  "sia_ambergale"
+ ],
+ "facilities": {
+  "hall_expansion": {
+   "footprint": "hall_expansion",
+   "building": "rune_guild_wing"
+  },
+  "rune_keep": {
+   "footprint": "rune_keep",
+   "building": "rune_keep"
+  },
+  "ruin_office": {
+   "footprint": "ruin_office",
+   "building": "rune_ruin_office"
+  },
+  "blacksmith": {
+   "footprint": "blacksmith",
+   "building": "rune_blacksmith"
+  },
+  "rune_house": {
+   "footprint": "rune_house",
+   "plot": "rg_rune_house"
+  }
+ },
+ "build": {
+  "cost": 1000,
+  "minutes": 1440,
+  "builder": "benji_timberwell"
+ },
+ "mail": {
+  "offer": {
+   "from": "Benji Timberwell",
+   "place": "Mori Island",
+   "subject": "Reconstruction of the Rune Guild",
+   "body": [
+    "I've received Yu Ashmark's letter regarding the expansion of the Rune Guild.",
+    "He tells me we have you to thank for bringing him home. I've completed my inspection of the grounds, and our builders are ready to commence development.",
+    "We can double the size of the existing guild hall and construct a keep, shared residence, blacksmith station and artifact recovery office.",
+    "With your contribution of 1,000 gold, we can begin construction immediately.",
+    "You may visit me on Mori Island or wire your contribution directly through the banking network. There is no need to interrupt your travels. Type bank in this Terminal to see the details.",
+    "I'll notify you when construction is complete.",
+    "Benji Timberwell"
+   ]
+  },
+  "done": {
+   "from": "Benji Timberwell",
+   "place": "Mori Island",
+   "subject": "The Rune Guild Reborn",
+   "body": [
+    "Construction is complete!",
+    "The new guild hall, Rune Keep, residence, blacksmith station and Ruin Recovery Office are ready for use.",
+    "Yu and his companions are already settling into their new home.",
+    "Your contribution made this possible. Return to Mori whenever your travels allow.",
+    "Benji Timberwell",
+    "The Rune Guild Restored. Achievement unlocked. Expanded facilities available."
+   ]
+  }
+ }
+}

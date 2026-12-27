@@ -1,0 +1,107 @@
+{
+ "_note": "v0.46.27 (DRAFT). Ruin finds: unsorted bundles from chests (30 percent) and bosses (two each) after you have joined the Rune Guild; Rai identifies them; the Ruin Recovery Office buys the seven results at their value. Contracts can be filled again every cooldownDays days.",
+ "cooldownDays": 3,
+ "items": [
+  {
+   "id": "weathered_rune_fragment",
+   "rarity": "common",
+   "value": 15
+  },
+  {
+   "id": "ancient_rune_fragment",
+   "rarity": "common",
+   "value": 35
+  },
+  {
+   "id": "ruined_jewelry",
+   "rarity": "uncommon",
+   "value": 60
+  },
+  {
+   "id": "runic_tablet",
+   "rarity": "uncommon",
+   "value": 100
+  },
+  {
+   "id": "enchanted_relic",
+   "rarity": "rare",
+   "value": 180
+  },
+  {
+   "id": "royal_ruin_insignia",
+   "rarity": "rare",
+   "value": 250
+  },
+  {
+   "id": "prismatic_rune_core",
+   "rarity": "exceptional",
+   "value": 500
+  }
+ ],
+ "table": [
+  {
+   "id": "weathered_rune_fragment",
+   "w": 36
+  },
+  {
+   "id": "ancient_rune_fragment",
+   "w": 24
+  },
+  {
+   "id": "ruined_jewelry",
+   "w": 13
+  },
+  {
+   "id": "runic_tablet",
+   "w": 12
+  },
+  {
+   "id": "enchanted_relic",
+   "w": 7
+  },
+  {
+   "id": "royal_ruin_insignia",
+   "w": 5
+  },
+  {
+   "id": "prismatic_rune_core",
+   "w": 3
+  }
+ ],
+ "contracts": [
+  {
+   "id": "survey",
+   "name": "Ruin survey",
+   "text": "Sia wants a quick sweep of the rubble",
+   "rarity": "common",
+   "n": 3,
+   "gold": 40
+  },
+  {
+   "id": "recovery",
+   "name": "Recovery run",
+   "text": "Something worth restoring",
+   "rarity": "uncommon",
+   "n": 2,
+   "gold": 90
+  },
+  {
+   "id": "expedition",
+   "name": "Expedition",
+   "text": "A real find from a real ruin",
+   "rarity": "rare",
+   "n": 1,
+   "gold": 160,
+   "find": 1
+  },
+  {
+   "id": "grand",
+   "name": "Grand recovery",
+   "text": "The guild's greatest prize",
+   "rarity": "exceptional",
+   "n": 1,
+   "gold": 400,
+   "find": 2
+  }
+ ]
+}

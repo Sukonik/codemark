@@ -1431,6 +1431,25 @@
    "showBuilt": true,
    "vacantLine": "Hamayoko Gassho House. Shutters closed, a paper lantern unlit by the door. A sign: For sale, ask Pat Fishman of the Fishman Bay Resort.",
    "blurb": "A vacant gassho style home steps from the beach."
+  },
+  {
+   "id": "rg_rune_house",
+   "name": "The Rune House",
+   "place": "rune_guild",
+   "rect": [
+    282,
+    369,
+    7,
+    6
+   ],
+   "size": "medium",
+   "price": 0,
+   "seller": "Benji Timberwell",
+   "prebuilt": "rune_house",
+   "grant": "runeGuildBuilt",
+   "needFlag": "runeGuildBuilt",
+   "unique": true,
+   "blurb": "The shared house of the Rune Guild, built on the east side of the meadow. Free to stay in. Rest and sleep here, keep your things here, furnish it, and share the table with Yu, Mara, Rai and Sia. It does not count against your estates."
   }
  ],
  "blueprints": [
@@ -2992,6 +3011,25 @@
    "stages": [
     {
      "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "rune_house",
+   "name": "The Rune House",
+   "sizes": [
+    "medium"
+   ],
+   "level": 2,
+   "roof": "#3a5aa8",
+   "site": "rg_rune_house",
+   "blurb": "A broad stone house with a blue roof, silver runes over the door and a table long enough for the whole guild. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished by Benji's crew",
      "needs": {},
      "xp": 0,
      "minutes": 0

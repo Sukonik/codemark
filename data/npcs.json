@@ -25886,6 +25886,24 @@
       ]
      ]
     }
+   ],
+   "sched": [
+    {
+     "from": 6,
+     "to": 18,
+     "x": 277,
+     "y": 378,
+     "where": "The guild courtyard",
+     "needFlag": "runeGuildBuilt"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 288,
+     "y": 377,
+     "where": "The Rune House",
+     "needFlag": "runeGuildBuilt"
+    }
    ]
   },
   {
@@ -25969,6 +25987,24 @@
    "questChain": [
     "the_lost_rune",
     "a_letter_for_benji"
+   ],
+   "sched": [
+    {
+     "from": 6,
+     "to": 18,
+     "x": 269,
+     "y": 368,
+     "where": "The Ruin Recovery Office",
+     "needFlag": "runeGuildBuilt"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 291,
+     "y": 376,
+     "where": "The Rune House",
+     "needFlag": "runeGuildBuilt"
+    }
    ]
   },
   {
@@ -26071,7 +26107,25 @@
      ]
     }
    ],
-   "species": "Dark Elf"
+   "species": "Dark Elf",
+   "sched": [
+    {
+     "from": 6,
+     "to": 18,
+     "x": 276,
+     "y": 388,
+     "where": "The contract board",
+     "needFlag": "runeGuildBuilt"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 291,
+     "y": 379,
+     "where": "The Rune House",
+     "needFlag": "runeGuildBuilt"
+    }
+   ]
   },
   {
    "id": "benji_timberwell",
@@ -26113,8 +26167,42 @@
        "One thousand gold, and a day to put it up once I have the timber. I will draw the plans first. Come back when your purse is ready and the drawings are finished."
       ]
      ]
+    },
+    {
+     "needRune": "offered",
+     "needGold": 1000,
+     "payRune": true,
+     "lines": [
+      [
+       "Benji Timberwell",
+       "Yu's letter, the plans and one thousand gold. Good. I will have the crew on the meadow within the hour."
+      ],
+      [
+       "Benji Timberwell",
+       "It takes a day. Go where you like. I will write when the last roof tile is on."
+      ]
+     ]
+    },
+    {
+     "needRune": "offered",
+     "lines": [
+      [
+       "Benji Timberwell",
+       "The plans are drawn. One thousand gold starts the work. You can pay me here, or wire it from your Terminal and not lose a day on the road. Type bank."
+      ]
+     ]
+    },
+    {
+     "needRune": "building",
+     "lines": [
+      [
+       "Benji Timberwell",
+       "The scaffolds are up and the stone is cut. Another day and you will not know the place."
+      ]
+     ]
     }
-   ]
+   ],
+   "quest": "rune_guild_reborn"
   },
   {
    "id": "dalan_wrenfield",
@@ -26221,6 +26309,24 @@
       ]
      ]
     }
+   ],
+   "sched": [
+    {
+     "from": 6,
+     "to": 18,
+     "x": 277,
+     "y": 374,
+     "where": "The Rune Keep",
+     "needFlag": "runeGuildBuilt"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 285,
+     "y": 377,
+     "where": "The Rune House",
+     "needFlag": "runeGuildBuilt"
+    }
    ]
   },
   {
@@ -26242,6 +26348,75 @@
    "tags": "original fantasy RPG Kingdom 10 Zelt",
    "lines": [
     "..."
+   ]
+  },
+  {
+   "id": "mori_builder_1",
+   "name": "Builder Hobb",
+   "x": 264,
+   "y": 381,
+   "cloak": "#8a6a3a",
+   "skin": "#c89468",
+   "role": "Builder from Benji's crew",
+   "where": "The Rune Guild, Mori Island",
+   "needsFlag": "runeBuilding",
+   "hideFlag": "runeGuildBuilt",
+   "still": true,
+   "proposed": true,
+   "bio": "A builder in Benji Timberwell's crew. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 builder",
+   "lines": [
+    "Mind the scaffolding. We will have it roofed by tomorrow.",
+    "Benji says a day. Benji always says a day. We are trying very hard."
+   ]
+  },
+  {
+   "id": "mori_builder_2",
+   "name": "Builder Tess",
+   "x": 263,
+   "y": 377,
+   "cloak": "#8a6a3a",
+   "skin": "#c89468",
+   "role": "Builder from Benji's crew",
+   "where": "The Rune Guild, Mori Island",
+   "needsFlag": "runeBuilding",
+   "hideFlag": "runeGuildBuilt",
+   "still": true,
+   "proposed": true,
+   "bio": "A builder in Benji Timberwell's crew. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 builder",
+   "lines": [
+    "This pale stone comes from the Mori quarry. It cuts like butter and weighs like an anvil.",
+    "I am the one who carves the runes on the keep door. Yu gave me a drawing."
+   ]
+  },
+  {
+   "id": "mori_builder_3",
+   "name": "Builder Rolf",
+   "x": 281,
+   "y": 385,
+   "cloak": "#8a6a3a",
+   "skin": "#c89468",
+   "role": "Builder from Benji's crew",
+   "where": "The Rune Guild, Mori Island",
+   "needsFlag": "runeBuilding",
+   "hideFlag": "runeGuildBuilt",
+   "still": true,
+   "proposed": true,
+   "bio": "A builder in Benji Timberwell's crew. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 builder",
+   "lines": [
+    "We are putting the shared house on the east side. Four bedrooms, one big kitchen and a very long table.",
+    "A guild that eats together stays together. That is Benji's rule, and mine."
    ]
   }
  ]
