@@ -11,7 +11,7 @@ Checked against **867 people** already in the game. 88 of them live in Kingdom 1
 | Ansel Netter | Keeper of the Tidewatch Net House | Tidewatch, Kingdom 10 |  |
 | Brann Hammerfield | Keeper of the Royal Armory | Markmel City, Kingdom 10 |  |
 | Cade Seaborne | Keeper of the Melos Bay Swim | Markmel City, Kingdom 10 |  |
-| Cana Ivycourt | Noble diplomat of the Markmel court | Markmel City, Markmel Kingdom | yes |
+| Cana Ivycourt | Baroness of House Ivycourt and noble diplomat of the Markmel court | Markmel City, Markmel Kingdom | yes |
 | Captain Alda Stone | Keeper of the Champions' Hall | Markmel City, Kingdom 10 |  |
 | Edda Brightwell | Keeper of the The Crown Inn | Markmel City, Kingdom 10 |  |
 | Fern Applegate | Keeper of the Applegate Orchard | Orchard End, Kingdom 10 |  |
@@ -47,7 +47,7 @@ Checked against **867 people** already in the game. 88 of them live in Kingdom 1
 | Ned Oakley | Keeper of the Oakmere Muster Hall | Oakmere, Kingdom 10 |  |
 | Ola Roadwise | Keeper of the Roadwise Map Stall | Westhaven, Kingdom 10 |  |
 | Pol Ashworth | Keeper of the Ashbridge Ferry and Barge | Ashbridge, Kingdom 10 |  |
-| Pri Goldleaf | Orchard merchant and entrepreneur | Goldwick, the Central Territories | yes |
+| Pri Goldleaf | Orchard merchant, entrepreneur and estate owner of House Goldleaf | Goldwick, the Central Territories | yes |
 | Ruth Waymark | Keeper of the The Wayfarer's Rest | Westhaven, Kingdom 10 |  |
 | Sera Goldsby | Keeper of the Merchants' Arcade | Goldwick, Kingdom 10 |  |
 | Talia Coontree | Traveling warrior | Westhaven, the Central Territories |  |
@@ -119,7 +119,7 @@ Checked against **867 people** already in the game. 88 of them live in Kingdom 1
 | Pip Loomsley | Weaver of Silkwood | Silkwood, Mori |  |
 | Poppy Steepwell | Keeper of the Bell Tea Room | Mori, the Southern Sea |  |
 | Rai Bluewell | The Sapphire Mage of the Rune Guild | Mori Harbor, the Southern Sea | yes |
-| Sia Ambergale | The Amber Archer of the Rune Guild | Mori Harbor, the Southern Sea | yes |
+| Sia Ambergale | The Amber Archer of the Rune Guild, a Dark Elf ranger | Mori Harbor, the Southern Sea | yes |
 | Wren Stitchley | Keeper of Indigo and Ivy | Mori, the Southern Sea |  |
 
 ### Southern Sea (0)
@@ -149,14 +149,14 @@ The two kings are new: **King Roland Urode de Fau** and **King Hugo Mercant de Z
 
 | Town | Proposed mayor | Guard captain | Innkeeper | Merchant or craftsman |
 |---|---|---|---|---|
-| Greenford | Mayor Finn Greenacre (new) | **needed** | Dessa Greenleaf (existing) | Hob Furrow (existing) |
-| Ashbridge | Mayor Ada Bridgewell (new) | Joss Bridgewater (existing) | Ivy Rushton (existing) | Pol Ashworth (existing) |
-| Goldwick | Mayor Gabe Goldwyn (new) | **needed** | Cora Pennywise (existing) | Dov Tallyman (existing), Sera Goldsby (existing), Pri Goldleaf (existing) |
-| Silverbrook | Mayor Sara Silverfield (new) | **needed** | Wick Tinker (existing) | Garrick Anvilson (existing), Hild Forgewright (existing) |
-| Oakmere | Mayor Owen Oakridge (new) | Ned Oakley (existing) | Bess Millpond (existing) | Tuck Hazel (existing) |
-| Westhaven | Mayor Wes Shorewood (new) | **needed** | Ruth Waymark (existing) | Kit Packwell (existing), Ola Roadwise (existing) |
+| Greenford | Tam Reeve (existing reeve, kept) | **needed** | Dessa Greenleaf (existing) | Hob Furrow (existing) |
+| Ashbridge | Mayor Ada Bridgewell | Joss Bridgewater (existing) | Ivy Rushton (existing) | Pol Ashworth (existing) |
+| Goldwick | Mayor Gabe Goldwyn | **needed** | Cora Pennywise (existing) | Dov Tallyman (existing), Sera Goldsby (existing), Pri Goldleaf (existing) |
+| Silverbrook | Mayor Sara Silverfield | **needed** | Wick Tinker (existing) | Garrick Anvilson (existing), Hild Forgewright (existing) |
+| Oakmere | Mayor Owen Oakridge | Ned Oakley (existing) | Bess Millpond (existing) | Tuck Hazel (existing) |
+| Westhaven | Mayor Wes Shorewood | **needed** | Ruth Waymark (existing) | Kit Packwell (existing), Ola Roadwise (existing) |
 
-Note: Greenford already has **Tam Reeve** (the reeve). Either keep Tam as the reeve under Mayor Finn Greenacre, or make Tam the mayor and use the name Finn for someone else.
+Decision (Ari): **Tam Reeve stays Greenford's political representative**; Mayor Finn Greenacre is not added. The other five mayors are proposals.
 
 ## 4. Name collision check for every proposed name
 
@@ -172,10 +172,17 @@ Note: Greenford already has **Tam Reeve** (the reeve). Either keep Tam as the re
 | Mori and Rune Guild | Esther Runewell |  | Esther Flint |  |
 | Mori and Rune Guild | Nell Stonepage |  | Nell Garrow, Nell Harrow, Nell Brinewood |  |
 | Mori and Rune Guild | Pia Oakworth |  | Pia Lacson, Pia Okoye, Pia Wu, Pia Ledger |  |
-| Mori and Rune Guild | Hugo Fernfield |  | Hugo Marlow, Hugo Norwood |  |
-| Mori and Rune Guild | Theo Flintpath |  | Theo Lark, Theo Harbour |  |
+| Mori and Rune Guild | Harlan Fernfield |  |  |  |
+| Mori and Rune Guild | Tobin Flintpath |  | Tobin Oarsley |  |
 | Mori and Rune Guild | Milo Swiftfoot |  | Milo Eldridge, Milo Winslow, Milo Quillon, Milo Harlow |  |
-| Neutral-town mayors | Finn Greenacre |  |  |  |
+| Rival houses (Central Territories) | Romina Ivycourt |  |  | Cana Ivycourt |
+| Rival houses (Central Territories) | Ona Goldleaf |  |  | Pri Goldleaf |
+| Markmel followers (proposed) | Ela Veyrune |  |  |  |
+| Markmel followers (proposed) | Sada Tidebreaker |  |  |  |
+| Markmel followers (proposed) | Fal Whiteclaw |  |  |  |
+| Markmel followers (proposed) | Ari Whiteclaw |  |  |  |
+| Markmel followers (proposed) | Syna Threadwell |  |  |  |
+| Markmel followers (proposed) | Oma Hengen |  |  |  |
 | Neutral-town mayors | Ada Bridgewell |  |  |  |
 | Neutral-town mayors | Gabe Goldwyn |  |  |  |
 | Neutral-town mayors | Sara Silverfield |  | Sara Pulso |  |
@@ -191,20 +198,18 @@ Note: Greenford already has **Tam Reeve** (the reeve). Either keep Tam as the re
 | Rift Guild and Mori civilians | Gareth Goldshore |  |  |  |
 | Rift Guild and Mori civilians | Selma Coinwell |  |  |  |
 | Rift Guild and Mori civilians | Daro Eastwind |  |  |  |
-| Rift Guild and Mori civilians | Mei Shorewood |  | Mei Yun, Mei Maddox, Mei Ashgrove, Mei Thornby |  |
-| Rift Guild and Mori civilians | Lena Pearlbrook |  | Lena Pellam, Lena Dunmore, Lena Carrow, Lena Brightwater |  |
-| Rift Guild and Mori civilians | Ken Woodridge |  |  |  |
-| Rift Guild and Mori civilians | Jasper Tidewell |  |  | Jarek Tidewell, Keala Tidewell, Elowen Tidewell, Josse Tidewell |
+| Rift Guild and Mori civilians | Mei Coralbrook |  | Mei Yun, Mei Maddox, Mei Ashgrove, Mei Thornby |  |
+| Rift Guild and Mori civilians | Lira Pearlbrook |  | Lira Vael |  |
+| Rift Guild and Mori civilians | Jasper Seaguard |  |  |  |
 | Rift Guild and Mori civilians | Emi Ferncrest |  |  |  |
 | Rift Guild and Mori civilians | Kai Shorewind |  |  |  |
 | Rift Guild and Mori civilians | Nia Bloomfield |  |  |  |
 | Rift Guild and Mori civilians | Hale Goldward |  | Hale Tidelove, Hale Pruitt |  |
 
-### Recommendations from the check
-- **Hugo Fernfield (groundskeeper) shares a first name with King Hugo Mercant de Zelt.** Rename the groundskeeper (for example Hobb Fernfield).
-- **Mei Shorewood and Mayor Wes Shorewood share a surname** in two different places; keep them related or rename one.
-- **Jasper Tidewell (Mori harbor guard) and Josse Tidewell (Melos Harbor, Markmel)** share a surname; make them cousins or rename one.
-- **Ken Woodridge** appears twice in the proposals (Mori carpenter, Rune Guild carpenter) and Ken **Woodridge** also sounds like Benji Timberwell's trade; treat it as one person.
-- **Lena Pearlbrook** shares a first name with Lena Hartwick (Markmel clothing). **Theo Flintpath** is close to Teo Coronado.
-- Several proposed Gold-surnames (Goldwyn, Goldshore, Goldleaf, Goldsby, Goldward) cluster; consider varying a few.
+### Decisions applied (Ari, 2026-12-27)
+- Hugo Fernfield is now **Harlan Fernfield** (the king is Hugo). Jasper Tidewell is now **Jasper Seaguard**. Mei Shorewood is now **Mei Coralbrook**. Lena Pearlbrook is now **Lira Pearlbrook**. Theo Flintpath is now **Tobin Flintpath**. Kai Shorewind keeps his name.
+- **Tam Reeve** stays Greenford's representative; no Mayor Finn Greenacre.
+- **Ona Goldleaf** replaces the provisional Ono Brightshield. Cana Ivycourt and Pri Goldleaf keep their ids and follower data.
+- Check the remaining rows for first names or surnames shared inside one region (the last two columns) and prefer a different name when two people would stand in the same town. **Ari Whiteclaw** shares a first name with the collaborator and a different given name is suggested.
+- Ken Woodridge is one person (the Mori carpenter) and appears once.
 
