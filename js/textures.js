@@ -86,6 +86,15 @@ export function makeEstateProps(scene) {   // v0.39.8.2 Living Estates II: farm 
   canvas(scene, 'ep_crate', 28, 24, (ctx) => { ellipse(ctx, 14, 21, 11, 3, 'rgba(0,0,0,.22)'); ctx.fillStyle = '#a87a42'; ctx.fillRect(3, 8, 22, 13); ctx.strokeStyle = '#6a4a28'; ctx.lineWidth = 1.5; ctx.strokeRect(3, 8, 22, 13); ctx.beginPath(); ctx.moveTo(3, 14); ctx.lineTo(25, 14); ctx.stroke(); ellipse(ctx, 9, 8, 3, 2.4, '#e8a030'); ellipse(ctx, 15, 7, 3, 2.4, '#f0c040'); ellipse(ctx, 20, 8, 3, 2.4, '#b6d84a'); });
 }
 export function makeProps(scene) {
+  for (const [key, lit] of [['lantern_cold', false], ['lantern_lit', true]]) canvas(scene, key, 34, 52, (ctx) => {   // v0.46.20.1: a post with a small glass lantern, cold and grey-blue by day, glowing blue at night
+    ellipse(ctx, 17, 48, 8, 3, 'rgba(0,0,0,.25)');
+    ctx.fillStyle = '#5a4a3c'; ctx.fillRect(15, 18, 4, 30); ctx.fillStyle = '#4a3c30'; ctx.fillRect(10, 16, 14, 3);
+    ctx.strokeStyle = '#3a2e24'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(17, 16); ctx.lineTo(17, 12); ctx.stroke();
+    ctx.fillStyle = lit ? '#2a6a9a' : '#6a7e8a'; ctx.beginPath(); ctx.moveTo(11, 12); ctx.lineTo(23, 12); ctx.lineTo(21, 3); ctx.lineTo(13, 3); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = lit ? '#b8ecff' : '#a8bcc6'; ctx.fillRect(13, 4, 8, 7); if (lit) { ctx.fillStyle = '#ffffff'; ctx.fillRect(15, 6, 4, 3); }
+    ctx.fillStyle = '#3a2e24'; ctx.fillRect(12, 2, 10, 2);
+  });
+  canvas(scene, 'lantern_glow', 96, 96, (ctx) => { const g = ctx.createRadialGradient(48, 48, 2, 48, 48, 46); g.addColorStop(0, 'rgba(150,225,255,.55)'); g.addColorStop(0.4, 'rgba(90,170,240,.22)'); g.addColorStop(1, 'rgba(60,120,220,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 96, 96); });
   canvas(scene, 'sign_island', 34, 44, (ctx) => {   // v0.22.4: a weathered driftwood post with a rope and a shell, no white markings
     ellipse(ctx, 17, 40, 9, 3, 'rgba(0,0,0,.25)');
     ctx.fillStyle = '#6a5a48'; ctx.fillRect(15, 14, 4, 26); ctx.fillStyle = '#8a7a64'; ctx.save(); ctx.translate(17, 12); ctx.rotate(-0.08); ctx.fillRect(-14, -7, 28, 12); ctx.restore();

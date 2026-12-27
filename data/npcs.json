@@ -24358,7 +24358,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "ash_river_affair",
+      2
+     ],
+     "set": [
+      "ashPol"
+     ],
+     "lines": [
+      [
+       "Pol Ashworth",
+       "Joss told you to find me? I move barges along the Ash. I hear things at night I would rather not."
+      ],
+      [
+       "Pol Ashworth",
+       "Every ten days a caravan comes down the east bank road after dark. No lamps. The guard whistles two notes, and a whistle answers from the old warehouse. Then the doors open, and the wagons go in."
+      ],
+      [
+       "Pol Ashworth",
+       "I have never seen what is in there. The captain carries the key on his belt. If you go to look, go at night and bring friends."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "joss_bridgewater",
@@ -24379,7 +24404,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "ash_river_affair",
+      1
+     ],
+     "set": [
+      "ashJoss"
+     ],
+     "lines": [
+      [
+       "Joss Bridgewater",
+       "Ray sent you about the toll books? Good. I have kept this bridge honest for eleven years and in the last two months I have been told, politely, to stop looking at weights."
+      ],
+      [
+       "Joss Bridgewater",
+       "Three caravans, all Gilt and Tallow Trading of Goldwick, all declared as farm goods. All too heavy for what they claim. I wrote it down. The clerk who signs the book told me it was none of my concern."
+      ],
+      [
+       "Joss Bridgewater",
+       "Talk to Pol Ashworth, who runs the barge. He hears the signals after dark. Then read the manifests in the lodge archive, at the back, on the east shelf."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "cora_pennywise",
@@ -25375,7 +25425,8 @@
    "quest": "missing_ferry",
    "questChain": [
     "missing_ferry",
-    "lantern_midnight"
+    "lantern_midnight",
+    "ash_river_affair"
    ],
    "stages": [
     {

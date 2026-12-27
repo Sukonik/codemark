@@ -5674,6 +5674,16 @@
    "cat": "quest",
    "blurb": "A letter in a neat cipher, sealed with an unfamiliar mark. DRAFT.",
    "quest": true
+  },
+  {
+   "id": "warehouse_key",
+   "name": "Warehouse key",
+   "value": 0,
+   "color": "#a88820",
+   "quest": true,
+   "icon": "gem",
+   "cat": "quest",
+   "blurb": "A heavy iron key taken from the caravan captain. It opens the Gilt and Tallow warehouse on the Ash. DRAFT."
   }
  ],
  "fishing": {
@@ -9580,6 +9590,55 @@
      {
       "kind": "ok",
       "w": 100
+     }
+    ]
+   }
+  },
+  "caravan_guard": {
+   "like": "bandit",
+   "name": "Caravan Guard",
+   "hp": 24,
+   "damage": 3,
+   "speed": 50,
+   "xp": 44,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive"
+  },
+  "caravan_captain": {
+   "like": "bandit",
+   "name": "Caravan Captain",
+   "hp": 70,
+   "damage": 5,
+   "speed": 52,
+   "xp": 150,
+   "aggro": 220,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "tactical",
+   "onKill": {
+    "flags": [
+     "warehouseKey"
+    ],
+    "give": {
+     "warehouse_key": 1
+    },
+    "toast": "The captain falls. A heavy iron key hangs from the belt."
+   },
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 55
+     },
+     {
+      "kind": "super",
+      "w": 10
+     },
+     {
+      "kind": "buzzstone",
+      "w": 35
      }
     ]
    }

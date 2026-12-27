@@ -362,6 +362,7 @@ export class WorldScene extends Phaser.Scene {
     this.festivalTick();
     for (const [im, d] of this.beachDecor || []) im.setVisible(G.inHours(hr, d.hours));      // v0.46.3: the bonfire and string lights come out in the evening
     for (const sg of this.allSigns()) if (sg.away) this.signSprites?.[sg.id]?.setVisible(G.awayAtBeach(sg.away));
+    for (const [sg, im, gl] of this.lanterns || []) { const lit = G.isNight() && (!sg.needFlag || G.S.flags[sg.needFlag]); im.setTexture(lit ? 'lantern_lit' : 'lantern_cold'); gl.setVisible(lit).setAlpha(0.8 + Math.sin(this.time.now / 700 + sg.x) * 0.12); }   // v0.46.20.1: the blue lanterns glow only at night, and only along the trail you have earned
   }
   // ---------- v0.42 swimming: sea, rivers, lagoons and springs all work the same way; enter and leave like a boat ----------
   startSwim() {
@@ -1421,7 +1422,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'beach') return this.beachSpot(t.ref);
     if (t.kind === 'festival') return this.festivalSpot(t.ref);
     if (t.kind === 'psign' && t.ref.dynamic === 'kunai') { const L = G.kunaiRosterLines(); return dialog(L.map((l, i) => [i ? '' : t.ref.title, l])); }
-    if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); if (sg.night && !G.isNight()) return dialog([[sg.title, sg.dayText || 'There is nothing to see here in the daylight.']]); return dialog([[sg.title, sg.lines[0]], ['', sg.lines.slice(1).join(' ')]], () => { if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; for (const [k, n] of Object.entries(sg.give || {})) G.give(k, n); G.logEvent(sg.give ? `Found: ${sg.title}` : `Read ${sg.title}`); G.questWaitCheck(); G.autosave(); refreshQuest(); toast(sg.toast || 'The log is saved on your device.', 'gold'); } }); }
+    if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); if (sg.night && !G.isNight()) return dialog([[sg.title, sg.dayText || 'There is nothing to see here in the daylight.']]); { const LN = [...sg.lines, ...(sg.altFlag && G.S.flags[sg.altFlag] ? sg.altLines || [] : [])]; return dialog([[sg.title, LN[0]], ['', LN.slice(1).join(' ')]], () => { if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; for (const [k, n] of Object.entries(sg.give || {})) G.give(k, n); G.logEvent(sg.give ? `Found: ${sg.title}` : `Read ${sg.title}`); G.questWaitCheck(); G.autosave(); refreshQuest(); toast(sg.toast || 'The log is saved on your device.', 'gold'); } }); } }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
@@ -3121,7 +3122,7 @@ export class WorldScene extends Phaser.Scene {
       if (id === 'x') return; const r = G.pavilionService(p.id, id); if (!r.ok) return toast(r.msg, ''); this.cameras.main.flash(120, 200, 235, 255); dialog([[att, r.msg]], () => { if (r.bonded) toast('Your followers warm to you.', 'good'); refreshHud(); });
     });
   }
-  makeSigns() { this.signSprites = {}; for (const sg of this.allSigns()) { const im = this.add.image(sg.x * T + 16, sg.y * T + 30, 'sign_island').setOrigin(0.5, 1).setDepth(sg.y * T + 30); this.signSprites[sg.id] = im; if (sg.away) im.setVisible(false); } }
+  makeSigns() { this.signSprites = {}; this.lanterns = []; for (const sg of this.allSigns()) { const lan = sg.look === 'lantern', im = this.add.image(sg.x * T + 16, sg.y * T + 30, lan ? 'lantern_cold' : 'sign_island').setOrigin(0.5, 1).setDepth(sg.y * T + 30); this.signSprites[sg.id] = im; if (sg.away) im.setVisible(false); if (lan) { const gl = this.add.image(sg.x * T + 16, sg.y * T - 8, 'lantern_glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(sg.y * T + 31).setVisible(false); this.lanterns.push([sg, im, gl]); } } }
   pushStone(st) {
     const S = G.S; if (S.flags[st.flag]) return; S.flags[st.flag] = true; this.cooldown = 600;
     this.tweens.add({ targets: st.s, x: st.s.x + 34, duration: 650, ease: 'Sine.easeInOut', onComplete: () => st.s.destroy() }); this.cameras.main.shake(300, 0.002);

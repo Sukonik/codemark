@@ -931,7 +931,8 @@
    "night": true,
    "dayText": "The lantern hangs cold and unlit in the daylight. It looks like it only burns after dark. Come back at night.",
    "setFlag": "lantern1",
-   "toast": "You follow the blue lights deeper into the forest."
+   "toast": "You follow the blue lights deeper into the forest.",
+   "look": "lantern"
   },
   {
    "id": "sign_lantern_2",
@@ -947,7 +948,8 @@
    "night": true,
    "dayText": "The lantern hangs cold and unlit in the daylight. It looks like it only burns after dark. Come back at night.",
    "setFlag": "lantern2",
-   "toast": "You follow the blue lights deeper into the forest."
+   "toast": "You follow the blue lights deeper into the forest.",
+   "look": "lantern"
   },
   {
    "id": "sign_lantern_3",
@@ -963,7 +965,8 @@
    "night": true,
    "dayText": "The lantern hangs cold and unlit in the daylight. It looks like it only burns after dark. Come back at night.",
    "setFlag": "lantern3",
-   "toast": "You follow the blue lights deeper into the forest."
+   "toast": "You follow the blue lights deeper into the forest.",
+   "look": "lantern"
   },
   {
    "id": "sign_lantern_4",
@@ -979,7 +982,8 @@
    "night": true,
    "dayText": "The lantern hangs cold and unlit in the daylight. It looks like it only burns after dark. Come back at night.",
    "setFlag": "lanternTrailEnd",
-   "toast": "The trail ends at an abandoned watchtower."
+   "toast": "The trail ends at an abandoned watchtower.",
+   "look": "lantern"
   },
   {
    "id": "sign_tower_door",
@@ -1025,6 +1029,124 @@
    "give": {
     "encrypted_letter": 1
    }
+  },
+  {
+   "id": "sign_ash_manifest_1",
+   "x": 538,
+   "y": 749,
+   "title": "Toll manifest: first caravan",
+   "lines": [
+    "The Bridge Wardens' toll book, first caravan of the month. Cargo declared: forty sacks of barley, four wagons, signed Gilt and Tallow Trading, Goldwick.",
+    "The wardens weighed the wagons at the bridge: three and a half tons each. Forty sacks of barley weigh a fraction of that. Somebody wrote the weight in a different hand."
+   ],
+   "needFlag": "ashPol",
+   "needText": "A shelf of toll books in the Bridge Wardens' Lodge. You have not been given a reason to read them yet.",
+   "setFlag": "manifestA",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ash_manifest_2",
+   "x": 541,
+   "y": 750,
+   "title": "Toll manifest: second caravan",
+   "lines": [
+    "The second caravan, a fortnight later: orchard crates, apples and pears, five wagons, the same company. Declared weight is light, measured weight is very heavy.",
+    "Beside each entry, in the margin, the clerk wrote the same two letters in pencil and later rubbed them out: 'no'. Somebody told the clerk not to ask."
+   ],
+   "needFlag": "manifestA",
+   "needText": "The next shelf of the toll books. Read the first one before you start here.",
+   "setFlag": "manifestB",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ash_manifest_3",
+   "x": 546,
+   "y": 749,
+   "title": "Toll manifest: third caravan",
+   "lines": [
+    "The third caravan: wool bales, six wagons. Wool is light, and this one rode so low that the axles scraped the bridge stones. All three are countersigned in the same ink with the initials H.F. and the stamp of the Zelt Counting House.",
+    "Three caravans, three false cargos, one signature. Whatever crosses the Ash is not barley, apples or wool."
+   ],
+   "needFlag": "manifestB",
+   "needText": "The last of the toll books. Read the earlier ones first.",
+   "setFlag": "ashManifests",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ash_blind",
+   "x": 536,
+   "y": 726,
+   "title": "A reed blind",
+   "lines": [
+    "A low screen of reeds on the east bank, high enough to hide a person lying down. From here you can watch the bridge road and the warehouse landing without being seen.",
+    "Close to midnight a caravan crosses: five wagons, riding low, with no lamps. A guard whistles two notes. Someone at the warehouse whistles back. Then the doors open and the wagons roll in. You count at least three armed guards and a captain."
+   ],
+   "needFlag": "ashManifests",
+   "needText": "A screen of reeds beside the river. You do not yet know what you would be watching for.",
+   "night": true,
+   "dayText": "Reeds and mud and a quiet bridge. Whatever you came to watch only happens after dark.",
+   "setFlag": "ashWatch",
+   "toast": "You note the whistle signal and the guards."
+  },
+  {
+   "id": "sign_ash_door",
+   "x": 541,
+   "y": 713,
+   "title": "The warehouse doors",
+   "lines": [
+    "You use the captain's key. The bar lifts, the great doors swing, and the smell of oil, metal and old stone rolls out into the night.",
+    "Inside are stacks of crates stamped with the gilt and tallow crest. Look in all three stacks."
+   ],
+   "needFlag": "warehouseKey",
+   "needText": "Barred and padlocked. The padlock is heavy and the key is nowhere near. The captain of the caravan guards would carry it.",
+   "setFlag": "warehouseOpen",
+   "toast": "The warehouse is open."
+  },
+  {
+   "id": "sign_ash_crate_1",
+   "x": 539,
+   "y": 715,
+   "title": "Crates of weapons",
+   "lines": [
+    "Crates of crossbows, spears and rifles, packed in straw and labeled 'orchard tools'. A gilt tag on each reads 'Z.A.S.', for the Zelt Army Stores.",
+    "Enchanted blades lie wrapped in oilcloth, each cut with a faint, glowing line along the fuller. Somebody is arming a lot of people quietly."
+   ],
+   "needFlag": "warehouseOpen",
+   "needText": "A stack of crates, not yet within your reach.",
+   "setFlag": "crateA",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ash_crate_2",
+   "x": 542,
+   "y": 716,
+   "title": "Crates of crystals",
+   "lines": [
+    "Crates of raw magical crystals, unregistered and uncut, the size of fists. Each hums when you touch it. Kingdom law requires every such stone to be recorded at a guild hall. These have no record at all.",
+    "A label in a clerk's hand reads: 'for the Highland works'. The Golden Highlands are a long way from any orchard."
+   ],
+   "needFlag": "crateA",
+   "needText": "A stack of crates, not yet within your reach.",
+   "setFlag": "crateB",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_ash_crate_3",
+   "x": 545,
+   "y": 715,
+   "title": "Crates of runed relics",
+   "lines": [
+    "The last stack holds ancient relics wrapped in felt, stone tablets and bronze discs covered in runic inscriptions. Someone has recorded a number on each one and a place name: the Golden Highlands.",
+    "These did not come out of a barn. They came out of a ruin. Somebody is digging up the old runes and sending them south."
+   ],
+   "needFlag": "crateB",
+   "needText": "A stack of crates, not yet within your reach.",
+   "setFlag": "ashEvidence",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "altFlag": "raiBluewellMet",
+   "altLines": [
+    "The inscriptions are carefully cut, and you realize you have seen a few of these symbols in somebody else's notes. Rai Bluewell would recognize them in a heartbeat. Her missing research is here."
+   ]
   }
  ],
  "stones": [
