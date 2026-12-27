@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.46.29",
+   "name": "The Champions of Markmel",
+   "date": "2026-12-27",
+   "commit": "pending",
+   "summary": "Markmel's champions and the six companions placed last time are now people you can win over. Reno's blade tests, Ivan's justice case, and Talia's five-chapter search for the missing defenders each end in recruitment (Reno and Ivan cost 1,500 gold once, plus an optional 500 gold endorsement each; Talia is free and brings the shield and spear). Ela, Sada, Fal, Asha, Syna and Oma each set a trial of their own. The Royal Chancellor and Court Mage join the court, and the Atlas and Town Map now cover Markmel.",
+   "highlights": [
+    "The Champion's Blade (Reno) and The Champion's Justice (Ivan), with one-time 1,500 G recruitment and one-time 500 G endorsements",
+    "The Missing Defenders: five chapters, a Rift Warden, a forgotten armory and the unique Riftward Bulwark and Riftbreaker, granted once; Alex has lines",
+    "Ela, Sada, Fal, Asha, Syna and Oma as recruitable followers with personal trials, perks and 22 lines each",
+    "Royal Chancellor Edmund Crestwell and Royal Court Mage Lysa Moonveil",
+    "The Atlas shows Markmel's districts, and the Town Map covers the capital",
+    "The oldest saves (era 4) now migrate cleanly",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "followers-reno-fee-desktop.png",
+    "followers-reno-endorse-desktop.png",
+    "town-map-desktop.png",
+    "atlas-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.28",
    "name": "Markmel: The Royal Capital",
    "date": "2026-12-27",

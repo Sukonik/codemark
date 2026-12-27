@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Champions of Markmel (v0.46.29)
+
+The Champions of Markmel.
+
 ## Markmel: The Royal Capital (v0.46.28)
 
 Markmel: The Royal Capital.
