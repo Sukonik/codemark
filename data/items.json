@@ -5786,6 +5786,16 @@
    "icon": "pile",
    "cat": "other",
    "blurb": "A bundle of fragments from a chest or a ruin boss. Rai Bluewell identifies them at the Ruin Recovery Office. DRAFT."
+  },
+  {
+   "id": "defender_insignia",
+   "name": "Defenders' insignia",
+   "value": 0,
+   "color": "#c8a838",
+   "quest": true,
+   "icon": "gem",
+   "cat": "quest",
+   "blurb": "A bronze insignia of Markmel's missing defenders, found in the Forgotten Armory. DRAFT."
   }
  ],
  "fishing": {
@@ -9767,6 +9777,285 @@
    "rescue": false,
    "pilfer": null,
    "tactics": "tactical"
+  },
+  "practice_knight": {
+   "like": "bandit",
+   "name": "Practice Knight",
+   "hp": 14,
+   "damage": 1,
+   "speed": 34,
+   "xp": 8,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive",
+   "onKill": {
+    "tally": {
+     "key": "practice_knight",
+     "n": 3,
+     "flag": "renoDrill",
+     "label": "Practice knights"
+    }
+   }
+  },
+  "practice_knight_ela": {
+   "like": "bandit",
+   "name": "Training Dummy Knight",
+   "hp": 14,
+   "damage": 1,
+   "speed": 34,
+   "xp": 8,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive",
+   "onKill": {
+    "flags": [
+     "elaFormsDone"
+    ]
+   }
+  },
+  "straw_target": {
+   "like": "bandit",
+   "name": "Straw Target",
+   "hp": 6,
+   "damage": 0,
+   "speed": 0,
+   "xp": 5,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive",
+   "onKill": {
+    "tally": {
+     "key": "straw_target",
+     "n": 5,
+     "flag": "ivanRange",
+     "label": "Targets hit"
+    }
+   }
+  },
+  "reno_spar": {
+   "like": "bandit",
+   "name": "Reno Cutman (sparring)",
+   "hp": 36,
+   "damage": 1,
+   "speed": 52,
+   "xp": 60,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive",
+   "onKill": {
+    "flags": [
+     "renoDuelWon"
+    ],
+    "toast": "Reno lowers his wooden sword with a grin. \"Well fought.\""
+   },
+   "yield": "Reno yields."
+  },
+  "ela_spar": {
+   "like": "bandit",
+   "name": "Ela Veyrune (sparring)",
+   "hp": 36,
+   "damage": 1,
+   "speed": 54,
+   "xp": 60,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive",
+   "onKill": {
+    "flags": [
+     "elaDuelWon"
+    ],
+    "toast": "Ela sheathes her practice blade. \"Good. Again some day.\""
+   },
+   "yield": "Ela yields."
+  },
+  "fal_spar": {
+   "like": "bandit",
+   "name": "Fal Whiteclaw (sparring)",
+   "hp": 44,
+   "damage": 1,
+   "speed": 56,
+   "xp": 70,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive",
+   "onKill": {
+    "flags": [
+     "falDuelWon"
+    ],
+    "toast": "Fal laughs and shakes out his shoulders. \"That hurt. Good.\""
+   },
+   "yield": "Fal yields."
+  },
+  "oma_spar": {
+   "like": "bandit",
+   "name": "Oma Hengen (sparring)",
+   "hp": 50,
+   "damage": 1,
+   "speed": 50,
+   "xp": 80,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive",
+   "onKill": {
+    "flags": [
+     "omaDuelWon"
+    ],
+    "toast": "Oma bows, barely out of breath. \"Acceptable.\""
+   },
+   "yield": "Oma yields."
+  },
+  "stone_dummy": {
+   "like": "bandit",
+   "name": "Stone Dummy",
+   "hp": 22,
+   "damage": 1,
+   "speed": 0,
+   "xp": 10,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive",
+   "onKill": {
+    "tally": {
+     "key": "stone_dummy",
+     "n": 4,
+     "flag": "omaDummies",
+     "label": "Stone dummies"
+    }
+   }
+  },
+  "iron_bruiser": {
+   "like": "bandit",
+   "name": "Iron Bruiser",
+   "hp": 20,
+   "damage": 2,
+   "speed": 40,
+   "xp": 14,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive",
+   "onKill": {
+    "tally": {
+     "key": "iron_bruiser",
+     "n": 3,
+     "flag": "falBruisers",
+     "label": "Bruisers beaten"
+    }
+   }
+  },
+  "rift_elite_boar": {
+   "like": "wild_boar",
+   "name": "Rift Boar",
+   "hp": 120,
+   "damage": 4,
+   "speed": 52,
+   "xp": 220,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "territorial",
+   "onKill": {
+    "flags": [
+     "renoHuntDone"
+    ],
+    "toast": "The Rift Boar falls. Reno's old trail ends here."
+   },
+   "sprite": "wild_boar",
+   "tier": "super",
+   "aggro": 220
+  },
+  "tide_crab": {
+   "cutout": true,
+   "desert": true,
+   "name": "Tide Crab",
+   "sprite": "sm_coco_crab",
+   "scale": 0.6,
+   "tier": "common",
+   "hp": 12,
+   "damage": 2,
+   "speed": 40,
+   "xp": 14,
+   "aggro": 0,
+   "hitMs": 1300,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "coco_husk",
+   "dropChance": 0.6,
+   "ambush": {
+    "trigger": 80,
+    "hideBeyond": 240
+   },
+   "lunge": {
+    "range": 80,
+    "windup": 260,
+    "ms": 320,
+    "mult": 3,
+    "cd": 3200
+   },
+   "hours": [
+    6,
+    19
+   ],
+   "tip": "A Coco Crab. It buries itself in the sand by day and pinches whatever walks past. Watch for the little claws before you step.",
+   "onKill": {
+    "tally": {
+     "key": "tide_crab",
+     "n": 4,
+     "flag": "sadaCrabs",
+     "label": "Tide crabs"
+    }
+   },
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive"
+  },
+  "dusk_wisp": {
+   "name": "Dusk Wisp",
+   "hp": 10,
+   "damage": 1,
+   "speed": 38,
+   "xp": 12,
+   "drop": "moon_gel",
+   "dropChance": 0.7,
+   "tier": "weak",
+   "onKill": {
+    "tally": {
+     "key": "dusk_wisp",
+     "n": 4,
+     "flag": "ashaWard",
+     "label": "Wisps driven off"
+    }
+   },
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive"
+  },
+  "rift_warden_elite": {
+   "like": "bandit",
+   "name": "Rift Warden",
+   "hp": 90,
+   "damage": 4,
+   "speed": 46,
+   "xp": 260,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "defensive",
+   "onKill": {
+    "flags": [
+     "wardenFallen"
+    ],
+    "toast": "The Rift Warden crumbles. The old ruins fall quiet."
+   },
+   "aggro": 200
   }
  },
  "enemyTiers": {

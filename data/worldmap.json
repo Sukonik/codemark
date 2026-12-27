@@ -471,6 +471,48 @@
    "icon": "anvil",
    "kind": "town",
    "major": false
+  },
+  {
+   "id": "royal_district",
+   "icon": "castle",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "champions_district",
+   "icon": "tower",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "military_district",
+   "icon": "tower",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "merchant_district",
+   "icon": "house",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "garden_district",
+   "icon": "tree",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "residential_district",
+   "icon": "house",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "temple_district",
+   "icon": "lotus",
+   "kind": "town",
+   "major": false
   }
  ],
  "kingdoms": [

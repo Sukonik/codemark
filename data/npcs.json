@@ -24047,7 +24047,28 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "champions_justice",
+      3
+     ],
+     "set": [
+      "ivanAlda"
+     ],
+     "lines": [
+      [
+       "Captain Alda Stone",
+       "A fee? My Guard does not collect fees. We were handed a stamped order from the Council House to inspect carts, and we inspected. Nobody told us about a charge."
+      ],
+      [
+       "Captain Alda Stone",
+       "Whoever wrote that order wrote it under the Rector's seal. Ask Ivan whose handwriting the fee list is in."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "cade_seaborne",
@@ -24110,7 +24131,28 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "champions_justice",
+      2
+     ],
+     "set": [
+      "ivanOlin"
+     ],
+     "lines": [
+      [
+       "Olin Cartwright",
+       "Ivan sent you? Good. Three times this season a guard has stopped my wagons for a harbor inspection fee. Eight silver a time. I paid because the paper had the Council seal."
+      ],
+      [
+       "Olin Cartwright",
+       "I do not say the Guard is crooked. I say the paper was real, and the money did not go where it should."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "rector_aldous_penn",
@@ -25094,7 +25136,7 @@
    "lines": [
     "Reno Cutman, Sword Champion. I keep the blade sharp and the oath sharper.",
     "Two of us are left to hold the line. Ivan and me. It is a small line, but it is ours.",
-    "If you want my sword, ask the Queen. If you want my respect, ask the practice yard."
+    "If you want my sword, pass my trial. If you want my respect, show me the practice yard."
    ],
    "proposed": true,
    "still": true,
@@ -25126,6 +25168,51 @@
        "Talk to the Queen. If she says the Council needs a look, then the Guard will stand where it is told."
       ]
      ]
+    },
+    {
+     "atQuest": [
+      "champions_blade",
+      1
+     ],
+     "set": [
+      "renoDrillOn"
+     ],
+     "lines": [
+      [
+       "Reno Cutman",
+       "The knights are straw and iron. Keep your feet light. Three of them, and the yard is yours."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "champions_blade",
+      2
+     ],
+     "set": [
+      "renoDuelOn"
+     ],
+     "lines": [
+      [
+       "Reno Cutman",
+       "A wooden blade and an honest man. Come into the yard when you are ready. I will not hold back, and neither should you."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "champions_blade",
+      3
+     ],
+     "set": [
+      "renoHuntOn"
+     ],
+     "lines": [
+      [
+       "Reno Cutman",
+       "The boar is in the Royal Hunting Forest, north-east beyond the Barracks. It has been tearing up the charcoal burners' camps. Be careful with its charge."
+      ]
+     ]
     }
    ],
    "sched": [
@@ -25150,7 +25237,8 @@
      "y": 724,
      "where": "The Champions' Hall"
     }
-   ]
+   ],
+   "quest": "champions_blade"
   },
   {
    "id": "ivan_arowknee",
@@ -25164,7 +25252,7 @@
    "lines": [
     "Ivan Arowknee, Bow Champion. I shot the old war banner off its pole once. Nobody has let me forget it.",
     "The shield and the spear are missing from our line. We do not say where they went. We just keep looking.",
-    "A good archer is mostly a patient person with a good eye. The eye is the easy part."
+    "A good archer is mostly a patient person with a good excuse. Mine is the wind."
    ],
    "proposed": true,
    "still": true,
@@ -25188,7 +25276,25 @@
      "y": 724,
      "where": "The Champions' Hall"
     }
-   ]
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "champions_justice",
+      1
+     ],
+     "set": [
+      "ivanRangeOn"
+     ],
+     "lines": [
+      [
+       "Ivan Arowknee",
+       "The targets are up. Five of them, plain straw. Shoot, then talk to me."
+      ]
+     ]
+    }
+   ],
+   "quest": "champions_justice"
   },
   {
    "id": "talia_coontree",
@@ -25210,7 +25316,113 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "missing_defenders",
+      2
+     ],
+     "party": [
+      "alex_oriomark"
+     ],
+     "set": [
+      "taliaMet",
+      "taliaRuinsOn"
+     ],
+     "lines": [
+      [
+       "Talia Coontree",
+       "Another traveler for the road. Odilia sent you? Good. I am Talia, and I owe Markmel two empty plinths."
+      ],
+      [
+       "Talia Coontree",
+       "Alex. You are here too. You know what the Rift took from this place, better than I do."
+      ],
+      [
+       "Alex",
+       "I do. I will not pretend otherwise. The Cataclysm was not a storm. It was a door, and I was near it when it opened. If the defenders went through it, I will help you find what they left behind."
+      ],
+      [
+       "Talia Coontree",
+       "Then we start at the old training yard, west of here. The marker stones are cracked, but they still say where the line went."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "missing_defenders",
+      2
+     ],
+     "set": [
+      "taliaMet",
+      "taliaRuinsOn"
+     ],
+     "lines": [
+      [
+       "Talia Coontree",
+       "Another traveler for the road. Odilia sent you? Good. I am Talia, and I owe Markmel two empty plinths."
+      ],
+      [
+       "Talia Coontree",
+       "The Shield and the Spear walked into the Rift Cataclysm and the line went quiet. I have followed their trail for a year. It leads to an abandoned training yard west of here, then to some old ruins. I need someone who can swing a sword while I read the stones."
+      ],
+      [
+       "Talia Coontree",
+       "Say yes, and I will show you the first marker."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "missing_defenders",
+      5
+     ],
+     "party": [
+      "alex_oriomark"
+     ],
+     "set": [
+      "taliaLegacy"
+     ],
+     "lines": [
+      [
+       "Talia Coontree",
+       "The insignia. And the note. They did not run. They held the door."
+      ],
+      [
+       "Alex",
+       "They held it long enough. The Rift closed because somebody stood in it. I wish I had known their names, so I could have thanked them."
+      ],
+      [
+       "Talia Coontree",
+       "We will give them names. Take the shield, take the spear. I will carry the rest."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "missing_defenders",
+      5
+     ],
+     "set": [
+      "taliaLegacy"
+     ],
+     "lines": [
+      [
+       "Talia Coontree",
+       "The insignia. And their own note. They did not run. They held the door."
+      ],
+      [
+       "Talia Coontree",
+       "I have followed their trail for a year, and you found the end in a week. The Riftward Bulwark and the Riftbreaker, as I call them, are yours. They were never mine to keep."
+      ],
+      [
+       "Talia Coontree",
+       "If you will travel with me, I will gladly come. And I will not ask you to pick a crown over the line they started."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "rachel_greenstone",
@@ -26588,7 +26800,8 @@
     "Odilia Quillmark, Royal Historian. I write down what happened, which is quite different from what people remember.",
     "The Rift Cataclysm filled four volumes. The shelf by the door holds the volume nobody has asked for yet.",
     "History is not what the victors say. It is what the clerks kept, and I keep everything."
-   ]
+   ],
+   "quest": "missing_defenders"
   },
   {
    "id": "ela_veyrune",
@@ -26611,7 +26824,40 @@
     "A sword is not about strength. It is about the half-second before the other person has decided. I teach the half-second.",
     "If you want a duel, say so plainly. If you want a lesson, bring your own bandages."
    ],
-   "prospect": true
+   "prospect": true,
+   "stages": [
+    {
+     "atQuest": [
+      "blade_instructor",
+      2
+     ],
+     "set": [
+      "elaDuelOn"
+     ],
+     "lines": [
+      [
+       "Ela Veyrune",
+       "Forms done. The yard is yours. I will take my place at the ring."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "blade_instructor",
+      1
+     ],
+     "set": [
+      "elaTrialOpen"
+     ],
+     "lines": [
+      [
+       "Ela Veyrune",
+       "The three posts are in the yard east of the Champions' Hall. Walk each form, in order."
+      ]
+     ]
+    }
+   ],
+   "quest": "blade_instructor"
   },
   {
    "id": "sada_tidebreaker",
@@ -26634,7 +26880,25 @@
     "A spear and a strong current will do more than a ship's captain with a speech. Ask me about the reefs, if you like.",
     "The bay is calm now, but I have seen it go grey in a quarter of an hour. Never trust still water."
    ],
-   "prospect": true
+   "prospect": true,
+   "stages": [
+    {
+     "atQuest": [
+      "tidebreaker_oath",
+      2
+     ],
+     "set": [
+      "sadaCrabsOn"
+     ],
+     "lines": [
+      [
+       "Sada Tidebreaker",
+       "You found the rock. Good. The crabs come out at the end of the quay now. Four of them, and mind the left claw."
+      ]
+     ]
+    }
+   ],
+   "quest": "tidebreaker_oath"
   },
   {
    "id": "fal_whiteclaw",
@@ -26657,7 +26921,40 @@
     "My sister heals people. I make sure they do not need it more than once. We make a good pair.",
     "Do not mistake the quiet for peace. I am only waiting for someone who will make me stand up."
    ],
-   "prospect": true
+   "prospect": true,
+   "stages": [
+    {
+     "atQuest": [
+      "claw_challenge",
+      1
+     ],
+     "set": [
+      "falOn"
+     ],
+     "lines": [
+      [
+       "Fal Whiteclaw",
+       "Ready? The bruisers are in the yard. Go on."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "claw_challenge",
+      2
+     ],
+     "set": [
+      "falDuelOn"
+     ],
+     "lines": [
+      [
+       "Fal Whiteclaw",
+       "Now me. Stand your ground. I will tell you when it is over."
+      ]
+     ]
+    }
+   ],
+   "quest": "claw_challenge"
   },
   {
    "id": "asha_whiteclaw",
@@ -26680,7 +26977,40 @@
     "A ward is a small, kind wall around somebody. I have built a great many of them.",
     "If you are hurt, sit. If you are tired, sit. If you are fine, sit anyway. Nobody here is that fine."
    ],
-   "prospect": true
+   "prospect": true,
+   "stages": [
+    {
+     "atQuest": [
+      "healers_ward",
+      1
+     ],
+     "set": [
+      "ashaHerbsOpen"
+     ],
+     "lines": [
+      [
+       "Asha Whiteclaw",
+       "Silver-leaf, three clumps. Pick low and say thank you to the plant. It matters more than you would think."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "healers_ward",
+      2
+     ],
+     "set": [
+      "ashaWardOn"
+     ],
+     "lines": [
+      [
+       "Asha Whiteclaw",
+       "Thank you for the herbs. Now the wisps, on the grounds beside the House. Gently, please. They are lost, not wicked."
+      ]
+     ]
+    }
+   ],
+   "quest": "healers_ward"
   },
   {
    "id": "syna_threadwell",
@@ -26703,7 +27033,72 @@
     "A coat that keeps the cold off is craft. A coat that keeps the cold off and the worry off is magic. I do both for the same price.",
     "Bring me thread, bring me a good idea and a little patience. I will bring the needle."
    ],
-   "prospect": true
+   "prospect": true,
+   "stages": [
+    {
+     "atQuest": [
+      "enchanted_hem",
+      1
+     ],
+     "has": {
+      "wool": 3
+     },
+     "take": {
+      "wool": 3
+     },
+     "set": [
+      "synaWool"
+     ],
+     "lines": [
+      [
+       "Syna Threadwell",
+       "Lovely wool. Soft, clean and just stubborn enough. Next, a hundred gold for the charm-thread."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "enchanted_hem",
+      1
+     ],
+     "lines": [
+      [
+       "Syna Threadwell",
+       "Three wool, please. Sheep wool is best. Bring it when you have it."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "enchanted_hem",
+      2
+     ],
+     "needGold": 100,
+     "gold": -100,
+     "set": [
+      "synaCharm"
+     ],
+     "lines": [
+      [
+       "Syna Threadwell",
+       "A hundred gold. Thank you. The thread is spun from moonlight and a very patient spider. Give me until the lamps are lit."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "enchanted_hem",
+      2
+     ],
+     "lines": [
+      [
+       "Syna Threadwell",
+       "A hundred gold for the thread, please. It is moon-silver, and it is not cheap."
+      ]
+     ]
+    }
+   ],
+   "quest": "enchanted_hem"
   },
   {
    "id": "oma_hengen",
@@ -26726,7 +27121,84 @@
     "The fist is the last argument. The first is a calm face and open hands. I have never lost a calm face.",
     "Come to the gardens at dawn. I am doing my forms there, and I will correct yours for free if you are wrong. You will be wrong."
    ],
-   "prospect": true
+   "prospect": true,
+   "stages": [
+    {
+     "atQuest": [
+      "grandmaster_trials",
+      1
+     ],
+     "set": [
+      "omaOn"
+     ],
+     "lines": [
+      [
+       "Oma Hengen",
+       "The dummies are in the gardens. Four of them. They do not fight back, which is the problem."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "grandmaster_trials",
+      2
+     ],
+     "set": [
+      "omaDuelOn"
+     ],
+     "lines": [
+      [
+       "Oma Hengen",
+       "Now me. I will not go easy. I am too old to be gentle."
+      ]
+     ]
+    }
+   ],
+   "quest": "grandmaster_trials"
+  },
+  {
+   "id": "edmund_crestwell",
+   "name": "Edmund Crestwell",
+   "x": 418,
+   "y": 709,
+   "cloak": "#4a3a7a",
+   "skin": "#d8a878",
+   "role": "Royal Chancellor",
+   "where": "Markmel City, Markmel Kingdom",
+   "proposed": true,
+   "still": true,
+   "bio": "Royal Chancellor of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel court",
+   "lines": [
+    "Edmund Crestwell, Royal Chancellor. I keep the kingdom's paper moving and its secrets in drawers.",
+    "A crown is mostly paperwork with a very good hat. When the time comes, I will see that the paperwork is perfect.",
+    "If you need a charter, a pardon or a polite no, come to the Council wing. I write all three in the same hand."
+   ]
+  },
+  {
+   "id": "lysa_moonveil",
+   "name": "Lysa Moonveil",
+   "x": 431,
+   "y": 700,
+   "cloak": "#3a3a7a",
+   "skin": "#e0b898",
+   "role": "Royal Court Mage",
+   "where": "Markmel City, Markmel Kingdom",
+   "proposed": true,
+   "still": true,
+   "bio": "Royal Court Mage of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel court",
+   "lines": [
+    "Lysa Moonveil, Royal Court Mage. I study the Rift Cataclysm and the wards that kept the palace standing.",
+    "The Rift is not finished with us. It is only quiet. I would rather be wrong in public than right too late.",
+    "If you find an odd stone or a strange mark, bring it to me before you touch it. Curiosity has ended better mages than you."
+   ]
   }
  ]
 }

@@ -83,6 +83,7 @@ function defaults() {
     beach: { day: 0, done: [], bondDone: [], beachDay: 0 },   // v0.46.2: resort beach activities, per game day   // v0.46: pool pavilion service
     jade: { standing: 0, giftDay: 0, tiers: {} },   // v0.45.7: standing at the Jade Court
     bank: { mode: null, pending: null, branches: {}, lifetime: 0, visit: {} },   // v0.45.2: the Jade banks after the Bank Owner quest
+    tally: {},   // v0.46.29: kill counts for quests ({ key: n })
     mail: [],   // v0.46.27: Terminal correspondence { id, from, place, subject, body, day, read }
     runeGuild: { offered: false, invested: false, via: null, paidAt: null, dueAt: null, built: false, builtDay: null },   // v0.46.27: the Rune Guild reconstruction (paid once, never twice)
     ruin: { cd: {}, identified: 0, finds: 0, exchanged: 0 },   // v0.46.27: the Ruin Recovery Office
@@ -99,7 +100,7 @@ function defaults() {
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {}, slots: [null, null, null, null] },   // v0.12.8: four quick-cast slots
     markbook: { met: {}, lore: [] },   // v0.29.3: lore = ids of knowledge entries you have unlocked
-    followers: { cap: 4, wardrobe: {}, packs: {}, pairSaid: {}, party: [], waiting: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {}, lives: { done: {}, story: {}, warned: {}, reactDay: {}, said: {} } , missing: {} },   // v0.40.9.3: personal milestones, stories told, mob warnings given, chatter days
+    followers: { cap: 4, wardrobe: {}, packs: {}, pairSaid: {}, party: [], waiting: {}, paid: {}, endorsed: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {}, lives: { done: {}, story: {}, warned: {}, reactDay: {}, said: {} } , missing: {} },   // v0.40.9.3: personal milestones, stories told, mob warnings given, chatter days
     land: { plots: {} },
     yuhold: { parties: 0, lastParty: -99 },
     guilds: {},
@@ -258,6 +259,7 @@ const MIGRATIONS = [
   },
   s => { retroForge(s); },   // v0.40.7: Hammerdeep's Deep Gate. Players who finished Anvil and Ember, or already stood in Hammerdeep, keep their way down
   s => { retroForge(s); },   // v0.40.8: any one finished quest opens the Deep Gate, so run it again for saves already at the last revision
+  s => { if (s.discovered && !Array.isArray(s.discovered)) s.discovered = [...new Set(Object.entries(s.discovered).map(([k, v]) => v === true ? k : typeof v === 'string' ? v : null).filter(Boolean))]; },   // v0.46.29: the oldest saves kept found places as an object ({ 0: 'emberwell', saltby: true })
 ];
 // The Deep Gate opens for friends of the Forgewrights. Older saves finished Anvil and Ember (or walked down) before forgeFriend and hammerdeepOpen were saved, so recognise what they already did.
 export function retroForge(s) {
@@ -391,6 +393,7 @@ export function completeQuest(q) {
   const r = q.reward || {};
   if (r.gold) { S.gold += r.gold; emit('gold'); }
   for (const [k, n] of Object.entries(r.give || {})) give(k, n);
+  for (const w of r.weapons || []) giveWeapon(w, 'quest');   // v0.46.29: Talia's shield and spear (once, because the quest finishes once)
   if (r.gear) giveGear(r.gear);   // v0.43.3: a quest can hand over a piece of gear (Cleo's ring, the springkeeper's pendant)
   for (const [k, v] of Object.entries(r.flags || {})) S.flags[k] = v;
   for (const id of r.magicEntries || []) if (!S.magic.entries.includes(id)) S.magic.entries.push(id);
@@ -502,6 +505,7 @@ export function relDays(id) {                // effective days: real days plus g
   const a = m.travel.actualDays;
   return { actual: a, kin: Math.min(FD().kinship.to, a + m.travel.kinshipGiftDays), rom: a + m.travel.romanceGiftDays };
 }
+export const followerFee = id => { const f = followerDef(id); return f?.fee && !S.followers.paid?.[id] ? f.fee : 0; };   // v0.46.29: a one-time recruitment fee, never charged twice
 export function recruitWhy(id) {             // why this person cannot join right now, or ''
   const f = followerDef(id), n = npcInfo(id);
   if (S.followers.missing?.[id]) return CP().kidnap?.text?.why || 'Held captive. Free them first.';   // v0.44.3
@@ -514,6 +518,7 @@ export function recruitWhy(id) {             // why this person cannot join righ
   if (f.guild && !S.guilds[f.guild]) return `Join the ${guildDef(f.guild)?.name || 'guild'} first`;   // v0.14.6: guild people follow once you are a member; no trial or quest gate
   if (f.promise && !S.tidelove?.promised) return 'Promise to help free captives first (talk to her at the Gateway)';   // v0.16.1
   if (isActive(id)) return 'Already with you';
+  { const fee = followerFee(id); if (fee && S.gold < fee) return `Recruitment costs ${fee} gold (you have ${S.gold})`; }   // v0.46.29: Reno and Ivan
   if (f.exclusive) { const other = partyIds().find(o => o !== id && followerDef(o)?.exclusive === f.exclusive); if (other) return `${n.name} does not travel with ${npcInfo(other).name}. Ask ${npcInfo(other).name} to wait at home first`; }
   if (partyIds().length >= followerCap()) return `Your party is full (${partyIds().length}/${followerCap()})`;
   return '';
@@ -600,6 +605,7 @@ export function followerMobAdvice(kind) {   // a medic who knows the creature wa
 }
 export function joinParty(id) {
   if (recruitWhy(id)) return false;
+  { const fee = followerFee(id); if (fee) { S.gold -= fee; (S.followers.paid ||= {})[id] = true; emit('gold'); logEvent(`Paid ${fee} gold to recruit ${npcInfo(id).name}`); } }
   S.followers.party.push(id); delete S.followers.waiting[id]; if (S.household) delete S.household.where[id]; rel(id);
   if (id === 'annastasia') { S.anna.bonus = true; S.anna.state = 'follower'; }   // v0.18.6: her name works for you from now on
   const gi = followerDef(id)?.giveItem; if (gi && !S.inv[gi]) give(gi, 1);   // v0.27.5: Rayna brings her Field Workshop
@@ -2625,6 +2631,13 @@ export function npcQuestAction(n) {
   return !!step && !step.wait;
 }
 export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => questMaterialCount(k) >= v) && (!st.needGold || S.gold >= st.needGold) && (!st.needRune || (st.needRune === 'offered' ? runeCan() : st.needRune === 'building' ? runeStatus() === 'building' : runeStatus() === st.needRune)) && (!st.every || S.time.day - (S.stageAt?.[st.every.key] ?? -9999) >= st.every.days) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && (st.party || []).every(isActive) && (!st.atQuest || (S.quests[st.atQuest[0]] && !S.quests[st.atQuest[0]].done && S.quests[st.atQuest[0]].step === st.atQuest[1])) && Object.entries(st.minBeast || {}).every(([k, v]) => bfStanding(k) >= v) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
+// v0.46.29 political endorsements (Reno and Ivan): a separate one-time payment after recruitment, tracked per person
+export function endorseWhy(id) {
+  const f = followerDef(id), e = f?.endorse; if (!e) return 'Not available'; if (S.followers.endorsed?.[id]) return 'Already endorsed';
+  if (!S.followers.paid?.[id]) return 'Recruit them first'; if (S.gold < e.cost) return `Needs ${e.cost} gold (you have ${S.gold})`; return '';
+}
+export function endorse(id) { if (endorseWhy(id)) return false; const e = followerDef(id).endorse; S.gold -= e.cost; (S.followers.endorsed ||= {})[id] = true; S.flags[e.flag] = true; logEvent(`${npcInfo(id).name} endorsed your claim (${e.cost} gold)`); emit('gold'); autosave(); return true; }
+export function tally(key, n, flag) { const t = (S.tally ||= {}); t[key] = (t[key] || 0) + 1; if (t[key] >= n && flag) { S.flags[flag] = true; questWaitCheck(); } return t[key]; }   // v0.46.29: "defeat N of them" for quests
 export const totalKills = () => Object.values(S.stats.kills || {}).reduce((a, b) => a + b, 0);
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
 // v0.12.1: the Alder Archive reads your crest's history out of data/archive.json

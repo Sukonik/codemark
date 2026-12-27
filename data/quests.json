@@ -7194,6 +7194,943 @@
      ]
     }
    ]
+  },
+  {
+   "id": "champions_blade",
+   "title": "The Champion's Blade",
+   "giver": "reno_cutman",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "markmel_city"
+    }
+   ],
+   "hint": "Reno Cutman, Sword Champion, wants to see you swing before he follows you anywhere.",
+   "done": [
+    [
+     "Reno Cutman",
+     "Done. You passed every test I know. If you still want a sword at your side, I will come, and I will not charge extra for the complaints. The fee is one thousand five hundred gold, once. After that, if you want my voice behind your claim, that is five hundred more and a separate decision."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "renoTrial": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Meet Reno Cutman at the Champions' Hall.",
+     "dialog": [
+      [
+       "Reno Cutman",
+       "Reno Cutman, Sword Champion. They tell me you are looking for allies. I am particular about mine."
+      ],
+      [
+       "Reno Cutman",
+       "Three tests. A drill, a duel and a hunt. I do not want your gold yet. I want to see how you hold a sword when somebody is trying to take it."
+      ],
+      [
+       "Reno Cutman",
+       "Start with the practice knights in the Training Grounds, east of here. Talk to me again when you are ready."
+      ]
+     ]
+    },
+    {
+     "text": "The drill: defeat three practice knights in the Royal Training Grounds.",
+     "wait": {
+      "flag": "renoDrill"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        434,
+        718
+       ],
+       "name": "Royal Training Grounds"
+      }
+     ],
+     "again": [
+      [
+       "Reno Cutman",
+       "Three practice knights in the yard east of the Hall. Keep your feet moving. Strike when they commit."
+      ]
+     ]
+    },
+    {
+     "text": "The duel: win a sparring duel against Reno in the Training Grounds.",
+     "wait": {
+      "flag": "renoDuelWon"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        434,
+        718
+       ],
+       "name": "Royal Training Grounds"
+      }
+     ],
+     "again": [
+      [
+       "Reno Cutman",
+       "The sparring blade is wood. The pride is real. I will be in the yard."
+      ]
+     ]
+    },
+    {
+     "text": "The hunt: defeat the Rift Boar in the Royal Hunting Forest.",
+     "wait": {
+      "flag": "renoHuntDone"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        464,
+        704
+       ],
+       "name": "Royal Hunting Forest"
+      }
+     ],
+     "again": [
+      [
+       "Reno Cutman",
+       "A boar the size of a cart, in the forest north-east of the Barracks. It was a trail I could not close. I would like you to."
+      ]
+     ]
+    },
+    {
+     "text": "Report to Reno at the Champions' Hall.",
+     "dialog": [
+      [
+       "Reno Cutman",
+       "The drill, the duel and the boar. You do not swing like a hero. You swing like somebody who wants to come home. That is better."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "champions_justice",
+   "title": "The Champion's Justice",
+   "giver": "ivan_arowknee",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "markmel_city"
+    }
+   ],
+   "hint": "Ivan Arowknee, Bow Champion, wants proof that you are fair as well as accurate.",
+   "done": [
+    [
+     "Ivan Arowknee",
+     "You shot true and you ruled fair. In Markmel that is rarer than gold. If you want me beside you, I will come: fifteen hundred gold, once. If you want my name behind your claim, that is five hundred more, a separate choice."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "ivanTrial": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Meet Ivan Arowknee at the Archery Grounds.",
+     "dialog": [
+      [
+       "Ivan Arowknee",
+       "Ivan Arowknee, Bow Champion. A target tells you how well you shoot. It does not tell you how well you judge."
+      ],
+      [
+       "Ivan Arowknee",
+       "So there are two tests. Five straw targets first, to see your hands. Then a quarrel in the market, to see your head."
+      ],
+      [
+       "Ivan Arowknee",
+       "Talk to me when you are ready for the targets. They are in the range behind me."
+      ]
+     ]
+    },
+    {
+     "text": "The range: hit five straw targets at the Archery Grounds.",
+     "wait": {
+      "flag": "ivanRange"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        443,
+        706
+       ],
+       "name": "The Archery Grounds"
+      }
+     ],
+     "again": [
+      [
+       "Ivan Arowknee",
+       "Five straw targets, forty to eighty paces. Take your time. A rushed arrow is a lie."
+      ]
+     ]
+    },
+    {
+     "text": "The dispute: hear Olin Cartwright at the Crown Market.",
+     "wait": {
+      "flag": "ivanOlin"
+     },
+     "mapTargets": [
+      {
+       "npc": "olin_cartwright"
+      }
+     ],
+     "again": [
+      [
+       "Ivan Arowknee",
+       "A merchant says the Guard has been shaking him down. Olin Cartwright keeps the Crown Market. Hear him first."
+      ]
+     ]
+    },
+    {
+     "text": "The dispute: hear Captain Alda Stone at the Champions' Hall.",
+     "wait": {
+      "flag": "ivanAlda"
+     },
+     "mapTargets": [
+      {
+       "npc": "captain_alda_stone"
+      }
+     ],
+     "again": [
+      [
+       "Ivan Arowknee",
+       "Now the Captain. Her Guard has been named. She will tell you what she sees."
+      ]
+     ]
+    },
+    {
+     "text": "The proof: read the harbor inspection notice by the Crown Market.",
+     "wait": {
+      "flag": "ivanLedger"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        419,
+        731
+       ],
+       "name": "The inspection notice"
+      }
+     ],
+     "again": [
+      [
+       "Ivan Arowknee",
+       "There is a notice by the market. Read it carefully before you decide who is lying."
+      ]
+     ]
+    },
+    {
+     "text": "Report your finding to Ivan.",
+     "dialog": [
+      [
+       "Ivan Arowknee",
+       "So the fees were never the Guard's. A harbor inspection charge written up in the Council's name, by a rector who was, at the time, selling more than inspections. And a market that blamed the nearest uniform. You gave the Guard its good name back, and you did not make Olin a liar. That is fairness."
+      ],
+      [
+       "Ivan Arowknee",
+       "Penn will answer for the fees. I intend to watch him do it."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "missing_defenders",
+   "title": "The Missing Defenders",
+   "giver": "odilia_quillmark",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "markmel_city"
+    }
+   ],
+   "hint": "Two of Markmel's historic defenders vanished in the Rift Cataclysm. A traveler in Westhaven is still looking for them.",
+   "done": [
+    [
+     "Talia Coontree",
+     "That is the shield and the spear, back where they belong. I could not have carried them home alone. If you will travel with me, I will walk beside you. And whatever you do with a crown, or without one, I will not ask you to choose between it and the defenders."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "weapons": [
+     "riftward_bulwark",
+     "riftbreaker_spear"
+    ],
+    "flags": {
+     "taliaLegacy": true
+    }
+   },
+   "steps": [
+    {
+     "text": "The Empty Halls: ask Odilia Quillmark about Markmel's missing defenders at the Royal Archives.",
+     "dialog": [
+      [
+       "Odilia Quillmark",
+       "Markmel had four champions once: Sword, Bow, Spear and Shield. Reno and Ivan are what is left. The other two walked into the Rift Cataclysm and the records stop there."
+      ],
+      [
+       "Odilia Quillmark",
+       "The Champions' Hall keeps two empty plinths for them. Go and read them. Then find the traveler in Westhaven who keeps asking me the same question."
+      ]
+     ]
+    },
+    {
+     "text": "The Empty Halls: read the two empty plinths outside the Champions' Hall.",
+     "wait": {
+      "flag": "emptyHalls"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        428,
+        720
+       ],
+       "name": "The empty plinths"
+      }
+     ],
+     "again": [
+      [
+       "Odilia Quillmark",
+       "The plinths are on the front of the Champions' Hall, east side. Two bronze plates and nothing on them."
+      ]
+     ]
+    },
+    {
+     "text": "A Traveler's Promise: speak with Talia Coontree in Westhaven.",
+     "wait": {
+      "flag": "taliaMet"
+     },
+     "mapTargets": [
+      {
+       "npc": "talia_coontree"
+      }
+     ],
+     "again": [
+      [
+       "Odilia Quillmark",
+       "Talia Coontree, in Westhaven. She has been following the defenders' trail for a year."
+      ]
+     ]
+    },
+    {
+     "text": "Relics of the Rift: search the Abandoned Training Yard, then defeat its Rift Warden and read the last marker.",
+     "wait": {
+      "flag": "relicsRift"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        506,
+        744
+       ],
+       "name": "The Abandoned Training Yard"
+      }
+     ],
+     "again": [
+      [
+       "Talia Coontree",
+       "The old training yard is west of Westhaven. Look at the marker stones first. A guardian keeps the last one."
+      ]
+     ]
+    },
+    {
+     "text": "The Forgotten Armory: follow the marks to the hidden armory and take what survives.",
+     "wait": {
+      "flag": "armoryFound"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        530,
+        750
+       ],
+       "name": "The Forgotten Armory"
+      }
+     ],
+     "again": [
+      [
+       "Talia Coontree",
+       "The Rift Ruins gave us a map of marks. Follow them to the armory in the hillside. The door needs the marks read in order."
+      ]
+     ]
+    },
+    {
+     "text": "The Defender's Legacy: return to Talia Coontree with what you found.",
+     "wait": {
+      "flag": "taliaLegacy"
+     },
+     "mapTargets": [
+      {
+       "npc": "talia_coontree"
+      }
+     ],
+     "again": [
+      [
+       "Odilia Quillmark",
+       "Talia will want to hear all of it. Bring her the insignia."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blade_instructor",
+   "title": "The Instructor's Blade",
+   "giver": "ela_veyrune",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "markmel_city"
+    }
+   ],
+   "hint": "Ela Veyrune wants to see your forms and then your duel.",
+   "done": [
+    [
+     "Ela Veyrune",
+     "You have the forms and the nerve. Come with me, and I will teach you the rest on the road."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "elaTrial": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Meet Ela Veyrune at the Royal Training Grounds.",
+     "dialog": [
+      [
+       "Ela Veyrune",
+       "Ela Veyrune. I teach the Guard the sword. You want me on your side? Three forms, then a duel."
+      ],
+      [
+       "Ela Veyrune",
+       "The forms are on posts in the yard north of here. Read them in order. Then talk to me again."
+      ]
+     ]
+    },
+    {
+     "text": "The forms: read the three sword forms on the practice posts.",
+     "wait": {
+      "flag": "elaForms"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        434,
+        716
+       ],
+       "name": "The sword-form posts"
+      }
+     ],
+     "again": [
+      [
+       "Ela Veyrune",
+       "Three posts, three forms. Take each in order, and think about the half-second."
+      ]
+     ]
+    },
+    {
+     "text": "The duel: win a sparring duel against Ela in the Training Grounds.",
+     "wait": {
+      "flag": "elaDuelWon"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        434,
+        718
+       ],
+       "name": "Royal Training Grounds"
+      }
+     ],
+     "again": [
+      [
+       "Ela Veyrune",
+       "A practice blade and a clear head. Come into the yard when you are ready."
+      ]
+     ]
+    },
+    {
+     "text": "Report to Ela.",
+     "dialog": [
+      [
+       "Ela Veyrune",
+       "I would call that a draw if my pride were smaller. I will travel with you."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tidebreaker_oath",
+   "title": "The Tidebreaker's Oath",
+   "giver": "sada_tidebreaker",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "markmel_city"
+    }
+   ],
+   "hint": "Sada Tidebreaker asks for a swim, a rock and a handful of crabs.",
+   "done": [
+    [
+     "Sada Tidebreaker",
+     "The sea says you are mine. I will not argue. Let us go."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "sadaTrial": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Meet Sada Tidebreaker at the Royal Quay.",
+     "dialog": [
+      [
+       "Sada Tidebreaker",
+       "Sada Tidebreaker. I do not travel with land creatures who cannot swim. Prove me wrong."
+      ],
+      [
+       "Sada Tidebreaker",
+       "Out in the bay is a small rock where my people once left oaths. Swim to it and read it. Then the tide crabs on the quay shore. Talk to me when you are back."
+      ]
+     ]
+    },
+    {
+     "text": "Maritime exploration: swim to Tidebreaker's Rock in the bay north of the Royal Promontory.",
+     "wait": {
+      "flag": "sadaRock"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        415,
+        693
+       ],
+       "name": "Tidebreaker's Rock"
+      }
+     ],
+     "again": [
+      [
+       "Sada Tidebreaker",
+       "The rock is north of the quay, a short swim. Hold your breath and kick steadily."
+      ]
+     ]
+    },
+    {
+     "text": "Aquatic combat: defeat four tide crabs on the Royal Quay shore.",
+     "wait": {
+      "flag": "sadaCrabs"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        411,
+        711
+       ],
+       "name": "The Royal Quay shore"
+      }
+     ],
+     "again": [
+      [
+       "Sada Tidebreaker",
+       "The crabs come up on the quay sand at the end of the day. Four of them. Their claws are quick, their shells are not."
+      ]
+     ]
+    },
+    {
+     "text": "Report to Sada.",
+     "dialog": [
+      [
+       "Sada Tidebreaker",
+       "You swim like a person who is glad to be wet. That is the whole test. I will come."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "claw_challenge",
+   "title": "The Claw Challenge",
+   "giver": "fal_whiteclaw",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "markmel_city"
+    }
+   ],
+   "hint": "Fal Whiteclaw wants to see how you fight with your hands.",
+   "done": [
+    [
+     "Fal Whiteclaw",
+     "You hit hard and you got up. That is the whole test. I will come."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "falTrial": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Meet Fal Whiteclaw on the east road.",
+     "dialog": [
+      [
+       "Fal Whiteclaw",
+       "Fal Whiteclaw. I fight with my hands. You fight with what? Never mind. Three iron bruisers, then me."
+      ],
+      [
+       "Fal Whiteclaw",
+       "No weapons are required, though none are forbidden. Talk to me when you want the bruisers."
+      ]
+     ]
+    },
+    {
+     "text": "The gauntlet: beat three Iron Bruisers in the Training Grounds.",
+     "wait": {
+      "flag": "falBruisers"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        434,
+        718
+       ],
+       "name": "Royal Training Grounds"
+      }
+     ],
+     "again": [
+      [
+       "Fal Whiteclaw",
+       "Three bruisers in the yard. Take them one at a time, or all together if you are feeling brave."
+      ]
+     ]
+    },
+    {
+     "text": "The challenge: win a sparring bout against Fal.",
+     "wait": {
+      "flag": "falDuelWon"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        434,
+        718
+       ],
+       "name": "Royal Training Grounds"
+      }
+     ],
+     "again": [
+      [
+       "Fal Whiteclaw",
+       "I will be in the yard. Do not hold back, because I will not."
+      ]
+     ]
+    },
+    {
+     "text": "Report to Fal.",
+     "dialog": [
+      [
+       "Fal Whiteclaw",
+       "You hit like someone who means it and you got up like someone who has somewhere to be. That is what I look for."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "healers_ward",
+   "title": "The Healer's Ward",
+   "giver": "asha_whiteclaw",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "markmel_city"
+    }
+   ],
+   "hint": "Asha Whiteclaw wants herbs for her garden and the wisps driven from her ward.",
+   "done": [
+    [
+     "Asha Whiteclaw",
+     "You have a gentle hand and a firm stance. I will come, and I will keep both of us in one piece."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "ashaTrial": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Meet Asha Whiteclaw at the Healing House.",
+     "dialog": [
+      [
+       "Asha Whiteclaw",
+       "Asha Whiteclaw. I need three healing herbs from the public gardens and a quiet night at the House. Dusk wisps have been drifting in."
+      ],
+      [
+       "Asha Whiteclaw",
+       "Gather the herbs, then drive the wisps off. Talk to me when you are ready for the wisps."
+      ]
+     ]
+    },
+    {
+     "text": "Healing: gather three herb clumps in the public gardens.",
+     "wait": {
+      "flag": "ashaHerbs"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        420,
+        739
+       ],
+       "name": "The public gardens"
+      }
+     ],
+     "again": [
+      [
+       "Asha Whiteclaw",
+       "Three clumps in the public gardens. Look under the benches and by the fountain."
+      ]
+     ]
+    },
+    {
+     "text": "Protection: drive four dusk wisps from the Healing House grounds.",
+     "wait": {
+      "flag": "ashaWard"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        437,
+        738
+       ],
+       "name": "The Healing House grounds"
+      }
+     ],
+     "again": [
+      [
+       "Asha Whiteclaw",
+       "The wisps are on the grounds. They are harmless in small numbers and troubling in large ones."
+      ]
+     ]
+    },
+    {
+     "text": "Report to Asha.",
+     "dialog": [
+      [
+       "Asha Whiteclaw",
+       "You did the gentle thing and the firm thing in the right order. That is all healing is. I will come."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enchanted_hem",
+   "title": "The Enchanted Hem",
+   "giver": "syna_threadwell",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "markmel_city"
+    }
+   ],
+   "hint": "Syna Threadwell needs wool, a little gold and a charm-thread for an enchanted coat.",
+   "done": [
+    [
+     "Syna Threadwell",
+     "A coat with a charm in it, made with good wool and good intentions. It is yours. And so am I, if you like."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "synaTrial": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Meet Syna Threadwell on the merchant lane.",
+     "dialog": [
+      [
+       "Syna Threadwell",
+       "Syna Threadwell. I sew charms into hems. Bring me three bolts of wool and a hundred gold for the charm-thread, and I will make you something worth wearing."
+      ],
+      [
+       "Syna Threadwell",
+       "Talk to me when you have the wool."
+      ]
+     ]
+    },
+    {
+     "text": "Crafting: bring Syna three wool.",
+     "wait": {
+      "flag": "synaWool"
+     },
+     "mapTargets": [
+      {
+       "npc": "syna_threadwell"
+      }
+     ],
+     "again": [
+      [
+       "Syna Threadwell",
+       "Three wool. Sheep wool is best. Soft, clean and a little stubborn."
+      ]
+     ]
+    },
+    {
+     "text": "Enchanting: pay Syna a hundred gold for the charm-thread.",
+     "wait": {
+      "flag": "synaCharm"
+     },
+     "mapTargets": [
+      {
+       "npc": "syna_threadwell"
+      }
+     ],
+     "again": [
+      [
+       "Syna Threadwell",
+       "A hundred gold for the thread. Moon-silver is dear, and it is not for the faint of purse."
+      ]
+     ]
+    },
+    {
+     "text": "Collect your enchanted coat from Syna.",
+     "dialog": [
+      [
+       "Syna Threadwell",
+       "There. A coat with a charm sewn into the hem. It will keep you warm in the cold and calm in the storm. And now I will come with you, to keep an eye on the stitches."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grandmaster_trials",
+   "title": "The Grandmaster's Trials",
+   "giver": "oma_hengen",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "markmel_city"
+    }
+   ],
+   "hint": "Oma Hengen sets two trials for anyone who wants to learn from her.",
+   "done": [
+    [
+     "Oma Hengen",
+     "You passed both. I have not taught in a long time. I will teach you on the road."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "omaTrial": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Meet Oma Hengen in the public gardens.",
+     "dialog": [
+      [
+       "Oma Hengen",
+       "Oma Hengen. I set two trials. Four stone dummies, and then me. I am not as old as I look, and I am older than you think."
+      ],
+      [
+       "Oma Hengen",
+       "Talk to me when you are ready for the dummies."
+      ]
+     ]
+    },
+    {
+     "text": "The first trial: break four stone dummies in the public gardens.",
+     "wait": {
+      "flag": "omaDummies"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        423,
+        738
+       ],
+       "name": "The public gardens"
+      }
+     ],
+     "again": [
+      [
+       "Oma Hengen",
+       "Four stone dummies, behind the pavilion. Do not break your hand on them. Break them with your balance."
+      ]
+     ]
+    },
+    {
+     "text": "The second trial: win a bout against Oma in the gardens.",
+     "wait": {
+      "flag": "omaDuelWon"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        423,
+        738
+       ],
+       "name": "The public gardens"
+      }
+     ],
+     "again": [
+      [
+       "Oma Hengen",
+       "I will be near the fountain. Come when you are ready, and bring your breath."
+      ]
+     ]
+    },
+    {
+     "text": "Report to Oma.",
+     "dialog": [
+      [
+       "Oma Hengen",
+       "Good. You have a calm center and an honest fist. I will walk with you."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

@@ -6401,6 +6401,36 @@
     "hint": "Carried by Yu Ashmark, founder of the Rune Guild"
    },
    "blurb": "A silver-bladed sword with a line of runes down the fuller. The runes brighten when Yu casts his enchantments. DRAFT."
+  },
+  {
+   "id": "riftward_bulwark",
+   "name": "Riftward Bulwark",
+   "family": "shield",
+   "tier": "super",
+   "buff": "resist",
+   "type": "Shield",
+   "color": "#8aa0d8",
+   "blurb": "The defenders' shield, dented by the Rift and still strong. A unique reward from Talia Coontree. DRAFT.",
+   "unique": true,
+   "source": {
+    "kind": "quest",
+    "hint": "Talia Coontree's Missing Defenders quest"
+   }
+  },
+  {
+   "id": "riftbreaker_spear",
+   "name": "Riftbreaker",
+   "family": "spear",
+   "tier": "super",
+   "buff": "thorns",
+   "type": "Spear",
+   "color": "#d8d8e8",
+   "blurb": "The defenders' spear, long and clean. A unique reward from Talia Coontree. DRAFT.",
+   "unique": true,
+   "source": {
+    "kind": "quest",
+    "hint": "Talia Coontree's Missing Defenders quest"
+   }
   }
  ],
  "guilds": [
