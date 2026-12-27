@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.20 The Lantern at Midnight** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.20/) · [guide](release-guides.md#the-lantern-at-midnight-v04620)) 2026-12-27. v0.46.20: The Lantern at Midnight.
+
 **v0.46.19 The Missing Ferry** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.19/) · [guide](release-guides.md#the-missing-ferry-v04619)) 2026-12-27. v0.46.19: The Missing Ferry.
 
 **v0.46.18 Kairo and Mori** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.18/) · [guide](release-guides.md#kairo-and-mori-v04618)) 2026-12-27. v0.46.18: Kairo and Mori.
@@ -914,7 +916,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.19) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.20) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.20** The Lantern at Midnight | 2026-12-27 | The Lantern at Midnight: Case II, a night investigation on Mori with a courier chase and three night creatures | [Play](https://sukonik.github.io/codemark/versions/v0.46.20/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.20/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.19** The Missing Ferry | 2026-12-27 | The Missing Ferry: the first Southern Mystery, a Cases page, five new recruits, and a fix so the island quests can be finished | [Play](https://sukonik.github.io/codemark/versions/v0.46.19/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.19/m/) | [source](https://github.com/Sukonik/codemark/commit/5b4fd47) |
 | **v0.46.18** Kairo and Mori | 2026-12-27 | Kairo and Mori: the islands renamed (Kairo Island, Mori Island) and the Kingdom 10 piers refined | [Play](https://sukonik.github.io/codemark/versions/v0.46.18/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.18/m/) | [source](https://github.com/Sukonik/codemark/commit/863b635) |
 | **v0.46.17** Kingdom 10: The Land | 2026-12-27 | Kingdom 10: the land: a new continent with Markmel, six neutral towns, Zelt and Fau, the royal rivals and the twelve generals | [Play](https://sukonik.github.io/codemark/versions/v0.46.17/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.17/m/) | [source](https://github.com/Sukonik/codemark/commit/44c624c) |

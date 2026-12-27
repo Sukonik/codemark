@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.46.20",
+   "name": "The Lantern at Midnight",
+   "date": "2026-12-27",
+   "commit": "pending",
+   "summary": "Case II of the Southern Mysteries takes place at night on Mori Island. Pale blue lanterns burn in the forest only after dark. Ask around the harbor and Silkwood, follow the lanterns, chase a courier who runs from you, find a hidden hatch in an abandoned watchtower and bring Ray Mercer an encrypted letter that points to the Central Territories. Three new night creatures, the Moonlight Slime, Lantern Frog and Nightwood Wolf, now live in Mori's wilds. Ray now offers a run of cases, one after another.",
+   "highlights": [
+    "Case II, The Lantern at Midnight: night-only lantern trail, a watchtower with a hidden hatch, an encrypted letter, 650 gold",
+    "The Unknown Courier runs from you; catch them for a bonus, or let them go and still close the case",
+    "Moonlight Slimes, Lantern Frogs and Nightwood Wolves in Mori's wilds at night",
+    "Ray Mercer offers the next case when you finish the last",
+    "The v0.46.19 island quest fix was checked against an old save",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "lantern-desktop.png",
+    "tower-desktop.png",
+    "forest-desktop.png",
+    "tower-phone.png"
+   ]
+  },
+  {
    "version": "v0.46.19",
    "name": "The Missing Ferry",
    "date": "2026-12-27",
