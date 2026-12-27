@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.46.18",
+   "name": "Kairo and Mori",
+   "date": "2026-12-27",
+   "commit": "pending",
+   "summary": "The two islands have their new names: Coralhearth is now Kairo Island and Moonbell is now Mori Island, with their geography, people, ferry routes and quests exactly as before. The north-coast piers of Kingdom 10 are shorter now, so the Southern Ferry puts you down on the shore instead of in the middle of the water. The v0.46.17 deployment was checked and the ferry was tested from every pier.",
+   "highlights": [
+    "Coralhearth is now Kairo Island and Moonbell is now Mori Island (towns Kairo Harbor and Mori Harbor)",
+    "Ids unchanged, so old saves, quests, shops and ferry routes keep working",
+    "The Southern Ferry tested from Kairo, Mori and Greenford to Melos Harbor, with the fare",
+    "Melos Harbor and Greenford Landing piers shortened so the ferry arrives on the shore",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "kairo-desktop.png",
+    "mori-desktop.png",
+    "ferry-arrival-desktop.png",
+    "ferry-arrival-phone.png"
+   ]
+  },
+  {
    "version": "v0.46.17",
    "name": "Kingdom 10: The Land",
    "date": "2026-12-27",

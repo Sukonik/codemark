@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Kairo and Mori (v0.46.18)
+
+Kairo and Mori.
+
 ## Kingdom 10: The Land (v0.46.17)
 
 Kingdom 10: The Land.
