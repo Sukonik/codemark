@@ -410,3 +410,83 @@ My addition: **real-time battle prototype first** (a small battle with squads, c
 ## Updated points to reconcile
 - **Resolved:** the war trigger (a coronation triggers the ultimatum; no true peace), the King and Emperor settlement (the Dual or United choice stays with both), and the battle model (real-time).
 - **Still open:** what counts as losing the war (one lost battle, two of three, or a failed final defense), the Real Battles name, Malt's agency in the ultimatum, the southern prince's final name, whether acceptance needs abdication (recommended no), the Emperor path's existing gates (Mari and Malt as advisers plus four Royal Guards) against an army available at coronation, and how the Knight's Royal Purple Army becomes the player's own army if a Knight later ascends.
+
+---
+
+# Kingdom 10: The Three Territories and the Royal Rivals (revised edition, Nate, 2026-12-27)
+**Established:** the character names and relationships below. **Proposals:** town names, military specialties, land proportions and postwar fates. This section **supersedes** the earlier southern working names (Grand Syndic Vesna Corvane, High Marshal Torben Hale, Knight-Commander Ilsa Brandt, Pierce Linden and **Prince Lucan Aldermere**) and the earlier lists of "six Fau generals" and "two Zelt generals". **The totals are 8 generals for Fau and 4 for Zelt.** Immediate priority: **geography, accessibility, settlements and NPC incorporation before the full war campaign.**
+
+## Geography: one large continental region, three competing powers
+| Region | Land share | Identity |
+|---|---|---|
+| Markmel | 30% | Royal capital, fertile countryside, coastal settlements |
+| Central Territories | 35% | Independent towns, grasslands, forests, rivers |
+| Zelt | 18% | Wealthy merchant settlements, farmland, aristocratic estates |
+| Fau | 17% | Fortifications, military academies, cavalry grounds, estates |
+The two offshore islands stay additional explorable territory, with their access routes preserved. The central lands must be big enough for real-time battles **without fighting inside towns**.
+
+## The six neutral towns (provisional names)
+| Town | Identity | Strategic importance |
+|---|---|---|
+| Greenford | Agricultural | Food and supplies |
+| Ashbridge | River crossing | Transportation |
+| Goldwick | Merchant town | Trade and financing |
+| Silverbrook | Craftsmen and smiths | Military equipment |
+| Oakmere | Rural settlement | Recruitment |
+| Westhaven | Travelers and merchants | Commercial routes |
+Each town may align with Markmel, Zelt, Fau or stay neutral, which can change reinforcements, supplies, guards and banners, patrols, and where the enemy sets up positions. The preparation days can include negotiating with these towns as well as recruiting from Kingdoms 1 to 7.
+
+## The rival princes
+- **Prince Luke Urode de Fau, the Silver Prince.** Madly in love with Princess Malt, who does not return it. He commands a highly capable military and sees marriage as both desire and opportunity. **Malt does not want him killed** even though she rejects him. He is romantically obsessed and misguided, and could become a sympathetic rival or eventual ally.
+- **Prince Henri Mercant de Zelt, the Golden Prince.** Wants Queen Mari and openly says so. Younger than Mari, he wants her crown and kingdom. She despises him and rejects him completely. He is possessive, corrupt and driven by power.
+- Neither prince's feelings are returned. Luke's route is a reconciliation; Henri's is a downfall.
+- **Fates (proposed):** Luke can be captured and spared at Malt's request, can renounce his claim to Markmel, may later become a follower or regional commander, and **must recognize Malt's right to reject him**. Henri can be defeated and stripped of authority; Mari strongly opposes letting him keep power; he can be imprisoned or exiled. Conquering Fau can be an honorable resolution; conquering Zelt is the defeat of a corrupt system.
+- This replaces the earlier "prince" as the one pursuing Malt's hand: the ultimatum's marriage demand now names **Luke** (Fau). Whether Henri's interest in Mari adds a second demand is **open**.
+
+## The Eight Generals of Silver (Fau), led by Prince Luke ("The Silver Brotherhood")
+| # | General | Specialty (proposed) | Disposition |
+|---|---|---|---|
+| 1 | Bailian Ibel de Fau | Elite knights and heavy cavalry | Honorable |
+| 2 | Tiberias Jeru de Fau | Cavalry strategy and military intelligence | Potential defector; allied with the Rough Riders |
+| 3 | Sibila Grey de Fau | Rough Riders and mounted ranged combat | Potential defector; deeply in love with Bailian |
+| 4 | Firuz Afra de Fau | Veteran infantry and versatile melee combat | Loyal warrior |
+| 5 | Odo Germa de Fau | Heavy infantry, two-handed weapons, frontline assaults | Fearless |
+| 6 | Almaric Velbi de Fau | Infantry command, defensive formations, siege defense | Disciplined |
+| 7 | Godric Ibel de Fau | Grand strategy and combined arms | Honorable mentor (older relative of Bailian; senior commander; may be recruitable after Fau surrenders) |
+| 8 | Hospin Thewel de Fau | Protective infantry and battlefield healing | Compassionate (warrior-healer and spiritual adviser; helps arrange an honorable surrender) |
+Almaric is **not** a battle mage; he is an experienced military commander. The brotherhood is old friends and honorable veterans serving a prince whose ambitions pulled them into an unnecessary war. **Achievement: The Eight Silver Banners** (secure the surrender or allegiance of all eight).
+
+## The Four Generals of Gold (Zelt), led by Prince Henri
+| # | General | Specialty (proposed) | Disposition |
+|---|---|---|---|
+| 1 | Reis Chat de Zelt | Bombardiers and siege warfare | Ruthless |
+| 2 | Guy Luis de Zelt | Heavy cavalry and offensive infantry | Arrogant |
+| 3 | Temar Thom de Zelt | Elite militarized knights (the Golden Guard) | Fanatical; thinks Markmel deserves conquest |
+| 4 | Heron Finch de Zelt | Mercenaries, financing and artillery logistics | Manipulative; prefers bribery; may surrender when Zelt's prospects collapse |
+Zelt relies on wealth, hired expertise, advanced weapons and corruption, not widespread loyalty.
+
+## The Rough Rider alliance (optional storyline)
+A **female Rough Rider commander** (potential defection and recruitable follower), **Tiberias** (military ally) and **Sibila** (close friend of the commander, in love with Bailian). Instead of one random roll, **individual relationships** with these characters improve the odds of winning their loyalty. If Sibila defects she may ask: *"Bailian is loyal to Fau, not to this war. Please, if you defeat him, spare his life. I will convince him to serve you."* Capturing Bailian can unlock him as a follower, with Sibila's help. This keeps the Rough Rider defection **separate from** the 10 percent cautious-Fau chance (the cautious faction is now Tiberias, Sibila, Godric and Hospin).
+- **Open:** is Sibila herself the Rough Rider commander, or is the commander a separate woman (the first table lists Sibila under Rough Riders; the alliance text lists a separate commander)?
+
+## Army structure and the three battles
+**600 enemy troops** (established): **Fau 400** (8 generals, about 50 each on average, 67%) and **Zelt 200** (4 generals, about 50 each, 33%). Divisions need not be equal; elite commanders may lead smaller, stronger forces.
+| Battle | Generals | Troops | Location (proposed) |
+|---|---|---|---|
+| I, The Golden Offensive | Reis, Guy, Temar, Heron | 200 | Western central grasslands |
+| II, The Silver Advance | Firuz, Odo, Almaric, Hospin | 200 | Eastern central plains |
+| III, The Crown's Last Stand | Bailian, Tiberias, Sibila, Godric (if still loyal) | 200 | Southern frontier |
+| Conquest of the South | Remaining generals and both princes | Zelt and Fau | The two southern kingdoms |
+A defection before a battle removes or reduces that general's contribution. Surviving generals regroup in Zelt or Fau for the territorial conquest and sieges.
+
+## Inspiration (documentation only)
+The southern factions draw broad **thematic** inspiration from the 2005 film *Kingdom of Heaven*: morally divided medieval leadership, honorable commanders serving questionable rulers, competing claims to a crown, and loyalties that cross factions. **Nothing from the film is used in game data, dialogue, art or names beyond the names Nate chose.** Each character's history, look, lines, relationships and outcomes are developed independently for CODEMARK, with **no visual likenesses** and no recreated scenes or events. The principal contrast: **Fau carries the honorable, pragmatic and capable archetypes (a brotherhood with internal disagreement), Zelt carries aristocratic entitlement, corruption and opportunism.** Fau must **not** read as an evil kingdom; the player fights two kingdoms of people with their own principles, and an enemy general may become a trusted follower. The same spirit shapes the neutral territories, fortified cities, formations, diplomacy and honorable treatment of defeated commanders.
+
+## Instructions for the build (in order)
+1. Expand the continental landmass significantly (new territory in the map).
+2. A substantial central neutral region with at least six independent towns and several open grassland battlefields.
+3. Preserve both island access routes.
+4. Clear geographic boundaries between Markmel, Zelt and Fau.
+5. Replace Lucan with **Prince Luke Urode de Fau**; add **Prince Henri Mercant de Zelt**.
+6. Lock in the twelve approved general names (8 Fau, 4 Zelt) and their relationships.
+7. **Geography, accessibility, settlements and NPC incorporation first; the full war campaign later.**
