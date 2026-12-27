@@ -4,7 +4,7 @@
    "version": "v0.46.27",
    "name": "The Rune Guild Reborn",
    "date": "2026-12-27",
-   "commit": "pending",
+   "commit": "e6a8390",
    "summary": "Benji Timberwell writes to your Terminal: the Rune Guild can grow. Wire 1,000 G from anywhere, or pay him at the guild, and one in-game day later the meadow holds a guild hall twice the size, the Rune Keep, a blacksmith station, a Ruin Recovery Office and the shared Rune House where Yu, Mara, Rai and Sia live. The office identifies and buys finds from ruins and chests across the kingdoms, and posts repeatable recovery contracts. Yu's armor now carries engraved silver runes.",
    "highlights": [
     "Terminal mail and the Banking Network: wire 1,000 G for the Rune Guild from anywhere, charged only once",
