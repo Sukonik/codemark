@@ -1,0 +1,1095 @@
+{
+ "_note": "DRAFT. v0.14 boss dungeons (Nate's brief). Names, numbers and lore are proposed until Nate reviews them. Each boss belongs to a dungeon built in tools/build_world.py. 'since' gates content by release so every version stays playable as shipped. meleeMult is how much ordinary melee hurts when the boss is not exposed.",
+ "bar": {
+  "color": "#c94a3a"
+ },
+ "bosses": [
+  {
+   "id": "salt_knight",
+   "name": "The Salt-Knight",
+   "dungeon": "drowned_quay",
+   "since": "v0.14.1",
+   "hp": 320,
+   "damage": 6,
+   "speed": 64,
+   "xp": 700,
+   "hitMs": 1200,
+   "meleeMult": 0.4,
+   "mechanic": "duel",
+   "art": "salt_knight",
+   "size": [
+    44,
+    54
+   ],
+   "duel": {
+    "waveEvery": 4200,
+    "waveRange": 230,
+    "waveDmg": 5,
+    "dashEvery": 6200,
+    "dashRange": 190,
+    "dashWindup": 520,
+    "dashMult": 3.2,
+    "dashDmg": 8,
+    "guardMs": 1600,
+    "openMs": 2200
+   },
+   "intro": [
+    [
+     "The Salt-Knight",
+     "You came down to the quay alone. Brave, or lost. Either way, draw."
+    ]
+   ],
+   "defeat": [
+    [
+     "The Salt-Knight",
+     "Well struck. The tide takes what it wants and you were the tide."
+    ]
+   ],
+   "gold": 150,
+   "respawnDays": 0,
+   "pledge": {
+    "since": "v0.14.2",
+    "lines": [
+     [
+      "The Salt-Knight",
+      "I died here once. I will not make a habit of it. My blade is yours, Commander."
+     ],
+     [
+      "",
+      "The Salt-Knight kneels on the dock and pledges his sword to you."
+     ]
+    ],
+    "npc": "salt_knight"
+   },
+   "drops": [
+    {
+     "since": "v0.14.2",
+     "gear": "brine_cloak"
+    },
+    {
+     "since": "v0.14.2",
+     "weapon": "tide_cleaver"
+    }
+   ],
+   "human": true
+  },
+  {
+   "id": "rock_giant",
+   "name": "The Rock-Giant",
+   "dungeon": "bleak_stone_barrow",
+   "since": "v0.14.3",
+   "hp": 640,
+   "damage": 9,
+   "speed": 34,
+   "xp": 1100,
+   "hitMs": 2000,
+   "meleeMult": 0.12,
+   "mechanic": "eye",
+   "art": "rock_giant",
+   "size": [
+    110,
+    124
+   ],
+   "eye": {
+    "kneelMs": 5600,
+    "exposedMult": 1.4,
+    "eyeCdMs": 8000,
+    "slamEvery": 7000,
+    "slamWarn": 950,
+    "slamRadius": 120,
+    "slamDmg": 10,
+    "slamKnock": 80
+   },
+   "intro": [
+    [
+     "",
+     "Something vast shifts in the dark. A crystal eye in its chest catches the torchlight. Your blade will bounce off its legs. Aim for the eye."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Rock-Giant crumbles. The crystal in its chest goes dark."
+    ]
+   ],
+   "gold": 300,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.14.3",
+     "gear": "earthshaker_gauntlets",
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "ash_golem",
+   "name": "The Ash-Golem",
+   "dungeon": "cinder_cavern",
+   "since": "v0.14.4",
+   "hp": 560,
+   "damage": 8,
+   "speed": 58,
+   "xp": 1000,
+   "hitMs": 1500,
+   "meleeMult": 0.05,
+   "mechanic": "breath",
+   "art": "ash_golem",
+   "size": [
+    104,
+    86
+   ],
+   "breath": {
+    "prowlMs": 5200,
+    "inhaleMs": 2600,
+    "stunMs": 6000,
+    "exposedMult": 1.8,
+    "exhaleMs": 1300,
+    "recoverMs": 1500,
+    "coneRange": 190,
+    "coneDmg": 9,
+    "bodyMult": 0.05
+   },
+   "intro": [
+    [
+     "",
+     "An obsidian hound with a molten core pads out of the ash. Its body shrugs off blows. Wait for it to inhale, then fill its jaws."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Ash-Golem cracks apart and the fire inside gutters out."
+    ]
+   ],
+   "gold": 260,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.14.4",
+     "gear": "cinder_heart_lantern",
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "geode_colossus",
+   "name": "The Geode Colossus",
+   "dungeon": "gem_vault",
+   "since": "v0.25.5",
+   "flag": "vaultCleared",
+   "hp": 760,
+   "damage": 10,
+   "speed": 34,
+   "xp": 1600,
+   "hitMs": 2000,
+   "meleeMult": 0.1,
+   "mechanic": "eye",
+   "art": "geode_colossus",
+   "size": [
+    104,
+    118
+   ],
+   "eye": {
+    "kneelMs": 5200,
+    "exposedMult": 1.5,
+    "eyeCdMs": 7000,
+    "slamEvery": 6200,
+    "slamWarn": 900,
+    "slamRadius": 130,
+    "slamDmg": 11,
+    "slamKnock": 90
+   },
+   "intro": [
+    [
+     "",
+     "The wall of the vault moves. A boulder split open like a geode unfolds on two stone legs, with violet crystal teeth in its belly and one amethyst eye. Your blade will skid off the rock. Aim for the eye."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Geode Colossus folds in on itself. The amethyst eye drops free and rolls to your feet, still glowing."
+    ]
+   ],
+   "gold": 450,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.25.5",
+     "gear": "colossus_heartstone",
+     "once": true
+    },
+    {
+     "since": "v0.25.5",
+     "item": "rough_sapphire",
+     "n": 2
+    },
+    {
+     "since": "v0.25.5",
+     "item": "rough_ruby",
+     "n": 1
+    },
+    {
+     "since": "v0.25.5",
+     "item": "rough_diamond",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "bakunawa",
+   "name": "The Bakunawa",
+   "dungeon": "moon_hollow",
+   "since": "v0.36.8",
+   "flag": "bakunawaSlain",
+   "hp": 640,
+   "damage": 9,
+   "speed": 50,
+   "xp": 1500,
+   "hitMs": 1700,
+   "meleeMult": 0.06,
+   "mechanic": "breath",
+   "art": "bakunawa",
+   "size": [
+    150,
+    112
+   ],
+   "breath": {
+    "prowlMs": 5000,
+    "inhaleMs": 2800,
+    "stunMs": 6200,
+    "exposedMult": 1.8,
+    "exhaleMs": 1300,
+    "recoverMs": 1500,
+    "coneRange": 200,
+    "coneDmg": 9,
+    "bodyMult": 0.06
+   },
+   "intro": [
+    [
+     "",
+     "The water in the hollow goes still and silver. Something very long uncoils from the roots, with a crescent of pale light caught in its open jaws. It is eating the moon again, a little at a time."
+    ],
+    [
+     "",
+     "Its scales shrug off blows. Wait for it to inhale, then shoot or throw into its jaws."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Bakunawa lets go of the moon. The crescent drifts up through the roots, bright and a little dented, and the great serpent sinks into the black water without a sound."
+    ]
+   ],
+   "gold": 520,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.36.8",
+     "gear": "moonwake_pearl",
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "urulok",
+   "name": "Urulok - The Great Fire Drake",
+   "dungeon": "urulok_hoard",
+   "since": "v0.36.9",
+   "flag": "urulokSlain",
+   "hp": 3200,
+   "damage": 11,
+   "speed": 55,
+   "xp": 4000,
+   "hitMs": 1500,
+   "meleeMult": 0.1,
+   "mechanic": "drake",
+   "art": "urulok",
+   "size": [
+    547,
+    350
+   ],
+   "patch": [
+    0.665,
+    0.53
+   ],
+   "eye": [
+    0.734,
+    0.276
+   ],
+   "mouth": [
+    0.75,
+    0.37
+   ],
+   "nostril": [
+    0.79,
+    0.33
+   ],
+   "chest": [
+    0.64,
+    0.5,
+    0.08,
+    0.1
+   ],
+   "wings": [
+    [
+     0.47,
+     0.1
+    ],
+    [
+     0.3,
+     0.18
+    ]
+   ],
+   "jonAfter": true,
+   "fx": {
+    "emberRate": 7,
+    "glintMs": 420,
+    "magmaEveryMs": 5200,
+    "magmaEnragedMs": 3400,
+    "magmaTiles": 3,
+    "magmaWarnMs": 1000,
+    "magmaDmg": 6,
+    "magmaLingerMs": 5000,
+    "magmaTickDmg": 2,
+    "haze": true
+   },
+   "drake": {
+    "regenPerSec": 2,
+    "prowlMs": 1000,
+    "rearEvery": 2,
+    "rearMs": 4000,
+    "stunMs": 8000,
+    "exposedMult": 2.25,
+    "ricochetDmg": 1,
+    "ricochetCdMs": 700,
+    "attacks": [
+     "napalm",
+     "dive",
+     "gust",
+     "gaze",
+     "smoke",
+     "mirage"
+    ],
+    "castMs": {
+     "napalm": 1800,
+     "dive": 1900,
+     "gust": 1200,
+     "gaze": 1900,
+     "smoke": 1500,
+     "claw": 700,
+     "tail": 780,
+     "mirage": 1700
+    },
+    "napalm": {
+     "pools": 6,
+     "gap": 46,
+     "dmg": 3,
+     "lastMs": 4500
+    },
+    "dive": {
+     "warn": 1200,
+     "radius": 84,
+     "dmg": 12
+    },
+    "gust": {
+     "radius": 230,
+     "push": 130,
+     "dmg": 4
+    },
+    "gaze": {
+     "range": 320,
+     "gazeMs": 1400,
+     "fearMs": 3000
+    },
+    "smoke": {
+     "hold": 4500
+    },
+    "breath": {
+     "range": 260,
+     "dmg": 12
+    },
+    "close": {
+     "range": 135,
+     "every": 3400
+    },
+    "claw": {
+     "range": 150,
+     "arc": 1.3,
+     "warn": 480,
+     "dmg": 9
+    },
+    "tail": {
+     "radius": 170,
+     "warn": 520,
+     "dmg": 8,
+     "push": 70
+    },
+    "mirage": {
+     "clones": 2,
+     "ms": 7000,
+     "minFromBoss": 150,
+     "minFromPlayer": 90
+    },
+    "bodyMult": 0.1,
+    "rearBodyMult": 0.5,
+    "rearIntervalMs": 5000,
+    "recoverMs": 600,
+    "fireAbsorb": 1
+   },
+   "intro": [
+    [
+     "",
+     "The hoard glitters up to the rafters of the mountain. Then a hill of it stands up. Urulok opens one eye, gold on the inside, and the whole cavern gets a few degrees warmer."
+    ],
+    [
+     "",
+     "His scales blunt your blows, but they can be hurt. When his heart shines gold, attack with a ranged weapon or non-fire magic to stun him. Every weapon hits harder while he is stunned, and his healing stops."
+    ],
+    [
+     "Urulok",
+     "Fire? Ha! You would feed a fire drake with his own element?"
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "Urulok sinks onto his hoard with a sound like a forge being let go. The fire in his eyes goes down to coals, then to a gold warmth, then out. The scale over his heart comes loose in your hand, still warm."
+    ]
+   ],
+   "gold": 2400,
+   "respawnDays": 14,
+   "drops": [
+    {
+     "since": "v0.36.9",
+     "gear": "urulok_heartscale",
+     "once": true
+    }
+   ],
+   "victory": {
+    "banner": "URULOK IS FELLED",
+    "sub": "The hoard is yours.",
+    "coins": 46
+   },
+   "poses": {
+    "crouch": {
+     "size": [
+      547,
+      340
+     ],
+     "eye": [
+      0.8,
+      0.71
+     ],
+     "mouth": [
+      0.87,
+      0.76
+     ],
+     "patch": [
+      0.56,
+      0.62
+     ]
+    },
+    "roar": {
+     "size": [
+      552,
+      359
+     ],
+     "eye": [
+      0.71,
+      0.12
+     ],
+     "mouth": [
+      0.73,
+      0.24
+     ],
+     "patch": [
+      0.67,
+      0.58
+     ]
+    },
+    "guard": {
+     "size": [
+      540,
+      356
+     ],
+     "eye": [
+      0.73,
+      0.28
+     ],
+     "mouth": [
+      0.77,
+      0.36
+     ],
+     "patch": [
+      0.62,
+      0.5
+     ]
+    },
+    "breath": {
+     "size": [
+      533,
+      312
+     ],
+     "eye": [
+      0.67,
+      0.37
+     ],
+     "mouth": [
+      0.745,
+      0.48
+     ],
+     "patch": [
+      0.56,
+      0.55
+     ]
+    },
+    "magma": {
+     "size": [
+      447,
+      319
+     ],
+     "eye": [
+      0.91,
+      0.35
+     ],
+     "mouth": [
+      0.985,
+      0.43
+     ],
+     "patch": [
+      0.7,
+      0.62
+     ]
+    },
+    "smoke": {
+     "size": [
+      555,
+      366
+     ],
+     "eye": [
+      0.69,
+      0.13
+     ],
+     "mouth": [
+      0.73,
+      0.22
+     ],
+     "patch": [
+      0.67,
+      0.63
+     ]
+    },
+    "claw": {
+     "size": [
+      520,
+      335
+     ],
+     "eye": [
+      0.71,
+      0.29
+     ],
+     "mouth": [
+      0.72,
+      0.42
+     ],
+     "patch": [
+      0.62,
+      0.45
+     ]
+    },
+    "wing": {
+     "size": [
+      547,
+      303
+     ],
+     "eye": [
+      0.7,
+      0.34
+     ],
+     "mouth": [
+      0.71,
+      0.43
+     ],
+     "patch": [
+      0.6,
+      0.46
+     ],
+     "wings": [
+      [
+       0.12,
+       0.75
+      ],
+      [
+       0.92,
+       0.65
+      ]
+     ]
+    },
+    "tail": {
+     "size": [
+      547,
+      341
+     ],
+     "eye": [
+      0.87,
+      0.23
+     ],
+     "mouth": [
+      0.875,
+      0.32
+     ],
+     "patch": [
+      0.7,
+      0.4
+     ]
+    },
+    "rest": {
+     "size": [
+      547,
+      221
+     ],
+     "eye": [
+      0.84,
+      0.84
+     ],
+     "mouth": [
+      0.9,
+      0.88
+     ],
+     "patch": [
+      0.7,
+      0.5
+     ]
+    }
+   },
+   "posesNote": "DRAFT. Pose by phase: roar = rear window, breath = exhale, smoke = stunned/recover/smoke, guard = enraged idle/gaze, magma = napalm, crouch then wing = dive, wing = gust, claw/tail = close attacks, rest = defeated. Mirage uses the guard pose."
+  },
+  {
+   "id": "kapre",
+   "name": "The Old Kapre",
+   "dungeon": "hollow_balete",
+   "since": "v0.36.10",
+   "flag": "kapreSlain",
+   "hp": 760,
+   "damage": 9,
+   "speed": 36,
+   "xp": 1700,
+   "hitMs": 2000,
+   "meleeMult": 0.12,
+   "mechanic": "eye",
+   "art": "kapre",
+   "size": [
+    120,
+    140
+   ],
+   "eye": {
+    "kneelMs": 5800,
+    "exposedMult": 1.5,
+    "eyeCdMs": 8000,
+    "slamEvery": 6500,
+    "slamWarn": 950,
+    "slamRadius": 130,
+    "slamDmg": 10,
+    "slamKnock": 90
+   },
+   "intro": [
+    [
+     "",
+     "The balete tree has a lap, and a very large person is sitting in it, smoking something that glows like an ember. He looks at you for a while. Then he stands, and the roots stand with him."
+    ],
+    [
+     "",
+     "Blows bounce off his legs. Hit the glowing ember on his chest with something ranged to make him kneel, then strike while he is down."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Old Kapre sits back down in his tree with a long sigh. The ember goes out, then flickers on again, small and friendly. He nods once, and the roots let go of the path."
+    ]
+   ],
+   "gold": 600,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.36.10",
+     "gear": "ember_cigar_band",
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "tikbalang",
+   "name": "The Tikbalang",
+   "dungeon": "wrong_way_trail",
+   "since": "v0.36.10",
+   "flag": "tikbalangSlain",
+   "hp": 560,
+   "damage": 8,
+   "speed": 68,
+   "xp": 1500,
+   "hitMs": 1200,
+   "meleeMult": 0.4,
+   "mechanic": "duel",
+   "art": "tikbalang",
+   "size": [
+    96,
+    130
+   ],
+   "duel": {
+    "waveEvery": 3800,
+    "waveRange": 240,
+    "waveDmg": 5,
+    "dashEvery": 5200,
+    "dashRange": 220,
+    "dashWindup": 480,
+    "dashMult": 3.4,
+    "dashDmg": 9,
+    "guardMs": 1500,
+    "openMs": 2000
+   },
+   "intro": [
+    [
+     "",
+     "Every turn of the trail brings you back to the same fence post. Then a tall horse-headed figure steps out of the bamboo, walking on long legs, and tips an invisible hat. You were never lost. You were being walked in circles."
+    ],
+    [
+     "",
+     "He guards his chest and dashes at you. After a dash, his guard drops. Strike then."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Tikbalang trips over his own long legs and sits down in the trail. The fence post is a different fence post now. The way forward is finally forward."
+    ]
+   ],
+   "gold": 560,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.36.10",
+     "gear": "wrongway_horseshoe",
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "ape_tyrant",
+   "name": "The Ape Tyrant",
+   "dungeon": "ape_lair",
+   "since": "v0.40.9.5",
+   "flag": "apeTyrantSlain",
+   "hp": 560,
+   "damage": 8,
+   "speed": 40,
+   "xp": 1300,
+   "hitMs": 1900,
+   "meleeMult": 0.12,
+   "mechanic": "eye",
+   "art": "ape_tyrant",
+   "size": [
+    120,
+    132
+   ],
+   "eye": {
+    "kneelMs": 5600,
+    "exposedMult": 1.45,
+    "eyeCdMs": 8000,
+    "slamEvery": 6500,
+    "slamWarn": 950,
+    "slamRadius": 120,
+    "slamDmg": 9,
+    "slamKnock": 80
+   },
+   "intro": [
+    [
+     "",
+     "The lair smells of smoke and wet fur. A huge ape in a crown of leaves lifts his head from a heap of bones and fruit, and beats a fist on his chest. A stone the color of an ember burns there."
+    ],
+    [
+     "",
+     "His arms shrug off blows. Hit the glowing ember-stone with something ranged to make him kneel, then strike while he is down. Somewhere behind him, something small is crying out."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Ape Tyrant sags against the wall and the ember-stone goes dark. A brass key on a loop of vine slides from his belt and rings against the stone."
+    ]
+   ],
+   "gold": 400,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.40.9.5",
+     "item": "ape_lair_key",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "purslane",
+   "name": "Purslane",
+   "dungeon": "green_light_sanctum",
+   "since": "v0.40.9.6",
+   "flag": "purslaneSlain",
+   "hp": 640,
+   "damage": 8,
+   "speed": 66,
+   "xp": 1700,
+   "hitMs": 1300,
+   "meleeMult": 0.4,
+   "mechanic": "duel",
+   "art": "purslane",
+   "paper": true,
+   "npc": "purslane",
+   "size": [
+    44,
+    62
+   ],
+   "duel": {
+    "waveEvery": 3600,
+    "waveRange": 250,
+    "waveDmg": 5,
+    "dashEvery": 5000,
+    "dashRange": 230,
+    "dashWindup": 520,
+    "dashMult": 3.2,
+    "dashDmg": 9,
+    "guardMs": 1500,
+    "openMs": 2100
+   },
+   "intro": [
+    [
+     "Purslane",
+     "A guild member, a very small door and a very big plan. How delightful. My sister will be so annoyed."
+    ],
+    [
+     "",
+     "A tall mage with a river of green hair floats down from the ceiling in a swirl of emerald light, barely dressed for the weather. She smiles like it is a game."
+    ],
+    [
+     "",
+     "She guards behind a ring of light and sends waves of green. After a dash her guard drops. Strike then."
+    ]
+   ],
+   "defeat": [
+    [
+     "Purslane",
+     "Ha! Oh, that was fun. You hit better than my sister's whole choir. I surrender. Loudly."
+    ],
+    [
+     "",
+     "The green light folds up into a ring and drops into your hands. Purslane dusts off her cape and grins."
+    ]
+   ],
+   "gold": 500,
+   "respawnDays": 7,
+   "pledge": {
+    "since": "v0.40.9.6",
+    "npc": "purslane",
+    "flag": "purslanePledged",
+    "waitText": "waits for you at the Lion's Mane Inn.",
+    "lines": [
+     [
+      "Purslane",
+      "I lost fair and square, and I would like to see how this ends. Take me along. I promise to be a terrible influence."
+     ],
+     [
+      "",
+      "Purslane joins you. Menu > People > Followers."
+     ]
+    ]
+   },
+   "drops": [
+    {
+     "since": "v0.40.9.6",
+     "weapon": "green_light_chakram",
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "vexen",
+   "name": "Lord Vexen Crimsonveil",
+   "dungeon": "voltguard_dungeon",
+   "since": "v0.41",
+   "flag": "vexenSlain",
+   "hp": 640,
+   "damage": 8,
+   "speed": 66,
+   "xp": 1700,
+   "hitMs": 1300,
+   "meleeMult": 0.4,
+   "mechanic": "duel",
+   "art": "vexen",
+   "paper": true,
+   "npc": "vexen_crimsonveil",
+   "size": [
+    44,
+    62
+   ],
+   "duel": {
+    "waveEvery": 3600,
+    "waveRange": 240,
+    "waveDmg": 5,
+    "dashEvery": 5200,
+    "dashRange": 230,
+    "dashWindup": 520,
+    "dashMult": 3.2,
+    "dashDmg": 9,
+    "guardMs": 1500,
+    "openMs": 2100
+   },
+   "intro": [
+    [
+     "Lord Vexen",
+     "Visitors. How rare. Do wipe your feet, the dungeon is mine, the cell is mine, and so are the two ladies in it."
+    ],
+    [
+     "",
+     "A pale lord in a crimson-lined cape steps out of the dark, smiling with very sharp teeth."
+    ],
+    [
+     "",
+     "He guards behind his cape and sends red waves. After a dash his guard drops. Strike then."
+    ]
+   ],
+   "defeat": [
+    [
+     "Lord Vexen",
+     "Hm. Unexpected. Take the key, then, and mind the stairs. I am told they are steep."
+    ],
+    [
+     "",
+     "Lord Vexen dissolves into a drift of red mist and the cell key drops to the stone."
+    ]
+   ],
+   "gold": 450,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.41",
+     "item": "voltguard_cell_key",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "vesra",
+   "name": "Vesra Nightthorn, the Vampire Mage",
+   "dungeon": "abyssal_dungeon",
+   "since": "v0.42.4",
+   "flag": "vesraSlain",
+   "hp": 520,
+   "damage": 6,
+   "speed": 58,
+   "xp": 1700,
+   "hitMs": 1500,
+   "meleeMult": 0.9,
+   "mechanic": "duel",
+   "art": "vesra",
+   "paper": true,
+   "npc": "vesra_nightthorn",
+   "size": [
+    44,
+    62
+   ],
+   "duel": {
+    "waveEvery": 3600,
+    "waveRange": 280,
+    "waveMin": 4,
+    "waveMax": 8,
+    "dashEvery": 9999999,
+    "dashRange": 0,
+    "dashWindup": 500,
+    "dashMult": 1,
+    "dashDmg": 0,
+    "guardMs": 0,
+    "openMs": 0,
+    "arrowEvery": 2300,
+    "arrowRange": 340,
+    "arrowMin": 4,
+    "arrowMax": 8,
+    "arrowSteal": 0.5,
+    "keepAway": 130,
+    "regenPerSec": 1.2
+   },
+   "sovereignSummons": {
+    "enabled": true,
+    "rewards": "none",
+    "cap": 3,
+    "cooldownMs": 9000,
+    "warnMs": 1000,
+    "lifetimeMs": 30000,
+    "zones": [
+     [
+      0.05,
+      0.05,
+      0.95,
+      0.95
+     ]
+    ],
+    "waves": [
+     {
+      "below": 0.95,
+      "count": 2,
+      "mobs": [
+       "black_akita"
+      ]
+     },
+     {
+      "below": 0.6,
+      "count": 2,
+      "mobs": [
+       "black_akita"
+      ]
+     },
+     {
+      "below": 0.3,
+      "count": 3,
+      "mobs": [
+       "black_akita"
+      ]
+     }
+    ]
+   },
+   "intro": [
+    [
+     "Vesra",
+     "Oh, a guest, and with such sturdy boots. Do come in. Mind the dogs. They are very fond of boots."
+    ],
+    [
+     "",
+     "A tall woman with black flowing hair and a black and red gown lifts a violin-slim bow. Purple arrows hang in the air beside her."
+    ],
+    [
+     "",
+     "She strikes from range with spells and arrows that drink your health, and she mends a little as she fights. Her black akitas come in waves. Close in and cut her down."
+    ]
+   ],
+   "defeat": [
+    [
+     "Vesra",
+     "Well. That was unkind. And rather good. Take the key, and give Clara my regards. Tell her the soup was not my fault."
+    ],
+    [
+     "",
+     "Vesra fades into a drift of red petals, and the cell key rings on the stone."
+    ]
+   ],
+   "gold": 450,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.42.4",
+     "item": "abyssal_cell_key",
+     "n": 1
+    }
+   ]
+  }
+ ]
+}

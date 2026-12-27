@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Missing Ferry (v0.46.19)
+
+The Missing Ferry.
+
 ## Kairo and Mori (v0.46.18)
 
 Kairo and Mori.

@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.19 The Missing Ferry** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.19/) · [guide](release-guides.md#the-missing-ferry-v04619)) 2026-12-27. v0.46.19: The Missing Ferry.
+
 **v0.46.18 Kairo and Mori** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.18/) · [guide](release-guides.md#kairo-and-mori-v04618)) 2026-12-27. v0.46.18: Kairo and Mori.
 
 **v0.46.17 Kingdom 10: The Land** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.17/) · [guide](release-guides.md#kingdom-10-the-land-v04617)) 2026-12-27. v0.46.17: Kingdom 10, the land.
@@ -912,7 +914,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.18) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.19) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.19** The Missing Ferry | 2026-12-27 | The Missing Ferry: the first Southern Mystery, a Cases page, five new recruits, and a fix so the island quests can be finished | [Play](https://sukonik.github.io/codemark/versions/v0.46.19/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.19/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.18** Kairo and Mori | 2026-12-27 | Kairo and Mori: the islands renamed (Kairo Island, Mori Island) and the Kingdom 10 piers refined | [Play](https://sukonik.github.io/codemark/versions/v0.46.18/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.18/m/) | [source](https://github.com/Sukonik/codemark/commit/863b635) |
 | **v0.46.17** Kingdom 10: The Land | 2026-12-27 | Kingdom 10: the land: a new continent with Markmel, six neutral towns, Zelt and Fau, the royal rivals and the twelve generals | [Play](https://sukonik.github.io/codemark/versions/v0.46.17/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.17/m/) | [source](https://github.com/Sukonik/codemark/commit/44c624c) |
 | **v0.46.16** The Two Islands | 2026-12-26 | The Two Islands: the Southern Sea, Coralhearth (Dan Smithton) and Moonbell (May Flowerbell), with inns, clothing and swim shops, regional specials and a closed gate for Kingdom 10 | [Play](https://sukonik.github.io/codemark/versions/v0.46.16/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.16/m/) | [source](https://github.com/Sukonik/codemark/commit/5199c78) |
