@@ -23980,7 +23980,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "palace_conspiracy",
+      1
+     ],
+     "set": [
+      "palPercy"
+     ],
+     "lines": [
+      [
+       "Percy Vane",
+       "Mr. Mercer's friend? Please do come in, and please mind the rugs. The palace books are kept by the Council, not by me. I only see the bills."
+      ],
+      [
+       "Percy Vane",
+       "But I do notice small things. Every month the Palace pays a Harbor Repairs invoice that never seems to reach a harbor. And the Royal Messenger carries more sealed letters out than he brings in."
+      ],
+      [
+       "Percy Vane",
+       "Please do not tell the Queen I said so. She has enough on her mind. Ask Rachel Greenstone. She keeps a second map of this court."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "brann_hammerfield",
@@ -24106,7 +24131,36 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "palace_conspiracy",
+      10
+     ],
+     "set": [
+      "palPenn"
+     ],
+     "lines": [
+      [
+       "Rector Aldous Penn",
+       "You have the look of a person who has read my minute book. Sit down, please. This will go better sitting."
+      ],
+      [
+       "Rector Aldous Penn",
+       "I sent Heron Finch the guard rotations, the Council minutes and the harbor schedules. For the repairs, I told myself. The Council House has been falling down for six years, and Zelt was the only purse that never asked questions."
+      ],
+      [
+       "Rector Aldous Penn",
+       "I did not write the letters about the Princess. I swear it on the stones of this house. Those came down from the second floor, already sealed, and I was told to send them on. Whoever asked me did not sign. A curtain, we called the person upstairs. I have never seen their face."
+      ],
+      [
+       "Rector Aldous Penn",
+       "I will stop. I will tell the Queen myself, and I will not run. Ivan Arowknee can keep an eye on me until the court decides what a rector who sold the guard rotation is worth."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "josse_tidewell",
@@ -24904,7 +24958,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "palace_conspiracy",
+      5
+     ],
+     "set": [
+      "palMari"
+     ],
+     "lines": [
+      [
+       "Queen Mari Melos",
+       "Ray's friend. I was told you would come. Close the door, please. What I tell you will not leave this room."
+      ],
+      [
+       "Queen Mari Melos",
+       "After the Rift, the granaries were empty and the harbor was shut. I signed a private grain and harbor agreement with the Zelt Counting House, and I asked the Council to keep the figures from the court. I was ashamed of how much Markmel owed."
+      ],
+      [
+       "Queen Mari Melos",
+       "It is why Zelt knows when our ships sail. It is not a betrayal. It is a debt, and I thought I could carry it quietly. Someone else decided it was worth selling. Please find out who. Speak to Malt. She has been waiting to tell you something."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "princess_malt_melos",
@@ -24926,7 +25005,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "palace_conspiracy",
+      6
+     ],
+     "set": [
+      "palMalt"
+     ],
+     "lines": [
+      [
+       "Princess Malt Melos",
+       "You are looking at the Council, are you not? I have wanted someone to look at the Council for years."
+      ],
+      [
+       "Princess Malt Melos",
+       "The letters that accused me were written in a clerk's hand and sealed with the Council seal. Not the Queen's. Not mine. The Council's. I told that to everyone who would listen, and nobody listened."
+      ],
+      [
+       "Princess Malt Melos",
+       "I do not know who wrote them. I only know they were sent through the same channel that carries every sealed letter in this palace. If you find the one who carries the letters, you will find the road back to me."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "reno_cutman",
@@ -24948,7 +25052,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "palace_conspiracy",
+      4
+     ],
+     "set": [
+      "palReno"
+     ],
+     "lines": [
+      [
+       "Reno Cutman",
+       "The Guard rotations? Somebody has known our thin nights for months. Twice a Zelt cart stopped near the south gate on the exact night we were short."
+      ],
+      [
+       "Reno Cutman",
+       "Only the Council gets the rotation sheet. I wrote it by hand and gave it to the Rector myself. I am not accusing anyone. I am telling you what I wrote."
+      ],
+      [
+       "Reno Cutman",
+       "Talk to the Queen. If she says the Council needs a look, then the Guard will stand where it is told."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "ivan_arowknee",
@@ -25014,7 +25143,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "palace_conspiracy",
+      2
+     ],
+     "set": [
+      "palRachel"
+     ],
+     "lines": [
+      [
+       "Rachel Greenstone",
+       "Ray told me you were coming. Good. Every court has a map and a second map. Let me draw you the second one."
+      ],
+      [
+       "Rachel Greenstone",
+       "Three people see both the Palace accounts and the Zelt trade letters: the steward, who only pays them, the Council Rector, who approves them, and the Royal Messenger, who carries them. One of the three is passing something on."
+      ],
+      [
+       "Rachel Greenstone",
+       "Cana Ivycourt dines in every great house in the Territories. Ask her whose table the Rector has been sitting at. Then read the Council's minute book, east side of the Council House."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "prince_luke_urode",
@@ -25502,7 +25656,8 @@
     "missing_ferry",
     "lantern_midnight",
     "ash_river_affair",
-    "golden_ledger"
+    "golden_ledger",
+    "palace_conspiracy"
    ],
    "stages": [
     {
@@ -25528,7 +25683,13 @@
       ]
      ]
     }
-   ]
+   ],
+   "relocate": {
+    "flag": "caseLedgerDone",
+    "x": 412,
+    "y": 720,
+    "where": "Markmel City, Markmel Kingdom"
+   }
   },
   {
    "id": "pri_goldleaf",
@@ -25597,7 +25758,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "palace_conspiracy",
+      3
+     ],
+     "set": [
+      "palCana"
+     ],
+     "lines": [
+      [
+       "Cana Ivycourt",
+       "Rachel sent you? She is thorough. Yes, I hear things at dinner. The Rector has been at three tables in Silverbrook this season, and at every one a Zelt merchant sat across from him."
+      ],
+      [
+       "Cana Ivycourt",
+       "Aldous Penn has no great fortune and a great many repairs to make on the Council House. A man like that does not turn down a purse. He turns it into a repair."
+      ],
+      [
+       "Cana Ivycourt",
+       "That is only a rumor, mind. I am a diplomat. I can only prove what I have eaten. Speak to Reno next. The Royal Guard has been unhappy about its rotations."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "corin_palewick",
@@ -25803,6 +25989,69 @@
     "Benji Timberwell, Master Builder of Mori. I built half this harbor, the guild hall and the bench you are looking at.",
     "Plenty of room on this meadow for more than one small hall. If the guild ever grows, I would be glad to be the one to raise it.",
     "Good timber, good stone and a patient crew. That is all a builder needs, and a customer who pays on the day they promise."
+   ]
+  },
+  {
+   "id": "dalan_wrenfield",
+   "name": "Dalan Wrenfield",
+   "x": 406,
+   "y": 716,
+   "cloak": "#5a4a6a",
+   "skin": "#c89468",
+   "role": "Royal Messenger of Markmel",
+   "where": "Markmel Royal Palace gate, Markmel City",
+   "proposed": true,
+   "still": true,
+   "bio": "Royal Messenger of Markmel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 court",
+   "sched": [
+    {
+     "from": 6,
+     "to": 19,
+     "x": 406,
+     "y": 716,
+     "where": "Markmel Royal Palace gate, Markmel City"
+    },
+    {
+     "from": 19,
+     "to": 6,
+     "x": 395,
+     "y": 727,
+     "where": "Behind the Crown Inn, Markmel City"
+    }
+   ],
+   "lines": [
+    "Dalan Wrenfield, Royal Messenger. If it has a seal on it, I carry it. If it does not, I carry it anyway and hope.",
+    "Ninety letters a week and not one of them is addressed to me. It is a quiet sort of life.",
+    "Do not ask what is in the satchel. I do not know, and I would like to keep it that way."
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "palace_conspiracy",
+      9
+     ],
+     "set": [
+      "palDalan"
+     ],
+     "lines": [
+      [
+       "Dalan Wrenfield",
+       "You were behind the inn last night. I thought I saw a shadow. Please, I am only the messenger. The Rector gives me a sealed packet every week and I give it to a man in a gold-trimmed coat. I have never opened one."
+      ],
+      [
+       "Dalan Wrenfield",
+       "He pays me a little for my trouble. I told myself it was a tip. It was a mistake. I will tell the Queen everything if she asks, but I would like to keep my post."
+      ],
+      [
+       "Dalan Wrenfield",
+       "The packets come from the Rector's study. The other letters, the ones with the cut seals, come from somewhere higher. I do not know where. I only carry them to the door."
+      ]
+     ]
+    }
    ]
   }
  ]

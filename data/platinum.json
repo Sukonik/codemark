@@ -1259,6 +1259,64 @@
    "give": {
     "ledger_copy": 1
    }
+  },
+  {
+   "id": "sign_pal_min_1",
+   "x": 429,
+   "y": 727,
+   "title": "The Council minute book: the repair fund",
+   "lines": [
+    "The Council's minute book lies on the clerk's table by the east window. Under Harbor Repairs, a fund called the Reserve is topped up every month by a sum that no harbor needs.",
+    "Every entry carries the same note in the margin: forwarded, with the court's compliments. The money does not go to the harbor. It goes out of the Council House."
+   ],
+   "needFlag": "palRachel",
+   "needText": "The Council House minute book. You do not yet know what to look for in it.",
+   "setFlag": "palMin1",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_pal_min_2",
+   "x": 430,
+   "y": 724,
+   "title": "The Council minute book: guard rotations",
+   "lines": [
+    "The second section is the Royal Guard rotation, week by week: which gate is thin, which night the Palace has only half its watch. It is a private page, kept for the Council.",
+    "A fair copy has been made. Fresh ink in the margin shows the date it was written out, and the word sent."
+   ],
+   "needFlag": "palMin1",
+   "needText": "A section of the minute book you cannot read yet.",
+   "setFlag": "palMin2",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_pal_min_3",
+   "x": 420,
+   "y": 723,
+   "title": "The Council minute book: the grain letters",
+   "lines": [
+    "The third section should hold the Queen's grain letters after the Rift. Three pages have been cut out with a sharp blade. The edges are neat, and the stub is stamped with the Council seal.",
+    "Whoever cut them wanted the Queen's private arrangements seen by one reader only. The stub is dated the week the first payment from Zelt arrived."
+   ],
+   "needFlag": "palMin2",
+   "needText": "The last pages of the minute book. You must read the earlier sections first.",
+   "setFlag": "palMinutes",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_pal_tail",
+   "x": 396,
+   "y": 729,
+   "title": "Behind the Crown Inn",
+   "night": true,
+   "needFlag": "palMinutes",
+   "needText": "The yard behind the Crown Inn. You have no reason to wait here yet.",
+   "dayText": "The yard behind the inn is quiet in the daytime. If the messenger meets someone, it will be after dark.",
+   "lines": [
+    "You wait in the shadow of a wall. Dalan Wrenfield comes out of the Council House with a satchel under his arm and walks, quickly and without looking round, to the yard behind the Crown Inn.",
+    "A man in a gold-trimmed coat is waiting there. A sealed packet changes hands, and a small purse goes the other way. The man leaves by the harbor road. The messenger stands very still for a while before he goes back inside."
+   ],
+   "setFlag": "palTail",
+   "toast": "A new clue is recorded in your MarkBook."
   }
  ],
  "stones": [

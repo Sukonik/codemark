@@ -6598,6 +6598,296 @@
      ]
     }
    ]
+  },
+  {
+   "id": "palace_conspiracy",
+   "title": "The Palace Conspiracy",
+   "giver": "ray_mercer",
+   "kind": "chain",
+   "case": true,
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "caseLedgerDone"
+    }
+   ],
+   "hint": "Ray Mercer is in Markmel City. A monthly payment from Zelt lands inside the royal court.",
+   "done": [
+    [
+     "Ray Mercer",
+     "A rector who sold his guard, a Queen with a private debt, a Princess accused by the Council's own seal, and a curtain on the second floor. One more case. The Crown Behind the Curtain."
+    ]
+   ],
+   "reward": {
+    "gold": 1500,
+    "flags": {
+     "casePalaceDone": true,
+     "palaceConspiracyKnown": true
+    }
+   },
+   "clues": [
+    {
+     "flag": "palPercy",
+     "text": "Percy Vane: a Harbor Repairs invoice reaches no harbor, and the messenger carries more letters out than in."
+    },
+    {
+     "flag": "palRachel",
+     "text": "Rachel Greenstone: three people see both the Palace accounts and the Zelt letters: the steward, the Rector and the Messenger."
+    },
+    {
+     "flag": "palCana",
+     "text": "Cana Ivycourt: the Rector has dined at three Silverbrook tables across from a Zelt merchant."
+    },
+    {
+     "flag": "palReno",
+     "text": "Reno Cutman: Zelt carts have stopped by the south gate on exactly the nights the Guard was short."
+    },
+    {
+     "flag": "palMari",
+     "text": "Queen Mari: a private grain and harbor agreement with the Zelt Counting House, kept from the court out of shame. It is a debt, not a betrayal."
+    },
+    {
+     "flag": "palMalt",
+     "text": "Princess Malt: the letters that accused her were sealed with the Council seal and sent by the court messenger's channel."
+    },
+    {
+     "flag": "palMinutes",
+     "text": "The Council's minute book: a repair fund that goes out of the Council House, guard rotations copied and marked sent, and the Queen's grain letters cut out under the Council seal."
+    },
+    {
+     "flag": "palTail",
+     "text": "Behind the Crown Inn, the messenger hands a sealed packet to a man in a gold-trimmed coat for a small purse."
+    },
+    {
+     "flag": "palDalan",
+     "text": "Dalan Wrenfield: the Rector's packets go to the man in gold, and sealed letters with cut seals come from somewhere higher."
+    },
+    {
+     "flag": "palPenn",
+     "text": "Rector Aldous Penn: he sold guard rotations, minutes and harbor schedules to Heron Finch for the Council House's repairs. He did not write the letters about Malt. They came sealed from the second floor, from a person called the Curtain."
+    }
+   ],
+   "suspects": [
+    {
+     "npc": "steward_percy_vane",
+     "note": "Pays the bills. Notices small things."
+    },
+    {
+     "npc": "dalan_wrenfield",
+     "note": "Royal Messenger. Meets a man in a gold-trimmed coat."
+    },
+    {
+     "npc": "rector_aldous_penn",
+     "note": "Council Rector. Approves the payments."
+    }
+   ],
+   "steps": [
+    {
+     "text": "Hear Ray Mercer out in Markmel City.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "The ledger says a hand inside the Markmel court takes a monthly payment from Zelt. I have come to the one place where the answer sits, and I do not want to be the stranger who accuses the Queen."
+      ],
+      [
+       "Ray Mercer",
+       "So I will not accuse anyone. I will ask. Talk to Percy Vane at the Palace first, then Rachel Greenstone. And be kind with Mari and Malt. Neither of them is the informant."
+      ]
+     ]
+    },
+    {
+     "text": "Talk to Percy Vane, the Palace steward.",
+     "wait": {
+      "flag": "palPercy"
+     },
+     "mapTargets": [
+      {
+       "npc": "steward_percy_vane"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Percy Vane, at the Palace. He pays the bills, so he sees the invoices."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Rachel Greenstone for court intelligence.",
+     "wait": {
+      "flag": "palRachel"
+     },
+     "mapTargets": [
+      {
+       "npc": "rachel_greenstone"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Rachel keeps the second map of the court. She is by the Council House."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Baroness Cana Ivycourt whose tables the court's officials sit at.",
+     "wait": {
+      "flag": "palCana"
+     },
+     "mapTargets": [
+      {
+       "npc": "cana_ivycourt"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Cana Ivycourt dines everywhere. She notices who sits across from whom."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Reno Cutman about the Royal Guard's rotations.",
+     "wait": {
+      "flag": "palReno"
+     },
+     "mapTargets": [
+      {
+       "npc": "reno_cutman"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Reno Cutman, the Sword Champion. He writes the rotation sheets himself."
+      ]
+     ]
+    },
+    {
+     "text": "Request a private audience with Queen Mari.",
+     "wait": {
+      "flag": "palMari"
+     },
+     "mapTargets": [
+      {
+       "npc": "queen_mari_melos"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The Queen is in the Palace. Be gentle. There is something she has not told her court."
+      ]
+     ]
+    },
+    {
+     "text": "Speak with Princess Malt Melos.",
+     "wait": {
+      "flag": "palMalt"
+     },
+     "mapTargets": [
+      {
+       "npc": "princess_malt_melos"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Malt has been waiting for someone to listen to her about the Council."
+      ]
+     ]
+    },
+    {
+     "text": "Read the three sections of the Council's minute book beside the Council House.",
+     "wait": {
+      "flag": "palMinutes"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        430,
+        724
+       ],
+       "name": "The Council minute book"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The minute book lies at the Council House, on the east side. Read all three sections in order."
+      ]
+     ]
+    },
+    {
+     "text": "After dark, watch the yard behind the Crown Inn, where the messenger goes.",
+     "wait": {
+      "flag": "palTail"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        396,
+        729
+       ],
+       "name": "Behind the Crown Inn"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The messenger leaves the Council House after dark. Wait behind the Crown Inn and watch."
+      ]
+     ]
+    },
+    {
+     "text": "Question the royal messenger, Dalan Wrenfield.",
+     "wait": {
+      "flag": "palDalan"
+     },
+     "mapTargets": [
+      {
+       "npc": "dalan_wrenfield"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Dalan Wrenfield is at the palace gate in the daytime and behind the inn at night."
+      ]
+     ]
+    },
+    {
+     "text": "Confront Rector Aldous Penn at the Council House.",
+     "wait": {
+      "flag": "palPenn"
+     },
+     "mapTargets": [
+      {
+       "npc": "rector_aldous_penn"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Rector Aldous Penn. The Council House. Bring everything you have heard."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Ray Mercer what the Rector said.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "Penn sold Heron Finch the guard, the minutes and the harbor, and he will say so to the Queen. But he did not write the letters that ruined Malt. They came already sealed from the second floor, from a person he calls the Curtain."
+      ],
+      [
+       "Ray Mercer",
+       "Mari's grain debt is hers to explain, and she has the right to explain it herself. The Curtain is the one I want. We have four cases of paper behind us. The fifth has a name, and a person who has been using Zelt's money and the Council's seal for years."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

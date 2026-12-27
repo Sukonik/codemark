@@ -14128,6 +14128,19 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Dalan Wrenfield",
+    "where": "Markmel City",
+    "who": "Royal Messenger of Markmel.",
+    "unique": "Carries the court's sealed letters and knows nothing about what is in them.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "A plain satchel",
+     "hook": "The Palace Conspiracy"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },

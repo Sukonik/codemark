@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Palace Conspiracy (v0.46.25)
+
+The Palace Conspiracy.
+
 ## Reserved Lands (v0.46.23)
 
 Reserved Lands.
