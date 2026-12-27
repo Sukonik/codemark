@@ -1523,32 +1523,6 @@
    "toast": "You look through the archive."
   },
   {
-   "id": "sign_rune_cy_post",
-   "x": 275,
-   "y": 377,
-   "title": "The training post",
-   "needFlag": "runeGuildBuilt",
-   "needText": "A cleared patch of the meadow with stakes and string. The builders are not finished here.",
-   "lines": [
-    "A tall oak post, scarred by a hundred sword blades. A chalk tally runs up one side. The top line reads: Mara, 412. Below it, in a different hand: Yu, 411.",
-    "Rai's note, pinned beside it: The post is not a competitor."
-   ],
-   "toast": "You look over the guild courtyard."
-  },
-  {
-   "id": "sign_rune_cy_board",
-   "x": 282,
-   "y": 377,
-   "title": "The courtyard notice board",
-   "needFlag": "runeGuildBuilt",
-   "needText": "A cleared patch of the meadow. The builders are not finished here.",
-   "lines": [
-    "Notices for the whole guild: Duty rota (Sia, Mara, Rai, Yu), repairs (Benji's crew, by appointment), and in thick chalk: Evening meal in the Rune House, everyone, no exceptions.",
-    "At the bottom, someone has added: Recovery contracts are posted at the Ruin Recovery Office. Sia would like the maps back, please."
-   ],
-   "toast": "You read the courtyard notices."
-  },
-  {
    "id": "sign_mk_roads_w",
    "x": 387,
    "y": 721,
@@ -1626,6 +1600,231 @@
    "lines": [
     "A wide paved court between the palace and the Council wing. Banners are hung here for festivals and the Guard parades here at dawn.",
     "The stones around the middle are paler than the rest. Old Percy says that is where kings are crowned, and where, long ago, a rebel once stood on a barrel."
+   ]
+  },
+  {
+   "id": "sign_rune_cy_post",
+   "x": 275,
+   "y": 377,
+   "title": "The training post",
+   "needFlag": "runeGuildBuilt",
+   "needText": "A cleared patch of the meadow with stakes and string. The builders are not finished here.",
+   "lines": [
+    "A tall oak post, scarred by a hundred sword blades. A chalk tally runs up one side. The top line reads: Mara, 412. Below it, in a different hand: Yu, 411.",
+    "Rai's note, pinned beside it: The post is not a competitor."
+   ],
+   "toast": "You look over the guild courtyard."
+  },
+  {
+   "id": "sign_rune_cy_board",
+   "x": 282,
+   "y": 377,
+   "title": "The courtyard notice board",
+   "needFlag": "runeGuildBuilt",
+   "needText": "A cleared patch of the meadow. The builders are not finished here.",
+   "lines": [
+    "Notices for the whole guild: Duty rota (Sia, Mara, Rai, Yu), repairs (Benji's crew, by appointment), and in thick chalk: Evening meal in the Rune House, everyone, no exceptions.",
+    "At the bottom, someone has added: Recovery contracts are posted at the Ruin Recovery Office. Sia would like the maps back, please."
+   ],
+   "toast": "You read the courtyard notices."
+  },
+  {
+   "id": "sign_md_notice",
+   "x": 419,
+   "y": 731,
+   "title": "The harbor inspection notice",
+   "needFlag": "ivanAlda",
+   "needText": "A notice pinned to the market post. You should hear both sides first.",
+   "setFlag": "ivanLedger",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "A printed notice: HARBOR INSPECTION CHARGE, eight silver per cart, by order of the Royal Council. The seal is real. The hand is the Rector's clerk.",
+    "A different pin on the same post: Council reserve funds moved to the Council House repair account. Somebody has circled the dates. They match the weeks Olin's wagons were stopped."
+   ]
+  },
+  {
+   "id": "sign_md_yard_1",
+   "x": 503,
+   "y": 743,
+   "title": "A cracked marker stone",
+   "lines": [
+    "A waist-high stone cracked down the middle. The carved crest is Markmel's: a tower between a shield and a spear.",
+    "Below it, scratched with a blade: We held the line. The next word has been chipped away."
+   ],
+   "needFlag": "taliaRuinsOn",
+   "needText": "You have not found where this trail begins yet.",
+   "setFlag": "relic1",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_md_yard_2",
+   "x": 508,
+   "y": 745,
+   "title": "The practice posts",
+   "lines": [
+    "A row of oak posts scarred by two hands: one high and sharp, the other low and broad. The shield-bearer and the spear-carrier trained side by side.",
+    "A bent iron badge lies at the foot of the last post, stamped with an eye inside a ring. The mark of the Rift."
+   ],
+   "needFlag": "relic1",
+   "needText": "You have not found where this trail begins yet.",
+   "setFlag": "relic2",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "altFlag": "taliaMet",
+   "altLines": [
+    "Alex looks at the badge and goes very still. 'That eye,' they say. 'I have seen it before.'"
+   ]
+  },
+  {
+   "id": "sign_md_yard_3",
+   "x": 511,
+   "y": 742,
+   "title": "The last marker",
+   "lines": [
+    "The last marker stone stands clear now that the Warden is gone. The carving is plain: Beyond the old wall, in the hill, our arms.",
+    "The Rift Warden was a ward the defenders left behind. It did not know the line was over."
+   ],
+   "needFlag": "wardenFallen",
+   "needText": "You have not found where this trail begins yet.",
+   "setFlag": "relicsRift",
+   "toast": "A new clue is recorded in your MarkBook."
+  },
+  {
+   "id": "sign_md_empty_plinths",
+   "x": 428,
+   "y": 720,
+   "title": "The empty plinths",
+   "setFlag": "emptyHalls",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "Two bronze plinths on the Champions' Hall, side by side with those of Reno and Ivan. One bears a shield. The other bears a spear. Both are blank where the names should be.",
+    "Someone leaves fresh flowers on them every week. Nobody admits it."
+   ]
+  },
+  {
+   "id": "sign_md_armory_door",
+   "x": 530,
+   "y": 750,
+   "title": "The armory door",
+   "needFlag": "relicsRift",
+   "needText": "An old stone armory in the hillside. You do not yet know how to open it.",
+   "setFlag": "armoryOpen",
+   "toast": "The iron bar slides back.",
+   "lines": [
+    "You read the marks in order, shield, spear, line, and the old iron bar slides back. Cold air smells of oil and stone.",
+    "Inside, the racks are intact. Two empty hooks by the door, each with a name plate worn smooth."
+   ]
+  },
+  {
+   "id": "sign_md_armory_rack",
+   "x": 529,
+   "y": 747,
+   "title": "The defenders' rack",
+   "needFlag": "armoryOpen",
+   "needText": "The armory is shut.",
+   "setFlag": "armoryFound",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "give": {
+    "defender_insignia": 1
+   },
+   "lines": [
+    "On the last rack lie a battered shield and a long spear, wrapped in oilcloth, with a bronze insignia between them. The insignia carries Markmel's tower.",
+    "There is no sign of the defenders. Only a folded note under the insignia: We went to hold the door. If you find this, give the arms to whoever will carry them. The line is not done."
+   ]
+  },
+  {
+   "id": "sign_md_form_1",
+   "x": 431,
+   "y": 717,
+   "title": "Form of the Guard",
+   "needFlag": "elaTrialOpen",
+   "needText": "A practice post in the yard. You have not been shown the forms yet.",
+   "setFlag": "elaF1",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "The first post: a low guard, weight on the back foot, the blade a hand's breadth from the chin. Chalk marks show where the feet go.",
+    "Ela's chalk marks are fresh. Walk the form once, slowly, and the posts will tell you if you have it right."
+   ]
+  },
+  {
+   "id": "sign_md_form_2",
+   "x": 434,
+   "y": 717,
+   "title": "Form of the Half-Second",
+   "needFlag": "elaF1",
+   "needText": "A practice post in the yard. You have not been shown the forms yet.",
+   "setFlag": "elaF2",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "The second post: a short step and a cut that begins before the other person has finished deciding. The chalk marks are very close together.",
+    "Ela's chalk marks are fresh. Walk the form once, slowly, and the posts will tell you if you have it right."
+   ]
+  },
+  {
+   "id": "sign_md_form_3",
+   "x": 437,
+   "y": 717,
+   "title": "Form of the Return",
+   "needFlag": "elaF2",
+   "needText": "A practice post in the yard. You have not been shown the forms yet.",
+   "setFlag": "elaForms",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "The third post: step back, turn the wrist, let the blade come home. Ela's note: This is the one nobody practices, so it wins the duel.",
+    "Ela's chalk marks are fresh. Walk the form once, slowly, and the posts will tell you if you have it right."
+   ]
+  },
+  {
+   "id": "sign_md_tide_rock",
+   "x": 415,
+   "y": 693,
+   "title": "The oath stone",
+   "setFlag": "sadaRock",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "A flat sea-stone on the sand, cut with a ring of shallow marks. Cold-coast fishermen leave oaths here before a long voyage.",
+    "Under the newest mark someone has scratched: Tidebreaker. A name, and a promise to come back."
+   ]
+  },
+  {
+   "id": "sign_md_herb_1",
+   "x": 417,
+   "y": 735,
+   "title": "A clump of healing herb",
+   "needFlag": "ashaHerbsOpen",
+   "needText": "Wild plants in the public garden. You have not been asked to gather them.",
+   "setFlag": "herb1",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "A fresh clump of silver-leaf healing herb, still wet. Asha said to pick it low, by the root, and say thank you.",
+    "You wrap it in a damp leaf and tuck it into your pack."
+   ]
+  },
+  {
+   "id": "sign_md_herb_2",
+   "x": 419,
+   "y": 739,
+   "title": "A clump of healing herb",
+   "needFlag": "herb1",
+   "needText": "Wild plants in the public garden. You have not been asked to gather them.",
+   "setFlag": "herb2",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "A fresh clump of silver-leaf healing herb, still wet. Asha said to pick it low, by the root, and say thank you.",
+    "You wrap it in a damp leaf and tuck it into your pack."
+   ]
+  },
+  {
+   "id": "sign_md_herb_3",
+   "x": 428,
+   "y": 740,
+   "title": "A clump of healing herb",
+   "needFlag": "herb2",
+   "needText": "Wild plants in the public garden. You have not been asked to gather them.",
+   "setFlag": "ashaHerbs",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "A fresh clump of silver-leaf healing herb, still wet. Asha said to pick it low, by the root, and say thank you.",
+    "You wrap it in a damp leaf and tuck it into your pack."
    ]
   }
  ],

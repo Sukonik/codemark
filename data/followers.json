@@ -14270,6 +14270,529 @@
      ]
     }
    }
+  },
+  {
+   "id": "reno_cutman",
+   "needsFlag": "renoTrial",
+   "needsWhy": "Pass Reno's trials first (The Champion's Blade)",
+   "perk": {
+    "swordDmg": 2,
+    "meleeDmg": 1
+   },
+   "perkText": "Reno hits 2 harder with a sword and 1 harder in melee.",
+   "role": "combat",
+   "roleLabel": "Sword Champion",
+   "weapon": "sword",
+   "hit": 7,
+   "everyMs": 850,
+   "join": "Reno Cutman, Sword Champion of Markmel. You passed my trial and paid my fee. Now let me earn it.",
+   "advice": [],
+   "buffName": "A Champion's Edge",
+   "buffText": "Reno stands in the front line: steady sword work and an eye for an opening.",
+   "talk": {
+    "join": [
+     "Reno Cutman, Sword Champion of Markmel. You passed my trial and paid my fee. Now let me earn it.",
+     "Keep your stance low and your temper lower. A calm blade wins more fights than an angry one.",
+     "I will take the front. If I fall, I expect you to pick the sword up and finish the sentence.",
+     "Ivan likes to say I talk too much about swords. Ivan is a bowman. He has no sense of occasion.",
+     "Every morning I clean my blade before I eat. Every evening I clean it before I sleep. It is not superstition. It is respect.",
+     "Markmel has two champions left, and I am tired of being half of a line. Help me rebuild it.",
+     "I do not trust easy victories. I like the ones that leave a bruise and a lesson.",
+     "Right, then. Lead on. I will keep the road behind us clear."
+    ],
+    "kinship": [
+     "You listen when I explain a stance. Most people nod and wait for the part where I stop.",
+     "I have trained a hundred recruits. You are the first who asked why, and not just how.",
+     "When this is over I would like to spar with you in the yard at dawn. No audience. Just steel and honesty.",
+     "A champion is not the best swordsman. He is the one the others trust. I am learning to be trusted."
+    ],
+    "romance": [
+     "I am not good at this. I know a thousand ways to cut a man, and none to say what I feel.",
+     "Walk the wall with me at dusk. The city looks small from there, and so do my worries.",
+     "I carved your initial into my sword's grip. Do not laugh. It is the most honest thing I own.",
+     "When you are near, I forget my own forms. It is very inconvenient for a champion.",
+     "I used to think the sword was my whole life. Then you laughed at one of my jokes, and the sword got smaller.",
+     "Stay with me. Not as my captain or my companion. As the person I would put the sword down for."
+    ],
+    "later": {
+     "any": [
+      "Ivan says the bow is quieter. He is right. I still prefer the argument.",
+      "Hold the line and the line will hold you. That is all of strategy, and half of friendship."
+     ],
+     "kinship": [
+      "I have been using your tip about the wrist. My arm thanks you. My pride does not."
+     ],
+     "romance": [
+      "I ironed my best coat today and had nowhere to wear it. I wore it anyway, thinking of you."
+     ]
+    }
+   },
+   "fee": 1500,
+   "endorse": {
+    "cost": 500,
+    "flag": "endorsedReno"
+   }
+  },
+  {
+   "id": "ivan_arowknee",
+   "needsFlag": "ivanTrial",
+   "needsWhy": "Pass Ivan's trials first (The Champion's Justice)",
+   "perk": {
+    "rangedDmg": 3
+   },
+   "perkText": "Ivan hits 3 harder at range.",
+   "role": "combat",
+   "roleLabel": "Bow Champion",
+   "weapon": "longbow",
+   "hit": 6,
+   "everyMs": 1000,
+   "join": "Ivan Arowknee, Bow Champion. I have been waiting for someone who shoots straight and answers straight.",
+   "advice": [],
+   "buffName": "A Champion's Aim",
+   "buffText": "Ivan stays back and shoots true.",
+   "talk": {
+    "join": [
+     "Ivan Arowknee, Bow Champion. I have been waiting for someone who shoots straight and answers straight.",
+     "Patience is a muscle. Draw slowly, hold longer than is comfortable, and let go when the world goes quiet.",
+     "If you ever have to choose between being fair and being popular, pick fair. The arrows fall the same either way.",
+     "Rector Penn's affair taught me that a clean target is easy and a clean conscience is hard. I intend to keep both.",
+     "I scout, I shoot and I note down what I see. If you want a witness, bring me.",
+     "Reno will talk the whole way. I will say three sentences. Count them if you like.",
+     "Justice is not a mood. It is a habit. I practice it every day, like the draw.",
+     "Alright. Lead on. I will stay a few steps back, and I will see everything."
+    ],
+    "kinship": [
+     "You wait for the whole story before you judge. That is rarer than good aim.",
+     "Most people ask me to shoot something. You asked me what I thought. It changed the afternoon.",
+     "I keep a small notebook of fair rulings. I have written your name in it twice.",
+     "A friend is someone you do not have to impress. I am starting to relax around you."
+    ],
+    "romance": [
+     "I rehearse what to say to you and then say nothing. The silence feels better, somehow.",
+     "Sit with me on the archery bench at sunset. We will not shoot anything. We will watch the light.",
+     "I made you an arrow with a green fletching. It does not fly well. It is for keeping.",
+     "When you smile, I lose my count, and I never lose my count.",
+     "I have aimed at a hundred targets and missed none. And you, standing there, I cannot aim at. I can only walk toward.",
+     "Stay near. For once I would like to be the one who does not leave first."
+    ],
+    "later": {
+     "any": [
+      "Fair is not always kind. Kind is not always fair. I try to be both and fail interestingly.",
+      "The wind is changing. I feel it in the bowstring before I see it in the grass."
+     ],
+     "kinship": [
+      "Your calm has made my aim better. I do not know how, and I will not ask."
+     ],
+     "romance": [
+      "I wrote a verse about you on the back of a target. The rain washed it off. I wrote it again."
+     ]
+    }
+   },
+   "fee": 1500,
+   "endorse": {
+    "cost": 500,
+    "flag": "endorsedIvan"
+   }
+  },
+  {
+   "id": "talia_coontree",
+   "needsFlag": "taliaLegacy",
+   "needsWhy": "Finish The Missing Defenders first",
+   "perk": {
+    "defense": 3,
+    "meleeDmg": 1
+   },
+   "perkText": "Talia takes 3 percent less damage and hits 1 harder in melee.",
+   "role": "combat",
+   "roleLabel": "Defender of the line",
+   "weapon": "spear",
+   "hit": 7,
+   "everyMs": 880,
+   "join": "Talia Coontree. You carried the shield and spear home, and you took the missing defenders seriously. I will travel with you.",
+   "advice": [],
+   "buffName": "Hold the Line",
+   "buffText": "Talia stands behind her shield and holds the front.",
+   "talk": {
+    "join": [
+     "Talia Coontree. You carried the shield and spear home, and you took the missing defenders seriously. I will travel with you.",
+     "I owe Markmel a line of defenders. I owe you my trust. I will pay both back, in order.",
+     "I fight with a spear and a stubborn streak. The spear is more useful, but the streak has saved me more often.",
+     "If you hear something scraping in the ruins, it is probably me looking for another clue. Probably.",
+     "A shield is not for hiding. It is for deciding who has to hit it first.",
+     "I did not choose to be a raccoonfolk warrior. I chose to be a good one. It took longer.",
+     "Do not worry about my loyalty. I am independent, but I keep my promises very faithfully.",
+     "Right. Lead on. I will walk where you walk, and I will listen where you cannot."
+    ],
+    "kinship": [
+     "You never asked me to be anyone but myself. It is a restful way to travel.",
+     "I like how you stop at the small ruins. Most people only care for the big ones.",
+     "You make the road feel shorter. I have not had that in a long time.",
+     "When I tell you about the defenders, you remember the names. That matters more than you know."
+    ],
+    "romance": [
+     "I never thought I would be good company for someone. You are making me reconsider.",
+     "Walk with me past the old training yard. I want to tell you what I did not tell the others.",
+     "I kept a spear tip from the ruins for luck. I would like you to hold it for me.",
+     "You noticed when I got quiet, and you did not say anything. That is the nicest thing anyone has done.",
+     "My tail twitches when I am nervous. It is twitching now. You may take that as a compliment.",
+     "Stay. The road is long and I would very much like it to be ours."
+    ],
+    "later": {
+     "any": [
+      "The old defenders left marks in the stone. I find another one every week. It is like being told a story in whispers.",
+      "If a wall can remember a hero, so can a friend. I will remember you."
+     ],
+     "kinship": [
+      "I have started to tell you things before I think them through. It is a good habit and a risky one."
+     ],
+     "romance": [
+      "I slept better last night. I think it was because I knew where you were."
+     ]
+    }
+   }
+  },
+  {
+   "id": "ela_veyrune",
+   "needsFlag": "elaTrial",
+   "needsWhy": "Pass Ela's trial first (The Instructor's Blade)",
+   "perk": {
+    "swordDmg": 3
+   },
+   "perkText": "Ela hits 3 harder with a sword.",
+   "role": "combat",
+   "roleLabel": "Royal Knight and sword instructor",
+   "weapon": "sword",
+   "hit": 7,
+   "everyMs": 820,
+   "join": "Ela Veyrune, Royal Knight. You passed my forms and my duel. I will teach you more on the road.",
+   "advice": [],
+   "buffName": "A Knight's Forms",
+   "buffText": "Ela fights with polished footwork and clean cuts.",
+   "talk": {
+    "join": [
+     "Ela Veyrune, Royal Knight. You passed my forms and my duel. I will teach you more on the road.",
+     "Footwork wins fights. Swordwork finishes them. Do not confuse the two.",
+     "I teach the Guard, but I rarely get to fight beside someone who listens. This will be a pleasure.",
+     "I am old enough to know my limits and young enough to ignore them on a good day.",
+     "Keep your sword hand loose. A grip that is too tight is a mistake you pay for later.",
+     "The Royal Guard calls me demanding. I call it caring, with better posture.",
+     "If we meet a duelist, let me take the first bow. It is only polite.",
+     "Right. Lead on. I will keep the line while you find the way."
+    ],
+    "kinship": [
+     "You practice without being told. That is the rarest habit in a student.",
+     "Most people want a technique. You asked me for the reason behind it. I enjoyed answering.",
+     "I have put you down as my favorite student, though I will deny it to everyone else.",
+     "On the road I stop being a teacher and become a friend. It is a pleasant change."
+    ],
+    "romance": [
+     "A knight is trained not to say what she feels. You are making that very difficult.",
+     "Walk the palace wall with me tonight. I will point out the stars I cannot name.",
+     "I taught you a form without a name. I would like to name it after you.",
+     "When you laugh, my guard drops. A dangerous thing for someone like me.",
+     "I used to think duty was my whole life. Then you asked me if I was happy, and I had to think.",
+     "Stay. There is a lot of road left, and I would like the company."
+    ],
+    "later": {
+     "any": [
+      "Another lesson: a good duel ends with both people better than they started. Remember that.",
+      "The yard is quiet without you. The recruits asked where you had gone."
+     ],
+     "kinship": [
+      "I have updated the Guard's drills with a trick you showed me. They improved by a full day's work."
+     ],
+     "romance": [
+      "I kept your note in my sword belt. It is not strictly regulation. I do not care."
+     ]
+    }
+   }
+  },
+  {
+   "id": "sada_tidebreaker",
+   "needsFlag": "sadaTrial",
+   "needsWhy": "Pass Sada's trial first (The Tidebreaker's Oath)",
+   "perk": {
+    "swimXpPct": 20,
+    "meleeDmg": 1
+   },
+   "perkText": "Sada adds 20 percent to swim XP and hits 1 harder in melee.",
+   "role": "combat",
+   "roleLabel": "Coastal spear warrior",
+   "weapon": "trident",
+   "hit": 7,
+   "everyMs": 900,
+   "join": "Sada Tidebreaker. You swam the reef and you fought the crabs. That is good enough for me.",
+   "advice": [],
+   "buffName": "The Tide's Reach",
+   "buffText": "Sada fights with a long reach and loves the water.",
+   "talk": {
+    "join": [
+     "Sada Tidebreaker. You swam the reef and you fought the crabs. That is good enough for me.",
+     "The sea does not forgive mistakes. It does not hold grudges either. It just goes on.",
+     "I fight with a spear because the sea taught me reach. Close fighting is for people who like surprises.",
+     "If we cross water, tell me early. I would rather be in it than on it.",
+     "Cold coast folk are not shy. We just mean what we say, so we say less.",
+     "My mother used to say that a tide never argues. It simply arrives. I try to live like that.",
+     "If there is a current, I will find it. If there is a shark, I will have words with it.",
+     "Right. Lead on. I will keep one eye on the water and one on you."
+    ],
+    "kinship": [
+     "You were the first on the shore to ask me about my home. I told you more than I expected.",
+     "You are good with a quiet moment. The sea would approve of you.",
+     "I like how you take a swim when others take a rest. It tells me something nice.",
+     "Friends are like tidepools. You find them where the rock is hardest and the water is gentlest."
+    ],
+    "romance": [
+     "I do not say much when I am happy. I swim. I am swimming a lot lately.",
+     "Sit with me on the quay at dusk. I will tell you which stars the fishermen name after their boats.",
+     "I found a shell the color of your eyes. I put it in your pack. Do not lose it.",
+     "The tide pulls whatever it wants. You are pulling harder than the tide.",
+     "When I am near you my spear feels lighter. It is irritating. I am keeping it anyway.",
+     "Stay. I have never wanted anything the way I want the next sunrise with you."
+    ],
+    "later": {
+     "any": [
+      "The bay is calm today. Let us make the most of it before it changes its mind.",
+      "A spear throw is mostly patience. A hard day is mostly the same."
+     ],
+     "kinship": [
+      "I showed the harbor kids your swimming stroke. They said it looked funny. They are using it anyway."
+     ],
+     "romance": [
+      "I swam to the far reef today thinking of you. I did not mind the cold."
+     ]
+    }
+   }
+  },
+  {
+   "id": "fal_whiteclaw",
+   "needsFlag": "falTrial",
+   "needsWhy": "Pass Fal's trial first (The Claw Challenge)",
+   "perk": {
+    "unarmedDmg": 3
+   },
+   "perkText": "Fal hits 3 harder with fists and gloves.",
+   "role": "combat",
+   "roleLabel": "Tigerfolk martial artist",
+   "weapon": "mystic_gauntlet",
+   "hit": 7,
+   "everyMs": 800,
+   "join": "Fal Whiteclaw. You stood up to my challenge. That earns you a place at my side.",
+   "advice": [],
+   "buffName": "Claw and Fist",
+   "buffText": "Fal charges in and hits hard with fists and feet.",
+   "talk": {
+    "join": [
+     "Fal Whiteclaw. You stood up to my challenge. That earns you a place at my side.",
+     "I fight with my hands, my feet and my family's name. All three are heavy.",
+     "Do not tell my sister I joined you without asking her first. She will lecture me, and then she will join too.",
+     "I do not run from a fight. I walk toward it. It is less dignified and much faster.",
+     "A fist does not lie. It only says what it means, loudly.",
+     "I am fine if you want to talk to me about strategy. Just do not use words with more than three syllables.",
+     "If I get angry, you will know. If I get calm, you should worry more.",
+     "Right. Lead on. I will take the first hit so you do not have to."
+    ],
+    "kinship": [
+     "You laughed at my terrible joke. Nobody does that. I will remember it.",
+     "I like how you talk to my sister. She likes you. She is a very good judge of people.",
+     "When you fight beside me I stop worrying about my back. It is a rare feeling.",
+     "I am quiet when I am happy. You will notice that I have been very quiet lately."
+    ],
+    "romance": [
+     "I am not a poet. I am a tiger with strong opinions. And my opinion of you is very high.",
+     "Walk with me. We will not spar. We will just walk, which is harder than it sounds.",
+     "I trained all morning and thought only of you. The heavy bag took the worst of it.",
+     "My sister says I blush like a tomato. She is right. Please ignore it.",
+     "A tiger marks his territory. I have marked you as someone I do not want to lose.",
+     "Stay by me. I will do the strong part. You can be the clever part. Together we make a whole warrior."
+    ],
+    "later": {
+     "any": [
+      "My claws are sharp, but my patience is sharper. Mostly.",
+      "Asha says I eat too fast. I say a fighter eats when the food is warm."
+     ],
+     "kinship": [
+      "I showed your hold to the Guard recruits. Three of them broke their wrists. They liked it."
+     ],
+     "romance": [
+      "I carved a small tiger out of wood. It looks like a cat. It is for you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "asha_whiteclaw",
+   "needsFlag": "ashaTrial",
+   "needsWhy": "Pass Asha's trial first (The Healer's Ward)",
+   "perk": {
+    "defense": 4
+   },
+   "perkText": "Asha takes 4 percent less damage and patches you up in a fight.",
+   "role": "medic",
+   "roleLabel": "Tigerfolk healer",
+   "weapon": "staff",
+   "hit": 4,
+   "everyMs": 1200,
+   "join": "Asha Whiteclaw, healer. You helped me with the herbs and kept the House safe. I would be glad to come along.",
+   "advice": [],
+   "buffName": "A Healer's Ward",
+   "buffText": "Asha heals now and then and keeps a quiet ward around the party.",
+   "talk": {
+    "join": [
+     "Asha Whiteclaw, healer. You helped me with the herbs and kept the House safe. I would be glad to come along.",
+     "I can ward you, I can mend you and I can nag you into resting. I recommend all three.",
+     "My brother Fal will think he is protecting me. In fact it will be the other way around.",
+     "A ward is not a wall. It is a promise that someone will be hurt less. I try to keep that promise.",
+     "If you are cut, tell me. If you are tired, tell me. If you are fine, still tell me.",
+     "I bring tea, bandages and an endless supply of patience. The last runs out occasionally.",
+     "I used to be afraid of fighting. Then I learned that healing is the bravest sort of battle.",
+     "Right. Lead on. I will stay close enough to help, and far enough to be calm."
+    ],
+    "kinship": [
+     "You say thank you for the small things. Most people save it for the big ones.",
+     "I like how you ask how I am before you ask for a healing. It makes a difference.",
+     "You have my full attention when you talk. I hope you can tell.",
+     "Friends are like good herbs. Quiet, steady and surprisingly strong in the right dose."
+    ],
+    "romance": [
+     "A healer is trained not to want anything. You are making that exercise very difficult.",
+     "Walk with me through the herb garden at twilight. It smells like everything I love.",
+     "I wove a small ward into a ribbon. Please wear it. It will keep the dark away.",
+     "When you are hurt, I feel it in my own chest. It is more than professional concern.",
+     "I do not usually say this out loud. I care for you. I care for you a very great deal.",
+     "Stay with me. Let me look after you, and let me be looked after in return."
+    ],
+    "later": {
+     "any": [
+      "Drink some water. I mean it. A tired body forgives nothing.",
+      "I added a new ward to my staff. It is shaped like a tiger. Do not tell Fal."
+     ],
+     "kinship": [
+      "Your calm voice is better medicine than half my tonics."
+     ],
+     "romance": [
+      "I tucked a pressed flower in your pack. It will bring you good dreams."
+     ]
+    }
+   },
+   "heal": {
+    "everyMs": 14000,
+    "amount": 6
+   }
+  },
+  {
+   "id": "syna_threadwell",
+   "needsFlag": "synaTrial",
+   "needsWhy": "Pass Syna's trial first (The Enchanted Hem)",
+   "perk": {
+    "luckPct": 2,
+    "xp_smithing": 10
+   },
+   "perkText": "Syna adds 2 percent luck and 10 percent to smithing XP.",
+   "role": "combat",
+   "roleLabel": "Rune tailor and magical artisan",
+   "weapon": "wand",
+   "hit": 5,
+   "everyMs": 1000,
+   "join": "Syna Threadwell. You brought me the wool and the patience. I will come with you and sew as we go.",
+   "advice": [],
+   "buffName": "A Charmed Hem",
+   "buffText": "Syna sews charms into the party's clothes and sends sparks at foes.",
+   "talk": {
+    "join": [
+     "Syna Threadwell. You brought me the wool and the patience. I will come with you and sew as we go.",
+     "A coat that keeps out the cold is craft. A coat that keeps out the worry is magic. I do both.",
+     "I carry a needle, a thread and a very large imagination. You are welcome to borrow all three.",
+     "If your clothes tear, tell me. If your luck tears, tell me faster.",
+     "Every stitch has a purpose. Every purpose has a charm. Every charm has a story.",
+     "I will mend what I can, enchant what I should and gossip about the rest.",
+     "People think tailoring is quiet work. They have never seen me argue with a stubborn hem.",
+     "Right. Lead on. I will thread the way as we go."
+    ],
+    "kinship": [
+     "You notice details. That is the beginning of every good stitch.",
+     "I enjoy it when you wait for me to finish a thought. It is half of a good friendship.",
+     "I made you a small charm out of scrap thread. Do not tell anyone. It is for you.",
+     "You ask the right questions about my work. I can talk about thread for hours. You are brave."
+    ],
+    "romance": [
+     "I mended your sleeve and stitched in something extra. Do not ask what. A lady has her secrets.",
+     "Walk with me through the market at dusk. I will show you which cloth sings and which only hums.",
+     "I wove a tiny knot into your collar. It will bring you home to me, whenever the road forks.",
+     "When you are near, my needle slips. It is a nuisance and I find that I do not mind.",
+     "Some threads are meant to be tied, and some are meant to unravel. Ours is the first kind.",
+     "Stay. I would like to make you a winter coat. It will take all winter, and I will be glad to be here."
+    ],
+    "later": {
+     "any": [
+      "A worn coat is a well-loved coat. The best charms live in the elbows.",
+      "I added a pocket to your pack. It is small, but it holds a surprising number of secrets."
+     ],
+     "kinship": [
+      "Your coat is holding up wonderfully. It is the only thing about this road that I did not worry over."
+     ],
+     "romance": [
+      "I wove your name into the lining. It is in a very small thread. Only I will ever see it."
+     ]
+    }
+   }
+  },
+  {
+   "id": "oma_hengen",
+   "needsFlag": "omaTrial",
+   "needsWhy": "Pass Oma's trials first (The Grandmaster's Trials)",
+   "perk": {
+    "unarmedDmg": 2,
+    "xp_melee": 10
+   },
+   "perkText": "Oma hits 2 harder with fists and gains 10 percent melee XP.",
+   "role": "combat",
+   "roleLabel": "Veteran martial arts grandmaster",
+   "weapon": "mystic_gauntlet",
+   "hit": 7,
+   "everyMs": 780,
+   "join": "Oma Hengen. You survived my trials and only complained twice. That is better than most.",
+   "advice": [],
+   "buffName": "A Grandmaster's Calm",
+   "buffText": "Oma fights with composure and corrects everyone's stance.",
+   "talk": {
+    "join": [
+     "Oma Hengen. You survived my trials and only complained twice. That is better than most.",
+     "A fist ends an argument. A calm face and open hands begin a better one. I have not lost the second in sixty years.",
+     "I am sixty-one and still faster than half the Guard. The other half do not count, they are asleep.",
+     "A grandmaster does not boast. A grandmaster simply stands up and the fight is over.",
+     "If you strike, strike once and strike true. If you strike twice, you were unsure.",
+     "I have trained princes and pickpockets. I taught both to bow before they fought.",
+     "Do not call me old. Call me seasoned. It sounds better and it hurts less.",
+     "Right. Lead on. I will correct your forms as we walk."
+    ],
+    "kinship": [
+     "You take correction well. It is the first sign of a real student.",
+     "Most people want the move. You want the reason behind the move. I like you for it.",
+     "I have put your name in my log of favorite students. It is a very short list.",
+     "A teacher is lucky if one student remembers. You have remembered everything."
+    ],
+    "romance": [
+     "An old fighter is supposed to be past this nonsense. Apparently nobody told my heart.",
+     "Walk with me at dawn. We will do the forms together, slowly, in step.",
+     "I wrote a poem in the margin of my training book. It is not good. It is about you.",
+     "You laugh at my jokes. Even the bad ones. I am beginning to suspect you are fond of me.",
+     "I have lived long enough to know a rare thing when I see one. You are rare.",
+     "Stay. The sun is warm, the road is long and I would like the company."
+    ],
+    "later": {
+     "any": [
+      "Breathing is the first technique and the last. Everything between is detail.",
+      "A calm mind is worth ten fists. I say it often. I mean it more each year."
+     ],
+     "kinship": [
+      "Your stance has improved. It still leans, but it leans with intention."
+     ],
+     "romance": [
+      "I saved you the last of the good tea. At my age, that is practically a vow."
+     ]
+    }
+   }
   }
  ],
  "dance": {
@@ -14819,6 +15342,142 @@
      [
       "Yu",
       "Good."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "ela_veyrune",
+   "b": "reno_cutman",
+   "talks": [
+    [
+     [
+      "Ela",
+      "Your guard is a finger too high."
+     ],
+     [
+      "Reno",
+      "I like it high."
+     ],
+     [
+      "Ela",
+      "I like students who learn."
+     ]
+    ],
+    [
+     [
+      "Reno",
+      "Race you to the yard."
+     ],
+     [
+      "Ela",
+      "It is a walk, not a race."
+     ],
+     [
+      "Reno",
+      "Then I win the walk."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "fal_whiteclaw",
+   "b": "asha_whiteclaw",
+   "talks": [
+    [
+     [
+      "Asha",
+      "Fal, you are standing in front of me again."
+     ],
+     [
+      "Fal",
+      "That is what a brother is for."
+     ],
+     [
+      "Asha",
+      "A brother is for passing the bandages."
+     ]
+    ],
+    [
+     [
+      "Fal",
+      "I am fine."
+     ],
+     [
+      "Asha",
+      "You are bleeding."
+     ],
+     [
+      "Fal",
+      "That is different from not fine."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "reno_cutman",
+   "b": "ivan_arowknee",
+   "talks": [
+    [
+     [
+      "Ivan",
+      "You are talking again, Reno."
+     ],
+     [
+      "Reno",
+      "I am explaining."
+     ],
+     [
+      "Ivan",
+      "At length."
+     ]
+    ],
+    [
+     [
+      "Reno",
+      "Do you ever miss?"
+     ],
+     [
+      "Ivan",
+      "Rarely. Do you ever stop?"
+     ],
+     [
+      "Reno",
+      "Never."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "ela_veyrune",
+   "b": "reno_cutman",
+   "talks": [
+    [
+     [
+      "Ela",
+      "Your guard is a finger too high."
+     ],
+     [
+      "Reno",
+      "I like it high."
+     ],
+     [
+      "Ela",
+      "I like students who learn."
+     ]
+    ],
+    [
+     [
+      "Reno",
+      "Race you to the yard."
+     ],
+     [
+      "Ela",
+      "It is a walk, not a race."
+     ],
+     [
+      "Reno",
+      "Then I win the walk."
      ]
     ]
    ]

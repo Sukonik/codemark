@@ -14284,6 +14284,32 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Edmund Crestwell",
+    "where": "Markmel City",
+    "who": "Royal Chancellor.",
+    "unique": "A court official of Markmel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Markmel"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Lysa Moonveil",
+    "where": "Markmel City",
+    "who": "Royal Court Mage.",
+    "unique": "A court official of Markmel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Markmel"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },
