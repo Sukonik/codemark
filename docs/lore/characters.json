@@ -12972,8 +12972,8 @@
   "The Southern Sea (proposed)": [
    {
     "name": "Dan Smithton",
-    "where": "Coralhearth, the Southern Sea, Kingdom 9",
-    "who": "Blacksmith of Coralhearth.",
+    "where": "Kairo, the Southern Sea, Kingdom 9",
+    "who": "Blacksmith of Kairo.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
      "appearance": "See sprite recipe.",
@@ -12985,7 +12985,7 @@
    },
    {
     "name": "Kana Hearthwell",
-    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "where": "Kairo, the Southern Sea, Kingdom 9",
     "who": "Innkeeper of the Sleeping Turtle Inn.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -12998,7 +12998,7 @@
    },
    {
     "name": "Maya Threadgold",
-    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "where": "Kairo, the Southern Sea, Kingdom 9",
     "who": "Keeper of Reef and Thread.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -13011,7 +13011,7 @@
    },
    {
     "name": "Sora Waveley",
-    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "where": "Kairo, the Southern Sea, Kingdom 9",
     "who": "Keeper of Tideline Swim.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -13024,7 +13024,7 @@
    },
    {
     "name": "Hiro Saltmarsh",
-    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "where": "Kairo, the Southern Sea, Kingdom 9",
     "who": "Cook at Goya Table.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -13037,7 +13037,7 @@
    },
    {
     "name": "Rei Canefield",
-    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "where": "Kairo, the Southern Sea, Kingdom 9",
     "who": "Keeper of Cane Sugar Kitchen.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -13050,7 +13050,7 @@
    },
    {
     "name": "Nami Netley",
-    "where": "Coralhearth, the Southern Sea, Kingdom 9",
+    "where": "Kairo, the Southern Sea, Kingdom 9",
     "who": "Keeper of the Netley Fish Stall.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -13063,8 +13063,8 @@
    },
    {
     "name": "Teru Netley",
-    "where": "Coralhearth, the Southern Sea, Kingdom 9",
-    "who": "Harbormaster of Coralhearth.",
+    "where": "Kairo, the Southern Sea, Kingdom 9",
+    "who": "Harbormaster of Kairo.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
      "appearance": "See sprite recipe.",
@@ -13076,7 +13076,7 @@
    },
    {
     "name": "Gen Claybrook",
-    "where": "Hearthrow, Coralhearth, Kingdom 9",
+    "where": "Hearthrow, Kairo, Kingdom 9",
     "who": "Potter of Hearthrow.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -13089,7 +13089,7 @@
    },
    {
     "name": "Aya Millward",
-    "where": "Hearthrow, Coralhearth, Kingdom 9",
+    "where": "Hearthrow, Kairo, Kingdom 9",
     "who": "Keeper of the Hearthrow Cane Mill.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -13102,8 +13102,8 @@
    },
    {
     "name": "May Flowerbell",
-    "where": "Moonbell, the Southern Sea, Kingdom 9",
-    "who": "Florist of Moonbell.",
+    "where": "Mori, the Southern Sea, Kingdom 9",
+    "who": "Florist of Mori.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
      "appearance": "See sprite recipe.",
@@ -13115,7 +13115,7 @@
    },
    {
     "name": "Noor Mothwing",
-    "where": "Moonbell, the Southern Sea, Kingdom 9",
+    "where": "Mori, the Southern Sea, Kingdom 9",
     "who": "Innkeeper of the Lantern Moth Inn.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -13128,7 +13128,7 @@
    },
    {
     "name": "Wren Stitchley",
-    "where": "Moonbell, the Southern Sea, Kingdom 9",
+    "where": "Mori, the Southern Sea, Kingdom 9",
     "who": "Keeper of Indigo and Ivy.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -13141,7 +13141,7 @@
    },
    {
     "name": "Fenn Tidewater",
-    "where": "Moonbell, the Southern Sea, Kingdom 9",
+    "where": "Mori, the Southern Sea, Kingdom 9",
     "who": "Keeper of Mangrove Swim.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -13154,7 +13154,7 @@
    },
    {
     "name": "Poppy Steepwell",
-    "where": "Moonbell, the Southern Sea, Kingdom 9",
+    "where": "Mori, the Southern Sea, Kingdom 9",
     "who": "Keeper of the Bell Tea Room.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -13167,8 +13167,8 @@
    },
    {
     "name": "Lio Marshby",
-    "where": "Moonbell, the Southern Sea, Kingdom 9",
-    "who": "Harbormaster and mangrove guide of Moonbell.",
+    "where": "Mori, the Southern Sea, Kingdom 9",
+    "who": "Harbormaster and mangrove guide of Mori.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
      "appearance": "See sprite recipe.",
@@ -13180,8 +13180,8 @@
    },
    {
     "name": "Cobb Marketfield",
-    "where": "Moonbell, the Southern Sea, Kingdom 9",
-    "who": "Keeper of Moonbell Market.",
+    "where": "Mori, the Southern Sea, Kingdom 9",
+    "who": "Keeper of Mori Market.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
      "appearance": "See sprite recipe.",
@@ -13193,7 +13193,7 @@
    },
    {
     "name": "Pip Loomsley",
-    "where": "Silkwood, Moonbell, Kingdom 9",
+    "where": "Silkwood, Mori, Kingdom 9",
     "who": "Weaver of Silkwood.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {
@@ -13206,7 +13206,7 @@
    },
    {
     "name": "Asa Vatwright",
-    "where": "Silkwood, Moonbell, Kingdom 9",
+    "where": "Silkwood, Mori, Kingdom 9",
     "who": "Dyer of Silkwood.",
     "unique": "Lives on one of the two quiet islands before Kingdom 10.",
     "design": {

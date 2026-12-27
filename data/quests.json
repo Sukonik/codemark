@@ -5459,7 +5459,7 @@
       ],
       [
        "Pell Harrow",
-       "The Southern Lane Charter. The chain is unhooked for you. Two islands lie ahead, Coralhearth and Moonbell. Go slowly. They would prefer it."
+       "The Southern Lane Charter. The chain is unhooked for you. Two islands lie ahead, Kairo and Mori. Go slowly. They would prefer it."
       ]
      ],
      "wait": [
@@ -5492,7 +5492,7 @@
      "id": "coralhearth"
     }
    ],
-   "hint": "Dan Smithton at the Smithton Forge in Coralhearth wants company for a slow morning.",
+   "hint": "Dan Smithton at the Smithton Forge in Kairo wants company for a slow morning.",
    "steps": [
     {
      "text": "Talk to Dan Smithton at the forge.",
@@ -5602,7 +5602,7 @@
      "id": "moonbell"
     }
    ],
-   "hint": "May Flowerbell at Flowerbell Gardens in Moonbell has a bellflower that has not opened yet.",
+   "hint": "May Flowerbell at Flowerbell Gardens in Mori has a bellflower that has not opened yet.",
    "steps": [
     {
      "text": "Talk to May Flowerbell at the gardens.",

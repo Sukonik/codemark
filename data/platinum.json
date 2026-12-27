@@ -803,9 +803,9 @@
    "id": "sign_coralhearth_pier",
    "x": 254,
    "y": 320,
-   "title": "Coralhearth Pier",
+   "title": "Kairo Pier",
    "lines": [
-    "A weathered board: Coralhearth, the slow island. Harbor Street and the inn are straight ahead.",
+    "A weathered board: Kairo, the slow island. Harbor Street and the inn are straight ahead.",
     "Below, in chalk: Please do not run on the pier. The turtles have right of way."
    ]
   },
@@ -813,7 +813,7 @@
    "id": "sign_coralhearth",
    "x": 250,
    "y": 332,
-   "title": "Coralhearth Harbor",
+   "title": "Kairo Harbor",
    "lines": [
     "Harbor Street: Goya Table, Reef and Thread, the Sleeping Turtle Inn, Tideline Swim, Smithton Forge and Cane Sugar Kitchen.",
     "Back Street: the fish stall and the Harbor Hall. South along the spine is the hamlet of Hearthrow."
@@ -833,9 +833,9 @@
    "id": "sign_moonbell_pier",
    "x": 256,
    "y": 388,
-   "title": "Moonbell Pier",
+   "title": "Mori Pier",
    "lines": [
-    "A painted board: Moonbell, the island of flowers and silk. Harbor Street is straight ahead.",
+    "A painted board: Mori, the island of flowers and silk. Harbor Street is straight ahead.",
     "Below, in white paint: Mind the moths at dusk. They are polite but numerous."
    ]
   },
@@ -843,7 +843,7 @@
    "id": "sign_moonbell",
    "x": 255,
    "y": 395,
-   "title": "Moonbell Harbor",
+   "title": "Mori Harbor",
    "lines": [
     "Harbor Street: Bell Tea Room, Indigo and Ivy, the Lantern Moth Inn, Mangrove Swim and Flowerbell Gardens.",
     "Back Street: the Harbor Hall and the market. South along the spine is the hamlet of Silkwood."
