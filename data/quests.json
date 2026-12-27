@@ -7115,6 +7115,85 @@
      ]
     }
    ]
+  },
+  {
+   "id": "rune_guild_reborn",
+   "title": "The Rune Guild Reborn",
+   "giver": "benji_timberwell",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "runeOffered"
+    }
+   ],
+   "hint": "Benji Timberwell has the plans. The Rune Guild expansion needs 1,000 gold.",
+   "done": [
+    [
+     "Benji Timberwell",
+     "A guild hall twice the size, a keep, a house, a forge and an office. It is the best work I have done in years. Thank you."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "runeReborn": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Invest 1,000 gold in the Rune Guild expansion: pay Benji at the guild, or wire it from the Terminal (type bank).",
+     "wait": {
+      "flag": "runeInvested"
+     },
+     "mapTargets": [
+      {
+       "npc": "benji_timberwell"
+      }
+     ],
+     "again": [
+      [
+       "Benji Timberwell",
+       "One thousand gold and the builders start. You can pay me here or wire it from your Terminal."
+      ]
+     ]
+    },
+    {
+     "text": "Construction takes one day. Wait for Benji's message, or come and watch the builders work.",
+     "wait": {
+      "flag": "runeGuildBuilt"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        285,
+        376
+       ],
+       "name": "The Rune Guild building site"
+      }
+     ],
+     "again": [
+      [
+       "Benji Timberwell",
+       "Give us a day. The scaffolding comes down when the last roof tile is on."
+      ]
+     ]
+    },
+    {
+     "text": "Visit the new Rune Guild and speak with Yu.",
+     "dialog": [
+      [
+       "Yu Ashmark",
+       "Look at it. A hall twice the size, a keep, a house with four doors and a forge that rings. You did this."
+      ],
+      [
+       "Yu Ashmark",
+       "Come by whenever you like. The Rune House has a bed for you, and Rai has set a shelf aside for your finds. Sia will have contracts ready by the morning."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

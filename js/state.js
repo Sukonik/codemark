@@ -83,6 +83,9 @@ function defaults() {
     beach: { day: 0, done: [], bondDone: [], beachDay: 0 },   // v0.46.2: resort beach activities, per game day   // v0.46: pool pavilion service
     jade: { standing: 0, giftDay: 0, tiers: {} },   // v0.45.7: standing at the Jade Court
     bank: { mode: null, pending: null, branches: {}, lifetime: 0, visit: {} },   // v0.45.2: the Jade banks after the Bank Owner quest
+    mail: [],   // v0.46.27: Terminal correspondence { id, from, place, subject, body, day, read }
+    runeGuild: { offered: false, invested: false, via: null, paidAt: null, dueAt: null, built: false, builtDay: null },   // v0.46.27: the Rune Guild reconstruction (paid once, never twice)
+    ruin: { cd: {}, identified: 0, finds: 0, exchanged: 0 },   // v0.46.27: the Ruin Recovery Office
     wildlife: { seen: {} },   // v0.45.4: the MarkBook Wildlife Collection (animals you photographed)
     hunt: { tracked: {}, slain: {} },   // v0.44.4: rare game tracks found and when each was last slain
     campStore: { furn: [], chest: {} },   // v0.44.2: camp furniture and the camp chest (they stay with you when you pack up)
@@ -506,6 +509,7 @@ export function recruitWhy(id) {             // why this person cannot join righ
   if (!f || !n) return 'Not a follower';
   if (f.duel && !S.flags['duel_' + f.duel]) return `Win ${npcInfo(id).name.split(' ')[0]}'s duel on Merienda Green first`;   // v0.36.6: the Tea Party Guild joins after a fair duel, not a quest
   if (f.rescue && S.rescues?.[f.rescue]?.state !== 'done') return 'Free them first';   // v0.18.6
+  if (f.needsFlag && !S.flags[f.needsFlag]) return f.needsWhy || 'Free them first';   // v0.46.27: Yu cannot join until he is rescued
   if (!S.markbook.met[id]) return 'You have not met them yet';
   if (f.guild && !S.guilds[f.guild]) return `Join the ${guildDef(f.guild)?.name || 'guild'} first`;   // v0.14.6: guild people follow once you are a member; no trial or quest gate
   if (f.promise && !S.tidelove?.promised) return 'Promise to help free captives first (talk to her at the Gateway)';   // v0.16.1
@@ -1093,6 +1097,7 @@ export function advance(minutes) {
     produce(step);
     produceVentures(step);
     followerTime(step);
+    if (S.runeGuild?.invested && !S.runeGuild.built) runeBuildCheck();
   }
 }
 
@@ -1526,7 +1531,7 @@ export function openChest(id, rnd = Math.random) {
   if (!D.world.chests?.some(c => c.id === id)) return null;
   if (S.chests[id]) return { already: true };
   const loot = chestLoot(rnd); S.chests[id] = { day: S.time.day, loot: loot.kind === 'weapon' ? loot.id : loot.kind };   // stored so a reload never rerolls
-  const res = claimLoot(loot); logEvent(`Opened a chest: ${res.label}`); emit('inv'); autosave(); return res;
+  const res = claimLoot(loot); if (ruinFind(1, 0.3, rnd)) res.label += ' and an unsorted ruin find'; logEvent(`Opened a chest: ${res.label}`); emit('inv'); autosave(); return res;
 }
 // Buzzstones can be mined where a resource names them as a bonus (the Gloomwilds, once that region exists). Rare.
 export function miningBonus(cfg, rnd = Math.random) {
@@ -2549,7 +2554,61 @@ export function checkDeeds() {
 // v0.12: a person (or a hall keeper) can say different things as flags change. The first stage whose 'if' flags are all set, 'unless' flags are all clear and 'has' items are in the bag wins.
 // v0.25.3.3: does this person have a quest step or story stage to give you right now? Follower chatter and guild nudges must not swallow it.
 // v0.46.20: a person can give a run of quests (npc.questChain, in order). npc.quest always points at the first one not finished, so the old single-quest code keeps working.
-export function syncQuestChains() {   // the latest case that is open to you and not finished, else the first unfinished one, else the last
+// ---------- v0.46.27 Terminal mail, the Banking Network wire and the Rune Guild reconstruction (data/runeguild.json build) ----------
+export const RGB = () => ({ cost: 1000, minutes: 1440, ...(D.runeguild?.build || {}) });
+export const mailList = () => S.mail || [];
+export const unreadMail = () => mailList().filter(m => !m.read).length;
+export function addMail(id, from, place, subject, body) {   // one letter per id, ever
+  S.mail ||= []; if (S.mail.some(m => m.id === id)) return false;
+  S.mail.push({ id, from, place, subject, body, day: S.time.day, read: false }); logEvent(`Terminal: new message from ${from}`); emit('mail'); return true;
+}
+export function readMail(n) { const m = mailList()[n - 1]; if (!m) return null; if (!m.read) { m.read = true; emit('mail'); autosave(); } return m; }
+export function runeSync() {   // Benji writes once he has Yu's letter and has drawn the plans
+  if (!S?.runeGuild) return;
+  if (S.flags.benjiPlansDrawn && !S.runeGuild.offered) {
+    S.runeGuild.offered = true; S.flags.runeOffered = true; const t = D.runeguild?.mail?.offer;
+    if (t) addMail('rune_offer', t.from, t.place, t.subject, t.body); autosave();
+  }
+}
+export const runeCan = () => !!S.runeGuild?.offered && !S.runeGuild.invested;
+export function runeWhy() {
+  const R = S.runeGuild; if (!R?.offered) return 'Nobody has asked for an investment yet.'; if (R.invested) return 'The Rune Guild expansion is already paid for.';
+  if (S.gold < RGB().cost) return `The expansion costs ${RGB().cost} gold. You have ${S.gold}.`; return '';
+}
+export function runeInvest(via) {   // via 'wire' (Terminal) or 'person' (Benji at the guild); both set the same state, and the second one is refused
+  const why = runeWhy(); if (why) return { ok: false, msg: why };
+  const R = S.runeGuild; S.gold -= RGB().cost; S.stats.spent = (S.stats.spent || 0) + RGB().cost; R.invested = true; R.via = via; R.paidAt = nowMin(); R.dueAt = nowMin() + RGB().minutes; S.flags.runeInvested = S.flags.runeBuilding = true;
+  logEvent(`Invested ${RGB().cost} gold in the Rune Guild expansion (${via === 'wire' ? 'wire from the Terminal' : 'paid to Benji in person'})`); emit('gold'); emit('rune'); autosave(); return { ok: true, via, dueAt: R.dueAt };
+}
+export function runeBuildCheck() {
+  const R = S.runeGuild; if (!R?.invested || R.built || nowMin() < R.dueAt) return false;
+  R.built = true; R.builtDay = S.time.day; S.flags.runeGuildBuilt = true; S.flags.runeBuilding = false; for (const d of D.land?.plots || []) if (d.grant === 'runeGuildBuilt' && !S.land.plots[d.id]) grantPlot(d.id);
+  const t = D.runeguild?.mail?.done; if (t) addMail('rune_done', t.from, t.place, t.subject, t.body); logEvent('The Rune Guild expansion is complete'); emit('rune'); checkDeeds(); return true;
+}
+export const runeStatus = () => { const R = S.runeGuild; return !R?.offered ? 'none' : R.built ? 'built' : R.invested ? 'building' : 'offered'; };
+export const runeHoursLeft = () => { const R = S.runeGuild; return R?.invested && !R.built ? Math.max(0, Math.ceil((R.dueAt - nowMin()) / 60)) : 0; };
+// ---- the Ruin Recovery Office (data/ruins.json): unsorted finds from chests and bosses, identified by Rai, exchanged at fixed values, and Sia's repeatable contracts
+export const RUIN = () => D.ruins || { items: [], table: [], contracts: [], cooldownDays: 3 };
+export const ruinRarity = id => RUIN().items.find(i => i.id === id)?.rarity || null;
+export function ruinFind(n = 1, chance = 1, rnd = Math.random) {   // a find from a chest or a boss; only once you have met the guild
+  if (!S.flags.runeGuildJoined) return 0; let got = 0; for (let i = 0; i < n; i++) if (rnd() < chance) { give('ruin_find', 1); got++; S.ruin.finds++; } if (got) emit('inv'); return got;
+}
+export function ruinIdentify(n = 1, rnd = Math.random) {
+  const out = {}; const t = RUIN().table, tot = t.reduce((a, r) => a + r.w, 0);
+  for (let i = 0; i < n && (S.inv.ruin_find || 0) > 0; i++) { take('ruin_find', 1); let x = rnd() * tot, pick = t[t.length - 1]; for (const r of t) { x -= r.w; if (x < 0) { pick = r; break; } } give(pick.id, 1); out[pick.id] = (out[pick.id] || 0) + 1; S.ruin.identified++; }
+  if (Object.keys(out).length) { emit('inv'); autosave(); } return out;
+}
+export function ruinContractWhy(c) {
+  const day = S.time.day, last = S.ruin.cd[c.id]; if (last != null && day - last < RUIN().cooldownDays) return `Done. Again in ${RUIN().cooldownDays - (day - last)} day${RUIN().cooldownDays - (day - last) === 1 ? '' : 's'}`;
+  const have = RUIN().items.filter(i => i.rarity === c.rarity).reduce((a, i) => a + (S.inv[i.id] || 0), 0); return have >= c.n ? '' : `Needs ${c.n} ${c.rarity} find${c.n === 1 ? '' : 's'} (you have ${have})`;
+}
+export function ruinDeliver(id) {
+  const c = RUIN().contracts.find(x => x.id === id); if (!c || ruinContractWhy(c)) return 0;
+  let need = c.n, gold = c.gold; for (const i of RUIN().items.filter(i => i.rarity === c.rarity).sort((a, b) => a.value - b.value)) { const k = Math.min(need, S.inv[i.id] || 0); if (k) { take(i.id, k); gold += i.value * k; need -= k; } }
+  S.gold += gold; S.stats.earned += gold; S.ruin.cd[c.id] = S.time.day; S.ruin.exchanged++; if (c.find) ruinFind(c.find, 1); logEvent(`Filled the ${c.name} contract for ${gold} gold`); emit('gold'); autosave(); return gold;
+}
+export function syncQuestChains() {
+  runeSync();   // the latest case that is open to you and not finished, else the first unfinished one, else the last
   for (const n of D.npcs?.npcs || []) if (n.questChain) { const open = id => { const q = D.quests?.quests?.find(x => x.id === id); return q && !S.quests?.[id]?.done && (S.quests?.[id] || questAvailable(q)); }; n.quest = [...n.questChain].reverse().find(open) || n.questChain.find(id => !S.quests?.[id]?.done) || n.questChain[n.questChain.length - 1]; }
 }
 export function npcQuestAction(n) {
@@ -2563,7 +2622,7 @@ export function npcQuestAction(n) {
   const step = q.steps?.[st.step];
   return !!step && !step.wait;
 }
-export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => questMaterialCount(k) >= v) && (!st.every || S.time.day - (S.stageAt?.[st.every.key] ?? -9999) >= st.every.days) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && (st.party || []).every(isActive) && (!st.atQuest || (S.quests[st.atQuest[0]] && !S.quests[st.atQuest[0]].done && S.quests[st.atQuest[0]].step === st.atQuest[1])) && Object.entries(st.minBeast || {}).every(([k, v]) => bfStanding(k) >= v) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
+export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => questMaterialCount(k) >= v) && (!st.needGold || S.gold >= st.needGold) && (!st.needRune || (st.needRune === 'offered' ? runeCan() : st.needRune === 'building' ? runeStatus() === 'building' : runeStatus() === st.needRune)) && (!st.every || S.time.day - (S.stageAt?.[st.every.key] ?? -9999) >= st.every.days) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && (st.party || []).every(isActive) && (!st.atQuest || (S.quests[st.atQuest[0]] && !S.quests[st.atQuest[0]].done && S.quests[st.atQuest[0]].step === st.atQuest[1])) && Object.entries(st.minBeast || {}).every(([k, v]) => bfStanding(k) >= v) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
 export const totalKills = () => Object.values(S.stats.kills || {}).reduce((a, b) => a + b, 0);
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
 // v0.12.1: the Alder Archive reads your crest's history out of data/archive.json
@@ -2587,6 +2646,7 @@ export function jewelerGift() {
 }
 export const jewelerToast = () => S.jeweler?.text || '';
 export function applyStage(st, n) {
+  if (st.payRune) { const r = runeInvest('person'); if (!r.ok) return false; }   // v0.46.27: Benji takes the 1,000 gold in person (the same state the Terminal wire sets)
   if (Object.entries(st.take || {}).some(([k,v])=>questMaterialCount(k)<v)) return false;
   if (n && st.bond) { const m = rel(n.id); if (m) { m.bond[st.bond] = true; m.bond[st.bond + 'Day'] = S.time.day; } }
   if (n && st.affection) { const m = S.markbook.met[n.id]; if (m) m.affection = Math.min(100, m.affection + st.affection); }
@@ -2984,7 +3044,7 @@ export function bossReady(id) {                  // can the fight start (never b
 export function bossWon(id) {
   const b = bossDef(id), first = !S.dungeons.cleared[id], res = { gold: b.gold, loot: [], pledged: false, first };
   S.dungeons.cleared[id] = true; S.dungeons.day[id] = S.time.day; if (b.flag) S.flags[b.flag] = true;   // v0.25.5: a boss can set a flag (for deeds)
-  S.gold += b.gold; S.stats.earned += b.gold; emit('gold');
+  S.gold += b.gold; S.stats.earned += b.gold; emit('gold'); if (ruinFind(2)) res.loot.push({ kind: 'item', id: 'ruin_find', name: item('ruin_find')?.name, n: 2 });
   for (const d of b.drops || []) {
     if (!bossLive(d, VERSION)) continue;
     if (d.gear) { if (d.once && S.gearOwned.includes(d.gear)) continue; const r = giveGear(d.gear); res.loot.push({ kind: 'gear', id: d.gear, name: gearDef(d.gear)?.name, dup: !!r.dup }); }

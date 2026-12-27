@@ -14170,6 +14170,8 @@
   },
   {
    "id": "yu_ashmark",
+   "needsFlag": "yuFreed",
+   "needsWhy": "Free Yu Ashmark from Goldstone Keep first",
    "perk": {
     "swordDmg": 1
    },

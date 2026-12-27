@@ -1508,6 +1508,45 @@
    ],
    "setFlag": "runeHome",
    "toast": "The Rune Guild is together again."
+  },
+  {
+   "id": "sign_rune_cy_post",
+   "x": 275,
+   "y": 377,
+   "title": "The training post",
+   "needFlag": "runeGuildBuilt",
+   "needText": "A cleared patch of the meadow with stakes and string. The builders are not finished here.",
+   "lines": [
+    "A tall oak post, scarred by a hundred sword blades. A chalk tally runs up one side. The top line reads: Mara, 412. Below it, in a different hand: Yu, 411.",
+    "Rai's note, pinned beside it: The post is not a competitor."
+   ],
+   "toast": "You look over the guild courtyard."
+  },
+  {
+   "id": "sign_rune_cy_board",
+   "x": 282,
+   "y": 377,
+   "title": "The courtyard notice board",
+   "needFlag": "runeGuildBuilt",
+   "needText": "A cleared patch of the meadow. The builders are not finished here.",
+   "lines": [
+    "Notices for the whole guild: Duty rota (Sia, Mara, Rai, Yu), repairs (Benji's crew, by appointment), and in thick chalk: Evening meal in the Rune House, everyone, no exceptions.",
+    "At the bottom, someone has added: Recovery contracts are posted at the Ruin Recovery Office. Sia would like the maps back, please."
+   ],
+   "toast": "You read the courtyard notices."
+  },
+  {
+   "id": "sign_rune_keep_archive",
+   "x": 275,
+   "y": 374,
+   "title": "The Rune Keep archive",
+   "needFlag": "runeGuildBuilt",
+   "needText": "The keep is not finished yet.",
+   "lines": [
+    "The archive on the Rune Keep's upper floor: shelves of Rai's translations, Yu's survey maps and the recovered Highland tablets, each in its own sleeve.",
+    "The shelf nearest the stairs is labelled: For the guild, for Mori, for whoever needs a safe place. Nothing in here is for sale."
+   ],
+   "toast": "You look through the archive."
   }
  ],
  "stones": [
