@@ -11,6 +11,7 @@ Nate (2026-12-26, clarified 2026-12-27). Planning only; nothing here is built ye
 
 ## What is established and what is still open
 **Established (Nate):** Open War is the central storyline, with intrigue, family tension, diplomacy and defections as supporting elements. Winning three battles alone does not win the war (four steps below). The player's army is 200 troops, plus up to 20 from each of Kingdoms 1 to 7 (340 at most at the start), in 5 divisions (up to 10), five Markmel unit types, followers cannot die in battle, and the south fields 600 troops in three groups of 200 with Fau holding a distinctive elite force and a cautious faction. The Rough Rider defection is its own mechanic, separate from the 10 percent Fau roll.
+**Added as established later (Nate, 2026-12-27):** Kingdom 10 warfare is **real-time** (see "Real-Time Warfare" at the end), and the route into the war is **The False Peace** (see below). Their rules override the earlier sketches (the "command table", the "hidden threat value" trigger and the "three chances" idea).
 **Open (everything else, including all numbers and mechanics proposed below):** battle retries and the cost of defeat, reinforcements between battles, division combat and troop counters, whether Malt can truly be persuaded to betray Mari, the southern leaders' and commanders' final names, and the postwar settlement and the Felt Kingdom. Where this document proposes an answer, it is a proposal to react to, not a rule.
 
 ## Shape of Kingdom 10
@@ -306,3 +307,106 @@ Fits the planned **EndGame, Legacy** menu and keeps exploration, relationships, 
 8. **Scale of the banner and crest rendering.** Crest and color on every castle, inn, gate, guard and uniform is a large rendering and data slice of its own. Proposed as one slice after the war.
 9. **Governance and follower homes.** Appointed followers stand at their estates; the follower "home" and estate systems would need a small "post" field. Proposed as data-first.
 10. **Malt's betrayal** and the **final southern names** stay open as before.
+
+
+---
+
+# Kingdom 10: The False Peace (Nate, 2026-12-27)
+**Established rules** (the marriage-rescue quest and the partial acceptance of the ultimatum are a collaborator's suggested additions, noted as proposals below):
+- Remaining a **Knight does not trigger the war**.
+- Becoming **King or Emperor triggers the Southern Ultimatum**.
+- **Rejecting** the ultimatum begins the **five-day** preparation period.
+- **Accepting** the marriage arrangement **delays the conflict by four days**.
+- The **failed abduction of Queen Mari initiates the war regardless**.
+- **Malt's fate** creates an additional personal storyline inside the campaign.
+- **Both routes converge into the same real-time military conflict.**
+- **True diplomatic peace is impossible** once the sovereign storyline is activated.
+- Use the established names: **Queen Mari Melos** and **Princess Malt Melos** (never Mirellia or Malty).
+
+## Act I, The Foreign Crown
+After the coronation, a **southern diplomat** arrives at the royal palace. He congratulates the new sovereign, then the talk turns hostile, questioning the player's **foreign origins**, **legitimacy**, **growing influence over Mari and Malt** and **intentions toward the surrounding kingdoms**. He presents a **joint ultimatum from Zelt and Fau**:
+1. The player must **abdicate** and return sovereign authority to Queen Mari Melos.
+2. **Princess Malt Melos** must be **surrendered for a political marriage** to a southern prince.
+3. Markmel must **recognize the marriage as a guarantee of peace**.
+The south exploits its long hostility toward Malt while seeking a **legitimate claim to Markmel through marriage**. (This replaces the earlier idea that the war starts only when the south senses it can win: the ultimatum is the trigger, and the intentions were never peaceful.)
+
+## Act II, The Ultimatum (two routes, one war)
+| Route | What happens |
+|---|---|
+| **Reject** | Refuse the demands. **Five days** of military preparation, then **The War of Two Banners**. |
+| **Accept** (marriage arrangement) | The south departs, apparently satisfied. **Four days of false peace**; on the **fourth night an attempt to abduct Queen Mari fails**, which exposes the agreement as insincere. **Mari asks for military help** and the **five-day preparation** begins. (So an accepting player has nine days from the ultimatum to the first battle.) |
+Both routes reach the same real-time campaign.
+
+## Act III, Four Days of False Peace
+Markmel looks peaceful for four days. The south never meant to coexist: it wanted **control over both members of the royal family and the player removed from power.**
+
+## The Fate of Princess Malt (proposed quest: The Stolen Rose of Markmel)
+If Malt was surrendered, the player must eventually **secure her freedom**.
+- She feels **betrayed**; the relationship is **significantly damaged**, and the harm is greatest if the player romanced her.
+- Mari asks the player to **bring her daughter home**.
+- Malt is held in **one of the southern royal residences**. Rescuing her unlocks a **reconciliation storyline** and a chance to rebuild the relationship.
+| | Refusing | Accepting |
+|---|---|---|
+| **Mari** | Grateful but concerned about war | Deeply conflicted about sacrificing her daughter for peace |
+| **Malt** | Grateful that the player defended her | Feels abandoned and betrayed |
+| **Southern leaders** | Immediately hostile | Temporarily satisfied, but still pursuing control |
+Dialogue differs without separate campaigns.
+
+**Two details to resolve (proposals):**
+1. **Does accepting require abdication?** Recommended: **no.** Separate the demands. The player refuses abdication but agrees to *negotiate* Malt's marriage as a compromise; the southerners pretend to accept, then betray Markmel. The player keeps the King or Emperor title, which avoids complications with the army and governance.
+2. **The southern prince.** Introduce a **named prince** from an influential southern noble family seeking his own claim to Markmel (working name: **Prince Lucan Aldermere**, a proposed character). After the conquest the player can confront him directly.
+
+**Design care (for Nate):** Malt is an adult with her own voice. Whatever the player chooses, Malt should **speak for herself** in the scene, and the quest must never treat her as an object. Open options: she may **refuse and be protected**, **be taken against her will** (the betrayal route), or, if her rehabilitation and trust in the player are high, **volunteer** to go as the player's secret eyes in the south (turning betrayal into a shared plan). Which of these exist is **open**; keep the marriage plot political and non-sexual.
+
+---
+
+# Kingdom 10: Real-Time Warfare (Nate, 2026-12-27) (REQUIREMENT)
+**Real-time combat is a core design requirement**, not an optional feature. It draws on the large-scale battles of the real-time strategy genre while keeping CODEMARK's RPG combat. It is **not** turn-based, a card system or an automatic statistical simulator. This **replaces the earlier "command table, then key fights" sketch**.
+
+## The battlefield
+- Divisions **move simultaneously**; **cavalry charges** and **infantry engagements**; **longbowmen, crossbowmen and riflemen** fire from range; **mages** cast offensive and defensive spells; **bombardiers and trebuchets** give siege support; **enemy commanders respond** to the battlefield; **the player fights directly**. Several engagements happen at once, chaotic and intense.
+- **Player commands (proposed):** Advance, Charge, Hold, Defend (an assigned position), Focus Attack (a selected enemy), Regroup (around the commander), Retreat. **Followers appointed as generals or division commanders act on their own battlefield intelligence**, so the player is not forced to micromanage.
+- **Enemy intelligence:** build on the existing **Real Battles and Enemy Intelligence** systems rather than a separate engine (Enemy Intelligence is already in the game; follower combat orders shipped in the v0.40 line). Enemy divisions should **flank, hold formation, protect ranged units, defend their generals, reinforce struggling divisions, retreat when overwhelmed and react to the player's position and performance.** **Unit counters influence effectiveness; they do not decide outcomes automatically.**
+- **Visual scale and performance:** do not draw all 200 to 340 friendly and 200 enemy troops. Use **representative squads with an underlying division strength**, so it looks like a large battle and runs on desktop and mobile.
+- **The RPG stays central:** the player can personally fight enemy generals, fight beside divisions, use equipped weapons, magic and abilities, help overwhelmed followers, challenge elite units and feel battlefield consequences. **Followers cannot permanently die**; a defeated follower is transported away under the established rules (back to where you left them, or to Markmel's main inn).
+
+## Battle phases
+| Phase | Gameplay |
+|---|---|
+| Preparation | Recruit, appoint commanders and position divisions (a command interface is fine here). |
+| Engagement | Continuous real-time combat. |
+| Escalation | Enemy reinforcements, elite units and commanders engage. |
+| Resolution | Defeat or drive back the enemy army. |
+| Conquest | Advance toward enemy cities. |
+
+## Name: a conflict to resolve
+The proposed title was **"Real Battles III: Crowns at War"** (I, personal combat; II, advanced enemy intelligence and follower combat; III, army divisions and territorial conquest). **Real Battles III to V already shipped** (v0.40 to v0.40.x), so that numbering is taken. Suggested name: **Real Battles VI: Crowns at War** (or "Crowns at War" alone). **Open.**
+
+---
+
+# Kingdom 10: Sovereignty, the Royal Council and the Postwar World (PROPOSED)
+Nate's collaborator's additions; "proposed extensions, not finalized mechanics". **Focus: make sovereignty, command and the consequences of war meaningful, not add more plot branches.**
+
+1. **The Royal Council** (unlocked at coronation): Royal Advisor (politics, diplomacy), Grand Marshal (military), Royal Treasurer (income), Ambassador (Kingdoms 1 to 9), Governor of Zelt, Governor of Fau. The player appoints, replaces or dismisses eligible followers. **Mari and Malt keep their own unique royal positions** based on their relationships with the player, not ordinary appointments.
+2. **Royal Treasury** (lightweight; not an economic simulator): income from Markmel, Zelt and Fau plus personal estates, guard and military upkeep, optional improvements, a balance that funds construction and recruitment.
+3. **King and Emperor differ after victory** (not in the war): Royal Council or Imperial Council; Royal or Imperial Palace; Royal or Imperial Generals; Governors or Imperial Governors; Lord and Lady or Duke and Duchess; Royal or Imperial administration; a Royal Sovereign or Imperial Sovereign uniform. **Both keep the choice to keep the kingdoms separate or unite them**, so the title does not remove that decision (this resolves the earlier King versus Emperor point and supersedes Act VI's "King unifies, Emperor builds an empire").
+4. **The Coronation Ceremony:** choose the title, confirm the crest, choose the army color, receive the ceremonial uniform, invite current and chosen former followers, receive recognition from Mari and Malt, unlock the Royal Council. A romance ascension could get a more intimate ceremony, with the formal coronation separate.
+5. **Military readiness UI:** division statistics instead of managing 340 individual troops. Example (illustrative): Imperial Army, Ready, personnel 280, divisions 5 of 10, morale 86 percent; Mounted Knights 60 (90 percent), Foot Knights 60 (85), Spearmen 70 (95), Longbowmen 50 (80), Mages 40 (75). Readiness comes from commanders, morale and preparation. **Follower specialties shape their divisions:** mages improve magical divisions, archers ranged, warriors infantry, experienced riders cavalry, merchants and estate owners improve recruitment and logistics.
+6. **Follower estate ownership:** three arrangements: **Personal Estate** (player owns and manages), **Granted Estate** (follower owns and manages), **Royal Appointment** (the Crown owns, an appointed follower manages). A granted follower is **never unavailable**: you can visit, invite them back into the party or appoint a replacement. Their home becomes the estate. Kinship and romance followers get unique dialogue when granted an estate.
+7. **Sovereign privileges:** free inns in controlled territory, a permanent royal guard, royal stables and military facilities, royal transport between Markmel, Zelt and Fau, cheaper or free building on crown land, unique royal clothing, armor and ceremonial weapons, audiences with governors. They should not remove the existing economy or difficulty.
+8. **Markmel after defeat** (reuse the map; change NPCs, banners, dialogue, patrols and states): *before the war* royal guards, normal merchants, an open palace and standard Markmel banners; *under occupation* southern banners, hostile patrols and a restricted palace; *after liberation* your crest and colors, royal guards back and citizens who recognize your restoration.
+9. **The Royal Residence** (after victory or a successful rebellion): customizable, with a Throne Room, Royal Chambers, Council Chamber, War Room, Royal Gardens, Treasury, Royal Armory and a **Hall of Crests** (family crests from earlier kingdoms, Sovereign Beast achievements, key milestones).
+10. **The Festival of the Crown** (one time, after the war): former and current followers gather, a parade in your colors, allied kingdoms recognized, talks with Mari and Malt, division commanders honored, governors appointed, and **the decision to unite or separate Markmel and Felt**. Then normal play resumes.
+11. **Not the last ending:** the title follows the player into later kingdoms (dialogue, diplomacy, quests). The player can leave Markmel under a trusted governor and keep exploring, including Sovereign Beast quests.
+
+## Proposed development priorities
+| Priority | System |
+|---|---|
+| P0 | Knight, King and Emperor progression; Mari and Malt romance and succession; the war campaign and permanent outcomes; territory ownership, crests and faction colors |
+| P1 | Six Crown Estates and follower appointments; Royal Council and governance; coronation and postwar celebrations |
+| P2 | Royal Treasury; royal residence customization; diplomatic recognition in future kingdoms |
+My addition: **real-time battle prototype first** (a small battle with squads, commands and one general), because every P0 war item depends on it and it is the biggest unknown for desktop and mobile performance.
+
+## Updated points to reconcile
+- **Resolved:** the war trigger (a coronation triggers the ultimatum; no true peace), the King and Emperor settlement (the Dual or United choice stays with both), and the battle model (real-time).
+- **Still open:** what counts as losing the war (one lost battle, two of three, or a failed final defense), the Real Battles name, Malt's agency in the ultimatum, the southern prince's final name, whether acceptance needs abdication (recommended no), the Emperor path's existing gates (Mari and Malt as advisers plus four Royal Guards) against an army available at coronation, and how the Knight's Royal Purple Army becomes the player's own army if a Knight later ascends.
