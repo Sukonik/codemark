@@ -12,4 +12,8 @@ The left adult female and right adult male are independent original ancestry sam
 
 Independent female and male reference samples, not named NPCs. Chestnut/copper and auburn hair, warm varied complexions, hazel/green eyes and prominent pointed ears. Woodland-inspired layered linen, moss/spruce, terracotta, botanical accessories and embroidery, practical leather boots. Female sample uses a braid and tiny flowers; male uses loosely tied hair and a small braid. These are cultural/style examples rather than mandatory colors or gender rules. Preserve [Tauri Silverbough's unique ranger outfit, hairstyle and silver sprig clasp](../tauri-silverbough/README.md).
 
-High Elf independent pair remains in review; preserve Elin's approved individual identity. Concept approval is not modular-kit or runtime readiness.
+## High elves — owner-approved
+
+[Approved female/male kin pair](high-elf-approved-pair.webp). Original owner-supplied 1536 × 1024 WebP; SHA-256 `84293dae7dfd066369d32d6f676fcbdf093ab1f3ccf08c52bfc6374643a3bcee`.
+
+Distinctive blonde hair (from pale platinum to golden and sandy tones), pointed ears and mature natural proportions. Rugged male sample, regal elegant female sample; individual styles and physiques vary. Preserve [Elin Dawnflare's unique identity and silver/gold wardrobe](../elin-dawnflare/README.md). A supplementary four-person visual diversity study is requested; it does not replace this approved pair. Concept approval is not modular-kit or runtime readiness.

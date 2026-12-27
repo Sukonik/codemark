@@ -114,7 +114,7 @@ The Great Drift (see [lore](../lore/the-great-drift.md)) establishes the distinc
 | Human | Tsu, Ark approved proportion reference | Skar approved proportion reference | Strong visual baseline; create modular body kit and diverse faces/builds, ensure updated Ark/Skar source assets registered |
 | Dark Elf | Peri and independent pair (approved) | Independent pair (approved) | modular kit pending |
 | Wood Elf | Tauri and independent pair (approved) | Independent pair (approved) | modular kit pending |
-| High Elf | Elin (approved) | Needed | establish male counterpart |
+| High Elf | Elin and independent pair (approved) | Independent pair (approved) | modular kit pending |
 | Tigerfolk (Beastkin) | Needed | Rav (approved) | establish female tiger anatomy |
 | Dwarf | Hildra Deepstone (approved) | Bolverk Stonefist (approved) | naturally short, sturdy adult anatomy, not compressed human; modular kits pending |
 | Goblin (Blue) | Approved Teahaven tea-house keeper concept | Approved Teahaven grain merchant concept | half human height; separate hostile Goober Goblin visual approved; modular kit pending |
@@ -155,3 +155,6 @@ The owner approved the [dark elf independent female/male kin pair](../design/reg
 
 
 The owner approved the independent [Wood Elf female/male pair](../design/regal-v11/elves/README.md) on December 23, 2026. Tauri's unique ranger and Woodland Robe identities remain unchanged. High Elf pair is next: signature blonde hair, rugged male and regal elegant female sample styling; preserve Elin's independent wardrobe and identity.
+
+
+Owner-approved High Elf primary pair registered on December 27, 2026: [Elven ancestry registry](../design/regal-v11/elves/README.md). All three elf ancestry pair concepts now approved; supplementary four-person High Elf diversity study requested. Human age and body diversity review remains a separate visual step. No runtime or modular-kit completion inferred.
