@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Reserved Lands (v0.46.23)
+
+Reserved Lands.
+
 ## The Rune Guild (v0.46.22)
 
 The Rune Guild.
