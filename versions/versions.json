@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.46.27",
+   "name": "The Rune Guild Reborn",
+   "date": "2026-12-27",
+   "commit": "pending",
+   "summary": "Benji Timberwell writes to your Terminal: the Rune Guild can grow. Wire 1,000 G from anywhere, or pay him at the guild, and one in-game day later the meadow holds a guild hall twice the size, the Rune Keep, a blacksmith station, a Ruin Recovery Office and the shared Rune House where Yu, Mara, Rai and Sia live. The office identifies and buys finds from ruins and chests across the kingdoms, and posts repeatable recovery contracts. Yu's armor now carries engraved silver runes.",
+   "highlights": [
+    "Terminal mail and the Banking Network: wire 1,000 G for the Rune Guild from anywhere, charged only once",
+    "Pay Benji in person instead; both ways start the same one-day construction, even while you travel",
+    "Builders and scaffolding during the build, then the hall wing, Rune Keep, Blacksmith Station, Ruin Recovery Office and courtyard",
+    "The shared Rune House, a free home with rest, storage and furnishing",
+    "Ruin Recovery Office: Rai identifies finds, Sia posts contracts, seven artifacts bought from 15 to 500 G",
+    "The Rune Guild Restored achievement; the four companions keep day and evening routines",
+    "Yu's engraved silver runes, and his four buffs tested in sustained combat",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "terminal-bank-desktop.png",
+    "construction-desktop.png",
+    "built-courtyard-desktop.png",
+    "ruin-office-phone.png"
+   ]
+  },
+  {
    "version": "v0.46.26",
    "name": "The Lost Rune",
    "date": "2026-12-27",
