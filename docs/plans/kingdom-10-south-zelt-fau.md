@@ -666,3 +666,7 @@ The Missing Ferry 500 G; The Lantern at Midnight 650 G; The Ash River Affair 800
 ## Roadmap (proposed)
 v0.46.20 The Lantern at Midnight (built); v0.46.21 The Ash River Affair; v0.46.22 The Golden Ledger; v0.46.23 Frost and Gunpowder (Vera and May's investigation); v0.46.24 The Palace Conspiracy; v0.46.25 The Crown Behind the Curtain. **Frost and Gunpowder is an optional connected storyline** (Vera Ironspur, May Coldstone, Nora, Lima, Sibila, Tiberias), **not a seventh mandatory case**. Design intent: an increasingly interconnected detective adventure where ordinary island incidents slowly reveal Kingdom 10's political instability (the ferry ledger leads to Mori, the Mori letter leads to Ashbridge, and so on).
 **Open:** how the unlock table maps onto flags and menus (a `casesDone` count versus per-case flags); whether Frost and Gunpowder pays gold or gear.
+
+---
+
+See also: [the Rune Guild plan](rune-guild-the-lost-rune.md) (Mori Island's guild, the two-stage compound and the land reservation, the Ruin Recovery Office, and the web of Zelt storylines), and the built releases v0.46.19 to v0.46.21 (The Missing Ferry, The Lantern at Midnight, The Ash River Affair).
