@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.36.9 The Hollowglass Affair** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.9/) · [guide](release-guides.md#the-hollowglass-affair-v046369)) 2026-12-29. v0.46.36.9: The Hollowglass Affair.
+
 **v0.46.36.8 Save Loading** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.8/) · [guide](release-guides.md#save-loading-v046368)) 2026-12-29. v0.46.36.8: Save Loading.
 
 **v0.46.36.7 Sea Routes and World Map** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.7/) · [guide](release-guides.md#sea-routes-and-world-map-v046367)) 2026-12-29. v0.46.36.7: Sea Routes and World Map.
@@ -966,7 +968,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.36.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.36.9) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.36.9** The Hollowglass Affair | 2026-12-29 | The Hollowglass Affair: three truths, ward cores, final decision, Sora Minato | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.9/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.36.8** Save Loading | 2026-12-29 | Save Loading: loading screen with stages and progress, worker validation, sliced world build, recovery buttons | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.8/m/) | [source](https://github.com/Sukonik/codemark/commit/0f47d59) |
 | **v0.46.36.7** Sea Routes and World Map | 2026-12-29 | Sea Routes and World Map: Melos Strait, wider Heron Passage, labelled Kingdoms 8 to 10, Find Kingdom | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.7/m/) | [source](https://github.com/Sukonik/codemark/commit/8de46ff) |
 | **v0.46.36.6** The Shadow Mantis | 2026-12-29 | The Shadow Mantis: Moonwater and Cedarveil onsen hotels, six commanders and two discovery quests | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.6/m/) | [source](https://github.com/Sukonik/codemark/commit/09bfa4c) |

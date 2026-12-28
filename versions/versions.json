@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.46.36.9",
+   "name": "The Hollowglass Affair",
+   "date": "2026-12-29",
+   "commit": "pending",
+   "summary": "Tem Ogi finally tells you what happened with the cargo that did not match its manifest. Follow the evidence through Cedarveil, Moonwater and Melos Harbor, confront Queen Mari and Prince Henri, isolate three compromised ward cores with Gaku and Kengo, and decide how Markmel hears the truth. The buyer of the extra Buzzstones is still hidden.",
+   "highlights": [
+    "Three truths with their own evidence: the buyer's alias, Mari's authorization, Henri's part in the trade",
+    "Kengo's crate panel, Chihiro's receipts and Sora Minato's customs ledger",
+    "Confront Mari and Henri, with Tem present",
+    "Isolate three compromised Hollowglass cores in the harbor, palace and temple wards",
+    "Four final decisions; Tem is never made to forgive",
+    "The extra Buzzstones and who ordered them stay concealed",
+    "Quest givers with a run of cases now move on to the next case without a reload",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "tem-opening-desktop.png",
+    "panel-desktop.png",
+    "henri-confrontation-phone.png",
+    "ledger-phone.png",
+    "decision-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.36.8",
    "name": "Save Loading",
    "date": "2026-12-29",

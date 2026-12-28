@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Hollowglass Affair (v0.46.36.9)
+
+The Hollowglass Affair.
+
 ## Save Loading (v0.46.36.8)
 
 Save Loading.

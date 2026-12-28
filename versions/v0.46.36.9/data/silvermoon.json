@@ -1,0 +1,148 @@
+{
+ "_note": "v0.46.36 (DRAFT). The Silver Moon Company: two gentle real-time spars reused from js/rift.js (followers help, a loss costs nothing).",
+ "battles": {
+  "smc_gin": {
+   "name": "Gin Silverhart de Fau",
+   "npc": "gin_silverhart",
+   "flee": "Gin Silverhart de Fau lowers their guard. The spar is paused.",
+   "flags": [
+    "smcGinSpar"
+   ],
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     58
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "smc_gin",
+    "riftId": "smc_gin",
+    "name": "Gin Silverhart de Fau",
+    "art": "gin_silverhart",
+    "hp": 360,
+    "damage": 3,
+    "speed": 68,
+    "xp": 400,
+    "hitMs": 1500,
+    "duel": {
+     "waveEvery": 99999999,
+     "waveRange": 0,
+     "waveDmg": 1,
+     "dashEvery": 3400,
+     "dashRange": 240,
+     "dashWindup": 420,
+     "dashMult": 3.2,
+     "dashDmg": 4,
+     "guardMs": 1300,
+     "openMs": 2300,
+     "comboN": 2,
+     "evadeEvery": 5200,
+     "evadeMs": 600,
+     "evadeMult": 0.2
+    }
+   },
+   "intro": [
+    [
+     "Gin Silverhart de Fau",
+     "A friendly spar. I will not hit hard. I will hit smart. That is much worse."
+    ],
+    [
+     "Gin Silverhart de Fau",
+     "He yawns, draws, and then is suddenly somewhere else. He dashes in pairs and slips away from blows. Strike between his dashes."
+    ]
+   ],
+   "down": [
+    [
+     "Gin Silverhart de Fau",
+     "Ha. You found the gap between my second dash and my third. Nobody finds that."
+    ],
+    [
+     "Gin Silverhart de Fau",
+     "I owe you a drink and an answer. The answer is yes."
+    ]
+   ],
+   "loss": [
+    [
+     "Gin Silverhart de Fau",
+     "Not yet. Sit. Have some tea. Try again when your feet agree with you."
+    ]
+   ]
+  },
+  "smc_kaga": {
+   "name": "Kaga Vermilion de Fau",
+   "npc": "kaga_vermilion",
+   "flee": "Kaga Vermilion de Fau lowers their guard. The spar is paused.",
+   "flags": [
+    "smcKagaSpar"
+   ],
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     58
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "smc_kaga",
+    "riftId": "smc_kaga",
+    "name": "Kaga Vermilion de Fau",
+    "art": "kaga_vermilion",
+    "hp": 460,
+    "damage": 4,
+    "speed": 56,
+    "xp": 400,
+    "hitMs": 1700,
+    "duel": {
+     "waveEvery": 99999999,
+     "waveRange": 0,
+     "waveDmg": 1,
+     "dashEvery": 6400,
+     "dashRange": 220,
+     "dashWindup": 520,
+     "dashMult": 3,
+     "dashDmg": 5,
+     "guardMs": 1300,
+     "openMs": 2400,
+     "heavyEvery": 4200,
+     "heavyRange": 100,
+     "heavyMin": 8,
+     "heavyMax": 14,
+     "heavyRadius": 84,
+     "heavyWindup": 800,
+     "heavyKnock": 80
+    }
+   },
+   "intro": [
+    [
+     "Kaga Vermilion de Fau",
+     "A spar! A real one! I will not break anything important. Probably!"
+    ],
+    [
+     "Kaga Vermilion de Fau",
+     "Kaga cracks his neck. His heavy punches come with a warning ring and he charges now and then. Step out of the ring and strike."
+    ]
+   ],
+   "down": [
+    [
+     "Kaga Vermilion de Fau",
+     "Oof! That was a good one. I felt it in my teeth!"
+    ],
+    [
+     "Kaga Vermilion de Fau",
+     "I like you. You are strong and you are not mean about it. I am on your side now, if that is how it works."
+    ]
+   ],
+   "loss": [
+    [
+     "Kaga Vermilion de Fau",
+     "Ha! Almost! Get up! I will wait. I am very patient when there is a snack nearby."
+    ]
+   ]
+  }
+ }
+}

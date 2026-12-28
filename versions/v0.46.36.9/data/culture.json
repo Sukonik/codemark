@@ -1,0 +1,473 @@
+{
+ "_note": "v0.38.25 (DRAFT lines): one distinctive activity in each of the 20 homes' themed rooms. Once a day per home. A small boost, and the first time you get a keepsake that can hang in the Hall of Memories.",
+ "activities": {
+  "cora_kestrel": {
+   "label": "Appraise a curio",
+   "skill": "commerce",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Pocket-sized brass things everywhere, and Cora names every one: 'Made in a country that no longer exists. Worth four hundred gold or nothing.'",
+   "result": "You hold a tiny clockwork hedgehog. It sniffs your thumb and returns to sleep.",
+   "keepsake": {
+    "id": "ks_cora_kestrel",
+    "name": "Brass hedgehog key",
+    "blurb": "A key that winds something small and loyal. DRAFT."
+   }
+  },
+  "madi_bellrose": {
+   "label": "Write a verse",
+   "skill": "music",
+   "xp": 25,
+   "heal": 0,
+   "intro": "Madi hands you a pencil and a corner of a page. 'Do not edit. Just let it come out wrong first.'",
+   "result": "The verse is about a rose. The rose is mostly metaphor and a little bit you.",
+   "keepsake": {
+    "id": "ks_madi_bellrose",
+    "name": "Rose-pressed verse",
+    "blurb": "A single verse, pressed between two petals. DRAFT."
+   }
+  },
+  "jenna_larkwood": {
+   "label": "Rehearse a scene",
+   "skill": "music",
+   "xp": 20,
+   "heal": 0,
+   "intro": "You step onto the little stage. The audience is mostly cushions. A squirrel painted on one looks very concerned.",
+   "result": "You deliver your line and the room goes quiet. A real acorn drops from the rafters. A review.",
+   "keepsake": {
+    "id": "ks_jenna_larkwood",
+    "name": "Squirrel's ticket stub",
+    "blurb": "An acorn cap with a tiny ticket punched in it. DRAFT."
+   }
+  },
+  "rena_hartwell": {
+   "label": "Tell a joke at comedy night",
+   "skill": "commerce",
+   "xp": 15,
+   "heal": 0.15,
+   "intro": "The comedy room fills up with whoever was in the soup line. Rena sets a stool under the single lamp.",
+   "result": "Your joke lands on the second try and the third. By the fourth the whole room is laughing at you in the nice way.",
+   "keepsake": {
+    "id": "ks_rena_hartwell",
+    "name": "Rena's soup ladle charm",
+    "blurb": "A silver ladle no longer than your thumb. DRAFT."
+   }
+  },
+  "vera_highgarden": {
+   "label": "Sew a moon-stitch",
+   "skill": "stewardship",
+   "xp": 15,
+   "heal": 0,
+   "intro": "Vera shows you where to put the needle. 'A moon-stitch is just a stitch you believe in.'",
+   "result": "You sew one stitch. It glows, then politely stops. Vera pretends not to be impressed.",
+   "keepsake": {
+    "id": "ks_vera_highgarden",
+    "name": "Spool of moonthread",
+    "blurb": "A tiny spool that hums if you look away. DRAFT."
+   }
+  },
+  "stella_highgarden": {
+   "label": "Try on accessories",
+   "skill": "gemcutting",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Stella opens a velvet tray: pins, combs, bangles, every one small and secretly practical.",
+   "result": "You try on a pin. It is also a lockpick. Stella shrugs. 'Beauty and utility. Pick both.'",
+   "keepsake": {
+    "id": "ks_stella_highgarden",
+    "name": "Bent starflower pin",
+    "blurb": "A tiny silver pin, bent just enough to be loved. DRAFT."
+   }
+  },
+  "gia_rosavelle": {
+   "label": "Browse the showroom",
+   "skill": "gemcutting",
+   "xp": 25,
+   "heal": 0,
+   "intro": "Gia lifts a velvet cloth. Underneath, an emerald sits like a green sunrise.",
+   "result": "You turn it under the lamp and the light breaks into six smaller lights. 'That is why,' says Gia.",
+   "keepsake": {
+    "id": "ks_gia_rosavelle",
+    "name": "Emerald sliver",
+    "blurb": "A sliver of green glass-bright stone, polished and almost weightless. DRAFT."
+   }
+  },
+  "kira_kingswell": {
+   "label": "Sketch a design",
+   "skill": "stewardship",
+   "xp": 20,
+   "heal": 0,
+   "intro": "A long table, a pot of ink, and a hundred sketches. Kira slides you a clean sheet. 'Draw something you would wear to be taken seriously.'",
+   "result": "Your design is ambitious and slightly crooked. Kira hangs it on the rack, 'for the energy.'",
+   "keepsake": {
+    "id": "ks_kira_kingswell",
+    "name": "Page from the button ledger",
+    "blurb": "A single ledger page: 'Profit, one button.' DRAFT."
+   }
+  },
+  "klea_kingswell": {
+   "label": "Work out",
+   "skill": "melee",
+   "xp": 25,
+   "heal": 0.1,
+   "intro": "Klea sets out two bars and a mat. 'Ten reps. Then ten more. Then I tell you it was a warm-up.'",
+   "result": "Your arms shake. Your lungs approve. The gong does not ring, but it does clear its throat.",
+   "keepsake": {
+    "id": "ks_klea_kingswell",
+    "name": "Gong mallet charm",
+    "blurb": "A small felt-wrapped bead on a cord. DRAFT."
+   }
+  },
+  "kora_kingswell": {
+   "label": "Brew herbal tea",
+   "skill": "cooking",
+   "xp": 25,
+   "heal": 0.25,
+   "intro": "Kora lines up jars: thyme, sage, lemon balm. 'Smell each one. Then choose your mood.'",
+   "result": "The tea is green, warm and faintly bossy. You finish the cup feeling like someone has tucked you in.",
+   "keepsake": {
+    "id": "ks_kora_kingswell",
+    "name": "Thyme sachet",
+    "blurb": "A cotton pouch that smells like a warm kitchen. DRAFT."
+   }
+  },
+  "gina_castellan": {
+   "label": "Spar on the mat",
+   "skill": "melee",
+   "xp": 35,
+   "heal": 0,
+   "intro": "Gina tosses you a practice sword. 'Fight me. Slowly at first. Then not slowly.'",
+   "result": "You are down three times. The fourth time you are only almost down. She nods once. It means a lot.",
+   "keepsake": {
+    "id": "ks_gina_castellan",
+    "name": "Dented gauntlet",
+    "blurb": "A child-sized gauntlet with the palm worn smooth. DRAFT."
+   }
+  },
+  "gala_goldshield": {
+   "label": "Oil the tack",
+   "skill": "farming",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Gala hands you a rag and a pot of oil. 'Every strap tells you if it is happy. Listen.'",
+   "result": "The saddle shines. A horse somewhere in the stables whickers an opinion.",
+   "keepsake": {
+    "id": "ks_gala_goldshield",
+    "name": "Horseshoe dent token",
+    "blurb": "A small horseshoe-shaped dent pressed in gold. DRAFT."
+   }
+  },
+  "priya_chandara": {
+   "label": "Weave at the loom",
+   "skill": "commerce",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Priya threads your fingers through the warp. 'A pattern is a promise. Make one you can keep.'",
+   "result": "Your weave is lopsided, bright and strangely good. 'Honest,' says Priya, which is the highest compliment she has.",
+   "keepsake": {
+    "id": "ks_priya_chandara",
+    "name": "Silk swatch",
+    "blurb": "A palm-sized square, sunrise-orange fading to midnight blue. DRAFT."
+   }
+  },
+  "bella_kingsley": {
+   "label": "Record a take",
+   "skill": "music",
+   "xp": 30,
+   "heal": 0,
+   "intro": "The chamber is hushed. Bella points to a brass microphone. 'One note. Hold it until the room agrees.'",
+   "result": "You hold it too long and the room goes silent, then very quietly applauds. Bella presses a pin into your hand.",
+   "keepsake": {
+    "id": "ks_bella_kingsley",
+    "name": "Silver microphone pin",
+    "blurb": "A pin shaped like a tiny microphone. DRAFT."
+   }
+  },
+  "mya_thalia_storm": {
+   "label": "Dance until you drop",
+   "skill": "melee",
+   "xp": 15,
+   "heal": 0.15,
+   "intro": "The floor is scuffed pale. Mya shouts the rule across the room: nobody sits down.",
+   "result": "You last eight minutes. Mya lasts the night. The drum hums in your ribs for an hour.",
+   "keepsake": {
+    "id": "ks_mya_thalia_storm",
+    "name": "Chip of storm drum",
+    "blurb": "A fragment of drumskin with lightning painted in three colours. DRAFT."
+   }
+  },
+  "dara_lyravale": {
+   "label": "Play the lyre by the sea",
+   "skill": "music",
+   "xp": 25,
+   "heal": 0,
+   "intro": "The pavilion opens on the water. Dara hands you the lyre. 'The sea is the audience and she is generous.'",
+   "result": "The note rings long and a little blue. Somewhere offshore, a gull answers.",
+   "keepsake": {
+    "id": "ks_dara_lyravale",
+    "name": "Scrap of the chart of three seas",
+    "blurb": "A torn corner with a tiny ship drawn in it. DRAFT."
+   }
+  },
+  "inh_kingsreach": {
+   "label": "Read the old letters",
+   "skill": "stewardship",
+   "xp": 15,
+   "heal": 0,
+   "intro": "The trunk smells of paper and a very old pipe. The letters are tied in blue ribbon.",
+   "result": "A line catches you: 'The house is yours when you are ready for it.' You read it twice.",
+   "keepsake": {
+    "id": "ks_inh_kingsreach",
+    "name": "Pressed letter",
+    "blurb": "A letter folded small, the ribbon still blue. DRAFT."
+   }
+  },
+  "inh_voltgard": {
+   "label": "Sit in the courtyard",
+   "skill": "kinship",
+   "xp": 15,
+   "heal": 0.1,
+   "intro": "A dry fountain, a lemon tree, a bench worn smooth. You sit where a grandmother used to sit.",
+   "result": "The leaves move. The afternoon lets you stay as long as you like.",
+   "keepsake": {
+    "id": "ks_inh_voltgard",
+    "name": "Lemon-tree seed",
+    "blurb": "A single seed, warm from the sun. DRAFT."
+   }
+  },
+  "inh_yuhold": {
+   "label": "Study the old maps",
+   "skill": "stewardship",
+   "xp": 15,
+   "heal": 0,
+   "intro": "The tower shelf has maps of passes that no longer exist, drawn in tiny careful ink.",
+   "result": "You trace a path with your finger and, for a moment, you are walking it.",
+   "keepsake": {
+    "id": "ks_inh_yuhold",
+    "name": "Tower bead",
+    "blurb": "A numbered glass bead, number seven. DRAFT."
+   }
+  },
+  "inh_tirtana": {
+   "label": "Ring the little bell",
+   "skill": "kinship",
+   "xp": 15,
+   "heal": 0.1,
+   "intro": "A bronze bell on a rope, no bigger than a fist.",
+   "result": "It rings once, softly. Somewhere in the house, something rings back, and it sounds like welcome.",
+   "keepsake": {
+    "id": "ks_inh_tirtana",
+    "name": "Tiny bronze bell",
+    "blurb": "A bronze bell the size of a thimble. DRAFT."
+   }
+  },
+  "jon_timber": {
+   "label": "Sing a number",
+   "skill": "music",
+   "xp": 20,
+   "heal": 0.05,
+   "intro": "The rehearsal studio smells of rosin and tea. Jon hums a note and waits for yours.",
+   "result": "You trade harmonies until the rabbits outside stop pretending not to listen.",
+   "keepsake": {
+    "id": "ks_pt_jon_timber",
+    "name": "Studio tape",
+    "blurb": "A tape labelled 'take 14, the good one'. DRAFT."
+   }
+  },
+  "sean_carnival": {
+   "label": "Close a deal",
+   "skill": "commerce",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Sean slides a folder across the table. Every number in it is correct and slightly in his favor.",
+   "result": "You shake on terms that both of you can live with. That is the whole trick.",
+   "keepsake": {
+    "id": "ks_pt_sean_carnival",
+    "name": "Signed term sheet",
+    "blurb": "A term sheet with a very small signature at the bottom. DRAFT."
+   }
+  },
+  "pat_fishman": {
+   "label": "Swim the bay",
+   "skill": "swimming",
+   "xp": 20,
+   "heal": 0.1,
+   "intro": "Pat hands you a towel and points at the water. 'Race you to the buoy. No, the other buoy.'",
+   "result": "You win by a stroke and Pat insists it was a draw.",
+   "keepsake": {
+    "id": "ks_pt_pat_fishman",
+    "name": "Bay buoy flag",
+    "blurb": "A little flag from the far buoy. DRAFT."
+   }
+  },
+  "gene_bowman": {
+   "label": "Tinker in the workshop",
+   "skill": "smithing",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Gene hands you a screwdriver and a very warm speaker. 'Fix it without breaking the song.'",
+   "result": "You trade the loose wire for a new sound and Gene writes it down.",
+   "keepsake": {
+    "id": "ks_pt_gene_bowman",
+    "name": "Tuning fork",
+    "blurb": "A small steel fork that hums a note nobody can name. DRAFT."
+   }
+  },
+  "nako_gold": {
+   "label": "Jam in the studio",
+   "skill": "music",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Nako points at a bank of synths and a cheerful tangle of cables. 'Plug anything into anything.'",
+   "result": "Something that should not work turns into a groove, and you both laugh.",
+   "keepsake": {
+    "id": "ks_pt_nako_gold",
+    "name": "Patch cable",
+    "blurb": "A patch cable labelled 'do not unplug, ever'. DRAFT."
+   }
+  },
+  "hank_bushman": {
+   "label": "Walk the lodge trail",
+   "skill": "hunting",
+   "xp": 20,
+   "heal": 0.05,
+   "intro": "Hank tightens his boots. 'We walk. We listen. We do not talk to the boar.'",
+   "result": "You track a deer to a clearing and let it go. Hank nods, the best praise he gives.",
+   "keepsake": {
+    "id": "ks_pt_hank_bushman",
+    "name": "Antler button",
+    "blurb": "A carved button from a shed antler. DRAFT."
+   }
+  },
+  "harold_scoot": {
+   "label": "Soundcheck the main stage",
+   "skill": "music",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Harold taps the mic. 'Say something. Anything. Loud.'",
+   "result": "The rigs flare and the whole coast hears your voice. You decide to talk quieter next time.",
+   "keepsake": {
+    "id": "ks_pt_harold_scoot",
+    "name": "Laser pointer",
+    "blurb": "A red pointer that makes the cat very excited. DRAFT."
+   }
+  },
+  "benji_goldman": {
+   "label": "Taste the hotel kitchen",
+   "skill": "cooking",
+   "xp": 20,
+   "heal": 0.05,
+   "intro": "Benji lifts a lid and the whole villa smells like caramel. 'Tell me what is missing.'",
+   "result": "You name the missing pinch of salt. The chef cheers.",
+   "keepsake": {
+    "id": "ks_pt_benji_goldman",
+    "name": "Chef's spoon",
+    "blurb": "A wooden spoon signed in pen. DRAFT."
+   }
+  },
+  "willow_moonvale": {
+   "label": "Tend the botanical beds",
+   "skill": "farming",
+   "xp": 20,
+   "heal": 0.1,
+   "intro": "Willow hands you a trowel and a paper pot. 'Gently. They can tell when you are rushing.'",
+   "result": "You plant a row of tiny blue flowers and promise to come back.",
+   "keepsake": {
+    "id": "ks_pt_willow_moonvale",
+    "name": "Seed packet",
+    "blurb": "A packet of seeds with a hand-drawn label. DRAFT."
+   }
+  },
+  "amy_zandy": {
+   "label": "Rehearse a number",
+   "skill": "stewardship",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Amy claps once. 'Places. You are the understudy. The star has a cold.'",
+   "result": "You hit the mark, miss the line and the whole cast cheers anyway.",
+   "keepsake": {
+    "id": "ks_pt_amy_zandy",
+    "name": "Playbill",
+    "blurb": "A playbill signed by the whole cast, mostly in glitter. DRAFT."
+   }
+  },
+  "dia_valentine": {
+   "label": "Design a ring",
+   "skill": "gemcutting",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Dia slides a velvet tray across. 'Choose a stone and make it say something.'",
+   "result": "You pick a pale sapphire and sketch a setting. Dia redraws it twice and says it is perfect.",
+   "keepsake": {
+    "id": "ks_pt_dia_valentine",
+    "name": "Loupe",
+    "blurb": "A jeweler's loupe on a silk cord. DRAFT."
+   }
+  },
+  "alice_lucky": {
+   "label": "Haggle in the lucky market",
+   "skill": "commerce",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Alice rings a tiny bell. 'Everything is lucky. Everything has a price. Both are negotiable.'",
+   "result": "You trade a lucky penny for a rabbit's foot and walk away both ahead.",
+   "keepsake": {
+    "id": "ks_pt_alice_lucky",
+    "name": "Lucky penny",
+    "blurb": "A bright penny, perfectly ordinary and impossible to lose. DRAFT."
+   }
+  },
+  "ruby_rose": {
+   "label": "Pick a look",
+   "skill": "stewardship",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Ruby tosses you a cape and a hat. 'Wear them wrong. That is how you find the right way.'",
+   "result": "You mix three looks into one nobody has ever tried. Ruby claps once.",
+   "keepsake": {
+    "id": "ks_pt_ruby_rose",
+    "name": "Swatch ribbon",
+    "blurb": "A ribbon of color swatches. DRAFT."
+   }
+  },
+  "jade_ash": {
+   "label": "Cast off the Caribbean pier",
+   "skill": "fishing",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Jade hands you a rod and a very small hat. 'The fish here have good taste and no manners.'",
+   "result": "You catch something silver and let it go. Jade says that is the island way.",
+   "keepsake": {
+    "id": "ks_pt_jade_ash",
+    "name": "Pier tag",
+    "blurb": "A numbered tag from the pier. DRAFT."
+   }
+  },
+  "ashley_luna": {
+   "label": "Mix a sunset punch",
+   "skill": "brewing",
+   "xp": 20,
+   "heal": 0.05,
+   "intro": "Ashley hands you a pitcher and a wooden spoon. 'No rules. Just sunset.'",
+   "result": "You mix something orange, pink and slightly dangerous. It is delicious.",
+   "keepsake": {
+    "id": "ks_pt_ashley_luna",
+    "name": "Punch ladle",
+    "blurb": "A copper ladle with a tiny moon cut into the handle. DRAFT."
+   }
+  },
+  "shani_lee": {
+   "label": "Play the island rhythm",
+   "skill": "music",
+   "xp": 20,
+   "heal": 0,
+   "intro": "Shani taps a beat on the table. 'Give it back to me, with a twist.'",
+   "result": "Your twist goes on the next song, and you are not allowed to take it back.",
+   "keepsake": {
+    "id": "ks_pt_shani_lee",
+    "name": "Rhythm shaker",
+    "blurb": "A hand shaker filled with rice and good intentions. DRAFT."
+   }
+  }
+ }
+}
