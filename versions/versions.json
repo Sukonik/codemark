@@ -4,7 +4,7 @@
    "version": "v0.46.36.8",
    "name": "Save Loading",
    "date": "2026-12-29",
-   "commit": "pending",
+   "commit": "0f47d59",
    "summary": "Loading a save now shows a loading screen at once, with five stages (Reading save, Validating, Restoring progress, Building world, Ready), real file progress, and clear errors with Retry and Return to game. The world is built in small slices instead of one long freeze, and your running game stays untouched until the new save has passed validation.",
    "highlights": [
     "Loading screen opens before the file is read, with real byte progress",
