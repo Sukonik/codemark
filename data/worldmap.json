@@ -573,6 +573,12 @@
    "icon": "arch",
    "kind": "wild",
    "major": false
+  },
+  {
+   "id": "silver_moon_hall",
+   "icon": "star",
+   "kind": "town",
+   "major": false
   }
  ],
  "kingdoms": [

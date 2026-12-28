@@ -14817,6 +14817,84 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Gin Silverhart de Fau",
+    "where": "The Silver Moon Company, Fau",
+    "who": "Master swordsman of the Silver Moon Company.",
+    "unique": "Named by Ari and Nate (the Silver Moon six).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Silver Moon Company"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Kaga Vermilion de Fau",
+    "where": "The Silver Moon Company, Fau",
+    "who": "Heavy martial fighter of the Silver Moon Company.",
+    "unique": "Named by Ari and Nate (the Silver Moon six).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Silver Moon Company"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Tsuki Nightveil de Fau",
+    "where": "The Silver Moon Company, Fau",
+    "who": "Night guard of the Silver Moon Company.",
+    "unique": "Named by Ari and Nate (the Silver Moon six).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Silver Moon Company"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Toshi Blacksteel de Fau",
+    "where": "The Silver Moon Company, Fau",
+    "who": "Drillmaster of the Silver Moon Company.",
+    "unique": "Named by Ari and Nate (the Silver Moon six).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Silver Moon Company"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Shin Clearblade de Fau",
+    "where": "The Silver Moon Company, Fau",
+    "who": "Investigator of the Silver Moon Company.",
+    "unique": "Named by Ari and Nate (the Silver Moon six).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Silver Moon Company"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Tae Brightwell de Fau",
+    "where": "The Silver Moon Company, Fau",
+    "who": "Innkeeper and fighter of the Silver Moon Company.",
+    "unique": "Named by Ari and Nate (the Silver Moon six).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Silver Moon Company"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },

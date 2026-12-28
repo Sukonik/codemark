@@ -8941,6 +8941,753 @@
      ]
     }
    ]
+  },
+  {
+   "id": "smc_gin",
+   "title": "A Drink and an Answer",
+   "giver": "gin_silverhart",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "silver_moon_hall"
+    }
+   ],
+   "hint": "Gin will join you after a personal trial. Optional.",
+   "done": [
+    [
+     "Gin Silverhart de Fau",
+     "Gin sheathes his sword. He is, for the first time, not quite smiling. He is simply pleased."
+    ]
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "smc_gin_done": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Gin's trial: hear Gin out at the Silver Moon Company.",
+     "dialog": [
+      [
+       "Gin Silverhart de Fau",
+       "Gin Silverhart de Fau. The Company's master swordsman, according to the Company."
+      ],
+      [
+       "Gin Silverhart de Fau",
+       "Spar with me and I will answer anything you ask. Lose, and you buy the drinks. Either way, it will be educational."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Gin you will take the trial.",
+     "wait": {
+      "flag": "smc_gin_on"
+     },
+     "mapTargets": [
+      {
+       "npc": "gin_silverhart"
+      }
+     ],
+     "again": [
+      [
+       "Gin Silverhart de Fau",
+       "Talk to me when you are ready, and bring your sword. I will bring a yawn."
+      ]
+     ]
+    },
+    {
+     "text": "Win the spar with Gin in the Company courtyard.",
+     "wait": {
+      "flag": "smcGinSpar"
+     },
+     "mapTargets": [
+      {
+       "npc": "gin_silverhart"
+      }
+     ],
+     "again": [
+      [
+       "Gin Silverhart de Fau",
+       "Come back when it is done."
+      ]
+     ]
+    },
+    {
+     "text": "Return to Gin.",
+     "dialog": [
+      [
+       "Gin Silverhart de Fau",
+       "Good. A drink and an answer: yes, I will join you. I only ask that you let me sit down now and then."
+      ],
+      [
+       "Gin Silverhart de Fau",
+       "Gin sheathes his sword. He is, for the first time, not quite smiling. He is simply pleased."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smc_kaga",
+   "title": "The Stampede",
+   "giver": "kaga_vermilion",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "silver_moon_hall"
+    }
+   ],
+   "hint": "Kaga will join you after a personal trial. Optional.",
+   "done": [
+    [
+     "Kaga Vermilion de Fau",
+     "Kaga hugs you with enough force to rattle your armor and then apologizes, twice."
+    ]
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "smc_kaga_done": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Kaga's trial: hear Kaga out at the Silver Moon Company.",
+     "dialog": [
+      [
+       "Kaga Vermilion de Fau",
+       "Kaga Vermilion! Company's heaviest hitter and happiest eater!"
+      ],
+      [
+       "Kaga Vermilion de Fau",
+       "Spar with me, or arm wrestle, or feed me. All three count as friendship."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Kaga you will take the trial.",
+     "wait": {
+      "flag": "smc_kaga_on"
+     },
+     "mapTargets": [
+      {
+       "npc": "kaga_vermilion"
+      }
+     ],
+     "again": [
+      [
+       "Kaga Vermilion de Fau",
+       "Talk to me when you are ready. I will wait. I may eat."
+      ]
+     ]
+    },
+    {
+     "text": "Win the spar with Kaga in the Company courtyard.",
+     "wait": {
+      "flag": "smcKagaSpar"
+     },
+     "mapTargets": [
+      {
+       "npc": "kaga_vermilion"
+      }
+     ],
+     "again": [
+      [
+       "Kaga Vermilion de Fau",
+       "Come back when it is done."
+      ]
+     ]
+    },
+    {
+     "text": "Return to Kaga.",
+     "dialog": [
+      [
+       "Kaga Vermilion de Fau",
+       "You won! I am going to cry. Or eat. Or both. Yes, I will come with you!"
+      ],
+      [
+       "Kaga Vermilion de Fau",
+       "Kaga hugs you with enough force to rattle your armor and then apologizes, twice."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smc_tsuki",
+   "title": "The Night Watch",
+   "giver": "tsuki_nightveil",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "silver_moon_hall"
+    }
+   ],
+   "hint": "Tsuki will join you after a personal trial. Optional.",
+   "done": [
+    [
+     "Tsuki Nightveil de Fau",
+     "Tsuki nods once and vanishes into the dark. A moment later, she is standing beside you again."
+    ]
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "smc_tsuki_done": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Tsuki's trial: hear Tsuki out at the Silver Moon Company.",
+     "dialog": [
+      [
+       "Tsuki Nightveil de Fau",
+       "Tsuki Nightveil. I walk the poor districts at night."
+      ],
+      [
+       "Tsuki Nightveil de Fau",
+       "If you want to know why, walk them with me. Come after dark."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Tsuki you will take the trial.",
+     "wait": {
+      "flag": "smc_tsuki_on"
+     },
+     "mapTargets": [
+      {
+       "npc": "tsuki_nightveil"
+      }
+     ],
+     "again": [
+      [
+       "Tsuki Nightveil de Fau",
+       "Come after dark. I will be on the south road. Wait at the two lanterns I light."
+      ]
+     ]
+    },
+    {
+     "text": "After dark, stand at both night lanterns on the south road outside Fau City (south of the Company hall).",
+     "wait": {
+      "flag": "smcTsukiPatrol"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        790,
+        849
+       ],
+       "name": "The first lantern"
+      },
+      {
+       "xy": [
+        750,
+        852
+       ],
+       "name": "The second lantern"
+      }
+     ],
+     "again": [
+      [
+       "Tsuki Nightveil de Fau",
+       "Come back when it is done."
+      ]
+     ]
+    },
+    {
+     "text": "Return to Tsuki.",
+     "dialog": [
+      [
+       "Tsuki Nightveil de Fau",
+       "You waited at both lanterns without a light and without talking. Nobody has done that before. Yes, I will join you."
+      ],
+      [
+       "Tsuki Nightveil de Fau",
+       "Tsuki nods once and vanishes into the dark. A moment later, she is standing beside you again."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smc_toshi",
+   "title": "In Good Order",
+   "giver": "toshi_blacksteel",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "silver_moon_hall"
+    }
+   ],
+   "hint": "Toshi will join you after a personal trial. Optional.",
+   "done": [
+    [
+     "Toshi Blacksteel de Fau",
+     "Toshi straightens his collar. It is the closest he comes to a smile."
+    ]
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "smc_toshi_done": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Toshi's trial: hear Toshi out at the Silver Moon Company.",
+     "dialog": [
+      [
+       "Toshi Blacksteel de Fau",
+       "Toshi Blacksteel. I run the drills. Today you run them with me."
+      ],
+      [
+       "Toshi Blacksteel de Fau",
+       "Three posts, in order, with no rushing and no cheating. Discipline is a kindness, and I am about to be very kind."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Toshi you will take the trial.",
+     "wait": {
+      "flag": "smc_toshi_on"
+     },
+     "mapTargets": [
+      {
+       "npc": "toshi_blacksteel"
+      }
+     ],
+     "again": [
+      [
+       "Toshi Blacksteel de Fau",
+       "The posts are in the yard south of the hall. First, second, third. Salute at each. I will know if you skip."
+      ]
+     ]
+    },
+    {
+     "text": "Complete the three drill posts in the Company yard, in order.",
+     "wait": {
+      "flag": "smcToshiDrill"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        765,
+        859
+       ],
+       "name": "Drill post"
+      }
+     ],
+     "again": [
+      [
+       "Toshi Blacksteel de Fau",
+       "Come back when it is done."
+      ]
+     ]
+    },
+    {
+     "text": "Return to Toshi.",
+     "dialog": [
+      [
+       "Toshi Blacksteel de Fau",
+       "Three posts, in order. Textbook. Yes, I will serve with you."
+      ],
+      [
+       "Toshi Blacksteel de Fau",
+       "Toshi straightens his collar. It is the closest he comes to a smile."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smc_shin",
+   "title": "The Missing Ledger Page",
+   "giver": "shin_clearblade",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "silver_moon_hall"
+    }
+   ],
+   "hint": "Shin will join you after a personal trial. Optional.",
+   "done": [
+    [
+     "Shin Clearblade de Fau",
+     "Shin laughs for the first time. Yes, he will join you."
+    ]
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "smc_shin_done": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Shin's trial: hear Shin out at the Silver Moon Company.",
+     "dialog": [
+      [
+       "Shin Clearblade de Fau",
+       "Shin Clearblade. Investigator. I need a second pair of eyes."
+      ],
+      [
+       "Shin Clearblade de Fau",
+       "A page is missing from the Company's supply ledger. I have three leads and not enough hands. Help me?"
+      ]
+     ]
+    },
+    {
+     "text": "Tell Shin you will take the trial.",
+     "wait": {
+      "flag": "smc_shin_on"
+     },
+     "mapTargets": [
+      {
+       "npc": "shin_clearblade"
+      }
+     ],
+     "again": [
+      [
+       "Shin Clearblade de Fau",
+       "I will tell you where to look. Three clues, around the Company grounds. Do not touch them until you have read them."
+      ]
+     ]
+    },
+    {
+     "text": "Find the three clues around the Company grounds.",
+     "wait": {
+      "flag": "smcShinClues"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        768,
+        854
+       ],
+       "name": "Clue board"
+      }
+     ],
+     "again": [
+      [
+       "Shin Clearblade de Fau",
+       "Come back when it is done."
+      ]
+     ]
+    },
+    {
+     "text": "Return to Shin.",
+     "dialog": [
+      [
+       "Shin Clearblade de Fau",
+       "Three clues, one conclusion. The page was never stolen. It was filed under the wrong month. I am delighted. And embarrassed."
+      ],
+      [
+       "Shin Clearblade de Fau",
+       "Shin laughs for the first time. Yes, he will join you."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smc_tae",
+   "title": "Soup for Eleven",
+   "giver": "tae_brightwell",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "silver_moon_hall"
+    }
+   ],
+   "hint": "Tae will join you after a personal trial. Optional.",
+   "done": [
+    [
+     "Tae Brightwell de Fau",
+     "The soup is the best you have ever tasted. Tae will come with you, ladle and all."
+    ]
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "smc_tae_done": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Tae's trial: hear Tae out at the Silver Moon Company.",
+     "dialog": [
+      [
+       "Tae Brightwell de Fau",
+       "Tae Brightwell. I am short of grain and meat for the Company's table."
+      ],
+      [
+       "Tae Brightwell de Fau",
+       "Help me stock the pantry, and I will cook something I have never cooked for a stranger. A special soup."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Tae you will take the trial.",
+     "wait": {
+      "flag": "smc_tae_on"
+     },
+     "mapTargets": [
+      {
+       "npc": "tae_brightwell"
+      }
+     ],
+     "again": [
+      [
+       "Tae Brightwell de Fau",
+       "Bring me six grain and two venison. I will not ask where you got them."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Tae 6 grain and 2 venison.",
+     "wait": {
+      "flag": "smcTaeSoup"
+     },
+     "mapTargets": [
+      {
+       "npc": "tae_brightwell"
+      }
+     ],
+     "again": [
+      [
+       "Tae Brightwell de Fau",
+       "Come back when it is done."
+      ]
+     ]
+    },
+    {
+     "text": "Return to Tae.",
+     "dialog": [
+      [
+       "Tae Brightwell de Fau",
+       "That is a proper pantry. I am going to make the soup now. Sit. Do not talk. I am concentrating."
+      ],
+      [
+       "Tae Brightwell de Fau",
+       "The soup is the best you have ever tasted. Tae will come with you, ladle and all."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shadows_southern_crown",
+   "title": "Shadows of the Southern Crown",
+   "giver": "tsu_yakushi",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "kagemori"
+    }
+   ],
+   "hint": "Tsu Yakushi has heard worrying news about the southern kingdoms. Optional, and the Kunai Guild stays independent.",
+   "done": [
+    [
+     "Tsu Yakushi",
+     "A southern network, a warning about an order inside Markmel's walls and the guild still its own master. That is a good day's work. Come back whenever you have news. We will always have tea."
+    ]
+   ],
+   "reward": {
+    "gold": 900,
+    "flags": {
+     "kunaiSouthNet": true,
+     "leadTsukishiro": true,
+     "leadMorikage": true
+    }
+   },
+   "clues": [
+    {
+     "flag": "kunaiKuri",
+     "text": "Kuri Seiren: the illusionist hears whispers that Zelt is moving money and soldiers."
+    },
+    {
+     "flag": "kunaiKa",
+     "text": "Ka Raiden: the scout has seen unmarked wagons on the southern roads."
+    },
+    {
+     "flag": "kunaiTem",
+     "text": "Tem Ogi: there is an order inside Markmel's walls called the Shadow Mantis."
+    },
+    {
+     "flag": "kunaiTsuki",
+     "text": "Tsuki Nightveil: the night guard of Fau is willing to share what she sees."
+    }
+   ],
+   "steps": [
+    {
+     "text": "Hear Tsu: worrying news about the southern kingdoms.",
+     "dialog": [
+      [
+       "Tsu Yakushi",
+       "Reports from the south keep arriving in pieces. Wagons without marks, ships without flags and a rumor of an order inside Markmel's walls that no one in the Guild has met."
+      ],
+      [
+       "Tsu Yakushi",
+       "The Kunai Guild keeps its own counsel. But I would like to know what is coming. Talk to our people in the field. Kuri first."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Kuri Seiren (Lyceria) what her contacts hear.",
+     "wait": {
+      "flag": "kunaiKuri"
+     },
+     "mapTargets": [
+      {
+       "npc": "kuri_seiren"
+      }
+     ],
+     "again": [
+      [
+       "Tsu Yakushi",
+       "Kuri Seiren is in Lyceria. She hears things before the rest of us."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Ka Raiden (Saltby) what he has scouted.",
+     "wait": {
+      "flag": "kunaiKa"
+     },
+     "mapTargets": [
+      {
+       "npc": "ka_raiden"
+      }
+     ],
+     "again": [
+      [
+       "Kuri Seiren",
+       "Ka Raiden is in Saltby. He has walked the southern roads."
+      ]
+     ]
+    },
+    {
+     "text": "Speak to Tem Ogi (Nanhai) about maritime movements and Markmel.",
+     "wait": {
+      "flag": "kunaiTem"
+     },
+     "mapTargets": [
+      {
+       "npc": "tem_ogi"
+      }
+     ],
+     "again": [
+      [
+       "Ka Raiden",
+       "Tem Ogi at Nanhai watches the ships. Ask her about the south."
+      ]
+     ]
+    },
+    {
+     "text": "Scout three places in the south: Fau's gate road, Zelt's outskirts and the Mori shore.",
+     "wait": {
+      "flag": "kunaiRecon"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        772,
+        846
+       ],
+       "name": "Fau gate road"
+      },
+      {
+       "xy": [
+        470,
+        840
+       ],
+       "name": "Zelt outskirts"
+      },
+      {
+       "xy": [
+        270,
+        436
+       ],
+       "name": "Mori south shore"
+      }
+     ],
+     "again": [
+      [
+       "Tem Ogi",
+       "See it for yourself. Fau, Zelt, Mori. Three lookouts, three viewpoints."
+      ]
+     ]
+    },
+    {
+     "text": "Make contact with the Rift Guild: Sakura Kikka or Miyuki Neko (or, if Mori is occupied, Emi Ferncrest).",
+     "wait": {
+      "flag": "kunaiRift"
+     },
+     "mapTargets": [
+      {
+       "npc": "sakura_kikka"
+      },
+      {
+       "npc": "miyuki_neko"
+      },
+      {
+       "npc": "emi_ferncrest"
+      }
+     ],
+     "again": [
+      [
+       "Tsu Yakushi",
+       "Sakura and Miyuki in southern Mori are ninja too, of a sort. If the island is occupied, Emi Ferncrest knows the way."
+      ]
+     ]
+    },
+    {
+     "text": "Make contact with Tsuki Nightveil of the Silver Moon Company in Fau.",
+     "wait": {
+      "flag": "kunaiTsuki"
+     },
+     "mapTargets": [
+      {
+       "npc": "tsuki_nightveil"
+      }
+     ],
+     "again": [
+      [
+       "Tsu Yakushi",
+       "And Tsuki Nightveil in Fau walks the night streets. She sees everything."
+      ]
+     ]
+    },
+    {
+     "text": "Report to Tsu: a southern network.",
+     "dialog": [
+      [
+       "Tsu Yakushi",
+       "A network, built in a week, and every member still free. That is how the Guild does things."
+      ],
+      [
+       "Tsu Yakushi",
+       "Tem's warning stays with me. An order inside Markmel's walls, with estates on the east and west sides. I will ask the others to listen. You may as well listen too."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }
