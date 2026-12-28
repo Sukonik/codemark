@@ -139,6 +139,7 @@ function defaults() {
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
     gearOwned: [],
     buffs: {},
+    kiriya: { offerMade: false, offer: { perDay: 3100, negotiated: false, closed: '' }, deal: { signed: false, perDay: 0, day: 0, paidThrough: 0, paidTotal: 0, conditions: [], commitments: [], cover: false }, said: { mari: '', tem: '', ray: '' }, mari: { counter: '' }, stance: '', notes: [], ledger: { pages: 0, removed: [], recovered: [] }, pledge: null },   // v0.46.36.11: A Seat at the Table (data/kiriya.json). One offer, one deal; the numbers live here so a save, a reload or a renegotiation can never pay twice.
     crowns: { claimed: false, title: '', favor: { yuhold: 0, houses: {} } },   // v0.25.4.1: The Three Crowns. Only the reward is stored here; rescued/eligible/recruited/housed are read from rescues, followers and waiting
     compass: { guide: null, waypoint: null, show: true, mode: 'classic' },   // v0.25.3.2: what the Quest Compass tracks, your own waypoint, and whether the arrow shows; mode is minimal, classic or detailed (v0.25.3.6)
     prefs: { difficulty: 'normal', compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, transportButton: true, campButton: true, huntButton: true, chopButton: true, fishPets: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false, cabinet: 'open', royalStyle: 'papercraft' },
@@ -2510,6 +2511,7 @@ function dawn() {
   householdGives();
   dogHomeGives();
   investIncome();
+  kiriyaDawn();
   payCrew();
   staffDawn();
   ventureProduce();
@@ -2685,17 +2687,19 @@ export function endorseWhy(id) {
 export function endorse(id) { if (endorseWhy(id)) return false; const e = followerDef(id).endorse; S.gold -= e.cost; (S.followers.endorsed ||= {})[id] = true; S.flags[e.flag] = true; logEvent(`${npcInfo(id).name} endorsed your claim (${e.cost} gold)`); emit('gold'); autosave(); return true; }
 export function tally(key, n, flag) { const t = (S.tally ||= {}); t[key] = (t[key] || 0) + 1; if (t[key] >= n && flag) { S.flags[flag] = true; questWaitCheck(); } return t[key]; }   // v0.46.29: "defeat N of them" for quests
 // v0.46.30 stages with choices (the Disputed Estate): data `choices: [{ id, label, sub, if, needGold, gold, set, lines, grantPlot, toast }]`. A choice whose `if` flags are not met is hidden; one you cannot afford is refused without charging.
-export const stageChoices = st => (st?.choices || []).filter(c => (c.if || []).every(f => S.flags[f]));
+export const stageChoices = st => (st?.choices || []).filter(c => (c.if || []).every(f => S.flags[f]) && !(c.unless || []).some(f => S.flags[f])).map(c => ({ ...c, label: fillName(c.label), sub: c.sub ? fillName(c.sub) : c.sub }));
 export function applyChoice(st, id, n) {
   const c = (st.choices || []).find(x => x.id === id), name = n?.name || '';
   if (!c || (c.if || []).some(f => !S.flags[f])) return { ok: false, lines: [[name, 'That is not open to you.']] };
   if (c.needGold && S.gold < c.needGold) return { ok: false, lines: [[name, `That costs ${c.needGold} gold, and you have ${S.gold}. Come back when you can.`]] };
   if (c.needGold) { S.gold -= c.needGold; emit('gold'); } if (c.reward) { S.gold += c.reward; emit('gold'); }
   for (const f of c.set || []) S.flags[f] = true; for (const [k, v] of Object.entries(c.give || {})) give(k, v); if (c.grantPlot) grantPlot(c.grantPlot);
-  if (c.log) logEvent(c.log); questWaitCheck(); emit('quest'); autosave(); return { ok: true, lines: c.lines || [], toast: c.toast };
+  if (c.startQuest && !S.quests[c.startQuest] && quest(c.startQuest)) acceptQuest(quest(c.startQuest));
+  if (c.kiriya) kiriyaNote(c.kiriya);
+  if (c.log) logEvent(fillName(c.log)); questWaitCheck(); emit('quest'); autosave(); return { ok: true, lines: (c.lines || []).map(l => Array.isArray(l) ? [l[0], fillName(l[1])] : fillName(l)), toast: c.toast };
 }
 export const totalKills = () => Object.values(S.stats.kills || {}).reduce((a, b) => a + b, 0);
-export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
+export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest').replace(/\{perDay\}/g, () => kiriyaStanding().toLocaleString('en-US'));
 // v0.12.1: the Alder Archive reads your crest's history out of data/archive.json
 export function crestStory() {
   const A = D.archive; if (!A) return [];
@@ -2730,6 +2734,8 @@ export function applyStage(st, n) {
   if (st.spell) { if (!S.magic.entries.includes(st.spell)) S.magic.entries.push(st.spell); if (learnSpell(st.spell) === 'ok') { S.magic.active ||= st.spell; logEvent(`Learned ${spell(st.spell)?.name}`); } }   // v0.23: a teacher can teach a spell
   if (st.standing) { S.kingdom ||= { standing: 0 }; S.kingdom.standing = Math.min(100, S.kingdom.standing + st.standing); }
   if (st.log) logEvent(fillName(st.log));
+  if (st.startQuest && !S.quests[st.startQuest] && quest(st.startQuest)) acceptQuest(quest(st.startQuest));
+  if (st.kiriya) kiriyaNote(st.kiriya);
   if (st.every) (S.stageAt ||= {})[st.every.key] = S.time.day;
   if (st.jeweler) jewelerGift();
   if (st.crowns) claimCrowns();
@@ -5085,3 +5091,55 @@ export function perkDamage(w = equippedWeapon()) {   // the flat damage a party 
   return d;
 }
 export const perkLines = id => { const f = followerDef(id); return f?.perkText ? [f.perkText] : []; };
+
+// ---------- v0.46.36.11 A Seat at the Table (data/kiriya.json) ----------
+export const KR = () => D.kiriya || { offer: { perDay: 3100, negotiatedPerDay: 3500, commitments: [], conditions: [], leverage: [], leverageNeeded: 2 }, panel: {}, ambition: {}, ledger: {} };
+const kir = () => (S.kiriya ||= JSON.parse(JSON.stringify(defaults().kiriya)));
+// what he is offering right now: 3,100 a day, or 3,500 once a negotiation has worked (the second replaces the first)
+export const kiriyaStanding = () => { const K = kir(); return K.deal.signed ? K.deal.perDay : (K.offer.negotiated ? KR().offer.negotiatedPerDay : KR().offer.perDay); };
+export const kiriyaLeverage = () => KR().offer.leverage.filter(f => S.flags[f]).length;
+export const kiriyaAmbition = () => S.flags.pathRuleMarkmel ? 'markmel' : S.flags.pathSilverTiger ? 'silver_tiger' : S.flags.pathGoldenLion ? 'golden_lion' : 'knight';   // only the Knight path exists yet; the others are hooks for the sovereignty releases
+export function kiriyaNote(x) {   // what you told whom is remembered: { who, how, text } or { counter: true }
+  const K = kir(), day = S.time.day;
+  if (x.counter) K.mari.counter = K.mari.counter || 'open';
+  if (x.who) { K.said[x.who] = x.how || 'told'; if (x.amount) K.said[x.who + 'Amount'] = x.amount === 'standing' ? kiriyaStanding() : x.amount; }
+  if (x.text) K.notes.push({ day, text: fillName(x.text) }); if (K.notes.length > 60) K.notes.shift();
+}
+export function kiriyaOffered() { const K = kir(); if (!K.offerMade) { K.offerMade = true; S.flags.kirOffered = true; K.notes.push({ day: S.time.day, text: 'Kiriya Kuromatsu put the Black Pine Agreement in front of you.' }); } }
+// The five answers. Every one returns { ok, msg }. Nothing here is ever called by a conversation with Mari, Tem or Ray.
+export function kiriyaRespond(action, arg) { const r = kiriyaRespondInner(action, arg); questWaitCheck(); emit('quest'); return r; }
+function kiriyaRespondInner(action, arg) {
+  const K = kir(), O = KR().offer, day = S.time.day; kiriyaOffered();
+  if (K.offer.closed === 'refused') return { ok: false, msg: 'You refused this offer. Kiriya does not repeat himself.' };
+  if (action === 'accept') {
+    if (K.deal.signed) return { ok: false, msg: 'The agreement is already signed.' };
+    const perDay = kiriyaStanding(); K.deal = { signed: true, perDay, day, paidThrough: day, paidTotal: 0, conditions: [...(K.deal.conditions || K.offer.conditions || [])], commitments: O.commitments.map(c => c.id), cover: K.stance === 'undercover' };
+    K.offer.closed = 'accepted'; K.pledge = { day, perDay, commitments: K.deal.commitments.slice(), by: S.hero, cover: K.deal.cover };
+    K.ledger = { pages: KR().ledger.pages || 0, removed: [...(KR().ledger.removed || [])], recovered: [] };   // prepared for the coronation; nothing reads it yet
+    K.notes.push({ day, text: `You signed the Black Pine Agreement at ${perDay.toLocaleString('en-US')} G a day and pledged to support Mari's removal, his council seat and his businesses.` });
+    S.flags.kirAccepted = S.flags.kirClosed = S.flags.kirResponded = true; logEvent(`Signed the Black Pine Agreement: ${perDay} gold a day`); emit('gold'); autosave();
+    return { ok: true, msg: `Signed. ${perDay.toLocaleString('en-US')} G a day begins tomorrow at dawn.` };
+  }
+  if (action === 'negotiate') {
+    if (K.offer.negotiated) return { ok: false, msg: 'He has already gone as high as he will. 3,500 G a day is the figure.' };
+    const picks = (Array.isArray(arg) ? arg : []).filter(id => O.conditions.some(c => c.id === id)).slice(0, O.conditionsPick);
+    if (kiriyaLeverage() < O.leverageNeeded) { K.notes.push({ day, text: 'You pressed Kiriya for better terms and had nothing to press with. 3,100 G a day still stands.' }); S.flags.kirResponded = true; autosave(); return { ok: false, msg: KR().panel.needLeverage }; }
+    if (K.deal.signed) { settlePay(); K.deal.perDay = O.negotiatedPerDay; K.deal.conditions = picks; }   // signed already: the new figure replaces the old from tomorrow
+    K.offer.negotiated = true; K.offer.conditions = picks; K.stance = K.stance || 'negotiating'; S.flags.kirNegotiated = S.flags.kirResponded = true;
+    K.notes.push({ day, text: `You negotiated: 3,500 G a day${picks.length ? ' with the conditions: ' + picks.map(id => O.conditions.find(c => c.id === id).text).join(' ') : ''} The three political commitments stand.` }); logEvent('Negotiated the Black Pine Agreement to 3,500 gold a day'); autosave();
+    return { ok: true, msg: `He sighs, and agrees. 3,500 G a day replaces 3,100.${picks.length ? ' Your conditions are written in.' : ''}` };
+  }
+  if (K.deal.signed && action !== 'negotiate') return { ok: false, msg: 'You have already signed. The only thing left to change is the figure.' };
+  if (action === 'decline') { K.stance = 'declined'; S.flags.kirResponded = true; K.notes.push({ day, text: 'You said not yet. The offer of 3,100 G a day stands.' }); autosave(); return { ok: true, msg: 'Take your time. The offer will be here.' }; }
+  if (action === 'investigate') { K.stance = 'investigating'; S.flags.kirResponded = S.flags.kirInvestigating = true; K.notes.push({ day, text: 'You said you would look into it first. The offer stands.' }); autosave(); return { ok: true, msg: 'Ask your questions. You will find my offer more reliable than most people\'s answers.' }; }
+  if (action === 'undercover') { K.stance = 'undercover'; K.cover = arg === 'mantis' ? 'mantis' : 'ray'; S.flags.kirResponded = S.flags.kirUndercover = true; K.notes.push({ day, text: `You told ${K.cover === 'mantis' ? 'the Shadow Mantis' : 'Ray Mercer'} you would listen to him. Signing or taking his money still creates evidence he can use.` }); autosave(); return { ok: true, msg: 'He pours you tea and talks about the future.' }; }
+  if (action === 'refuse') { K.offer.closed = 'refused'; K.stance = 'refused'; S.flags.kirRefused = S.flags.kirClosed = S.flags.kirResponded = true; K.notes.push({ day, text: 'You refused Kiriya Kuromatsu. The crown paths stay open.' }); logEvent('Refused the Black Pine Agreement'); autosave(); return { ok: true, msg: 'A pity. I will remember that you were civil.' }; }
+  return { ok: false, msg: 'Nothing happens.' };
+}
+function settlePay() { const K = kir(); const days = S.time.day - K.deal.paidThrough; if (days > 0) { const g = days * K.deal.perDay; S.gold += g; K.deal.paidTotal += g; K.deal.paidThrough = S.time.day; emit('gold'); } }
+// Every dawn: pay for each day since the last payment, once, at the figure in force that day.
+export function kiriyaDawn() {
+  const K = S.kiriya; if (!K?.deal?.signed) return;
+  const days = S.time.day - K.deal.paidThrough; if (days <= 0) return;
+  const g = days * K.deal.perDay; S.gold += g; K.deal.paidTotal += g; K.deal.paidThrough = S.time.day; S.stats.earned += g; logEvent(`Black Pine dividend: ${g.toLocaleString('en-US')} gold`); emit('gold');
+}

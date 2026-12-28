@@ -2568,6 +2568,49 @@
     "The temple ward stone, ringed with prayer ribbons. The last compromised core. Gaku seals it in sand and Akito's people carry it to the vault in the Cedarveil gallery. The wards will hold, but they are thinner than anyone would like.",
     "Isolating a core does not repair the ward. It stops the seal from being used. That is the first thing, and the cheapest."
    ]
+  },
+  {
+   "id": "sign_bp_dining",
+   "x": 370,
+   "y": 728,
+   "title": "Black Pine dining room",
+   "lines": [
+    "The public dining room of Black Pine House: white cloths, black pine panels and very good sea bream. Ninety gold for a supper.",
+    "The staff are paid on time, which is why nobody asks the owner awkward questions."
+   ],
+   "fee": 90,
+   "restore": true,
+   "train": {
+    "skill": "commerce",
+    "xp": 30
+   },
+   "toast": "A fine supper, and you overhear a little about prices. 90 gold."
+  },
+  {
+   "id": "sign_bp_tea",
+   "x": 385,
+   "y": 734,
+   "title": "Waterline Teahouse tea",
+   "lines": [
+    "The Waterline Teahouse is a plain, friendly place with a view of the harbor. Fifteen gold for a pot of tea.",
+    "Half the harbor's dock workers eat here. They all know whose building it is."
+   ],
+   "fee": 15,
+   "train": {
+    "skill": "commerce",
+    "xp": 20
+   },
+   "toast": "A quiet cup of tea. A little Commerce XP. 15 gold."
+  },
+  {
+   "id": "sign_bp_salon",
+   "x": 370,
+   "y": 736,
+   "title": "Black Pine gaming salon notice",
+   "lines": [
+    "The gaming salon is open to anyone with a few coins. A small board lists the house rules: low stakes, no credit, no questions.",
+    "A smaller note below, in a different hand: some friends prefer to take quiet loans upstairs."
+   ]
   }
  ],
  "stones": [

@@ -683,3 +683,13 @@ body[data-royal="papercraft"] .mbface.big{border-radius:8px}
 .wmAreaBtn{border-color:#e8b03a !important}
 @media (max-width:480px){.wmLb.wmPassBtn{font-size:10px}.wmBadge{font-size:8px}}
 .wmKd.p-above2{transform:translate(-50%,calc(-100% - 40px))}.wmKd.p-below2{transform:translate(-50%,40px)}.wmKd.p-right2{transform:translate(18px,-150%)}.wmKd.p-left2{transform:translate(calc(-100% - 18px),-150%)}
+/* v0.46.36.11 the Black Pine Agreement */
+.kirPanel{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(10,14,12,.78);padding:10px;overflow:auto}.kirPanel[hidden]{display:none}
+.kirCard{width:min(94vw,560px);max-height:94vh;overflow:auto;padding:18px 20px;border:2px solid #b8923c;border-radius:14px;background:#1d261f;color:#f0e8d0;font-family:Georgia,serif;outline:none}
+.kirCard h2{margin:0 0 8px;color:#f0c85a;font-size:20px}.kirCard h3{margin:12px 0 4px;font-size:15px;color:#d9c48a}.kirCard ol{margin:0 0 6px 18px;padding:0}.kirCard li{margin:3px 0}
+.kirStatus{padding:8px 10px;border-radius:8px;background:#26332a;border:1px solid #4d6350;margin:8px 0}.kirStatus.ok{border-color:#7bb26a}.kirStatus.no{border-color:#d9533f}
+.kirAmb{font-style:italic;color:#cfd8c4}.kirNote{font-size:13px;color:#aab6a2;margin:6px 0}.kirMsg{min-height:1.3em;font-weight:700;color:#f0c85a}
+.kirConds{border:1px solid #4d6350;border-radius:8px;margin:8px 0;padding:6px 10px}.kirConds label{display:block;margin:4px 0;font-size:14px}
+.kirBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.kirBtns button{min-height:44px;padding:8px 14px;font-size:14px}.kirBtns .danger{border-color:#d9533f;color:#ffb3a5}
+.kirLog{margin-top:10px;font-size:13px;color:#aab6a2}
+.kirBtns{position:sticky;bottom:-18px;background:#1d261f;padding:8px 0 2px;border-top:1px solid #3d4c3b}

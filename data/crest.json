@@ -1641,6 +1641,30 @@
     "type": "flag",
     "id": "hollowglassDone"
    }
+  },
+  {
+   "id": "quest:a_seat_at_the_table",
+   "category": "quest",
+   "name": "A Seat at the Table",
+   "icon": "crown",
+   "description": "Answer Kiriya Kuromatsu's offer.",
+   "text": "A Seat at the Table. The Black Pine Agreement was answered.",
+   "when": {
+    "type": "flag",
+    "id": "seatDone"
+   }
+  },
+  {
+   "id": "quest:price_of_a_crown",
+   "category": "quest",
+   "name": "The Price of a Crown",
+   "icon": "book",
+   "description": "Learn what the offer really costs.",
+   "text": "The Price of a Crown. Three leads, one man in the middle.",
+   "when": {
+    "type": "flag",
+    "id": "priceDone"
+   }
   }
  ],
  "box": {
