@@ -4,7 +4,7 @@
    "version": "v0.46.36.3",
    "name": "Clothing Trade",
    "date": "2026-12-29",
-   "commit": "pending",
+   "commit": "285a24f",
    "summary": "Clothing stores with a fitting mirror work properly. Each outfit is listed once, with a Buy button, its price and your gold; the five-outfit bundle is listed separately with what it holds; and spare copies can be sold for a quarter of the price while one stays in your wardrobe.",
    "highlights": [
     "The duplicate Jeans and tee is gone: the higher-priced one was the bundle",
