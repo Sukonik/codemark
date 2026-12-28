@@ -24,5 +24,5 @@ assert.ok(N.find(n => n.id === 'tala_mangubat').stages[0].has.coconut === 4);
 // the World Map
 const lab = wm.kingdoms.find(k => k.text === 'Kingdom 6'); assert.equal(lab.seat, 'kawayan'); assert.ok(!lab.unknown); assert.equal(wm.kingdomNames.kawayan, 'Shademere');
 assert.ok(wm.markers.some(m => m.id === 'kawayan') && wm.atlas.some(a => a.id === 'shademere'));
-assert.ok(!JSON.stringify(wm).match(/Third Sea|Nanhai|Kingdom 8/), 'Kingdom 8 stays unnamed');
+assert.ok(!JSON.stringify(wm).match(/Third Sea|Nanhai/), 'the Third Sea and Nanhai stay unnamed on the map (Kingdoms 8 and 9 are labelled by number since v0.46.36.7)');
 console.log('Shademere tests passed.');

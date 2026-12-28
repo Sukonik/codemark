@@ -146,12 +146,24 @@ export function markers() {   // what the map shows right now (v0.39.2.1: a mark
 export const inset = () => cfg().inset || { x: 400, y: 86, w: 360 };
 // v0.35.4: a region is named on the chart once the fog is cleared at its middle, so the gaps between places get names as you walk them
 export function revealedAt(tx, ty) { const c = cfg().cell, C = cols(); return !!fogArr()[Math.floor((ty + oy()) / c) * C + Math.floor(tx / c)]; }
-export function labels() {   // kingdom and region names: kingdoms are faint rumours until you find the seat
+export function labels() {   // kingdom and region names. v0.46.36.7: every kingdom is always labelled with its number and crest (the names and local details still wait for the seat); regions and sea passages appear as you reveal them
   const c = cfg(), out = [];
-  for (const k of c.kingdoms) { const on = k.seat ? found(k.seat) : false; out.push({ text: on && c.kingdomNames[k.seat] ? `${k.text}: ${c.kingdomNames[k.seat]}` : k.text, x: k.x, y: k.y, my: k.y + oy(), on, unknown: !!k.unknown, kingdom: true }); }
-  for (const r of c.regions) { const pl = place(r.place); if (pl && (found(r.place) || charted(r.x, r.y) || revealedAt(r.x, r.y))) out.push({ text: pl.name, x: r.x, y: r.y, my: r.y + oy(), on: true }); }
+  for (const k of c.kingdoms) {
+    const on = k.seat ? found(k.seat) : false, nm = c.kingdomNames[k.seat], mk = c.markers.find(m => m.id === k.seat);
+    out.push({ text: k.text, sub: on && nm ? nm : '', x: k.x, y: k.y, my: k.y + oy(), on, unknown: !!k.unknown, sea: !!k.sea, kingdom: !k.unknown, icon: k.unknown ? '' : (k.icon || mk?.icon || 'crown'), crest: k.crest || '', id: k.text });
+  }
+  for (const r of c.regions) { const pl = place(r.place); if (pl && (found(r.place) || charted(r.x, r.y) || revealedAt(r.x, r.y))) out.push({ text: pl.name, x: r.x, y: r.y, my: r.y + oy(), on: true, minZoom: 2 }); }
+  for (const s of seaLabels()) out.push(s);
   return out;
 }
+// v0.46.36.7: named sea passages show once the water there is charted (zoom 2 and closer), docks once their harbour is charted (zoom 3 and closer)
+export function seaLabels() {
+  const c = cfg(), out = [];
+  for (const p of c.passages || []) if (found(p.id) || charted(p.x, p.y) || revealedAt(p.x, p.y)) out.push({ text: p.text, x: p.x, y: p.y, my: p.y + oy(), on: true, passage: true, minZoom: 2, note: p.note || '' });
+  for (const d of G.D.world.docks || []) { const lx = d.launch[0], ly = d.launch[1]; if (found(d.id) || charted(lx, ly) || revealedAt(lx, ly)) out.push({ text: d.name, x: lx, y: ly, my: ly + oy(), on: true, dock: true, minZoom: 3, id: d.id }); }
+  return out;
+}
+export const kingdomList = () => cfg().kingdoms.filter(k => !k.unknown).map(k => ({ id: k.text, text: k.text, x: k.x, y: k.y, my: k.y + oy() }));
 export function youAt() { const y = Math.round(G.S.pos.y / 32); return { x: Math.round(G.S.pos.x / 32), y, my: y + oy() }; }
 export function counts() { const c = cfg(); const real = c.markers.filter(m => !m.always), all = real.length, got = real.filter(m => found(m.id)).length; // charted places are not counted as found
    return { got, all, pct: exploredPct() }; }

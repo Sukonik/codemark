@@ -15,7 +15,9 @@
   "reef": "Reef",
   "goblin": "Blue goblin village",
   "dive": "Dive spot",
-  "rumor": "Rumor"
+  "rumor": "Rumor",
+  "dock": "Dock",
+  "passage": "Sea passage"
  },
  "icons": {
   "flame": "M12 2c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z",
@@ -47,7 +49,9 @@
   "goblin": "M12 5c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7zM5 9 1.5 6M19 9l3.5-3M9 11h.01M15 11h.01M9 15c1.5 1 4.5 1 6 0",
   "pearl": "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.5 10a3.5 3.5 0 0 1 3-2.5",
   "question": "M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.5v.1",
-  "star": "M12 2.5l2.9 6.2 6.8.8-5 4.6 1.4 6.7-6.1-3.4-6.1 3.4 1.4-6.7-5-4.6 6.8-.8z"
+  "star": "M12 2.5l2.9 6.2 6.8.8-5 4.6 1.4 6.7-6.1-3.4-6.1 3.4 1.4-6.7-5-4.6 6.8-.8z",
+  "gem": "M6 3h12l4 6-10 12L2 9zM2 9h20M12 21 8 9l4-6 4 6z",
+  "leaf": "M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"
  },
  "markers": [
   {
@@ -638,18 +642,36 @@
    "unknown": true
   },
   {
-   "text": "Uncharted waters",
-   "seat": null,
-   "x": 480,
-   "y": 410,
-   "unknown": true,
-   "sea": true
+   "text": "Kingdom 8",
+   "seat": "kjade",
+   "x": 485,
+   "y": 405,
+   "icon": "leaf",
+   "crest": "#5a9a5a",
+   "name": "Jade"
+  },
+  {
+   "text": "Kingdom 9",
+   "seat": "platinum",
+   "x": 244,
+   "y": 196,
+   "icon": "gem",
+   "crest": "#8a9ab8",
+   "name": "Platinum"
   },
   {
    "text": "Kingdom 10",
    "seat": "markmel_city",
    "x": 430,
    "y": 700
+  },
+  {
+   "text": "Uncharted waters",
+   "seat": null,
+   "x": 420,
+   "y": 40,
+   "unknown": true,
+   "sea": true
   }
  ],
  "kingdomNames": {
@@ -659,7 +681,9 @@
   "yuhold": "Yuhold",
   "tidegate": "The Tidegate",
   "kawayan": "Shademere",
-  "markmel_city": "Markmel"
+  "markmel_city": "Markmel",
+  "kjade": "Jade",
+  "platinum": "Platinum"
  },
  "regions": [
   {
@@ -1089,6 +1113,35 @@
     "There is an island out on the Jade Sea, and I can see a tower of books from here. Honestly, a tower of books.",
     "A guild there calls itself the Lionheart Guild. They say they are going to become gods. Possibly they are joking. Possibly they have a very good reason."
    ]
+  }
+ ],
+ "passages": [
+  {
+   "id": "heron_passage",
+   "x": 304,
+   "y": 145,
+   "text": "Heron Passage",
+   "note": "Kingdom 8 to Kingdom 9"
+  },
+  {
+   "id": "southern_lane",
+   "x": 306,
+   "y": 288,
+   "text": "Southern Lane",
+   "note": "Kingdom 9 to the Southern Sea"
+  },
+  {
+   "id": "southern_sea",
+   "x": 250,
+   "y": 370,
+   "text": "The Southern Sea"
+  },
+  {
+   "id": "melos_strait",
+   "x": 277,
+   "y": 500,
+   "text": "Melos Strait",
+   "note": "The Southern Sea to Kingdom 10"
   }
  ]
 }
