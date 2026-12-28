@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Harvest of Kings (v0.46.34.2)
+
+The Harvest of Kings.
+
 ## The Six Neutral Towns (v0.46.34.1)
 
 The Six Neutral Towns.
