@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Save Recovery (v0.46.36.1)
+
+Save Recovery.
+
 ## The Silver Moon Company (v0.46.36)
 
 The Silver Moon Company.
