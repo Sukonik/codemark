@@ -14765,6 +14765,58 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Kiriya Kuromatsu",
+    "where": "Black Pine House, Markmel City",
+    "who": "The Chairman of the Black Ledger (Kuromatsu Trading and Hospitality).",
+    "unique": "A person of Markmel's waterfront (the Black Ledger).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Crown Behind the Curtain"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Reika Kaneshiro",
+    "where": "Black Pine House, Markmel City",
+    "who": "The Treasurer of the Black Ledger.",
+    "unique": "A person of Markmel's waterfront (the Black Ledger).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Crown Behind the Curtain"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Jinro Arakawa",
+    "where": "Black Pine Warehouse, Markmel City",
+    "who": "The Superintendent of the Black Ledger.",
+    "unique": "A person of Markmel's waterfront (the Black Ledger).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Crown Behind the Curtain"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Satoru Hanamura",
+    "where": "The Waterline Teahouse, Markmel City",
+    "who": "Bookkeeper for the Kuromatsu company.",
+    "unique": "A person of Markmel's waterfront (the Black Ledger).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Crown Behind the Curtain"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },

@@ -32,6 +32,6 @@ for (const e of dw.sched) assert.ok('.,'.includes(tile(e.x, e.y)), 'messenger pl
 // ---- spacing and compass
 const pts = [...D.npcs.npcs.filter(n => n.where && /Markmel/.test(n.where)).map(n => [n.id, n.x, n.y]), ...dw.sched.map(e => ['dalan_wrenfield', e.x, e.y]), ['ray relocate', ray.relocate.x, ray.relocate.y]]; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) if (pts[i][0] !== pts[j][0]) assert.ok(Math.abs(pts[i][1] - pts[j][1]) + Math.abs(pts[i][2] - pts[j][2]) >= 2, pts[i][0] + ' and ' + pts[j][0] + ' are not crowded');
 for (const s of [tail, ...P]) { assert.ok('.,'.includes(tile(s.x, s.y)), s.id); for (const b of W.buildings) assert.ok(Math.abs(s.x - b.door[0]) + Math.abs(s.y - b.door[1]) >= 2, s.id + ' is not in a doorway'); }
-for (const st of q.steps) if (st.wait) assert.ok(st.mapTargets && st.mapTargets.length, 'compass target: ' + st.text); assert.equal(q.clues.length, 10); assert.ok(N('ray_mercer').questChain.at(-1) === 'palace_conspiracy');
+for (const st of q.steps) if (st.wait) assert.ok(st.mapTargets && st.mapTargets.length, 'compass target: ' + st.text); assert.equal(q.clues.length, 10); assert.ok(N('ray_mercer').questChain.includes('palace_conspiracy'));
 for (const l of JSON.stringify([q, P, tail, ...order.map(id => N(id).stages), N('dalan_wrenfield'), N('rector_aldous_penn').stages]).split('"')) assert.doesNotMatch(l, /[\u2013\u2014]/, 'no dashes');
 console.log('Case V tests passed: the interviews, the minute book, the tail, the messenger, the Rector, and Ray in Markmel.');

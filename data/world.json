@@ -12472,6 +12472,86 @@
     "The Registrar's Pavilion, an open-sided pavilion on the edge of the duel courtyard. A long desk, a lectern and the Rift Trial Ledger under glass.",
     "A rule is carved above the desk: Fair fights only. Witnesses present. Ledger final."
    ]
+  },
+  {
+   "id": "bp_house",
+   "name": "Black Pine House",
+   "kind": "hall",
+   "look": "lodge",
+   "x": 366,
+   "y": 722,
+   "w": 8,
+   "h": 4,
+   "roof": "#1f2a2a",
+   "door": [
+    370,
+    726
+   ],
+   "keeper": "Kiriya Kuromatsu",
+   "lines": [
+    "Black Pine House: a merchant compound of black timber and white plaster, a clipped pine in the courtyard and a brass plate: Kuromatsu Trading and Hospitality. Reception, private dining rooms and offices. Visitors by introduction.",
+    "A brass bell by the door is polished every morning. The garden behind the wall is enclosed and well kept."
+   ]
+  },
+  {
+   "id": "bp_salon",
+   "name": "Black Pine Gaming Salon",
+   "kind": "hall",
+   "look": "redhall",
+   "x": 366,
+   "y": 730,
+   "w": 6,
+   "h": 3,
+   "roof": "#5a1a2a",
+   "door": [
+    369,
+    733
+   ],
+   "keeper": "Reika Kaneshiro",
+   "lines": [
+    "The Black Pine gaming salon: green felt tables, lacquered dice and a very polite doorkeeper. Open every evening to people who can pay and people who can be trusted to.",
+    "A discreet sign: Credit extended to the discerning."
+   ]
+  },
+  {
+   "id": "bp_warehouse",
+   "name": "Black Pine Warehouse",
+   "kind": "hall",
+   "look": "dockshed",
+   "x": 380,
+   "y": 722,
+   "w": 5,
+   "h": 3,
+   "roof": "#4a4038",
+   "door": [
+    382,
+    725
+   ],
+   "keeper": "Jinro Arakawa",
+   "lines": [
+    "The Black Pine warehouse and its yard, behind a locked gate on the waterfront. Crates stamped with a small black pine, stacked three high, and two guards in charcoal coats.",
+    "The deliveries come at night. The guards have been told to say nothing about that."
+   ]
+  },
+  {
+   "id": "bp_teahouse",
+   "name": "The Waterline Teahouse",
+   "kind": "hall",
+   "look": "leanto",
+   "x": 381,
+   "y": 730,
+   "w": 4,
+   "h": 3,
+   "roof": "#8a6a3a",
+   "door": [
+    383,
+    733
+   ],
+   "keeper": "Waterline staff",
+   "lines": [
+    "A modest waterfront teahouse where sailors, messengers and customs clerks stop for a bowl and a gossip. It belongs, quietly, to the Kuromatsu company.",
+    "The tea is good. The conversation is better, if you know who is listening."
+   ]
   }
  ],
  "pois": [
@@ -16113,6 +16193,16 @@
   }
  ],
  "places": [
+  {
+   "id": "black_pine_waterfront",
+   "name": "Black Pine Waterfront",
+   "rect": [
+    363,
+    720,
+    390,
+    742
+   ]
+  },
   {
    "id": "cl_barrow",
    "name": "The Barrow of the First Baron",

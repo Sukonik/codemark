@@ -2120,6 +2120,48 @@
     "The Silverbrook notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
     "Beneath it, in a hand that has written the same note many times: Standing orders are taken at the representative's door. Fair price, fair standing."
    ]
+  },
+  {
+   "id": "sign_cur_crate_1",
+   "x": 378,
+   "y": 722,
+   "title": "Black Pine crate 1",
+   "needFlag": "curBook",
+   "needText": "You have no reason to open the crates yet. Speak to the bookkeeper first.",
+   "setFlag": "curCrate1",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "A crate stamped with a black pine and a Zelt customs mark. Inside, fine ceramic bath filters. The false bottom holds a ledger page: payments to a name that has been inked out, every month, to a Zelt account.",
+    "You close the lid and wipe your hands."
+   ]
+  },
+  {
+   "id": "sign_cur_crate_2",
+   "x": 378,
+   "y": 724,
+   "title": "Black Pine crate 2",
+   "needFlag": "curCrate1",
+   "needText": "You have no reason to open the crates yet. Speak to the bookkeeper first.",
+   "setFlag": "curCrate2",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "A second crate, the same stamp. Under the sawdust, receipts for three different merchants, each marked paid in full. None of the merchants has been paid.",
+    "You close the lid and wipe your hands."
+   ]
+  },
+  {
+   "id": "sign_cur_crate_3",
+   "x": 378,
+   "y": 726,
+   "title": "Black Pine crate 3",
+   "needFlag": "curCrate2",
+   "needText": "You have no reason to open the crates yet. Speak to the bookkeeper first.",
+   "setFlag": "curCrates",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "A third crate. A bundle of sealed letters with the Council's second-floor seal. The paper matches the letters that accused Malt. The Council clerk who sealed them has been paid to look away.",
+    "You close the lid and wipe your hands."
+   ]
   }
  ],
  "stones": [

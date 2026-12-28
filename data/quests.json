@@ -8631,6 +8631,316 @@
      ]
     }
    ]
+  },
+  {
+   "id": "crown_behind_curtain",
+   "title": "The Crown Behind the Curtain",
+   "giver": "ray_mercer",
+   "kind": "chain",
+   "case": true,
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "casePalaceDone"
+    }
+   ],
+   "hint": "Ray Mercer is in Markmel City. Someone behind a curtain has been writing the Council's letters.",
+   "done": [
+    [
+     "Ray Mercer",
+     "The Curtain was a firm with a polite name and a very long reach. The Princess is cleared if you chose it, the Queen was told the truth and a patron in the south still has a lot to answer for. That is not a case. That is a beginning."
+    ]
+   ],
+   "reward": {
+    "gold": 2000,
+    "flags": {
+     "caseCurtainDone": true,
+     "curtainKnown": true
+    }
+   },
+   "clues": [
+    {
+     "flag": "curM3",
+     "text": "Three merchants say the same thing: polite collectors, late-night visits, a small black pine on every receipt."
+    },
+    {
+     "flag": "curBook",
+     "text": "Satoru Hanamura keeps the Kuromatsu books and cannot sleep."
+    },
+    {
+     "flag": "curCrates",
+     "text": "Crates in the Black Pine yard bear the same black pine and Zelt customs stamps."
+    },
+    {
+     "flag": "curReika",
+     "text": "Reika Kaneshiro knows which respectable citizens cannot afford scrutiny."
+    },
+    {
+     "flag": "curLedger",
+     "text": "The Chairman's ledger: payments, letters and a royal patron in Zelt."
+    }
+   ],
+   "steps": [
+    {
+     "text": "Hear Ray: the last page of the Palace Conspiracy was a seal with nobody's hand on it.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "The letters against Malt carried the Council's seal, but not Penn's hand. Somebody on the second floor wrote them and signed nothing. The Council calls it the Curtain."
+      ],
+      [
+       "Ray Mercer",
+       "Start with the people who pay for silence. Markmel's merchants will talk, if they think someone is listening."
+      ]
+     ]
+    },
+    {
+     "text": "Ask three Markmel merchants about the polite collectors: Lena Hartwick, Olin Cartwright and Cade Seaborne.",
+     "wait": {
+      "flag": "curM3"
+     },
+     "mapTargets": [
+      {
+       "npc": "lena_hartwick"
+      },
+      {
+       "npc": "olin_cartwright"
+      },
+      {
+       "npc": "cade_seaborne"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Lena, Olin and Cade. Their shops are all on the Merchant Road."
+      ]
+     ]
+    },
+    {
+     "text": "Find the bookkeeper at the Waterline Teahouse.",
+     "wait": {
+      "flag": "curBook"
+     },
+     "mapTargets": [
+      {
+       "npc": "satoru_hanamura"
+      }
+     ],
+     "again": [
+      [
+       "Lena Hartwick",
+       "There is a bookkeeper at the Waterline Teahouse who does the Kuromatsu books. Rumor says he cannot sleep."
+      ]
+     ]
+    },
+    {
+     "text": "Search three crates in the Black Pine yard.",
+     "wait": {
+      "flag": "curCrates"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        382,
+        724
+       ],
+       "name": "Black Pine Warehouse"
+      }
+     ],
+     "again": [
+      [
+       "Satoru Hanamura",
+       "The yard has three crates marked with the small black pine. Open them, and be quick. The guards change at the bell."
+      ]
+     ]
+    },
+    {
+     "text": "Face Reika Kaneshiro, the Treasurer, at the gaming salon.",
+     "wait": {
+      "flag": "curVault"
+     },
+     "mapTargets": [
+      {
+       "npc": "reika_kaneshiro"
+      }
+     ],
+     "again": [
+      [
+       "Jinro Arakawa",
+       "The Treasurer holds the keys to the vault. Go and see her."
+      ]
+     ]
+    },
+    {
+     "text": "Defeat Kiriya Kuromatsu, the Chairman, at Black Pine House.",
+     "wait": {
+      "flag": "curKiriya"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        370,
+        726
+       ],
+       "name": "Black Pine House garden"
+      }
+     ],
+     "again": [
+      [
+       "Reika Kaneshiro",
+       "The ledger lives in the Chairman's garden. I would not go alone."
+      ]
+     ]
+    },
+    {
+     "text": "Bring the ledger to Queen Mari and decide how the truth is told.",
+     "wait": {
+      "flag": "curVerdict"
+     },
+     "mapTargets": [
+      {
+       "npc": "queen_mari_melos"
+      }
+     ],
+     "again": [
+      [
+       "Kiriya Kuromatsu",
+       "The Queen is the one who will care. Show her."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Ray what the Curtain was.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "A syndicate, a ledger, a patron in the south and a Queen who now knows what is moving through her kingdom. You did the hard part, and you did it in daylight."
+      ],
+      [
+       "Ray Mercer",
+       "The patron's own account is a different conversation. I would like to be there when it happens."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "southern_fortune",
+   "title": "The Southern Fortune",
+   "giver": "ray_mercer",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "casePalaceDone"
+    }
+   ],
+   "hint": "Ray Mercer found payments crossing the Jade banks. Optional.",
+   "done": [
+    [
+     "Ray Mercer",
+     "Three banks, one name in a Zelt counting house and a payment trail that does not end in Zelt. You have given us leverage. It will be useful the day somebody asks who paid for the war."
+    ]
+   ],
+   "reward": {
+    "gold": 900,
+    "flags": {
+     "fortuneDone": true,
+     "ascensionEvidenceFortune": true
+    }
+   },
+   "clues": [
+    {
+     "flag": "fortLian",
+     "text": "Lian Quill: a stack of Zelt payments reached Nanhai under four names."
+    },
+    {
+     "flag": "fortTai",
+     "text": "Tai Ledgewood: the Jade Landing counting house cleared the same sums."
+    },
+    {
+     "flag": "fortHeron",
+     "text": "Heron Finch de Zelt: the payments were routed through a Zelt royal account."
+    }
+   ],
+   "steps": [
+    {
+     "text": "Hear Ray: strange payments are crossing Kingdom 8's banks.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "Zelt's nobles have been moving money through the Jade banks for years. I have a list of the transfers and no way to read where they go."
+      ],
+      [
+       "Ray Mercer",
+       "Ask Lian Quill at the Nanhai Exchange Bank. Then Tai Ledgewood at Jade Landing. Then the man whose name is on half of them."
+      ]
+     ]
+    },
+    {
+     "text": "Consult Lian Quill at the Nanhai Exchange Bank.",
+     "wait": {
+      "flag": "fortLian"
+     },
+     "mapTargets": [
+      {
+       "npc": "lian_quill"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Lian Quill is at the Nanhai Exchange Bank, in the Kingdom of Jade."
+      ]
+     ]
+    },
+    {
+     "text": "Investigate the same records with Tai Ledgewood at Jade Landing.",
+     "wait": {
+      "flag": "fortTai"
+     },
+     "mapTargets": [
+      {
+       "npc": "tai_ledgewood"
+      }
+     ],
+     "again": [
+      [
+       "Lian Quill",
+       "Tai Ledgewood runs the Jade Landing counting house. He holds the clearing slips."
+      ]
+     ]
+    },
+    {
+     "text": "Trace the payments to Heron Finch de Zelt in Zelt City.",
+     "wait": {
+      "flag": "fortHeron"
+     },
+     "mapTargets": [
+      {
+       "npc": "heron_finch"
+      }
+     ],
+     "again": [
+      [
+       "Tai Ledgewood",
+       "Every transfer was cleared by a house in Zelt City: the Counting House of Heron Finch de Zelt."
+      ]
+     ]
+    },
+    {
+     "text": "Return the evidence to Ray.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "A routing account in Zelt's royal accounts, named to look like a cousin of the Counting House. We cannot prove who owns it. But we know where to look next, and we have the paper to say so."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

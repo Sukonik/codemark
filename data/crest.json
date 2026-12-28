@@ -1581,6 +1581,30 @@
     "type": "flag",
     "id": "harvestAll"
    }
+  },
+  {
+   "id": "quest:crown_behind_curtain",
+   "category": "quest",
+   "name": "The Crown Behind the Curtain",
+   "icon": "crown",
+   "description": "Break the Black Ledger and decide how Markmel hears the truth.",
+   "text": "The Crown Behind the Curtain. The Black Ledger is closed and the Queen has the truth.",
+   "when": {
+    "type": "flag",
+    "id": "caseCurtainDone"
+   }
+  },
+  {
+   "id": "quest:southern_fortune",
+   "category": "quest",
+   "name": "The Southern Fortune",
+   "icon": "book",
+   "description": "Trace Zelt's hidden payments through the Jade banks.",
+   "text": "The Southern Fortune. The payments lead to a royal account in Zelt.",
+   "when": {
+    "type": "flag",
+    "id": "fortuneDone"
+   }
   }
  ],
  "box": {

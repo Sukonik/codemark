@@ -12350,6 +12350,50 @@
       "'There is a lane west of the Third Sea, the Heron Passage. The Maritime Guild keeps it chained. The Guild clerk, Bo Vesper, can tell you what they want before they will unchain it.'"
      ],
      "toast": "Rumor: the Heron Passage is chained by the Maritime Guild"
+    },
+    {
+     "atQuest": [
+      "southern_fortune",
+      1
+     ],
+     "if": [
+      "bankOwned"
+     ],
+     "set": [
+      "fortLian"
+     ],
+     "lines": [
+      [
+       "Lian Quill",
+       "Ray Mercer's friend, and the owner of these two banks. I will not hide the files, any of them."
+      ],
+      [
+       "Lian Quill",
+       "Four Zelt names move money here every quarter, and each lands in a Jade account that does not belong to anyone I can find. Take the full list to Tai Ledgewood. He will clear the other half."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "southern_fortune",
+      1
+     ],
+     "unless": [
+      "bankOwned"
+     ],
+     "set": [
+      "fortLian"
+     ],
+     "lines": [
+      [
+       "Lian Quill",
+       "Ray Mercer sent you? He asks the right questions and never the polite ones."
+      ],
+      [
+       "Lian Quill",
+       "I cannot show you the whole ledger. But I can tell you that four Zelt names move money here every quarter, and the receiving accounts belong to no living person I know. Tai Ledgewood clears the other half."
+      ]
+     ]
     }
    ],
    "bank": "nanhai",
@@ -18193,6 +18237,50 @@
       "'I will write to my sister house at Nanhai. Go back to Lian Quill. She will put both branches in your hands.'"
      ],
      "toast": "Tai Ledgewood verified your papers"
+    },
+    {
+     "atQuest": [
+      "southern_fortune",
+      2
+     ],
+     "if": [
+      "bankOwned"
+     ],
+     "set": [
+      "fortTai"
+     ],
+     "lines": [
+      [
+       "Tai Ledgewood",
+       "The owner of the banks, here in my counting house. I should not be pleased, but I am."
+      ],
+      [
+       "Tai Ledgewood",
+       "These are the clearing slips. Every Zelt transfer was settled through a house in Zelt City. The slips carry the same stamp: the Counting House of Heron Finch de Zelt."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "southern_fortune",
+      2
+     ],
+     "unless": [
+      "bankOwned"
+     ],
+     "set": [
+      "fortTai"
+     ],
+     "lines": [
+      [
+       "Tai Ledgewood",
+       "Ray Mercer's friend. I do not usually share slips. But Lian vouches for you."
+      ],
+      [
+       "Tai Ledgewood",
+       "The slips carry the same stamp. The Counting House of Heron Finch de Zelt. I can tell you nothing more. Ask him yourself, if you can stand the smile."
+      ]
+     ]
     }
    ]
   },
@@ -23959,7 +24047,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "crown_behind_curtain",
+      1
+     ],
+     "if": [],
+     "unless": [
+      "curM1"
+     ],
+     "set": [
+      "curM1"
+     ],
+     "lines": [
+      [
+       "Lena Hartwick",
+       "Collectors? Yes. Two in good coats, twice a month, very civil. They say the black pine on the receipt is for my protection. From what, they do not say."
+      ],
+      [
+       "Lena Hartwick",
+       "I pay. Everyone pays. The Melos Fashions stays open and nobody gets hurt. That is the arrangement, and I do not enjoy it."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "steward_percy_vane",
@@ -24089,7 +24202,57 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "crown_behind_curtain",
+      1
+     ],
+     "unless": [
+      "curM3"
+     ],
+     "set": [
+      "curM3"
+     ],
+     "lines": [
+      [
+       "Cade Seaborne",
+       "The swim house had a bad winter. A man in a pine-green scarf offered a loan and a friendly handshake. The interest has not stopped."
+      ],
+      [
+       "Cade Seaborne",
+       "I have not told the Guard. I have a family, and the Guard has gates, not eyes."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "crown_behind_curtain",
+      1
+     ],
+     "if": [
+      "curM1",
+      "curM2"
+     ],
+     "unless": [
+      "curM3"
+     ],
+     "set": [
+      "curM3"
+     ],
+     "lines": [
+      [
+       "Cade Seaborne",
+       "The swim house had a bad winter. A man in a pine-green scarf offered a loan and a friendly handshake. The interest has not stopped."
+      ],
+      [
+       "Cade Seaborne",
+       "I have not told the Guard. I have a family, and the Guard has gates, not eyes."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "edda_brightwell",
@@ -24149,6 +24312,53 @@
       [
        "Olin Cartwright",
        "I do not say the Guard is crooked. I say the paper was real, and the money did not go where it should."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "crown_behind_curtain",
+      1
+     ],
+     "unless": [
+      "curM2"
+     ],
+     "set": [
+      "curM2"
+     ],
+     "lines": [
+      [
+       "Olin Cartwright",
+       "Black pine receipts. We call it the pine tax. The collectors never raise their voices, and they always know my daughter's school hours."
+      ],
+      [
+       "Olin Cartwright",
+       "The harbor fee dispute was loud. This is quiet. Quiet is worse."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "crown_behind_curtain",
+      1
+     ],
+     "if": [
+      "curM1"
+     ],
+     "unless": [
+      "curM2"
+     ],
+     "set": [
+      "curM2"
+     ],
+     "lines": [
+      [
+       "Olin Cartwright",
+       "Black pine receipts. We call it the pine tax. The collectors never raise their voices, and they always know my daughter's school hours."
+      ],
+      [
+       "Olin Cartwright",
+       "The harbor fee dispute was loud. This is quiet. Quiet is worse."
       ]
      ]
     }
@@ -25042,6 +25252,96 @@
        "It is why Zelt knows when our ships sail. It is not a betrayal. It is a debt, and I thought I could carry it quietly. Someone else decided it was worth selling. Please find out who. Speak to Malt. She has been waiting to tell you something."
       ]
      ]
+    },
+    {
+     "atQuest": [
+      "crown_behind_curtain",
+      6
+     ],
+     "unless": [
+      "curVerdict"
+     ],
+     "prompt": "The ledger is yours to place. How should Markmel hear it?",
+     "lines": [
+      [
+       "Queen Mari Melos",
+       "Ray told me you were coming. You have the ledger? The Kuromatsu ledger?"
+      ],
+      [
+       "Queen Mari Melos",
+       "I have known for some time that someone was buying silence in my name. I did not know it was a firm in my own harbor."
+      ],
+      [
+       "Queen Mari Melos",
+       "Tell me how you would like this to end, and I will listen."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "public",
+       "label": "A public hearing",
+       "sub": "Malt is cleared in front of the Council",
+       "set": [
+        "curVerdict",
+        "curtainPublic",
+        "maltCleared",
+        "ascensionEvidenceCurtain"
+       ],
+       "log": "Presented the Kuromatsu ledger at a public hearing",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "A public hearing, then. The Council will hate every minute of it, and Malt will finally be heard."
+        ],
+        [
+         "",
+         "At the hearing, Malt Melos is cleared of the accusations by the Council's own seal. The Kuromatsu firm is closed by royal order."
+        ],
+        [
+         "Princess Malt Melos",
+         "Thank you. I am not going to say the rest in front of the Council. I will say it to you, later."
+        ]
+       ]
+      },
+      {
+       "id": "private",
+       "label": "A private word with the Queen",
+       "sub": "Malt is cleared quietly",
+       "set": [
+        "curVerdict",
+        "curtainPrivate",
+        "maltCleared"
+       ],
+       "log": "Gave the Kuromatsu ledger to Queen Mari in private",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "A quiet reckoning. I can do quiet. Malt will be told tonight, and the firm will find that its licenses have lapsed."
+        ],
+        [
+         "Queen Mari Melos",
+         "It is not as loud as she deserves. But it is less likely to start a war."
+        ]
+       ]
+      },
+      {
+       "id": "held",
+       "label": "Hold it for the throne",
+       "sub": "Keep the ledger as political evidence",
+       "set": [
+        "curVerdict",
+        "curtainHeld",
+        "ascensionEvidenceCurtain"
+       ],
+       "log": "Kept the Kuromatsu ledger for later",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "You wish to keep it. For what, I wonder. A crown, a bargain or a favor? I will not stop you. But I would rather you used it than let it rot."
+        ]
+       ]
+      }
+     ]
     }
    ],
    "sched": [
@@ -25793,7 +26093,90 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "southern_fortune",
+      3
+     ],
+     "unless": [
+      "fortHeron"
+     ],
+     "prompt": "Heron Finch de Zelt will not hand over the routing account. How will you press him?",
+     "lines": [
+      [
+       "Heron Finch de Zelt",
+       "Ray Mercer's friend. How delightful. The Counting House is always open to people who bring good manners."
+      ],
+      [
+       "Heron Finch de Zelt",
+       "You wish to see the routing account. I wish to see my wife's birthday. We are each disappointed."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "records",
+       "label": "Lay out the Jade records",
+       "sub": "Lian's list and Tai's slips",
+       "if": [
+        "fortTai"
+       ],
+       "set": [
+        "fortHeron",
+        "fortHeronRecords"
+       ],
+       "log": "Showed Heron Finch the Jade bank records",
+       "lines": [
+        [
+         "Heron Finch de Zelt",
+         "Ah. You have been thorough. Well. The routing account is a royal one. I do not know whose."
+        ],
+        [
+         "Heron Finch de Zelt",
+         "That is the truth, and it is not a comfortable one. Ask yourself who in Zelt does not have to explain where his money goes."
+        ]
+       ]
+      },
+      {
+       "id": "pay",
+       "label": "Pay him 400 gold",
+       "sub": "A fee for his memory",
+       "needGold": 400,
+       "set": [
+        "fortHeron",
+        "fortHeronPaid"
+       ],
+       "log": "Paid Heron Finch for the routing account",
+       "lines": [
+        [
+         "Heron Finch de Zelt",
+         "A fee. How civilized. The routing account is a royal one. I will say no more, though you will find that nobody asks me again."
+        ]
+       ]
+      },
+      {
+       "id": "bluff",
+       "label": "Say you already own the Jade banks",
+       "sub": "Works only if you do",
+       "if": [
+        "bankOwned"
+       ],
+       "set": [
+        "fortHeron",
+        "fortHeronBluff"
+       ],
+       "log": "Told Heron Finch the Jade banks were yours",
+       "lines": [
+        [
+         "Heron Finch de Zelt",
+         "Then you hold the other half of my books. That is awkward. Fine. The routing account is royal. I did not name it for the Crown. Somebody gave me the name."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "vera_ironspur",
@@ -25974,7 +26357,9 @@
     "lantern_midnight",
     "ash_river_affair",
     "golden_ledger",
-    "palace_conspiracy"
+    "palace_conspiracy",
+    "crown_behind_curtain",
+    "southern_fortune"
    ],
    "stages": [
     {
@@ -28964,6 +29349,211 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG Kingdom 10 Central Territories town guard"
+  },
+  {
+   "id": "kiriya_kuromatsu",
+   "name": "Kiriya Kuromatsu",
+   "x": 367,
+   "y": 727,
+   "cloak": "#f0ead8",
+   "skin": "#d8a878",
+   "role": "The Chairman of the Black Ledger (Kuromatsu Trading and Hospitality)",
+   "where": "Black Pine House, Markmel City",
+   "lines": [
+    "Kiriya Kuromatsu, chairman of Kuromatsu Trading and Hospitality. Welcome to Black Pine House. Tea? It is very good. I would not offer it otherwise.",
+    "I have never needed to threaten anybody. People find it much cheaper to be pleasant.",
+    "A ledger is only a book until somebody has to answer to it. I prefer to be the one who decides when."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "The Chairman of the Black Ledger (Kuromatsu Trading and Hospitality). PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Black Ledger"
+  },
+  {
+   "id": "reika_kaneshiro",
+   "name": "Reika Kaneshiro",
+   "x": 376,
+   "y": 734,
+   "cloak": "#5a1a2a",
+   "skin": "#e0b898",
+   "role": "The Treasurer of the Black Ledger",
+   "where": "Black Pine House, Markmel City",
+   "lines": [
+    "Reika Kaneshiro. I keep the accounts at Black Pine House, and the salon, and the quiet loans some friends prefer to take.",
+    "Everybody has a price. It is rarely money. Usually it is silence.",
+    "You are very observant. So am I. Shall we see who observes more?"
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "The Treasurer of the Black Ledger. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Black Ledger",
+   "stages": [
+    {
+     "atQuest": [
+      "crown_behind_curtain",
+      4
+     ],
+     "unless": [
+      "curVault"
+     ],
+     "prompt": "Reika Kaneshiro knows what you found. How will you handle her?",
+     "lines": [
+      [
+       "Reika Kaneshiro",
+       "I heard Jinro lost a fight in the yard. I do not mind. I mind who loses."
+      ],
+      [
+       "Reika Kaneshiro",
+       "Here is my position. The Chairman keeps the ledger in the garden vault, and the vault has one key. I could lend it, for the right consideration."
+      ],
+      [
+       "Reika Kaneshiro",
+       "Or you could convince me, as the bookkeeper convinced you. I am a reasonable woman. Choose."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "pay",
+       "label": "Pay her 500 gold",
+       "sub": "A bribe, a fair one",
+       "needGold": 500,
+       "set": [
+        "curVault",
+        "curReikaPaid"
+       ],
+       "log": "Paid Reika Kaneshiro for the vault key",
+       "lines": [
+        [
+         "Reika Kaneshiro",
+         "A pleasure doing business. The key is yours. The vault is behind the pine. Mind the garden path. It is slippery when you are guilty."
+        ]
+       ]
+      },
+      {
+       "id": "press",
+       "label": "Press her with the bookkeeper's testimony",
+       "sub": "Needs what Satoru told you",
+       "if": [
+        "curBook"
+       ],
+       "set": [
+        "curVault",
+        "curReikaPressed"
+       ],
+       "log": "Pressed Reika Kaneshiro with the bookkeeper's testimony",
+       "lines": [
+        [
+         "Reika Kaneshiro",
+         "Satoru. That quiet little man. I had always wondered what it would take for him to find his nerve."
+        ],
+        [
+         "Reika Kaneshiro",
+         "Take the key. If you are quick, nobody will ever know I helped you. Including me."
+        ]
+       ]
+      },
+      {
+       "id": "fold",
+       "label": "Call her bluff at cards",
+       "sub": "Win her key, lose some gold",
+       "needGold": 200,
+       "set": [
+        "curVault",
+        "curReikaCards"
+       ],
+       "log": "Beat Reika Kaneshiro at cards for the vault key",
+       "lines": [
+        [
+         "Reika Kaneshiro",
+         "A hand of cards. How quaint. You are good. I am better, but you are lucky."
+        ],
+        [
+         "Reika Kaneshiro",
+         "Take the key. I would hate to be remembered as the woman who lost to a bluff."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jinro_arakawa",
+   "name": "Jinro Arakawa",
+   "x": 376,
+   "y": 726,
+   "cloak": "#3a3a40",
+   "skin": "#c89468",
+   "role": "The Superintendent of the Black Ledger",
+   "where": "Black Pine Warehouse, Markmel City",
+   "lines": [
+    "Jinro Arakawa, warehouse superintendent. If your cargo is late, I am the reason. If it is lost, I am also the reason.",
+    "I do not talk much. It saves a great deal of confusion later.",
+    "Do not stand in the yard after dark. It is not safe, and I am not going to be the one to say so twice."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "The Superintendent of the Black Ledger. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Black Ledger"
+  },
+  {
+   "id": "satoru_hanamura",
+   "name": "Satoru Hanamura",
+   "x": 388,
+   "y": 734,
+   "cloak": "#8a8a6a",
+   "skin": "#d8a878",
+   "role": "Bookkeeper for the Kuromatsu company",
+   "where": "The Waterline Teahouse, Markmel City",
+   "lines": [
+    "Satoru Hanamura. I keep books. Small books, mostly. Ones nobody wants to read.",
+    "I sleep badly. It is the numbers. They will not add up, however I add them.",
+    "If a man kept honest books for a dishonest firm, would he be a coward or merely a clerk?"
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Bookkeeper for the Kuromatsu company. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Black Ledger",
+   "stages": [
+    {
+     "atQuest": [
+      "crown_behind_curtain",
+      2
+     ],
+     "if": [
+      "curM3"
+     ],
+     "set": [
+      "curBook"
+     ],
+     "lines": [
+      [
+       "Satoru Hanamura",
+       "Ray Mercer sent you? He is the man in the long coat. He eats at the Crown Inn and stares at the ceiling."
+      ],
+      [
+       "Satoru Hanamura",
+       "I will not testify in a courtroom. I am not brave. But I will tell you where the real books are kept, and what is wrong with the ones on the desk."
+      ],
+      [
+       "Satoru Hanamura",
+       "The crates in the yard are tagged with a small black pine. Three of them hold the Chairman's private deliveries. Open them, and then see Reika. Please be quick. The guards change at the bell."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

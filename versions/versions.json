@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.46.35",
+   "name": "The Crown Behind the Curtain",
+   "date": "2026-12-28",
+   "commit": "df994d6",
+   "summary": "Ray Mercer's last Markmel case. The letters against Princess Malt came from a polite firm on the waterfront: the Black Ledger. Gather the merchants' stories, open the crates at Black Pine House, deal with the Treasurer, beat the Superintendent and the Chairman in real-time fights, and decide with Queen Mari how Markmel hears the truth. An optional second case, The Southern Fortune, follows Zelt's money through the Jade banks.",
+   "highlights": [
+    "Case VI, The Crown Behind the Curtain: Black Pine House, three syndicate leaders and a frightened bookkeeper",
+    "Real-time fights with Jinro Arakawa and Kiriya Kuromatsu, followers welcome",
+    "Reika Kaneshiro can be paid, pressed or beaten at cards",
+    "Queen Mari's verdict: a public hearing, a private word or hold the ledger for the throne; Malt can be cleared",
+    "The Southern Fortune: Lian Quill, Tai Ledgewood and Heron Finch, with better treatment for Jade bank owners",
+    "Evidence for Political Ascension saved; Henri's own confrontation and coronation are untouched",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "black-pine-yard-desktop.png",
+    "fight-jinro-desktop.png",
+    "fight-kiriya-desktop.png",
+    "verdict-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.34.2",
    "name": "The Harvest of Kings",
    "date": "2026-12-28",

@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Crown Behind the Curtain (v0.46.35)
+
+The Crown Behind the Curtain.
+
 ## The Harvest of Kings (v0.46.34.2)
 
 The Harvest of Kings.
