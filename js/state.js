@@ -2857,13 +2857,41 @@ export const ACTS = { sit: { room: 'Parlor', verb: 'sitting on the sofa', sym: '
 export const residentAct = id => ACTS[S.household?.activity?.[id]] || null;
 export function residentActSet(id, a) { if (!S.household) return false; if (a && ACTS[a]) S.household.activity[id] = a; else delete S.household.activity[id]; autosave(); return true; }
 const HOURS = [[22, 'Bedroom'], [19, 'Parlor'], [17, 'Front hall'], [14, 'theme'], [12, 'Parlor'], [9, 'theme'], [6, 'Parlor'], [0, 'Bedroom']];
-export function residentSlot(id) {                          // where a resident living inside stands at this hour: bedroom at night, parlor at meals, the themed room by day
-  const d = S.followers.waiting[id], h = S.household?.where?.[id] === 'in' ? homeOfDest(d) : null; if (!h) return null;
-  const hr = Math.floor((S.time.min % 1440) / 60), chosen = residentAct(id), name = chosen ? chosen.room : HOURS.find(([from]) => hr >= from)[1], room = name === 'theme' ? h.rooms[2] : h.rooms.find(r => r.name === name);
-  const [x0, y0, x1, y1] = room.rect, [ox, oy] = h.origin, tiles = [];
-  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (D.world.rows[oy + y][ox + x] !== 'H' && (x + y) % 2 === 0) tiles.push([x, y]);
-  const mates = residentsOf(h).filter(r => r.where === 'in').map(r => r.id), i = Math.max(0, mates.indexOf(id)), t = tiles[(i * 3 + Math.floor(hr / 3)) % tiles.length];
-  return { home: h, room: room.name, x: (ox + t[0]) * 32 + 16, y: (oy + t[1]) * 32 + 24 };
+// Allocate indoor residents together so activity changes never reuse another person's tile.
+const residentSlotCache = new Map();
+export function residentSlot(id) {
+  const d = S.followers.waiting[id], h = residentWhere(id) === 'in' ? homeOfDest(d) : null; if (!h) return null;
+  const hr = Math.floor((S.time.min % 1440) / 60), mates = residentsOf(h).filter(r => r.where === 'in');
+  const key = JSON.stringify([h.id, hr, S.household.ver?.[h.id], S.household.decor?.[h.id], mates.map(r => [r.id, S.household.activity?.[r.id]])]);
+  const cached = residentSlotCache.get(h.id);
+  if (cached?.state === S && cached.key === key) return cached.slots.get(id) || null;
+  const [ox, oy] = h.origin, used = [], slots = new Map();
+  const available = room => {
+    const [x0, y0, x1, y1] = room.rect, out = [];
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      if (D.world.rows[oy + y]?.[ox + x] !== 'P') continue;
+      if ((h.furniture || []).some(f => f.solid && x >= f.x && x < f.x + f.w && y >= f.y && y < f.y + f.h)) continue;
+      if ((h.slots || []).some(sl => S.household.decor?.[h.id]?.[sl.id] && sl.x === x && sl.y === y)) continue;
+      if (h.features?.some(f => Math.hypot(f.x - x, f.y - y) < 1)) continue;
+      if (Math.hypot(h.enter[0] - ox - x, h.enter[1] - oy - y) < 1.5) continue;
+      out.push({ x, y, room: room.name });
+    }
+    return out;
+  };
+  const roomTiles = new Map(h.rooms.map(r => [r.name, available(r)]));
+  for (const r of mates) {
+    const chosen = residentAct(r.id), name = chosen ? chosen.room : HOURS.find(([from]) => hr >= from)[1];
+    const preferred = name === 'theme' ? h.rooms[2] : h.rooms.find(room => room.name === name);
+    const candidates = [...(roomTiles.get(preferred?.name) || []), ...h.rooms.filter(room => room !== preferred).flatMap(room => roomTiles.get(room.name) || [])];
+    const t = candidates.find(t => used.every(q => Math.hypot(q.x - t.x, q.y - t.y) >= 1.5)) || candidates.find(t => used.every(q => q.x !== t.x || q.y !== t.y));
+    if (!t) continue;
+    used.push(t); slots.set(r.id, { home: h, room: t.room, x: (ox + t.x) * 32 + 16, y: (oy + t.y) * 32 + 20 });
+  }
+  residentSlotCache.set(h.id, { state: S, key, slots }); return slots.get(id) || null;
+}
+export function residentLocation(id) {
+  const h = homeOfDest(waitingAt(id)); if (!h) return 'Waiting at property';
+  return residentWhere(id) === 'in' ? `Inside: ${residentSlot(id)?.room || 'front hall'}` : 'Outside: estate grounds';
 }
 // ---------- Household bonds (v0.38.23): time together with someone who lives at your home. Extends the existing kinship and romance meter; no new meter ----------
 export const BONDS = () => D.bonds || { activities: [], dailyEach: 1, dailyMax: 3 };
