@@ -27738,6 +27738,478 @@
      ]
     }
    ]
+  },
+  {
+   "id": "sakura_kikka",
+   "name": "Sakura Kikka",
+   "x": 252,
+   "y": 434,
+   "cloak": "#2a4aa8",
+   "skin": "#e4b48c",
+   "role": "The Blossom Fist of the Rift Guild",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Sakura Kikka, the Blossom Fist. If you want to spar, ask Jin to write it in the ledger. The ledger makes it official, and I like official.",
+    "Zelt's merchants hire us to look fierce at their doors. I did not train eight years to stand beside a crate of cloth.",
+    "Miyuki says I talk too much before a fight. I say a fight is the best conversation there is.",
+    "I respect a fair win. I also respect a fair loss, but I have not had one in a while."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Martial artist and ninja (human, short brunette hair, blue martial arts clothing, red gloves and headband). PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild",
+   "sched": [
+    {
+     "from": 6,
+     "to": 12,
+     "x": 252,
+     "y": 434,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 12,
+     "to": 14,
+     "x": 268,
+     "y": 424,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 14,
+     "to": 18,
+     "x": 257,
+     "y": 435,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 283,
+     "y": 425,
+     "where": "Southern Mori, the Rift Guild"
+    }
+   ]
+  },
+  {
+   "id": "miyuki_neko",
+   "name": "Miyuki Neko",
+   "x": 253,
+   "y": 438,
+   "cloak": "#f4f0e8",
+   "skin": "#c89468",
+   "role": "The Thunder Cat of the Rift Guild",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Miyuki Neko, the Thunder Cat. You can look. You cannot touch. Neither of us would enjoy what happens next.",
+    "I used to take things for a living. The prince paid my fine and gave me a post. I do not like owing anyone, so I guard his things very carefully.",
+    "Sakura is loud, Dina is quiet and Shio is in love with a prince. I am the only sensible one here.",
+    "Gold is only loud when it is in a pocket. In a vault, it is polite. I prefer polite."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Catfolk lightning ninja (tan skin, long white hair, golden eyes, ivory and gold). PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild",
+   "sched": [
+    {
+     "from": 6,
+     "to": 10,
+     "x": 253,
+     "y": 438,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 10,
+     "to": 14,
+     "x": 268,
+     "y": 424,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 14,
+     "to": 17,
+     "x": 252,
+     "y": 434,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 17,
+     "to": 6,
+     "x": 285,
+     "y": 425,
+     "where": "Southern Mori, the Rift Guild"
+    }
+   ]
+  },
+  {
+   "id": "shio_pinku",
+   "name": "Shio Pinku",
+   "x": 243,
+   "y": 435,
+   "cloak": "#f4f0f8",
+   "skin": "#f0d8c0",
+   "role": "The Rose Magister of the Rift Guild",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Oh. Hello. I am Shio Pinku. I practice here, in the courtyard, where the stones are already scorched. Please do not stand behind me.",
+    "Prince Henri gave me a post when the court would not. I will not forget it. I will not say it aloud, either, but I will not forget it.",
+    "Fani says Henri is a spoiled boy. She does not know how kind he can be when no one is watching.",
+    "I am working on a barrier that holds for ten breaths. I have reached six. Six is respectable."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Battle mage loyal to Prince Henri (long pink hair; white, purple and gold). PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild",
+   "sched": [
+    {
+     "from": 6,
+     "to": 12,
+     "x": 243,
+     "y": 435,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 12,
+     "to": 13,
+     "x": 283,
+     "y": 431,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 13,
+     "to": 18,
+     "x": 246,
+     "y": 437,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 283,
+     "y": 431,
+     "where": "Southern Mori, the Rift Guild"
+    }
+   ]
+  },
+  {
+   "id": "fani_juhoshu",
+   "name": "Fani Juhoshu",
+   "x": 268,
+   "y": 435,
+   "cloak": "#1a1418",
+   "skin": "#e0b898",
+   "role": "The Golden Gunner of the Rift Guild",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Fani Juhoshu. The Golden Gunner. I guard this island because Zelt pays me. It pays late, but it pays.",
+    "I owe Selma Coinwell a great deal of gold. She is very friendly about it. That is how you know it is serious.",
+    "A contract is a contract. If someone breaks it first, it is no longer mine to keep. Remember that.",
+    "Shio believes in the prince. I believe in the invoice. One of us is going to be disappointed."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Armored gunner (burgundy hair; gold and black armor), independent. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild",
+   "sched": [
+    {
+     "from": 6,
+     "to": 11,
+     "x": 268,
+     "y": 435,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 11,
+     "to": 14,
+     "x": 268,
+     "y": 424,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 14,
+     "to": 18,
+     "x": 271,
+     "y": 435,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 266,
+     "y": 438,
+     "where": "Southern Mori, the Rift Guild"
+    }
+   ]
+  },
+  {
+   "id": "dina_mitsuri",
+   "name": "Dina Mitsuri",
+   "x": 257,
+   "y": 435,
+   "cloak": "#2a5aa8",
+   "skin": "#e0b898",
+   "role": "The Iron Fist of the Rift Guild",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Um. Hello. I am Dina. I train here. If I hit the post too hard, it breaks. I am sorry about the posts.",
+    "They want me to collect fees from the island's merchants. I do not like it. They look at me like I am a storm.",
+    "Cam says I am gentle. Nobody else has ever said so. I would like to keep Cam.",
+    "If you want a real sparring match, ask Jin. I will try to hit softly. I will probably fail."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Heavy unarmed fighter (black hair, blue combat armor; shy and formidable). PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild",
+   "sched": [
+    {
+     "from": 6,
+     "to": 12,
+     "x": 257,
+     "y": 435,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 12,
+     "to": 14,
+     "x": 287,
+     "y": 425,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 14,
+     "to": 18,
+     "x": 253,
+     "y": 438,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 285,
+     "y": 425,
+     "where": "Southern Mori, the Rift Guild"
+    }
+   ]
+  },
+  {
+   "id": "cam_pike",
+   "name": "Cam Pike",
+   "x": 261,
+   "y": 435,
+   "cloak": "#f4f0f8",
+   "skin": "#f0d8c0",
+   "role": "The Emerald Healer of the Rift Guild",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Cam Pike. I look after the guild when it gets bruised, and the island when the island does. Both are very bruised.",
+    "Dina thinks she scares people. She does not. She scares the posts, and the posts are very rude.",
+    "Zelt asks me to heal its soldiers first. I heal whoever is bleeding first. That is the whole rule.",
+    "If you ever need a blessing, ask. If you need a bandage, ask louder. I am usually reading."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Healer and support mage (green hair; purple and white healer uniform), loyal to Dina. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild",
+   "sched": [
+    {
+     "from": 6,
+     "to": 12,
+     "x": 261,
+     "y": 435,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 12,
+     "to": 14,
+     "x": 287,
+     "y": 425,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 14,
+     "to": 18,
+     "x": 257,
+     "y": 438,
+     "where": "Southern Mori, the Rift Guild"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 286,
+     "y": 425,
+     "where": "Southern Mori, the Rift Guild"
+    }
+   ]
+  },
+  {
+   "id": "jin_matchwell",
+   "name": "Jin Matchwell",
+   "x": 286,
+   "y": 437,
+   "cloak": "#5a4a3a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Rift Trials and official battle registrar",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Jin Matchwell, Keeper of the Rift Trials. Every duel in this courtyard is written in my ledger, in ink, with a witness. That is what makes it a duel and not a brawl.",
+    "I have no side. Zelt pays my wage, but the ledger belongs to whoever wins fairly. I make that very clear to everyone, loudly, at least twice a month.",
+    "The Trial Ledger shows each guardian, their style and who has beaten them. It is a good book. I would be sorry to see anyone burn it.",
+    "Challenge a guardian, win cleanly, and I will write your name next to theirs. Lose, and I will write that too. Honestly, I enjoy both entries."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Rift Trials and official battle registrar. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild"
+  },
+  {
+   "id": "gareth_goldshore",
+   "name": "Gareth Goldshore",
+   "x": 287,
+   "y": 431,
+   "cloak": "#b8892a",
+   "skin": "#d8a878",
+   "role": "Representative of Zelt on Mori",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Gareth Goldshore, representative of the Kingdom of Zelt on Mori. Welcome to the southern shore. The embassy is on your left, the barracks on your right and the guild ahead. All of it is, naturally, in the service of peace.",
+    "Prince Henri has the island's best interests at heart. Lower taxes, safer harbors, tidier paperwork. People who say otherwise have not read the paperwork.",
+    "The Rune Guild is a charming group of volunteers. We would hate to see them hurt. That is not a threat. It is a weather report.",
+    "Mori has always been free. We would simply like to make it freer, with better supervision."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Representative of Zelt on Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild"
+  },
+  {
+   "id": "brin_aldermark",
+   "name": "Captain Brin Aldermark",
+   "x": 266,
+   "y": 430,
+   "cloak": "#b8892a",
+   "skin": "#c89468",
+   "role": "Captain of Zelt's garrison on Mori",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Captain Brin Aldermark, Zelt garrison. I count the sentries every morning and again at dusk. The numbers are always right. That is how I know my sentries are bored.",
+    "Orders are to keep the shore calm. Calm is a state I am very good at. Please do not disturb it.",
+    "The guild members are good fighters. If trouble ever comes, I would rather they were behind me than against me. I have said so. Nobody replied."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Captain of Zelt's garrison on Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild"
+  },
+  {
+   "id": "selma_coinwell",
+   "name": "Selma Coinwell",
+   "x": 273,
+   "y": 424,
+   "cloak": "#5a6a3a",
+   "skin": "#e0b898",
+   "role": "Moneylender of Mori's south shore",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Selma Coinwell, moneylender. I keep the island's accounts honest. Loudly.",
+    "Fani owes me, the harbor owes me, half the market owes me. It is a very warm feeling, being owed. I recommend it.",
+    "If you need a loan, I have terms. If you need a lecture about the terms, I have those too."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Moneylender of Mori's south shore. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild"
+  },
+  {
+   "id": "daro_eastwind",
+   "name": "Daro Eastwind",
+   "x": 265,
+   "y": 424,
+   "cloak": "#7a5a3a",
+   "skin": "#c89468",
+   "role": "Shipping merchant of Mori's south shore",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Daro Eastwind, shipping merchant. If the Zelt flag is up, my cargo clears customs in an hour. If the flag is down, in a week. I am a very patriotic man.",
+    "I sell to anyone. That is not disloyalty. That is a business model.",
+    "Silkwood timber, southern fruit, rune stone from the north. Everything has a price. Everything has a better price on a Tuesday."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Shipping merchant of Mori's south shore. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild"
+  },
+  {
+   "id": "pell_marrow",
+   "name": "Pell Marrow",
+   "x": 282,
+   "y": 431,
+   "cloak": "#b8892a",
+   "skin": "#d8a878",
+   "role": "Zelt garrison sentry",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Pell Marrow, Zelt garrison. I stand here. It is a very good post. Nobody has ever hit me here.",
+    "The captain says we guard the embassy. I think we guard the flag. Either way, I keep very still."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Zelt garrison sentry. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild"
+  },
+  {
+   "id": "tavi_rook",
+   "name": "Tavi Rook",
+   "x": 272,
+   "y": 431,
+   "cloak": "#b8892a",
+   "skin": "#e0b898",
+   "role": "Zelt garrison sentry",
+   "where": "Southern Mori, the Rift Guild",
+   "lines": [
+    "Tavi Rook, Zelt garrison. If you have a question, ask the captain. If you have a complaint, ask the captain. If you have a snack, ask me.",
+    "I grew up in Goldwick. I did not expect to guard a harbor this far from the apple stalls."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Zelt garrison sentry. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild"
   }
  ]
 }

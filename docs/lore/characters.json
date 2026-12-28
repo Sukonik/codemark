@@ -14375,6 +14375,175 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Sakura Kikka",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "The Blossom Fist of the Rift Guild.",
+    "unique": "Named by Ari and Nate for the Rift Guild plan.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Miyuki Neko",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "The Thunder Cat of the Rift Guild.",
+    "unique": "Named by Ari and Nate for the Rift Guild plan.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Shio Pinku",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "The Rose Magister of the Rift Guild.",
+    "unique": "Named by Ari and Nate for the Rift Guild plan.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Fani Juhoshu",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "The Golden Gunner of the Rift Guild.",
+    "unique": "Named by Ari and Nate for the Rift Guild plan.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Dina Mitsuri",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "The Iron Fist of the Rift Guild.",
+    "unique": "Named by Ari and Nate for the Rift Guild plan.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Cam Pike",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "The Emerald Healer of the Rift Guild.",
+    "unique": "Named by Ari and Nate for the Rift Guild plan.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Jin Matchwell",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "Keeper of the Rift Trials and official battle registrar.",
+    "unique": "Named by Ari and Nate for the Rift Guild plan.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Gareth Goldshore",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "Representative of Zelt on Mori.",
+    "unique": "A person of southern Mori.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Captain Brin Aldermark",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "Captain of Zelt's garrison on Mori.",
+    "unique": "A person of southern Mori.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Selma Coinwell",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "Moneylender of Mori's south shore.",
+    "unique": "A person of southern Mori.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Daro Eastwind",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "Shipping merchant of Mori's south shore.",
+    "unique": "A person of southern Mori.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Pell Marrow",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "Zelt garrison sentry.",
+    "unique": "A person of southern Mori.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Tavi Rook",
+    "where": "Southern Mori, the Rift Guild",
+    "who": "Zelt garrison sentry.",
+    "unique": "A person of southern Mori.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Rift Guild"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },

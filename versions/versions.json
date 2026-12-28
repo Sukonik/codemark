@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.46.31",
+   "name": "The Rift Guild",
+   "date": "2026-12-28",
+   "commit": "4ab764f",
+   "summary": "Southern Mori is now a settlement with a clear Zelt presence. Walk the Rift Guild Hall, the Zelt Embassy and barracks, a small merchant quarter, the duel courtyard with its registrar, the shooting range, the martial and magic yards and the southern landing, and meet the six Guardians of the Rift going about their day. They are peaceful for now, and the guild does not take members.",
+   "highlights": [
+    "Southern Mori built on the reserved land: guild hall, Zelt Embassy, barracks, merchants, duel courtyard, ranges, yards and landing",
+    "The six Guardians (Sakura, Miyuki, Shio, Fani, Dina and Cam) with daily routines, training and personal grievances",
+    "Jin Matchwell, official battle registrar, and Zelt's Representative, captain and sentries",
+    "A large open battlefield left clear for the later liberation",
+    "Atlas marker and Town Map for the Rift Guild grounds",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "hall-embassy-desktop.png",
+    "martial-yard-desktop.png",
+    "duel-courtyard-desktop.png",
+    "merchant-settlement-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.30",
    "name": "Gold, Blood and Honor",
    "date": "2026-12-28",

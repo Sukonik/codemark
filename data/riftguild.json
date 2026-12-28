@@ -2,7 +2,7 @@
  "_note": "v0.46.23 (DRAFT). Land reserved for the Rift Guild on southern Mori Island. Nothing is built here yet: the Rift Guild Hall, the Zelt Embassy, the training grounds, the barracks, the merchant settlement, the duel courtyard and the occupation battle ground are all planned on these coordinates (x0,y0,x1,y1 tiles). The ferry, the Rune Guild meadow, the lantern trail and the watchtower are untouched. The lane gate (y 442 to 443) is two rows of water away.",
  "id": "rift",
  "name": "The Rift Guild",
- "stage": 0,
+ "stage": 1,
  "land": 988,
  "areas": {
   "east": [
@@ -218,5 +218,83 @@
   "rune_guild",
   "lantern trail",
   "mori_watchtower"
- ]
+ ],
+ "built": {
+  "v0.46.31": [
+   "rift_guild_hall",
+   "zelt_embassy",
+   "rift_barracks",
+   "eastwind_shipping",
+   "coinwell_exchange",
+   "rift_registry"
+  ]
+ },
+ "people": [
+  "sakura_kikka",
+  "miyuki_neko",
+  "shio_pinku",
+  "fani_juhoshu",
+  "dina_mitsuri",
+  "cam_pike",
+  "jin_matchwell"
+ ],
+ "spots": {
+  "martial_a": [
+   252,
+   434
+  ],
+  "martial_b": [
+   257,
+   435
+  ],
+  "martial_c": [
+   253,
+   438
+  ],
+  "magic": [
+   243,
+   435
+  ],
+  "magic_b": [
+   246,
+   437
+  ],
+  "range_a": [
+   268,
+   435
+  ],
+  "range_b": [
+   271,
+   435
+  ],
+  "duel": [
+   284,
+   436
+  ],
+  "hall": [
+   283,
+   425
+  ],
+  "hall2": [
+   287,
+   425
+  ],
+  "porch": [
+   285,
+   425
+  ],
+  "market": [
+   268,
+   424
+  ],
+  "emb": [
+   283,
+   431
+  ],
+  "land": [
+   266,
+   438
+  ]
+ },
+ "membership": "none (the player can not formally join the Rift Guild)"
 }

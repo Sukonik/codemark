@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Rift Guild (v0.46.31)
+
+The Rift Guild.
+
 ## Gold, Blood and Honor (v0.46.30)
 
 Gold, Blood and Honor.
