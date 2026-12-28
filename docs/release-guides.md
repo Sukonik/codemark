@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Travel, Loading and Interface Polish (v0.46.36.10)
+
+Travel, Loading and Interface Polish.
+
 ## The Hollowglass Affair (v0.46.36.9)
 
 The Hollowglass Affair.
