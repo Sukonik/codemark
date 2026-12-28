@@ -490,7 +490,7 @@ export function renderSheet() {
   $('sheetTabs').onclick = e => { const b = e.target.closest('button'); if (b) activate(b.dataset.t); };
   wireTabs($('sheetTabs'), body, sheet.active, activate);
   const tab = sheet.tabs.find(t => t.id === sheet.active);
-  body.onchange = null;
+  body.onchange = null; body.onkeydown = null;
   body.innerHTML = tab.render();
   tab.bind && tab.bind(body);
   body.scrollTop = keep; sheet.shown = sheet.active;
@@ -768,18 +768,20 @@ function wdWhere(st) {
 // v0.44.6: clothing and swim shops get a fitting mirror. Click a style to see it on you or a follower before you buy it.
 const shopTry = { style: null, person: 'you' };
 function fitRoomData(cfg) {
-  const offers = (cfg.sells || []).map(o => ({ o, st: Object.keys(o.give || {}).map(k => G.WD().styles.find(s => s.item === k)).find(Boolean) })).filter(x => x.st);
+  const offers = (cfg.sells || []).filter(o => Object.keys(o.give || {}).length === 1 && Object.values(o.give)[0] === 1).map(o => ({ o, st: G.WD().styles.find(s => s.item === Object.keys(o.give)[0]) })).filter(x => x.st);
+  // Multi-outfit bundles belong in the Buy list, never masquerade as their first style.
+  const seen = new Set(); offers.splice(0, offers.length, ...offers.filter(x => !seen.has(x.st.id) && seen.add(x.st.id)));
   return offers.length ? { offers } : null;
 }
 function fitRoomHtml(kind, fit) {
   const people = G.wardrobePeople(); if (!people.includes(shopTry.person)) shopTry.person = 'you';
   const cur = fit.offers.find(x => x.st.id === shopTry.style) || fit.offers.find(x => G.styleFits(x.st, shopTry.person)) || fit.offers[0]; shopTry.style = cur.st.id;
-  const first = id => id === 'you' ? 'You' : G.wardrobeName(id).split(' ')[0], price = o => G.stallDeal(o.price, kind), fits = G.styleFits(cur.st, shopTry.person), own = G.styleOwned(cur.st);
+  const first = id => id === 'you' ? 'You' : G.wardrobeName(id).split(' ')[0], price = o => G.stallDeal(o.price, kind), fits = G.styleFits(cur.st, shopTry.person), own = G.styleOwned(cur.st), lock = G.thStandWhy(cur.o);
   return `<div class="fit-room r-card" style="padding:12px"><b>Fitting mirror</b><small> Tap a look to see it on ${shopTry.person === 'you' ? 'you' : esc(first(shopTry.person))} before you buy.</small>
     <div class="fit-people">${people.map(id => `<button class="${id === shopTry.person ? 'primary' : 'ghost'}" data-fitperson="${id}">${esc(first(id))}</button>`).join('')}</div>
-    <div class="wd-mirror" style="margin:6px 0"><canvas class="wd-big" data-fitbig="${cur.st.id}" width="128" height="128" aria-label="${esc(first(shopTry.person))} in the ${esc(cur.st.name)}"></canvas><div class="wd-mirror-info"><span class="r-badge ${own ? 'kin' : ''}">${own ? 'Owned' : 'Trying on'}</span><h3>${esc(cur.st.name)}</h3><p>${esc(cur.st.blurb)}</p>${fits ? '' : `<p class="wd-where">This one does not fit ${esc(first(shopTry.person))}. Pick another look.</p>`}
-      <div class="btns">${own ? `<button class="primary" data-fitwear="${cur.st.id}" ${fits ? '' : 'disabled'}>Wear it now</button>` : `<button class="primary" data-buy="${cur.o.id}" ${G.S.gold >= price(cur.o) && fits ? '' : 'disabled'}>Buy for ${price(cur.o)} gold</button>`}</div></div></div>
-    <ul class="fit-grid">${fit.offers.map(({ o, st }) => `<li><div class="fit-card${st.id === cur.st.id ? ' sel' : ''}" data-try="${st.id}" role="button" tabindex="0" aria-pressed="${st.id === cur.st.id}"><canvas data-fitprev="${st.id}" width="72" height="72"></canvas><b>${esc(st.name)}</b><small>${G.styleOwned(st) ? 'Owned' : price(o) + ' gold'}</small></div></li>`).join('')}</ul></div>`;
+    <div class="wd-mirror" style="margin:6px 0"><canvas class="wd-big" data-fitbig="${cur.st.id}" width="128" height="128" aria-label="${esc(first(shopTry.person))} in the ${esc(cur.st.name)}"></canvas><div class="wd-mirror-info"><span class="r-badge ${own ? 'kin' : ''}">${own ? 'Owned' : 'Trying on'}</span><h3>${esc(cur.st.name)}</h3><p>${esc(cur.st.blurb)}</p>${fits ? '' : `<p class="wd-where">This one does not fit ${esc(first(shopTry.person))}. You can still buy it for someone else.</p>`}
+      <div class="btns">${own ? `<button class="primary" data-fitwear="${cur.st.id}" ${fits ? '' : 'disabled'}>Wear it now</button>` : `<button class="primary" data-buy="${cur.o.id}" ${G.S.gold >= price(cur.o) && !lock ? '' : 'disabled'}>Buy outfit · ${price(cur.o)} gold</button>`}</div></div></div>
+    <ul class="fit-grid">${fit.offers.map(({ o, st }) => `<li><div class="fit-card${st.id === cur.st.id ? ' sel' : ''}" data-try="${st.id}" role="button" tabindex="0" aria-pressed="${st.id === cur.st.id}"><canvas data-fitprev="${st.id}" width="72" height="72"></canvas><b>${esc(st.name)}</b><small>${G.styleOwned(st) ? 'Owned' : price(o) + ' gold'}</small></div><button class="ghost" data-buy="${o.id}" aria-label="Buy ${esc(st.name)} for ${price(o)} gold" ${G.styleOwned(st) || G.S.gold < price(o) || G.thStandWhy(o) ? 'disabled' : ''}>${G.styleOwned(st) ? 'Owned' : 'Buy · ' + price(o) + ' gold'}</button></li>`).join('')}</ul></div>`;
 }
 function drawFitRoom(body) {
   const big = body.querySelector('canvas[data-fitbig]'); if (big) wdDrawTo(big, shopTry.person, G.WD().styles.find(s => s.id === big.dataset.fitbig), null);
@@ -789,8 +791,8 @@ function drawFitRoom(body) {
 // icon tabs pick the set, filters split what you own from what is for sale, and every card says Wearing, Owned or its price.
 let wdFilter = 'all', wdTry = null;
 function wdDrawTo(cv, person, st, color) {
-  if (!cv || !st) return; const rec = G.outfitPreview(person, st, color || null); if (!rec) return;
-  try { const f = v6frame(rec, 'idle', 0), c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height); c.imageSmoothingEnabled = false; c.drawImage(f, 0, 0, cv.width, cv.height); } catch (e) { /* no preview */ }
+  if (!cv || !st) return;
+  try { const rec = G.outfitPreview(person, st, color || null); if (!rec) return; const f = v6frame(rec, 'idle', 0), c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height); c.imageSmoothingEnabled = false; c.drawImage(f, 0, 0, cv.width, cv.height); } catch (e) { /* no preview */ }
 }
 function presetsHtml() {
   const first = id => id === 'you' ? 'You' : G.wardrobeName(id).split(' ')[0], sets = G.WD().sets, ic = id => sets.find(s => s.id === id)?.icon || '';
@@ -2159,6 +2161,34 @@ function bindSave() {
 }
 
 // ---------- places ----------
+function bindShopTrade(body, kind, cfg) {
+  const act = e => {
+    const button = e.target.closest('button'); if (button?.disabled) return;
+    const tr = e.target.closest('[data-try]'), fp = e.target.closest('[data-fitperson]'), fw = e.target.closest('[data-fitwear]');
+    if (tr) { shopTry.style = tr.dataset.try; renderSheet(); return; }
+    if (fp) { shopTry.person = fp.dataset.fitperson; renderSheet(); return; }
+    if (fw) {
+      const st = G.WD().styles.find(x => x.id === fw.dataset.fitwear);
+      const ok = st && G.setOutfit(shopTry.person, st.set, st.id);
+      toast(ok ? `Wearing ${st.name}.` : 'This outfit does not fit the selected person.', ok ? 'good' : ''); renderSheet(); return;
+    }
+    const cs = e.target.closest('[data-clothes-sell]');
+    if (cs) {
+      const row = G.clothingResale(kind).find(r => r.id === cs.dataset.clothesSell);
+      const r = G.sellClothing(kind, cs.dataset.clothesSell, cs.dataset.n === 'all' ? row?.count : 1);
+      toast(r.msg, r.ok ? 'gold' : ''); refreshHud(); renderSheet(); return;
+    }
+    const bb = e.target.closest('[data-buy]');
+    if (bb) { const r = G.shopPurchase(kind, bb.dataset.buy); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); return; }
+    const s = e.target.closest('[data-sell]'), of = e.target.closest('[data-offer]');
+    if (of && G.buyOffer(kind, of.dataset.offer)) { toast(`Bought ${G.item(of.dataset.offer).name}`, 'good'); refreshHud(); renderSheet(); return; }
+    if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const gold = G.sell(id, n, kind); if (gold) toast(`+${gold} gold`, 'gold'); G.checkDeeds(); refreshHud(); renderSheet(); }
+  };
+  body.onclick = act;
+  body.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-try]')) { e.preventDefault(); act(e); } };
+  // A missing preview must never prevent the purchase controls being bound.
+  drawFitRoom(body);
+}
 export function openShop(kind) {
   const cfg = G.D.biz.shops[kind];
   if (!G.shopOpen(kind)) return dialog([[cfg.keeper, cfg.closed || 'Closed for now.']]);   // v0.46.6: opening hours
@@ -2182,26 +2212,13 @@ export function openShop(kind) {
       const rel = G.innOffers(kind).map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold · ${o.blurb}</small></span><button data-offer="${o.item}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
       const mkt = G.marketOn() && G.marketShop(kind);
       const fit = fitRoomData(cfg), fitHtml = fit ? fitRoomHtml(kind, fit) : '';
-      const buyRows = cfg.sells.filter(o => !fit?.offers.some(x => x.o === o)).map(o => { const lock = G.thStandWhy(o), pr = G.stallDeal(o.price, kind); return `<li class="row"><span class="grow"><b>${o.name}</b><small>${pr} gold${mkt ? ' (Market Day)' : pr < o.price ? ' (Valcrest discount)' : ''}${lock ? ' · ' + esc(lock) : ''}</small></span><button data-buy="${o.id}" ${G.S.gold >= pr && !lock ? '' : 'disabled'}>Buy</button></li>`; }).join('');
-      return `${fitHtml}${G.marketShop(kind) ? `<p class="note"><b>${G.marketOn() ? 'Market Day today!' : 'Market Day in ' + G.marketDaysLeft() + ' day' + (G.marketDaysLeft() === 1 ? '' : 's') + '.'}</b> ${G.marketOn() ? 'Stalls are cheaper and pay more.' : 'Every ' + G.MK().every + ' days the plaza stalls sell cheaper and pay more.'}</p>` : ''}<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${rel ? `<h3 class="section">Gifts for your companions</h3><ul class="list">${rel}</ul>` : ''}${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
+      const resale = fit ? G.clothingResale(kind) : [];
+      const resaleHtml = fit ? `<h3 class="section">Sell spare outfits</h3><p class="note">Keep one copy of every outfit. Spare copies sell for 25% of the standard price; exclusive gifts stay yours.</p>${resale.length ? '<ul class="list">' + resale.map(r => `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${r.count} spare · ${r.price} gold each</small></span><button data-clothes-sell="${r.id}" data-n="1">Sell 1</button><button class="ghost" data-clothes-sell="${r.id}" data-n="all">Sell ${r.count} spare · ${r.count * r.price} gold</button></li>`).join('') + '</ul>' : '<p class="empty">No spare outfits to sell.</p>'}` : '';
+      const buyRows = cfg.sells.filter(o => !fit?.offers.some(x => x.o === o)).map(o => { const clothes = Object.keys(o.give || {}).map(id => G.WD().styles.find(st => st.item === id)), owned = clothes.length && clothes.every(Boolean) && clothes.every(G.styleOwned), lock = G.thStandWhy(o) || (owned ? 'Already owned' : ''), pr = G.stallDeal(o.price, kind), contents = clothes.length > 1 && clothes.every(Boolean) ? ' · Includes: ' + clothes.map(st => esc(st.name)).join(', ') : ''; return `<li class="row"><span class="grow"><b>${o.name}</b><small>${pr} gold${mkt ? ' (Market Day)' : pr < o.price ? ' (Valcrest discount)' : ''}${lock ? ' · ' + esc(lock) : ''}${contents}</small></span><button data-buy="${o.id}" ${G.S.gold >= pr && !lock ? '' : 'disabled'}>Buy</button></li>`; }).join('');
+      return `<p class="note"><b>Your gold: ${G.nfmt(G.S.gold)}</b></p>${fitHtml}${resaleHtml}${G.marketShop(kind) ? `<p class="note"><b>${G.marketOn() ? 'Market Day today!' : 'Market Day in ' + G.marketDaysLeft() + ' day' + (G.marketDaysLeft() === 1 ? '' : 's') + '.'}</b> ${G.marketOn() ? 'Stalls are cheaper and pay more.' : 'Every ' + G.MK().every + ' days the plaza stalls sell cheaper and pay more.'}</p>` : ''}<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${rel ? `<h3 class="section">Gifts for your companions</h3><ul class="list">${rel}</ul>` : ''}${buyRows ? `<h3 class="section">${fit ? 'Bundles and other goods' : 'Buy'}</h3><ul class="list">${buyRows}</ul>` : ''}
         ${cfg.buys.length ? `<p style="margin-top:12px">Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to what you get.</p>` : ''}`;
     },
-    bind: body => { drawFitRoom(body); body.onclick = e => {
-      { const tr = e.target.closest('[data-try]'), fp = e.target.closest('[data-fitperson]'), fw = e.target.closest('[data-fitwear]');
-        if (tr) { shopTry.style = tr.dataset.try; renderSheet(); return; } if (fp) { shopTry.person = fp.dataset.fitperson; renderSheet(); return; }
-        if (fw) { const st = G.WD().styles.find(x => x.id === fw.dataset.fitwear); if (st && G.setOutfit(shopTry.person, st.set, st.id)) toast(`${G.wardrobeName(shopTry.person).split(' ')[0]} puts on the ${st.name.toLowerCase()}.`, 'good'); renderSheet(); return; } }
-      const s = e.target.closest('[data-sell]'), bb = e.target.closest('[data-buy]'), of = e.target.closest('[data-offer]');
-      if (of && G.buyOffer(kind, of.dataset.offer)) { toast(`Bought ${G.item(of.dataset.offer).name}`, 'good'); refreshHud(); renderSheet(); }
-      if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const g = G.sell(id, n, kind); if (g) { toast(`+${g} gold`, 'gold'); if (cfg.teahaven || cfg.perk || cfg.beast) renderSheet(); } G.checkDeeds(); }
-      if (bb) {
-        const o = cfg.sells.find(x => x.id === bb.dataset.buy);
-        if (!G.thStandWhy(o) && G.spend(G.stallDeal(o.price, kind))) {
-          if (o.give) Object.entries(o.give).forEach(([k, n]) => G.give(k, n));
-          if (o.heal) { G.S.hp = G.S.maxHp; toast('Fully healed', 'good'); }
-          refreshHud(); renderSheet();
-        }
-      }
-    } },
+    bind: body => bindShopTrade(body, kind, cfg),
   }]), ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.legends ? [legendsTab(cfg.legends)] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.ruin ? [ruinTab()] : []), ...(cfg.caravan ? [ledgerTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(cfg.beast ? [bfTab(cfg.beast)] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.destination && G.D.venues?.types?.[cfg.destination] ? 'inside' : cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // v0.40.9.4: the Inside tab of a destination, and a way back to a given tab of any shop
