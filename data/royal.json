@@ -86,5 +86,42 @@
   "messenger": "dalan_wrenfield",
   "blacksmith": "brann_hammerfield",
   "strategist": "rachel_greenstone"
+ },
+ "householdStatuses": {
+  "_note": "Political and household classifications only (the same framework in Markmel, Fau and Zelt). Planned for the royal releases; not active yet.",
+  "mistress": {
+   "loyalty": "the player personally",
+   "privileges": [
+    "royal protection",
+    "estate ownership eligibility"
+   ],
+   "rank": 2
+  },
+  "courtesan": {
+   "loyalty": "the court and the sovereign",
+   "privileges": [
+    "palace accommodation",
+    "limited royal privileges"
+   ],
+   "rank": 1
+  },
+  "royal_advisor": {
+   "loyalty": "the government",
+   "privileges": [
+    "Council participation"
+   ]
+  },
+  "noblewoman": {
+   "loyalty": "independent",
+   "privileges": [
+    "property without royal authority"
+   ]
+  },
+  "exile": {
+   "loyalty": "independent",
+   "privileges": [
+    "relocation outside the kingdom"
+   ]
+  }
  }
 }

@@ -61,5 +61,50 @@
    ],
    "plan": "Fertile farmland, a small vineyard, a freshwater pond, a strategic trade road and space for future estate construction."
   }
- ]
+ ],
+ "built": {
+  "v0.46.30": [
+   "ivy_manor",
+   "ivy_council",
+   "ivy_servants",
+   "ivy_guardhouse",
+   "gold_house",
+   "gold_warehouse",
+   "gold_stalls",
+   "disputed_farmhouse"
+  ]
+ },
+ "outcomes": {
+  "goldleaf": [
+   "claim_goldleaf",
+   "houseGoldleafFavor"
+  ],
+  "ivycourt": [
+   "claim_ivycourt",
+   "houseIvycourtFavor"
+  ],
+  "reconcile": [
+   "housesReconciled",
+   "houseGoldleafFavor",
+   "houseIvycourtFavor"
+  ],
+  "buy": [
+   "disputeOwned"
+  ]
+ },
+ "futureInfluence": [
+  "Central Territory town allegiances",
+  "military recruitment and supplies",
+  "royal treasury and commerce",
+  "political endorsements",
+  "estate ownership",
+  "alternative royal household candidates"
+ ],
+ "queenCandidates": {
+  "cana_ivycourt": "The Emerald Queen",
+  "romina_ivycourt": "The Ruby Queen",
+  "ona_goldleaf": "The Knight Queen",
+  "pri_goldleaf": "The Golden Queen",
+  "_note": "All four stay eligible through the established romance and royal ascension systems. Their allegiance in the continental war will depend on their relationship with the player and the estate outcome."
+ }
 }

@@ -1451,6 +1451,26 @@
    "unique": true,
    "furnish": true,
    "blurb": "The shared house of the Rune Guild, built on the east side of the meadow. Free to stay in. Rest and sleep here, keep your things here, furnish it, and share the table with Yu, Mara, Rai and Sia. It does not count against your estates."
+  },
+  {
+   "id": "dm_disputed_estate",
+   "name": "The Disputed Estate",
+   "place": "central_territories",
+   "rect": [
+    630,
+    811,
+    6,
+    4
+   ],
+   "size": "medium",
+   "price": 0,
+   "seller": "Hollis Sealwright",
+   "prebuilt": "disputed_farmstead",
+   "grant": "disputeOwned",
+   "needFlag": "disputeOwned",
+   "unique": true,
+   "furnish": true,
+   "blurb": "The farmstead between the Goldleaf Estate and Ivycourt Manor: fertile fields, a small vineyard, a pond and the trade road. Yours if you bought it from both houses. The Hollowell family still farm it."
   }
  ],
  "blueprints": [
@@ -3031,6 +3051,25 @@
    "stages": [
     {
      "name": "Finished by Benji's crew",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "disputed_farmstead",
+   "name": "The Disputed Farmstead",
+   "sizes": [
+    "medium"
+   ],
+   "level": 2,
+   "roof": "#6a7a5a",
+   "site": "dm_disputed_estate",
+   "blurb": "A grey-stone farmhouse with a green roof, a vineyard, a pond and fields. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished and kept",
      "needs": {},
      "xp": 0,
      "minutes": 0
