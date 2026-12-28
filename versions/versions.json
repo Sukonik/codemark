@@ -4,7 +4,7 @@
    "version": "v0.46.36.5",
    "name": "Terrain Streaming",
    "date": "2026-12-29",
-   "commit": "pending",
+   "commit": "2c89def",
    "summary": "A lag fix. Crossing a region or town boundary used to build tens of thousands of terrain tiles and hundreds of tree and rock sprites in a single moment. The game now loads small chunks of terrain around the camera, prepares the next ones ahead of time, reuses them when you cross back, and spreads the work across frames.",
    "highlights": [
     "Terrain loads in small 24 by 24 chunks around the camera instead of whole-width bands",
