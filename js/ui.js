@@ -89,7 +89,7 @@ function runExport(kind, o) {
   img.onload = () => { const cv = document.createElement('canvas'); cv.width = cv.height = 512; cv.getContext('2d').drawImage(img, 0, 0, 512, 512); URL.revokeObjectURL(url); cv.toBlob(b => saveBlob(b, base + '-crest.png')); };
   img.src = url;
 }
-function saveBlob(b, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); toast('Saved ' + name, 'good'); }
+function saveBlob(b, name) { const a = document.createElement('a'), url = URL.createObjectURL(b); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); toast('Saved ' + name, 'good'); }
 export function showCreator(onDone) {
   const C = G.D.crest, LD = G.lookData();
   $('title').hidden = true; $('creator').hidden = false;
