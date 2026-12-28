@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.46.36.5",
+   "name": "Terrain Streaming",
+   "date": "2026-12-29",
+   "commit": "pending",
+   "summary": "A lag fix. Crossing a region or town boundary used to build tens of thousands of terrain tiles and hundreds of tree and rock sprites in a single moment. The game now loads small chunks of terrain around the camera, prepares the next ones ahead of time, reuses them when you cross back, and spreads the work across frames.",
+   "highlights": [
+    "Terrain loads in small 24 by 24 chunks around the camera instead of whole-width bands",
+    "Nearby areas are prepared ahead of time and reused when you cross back",
+    "Trees, rocks and crops appear a few at a time, nearest first; people's art upgrades gradually",
+    "Ordinary crossings build at most 576 tiles per update instead of 22,080",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "after-crossing-desktop.png",
+    "goldwick-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.36.4",
    "name": "Estate Residents",
    "date": "2026-12-29",

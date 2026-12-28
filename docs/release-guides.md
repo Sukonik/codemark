@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Terrain Streaming (v0.46.36.5)
+
+Terrain Streaming.
+
 ## Estate Residents (v0.46.36.4)
 
 Estate Residents.
