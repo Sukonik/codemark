@@ -2484,6 +2484,90 @@
     "Behind the lock, a long room with thirty-two hooks along the wall and thirty-two training staves, each worn smooth in a different place. A mantis is carved into the lintel.",
     "A rule is painted above the door: We defend Markmel. We do not do other people's errands."
    ]
+  },
+  {
+   "id": "sign_hol_panel",
+   "x": 422,
+   "y": 767,
+   "toast": "A new clue is recorded in your MarkBook.",
+   "title": "Damaged crate panel",
+   "needFlag": "holTem",
+   "needText": "A cracked panel of wood leans against the workshop wall. It looks like scrap. Kengo might say more.",
+   "setFlag": "holPanel",
+   "lines": [
+    "A cracked crate panel, scorched at one corner. Stenciled on the inside: CERAMIC BATH FILTERS AND MINERAL SALTS. Beneath it, in Kengo's tidy pencil: copied from the manifest on the underside.",
+    "Ward allocation: twelve. Remaining stock: private account. The pencil has been pressed so hard it tore the wood."
+   ]
+  },
+  {
+   "id": "sign_hol_receipts",
+   "x": 471,
+   "y": 757,
+   "toast": "A new clue is recorded in your MarkBook.",
+   "title": "Delivery receipts",
+   "needFlag": "holKengo",
+   "needText": "A stack of Moonwater delivery receipts sits on a shelf. You have no reason to read them yet.",
+   "setFlag": "holReceipts",
+   "lines": [
+    "Chihiro's estate receipts for the year. Most are rice, linen and lamp oil. One page is different: a shipment of ceramic bath filters, delivered to Moonwater in twelve crates. The manifest listed forty.",
+    "Twenty-eight crates were signed for by a trading alias, Kuromatsu Trading, and went somewhere else. The receipt does not say where."
+   ]
+  },
+  {
+   "id": "sign_hol_ledger",
+   "x": 376,
+   "y": 722,
+   "toast": "A new clue is recorded in your MarkBook.",
+   "title": "Customs ledger",
+   "needFlag": "holReceipts",
+   "needText": "Sora Minato keeps the customs ledger under her arm. You have a reason to ask, but not yet a reason she would accept.",
+   "setFlag": "holLedger",
+   "lines": [
+    "The customs ledger, open to a page marked with a ribbon. A royal clearance is stamped across the entry. Beneath it, a second signature on the receiving line: Kuromatsu Trading. The ink is different.",
+    "Sora's note in the margin: damaged cores, short by twenty-eight crates, refused to be signed for by the escort. Stones signed away by the alias instead."
+   ]
+  },
+  {
+   "id": "sign_hol_ward_1",
+   "x": 385,
+   "y": 719,
+   "toast": "A new clue is recorded in your MarkBook.",
+   "title": "Harbor ward post",
+   "needFlag": "holHenri",
+   "needText": "Gaku and Kengo have marked this for later. You are not ready to touch it yet.",
+   "setFlag": "holWard1",
+   "lines": [
+    "The harbor ward post: a squat stone pillar with a seam of dull glass along its base. One of the Hollowglass cores inside is cracked, and a small Zelt seal is cut into its edge. Gaku's sand binds it quiet, and Kengo's wedges hold it still.",
+    "Isolating a core does not repair the ward. It stops the seal from being used. That is the first thing, and the cheapest."
+   ]
+  },
+  {
+   "id": "sign_hol_ward_2",
+   "x": 401,
+   "y": 714,
+   "toast": "A new clue is recorded in your MarkBook.",
+   "title": "Palace ward vault",
+   "needFlag": "holWard1",
+   "needText": "Gaku and Kengo have marked this for later. You are not ready to touch it yet.",
+   "setFlag": "holWard2",
+   "lines": [
+    "The palace ward vault, under a plain grate. The core here hums out of tune. The control seal on it is the same Zelt pattern. You and Kengo cut it free and set it in a lead-lined box.",
+    "Isolating a core does not repair the ward. It stops the seal from being used. That is the first thing, and the cheapest."
+   ]
+  },
+  {
+   "id": "sign_hol_ward_3",
+   "x": 433,
+   "y": 739,
+   "toast": "A new clue is recorded in your MarkBook.",
+   "title": "Temple ward stone",
+   "needFlag": "holWard2",
+   "needText": "Gaku and Kengo have marked this for later. You are not ready to touch it yet.",
+   "setFlag": "holWards",
+   "lines": [
+    "The temple ward stone, ringed with prayer ribbons. The last compromised core. Gaku seals it in sand and Akito's people carry it to the vault in the Cedarveil gallery. The wards will hold, but they are thinner than anyone would like.",
+    "Isolating a core does not repair the ward. It stops the seal from being used. That is the first thing, and the cheapest."
+   ]
   }
  ],
  "stones": [

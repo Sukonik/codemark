@@ -2184,7 +2184,10 @@ export class WorldScene extends Phaser.Scene {
     dialog(L([line]), () => toast(`${n.name.split(' ')[0]} updated your map`, 'gold')); return true;
   }
 
+  // v0.46.36.9: a person who gives a run of cases (npc.questChain) moves on to the next case during play, not only after a reload. The scene keeps its own copy of each person, so the copy follows the data.
+  syncChainOf(n) { G.syncQuestChains(); const d = G.D.npcs.npcs.find(x => x.id === n.id); if (d?.questChain && d.quest !== n.quest) n.quest = d.quest; }
   talk(n) {
+    this.syncChainOf(n);
     const m = G.meet(n.id); this.time.delayedCall(2600, () => { const r = G.followerReact(n.id); if (r) subtitle(r.name, r.line, { kind: 'companion' }); });   // v0.40.9.3: a companion adds a thought
     if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
@@ -3466,6 +3469,7 @@ export class WorldScene extends Phaser.Scene {
     n.rkey = key; n.s.setPosition(pt.x, pt.y).setDepth(pt.y).setVisible(true); n.restAt = at.why || '';
   }
   updateQuestNpcs() {
+    G.syncQuestChains(); for (const n of this.npcs) if (n.questChain) this.syncChainOf(n);
     for (const n of this.npcs) {
       if (G.waitingAt(n.id)) { n.s.setVisible(true).setAlpha(1); continue; }
       if (n.needsFlag || n.hideFlag) { if (!G.partyIds().includes(n.id)) n.s.setVisible((!n.needsFlag || !!G.S.flags[n.needsFlag]) && !(n.hideFlag && G.S.flags[n.hideFlag])); continue; }   // v0.14.2: the Salt-Knight appears on the docks once he has pledged

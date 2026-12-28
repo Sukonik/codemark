@@ -1629,6 +1629,18 @@
     "type": "flag",
     "id": "mantisCedarveil"
    }
+  },
+  {
+   "id": "quest:hollowglass_affair",
+   "category": "quest",
+   "name": "The Hollowglass Affair",
+   "icon": "book",
+   "description": "Learn the three truths behind the cargo that did not match its manifest.",
+   "text": "The Hollowglass Affair. Three truths, a handful of cores, and Tem Ogi, who is not required to forgive anyone.",
+   "when": {
+    "type": "flag",
+    "id": "hollowglassDone"
+   }
   }
  ],
  "box": {
