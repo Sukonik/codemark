@@ -4,7 +4,7 @@
    "version": "v0.46.36.7",
    "name": "Sea Routes and World Map",
    "date": "2026-12-29",
-   "commit": "pending",
+   "commit": "8de46ff",
    "summary": "The sea routes between Kingdoms 8, 9 and 10 are open: a stone block that closed the Southern Sea is now the wide Melos Strait, and the Heron Passage is wider. The World Map labels every kingdom with its number and crest, names sea passages and docks as you zoom, and has Find Kingdom buttons.",
    "highlights": [
     "Melos Strait opens the Southern Sea to Kingdom 10 (28 tiles wide)",
