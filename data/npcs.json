@@ -22606,7 +22606,73 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG Kingdom 9 ninja village",
-   "guild": "kunai"
+   "guild": "kunai",
+   "quest": "shadows_southern_crown",
+   "stages": [
+    {
+     "if": [
+      "kunaiSouthNet"
+     ],
+     "unless": [
+      "tsuSaidNet"
+     ],
+     "set": [
+      "tsuSaidNet"
+     ],
+     "lines": [
+      [
+       "Tsu Yakushi",
+       "The network is running. Kuri sends a note on Mondays, Ka on Thursdays and Tem whenever a ship worries her. You are always welcome to read them."
+      ],
+      [
+       "Tsu Yakushi",
+       "If you have news from the south, come and tell me over tea. I will listen. The Guild is a place to think, not a place to be told."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "curtainKnown"
+     ],
+     "unless": [
+      "tsuSaidCurtain"
+     ],
+     "set": [
+      "tsuSaidCurtain"
+     ],
+     "lines": [
+      [
+       "Tsu Yakushi",
+       "A syndicate behind the Council's seal, with a royal patron in the south. Ray Mercer was right to be careful. I am glad you took it to the Queen."
+      ],
+      [
+       "Tsu Yakushi",
+       "The Guild does not take sides in Markmel. But we remember who was kind to a stranger. I will tell Kuri."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "moriLiberated"
+     ],
+     "unless": [
+      "tsuSaidMori"
+     ],
+     "set": [
+      "tsuSaidMori"
+     ],
+     "lines": [
+      [
+       "Tsu Yakushi",
+       "Mori is free. Sakura wrote me herself. She said you broke her stance and her pride, in that order, and she was grateful for the first."
+      ],
+      [
+       "Tsu Yakushi",
+       "A free island is a good ally. Thank you."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "elder_mori",
@@ -23354,7 +23420,49 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 kunai guild",
    "guild": "kunai",
-   "traveler": true
+   "traveler": true,
+   "stages": [
+    {
+     "atQuest": [
+      "shadows_southern_crown",
+      2
+     ],
+     "set": [
+      "kunaiKa"
+     ],
+     "lines": [
+      [
+       "Ka Raiden",
+       "Kuri said I might see you. Aye. I have counted wagons on the southern roads for a month. Unmarked, closed, heavy."
+      ],
+      [
+       "Ka Raiden",
+       "Three of them went into Markmel at dawn without stopping at the gate. That is not a thing a merchant does. Talk to Tem. She has the ships."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "kunaiSouthNet"
+     ],
+     "unless": [
+      "kaSaidNet"
+     ],
+     "set": [
+      "kaSaidNet"
+     ],
+     "lines": [
+      [
+       "Ka Raiden",
+       "The southern roads are quieter since you started asking. Whoever is moving wagons knows somebody is watching."
+      ],
+      [
+       "Ka Raiden",
+       "Keep an eye on the east wall of Markmel. And a better eye on the west. That is all I will say."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "kuri_seiren",
@@ -23378,7 +23486,49 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 kunai guild",
    "guild": "kunai",
-   "traveler": true
+   "traveler": true,
+   "stages": [
+    {
+     "atQuest": [
+      "shadows_southern_crown",
+      1
+     ],
+     "set": [
+      "kunaiKuri"
+     ],
+     "lines": [
+      [
+       "Kuri Seiren",
+       "Tsu sent you. Good. I have been hearing a sound under the market noise for weeks: soldiers' boots in civilian shoes, and money moving at night."
+      ],
+      [
+       "Kuri Seiren",
+       "Nobody in Lyceria is involved. But nobody in the south seems willing to say what is happening. Ask Ka. He walks the roads."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "kunaiSouthNet"
+     ],
+     "unless": [
+      "kuriSaidNet"
+     ],
+     "set": [
+      "kuriSaidNet"
+     ],
+     "lines": [
+      [
+       "Kuri Seiren",
+       "You built the network faster than I thought possible. I am a little proud and a little worried. Those are usually the same feeling."
+      ],
+      [
+       "Kuri Seiren",
+       "If you ever want to rehearse a lie before telling it, come to me. I will make it look true."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "shiko_kageshi",
@@ -23426,7 +23576,32 @@
    ],
    "tags": "original fantasy RPG Kingdom 9 kunai guild",
    "guild": "kunai",
-   "traveler": true
+   "traveler": true,
+   "stages": [
+    {
+     "atQuest": [
+      "shadows_southern_crown",
+      3
+     ],
+     "set": [
+      "kunaiTem"
+     ],
+     "lines": [
+      [
+       "Tem Ogi",
+       "I am a member of the Kunai Guild, and I will say so to anyone. But I should tell you that I am not sure where my heart sits on the south, either."
+      ],
+      [
+       "Tem Ogi",
+       "I have grievances with Queen Mari, personal and unresolved. And I have a friend in Prince Henri, who once stood up for me when nobody else did. I do not want to be unfair to either of them."
+      ],
+      [
+       "Tem Ogi",
+       "What I can tell you: there is an order inside Markmel's walls, calling itself the Shadow Mantis. Two estates, one on the east wall and one on the west. They are not an enemy. They are not exactly a friend. If you go, go with open eyes."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "dan_smithton",
@@ -28393,6 +28568,25 @@
        "You beat me. I will say it again, so it sinks in. Ask me to join you from the Followers menu, and I will say yes before you finish the sentence."
       ]
      ]
+    },
+    {
+     "atQuest": [
+      "shadows_southern_crown",
+      5
+     ],
+     "set": [
+      "kunaiRift"
+     ],
+     "lines": [
+      [
+       "Sakura Kikka",
+       "Kunai Guild? Tsu Yakushi sent you? I know the name. Everybody respects Tsu."
+      ],
+      [
+       "Sakura Kikka",
+       "Yes. The Rift Guild is on the island and ninjas are ninjas. If the Guild wants a friend in southern Mori, here is one. Not an informant. A friend."
+      ]
+     ]
     }
    ],
    "hideFlag": "moriHostile_sakura_kikka"
@@ -28465,6 +28659,28 @@
        "Miyuki Neko",
        "I lost, fair and square. Ask me to join you. I promise I will only borrow things I can return."
       ]
+     ]
+    },
+    {
+     "atQuest": [
+      "shadows_southern_crown",
+      5
+     ],
+     "set": [
+      "kunaiRift"
+     ],
+     "lines": [
+      [
+       "Miyuki Neko",
+       "Tsu's guild? Hm. I have heard of the Kunai. I am not sure whose side I am on today. But I like cats and I like cunning. We have that in common."
+      ],
+      [
+       "Miyuki Neko",
+       "If you want news from the south shore, I will send you a lightning bolt with a note. It will be annoying."
+      ]
+     ],
+     "unless": [
+      "moriHostile_miyuki_neko"
      ]
     }
    ],
@@ -29215,6 +29431,28 @@
        "Take this to Sia. She has the arrows and the nerve to use them."
       ]
      ]
+    },
+    {
+     "atQuest": [
+      "shadows_southern_crown",
+      5
+     ],
+     "set": [
+      "kunaiRift"
+     ],
+     "lines": [
+      [
+       "Emi Ferncrest",
+       "The Kunai Guild sends news? Two short and one long, then. Good."
+      ],
+      [
+       "Emi Ferncrest",
+       "While the Zelt flag is up, the south shore is quiet and loud at the same time. I will pass what I hear on. Tell Tsu the harbor is not as sleepy as it looks."
+      ]
+     ],
+     "if": [
+      "moriOccupied"
+     ]
     }
    ]
   },
@@ -29550,6 +29788,443 @@
       [
        "Satoru Hanamura",
        "The crates in the yard are tagged with a small black pine. Three of them hold the Chairman's private deliveries. Open them, and then see Reika. Please be quick. The guards change at the bell."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gin_silverhart",
+   "name": "Gin Silverhart de Fau",
+   "x": 763,
+   "y": 856,
+   "cloak": "#2a3a6a",
+   "skin": "#e0b898",
+   "role": "Master swordsman of the Silver Moon Company",
+   "where": "The Silver Moon Company, Fau",
+   "lines": [
+    "Gin Silverhart de Fau. Master swordsman, retired from nothing. I am only resting between wars.",
+    "General Godric says I could have been a general. I said generals do paperwork. He had no answer.",
+    "Come to the courtyard. Hit me. If you can, I will buy you a drink. If you cannot, you buy."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Master swordsman of the Silver Moon Company. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Fau Silver Moon Company",
+   "sched": [
+    {
+     "from": 6,
+     "to": 12,
+     "x": 763,
+     "y": 856,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 12,
+     "to": 14,
+     "x": 780,
+     "y": 857,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 14,
+     "to": 19,
+     "x": 768,
+     "y": 861,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 19,
+     "to": 6,
+     "x": 768,
+     "y": 857,
+     "where": "The Silver Moon Company, Fau"
+    }
+   ],
+   "quest": "smc_gin",
+   "stages": [
+    {
+     "atQuest": [
+      "smc_gin",
+      1
+     ],
+     "set": [
+      "smc_gin_on"
+     ],
+     "lines": [
+      [
+       "Gin Silverhart de Fau",
+       "Talk to me when you are ready, and bring your sword. I will bring a yawn."
+      ]
+     ]
+    }
+   ],
+   "spar": {
+    "key": "smc_gin",
+    "need": "smc_gin_on",
+    "done": "smcGinSpar"
+   }
+  },
+  {
+   "id": "kaga_vermilion",
+   "name": "Kaga Vermilion de Fau",
+   "x": 774,
+   "y": 860,
+   "cloak": "#7a2a2a",
+   "skin": "#d8a878",
+   "role": "Heavy martial fighter of the Silver Moon Company",
+   "where": "The Silver Moon Company, Fau",
+   "lines": [
+    "Kaga Vermilion! Silver Moon Company, strongest arms in Fau and happiest stomach!",
+    "Vera Ironspur says I charge like a stampede. She means it as a compliment. I choose to hear it that way.",
+    "Arm wrestle me, spar me or feed me. I am open to all three."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Heavy martial fighter of the Silver Moon Company. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Fau Silver Moon Company",
+   "sched": [
+    {
+     "from": 6,
+     "to": 11,
+     "x": 774,
+     "y": 860,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 11,
+     "to": 14,
+     "x": 780,
+     "y": 857,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 14,
+     "to": 18,
+     "x": 764,
+     "y": 860,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 780,
+     "y": 857,
+     "where": "The Silver Moon Company, Fau"
+    }
+   ],
+   "quest": "smc_kaga",
+   "stages": [
+    {
+     "atQuest": [
+      "smc_kaga",
+      1
+     ],
+     "set": [
+      "smc_kaga_on"
+     ],
+     "lines": [
+      [
+       "Kaga Vermilion de Fau",
+       "Talk to me when you are ready. I will wait. I may eat."
+      ]
+     ]
+    }
+   ],
+   "spar": {
+    "key": "smc_kaga",
+    "need": "smc_kaga_on",
+    "done": "smcKagaSpar"
+   }
+  },
+  {
+   "id": "tsuki_nightveil",
+   "name": "Tsuki Nightveil de Fau",
+   "x": 790,
+   "y": 845,
+   "cloak": "#2a2a46",
+   "skin": "#e0b898",
+   "role": "Night guard of the Silver Moon Company",
+   "where": "The Silver Moon Company, Fau",
+   "lines": [
+    "Tsuki Nightveil. I walk the poor districts at night so the people who live there do not have to.",
+    "Nobody notices a guard who is doing her job. It is a sort of freedom.",
+    "If you see a shadow on the roof, it is probably me. Wave. I will pretend not to see."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Night guard of the Silver Moon Company. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Fau Silver Moon Company",
+   "sched": [
+    {
+     "from": 6,
+     "to": 18,
+     "x": 790,
+     "y": 845,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 748,
+     "y": 849,
+     "where": "The Silver Moon Company, Fau"
+    }
+   ],
+   "quest": "smc_tsuki",
+   "stages": [
+    {
+     "atQuest": [
+      "smc_tsuki",
+      1
+     ],
+     "set": [
+      "smc_tsuki_on"
+     ],
+     "lines": [
+      [
+       "Tsuki Nightveil de Fau",
+       "Come after dark. I will be on the south road. Wait at the two lanterns I light."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "shadows_southern_crown",
+      6
+     ],
+     "set": [
+      "kunaiTsuki"
+     ],
+     "lines": [
+      [
+       "Tsuki Nightveil",
+       "Kunai Guild. I have heard of Tsu. Everyone who walks at night has."
+      ],
+      [
+       "Tsuki Nightveil",
+       "I see wagons without marks and soldiers with the wrong boots. I can tell you what I see, and you can tell Tsu. I do not work for anyone. I only like a clear street."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toshi_blacksteel",
+   "name": "Toshi Blacksteel de Fau",
+   "x": 768,
+   "y": 861,
+   "cloak": "#3a3a48",
+   "skin": "#c89468",
+   "role": "Drillmaster of the Silver Moon Company",
+   "where": "The Silver Moon Company, Fau",
+   "lines": [
+    "Toshi Blacksteel. Formation, discipline and boots polished to a shine. In that order.",
+    "General Hospin says discipline is a kindness to the soldier. I think he is right, and I have never told him so.",
+    "If the line holds, everyone goes home. That is the whole of my philosophy."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Drillmaster of the Silver Moon Company. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Fau Silver Moon Company",
+   "sched": [
+    {
+     "from": 6,
+     "to": 12,
+     "x": 768,
+     "y": 861,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 12,
+     "to": 14,
+     "x": 780,
+     "y": 857,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 14,
+     "to": 18,
+     "x": 764,
+     "y": 860,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 763,
+     "y": 856,
+     "where": "The Silver Moon Company, Fau"
+    }
+   ],
+   "quest": "smc_toshi",
+   "stages": [
+    {
+     "atQuest": [
+      "smc_toshi",
+      1
+     ],
+     "set": [
+      "smc_toshi_on"
+     ],
+     "lines": [
+      [
+       "Toshi Blacksteel de Fau",
+       "The posts are in the yard south of the hall. First, second, third. Salute at each. I will know if you skip."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shin_clearblade",
+   "name": "Shin Clearblade de Fau",
+   "x": 768,
+   "y": 857,
+   "cloak": "#e0e4f0",
+   "skin": "#e0b898",
+   "role": "Investigator of the Silver Moon Company",
+   "where": "The Silver Moon Company, Fau",
+   "lines": [
+    "Shin Clearblade. I investigate things for the Company, and for anybody who asks nicely and pays on time.",
+    "Ray Mercer's methods are very good. I have been taking notes, and not only on his coat.",
+    "I believe in clues, receipts and sleeping at night. Most days I get two of the three."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Investigator of the Silver Moon Company. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Fau Silver Moon Company",
+   "sched": [
+    {
+     "from": 6,
+     "to": 12,
+     "x": 768,
+     "y": 857,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 12,
+     "to": 18,
+     "x": 790,
+     "y": 845,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "x": 763,
+     "y": 856,
+     "where": "The Silver Moon Company, Fau"
+    }
+   ],
+   "quest": "smc_shin",
+   "stages": [
+    {
+     "atQuest": [
+      "smc_shin",
+      1
+     ],
+     "set": [
+      "smc_shin_on"
+     ],
+     "lines": [
+      [
+       "Shin Clearblade de Fau",
+       "I will tell you where to look. Three clues, around the Company grounds. Do not touch them until you have read them."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tae_brightwell",
+   "name": "Tae Brightwell de Fau",
+   "x": 780,
+   "y": 857,
+   "cloak": "#e8e0d0",
+   "skin": "#e0b898",
+   "role": "Innkeeper and fighter of the Silver Moon Company",
+   "where": "The Silver Moon Company, Fau",
+   "lines": [
+    "Tae Brightwell, proprietor of the Silver Blossom Inn. Soup, beds and a back room for people with troubles.",
+    "I can fight, if I must, but I cook better. Most people prefer it that way.",
+    "If the Company is the sword of Fau, the inn is its pantry. Both are essential."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Innkeeper and fighter of the Silver Moon Company. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Fau Silver Moon Company",
+   "sched": [
+    {
+     "from": 6,
+     "to": 22,
+     "x": 780,
+     "y": 857,
+     "where": "The Silver Moon Company, Fau"
+    },
+    {
+     "from": 22,
+     "to": 6,
+     "x": 768,
+     "y": 857,
+     "where": "The Silver Moon Company, Fau"
+    }
+   ],
+   "quest": "smc_tae",
+   "stages": [
+    {
+     "atQuest": [
+      "smc_tae",
+      1
+     ],
+     "set": [
+      "smc_tae_on"
+     ],
+     "lines": [
+      [
+       "Tae Brightwell de Fau",
+       "Bring me six grain and two venison. I will not ask where you got them."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "smc_tae",
+      2
+     ],
+     "has": {
+      "grain": 6,
+      "venison": 2
+     },
+     "take": {
+      "grain": 6,
+      "venison": 2
+     },
+     "set": [
+      "smcTaeSoup"
+     ],
+     "lines": [
+      [
+       "Tae Brightwell",
+       "Six grain and two venison. That is a proper pantry. Thank you."
       ]
      ]
     }

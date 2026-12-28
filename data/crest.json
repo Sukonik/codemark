@@ -1605,6 +1605,18 @@
     "type": "flag",
     "id": "fortuneDone"
    }
+  },
+  {
+   "id": "quest:shadows_southern_crown",
+   "category": "quest",
+   "name": "Shadows of the Southern Crown",
+   "icon": "tower",
+   "description": "Establish a southern network with the Kunai Guild.",
+   "text": "Shadows of the Southern Crown. The network runs from Kagemori to the south.",
+   "when": {
+    "type": "flag",
+    "id": "kunaiSouthNet"
+   }
   }
  ],
  "box": {

@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.46.36",
+   "name": "The Silver Moon Company",
+   "date": "2026-12-29",
+   "commit": "b909015",
+   "summary": "Fau's Silver Moon Company opens its doors south of the city: six companions with daily routines and a personal trial each, from real-time spars to a silent night watch, and recruitment after you pass. In Kagemori, Tsu Yakushi starts Shadows of the Southern Crown, a southern intelligence network through the Kunai Guild with Tem's first warning about the Shadow Mantis, a southern affairs board, drills and returning conversations.",
+   "highlights": [
+    "The Silver Moon Company Hall and Silver Blossom Inn in Fau, with Gin, Kaga, Tsuki, Toshi, Shin and Tae",
+    "A personal trial for each: two real-time spars, a night watch, drill posts, clues and a meal; they join afterwards",
+    "Pair banter with May Coldstone and Vera Ironspur",
+    "Shadows of the Southern Crown: Kuri, Ka and Tem keep their homes; lookouts in Fau, Zelt and Mori; contact with the Rift Guild and Tsuki",
+    "Tem stays a Kunai member, with her own doubts about Mari and her friendship with Henri; the first warning about the Shadow Mantis",
+    "Kagemori: a southern affairs board, drills, a briefing room and returning conversations",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "silver-moon-hall2-desktop.png",
+    "company-yard-desktop.png",
+    "spar-gin-mid-desktop.png",
+    "kagemori-board-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.35",
    "name": "The Crown Behind the Curtain",
    "date": "2026-12-28",

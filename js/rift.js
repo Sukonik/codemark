@@ -56,7 +56,12 @@ export function moriWatch(sc) {
   if (S.flags.moriGarrison && left.length) { const duo = left.includes('dina_mitsuri') && left.includes('cam_pike'); const next = left.find(id => id !== 'cam_pike' || !duo) && (duo ? 'duo_dina' : left[0]); return beginBattle(sc, next); }
   if (S.flags.moriGarrison && S.flags.moriGuardsDown && !S.flags.moriCommanderDown) beginBattle(sc, 'commander');
 }
-const curtainOf = key => G.D.curtain?.battles?.[key];
+const curtainOf = key => G.D.curtain?.battles?.[key] || G.D.silvermoon?.battles?.[key];
+// a named NPC who offers a real-time spar once their quest has asked for it (the Silver Moon Company)
+export function sparTalk(sc, n) {
+  const sp = n.spar, S = G.S; if (!sp || !S.flags[sp.need] || S.flags[sp.done] || busy || sc.jonFight || sc.sailing || G.inDungeon() || near(sc, 200)) return false;
+  beginBattle(sc, sp.key); return true;
+}
 function beginBattle(sc, key) {
   const C = G.D.rift, S = G.S, B = key === 'commander' ? C.mori.commander : curtainOf(key) || C.trials[key], def = B.def, from = spot(S.pos, 3) || spot(S.pos, 2) || { x: S.pos.x + 70, y: S.pos.y };
   busy = true; sc.riftBattle = key; const m = S.mori, other = key === 'dina_mitsuri' ? 'cam_pike' : key === 'cam_pike' ? 'dina_mitsuri' : null;

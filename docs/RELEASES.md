@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.36 The Silver Moon Company** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36/) · [guide](release-guides.md#the-silver-moon-company-v04636)) 2026-12-29. v0.46.36: The Silver Moon Company.
+
 **v0.46.35 The Crown Behind the Curtain** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.35/) · [guide](release-guides.md#the-crown-behind-the-curtain-v04635)) 2026-12-28. v0.46.35: The Crown Behind the Curtain.
 
 **v0.46.34.2 The Harvest of Kings** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.34.2/) · [guide](release-guides.md#the-harvest-of-kings-v046342)) 2026-12-28. v0.46.34.2: The Harvest of Kings.
@@ -948,7 +950,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.35) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.36) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.36** The Silver Moon Company | 2026-12-29 | The Silver Moon Company: six Fau companions, Shadows of the Southern Crown and Kagemori southern affairs | [Play](https://sukonik.github.io/codemark/versions/v0.46.36/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36/m/) | [source](https://github.com/Sukonik/codemark/commit/b909015) |
 | **v0.46.35** The Crown Behind the Curtain | 2026-12-28 | The Crown Behind the Curtain: Case VI, the Black Ledger and The Southern Fortune | [Play](https://sukonik.github.io/codemark/versions/v0.46.35/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.35/m/) | [source](https://github.com/Sukonik/codemark/commit/df994d6) |
 | **v0.46.34.2** The Harvest of Kings | 2026-12-28 | The Harvest of Kings: supply agreements with the eight Kingdom 8 estates and the neutral towns | [Play](https://sukonik.github.io/codemark/versions/v0.46.34.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.34.2/m/) | [source](https://github.com/Sukonik/codemark/commit/ce74ee6) |
 | **v0.46.34.1** The Six Neutral Towns | 2026-12-28 | The Six Neutral Towns: representatives, guard captains, regional reputation and political leans | [Play](https://sukonik.github.io/codemark/versions/v0.46.34.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.34.1/m/) | [source](https://github.com/Sukonik/codemark/commit/ede5b7f) |

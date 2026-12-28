@@ -15246,6 +15246,342 @@
     "everyMs": 6000,
     "amount": 4
    }
+  },
+  {
+   "id": "gin_silverhart",
+   "needsFlag": "smc_gin_done",
+   "needsWhy": "Finish Gin's trial at the Silver Moon Company first",
+   "perk": {
+    "swordDmg": 3,
+    "luckPct": 2
+   },
+   "perkText": "Gin hits 3 harder with a sword and has a little luck. He fights best when he looks like he is not trying.",
+   "role": "combat",
+   "roleLabel": "Lazy master swordsman",
+   "join": "Gin Silverhart de Fau. You beat me, so I owe you a drink and an answer. Yes, I will come.",
+   "advice": [],
+   "buffName": "Resting Blade",
+   "buffText": "Gin hits 3 harder with a sword and has a little luck. He fights best when he looks like he is not trying.",
+   "talk": {
+    "join": [
+     "Gin Silverhart de Fau. You beat me, so I owe you a drink and an answer. Yes, I will come.",
+     "I am not as lazy as I look. I am exactly as lazy as I want to look. There is a difference.",
+     "General Godric says I waste my talent. I say I am saving it for something that deserves it.",
+     "If we meet a good opponent, point them out. If we meet a good meal, point it out faster.",
+     "I was a soldier once. Then I was a different kind of soldier. Now I just enjoy the road.",
+     "Do not follow me into a fight. Follow me out of it. It is safer, and I need witnesses.",
+     "Kaga will say I am slow. Please tell him slow is just fast that has thought it over.",
+     "Right. Lead on. I will be right behind you, looking bored."
+    ],
+    "kinship": [
+     "You never asked me to be a hero. That is why I am willing to be one.",
+     "I told May Coldstone you had a good stance. She said that is a compliment from me. I said it is, rarely.",
+     "I have been in four armies and one very comfortable tavern. You are the first person I would follow out of any of them.",
+     "When this is over, I want to teach you the one trick that I never taught anyone."
+    ],
+    "romance": [
+     "I am not good at being serious. Around you, I keep wanting to be.",
+     "Sit with me on the roof tonight. I will bring the wine and keep the jokes to a minimum.",
+     "I mended your cloak while you slept. It is not very neat. It is only very careful.",
+     "A lazy man can still be devoted. It just takes him longer to say so.",
+     "I used to think the sword was my whole life. Then you laughed at a joke of mine, and the sword got a rival.",
+     "Stay. I will do the dishes. I will even do them properly."
+    ],
+    "later": {
+     "any": [
+      "Another quiet morning. I am turning into a man who enjoys them.",
+      "General Godric sent a note. It said, Come home. I wrote back, I am home. He did not reply."
+     ],
+     "kinship": [
+      "I told Tae you are the only one who can drag me out of bed before noon. She asked for lessons."
+     ],
+     "romance": [
+      "I wrote your name on a paper lantern and let it go over the river. It is probably in Zelt by now."
+     ]
+    }
+   },
+   "weapon": "sword",
+   "hit": 8,
+   "everyMs": 800
+  },
+  {
+   "id": "kaga_vermilion",
+   "needsFlag": "smc_kaga_done",
+   "needsWhy": "Finish Kaga's trial at the Silver Moon Company first",
+   "perk": {
+    "meleeDmg": 2,
+    "unarmedDmg": 3
+   },
+   "perkText": "Kaga hits 2 harder in melee and 3 harder unarmed. He is loud, strong and always hungry.",
+   "role": "combat",
+   "roleLabel": "Cheerful heavy fighter",
+   "join": "Kaga Vermilion! You beat me and now I want to be on your side. Is that how it works? That is how it works!",
+   "advice": [],
+   "buffName": "Stampede",
+   "buffText": "Kaga hits 2 harder in melee and 3 harder unarmed. He is loud, strong and always hungry.",
+   "talk": {
+    "join": [
+     "Kaga Vermilion! You beat me and now I want to be on your side. Is that how it works? That is how it works!",
+     "I am strong, I am loud and I eat everything. Please do not leave me in charge of a pantry.",
+     "Vera says I charge like a stampede. I say a stampede has a point. So do I.",
+     "I have never lost a fight I did not enjoy. This was the first one I enjoyed losing.",
+     "If anyone threatens you, tell me. I will stand in front and say hello with my fists.",
+     "I know I am young. I know I am loud. I also know when to be quiet. It is just rare.",
+     "Gin says I should think before I swing. I have thought. Swinging was better.",
+     "Alright! Lead on! I will carry the heavy things!"
+    ],
+    "kinship": [
+     "You laughed at my jokes even when they were bad. Nobody does that. I might cry.",
+     "I told Vera you were the best captain I have had. She said, you have only had two. I said, still.",
+     "I ate your rations by accident. I am sorry. I will hunt a bigger deer.",
+     "You always save me the last dumpling. I notice. I always notice."
+    ],
+    "romance": [
+     "I am bad at being quiet and worse at being gentle. You make both seem possible.",
+     "Walk with me by the river. I will not shout. I will try. Please be patient.",
+     "I made you a bracelet from three spare buttons and a piece of wire. It is lopsided. I think it is beautiful.",
+     "Everyone says I am too much. You are the only one who says I am just enough.",
+     "My heart is as big as my appetite and twice as loud. It says your name, mostly.",
+     "Stay. I will be loud. I will be loyal. I will be here."
+    ],
+    "later": {
+     "any": [
+      "I ate four bowls of Tae's soup today. She counted. She was not angry. I think she was impressed.",
+      "Vera says I have grown. I measured. I have not. She meant something else, I think."
+     ],
+     "kinship": [
+      "I practiced being quiet for a whole hour. It was the longest hour of my life. I did it for you."
+     ],
+     "romance": [
+      "I wrote you a song. It has one note and four words. The words are your name. The note is very loud."
+     ]
+    }
+   }
+  },
+  {
+   "id": "tsuki_nightveil",
+   "needsFlag": "smc_tsuki_done",
+   "needsWhy": "Finish Tsuki's trial at the Silver Moon Company first",
+   "perk": {
+    "nightDmg": 3,
+    "defense": 1
+   },
+   "perkText": "Tsuki hits 3 harder after dark and takes 1 less damage. She is silent and almost always one step ahead.",
+   "role": "combat",
+   "roleLabel": "Stealth guard",
+   "join": "Tsuki Nightveil. You caught me on my own rooftop. I will go with you, and you will not hear me do it.",
+   "advice": [],
+   "buffName": "Night Watch",
+   "buffText": "Tsuki hits 3 harder after dark and takes 1 less damage. She is silent and almost always one step ahead.",
+   "talk": {
+    "join": [
+     "Tsuki Nightveil. You caught me on my own rooftop. I will go with you, and you will not hear me do it.",
+     "I guard the poorer streets because nobody else will. If you need an extra pair of eyes, I will lend mine.",
+     "I am quiet, not cold. There is a difference. Please remember it.",
+     "Night is when the city tells the truth. I listen. It is surprisingly honest.",
+     "Shin tells me I should rest. I say rest is for people who are not needed after dark.",
+     "If I disappear, I am scouting. If I do not come back, check the rooftops.",
+     "I do not talk about the past. It talks about me when it likes. I let it.",
+     "Right. Lead on. I will take the shadows."
+    ],
+    "kinship": [
+     "You always say goodnight to the guards on the night shift. They notice. So do I.",
+     "I found you a better route through the alleys. Do not ask how many people I frightened.",
+     "Nobody has ever waited up for me. You did, once. I did not say anything. I have not forgotten.",
+     "There are two sorts of silence. Yours is the safe kind."
+    ],
+    "romance": [
+     "I am not good at saying things. I am excellent at standing nearby. Is that enough?",
+     "Come up to the roof tonight. I will not talk. We will watch the lanterns together.",
+     "I left a single white petal on your windowsill. That is as loud as I get.",
+     "In the dark, I am sure of everything. Around you, I am sure of one thing, and I am happy.",
+     "Everyone says the night is lonely. You have made it less so.",
+     "Stay. I will be very quiet about how much it matters."
+    ],
+    "later": {
+     "any": [
+      "I walked the old streets alone tonight. It was quiet. I missed your footsteps.",
+      "Shin says I smile more. I told him to stop looking."
+     ],
+     "kinship": [
+      "I told the night shift your name. They saluted. I did not stop them."
+     ],
+     "romance": [
+      "I carved a tiny crescent moon into the roof tile above your window. It is the only thing I have ever signed."
+     ]
+    }
+   },
+   "weapon": "dagger",
+   "hit": 7,
+   "everyMs": 750
+  },
+  {
+   "id": "toshi_blacksteel",
+   "needsFlag": "smc_toshi_done",
+   "needsWhy": "Finish Toshi's trial at the Silver Moon Company first",
+   "perk": {
+    "defense": 2,
+    "meleeDmg": 1
+   },
+   "perkText": "Toshi takes 2 less damage and hits 1 harder in melee. His formations raise the party's morale.",
+   "role": "combat",
+   "roleLabel": "Disciplined drillmaster",
+   "join": "Toshi Blacksteel. I lost with honor, which is the only way to lose. I will serve with you, in good order.",
+   "advice": [],
+   "buffName": "Good Order",
+   "buffText": "Toshi takes 2 less damage and hits 1 harder in melee. His formations raise the party's morale.",
+   "talk": {
+    "join": [
+     "Toshi Blacksteel. I lost with honor, which is the only way to lose. I will serve with you, in good order.",
+     "I am not stern. I am prepared. The difference is largely cosmetic.",
+     "General Hospin tells me discipline is a form of care. I wish I had said it first.",
+     "If I say form up, form up. If I say run, I will explain later, in a very organized way.",
+     "I count the steps from the gate to the wall. It calms me. I count yours now, too.",
+     "Kaga is loud. Gin is lazy. Shin is thorough. I am the one who makes sure they all arrive.",
+     "I carry spare bandages, spare boots and spare patience. I am running low on the third.",
+     "Understood. Lead on. I will keep the column."
+    ],
+    "kinship": [
+     "You never waste anyone's time. I respect that more than I can say.",
+     "I have started saying good morning to the soldiers. They do not know what to make of it.",
+     "You ask my opinion before you decide. Few commanders do. Most of them regret it later. You will not.",
+     "I laid out your equipment this morning. It is polished. It is not showing off. It is only correct."
+    ],
+    "romance": [
+     "I am not a man for speeches. I prefer actions. Here is an action: I would like to walk beside you for a long time.",
+     "Dine with me tonight. I booked the quiet corner. I even rehearsed.",
+     "I mended the lining of your coat. The stitches are exactly even. I am a little proud.",
+     "In formation, I always know where everyone is. Around you, I always know where you are. It is not the same, and I like it better.",
+     "Discipline has taught me everything except what to do when you smile.",
+     "Stay. I will count the days. I do not mind counting them."
+    ],
+    "later": {
+     "any": [
+      "Drill went well today. Kaga fell asleep standing. I was impressed.",
+      "Hospin sent a note about the morale reports. I wrote, Excellent. He wrote, Is that all? I wrote, Yes."
+     ],
+     "kinship": [
+      "I wrote a commendation for you. I filed it under things I would rather not say aloud."
+     ],
+     "romance": [
+      "I memorized the pattern of your steps. If I am ever lost, I will find you by them."
+     ]
+    }
+   },
+   "weapon": "sword",
+   "hit": 7,
+   "everyMs": 900
+  },
+  {
+   "id": "shin_clearblade",
+   "needsFlag": "smc_shin_done",
+   "needsWhy": "Finish Shin's trial at the Silver Moon Company first",
+   "perk": {
+    "swordDmg": 2,
+    "luckPct": 2
+   },
+   "perkText": "Shin hits 2 harder with a sword and spots lucky finds. He writes everything down.",
+   "role": "combat",
+   "roleLabel": "Young investigator and swordsman",
+   "join": "Shin Clearblade. You solved my case and beat me in the courtyard. I would like to see what you do next.",
+   "advice": [],
+   "buffName": "Sharp Eyes",
+   "buffText": "Shin hits 2 harder with a sword and spots lucky finds. He writes everything down.",
+   "talk": {
+    "join": [
+     "Shin Clearblade. You solved my case and beat me in the courtyard. I would like to see what you do next.",
+     "I am a good investigator and a decent swordsman. Mostly I am curious. It has not killed me yet.",
+     "I keep notes. Do not read them. They contain opinions about people I like.",
+     "If we find a clue, tell me before you touch it. If we find a corpse, tell me after.",
+     "Ray Mercer is very good. I try not to be jealous. I am very bad at it.",
+     "I believe in receipts, patterns and snacks. In roughly that order.",
+     "Tsuki says I think too much. Tsuki has not thought about it very much.",
+     "Right. Lead on. I will take notes."
+    ],
+    "kinship": [
+     "You always say what you saw, not what you assume. That is rarer than good aim.",
+     "I wrote a very long report about you. It is entirely complimentary. I am a little embarrassed.",
+     "You listened to my theory about the missing ledger and did not laugh. Thank you.",
+     "If the world were all as honest as you, I would be out of work. I would be delighted."
+    ],
+    "romance": [
+     "I investigate everything. I cannot investigate why I like you. It does not hold up as a case.",
+     "Take a walk with me tonight. I will not mention a single clue.",
+     "I left a small note in your pocket. It is a riddle. The answer is your name.",
+     "I solved a lot of mysteries. You are the one I would like to keep unsolved.",
+     "In a good detective story, the detective always notices the one person they should have noticed first.",
+     "Stay. I would like to know what happens next. I think it is something good."
+    ],
+    "later": {
+     "any": [
+      "Another clue, another receipt, another cup of tea. A good week.",
+      "Ray Mercer sent a polite note. I framed it. Do not tell him."
+     ],
+     "kinship": [
+      "I solved the Case of the Missing Spoon. It was in my pocket. You laughed. It was worth it."
+     ],
+     "romance": [
+      "I numbered the days since we met. I stopped at one hundred. I am going to start again, in a more romantic way."
+     ]
+    }
+   },
+   "weapon": "sword",
+   "hit": 7,
+   "everyMs": 850
+  },
+  {
+   "id": "tae_brightwell",
+   "needsFlag": "smc_tae_done",
+   "needsWhy": "Finish Tae's trial at the Silver Moon Company first",
+   "perk": {
+    "unarmedDmg": 2,
+    "xp_cooking": 15
+   },
+   "perkText": "Tae hits 2 harder unarmed and earns 15 percent more Cooking XP. Warm, bossy and surprisingly fierce.",
+   "role": "combat",
+   "roleLabel": "Innkeeper and fighter",
+   "join": "Tae Brightwell. You ate three bowls of my soup and beat me in the courtyard. Of course I will come.",
+   "advice": [],
+   "buffName": "Hot Soup",
+   "buffText": "Tae hits 2 harder unarmed and earns 15 percent more Cooking XP. Warm, bossy and surprisingly fierce.",
+   "talk": {
+    "join": [
+     "Tae Brightwell. You ate three bowls of my soup and beat me in the courtyard. Of course I will come.",
+     "I run the Silver Blossom Inn and I train the Company's tougher recruits. The two jobs overlap more than you think.",
+     "If the road is hard, I will cook. If the fight is hard, I will help. I do both, and well.",
+     "I carry a ladle. It is not a weapon. It is a very good ladle that is occasionally a weapon.",
+     "Gin will tell you I am too busy. Gin is lazy. I am simply efficient.",
+     "I keep a list of people who owe me a meal. You are at the top of the list I am most fond of.",
+     "If the inn burns down, I will rebuild it. If you burn it down, I will make you rebuild it. Fairly.",
+     "Right. Lead on. I will pack the pantry."
+    ],
+    "kinship": [
+     "You always thank the cook. It is the best habit anyone ever had. Keep it.",
+     "I told Toshi you were the sort of person who stays after the dishes. He said, there is a sort? I said, yes.",
+     "You remember which spices I like. That is, frankly, devotion.",
+     "The inn is quieter without you. It is not as good. I tell the regulars it is the weather."
+    ],
+    "romance": [
+     "I feed everyone. It is easy. I have never found it easy to say what I want. You make it feel possible.",
+     "Dine with me on the roof tonight. I will cook. You will pretend not to be impressed.",
+     "I made you a small pot of tea. It is the way my mother made it, which she never taught anyone.",
+     "People think the cook is the one who gives. I think the cook is the one who is fed, if she is lucky. You feed me.",
+     "My heart is a lot like my kitchen. It is warm, a little chaotic and always open.",
+     "Stay. I will make the soup. You make the plan. Between us, we will manage."
+    ],
+    "later": {
+     "any": [
+      "I made Kaga a double portion. He cried. I made him eat it anyway.",
+      "The regulars ask about you. I say you are off saving something. It is not a lie."
+     ],
+     "kinship": [
+      "I saved the heel of the loaf for you. I would never do that for anyone else. I wrote it on the board."
+     ],
+     "romance": [
+      "I painted your name on the inn sign, very small, in the corner. Nobody has noticed. It is mine."
+     ]
+    }
+   }
   }
  ],
  "dance": {
@@ -16253,6 +16589,178 @@
      [
       "Fani",
       "It is a very different amount."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "gin_silverhart",
+   "b": "may_coldstone",
+   "talks": [
+    [
+     [
+      "Gin",
+      "May, you look tired."
+     ],
+     [
+      "May",
+      "I have been drilling. Some of us work."
+     ],
+     [
+      "Gin",
+      "I am supporting the work. Spiritually."
+     ],
+     [
+      "May",
+      "I will try not to be moved."
+     ]
+    ],
+    [
+     [
+      "May",
+      "You have not drawn your sword in three days."
+     ],
+     [
+      "Gin",
+      "I do not need to. I have a reputation."
+     ],
+     [
+      "May",
+      "That is exactly what a lazy man would say."
+     ],
+     [
+      "Gin",
+      "Exactly. I am in character."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "kaga_vermilion",
+   "b": "vera_ironspur",
+   "talks": [
+    [
+     [
+      "Kaga",
+      "Vera, I had four breakfasts."
+     ],
+     [
+      "Vera",
+      "You are a stampede with a stomach."
+     ],
+     [
+      "Kaga",
+      "Is that a compliment?"
+     ],
+     [
+      "Vera",
+      "It is a fact. You may take it as you like."
+     ]
+    ],
+    [
+     [
+      "Vera",
+      "You charged again."
+     ],
+     [
+      "Kaga",
+      "It worked!"
+     ],
+     [
+      "Vera",
+      "It worked on a scarecrow."
+     ],
+     [
+      "Kaga",
+      "It was a very scary scarecrow."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "shin_clearblade",
+   "b": "tsuki_nightveil",
+   "talks": [
+    [
+     [
+      "Shin",
+      "Tsuki, you were on the roof again."
+     ],
+     [
+      "Tsuki",
+      "I was watching."
+     ],
+     [
+      "Shin",
+      "You were watching me investigate."
+     ],
+     [
+      "Tsuki",
+      "You were doing it wrong. I did not want to interrupt."
+     ]
+    ],
+    [
+     [
+      "Tsuki",
+      "I found a clue."
+     ],
+     [
+      "Shin",
+      "Where?"
+     ],
+     [
+      "Tsuki",
+      "In your pocket. It is a button."
+     ],
+     [
+      "Shin",
+      "That is not a clue."
+     ],
+     [
+      "Tsuki",
+      "Everything is a clue if you are patient."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "toshi_blacksteel",
+   "b": "tae_brightwell",
+   "talks": [
+    [
+     [
+      "Toshi",
+      "The soup is at exactly the right temperature."
+     ],
+     [
+      "Tae",
+      "You timed it?"
+     ],
+     [
+      "Toshi",
+      "I time everything. It is how I show affection."
+     ],
+     [
+      "Tae",
+      "Then I am very much affectionately timed."
+     ]
+    ],
+    [
+     [
+      "Tae",
+      "You have not eaten."
+     ],
+     [
+      "Toshi",
+      "I am on duty."
+     ],
+     [
+      "Tae",
+      "Duty can wait for a bowl of soup."
+     ],
+     [
+      "Toshi",
+      "I will log it as a tactical pause."
      ]
     ]
    ]
