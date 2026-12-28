@@ -1183,16 +1183,6 @@
    ]
   },
   {
-   "id": "sign_rift_stakes",
-   "x": 274,
-   "y": 421,
-   "title": "Surveyors' stakes",
-   "lines": [
-    "Painted stakes and rope mark out a wide green shore south of the Silkwood road. A weathered board is nailed to the nearest stake: LAND HELD IN RESERVE. Enquire at Mori Harbor.",
-    "Nobody has built here yet. The grass is thick, the sea is close, and the whole shoreline is open to the south."
-   ]
-  },
-  {
    "id": "sign_ledger_lamp",
    "x": 547,
    "y": 800,
@@ -1603,32 +1593,6 @@
    ]
   },
   {
-   "id": "sign_rune_cy_post",
-   "x": 275,
-   "y": 377,
-   "title": "The training post",
-   "needFlag": "runeGuildBuilt",
-   "needText": "A cleared patch of the meadow with stakes and string. The builders are not finished here.",
-   "lines": [
-    "A tall oak post, scarred by a hundred sword blades. A chalk tally runs up one side. The top line reads: Mara, 412. Below it, in a different hand: Yu, 411.",
-    "Rai's note, pinned beside it: The post is not a competitor."
-   ],
-   "toast": "You look over the guild courtyard."
-  },
-  {
-   "id": "sign_rune_cy_board",
-   "x": 282,
-   "y": 377,
-   "title": "The courtyard notice board",
-   "needFlag": "runeGuildBuilt",
-   "needText": "A cleared patch of the meadow. The builders are not finished here.",
-   "lines": [
-    "Notices for the whole guild: Duty rota (Sia, Mara, Rai, Yu), repairs (Benji's crew, by appointment), and in thick chalk: Evening meal in the Rune House, everyone, no exceptions.",
-    "At the bottom, someone has added: Recovery contracts are posted at the Ruin Recovery Office. Sia would like the maps back, please."
-   ],
-   "toast": "You read the courtyard notices."
-  },
-  {
    "id": "sign_md_notice",
    "x": 419,
    "y": 731,
@@ -1867,6 +1831,112 @@
    "lines": [
     "Under the farmhouse floor, a tin box: a deed signed by both the late Baroness and the late Alder, leaving the estate to the Hollowell family to farm in perpetuity, with half the profit to each house.",
     "Neither house knew it existed, and each house's own copy is missing the last page."
+   ]
+  },
+  {
+   "id": "sign_rune_cy_post",
+   "x": 275,
+   "y": 377,
+   "title": "The training post",
+   "needFlag": "runeGuildBuilt",
+   "needText": "A cleared patch of the meadow with stakes and string. The builders are not finished here.",
+   "lines": [
+    "A tall oak post, scarred by a hundred sword blades. A chalk tally runs up one side. The top line reads: Mara, 412. Below it, in a different hand: Yu, 411.",
+    "Rai's note, pinned beside it: The post is not a competitor."
+   ],
+   "toast": "You look over the guild courtyard."
+  },
+  {
+   "id": "sign_rune_cy_board",
+   "x": 282,
+   "y": 377,
+   "title": "The courtyard notice board",
+   "needFlag": "runeGuildBuilt",
+   "needText": "A cleared patch of the meadow. The builders are not finished here.",
+   "lines": [
+    "Notices for the whole guild: Duty rota (Sia, Mara, Rai, Yu), repairs (Benji's crew, by appointment), and in thick chalk: Evening meal in the Rune House, everyone, no exceptions.",
+    "At the bottom, someone has added: Recovery contracts are posted at the Ruin Recovery Office. Sia would like the maps back, please."
+   ],
+   "toast": "You read the courtyard notices."
+  },
+  {
+   "id": "sign_rift_banner",
+   "x": 286,
+   "y": 431,
+   "title": "Zelt banner",
+   "lines": [
+    "A tall pole with a gold lion on crimson. Two more stand at the barracks and at the landing. They are new, and very straight.",
+    "A smaller notice beneath: By order of the Representative. Flags will remain in place."
+   ]
+  },
+  {
+   "id": "sign_rift_range",
+   "x": 268,
+   "y": 432,
+   "title": "The shooting range",
+   "lines": [
+    "A row of straw targets on posts, ringed in red paint. Most of the red is missing from the center.",
+    "A tally board: F.J. 412. Everyone else, a polite 180."
+   ]
+  },
+  {
+   "id": "sign_rift_martial",
+   "x": 255,
+   "y": 432,
+   "title": "The martial yard",
+   "lines": [
+    "A bare dirt yard with a cracked training post, a rack of wooden swords and a bench worn smooth. The nearest post has a fist-shaped dent.",
+    "Someone has pinned a card to the bench: Please stop breaking the posts. Quartermaster."
+   ]
+  },
+  {
+   "id": "sign_rift_magic",
+   "x": 240,
+   "y": 432,
+   "title": "The magic courtyard",
+   "lines": [
+    "A circle of scorched stones with a ring of chalk runes. The grass is brown in a perfect circle, and green again exactly one stride beyond.",
+    "A scratched warning on a stone: Do not stand behind the one who is casting."
+   ]
+  },
+  {
+   "id": "sign_rift_courtyard",
+   "x": 282,
+   "y": 432,
+   "title": "The duel courtyard",
+   "lines": [
+    "A square of packed earth with painted lines and six small brass plates set into the border, one for each Guardian.",
+    "A rule is painted by the entrance: One against one. No followers. No tricks. Ledger final."
+   ]
+  },
+  {
+   "id": "sign_rift_landing",
+   "x": 268,
+   "y": 438,
+   "title": "The southern landing",
+   "lines": [
+    "A short timber pier and a small boat on the sand. A new Zelt customs board reads: All cargo to be declared. All passengers to be recorded.",
+    "Somebody has scratched a small cat's face next to the word recorded."
+   ]
+  },
+  {
+   "id": "sign_rift_battle",
+   "x": 228,
+   "y": 436,
+   "title": "The open ground",
+   "lines": [
+    "A wide, flat field of short grass, empty except for rope markers and a wind-torn banner. A sign says only: RESERVED. Nobody here is practicing.",
+    "It is large enough for a small army, and it looks as if somebody planned it that way."
+   ]
+  },
+  {
+   "id": "sign_rift_market",
+   "x": 266,
+   "y": 423,
+   "title": "The merchant settlement",
+   "lines": [
+    "A small row of stalls and two shops: the Eastwind Shipping Office and the Coinwell Exchange. A chalk board lists ferry times to Mori Harbor and the price of a day's customs stamp.",
+    "The prices are in Zelt gold. Silver is accepted, at a rate."
    ]
   }
  ],

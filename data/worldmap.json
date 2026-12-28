@@ -531,6 +531,12 @@
    "icon": "tree",
    "kind": "town",
    "major": false
+  },
+  {
+   "id": "rift_hall_grounds",
+   "icon": "star",
+   "kind": "town",
+   "major": true
   }
  ],
  "kingdoms": [
