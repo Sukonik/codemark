@@ -55,8 +55,8 @@ export function showTitle(save, h) {
   $('tNew').onclick = () => { if (!save || confirmInline($('tNew'), 'Start over? Tap again.')) showCreator(h.onNew); };
   $('tImport').onclick = () => $('importFile').click();
   $('importFile').onchange = async e => {
-    const f = e.target.files[0]; if (!f) return;
-    try { h.onContinue(await G.parseImport(await f.text())); } catch (err) { $('tImport').textContent = err.message; }
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;   // v0.46.36.8: the loading screen opens first, then the file is read with progress
+    h.onImport(f, { title: true });
   };
 }
 // A save arrived by link or code: offer it first on the title screen.
@@ -1996,7 +1996,7 @@ async function mbImport(file) {
     const rd = await Archive.readMarkbook(new Uint8Array(await file.arrayBuffer())); if (!rd.ok) return say(rd.msg);
     const ap = await Archive.applyImport(rd); if (ap.ok === false) return say(ap.msg);
     mbUsage = null; galleryCache = null; say(`Imported ${ap.images} new picture${ap.images === 1 ? '' : 's'}. Existing pictures and notes were kept.`);
-    if (rd.hasSave && confirm('This file also holds a game save. Load that save now? Your current game will be replaced by it. Cancel keeps your current game.')) { const st = await G.parseImport(rd.savePacket); UI.handlers.onLoad(st); G.logEvent('MarkBook file loaded with its save'); closeSheet(); return; }
+    if (rd.hasSave && confirm('This file also holds a game save. Load that save now? Your current game will be replaced by it. Cancel keeps your current game.')) { closeSheet(); UI.handlers.onImport(rd.savePacket, { after: () => G.logEvent('MarkBook file loaded with its save') }); return; }
     renderSheet();
   } catch (e) { say('That file could not be imported: ' + (e.message || 'unknown problem') + '. Nothing was changed.'); }
 }
@@ -2174,9 +2174,9 @@ function bindSave() {
       msg(`Download requested: ${name} (${Math.max(1, Math.round(file.size / 1024))} KB). Check Downloads or save the file when prompted. Browser autosave status is shown below.`);
     } catch { msg('Could not start the download. Keep this page open and try Copy link or Copy code.', true); }
   };
-  const load = async text => { try { const st = await G.parseImport(text); UI.handlers.onLoad(st); G.logEvent('Save loaded from another device'); closeSheet(); } catch (e) { msg(e.message); } };
+  const load = source => { if (!source || (typeof source === 'string' && !source.trim())) return msg('Paste a link or code first, or choose a file.'); closeSheet(); UI.handlers.onImport(source, { after: () => G.logEvent('Save loaded from another device') }); };   // v0.46.36.8: the loading screen reads and checks it before the running game is touched
   $('pLoad').onclick = () => load($('pText').value);
-  $('pFile').onclick = () => { $('importFile').onchange = async e => { const f = e.target.files[0]; if (f) load(await f.text()); }; $('importFile').click(); };
+  $('pFile').onclick = () => { $('importFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) load(f); }; $('importFile').click(); };
   $('pTitle').onclick = async () => {
     G.autosave(); const ok = await G.finishSave();
     if (!$('pMsg')) return;

@@ -3247,8 +3247,9 @@ export function autosave() {
   return saveStorage.write(SAVE_KEY, text);
 }
 export const finishSave = () => saveStorage.flush();
+let sizeCache = { at: 0, bytes: 0 };
 export function saveHealth() {
-  let bytes = 0; try { bytes = new Blob([JSON.stringify(toPacket())]).size; } catch { /* reported by autosave */ }
+  let bytes = sizeCache.bytes; if (Date.now() - sizeCache.at > 5000) { try { bytes = new Blob([JSON.stringify(toPacket())]).size; sizeCache = { at: Date.now(), bytes }; } catch { /* reported by autosave */ } }   // v0.46.36.8: the size of a big save is worked out at most every 5 seconds, not on every redraw of the Save menu
   const kb = Math.max(1, Math.round(bytes / 1024)), big = kb >= 1500, entries = S.log.length;
   const h = saveStorage.status();
   const text = h.pending ? 'Saving progress to browser storage. Please keep this page open.'

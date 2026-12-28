@@ -72,8 +72,11 @@ export function bossDisplaySize(scene, def) {
   const f = scene._bossFig[key], mul = def.paper?.tall ? 1.08 : def.paper?.small ? 0.9 : 1, H = NPC_FIGURE * mul * f.h / f.fig;
   return [Math.round(H * f.w / f.h), Math.round(H)];
 }
-export function makeBossArt(scene, recipe, duels, people) {
-  for (const d of Object.values(duels || {})) if (d?.def?.paper) v6Figure(scene, 'boss_' + d.def.art, people?.[d.npc]);
+// v0.46.36.8: the boss pictures finish drawing after the world is ready; anything that is about to show one finishes them first
+export const bossTex = (sc, art) => { sc.finishLate?.(); return 'boss_' + art; };
+// v0.46.36.8: a generator, so the world build can draw the boss pictures a few at a time (makeBossArt below still runs it all at once)
+export function* makeBossArtSteps(scene, recipe, duels, people) {
+  for (const d of Object.values(duels || {})) if (d?.def?.paper) { v6Figure(scene, 'boss_' + d.def.art, people?.[d.npc]); yield; }
   // The Salt-Knight: a duelist only a little taller than you. Dark salt-crusted plate, a tattered blue sash, one curved blade.
   cv(scene, 'boss_salt_knight', 120, 150, (c) => {
     ell(c, 56, 142, 34, 6, 'rgba(10,14,24,.35)');
@@ -90,6 +93,7 @@ export function makeBossArt(scene, recipe, duels, people) {
     c.strokeStyle = '#d8e2e6'; c.lineWidth = 6; c.beginPath(); c.moveTo(100, 126); c.quadraticCurveTo(118, 78, 97, 12); c.stroke();                 // the curved blade
     c.strokeStyle = '#7fb6d6'; c.lineWidth = 2; c.beginPath(); c.moveTo(102, 124); c.quadraticCurveTo(114, 78, 99, 16); c.stroke();
   });
+  yield;
   // Jon Saphir: drawn by Sprite Studio v6 from the recipe in data/jon.json (his official design), shown as one idle frame.
   if (recipe && !scene.textures.exists('boss_jon_saphir')) {
     try { const f = frame(recipe, 'idle', 0), t = scene.textures.createCanvas('boss_jon_saphir', f.width, f.height); t.getContext().drawImage(f, 0, 0); t.refresh(); } catch (e) { console.warn('jon art failed', e); }
@@ -110,6 +114,7 @@ export function makeBossArt(scene, recipe, duels, people) {
     c.strokeStyle = '#d8d8e4'; c.lineWidth = 4; c.beginPath(); c.moveTo(90, 90); c.lineTo(106, 80); c.stroke();                                    // the wand, held low
     dot(c, 109, 78, 6, 'rgba(176,112,255,.4)'); dot(c, 109, 78, 3, '#d8b0ff');
   });
+  yield;
   // The Rock-Giant: stacked boulder sheets with one glowing crystal eye in its chest.
   cv(scene, 'boss_rock_giant', 220, 248, (c) => {
     ell(c, 110, 236, 84, 10, 'rgba(10,14,24,.4)');
@@ -124,6 +129,7 @@ export function makeBossArt(scene, recipe, duels, people) {
     cut(c, g => { g.moveTo(110, 88); g.lineTo(128, 116); g.lineTo(110, 144); g.lineTo(92, 116); g.closePath(); }, '#9ff1ff', .5);                       // the crystal eye
     for (const [x, y] of [[40, 48], [180, 52], [20, 140], [200, 128], [80, 40]]) { c.fillStyle = '#a5ac56'; c.beginPath(); c.ellipse(x, y, 10, 4, 0.3, 0, 7); c.fill(); }   // moss
   });
+  yield;
   // The Ash-Golem: layered obsidian plates, four legs, and a molten core that shows through the cracks.
   cv(scene, 'boss_ash_golem', 208, 172, (c) => {
     ell(c, 104, 162, 80, 9, 'rgba(10,14,24,.4)');
@@ -135,6 +141,7 @@ export function makeBossArt(scene, recipe, duels, people) {
     const gl = c.createRadialGradient(92, 82, 4, 92, 82, 44); gl.addColorStop(0, '#fff3c0'); gl.addColorStop(.35, '#ff9a2e'); gl.addColorStop(1, 'rgba(255,60,0,0)'); c.fillStyle = gl; c.fillRect(40, 36, 112, 100);
     c.strokeStyle = '#ff6a1e'; c.lineWidth = 3; for (const [a, b, d, e] of [[92, 82, 52, 62], [92, 82, 132, 58], [92, 82, 60, 110], [92, 82, 128, 112]]) { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); }
   });
+  yield;
   // The Bakunawa (v0.36.8): a long silver serpent coiled out of the roots, a crescent of moonlight caught in its open jaws.
   cv(scene, 'boss_bakunawa', 240, 180, (c) => {
     ell(c, 120, 170, 96, 9, 'rgba(10,14,24,.4)');
@@ -150,6 +157,7 @@ export function makeBossArt(scene, recipe, duels, people) {
     cut(c, g => { g.moveTo(166, 60); g.lineTo(150, 36); g.lineTo(170, 44); g.lineTo(164, 22); g.lineTo(184, 38); g.closePath(); }, '#4a6a80', .7);                                               // fin
     for (const [x, y] of [[24, 120], [60, 104], [120, 100], [196, 96]]) { c.fillStyle = '#4e6a3a'; c.beginPath(); c.ellipse(x, y, 12, 4, 0.3, 0, 7); c.fill(); }                                   // swamp moss
   });
+  yield;
   // Urulok, the Great Fire Drake (v0.36.11, redrawn): layered torn paper, overlapping leaf scales, big orange-edged wings, a golden belly, a glowing maw. Drawn facing left, then mirrored so he faces right like the other bosses.
   cv(scene, 'boss_urulok', 700, 470, (c, W, H) => {
     const rnd = seeded(36011), RED = ['#b8322a', '#a62a22', '#c9452f', '#8f2420', '#d05a34', '#b02e26'], DARK = ['#7e1f1a', '#6f1a18', '#8c2520', '#5c1614'], GOLD = ['#f1c05a', '#e8a83e', '#f6d47e', '#d9962f', '#fbdc92'], ORG = '#f08a2a';
@@ -205,6 +213,7 @@ export function makeBossArt(scene, recipe, duels, people) {
     // paper grain over everything
     c.save(); c.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 4000; i++) { c.fillStyle = i % 2 ? 'rgba(255,240,210,.07)' : 'rgba(40,6,6,.08)'; c.fillRect(rnd() * W - 30, rnd() * H, 2, 2); } c.restore();
   });
+  yield;
   // The Old Kapre (v0.36.10): a huge shaggy bark-brown giant sitting in a balete tree's lap, with a glowing cigar ember on his chest.
   // v0.40.9.5 The Ape Tyrant of Dragon's Reach: a huge jungle ape in vines and a crown of leaves, with an ember-stone on his chest (the weak spot for ranged hits).
   cv(scene, 'boss_ape_tyrant', 240, 270, (c) => {
@@ -223,6 +232,7 @@ export function makeBossArt(scene, recipe, duels, people) {
     c.strokeStyle = '#2a1a12'; c.lineWidth = 3; c.beginPath(); c.moveTo(106, 84); c.quadraticCurveTo(120, 92, 134, 84); c.stroke(); dot(c, 112, 72, 2, '#2a1a12'); dot(c, 128, 72, 2, '#2a1a12');
     for (let i = 0; i < 7; i++) { const a = -2.6 + i * 0.36; leaf(c, 120 + Math.cos(a) * 34, 40 + Math.sin(a) * 30, 20, 6, a, '#3aa04a', 'rgba(10,50,10,.5)'); }   // crown of leaves
   });
+  yield;
   cv(scene, 'boss_kapre', 240, 280, (c) => {
     ell(c, 120, 268, 96, 10, 'rgba(10,14,24,.4)');
     for (const x of [30, 70, 150, 190]) cut(c, g => { g.moveTo(x, 268); g.bezierCurveTo(x - 20, 240, x + 4, 220, x + 18, 214); g.lineTo(x + 30, 226); g.bezierCurveTo(x + 22, 250, x + 36, 262, x + 40, 268); g.closePath(); }, '#4a3a22', .8);   // balete roots
@@ -238,6 +248,7 @@ export function makeBossArt(scene, recipe, duels, people) {
     cut(c, g => { g.moveTo(120, 100); g.lineTo(138, 126); g.lineTo(120, 152); g.lineTo(102, 126); g.closePath(); }, '#ffd08a', .5);                                              // the ember on his chest
     for (const [x, y] of [[30, 70], [200, 76], [24, 170], [214, 160]]) { c.fillStyle = '#6a8a3a'; c.beginPath(); c.ellipse(x, y, 12, 5, 0.3, 0, 7); c.fill(); }                   // leaves
   });
+  yield;
   // The Tikbalang (v0.36.10): a tall horse-headed figure on long legs, a mane like windblown grass.
   cv(scene, 'boss_tikbalang', 190, 260, (c) => {
     ell(c, 95, 250, 70, 9, 'rgba(10,14,24,.4)');
@@ -253,6 +264,7 @@ export function makeBossArt(scene, recipe, duels, people) {
     dot(c, 120, 32, 4, '#ffe9a0'); dot(c, 121, 32, 2, '#1a1008');                                                                                                               // the eye
     cut(c, g => { g.rect(70, 112, 56, 10); }, '#d8c890', .5);                                                                                                                  // a grass-rope belt
   });
+  yield;
   // The Geode Colossus (v0.25.5): a hunched boulder split open like a geode, violet crystal teeth in its belly and one amethyst eye.
   cv(scene, 'boss_geode_colossus', 208, 236, (c) => {
     ell(c, 104, 226, 80, 9, 'rgba(10,14,24,.4)');
@@ -268,6 +280,7 @@ export function makeBossArt(scene, recipe, duels, people) {
     cut(c, g => { g.moveTo(104, 78); g.lineTo(120, 102); g.lineTo(104, 126); g.lineTo(88, 102); g.closePath(); }, '#f0c8ff', .5);                         // the amethyst eye
     for (const [x, y, col] of [[40, 50, '#e0b0ff'], [172, 54, '#8fe0c8'], [18, 132, '#f08aa8'], [190, 120, '#e0b0ff'], [70, 38, '#8fd0ff']]) cut(c, g => { g.moveTo(x - 5, y + 8); g.lineTo(x, y - 10); g.lineTo(x + 5, y + 8); g.closePath(); }, col, .3);   // surface gems
   });
+  yield;
   loadFileArt(scene, 'boss_urulok', 'art/urulok.webp');
   // A torch bracket flame, a blade trap, a valve wheel and lava.
   cv(scene, 'dun_blade', 40, 18, (c) => { c.fillStyle = '#9aa4ab'; c.beginPath(); c.moveTo(0, 9); c.lineTo(14, 1); c.lineTo(40, 9); c.lineTo(14, 17); c.closePath(); c.fill(); c.strokeStyle = '#3a4046'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#5b3b22'; c.fillRect(0, 7, 6, 4); });
@@ -276,3 +289,4 @@ export function makeBossArt(scene, recipe, duels, people) {
   cv(scene, 'dun_exit', 32, 20, (c) => { c.fillStyle = '#3a3a42'; c.fillRect(0, 0, 32, 20); c.fillStyle = '#c9a85a'; c.fillRect(4, 6, 24, 8); c.fillStyle = '#26262c'; c.fillRect(8, 8, 16, 4); });
   cv(scene, 'dun_glyph', 28, 28, (c) => { c.strokeStyle = '#7fd6ff'; c.lineWidth = 2; c.beginPath(); c.arc(14, 14, 10, 0, 6.28); c.stroke(); c.beginPath(); c.moveTo(14, 4); c.lineTo(14, 24); c.moveTo(4, 14); c.lineTo(24, 14); c.stroke(); });
 }
+export function makeBossArt(scene, recipe, duels, people) { for (const _ of makeBossArtSteps(scene, recipe, duels, people)); }

@@ -2,7 +2,7 @@
 // A loss costs nothing and can be retried at once. A first win records the Guardian in the Rift Trial Ledger and unlocks their recruitment.
 // Winning all six opens the guild's facilities (not membership). A seventh, optional trial pits Dina and Cam together against you.
 // Fights reuse the boss engine (js/dungeon.js, js/boss.js) the way the wand duels do (js/jon.js). Data: data/rift.json.
-import { bossDisplaySize } from './bossart.js';
+import { bossDisplaySize, bossTex } from './bossart.js';
 import * as G from './state.js';
 import { UI, dialog, choose, toast, refreshHud } from './ui.js';
 import { newBoss } from './boss.js';
@@ -18,7 +18,7 @@ const statusOf = id => { const t = G.S.rift?.trials?.[id]; return t?.wins ? `Won
 export function ledgerLines() { const C = G.D.rift; return riftIds().map(id => `${C.trials[id].name}, ${C.trials[id].style}: ${statusOf(id)}`); }
 function spawn(sc, def, npcId, from, flip) {
   const n = sc.npcs?.find(x => x.id === npcId); if (n?.s) { n.s.setVisible(false); (sc.riftHidden ||= []).push(n); }
-  const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, 0.92).setDisplaySize(...bossDisplaySize(sc, def)).setDepth(from.y).setFlipX(!!flip);
+  const s = sc.add.image(from.x, from.y, bossTex(sc, def.art)).setOrigin(0.5, 0.92).setDisplaySize(...bossDisplaySize(sc, def)).setDepth(from.y).setFlipX(!!flip);
   return s;
 }
 function begin(sc, id) {
