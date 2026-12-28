@@ -59,3 +59,5 @@ fresh();G.S.gold=100;let observed=false;
 const off=G.on(type=>{if(type==='gold'){observed=true;assert.equal(G.S.inv.wd_casual_tee,1);assert.equal(G.S.gold,100-G.stallDeal(40,shop));}});
 assert.equal(G.shopPurchase(shop,'buy_wd_casual_tee').ok,true);off();assert.ok(observed);
 console.log('Clothing trade: unique mirror stock, real click purchases, bundles, affordability, atomic updates and safe resale passed.');
+// v0.46.36.3: goods that are not in items.json (Applewick's apples) can still be bought
+{fresh();G.S.gold=100;const r=G.shopPurchase('applewick_market','am_apple');assert.equal(r.ok,true,r.msg);assert.equal(G.S.inv.apple,3);}

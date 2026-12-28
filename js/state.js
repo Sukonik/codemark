@@ -1077,7 +1077,7 @@ export function shopPurchase(shop, offerId) {
   if (!shopOpen(shop)) return { ok: false, msg: cfg.closed || 'The shop is closed.' };
   const lock = thStandWhy(o); if (lock) return { ok: false, msg: lock };
   const price = stallDeal(o.price, shop), goods = Object.entries(o.give || {});
-  if (!Number.isFinite(price) || price < 0 || goods.some(([id, n]) => !D.items.items.some(it => it.id === id) || !Number.isInteger(n) || n <= 0)) return { ok: false, msg: 'This offer needs correcting. No gold was taken.' };
+  if (!Number.isFinite(price) || price < 0 || goods.some(([id, n]) => !id || !Number.isInteger(n) || n <= 0)   /* v0.46.36.3: some shop goods (Applewick's apples, pears and grapes) are not in items.json, so only the amount is validated */) return { ok: false, msg: 'This offer needs correcting. No gold was taken.' };
   const styles = goods.map(([id]) => WD().styles.find(st => st.item === id));
   if (goods.length && styles.every(Boolean) && styles.every(styleOwned)) return { ok: false, msg: 'You already own every outfit in this offer.' };
   if (S.gold < price) return { ok: false, msg: `You need ${price - S.gold} more gold.` };
