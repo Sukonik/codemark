@@ -665,5 +665,21 @@ body[data-royal="papercraft"] .mbface.big{border-radius:8px}
 .loadError{margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(217,83,63,.14);border:1px solid #d9533f}.loadError p{margin:0 0 4px}.loadErrMsg{font-weight:700}.loadErrHint{font-size:13px;color:#e8c8bf}
 .loadBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.loadBtns button{min-height:44px;padding:8px 16px;font-size:15px}
 @keyframes loadSpin{to{transform:rotate(360deg)}}@keyframes loadSlide{0%{left:-35%}100%{left:100%}}
-@media (prefers-reduced-motion:reduce){.loadStages li.active i{animation:none;border-top-color:#f0c85a}.loadBar.indeterminate b{animation:none;left:0;width:100%;opacity:.5}}
+@media (prefers-reduced-motion:reduce){.loadStages li.active i{animation:none;border-top-color:#f0c85a}.loadBar.indeterminate b{animation:none;left:0}}
 .loadScreen [hidden]{display:none !important}
+/* v0.46.36.10 loading: an obviously moving bar when there is no percentage, the clock, and the nudge */
+.loadBar.indeterminate{background:repeating-linear-gradient(135deg,#1a251c 0 10px,#26362a 10px 20px);background-size:28px 28px;animation:loadStripe .8s linear infinite}
+.loadBar.indeterminate b{width:30%;box-shadow:0 0 8px #f0c85a}
+.loadClock{margin:4px 0 0;font-size:12px;color:#9fae98;display:flex;gap:6px}
+.loadCard.nudge{animation:loadNudge .35s}
+@keyframes loadStripe{to{background-position:28px 0}}@keyframes loadNudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.loadBar.indeterminate{animation:none}.loadCard.nudge{animation:none;outline:2px solid #f0c85a}}
+/* v0.46.36.10 passages: a status on every discovered sea passage, and cards for passages and kingdoms */
+.wmLb.wmPassBtn{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;padding:2px 4px;font:600 11px Georgia,serif;font-style:italic;color:#1f4a78;z-index:3;min-height:24px}
+.wmLb.wmPassBtn.sel{outline:2px solid #e8b03a;border-radius:8px}
+.wmBadge{font:700 9px Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.03em;text-transform:uppercase;padding:1px 5px;border-radius:7px;border:1px solid;white-space:nowrap}
+.wmBadge.open{background:#d7efc8;border-color:#5d9a45;color:#27501a}.wmBadge.lock{background:#f6dfae;border-color:#b0802a;color:#5a3a08}
+.wmCard small{display:block;font-weight:400;margin-top:2px}.wmPassCard,.wmKindCard{flex-wrap:wrap;gap:6px}
+.wmAreaBtn{border-color:#e8b03a !important}
+@media (max-width:480px){.wmLb.wmPassBtn{font-size:10px}.wmBadge{font-size:8px}}
+.wmKd.p-above2{transform:translate(-50%,calc(-100% - 40px))}.wmKd.p-below2{transform:translate(-50%,40px)}.wmKd.p-right2{transform:translate(18px,-150%)}.wmKd.p-left2{transform:translate(calc(-100% - 18px),-150%)}

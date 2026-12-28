@@ -159,7 +159,7 @@ export function labels() {   // kingdom and region names. v0.46.36.7: every king
 // v0.46.36.7: named sea passages show once the water there is charted (zoom 2 and closer), docks once their harbour is charted (zoom 3 and closer)
 export function seaLabels() {
   const c = cfg(), out = [];
-  for (const p of c.passages || []) if (found(p.id) || charted(p.x, p.y) || revealedAt(p.x, p.y)) out.push({ text: p.text, x: p.x, y: p.y, my: p.y + oy(), on: true, passage: true, minZoom: 2, note: p.note || '' });
+  for (const p of c.passages || []) if (found(p.id) || charted(p.x, p.y) || revealedAt(p.x, p.y)) { const gi = passageGate(p); out.push({ text: p.text, x: p.x, y: p.y, my: p.y + oy(), on: true, passage: true, minZoom: 2, note: p.note || '', id: p.id, gated: gi.gated, open: gi.open }); }
   for (const d of G.D.world.docks || []) { const lx = d.launch[0], ly = d.launch[1]; if (found(d.id) || charted(lx, ly) || revealedAt(lx, ly)) out.push({ text: d.name, x: lx, y: ly, my: ly + oy(), on: true, dock: true, minZoom: 3, id: d.id }); }
   return out;
 }
@@ -187,4 +187,24 @@ export function drawRegion(canvas) {
 }
 export function regionMarkers() {   // markers inside the window, as percentages of it
   const w = regionWindow(); return markers().filter(m => m.x >= w.x0 && m.x < w.x0 + w.n && m.y >= w.y0 && m.y < w.y0 + w.n).map(m => ({ ...m, rx: (m.x - w.x0) / w.n * 100, ry: (m.y - w.y0) / w.n * 100 }));
+}
+
+// v0.46.36.10: is a sea passage open, and if not, what opens it and who to see
+const gateOf = id => (G.D.world.gates || []).find(g => g.id === id);
+function passageGate(p) { const g = p.gate && gateOf(p.gate); return { gated: !!g, open: !g || !!G.S.flags?.[g.flag] }; }
+const npcOf = id => (G.D.npcs?.npcs || []).find(n => n.id === id);
+export function passageInfo(id) {
+  const p = (cfg().passages || []).find(x => x.id === id); if (!p) return null;
+  const gi = passageGate(p), q = p.quest && G.quest?.(p.quest), n = p.contact && npcOf(p.contact), qs = q && G.S.quests?.[q.id];
+  return { id: p.id, name: p.text, note: p.note || '', open: gi.open, gated: gi.gated, quest: q ? { id: q.id, title: q.title, status: qs?.done ? 'done' : qs ? 'in progress' : 'not started' } : null,
+    contact: n ? { id: n.id, name: n.name, where: n.where, x: n.x, y: n.y } : null, alt: p.alt || '' };
+}
+// where to go in a kingdom: its harbor and its main settlement, named only once you have found them (otherwise just the direction)
+export function kingdomDestinations(label) {
+  const c = cfg(), k = c.kingdoms.find(x => x.text === label); if (!k) return null;
+  const out = [], dock = k.harbor && (G.D.world.docks || []).find(d => d.id === k.harbor), mk = k.town && c.markers.find(m => m.id === k.town);
+  if (dock && (found(dock.id) || revealedAt(dock.launch[0], dock.launch[1]))) out.push({ kind: 'Harbor', name: dock.name, x: dock.launch[0], y: dock.launch[1] });
+  if (mk) { const pl = place(mk.place || mk.id); if (pl && (found(mk.id) || revealedAt(centre(pl).x, centre(pl).y))) out.push({ kind: 'Settlement', name: mk.name || pl.name, x: mk.x ?? centre(pl).x, y: mk.y ?? centre(pl).y }); }
+  const nm = k.seat && c.kingdomNames[k.seat] && found(k.seat) ? c.kingdomNames[k.seat] : '';
+  return { text: k.text, sub: nm, x: k.x, y: k.y, dests: out };
 }

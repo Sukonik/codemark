@@ -6,7 +6,7 @@ assert.ok(!/registerPeople\(this, D\.sprites\)/.test(w), 'people are not all dra
 for (const f of ['upgradeNpc', 'upgradeNearNpcs', 'ensureNpcArt', 'spawnFaunaNear', 'syncTerrain', 'showRes']) assert.ok(w.includes(f), f + ' exists');
 assert.ok(/registerPeople\(scene, data, only\)/.test(v), 'registerPeople can draw a subset');
 assert.ok(/this\.BAND = 24/.test(w), 'terrain and plants stream in 24x24 chunks');
-assert.ok(/this\.upgradeNearNpcs\(\); this\.spawnFaunaNear\(\)/.test(w), 'the update loop streams people and animals');
+assert.ok(/this\.upgradeNearNpcs\(\);[^}]*this\.pumpFallbacks\(\);[^}]*this\.pumpBuildings\(\)/.test(w) && /this\.spawnFaunaNear\(\)/.test(w), 'the update loop streams people, buildings and animals');
 assert.ok(w.includes('new TerrainStream') && w.includes('r.slice(x0, x0 + this.BAND)'), 'terrain builds only the nearby columns');
 assert.ok(w.includes('budget = 24'), 'resource sprite creation is bounded per update');
 console.log('speed: terrain, NPC and resource streaming checks passed');

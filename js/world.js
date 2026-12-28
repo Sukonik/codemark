@@ -13,7 +13,7 @@ import { lite } from './viewport.js';
 import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
-import { registerPeople, registerPerson, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
+import { registerPeople, registerPerson, registerPersonSteps, registerActorSteps, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
 import { openCampChest, openBank, showChopButton, showSwimButton, showHuntButton, openShopTab, showRodButton, UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import * as WM from './worldmap.js';
 import { makeCampKit, makeTileset, makeFishPets, makeProps, makeEstateProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
@@ -55,13 +55,21 @@ export class WorldScene extends Phaser.Scene {
   }
   slice() { return performance.now() > this.sliceEnd; }
   finishLate() { if (!this.late) return; const g = this.late; this.late = null; for (const _ of g); }
-  pumpLate() { if (!this.late) return; const end = performance.now() + 6; for (;;) { if (this.late.next().done) { this.late = null; return; } if (performance.now() > end) return; } }
-  phase(name) { this.phaseName = name; if (!(name in this.phaseMs)) { this.phaseMs[name] = 0; this.phaseOrder.push(name); } window.dispatchEvent(new CustomEvent('codemark-load', { detail: { stage: 'world', phase: name, index: this.phaseOrder.length, total: 14 } })); }
+  pumpLate() {
+    if (!this.late && !this.lateQ?.length) return; window.CODEMARK_PERF?.mark('art: boss and prisoner pictures'); const end = performance.now() + 6;
+    for (;;) {
+      if (this.late) { if (this.late.next().done) this.late = null; }
+      else if (this.lateQ.length) { let r; try { r = this.lateQ[0].next(); } catch (e) { console.warn(e); r = { done: true }; } if (r.done) this.lateQ.shift(); } else return;
+      if (performance.now() > end) return;
+    }
+  }
+  phase(name) { window.CODEMARK_PERF?.mark('world: ' + name); this.phaseName = name; if (!(name in this.phaseMs)) { this.phaseMs[name] = 0; this.phaseOrder.push(name); } window.dispatchEvent(new CustomEvent('codemark-load', { detail: { stage: 'world', phase: name, index: this.phaseOrder.length, total: 14 } })); }
   pumpBuild(id) {
     if (id !== this.buildId || !this.sys || this.sys.settings.status > 5) return;   // a newer build (scene restart) or a shutdown ended this one
-    const t0 = performance.now(); this.sliceEnd = t0 + this.sliceMs; let r;
+    const t0 = performance.now(); if (this.lastPumpEnd && t0 - this.lastPumpEnd > 100) (window.CODEMARK_LOADSTATS.gaps ||= []).push([this.phaseName, Math.round(t0 - this.lastPumpEnd)]);   // a long wait between slices means something outside the build (the engine's own frame) took the time
+    this.sliceEnd = t0 + this.sliceMs; let r;
     try { r = this.buildGen.next(); } catch (e) { console.error(e); window.CODEMARK_LOADSTATS.error = String(e.message || e); window.dispatchEvent(new CustomEvent('codemark-load-error', { detail: { error: e } })); return; }
-    const t1 = performance.now(); this.phaseMs[this.phaseName] = (this.phaseMs[this.phaseName] || 0) + (t1 - t0); window.CODEMARK_LOADSTATS.frames++; if (t1 - t0 > 60) (window.CODEMARK_LOADSTATS.slow ||= []).push([this.phaseName, Math.round(t1 - t0)]);
+    const t1 = this.lastPumpEnd = performance.now(); this.phaseMs[this.phaseName] = (this.phaseMs[this.phaseName] || 0) + (t1 - t0); window.CODEMARK_LOADSTATS.frames++; if (t1 - t0 > 60) (window.CODEMARK_LOADSTATS.slow ||= []).push([this.phaseName, Math.round(t1 - t0)]);
     if (r.done) {
       this.ready = true; this.sys.setVisible(true); const st = window.CODEMARK_LOADSTATS; st.worldMs = Math.round(performance.now() - this.buildStart); st.workMs = Math.round(Object.values(this.phaseMs).reduce((a, b) => a + b, 0));
       for (const k of Object.keys(this.phaseMs)) this.phaseMs[k] = Math.round(this.phaseMs[k]);
@@ -84,13 +92,20 @@ export class WorldScene extends Phaser.Scene {
     this.v6recipe = id => D.sprites.people?.[id] || D.sprites.outfits?.[id];
     // v0.12.3: paper-cut people from Sprite Studio v6, with the old sprite as the fallback
     this.phase('People pictures');
-    for (const n of D.npcs.npcs) { if (n.goblin) makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }); else makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }); if (this.slice()) yield; }
+    // v0.46.36.10: only the people within about 50 tiles get their small fallback picture now; everyone else shares a plain one until you come close (pumpFallbacks)
+    makePerson(this, 'npc_generic', { cloak: '#5a6a7a', skin: '#e0b898', hair: '#3b2a1e' });
+    this.makeFallback = n => { if (this.textures.exists('npc_' + n.id)) return; if (n.goblin) makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }); else makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }); };
+    this.ensureFallbackTex = id => { const n = D.npcs.npcs.find(x => x.id === id); if (n) this.makeFallback(n); return 'npc_' + id; };
+    for (const n of D.npcs.npcs) { if (Math.abs(n.x * T - S.pos.x) < 1600 && Math.abs(n.y * T - S.pos.y) < 1600) { this.makeFallback(n); if (this.slice()) yield; } }
     makeDragonArt(this);   // v0.40.9.5: Borook's picture replaces the person picture the loop above made for him
     this.phase('Weapons and camps');
     for (const w of G.weaponsOfTier('ok', false, true)) { makeWeapon(this, w); if (this.slice()) yield; }
     makeCamp(this, W.tents || []); makeCampKit(this);
     this.phase('Building pictures');
-    for (const b of W.buildings) { if (b.kind === 'base') makeBase(this, b, G.baseKind(b.base)); else makeBuilding(this, b); if (this.slice()) yield; }
+    // v0.46.36.10: only buildings within about 60 tiles are drawn now; the rest are drawn as you come within about 70 (pumpBuildings). Collision does not wait for the picture.
+    this.bldPending = []; this.makeBldArt = b => { if (this.textures.exists('bld_' + b.id)) return; if (b.kind === 'base') makeBase(this, b, G.baseKind(b.base)); else makeBuilding(this, b); };
+    if (!this.textures.exists('bld_blank')) this.textures.createCanvas('bld_blank', 1, 1);
+    for (const b of W.buildings) { if (Math.abs((b.x + b.w / 2) * T - S.pos.x) < 1900 && Math.abs((b.y + b.h / 2) * T - S.pos.y) < 1900) { this.makeBldArt(b); if (this.slice()) yield; } else this.bldPending.push(b); }
 
     // Terrain and resources stream in 24x24 chunks, never full-width row bands.
     this.BAND = 24;
@@ -194,8 +209,17 @@ export class WorldScene extends Phaser.Scene {
 
     // buildings, lamps, shrine
     this.phase('Buildings and lamps');
-    this.gated = [];
-    W.buildings.forEach(b => { const gim = this.add.image(b.x * T - 4, b.y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((b.y + b.h) * T); if (b.needFlag || b.hideFlag) { this.gated.push({ b, im: gim, on: this.bldOn(b) }); gim.setVisible(this.bldOn(b)); } if (b.crest === 'lion') this.add.image((b.door[0] + 0.5) * T + 38, (b.y + b.h) * T - 42, 'crest_lion').setDepth((b.y + b.h) * T + 1).setScale(0.78); });   // v0.40.9.6: the Lion's Mane Inn and the Lionheart Guild wear the lion crest
+    this.gated = []; this.bldImgs = new Map();
+    this.pumpBuildings = (budgetMs = 5, range = 2250) => {   // draw the pictures of buildings you are coming close to, nearest first
+      if (!this.bldPending.length) return; const S = G.S, end = performance.now() + budgetMs;
+      while (this.bldPending.length) {
+        let bi = -1, bd = 1e9; this.bldPending.forEach((b, i) => { const d = Math.max(Math.abs((b.x + b.w / 2) * T - S.pos.x), Math.abs((b.y + b.h / 2) * T - S.pos.y)); if (d < bd) { bd = d; bi = i; } });
+        if (bd > range) return; const [b] = this.bldPending.splice(bi, 1); this.makeBldArt(b); const im = this.bldImgs.get(b.id);
+        if (im?.lazy) { im.setTexture('bld_' + b.id); im.lazy = false; const g = this.gated.find(q => q.b === b); im.setVisible(g ? g.on : true); }
+        if (performance.now() > end) return;
+      }
+    };
+    W.buildings.forEach(b => { const lazy = !this.textures.exists('bld_' + b.id), gim = this.add.image(b.x * T - 4, b.y * T - 16, lazy ? 'bld_blank' : 'bld_' + b.id).setOrigin(0).setDepth((b.y + b.h) * T); gim.lazy = lazy; gim.bid = b.id; if (lazy) gim.setVisible(false); this.bldImgs.set(b.id, gim); if (b.needFlag || b.hideFlag) { this.gated.push({ b, im: gim, on: this.bldOn(b) }); gim.setVisible(!lazy && this.bldOn(b)); } if (b.crest === 'lion') this.add.image((b.door[0] + 0.5) * T + 38, (b.y + b.h) * T - 42, 'crest_lion').setDepth((b.y + b.h) * T + 1).setScale(0.78); });   // v0.40.9.6: the Lion's Mane Inn and the Lionheart Guild wear the lion crest
     this.lamps = W.lamps.map(([x, y]) => {
       this.add.image(x * T + 16, y * T + 30, 'lamp').setOrigin(0.5, 1).setDepth(y * T + 30);
       return this.add.image(x * T + 16, y * T + 6, 'glow').setBlendMode('ADD').setScale(0.6).setDepth(5000).setAlpha(0);
@@ -281,33 +305,47 @@ export class WorldScene extends Phaser.Scene {
 
     // people (they stand still, so their depth is set once)
     this.npcs = D.npcs.npcs.map(n => {   // v0.26: every person starts as the small fallback picture; upgradeNpc swaps in the paper-cut person when you come near
-      const s = this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92).setScale(n.scale || 1);   // v0.20.3.9: blue goblins are about half a human's height (data: npc.scale)
+      const s = this.add.image(n.x * T + 16, n.y * T + 28, this.textures.exists('npc_' + n.id) ? 'npc_' + n.id : 'npc_generic').setOrigin(0.5, 0.92).setScale(n.scale || 1);   // v0.20.3.9: blue goblins are about half a human's height (data: npc.scale)
       return { ...n, s, lazyArt: !n.goblin && !!this.v6recipe(n.id) };   // v0.20.3.8: goblins use their own goblin-frame art (the paper-cut person recipe is human)
     });
-    this.upgradeNpc = (n) => {
-      n.lazyArt = false; const k = registerPerson(this, n.id, this.v6recipe(n.id), D.sprites.px || 96); if (!k) return false;
+    this.finishUpgrade = (n, k) => {
       this.v6[n.id] = k; const old = n.s, size = D.sprites.size || 52;
       const sp = this.add.sprite(old.x, old.y + 2, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(size, size).setVisible(old.visible).setAlpha(old.alpha).setDepth(old.depth);
       { const an = this.anims.get(k + ':idle'), nf = an ? an.frames.length : 1; sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * Math.min(3, nf)) }); }
       old.destroy(); n.s = sp; this.applyFollowerWardrobe(n); return true;
     };
-    this.upgradeNearNpcs = (budget = 1, range = 1200) => {
-      const S = G.S; for (const n of this.npcs) {
-        if (!n.lazyArt || budget <= 0) continue;
-        if (Math.abs(n.s.x - S.pos.x) > range || Math.abs(n.s.y - S.pos.y) > range) continue;
-        this.upgradeNpc(n); budget--;
+    this.upgradeNpc = (n) => {   // all at once (a conversation, a quest)
+      n.lazyArt = false; if (this.upJob?.n === n) this.upJob = null; const k = registerPerson(this, n.id, this.v6recipe(n.id), D.sprites.px || 96); if (!k) return false; return this.finishUpgrade(n, k);
+    };
+    // v0.46.36.10: the detailed pictures of people who come near are drawn a frame at a time (a few ms per frame) instead of one 100 ms hitch each; the small picture stays until the detailed one is ready
+    this.upgradeNearNpcs = (budgetMs = 6, range = 1200) => {
+      const S = G.S, end = performance.now() + budgetMs;
+      for (;;) {
+        if (!this.upJob) {
+          let best = null, bd = 1e9; for (const n of this.npcs) { if (!n.lazyArt) continue; const d = Math.max(Math.abs(n.s.x - S.pos.x), Math.abs(n.s.y - S.pos.y)); if (d <= range && d < bd) { best = n; bd = d; } }
+          if (!best) return; best.lazyArt = false; this.upJob = { n: best, gen: registerPersonSteps(this, best.id, this.v6recipe(best.id), D.sprites.px || 96) };
+        }
+        let r; try { r = this.upJob.gen.next(); } catch { r = { done: true, value: null }; }
+        if (r.done) { const j = this.upJob; this.upJob = null; if (r.value && j.n.s?.scene) this.finishUpgrade(j.n, r.value); }
+        if (performance.now() > end) return;
+      }
+    };
+    this.pumpFallbacks = (budgetMs = 3) => {   // the small picture of a person 50 tiles away or closer, drawn when you get there
+      const S = G.S, end = performance.now() + budgetMs;
+      for (const n of this.npcs) {
+        if (n.fbDone || !n.lazyArt) continue; if (this.textures.exists('npc_' + n.id)) { n.fbDone = true; continue; }
+        if (Math.abs(n.s.x - S.pos.x) > 1700 || Math.abs(n.s.y - S.pos.y) > 1700) continue;
+        this.makeFallback(n); n.fbDone = true; if (n.s?.setTexture && this.textures.exists('npc_' + n.id)) n.s.setTexture('npc_' + n.id); if (performance.now() > end) return;
       }
     };
     this.ensureNpcArt = id => { const n = this.npcs.find(x => x.id === id); if (n?.lazyArt) this.upgradeNpc(n); return this.v6[id]; };
-    this.ensureNpcArt('annastasia');
-    this.phase('Nearby people');
-    for (const n of this.npcs) { if (!n.lazyArt || Math.abs(n.s.x - S.pos.x) > 420 || Math.abs(n.s.y - S.pos.y) > 420) continue; this.upgradeNpc(n); if (this.slice()) yield; }
+    { const an = this.npcs.find(x => x.id === 'annastasia'); if (an?.lazyArt) { an.lazyArt = false; const g = registerPersonSteps(this, an.id, this.v6recipe(an.id), D.sprites.px || 96); let r; while (!(r = g.next()).done) { if (this.slice()) yield; } if (r.value) this.finishUpgrade(an, r.value); } }
     this.applyAnnaOutfit();
     for (const n of this.npcs) { n.s.setDepth(n.s.y); }
     this.placeOrderNpcs();
     // v0.12.7: weapons stay sheathed. Nothing floats beside people any more; a follower's weapon lives in their pack (Followers > Pack and trade).
     this.phase('You and your followers');
-    this.heroGen = 0; this.heroKey = this.buildHero();                                   // v0.12.4: the hero is a v6 paper-cut person too (the old sprite is the fallback)
+    this.heroGen = 0; this.heroKey = null; { const hr = G.heroRecipe(); if (hr) { const g = registerActorSteps(this, 'v6_hero_' + (++this.heroGen), hr, G.D.sprites.px || 96); let r; while (!(r = g.next()).done) { if (this.slice()) yield; } this.heroKey = r.value; } }                                   // v0.12.4: the hero is a v6 paper-cut person too (the old sprite is the fallback)
     this.player = this.heroKey ? this.add.sprite(S.pos.x, S.pos.y, this.heroKey, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(D.sprites.size || 42, D.sprites.size || 42) : this.add.image(S.pos.x, S.pos.y, 'hero').setOrigin(0.5, 0.92);
     if (this.heroKey) this.player.play(this.heroKey + ':idle');
     this.lumenH = null; this.syncLumen();
@@ -326,7 +364,7 @@ export class WorldScene extends Phaser.Scene {
     this.buildDark(); this.tide = this.add.rectangle(0, 0, 5000, 5000, 0x1f7fb0, 1).setOrigin(0).setScrollFactor(0).setDepth(7900).setAlpha(0);   // v0.33: the underwater tint
     if (this.slice()) yield;
     this.phase('Dungeons');
-    this.late = bossArtSteps(this);   // the boss pictures draw a little at a time once you are playing (anything about to show one finishes them first)
+    this.lateQ = []; this.late = bossArtSteps(this);   // the boss pictures draw a little at a time once you are playing (anything about to show one finishes them first)
     setupDungeons(this, true);
     if (this.slice()) yield;
     this.phase('Input and events');
@@ -380,6 +418,7 @@ export class WorldScene extends Phaser.Scene {
     this.off = G.on((type, info) => { if (type === 'prefs') this.applyPrefs(); if (type === 'road') this.paintLampPosts?.(); this.onEvent(type, info); });
     this.events.once('shutdown', () => { cancelElemental(this); clearElementalImpact(this); cancelNaval(this); clearLegend(this); clearLegendMark(this); clearAllSummons(this); this.off(); this.scale.off('resize', this.onResize, this); });
 
+    this.events.on('update', () => { this._ut = performance.now(); }); this.events.on('postupdate', () => window.CODEMARK_PERF?.updateMs(performance.now() - this._ut));
     this.applyPrefs();
     if (this.sailing) this.showBoat();
     refreshHud();
@@ -448,7 +487,7 @@ export class WorldScene extends Phaser.Scene {
       if (e.lines) { n.homeLines ||= n.lines; n.lines = e.lines; n.i = -1; if (d) d.lines = e.lines; } else if (n.homeLines) { n.lines = n.homeLines; n.i = -1; if (d) d.lines = n.homeLines; n.homeLines = null; }   // v0.46.3: beach talk
       if (n.s) n.s.setPosition(e.x * T + 16, e.y * T + 28).setDepth(e.y * T + 28);
     }
-    for (const g of this.gated || []) { const on = this.bldOn(g.b); if (on !== g.on) { g.on = on; g.im.setVisible(on); for (let j = g.b.y; j < g.b.y + g.b.h; j++) for (let i = g.b.x; i < g.b.x + g.b.w; i++) this.solid[(j + this.oy) * this.cols + i] = on ? 1 : 0; } }   // v0.46.27
+    for (const g of this.gated || []) { const on = this.bldOn(g.b); if (on !== g.on) { g.on = on; g.im.setVisible(on && !g.im.lazy); for (let j = g.b.y; j < g.b.y + g.b.h; j++) for (let i = g.b.x; i < g.b.x + g.b.w; i++) this.solid[(j + this.oy) * this.cols + i] = on ? 1 : 0; } }   // v0.46.27
     this.festivalTick();
     for (const [im, d] of this.beachDecor || []) im.setVisible(G.inHours(hr, d.hours));      // v0.46.3: the bonfire and string lights come out in the evening
     for (const sg of this.allSigns()) if (sg.away) this.signSprites?.[sg.id]?.setVisible(G.awayAtBeach(sg.away));
@@ -704,7 +743,8 @@ export class WorldScene extends Phaser.Scene {
     }
     for (const n of this.npcs) if (n.rx !== undefined && !G.waitingAt(n.id) && !G.partyIds().includes(n.id)) { const dx = n.rx - n.s.x, dy = n.ry - n.s.y, d = Math.hypot(dx, dy); if (d > 1) { const st = Math.min(d, 36 * (delta / 1000)); n.s.x += dx / d * st; n.s.y += dy / d * st; n.s.setDepth(n.s.y); } }
     if (this.syncTerrain) this.syncTerrain();
-    if (this.upgradeNearNpcs && time > (this.npcTick || 0)) { this.npcTick = time + 350; this.upgradeNearNpcs(); this.spawnFaunaNear(); }
+    if (this.upgradeNearNpcs) { const P = window.CODEMARK_PERF; P?.mark('art: detailed people'); this.upgradeNearNpcs(); P?.mark('art: small people'); this.pumpFallbacks(); P?.mark('art: buildings'); this.pumpBuildings(); P?.mark('playing'); }
+    if (this.upgradeNearNpcs && time > (this.npcTick || 0)) { this.npcTick = time + 350; this.spawnFaunaNear(); }
     const S = G.S, dt = Math.min(delta, 50) / 1000;
     this.cooldown = Math.max(0, this.cooldown - delta);
     if (UI.busy()) { setAction(null); this.syncSprites(time); return; }
@@ -1036,7 +1076,10 @@ export class WorldScene extends Phaser.Scene {
     const m=this.makeLandMob({enemy:spot.kind,rect,roam:0,max:6},cfg,spot.x,spot.y);
     m.sovereignOwner=owner;m.sovereignExpires=expires;m.minion=true;m.noted=true;m.maxHp=m.hp;m.hitAt=this.time.now;return m;
   }
+  // v0.46.36.10: a creature's picture is drawn the first time it appears (85 to 170 ms each). A wave of new kinds used to draw a dozen at once (a 1.3 second freeze); now one new kind per spawn pass, and the pass repeats a second later until they are all in.
+  mobArtWait(kind) { const spec = G.D.sprites?.mobs?.[kind]; if (!spec || (this.mobKeys && kind in this.mobKeys) || this.textures.exists('v6m_' + kind)) return false; if (this.artBudget > 0) { this.artBudget--; return false; } this.artDeferred = true; return true; }
   trySpawn(sp) {
+    if (this.mobArtWait(sp.enemy)) return;
     if (sp.sea) return this.trySeaSpawn(sp);
     const S = G.S, cfg = G.enemyDef(sp.enemy), cave = sp.cave && G.D.world.caves?.find(c => c.id === sp.cave);
     if (sp.night && !G.isTrollTime()) return;                                // the troll only comes out at sunset and at night
@@ -1077,7 +1120,7 @@ export class WorldScene extends Phaser.Scene {
     updateNavalEffects(this,intel,navalMode,time);
     const packPeers = intel ? packSnapshot(this.slimes,S.pos.x,S.pos.y,time,G.nowMin()) : null;
     this.spawnAcc += delta;
-    if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); this.spawnKidnapGuards(); this.refreshHideouts(); this.spawnBaseGuards(); }
+    if (this.spawnAcc > 6000) { this.spawnAcc = 0; this.artBudget = 1; this.artDeferred = false; for (const sp of G.D.world.spawns) this.trySpawn(sp); if (this.artDeferred) this.spawnAcc = 5000; this.spawnRescueCaptors(); this.spawnKidnapGuards(); this.refreshHideouts(); this.spawnBaseGuards(); }
     for (let i = this.slimes.length - 1; i >= 0; i--) {
       const sl = this.slimes[i];if(!sl)continue;const cfg = sl.cfg, sp = sl.sp;
       if(sl.sovereignOwner&&(sl.sovereignOwner.hp<=0||this.dun?.boss!==sl.sovereignOwner||time>=sl.sovereignExpires)){sl.hp=0;this.removeMob(sl);continue;}

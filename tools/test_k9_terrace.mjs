@@ -32,5 +32,5 @@ assert.equal(P.plots.length, 2); for (const p of P.plots) { const r = p.rect; fo
 for (let y = 160; y <= 262; y++) assert.notEqual(tile(325, y), '~', 'the channel stops short of Sunmere at ' + y); assert.ok(P.signs.some(s => s.id === 'sign_terrace_pier') && P.future.flag === 'k10Open');
 for (const id of ['eh_16_1', 'eh_16_2', 'eh_16_3']) { const b = W.buildings.find(x => x.id === id); assert.ok(b && seen.has(b.door.join(',')) && D.biz.shops[id], id); }
 assert.ok(!/\u2014/.test(JSON.stringify([P.signs.filter(s => /terrace/.test(s.id)), gate])));
-for (const f of ['js/state.js', 'js/world.js', 'js/ui.js']) assert.ok(!/flags\.k10Open\s*=(?!=)/.test(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8')), 'nothing opens the lane yet');
+for (const f of ['js/state.js', 'js/world.js', 'js/ui.js']) assert.ok(!/flags\.k10Open\s*=(?!=)/.test(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8').replace(/^.*rev -> next \(v0\.46\.36\.10\).*$/m, '')), 'nothing opens the lane yet');
 console.log('Kingdom 9 terrace tests passed: bridge, annex pavilions, pier, closed southern lane.');

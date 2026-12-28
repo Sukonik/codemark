@@ -1,0 +1,12 @@
+// same hops for any build (BASE url): the game's own update() time per frame, and the worst whole frame, after each teleport
+const {chromium}=require('playwright');const mode=process.argv[2]||'desktop',BASE=process.env.BASE||'http://localhost:8000';
+(async()=>{const b=await chromium.launch();const vp=mode==='phone'?{width:390,height:780}:{width:1280,height:800};const p=await b.newPage({viewport:vp});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto(mode==='phone'?BASE+'/m/':BASE+'/?desktop');await p.evaluate(()=>localStorage.clear());await p.reload();await p.click('#tNew');await p.click('#creatorForm .primary');
+await p.waitForFunction(()=>{const sc=CODEMARK_GAME&&CODEMARK_GAME()&&CODEMARK_GAME().scene.getScene('world');return sc&&(sc.ready===undefined?!!sc.player:sc.ready)&&(!document.getElementById('loadScreen')||document.getElementById('loadScreen').hidden)},null,{timeout:60000});
+await p.evaluate(()=>{const S=CODEMARK.S;S.flags.campGiftSeen=true;document.getElementById('dialog').hidden=true;S.hp=S.maxHp=999;const w=window.__w=CODEMARK_GAME().scene.scenes[0];window.__U=[];const o=w.update.bind(w);w.update=function(t,d){const s=performance.now();const r=o(t,d);window.__U.push(performance.now()-s);return r};for(const f of['k9Open','islesOpen','k10Open'])S.flags[f]=true});
+await p.waitForTimeout(3500);
+const stops=[[20,20],[125,22],[109,250],[517,226],[470,840],[403,722],[470,750],[412,753],[254,292],[376,731],[277,500],[304,145],[20,20],[403,722],[470,840],[470,750]];const rows=[];
+for(const [x,y] of stops){await p.evaluate(()=>{window.__U=[];window.__gaps=[];window.__lf=performance.now();window.__run=true;(function t(){const n=performance.now();window.__gaps.push(n-window.__lf);window.__lf=n;if(window.__run)requestAnimationFrame(t)})()});
+ await p.evaluate(([x,y])=>{const w=window.__w,S=CODEMARK.S;w.player.x=x*32+16;w.player.y=y*32+16;S.pos.x=w.player.x;S.pos.y=w.player.y;document.getElementById('dialog').hidden=true},[x,y]);await p.waitForTimeout(3500);
+ rows.push(await p.evaluate(()=>{window.__run=false;const u=window.__U,g=window.__gaps.slice(1);return {upMax:Math.round(Math.max(...u)),up50:u.filter(v=>v>50).length,frameMax:Math.round(Math.max(...g)),frames:g.length}}))}
+console.log(JSON.stringify({upMax:Math.max(...rows.map(r=>r.upMax)),updatesOver50:rows.reduce((a,r)=>a+r.up50,0),hopsWithAHitch:rows.filter(r=>r.up50).length,hops:rows.length,frameMax:Math.max(...rows.map(r=>r.frameMax)),rows:rows.map(r=>r.upMax)}));console.log('errors',errs.slice(0,2));await b.close()})();

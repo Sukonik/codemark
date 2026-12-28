@@ -5451,7 +5451,8 @@
     },
     "flags": {
      "islesOpen": true,
-     "southernCharterDone": true
+     "southernCharterDone": true,
+     "k10Open": true
     }
    },
    "kind": "chain",
