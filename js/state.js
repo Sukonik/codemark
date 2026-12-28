@@ -1,3 +1,4 @@
+import { createSaveStorage } from './save-storage.js';
 import { WARDROBE_PRESETS, wardrobeChoice, wardrobeRecipe, cleanWardrobe } from './follower-wardrobe.js';
 import { normalizeDifficulty, damageMultiplier, TACTICAL_PROFILES } from './difficulty.js';
 import { questItemIds, questItemCount } from './inventory.js';
@@ -3172,26 +3173,44 @@ export async function parseImport(text) {
   if (/CMK[01]\./.test(t)) return decodeTransfer(t);
   return fromPacket(t);
 }
-let savedAt = 0;
-let saveFailed = false;
+const saveStorage = createSaveStorage();
 export function autosave() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(toPacket())); savedAt = Date.now(); saveFailed = false; return true; } catch { saveFailed = true; return false; }
+  let text;
+  try { text = JSON.stringify(toPacket()); }
+  catch { saveStorage.failSerialization(); return false; }
+  return saveStorage.write(SAVE_KEY, text);
 }
-// v0.44.8: what the Save tab shows. Size is the saved text in KB; a very large save asks for a file backup, and a blocked browser says so.
+export const finishSave = () => saveStorage.flush();
 export function saveHealth() {
-  let bytes = 0; try { bytes = JSON.stringify(toPacket()).length; } catch { /* ignore */ }
+  let bytes = 0; try { bytes = new Blob([JSON.stringify(toPacket())]).size; } catch { /* reported by autosave */ }
   const kb = Math.max(1, Math.round(bytes / 1024)), big = kb >= 1500, entries = S.log.length;
-  return { kb, big, entries, failed: saveFailed, text: saveFailed ? 'This browser blocked saving. Use Download file so you do not lose progress.' : big ? 'Your save is getting large. Download a file now and then as a backup.' : entries > 400 ? 'Long history, no problem. Your save is fine; Download file keeps the full log.' : '' };
+  const h = saveStorage.status();
+  const text = h.pending ? 'Saving progress to browser storage. Please keep this page open.'
+    : h.failed ? h.reason === 'serialization' ? 'Your progress could not be prepared for saving. Keep this page open and report the problem.'
+      : h.reason === 'quota' ? 'Browser storage is full and the backup could not be written. Download your save before closing this page.'
+      : 'Browser storage is unavailable. Download your save before closing this page.'
+    : h.backend === 'indexeddb' ? 'Progress saved in backup browser storage. Download a file for an extra backup.'
+    : big ? 'Your save is getting large. Download a file now and then as a backup.'
+    : entries > 400 ? 'Long history, no problem. Download file keeps the full log.' : '';
+  return { kb, big, entries, ...h, text };
 }
 export const nfmt = n => Number(n || 0).toLocaleString('en-US');
-// "Saved just now", "Saved 2 min ago": shown in the menu header so you never wonder.
 export function savedAgo() {
-  if (!savedAt) return 'Autosave is on';
-  const m = Math.floor((Date.now() - savedAt) / 60000);
+  const h = saveStorage.status();
+  if (h.pending) return 'Saving progress';
+  if (h.failed) return 'Progress is not saved in this browser';
+  if (!h.savedAt) return 'No save confirmed this session';
+  const m = Math.floor((Date.now() - h.savedAt) / 60000);
   return m < 1 ? 'Saved just now' : m === 1 ? 'Saved 1 min ago' : `Saved ${m} min ago`;
 }
 export function loadLocal() {
-  try { const t = localStorage.getItem(SAVE_KEY); return t ? fromPacket(t) : null; } catch { return null; }
+  try { const t = saveStorage.readLocal(SAVE_KEY); return t ? fromPacket(t) : null; } catch { return null; }
+}
+export async function loadSaved() {
+  for (const text of await saveStorage.readCandidates(SAVE_KEY)) {
+    try { return fromPacket(text); } catch { /* Try the other intact copy. */ }
+  }
+  return null;
 }
 
 // ---- Lumen's lamp (v0.10): an on/off LED with modes he learns in towns 1, 2 and 3 (or later, on a return trip) ----
