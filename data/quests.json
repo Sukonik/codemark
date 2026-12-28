@@ -8500,6 +8500,137 @@
      ]
     }
    ]
+  },
+  {
+   "id": "harvest_of_kings",
+   "title": "The Harvest of Kings",
+   "giver": "pri_goldleaf",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "goldwick"
+    }
+   ],
+   "hint": "Pri Goldleaf wants harvests from Kingdom 8 on the tables of the Central Territories. Optional.",
+   "done": [
+    [
+     "Pri Goldleaf",
+     "The road is open, the carts are rolling and nobody in the Territories has to ask Zelt for bread. The Kings of old would be pleased. Thank you."
+    ]
+   ],
+   "reward": {
+    "gold": 800,
+    "flags": {
+     "harvestDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Chapter I, A Road for Harvests: hear Pri's idea of an international trade road.",
+     "dialog": [
+      [
+       "Pri Goldleaf",
+       "The Territories buy too much from Zelt: grain, wine, hides. If Zelt ever turns off the tap, the towns suffer. I would like to turn on a different one."
+      ],
+      [
+       "Pri Goldleaf",
+       "Kingdom 8 has eight estates that could feed half this continent. You know them. I do not. They will listen to you."
+      ],
+      [
+       "Cana Ivycourt",
+       "I would like a share of the wine, naturally. Do not make it a scandal."
+      ],
+      [
+       "Pri Goldleaf",
+       "Visit the estates. Offer supply agreements. Any estate you have already helped will trust you faster. It will ask less, too."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter II, Eight Estates: sign a supply agreement with an estate owner in Kingdom 8.",
+     "wait": {
+      "flag": "harvestFirst"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_jadeleaf"
+      },
+      {
+       "npc": "mo_silver_blossom"
+      },
+      {
+       "npc": "mo_golden_harvest"
+      },
+      {
+       "npc": "mo_emerald_fields"
+      }
+     ],
+     "again": [
+      [
+       "Pri Goldleaf",
+       "Any of the eight will do to start. Jadeleaf, Silver Blossom, Golden Harvest, Emerald Fields, the two wineries, the ranch and the apiary."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter III, The First Shipment: bring the harvest crate to Pri Goldleaf in Goldwick.",
+     "wait": {
+      "flag": "harvestShipped"
+     },
+     "mapTargets": [
+      {
+       "npc": "pri_goldleaf"
+      }
+     ],
+     "again": [
+      [
+       "Pri Goldleaf",
+       "When your first estate has signed, they will send a crate. Bring it to me."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter IV, A Permanent Road: sign all eight estates.",
+     "wait": {
+      "flag": "harvestAll"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_green_valley_ranch"
+      },
+      {
+       "npc": "mo_golden_blossom_apiary"
+      },
+      {
+       "npc": "mo_imperial_rice_winery"
+      },
+      {
+       "npc": "mo_silver_orchard_winery"
+      }
+     ],
+     "again": [
+      [
+       "Pri Goldleaf",
+       "Eight estates, eight agreements. Then the road is permanent."
+      ]
+     ]
+    },
+    {
+     "text": "Report the finished road to Pri.",
+     "dialog": [
+      [
+       "Pri Goldleaf",
+       "Eight estates, and every town in the Territories eating better for it. And not one of them owes Zelt a single coin for the privilege."
+      ],
+      [
+       "Pri Goldleaf",
+       "Whatever crown you wear, or none, the harvests are yours to call on when the hard days come."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

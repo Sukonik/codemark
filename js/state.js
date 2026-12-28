@@ -148,6 +148,7 @@ function defaults() {
     tidelove: { promised: false, gifts: [], cass: 0 },
     mansion: { stage: 0, path: null, funds: 0, guests: 0 },   // v0.16.3: Nissa's dream (0 untold, 1 told, 2 saving together, 3 bought) and people sheltered there   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
+    supply: { agreements: {}, collected: {} },   // v0.46.34.2: Harvest of Kings supply agreements with the eight Kingdom 8 estates
     central: { rep: {}, cool: {}, ally: {}, honored: {} },   // v0.46.34.1: the six neutral towns of the Central Territories
     mori: { state: 'free', first: 0, due: 0, warned: false, tier: '', hostile: [], down: {}, joined: {}, day: 0 },   // v0.46.33: Mori free, occupied or liberated
     rift: { trials: {}, duo: { wins: 0, losses: 0 }, trained: {} },   // v0.46.32: the Rift Trial Ledger
@@ -2621,7 +2622,7 @@ export function ruinDeliver(id) {
   S.gold += gold; S.stats.earned += gold; S.ruin.cd[c.id] = S.time.day; S.ruin.exchanged++; if (c.find) ruinFind(c.find, 1); logEvent(`Filled the ${c.name} contract for ${gold} gold`); emit('gold'); autosave(); return gold;
 }
 export function syncQuestChains() {
-  runeSync();   // the latest case that is open to you and not finished, else the first unfinished one, else the last
+  harvestSync(); runeSync();   // the latest case that is open to you and not finished, else the first unfinished one, else the last
   for (const n of D.npcs?.npcs || []) if (n.questChain) { const open = id => { const q = D.quests?.quests?.find(x => x.id === id); return q && !S.quests?.[id]?.done && (S.quests?.[id] || questAvailable(q)); }; n.quest = [...n.questChain].reverse().find(open) || n.questChain.find(id => !S.quests?.[id]?.done) || n.questChain[n.questChain.length - 1]; }
 }
 export function npcQuestAction(n) {
@@ -4953,6 +4954,27 @@ export function centralChoose(t, side) {
   const c = (S.central ||= { rep: {}, cool: {}, ally: {}, honored: {} }), T_ = D.central.towns.find(x => x.id === t); if (!T_ || centralRep(t) < D.central.allyAt) return false;
   const prev = c.ally[t]; if (prev) delete S.flags[`townAlly_${t}_${prev}`]; c.ally[t] = side; S.flags[`townAlly_${t}_${side}`] = true; logEvent(`${T_.name} now stands ${side === 'neutral' ? 'neutral' : 'with ' + (D.central.sides[side] || side)}`); autosave(); return true;
 }
+// ---- v0.46.34.2 The Harvest of Kings (data/harvest.json): supply agreements with the eight Kingdom 8 estates
+export const supplyEstate = id => D.harvest.estates.find(e => e.id === id || e.owner === id);
+export const supplyOwnsEstate = () => Object.keys(S.land?.plots || {}).length > 0;
+export const supplyBonus = e => (S.quests?.['last_harvest_' + e.id]?.done ? D.harvest.bonus.saved : 0) + (supplyOwnsEstate() ? D.harvest.bonus.estate : 0);
+export const supplyRetainer = e => S.quests?.['last_harvest_' + e.id]?.done ? 0 : e.retainer;   // an estate whose harvest you saved asks nothing up front
+export const supplyCount = () => Object.keys(S.supply?.agreements || {}).length;
+export function supplyWhy(e) { if (S.supply?.agreements?.[e.id]) return 'Already agreed'; const r = supplyRetainer(e); return S.gold >= r ? '' : `Needs a ${r} gold retainer (you have ${S.gold})`; }
+export function supplyAgree(id, buyer) {
+  const e = supplyEstate(id), s = (S.supply ||= { agreements: {}, collected: {} }); if (!e || supplyWhy(e) || !D.harvest.buyers[buyer]) return null;
+  const r = supplyRetainer(e); S.gold -= r; s.agreements[e.id] = { buyer, day: S.time.day }; s.collected[e.id] = S.time.day; S.flags['supply_' + e.id] = true; if (e.flag) S.flags[e.flag] = true;
+  const n = supplyCount(); if (n === 1 && !S.flags.harvestCrateGiven) { S.flags.harvestCrateGiven = true; give('harvest_crate', 1); }
+  if (n >= 1) S.flags.harvestFirst = true; if (n >= 4) S.flags.harvestHalf = true; if (n >= 8) S.flags.harvestAll = true;
+  logEvent(`Signed a supply agreement with ${e.name} (${D.harvest.buyers[buyer]})`); harvestSync(); questWaitCheck(); emit('gold'); emit('quest'); autosave(); return { retainer: r, n };
+}
+export function harvestSync() {   // the six neutral towns lean less on Zelt: standing when the first crate arrives and when the road is complete
+  S.central ||= { rep: {}, cool: {}, ally: {}, honored: {} };
+  for (const [flag, mark, amt] of [['harvestShipped', 'harvestRepShip', 5], ['harvestAll', 'harvestRepAll', 8]]) if (S.flags[flag] && !S.flags[mark]) { S.flags[mark] = true; for (const t of D.central.towns) S.central.rep[t.id] = (S.central.rep[t.id] || 0) + amt; logEvent(`The harvest road raised your standing in the six towns (+${amt})`); }
+}
+export function supplyProfit(e) { const s = S.supply, a = s?.agreements?.[e.id]; if (!a) return 0; const days = Math.min(D.harvest.maxDays, S.time.day - (s.collected[e.id] ?? a.day)); return Math.round(days * e.daily * (1 + supplyBonus(e))); }
+export function supplyCollect(id) { const e = supplyEstate(id), g = e ? supplyProfit(e) : 0; if (!g) return 0; S.gold += g; S.stats.earned += g; S.supply.collected[e.id] = S.time.day; emit('gold'); autosave(); return g; }
+export const supplyReadiness = () => Math.round(supplyCount() * D.harvest.readinessEach * (1 + (supplyOwnsEstate() ? D.harvest.bonus.estate : 0)));   // read by the later war systems: army readiness and recovery
 export function riftTrain(sg) {   // v0.46.32: the guild's facilities, once a day each (xp, or a full rest)
   const R = (S.rift ||= { trials: {}, duo: { wins: 0, losses: 0 }, trained: {} }); if (R.trained[sg.id] === S.time.day) return { ok: false };
   R.trained[sg.id] = S.time.day; if (sg.train) addXp(sg.train.skill, sg.train.xp); if (sg.restore) { S.hp = S.maxHp; emit('hp'); } autosave(); return { ok: true };

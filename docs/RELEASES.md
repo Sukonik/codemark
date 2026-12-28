@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.34.2 The Harvest of Kings** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.34.2/) · [guide](release-guides.md#the-harvest-of-kings-v046342)) 2026-12-28. v0.46.34.2: The Harvest of Kings.
+
 **v0.46.34.1 The Six Neutral Towns** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.34.1/) · [guide](release-guides.md#the-six-neutral-towns-v046341)) 2026-12-28. v0.46.34.1: The Six Neutral Towns.
 
 **v0.46.34 The Wild Crownlands** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.34/) · [guide](release-guides.md#the-wild-crownlands-v04634)) 2026-12-28. v0.46.34: The Wild Crownlands.
@@ -944,7 +946,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.34.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.34.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.34.2** The Harvest of Kings | 2026-12-28 | The Harvest of Kings: supply agreements with the eight Kingdom 8 estates and the neutral towns | [Play](https://sukonik.github.io/codemark/versions/v0.46.34.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.34.2/m/) | [source](https://github.com/Sukonik/codemark/commit/ce74ee6) |
 | **v0.46.34.1** The Six Neutral Towns | 2026-12-28 | The Six Neutral Towns: representatives, guard captains, regional reputation and political leans | [Play](https://sukonik.github.io/codemark/versions/v0.46.34.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.34.1/m/) | [source](https://github.com/Sukonik/codemark/commit/ede5b7f) |
 | **v0.46.34** The Wild Crownlands | 2026-12-28 | The Wild Crownlands: wildlife, slimes, giant frogs, five Alpha Beasts, six ruins and Rune Guild hunting contracts | [Play](https://sukonik.github.io/codemark/versions/v0.46.34/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.34/m/) | [source](https://github.com/Sukonik/codemark/commit/dd3c9d6) |
 | **v0.46.33** Liberation of Mori | 2026-12-28 | Liberation of Mori: the occupation, the resistance, the stronghold battles and a free island | [Play](https://sukonik.github.io/codemark/versions/v0.46.33/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.33/m/) | [source](https://github.com/Sukonik/codemark/commit/d36236d) |

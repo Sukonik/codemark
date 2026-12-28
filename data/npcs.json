@@ -26072,9 +26072,38 @@
        "Whoever is paying that much is not buying apples. They are buying quiet, and they can afford a great deal of it. Ask the banker in Zelt City who the money really belongs to."
       ]
      ]
+    },
+    {
+     "atQuest": [
+      "harvest_of_kings",
+      2
+     ],
+     "has": {
+      "harvest_crate": 1
+     },
+     "take": {
+      "harvest_crate": 1
+     },
+     "set": [
+      "harvestShipped"
+     ],
+     "lines": [
+      [
+       "Pri Goldleaf",
+       "A crate from Kingdom 8, sealed and stamped. The first one. Do you know, I almost cried."
+      ],
+      [
+       "Pri Goldleaf",
+       "I will pass it round the six towns by the end of the week. Every table will have a taste of it. Standing for you, and for the road, will rise in all of them."
+      ]
+     ]
     }
    ],
-   "quest": "gold_blood_honor"
+   "quest": "gold_blood_honor",
+   "questChain": [
+    "gold_blood_honor",
+    "harvest_of_kings"
+   ]
   },
   {
    "id": "cana_ivycourt",
