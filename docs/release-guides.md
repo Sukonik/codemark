@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Clothing Trade (v0.46.36.3)
+
+Clothing Trade.
+
 ## Follower Healing (v0.46.36.2)
 
 Follower Healing.
