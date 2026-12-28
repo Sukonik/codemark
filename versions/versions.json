@@ -4,7 +4,7 @@
    "version": "v0.46.36.4",
    "name": "Estate Residents",
    "date": "2026-12-29",
-   "commit": "pending",
+   "commit": "42fdf01",
    "summary": "People you assign to Larkwood and the other estates stay where you put them. They no longer vanish or wander off, they stand in clear spots away from buildings, furniture and the door, and the Property list tells you which room each one is in.",
    "highlights": [
     "Assigned followers no longer disappear because of quest flags or wander away",
