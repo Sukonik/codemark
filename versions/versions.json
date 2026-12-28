@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.46.33",
+   "name": "Liberation of Mori",
+   "date": "2026-12-28",
+   "commit": "d36236d",
+   "summary": "Zelt occupies Mori, and nothing you recruited can stop it. Your Rift Guardians stay loyal to you, the rest side with Zelt, and the resistance gathers at the Rune Keep (or the old Rune Guild Hall). Rally the island, break the garrison on the open ground in real-time battles with your followers beside you, defeat the Guardians who stand against you and then Commander Teodor Brightmark. When Mori is free, the Ledger reopens and the fallen Guardians may join you.",
+   "highlights": [
+    "Zelt's occupation lands for every player; recruited Guardians never turn on you",
+    "Four difficulty tiers by how many Guardians you recruited: allies only, limited, significant or full hostile Rift support",
+    "A four-chapter resistance campaign led by Mara Ironpetal with Jasper Seaguard, Emi Ferncrest and the Rune Guild",
+    "Real-time stronghold battles with your followers: garrison, hostile Guardians (Dina and Cam together if both are hostile) and Commander Brightmark",
+    "The Rune Keep is the headquarters if rebuilt; the old hall otherwise",
+    "A free Mori: banners down, the Ledger reopens, the Liberator of Mori deed",
+    "Works for Knights, no coronation needed. Old saves load untouched"
+   ],
+   "screenshots": [
+    "occupation-proclamation-desktop.png",
+    "occupied-harbor-desktop.png",
+    "stronghold-garrison-desktop.png",
+    "liberated-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.32",
    "name": "The Six Rift Trials",
    "date": "2026-12-28",

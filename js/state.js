@@ -148,6 +148,7 @@ function defaults() {
     tidelove: { promised: false, gifts: [], cass: 0 },
     mansion: { stage: 0, path: null, funds: 0, guests: 0 },   // v0.16.3: Nissa's dream (0 untold, 1 told, 2 saving together, 3 bought) and people sheltered there   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
+    mori: { state: 'free', first: 0, due: 0, warned: false, tier: '', hostile: [], down: {}, joined: {}, day: 0 },   // v0.46.33: Mori free, occupied or liberated
     rift: { trials: {}, duo: { wins: 0, losses: 0 }, trained: {} },   // v0.46.32: the Rift Trial Ledger
     jon: { courier: false, state: 'idle', nextDay: 0, dueAt: 0, fights: 0, wins: 0, losses: 0, friend: null, friendAsked: false, destLogged: false, duels: {} },   // v0.23.3 (duels: v0.23.5, wand duels at the Spark Wands Hall): the first encounter with Jon Saphir (data/jon.json)
     anna: { bonus: false, state: '', paid: false, mansion: false, gift4k: false, title: '', royal: false, outfit: 'annastasia' },   // v0.18.6: Annastasia Valcrest and King Aldric's gifts
@@ -610,6 +611,7 @@ export function joinParty(id) {
   S.followers.party.push(id); delete S.followers.waiting[id]; if (S.household) delete S.household.where[id]; rel(id);
   if (id === 'annastasia') { S.anna.bonus = true; S.anna.state = 'follower'; }   // v0.18.6: her name works for you from now on
   const gi = followerDef(id)?.giveItem; if (gi && !S.inv[gi]) give(gi, 1);   // v0.27.5: Rayna brings her Field Workshop
+  if (D.rift?.trials?.[id] && !D.rift.trials[id].hidden) ((S.mori ||= {}).joined ||= {})[id] = true;   // v0.46.33: who you recruited decides who helps and who fights on Mori
   logEvent(`${npcInfo(id).name} joined you`); grantEstate(id); emit('followers'); checkDeeds(); followerLifeCheck(); autosave(); return true;
 }
 // Destinations for Send to Property: your Hall in Emberwell, and any finished building on your land.
@@ -4898,6 +4900,34 @@ export function riftOutcome(id, win) {   // a win is recorded for good (first wi
   const all = riftWonCount() >= Object.keys(C.trials).filter(k => !C.trials[k].hidden).length, firstAll = all && !S.flags.riftFacilities;
   if (all) { S.flags.riftFacilities = true; S.flags.riftAllSix = true; if (firstAll) logEvent('Won all six Rift Trials: the Rift Guild facilities are open'); }
   questWaitCheck(); emit('quest'); autosave(); return { gold, first, all, firstAll };
+}
+// ---- v0.46.33 Liberation of Mori. Zelt occupies Mori for every player; recruitment decides who is on which side, never whether it happens.
+export const GUARDIANS = ['sakura_kikka', 'miyuki_neko', 'shio_pinku', 'fani_juhoshu', 'dina_mitsuri', 'cam_pike'];
+export const moriJoined = () => { const m = (S.mori ||= { state: 'free', first: 0, due: 0, warned: false, tier: '', hostile: [], down: {}, joined: {}, day: 0 }); return GUARDIANS.filter(id => m.joined?.[id] || partyIds().includes(id) || S.followers.waiting?.[id]); };
+export const moriTierOf = n => n >= 6 ? 'ally' : n >= 4 ? 'limited' : n >= 2 ? 'significant' : 'full';
+export function moriOccupy() {
+  const m = (S.mori ||= { state: 'free', first: 0, due: 0, warned: false, tier: '', hostile: [], down: {}, joined: {}, day: 0 }); if (m.state !== 'free') return false;
+  const joined = moriJoined(), tier = moriTierOf(joined.length); m.state = 'occupied'; m.tier = tier; m.hostile = GUARDIANS.filter(id => !joined.includes(id)); m.down = {}; m.day = S.time.day;
+  S.flags.moriOccupied = true; S.flags['moriTier_' + tier] = true; if (tier === 'significant' || tier === 'full') S.flags.moriBig = true; if (tier === 'full') S.flags.moriFull = true;
+  for (const id of m.hostile) S.flags['moriHostile_' + id] = true; if (S.flags.runeGuildBuilt) S.flags.moriHQKeep = true;
+  logEvent(`Zelt occupied Mori (${tier === 'ally' ? 'no Rift Guardian stands against you' : m.hostile.length + ' Rift Guardians side with Zelt'})`);
+  addMail('mori_fallen', 'Mara Ironpetal', 'Mori Island', 'Zelt has taken Mori', "Zelt ships came in at dawn. Soldiers are at the harbor, the embassy flag is up over the whole south shore and Jin's trials are closed by order. We are meeting at the " + (S.flags.runeGuildBuilt ? 'Rune Keep' : 'old Rune Guild Hall') + ". Come when you can. Mara.");
+  questWaitCheck(); emit('quest'); autosave(); return true;
+}
+export function moriDown(ids) {   // a hostile Guardian falls in the stronghold: they live, and may be asked to join afterwards
+  const m = S.mori; for (const id of ids) m.down[id] = true; if (m.hostile.every(id => m.down[id])) S.flags.moriGuardsDown = true; questWaitCheck(); emit('quest'); autosave();
+}
+export function moriLiberate() {
+  const m = S.mori; if (m.state !== 'occupied') return false; m.state = 'liberated'; S.flags.moriLiberated = true; S.flags.moriCommanderDown = true;
+  for (const id of m.hostile) { delete S.flags['moriHostile_' + id]; S.flags['riftWon_' + id] = true; }   // each fallen Guardian may be asked to join now
+  logEvent('Liberated Mori from Zelt\'s occupation'); addMail('mori_free', 'Jin Matchwell', 'Southern Mori', 'The courtyard is open again', 'The banners are down and the garrison has sailed. The Ledger is open again and every Guardian is willing to talk. Jin.');
+  questWaitCheck(); checkDeeds(); emit('quest'); autosave(); return true;
+}
+export function moriDue() {   // the day the occupation lands: about five days after you first see the Rift Guild, or a day after the sixth trial
+  const m = S.mori; if (!m || m.state !== 'free') return false; if (!m.first) { if (!S.discovered?.includes('rift_hall_grounds')) return false; m.first = S.time.day; m.due = m.first + 5; autosave(); }
+  if (S.flags.riftAllSix && m.due > S.time.day + 1) m.due = S.time.day + 1;
+  if (!m.warned && S.time.day >= m.due - 2) { m.warned = true; addMail('mori_warning', 'Jin Matchwell', 'Southern Mori', 'A word of warning', "The Representative has been counting ships in the strait and asking me for the ledger's keys. I do not like it. If you have friends you want beside you, speak to them soon. Jin."); }
+  return S.time.day >= m.due;
 }
 export function riftTrain(sg) {   // v0.46.32: the guild's facilities, once a day each (xp, or a full rest)
   const R = (S.rift ||= { trials: {}, duo: { wins: 0, losses: 0 }, trained: {} }); if (R.trained[sg.id] === S.time.day) return { ok: false };

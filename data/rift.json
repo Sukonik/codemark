@@ -539,5 +539,198 @@
    "The ledger is full. Six Guardians, six wins. The guild's facilities are open to you from today: the martial yard, the shooting range, the magic courtyard and the rest room in the hall.",
    "You are not a member. You will never be a member. But the doors are open, and I shall note that in the ledger, in the good ink."
   ]
+ },
+ "mori": {
+  "_note": "v0.46.33 (DRAFT). Zelt occupies Mori for every player. Recruited Guardians never turn on you; the others hold the stronghold.",
+  "proclaim": [
+   [
+    "Gareth Goldshore",
+    "People of Mori. By order of Prince Henri Mercant de Zelt, and for the safety of the island, the Crown of Zelt now holds the harbor, the south shore and the embassy grounds."
+   ],
+   [
+    "Gareth Goldshore",
+    "Daily life continues. The harbor is open to peaceful trade. Gatherings are not. The Rift Trials are suspended until further notice."
+   ],
+   [
+    "Gareth Goldshore",
+    "Anyone who obstructs the garrison will be treated as an enemy of the Crown. Anyone who assists it will be remembered kindly. Thank you for your cooperation."
+   ]
+  ],
+  "jinClosed": [
+   "The Representative has closed the Ledger by order of the garrison. I am forbidden to register a trial. I will not forget the keys, though, and I will not hand them over.",
+   "When the shore is free, come back. I will open the book in front of everyone."
+  ],
+  "battle": {
+   "sakura_kikka": {
+    "intro": [
+     "Sakura Kikka: So it is you. I was told to hold this ground, and I always do what I am told. Do not take it personally. I will not.",
+     "Sakura Kikka: Same moves as the courtyard. Different stakes. Do your worst."
+    ],
+    "down": [
+     "Sakura Kikka: Ha. Down, in a real fight. That is a lesson I will keep.",
+     "Sakura Kikka: I stand down. The ledger will understand. I think I always knew whose side I wanted."
+    ],
+    "loss": [
+     "Sakura Kikka: Not this time. Get up. The garrison is behind me and they are not gentle."
+    ]
+   },
+   "miyuki_neko": {
+    "intro": [
+     "Miyuki Neko: Hold still. I would hate to have to stun you in front of the soldiers. Actually, I would not.",
+     "Miyuki Neko: They pay well. You pay in promises. I am going to enjoy this."
+    ],
+    "down": [
+     "Miyuki Neko: Hm. The lightning missed, for once. I am going to sit down. Do not look at me like that."
+    ],
+    "loss": [
+     "Miyuki Neko: Zap. Try again when the sparks fade."
+    ]
+   },
+   "shio_pinku": {
+    "intro": [
+     "Shio Pinku: I am sorry. I serve Prince Henri. I will not stand aside, even for you.",
+     "Shio Pinku: Please do not make me cast the big one."
+    ],
+    "down": [
+     "Shio Pinku: My barrier broke. I am so sorry. And, um, I am so relieved."
+    ],
+    "loss": [
+     "Shio Pinku: I am sorry! Please get up. I can heal you, after, if you let me."
+    ]
+   },
+   "fani_juhoshu": {
+    "intro": [
+     "Fani Juhoshu: The contract is a contract. Zelt paid for this shore, and I deliver. Nothing personal.",
+     "Fani Juhoshu: Keep moving and keep your head down."
+    ],
+    "down": [
+     "Fani Juhoshu: Out of ammunition and out of employers. That is a good day for a free woman."
+    ],
+    "loss": [
+     "Fani Juhoshu: Clean shot. Come back with a better plan."
+    ]
+   },
+   "dina_mitsuri": {
+    "intro": [
+     "Dina Mitsuri: Um. Please do not make me do this. I do not want to. But they said I must.",
+     "Dina Mitsuri: Please step out of the ring when it glows. Please."
+    ],
+    "down": [
+     "Dina Mitsuri: Oh. I lost. I am so sorry. Please, I do not want to hurt anyone any more."
+    ],
+    "loss": [
+     "Dina Mitsuri: I am so sorry! Are you all right? Please try again, and please step out of the ring."
+    ],
+    "divided": [
+     "Dina Mitsuri: Cam is with you, is she? I thought she would be. I am not angry. I am just a little bit lost."
+    ]
+   },
+   "cam_pike": {
+    "intro": [
+     "Cam Pike: I heal the soldiers, I heal the islanders and now I stand in the way. Please be gentle. I will not be.",
+     "Cam Pike: Dina, are you ready? Right. Here we go."
+    ],
+    "down": [
+     "Cam Pike: I am done. Please sit. Let me heal that cut. I should have said yes the first time."
+    ],
+    "loss": [
+     "Cam Pike: Oh dear. Let me heal you, and then we can try again."
+    ],
+    "divided": [
+     "Cam Pike: Dina is with you, is she? I am happy for her. I am a little jealous. Let us finish this."
+    ]
+   },
+   "duo_dina": {
+    "intro": [
+     "Dina Mitsuri: Cam and I are standing here together. We were told to. I am sorry in advance.",
+     "Cam Pike: I will keep her steady. You keep your head."
+    ],
+    "down": [
+     "Cam Pike: We are down, and I am glad. Dina, please sit. It is over.",
+     "Dina Mitsuri: Thank you. I did not want to hurt anyone. I think I always wanted to be on your side."
+    ],
+    "loss": [
+     "Dina Mitsuri: We won this time, and I feel terrible. Please try again."
+    ]
+   }
+  },
+  "commander": {
+   "name": "Commander Teodor Brightmark",
+   "npc": "teodor_brightmark",
+   "flee": "The commander lowers his sword. The battle is paused.",
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     62
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "zelt_commander",
+    "riftId": "commander",
+    "name": "Commander Teodor Brightmark",
+    "art": "teodor_brightmark",
+    "hp": 780,
+    "damage": 6,
+    "speed": 64,
+    "xp": 1500,
+    "hitMs": 1200,
+    "duel": {
+     "waveEvery": 2600,
+     "waveRange": 340,
+     "waveDmg": 8,
+     "waveColor": 16764992,
+     "dashEvery": 4200,
+     "dashRange": 240,
+     "dashWindup": 420,
+     "dashMult": 3.4,
+     "dashDmg": 9,
+     "comboN": 2,
+     "guardMs": 1500,
+     "openMs": 2100,
+     "heavyEvery": 5400,
+     "heavyRange": 100,
+     "heavyMin": 14,
+     "heavyMax": 26,
+     "heavyRadius": 86,
+     "heavyWindup": 760,
+     "heavyKnock": 90,
+     "shockEvery": 7200,
+     "shockRadius": 110,
+     "shockDmg": 12,
+     "shockWindup": 800
+    }
+   },
+   "intro": [
+    "Commander Teodor Brightmark: You have cleared my garrison and my Guardians. I will not pretend that does not matter.",
+    "Commander Teodor Brightmark: But the Prince gave me a shore to hold, and I will hold it with this blade. Come, then.",
+    "Teodor draws a heavy sword. He dashes in pairs, hurls golden bolts and slams the ground with a ring of warning. Strike after his dashes."
+   ],
+   "down": [
+    "Commander Teodor Brightmark: The Prince will hear that Mori held. I will tell him myself.",
+    "Commander Teodor Brightmark: Pull the banners down. My soldiers will leave on the evening tide. I will take them. No more blood, I give you my word."
+   ],
+   "loss": [
+    "Commander Teodor Brightmark: Not today. Rest. The shore will still be here."
+   ]
+  },
+  "liberated": [
+   [
+    "Mara Ironpetal",
+    "The banners are down. The ships are leaving on the tide. Mori is ours again, and the island will remember who did it."
+   ],
+   [
+    "Mara Ironpetal",
+    "Jin has already unlocked the Ledger. And I hear some of the Guardians are willing to talk, now that nobody is giving them orders."
+   ]
+  ],
+  "tiers": {
+   "ally": "All six Guardians stand with you: only Zelt's soldiers remain.",
+   "limited": "Four or five Guardians stand with you: a little hostile Rift support.",
+   "significant": "Two or three Guardians stand with you: significant hostile Rift support.",
+   "full": "Zero or one Guardian stands with you: the full strength of the occupation."
+  }
  }
 }

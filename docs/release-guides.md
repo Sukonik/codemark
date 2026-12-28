@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Liberation of Mori (v0.46.33)
+
+Liberation of Mori.
+
 ## The Six Rift Trials (v0.46.32)
 
 The Six Rift Trials.

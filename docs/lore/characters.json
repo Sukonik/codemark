@@ -14544,6 +14544,149 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Aldo Fenwick",
+    "where": "Mori Island, under occupation",
+    "who": "Zelt soldier, occupying Mori.",
+    "unique": "A person of the Mori occupation.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Liberation of Mori"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Marta Rowe",
+    "where": "Mori Island, under occupation",
+    "who": "Zelt soldier, occupying Mori.",
+    "unique": "A person of the Mori occupation.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Liberation of Mori"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Hobb Tarrant",
+    "where": "Mori Island, under occupation",
+    "who": "Zelt soldier, occupying Mori.",
+    "unique": "A person of the Mori occupation.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Liberation of Mori"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ines Calloway",
+    "where": "Mori Island, under occupation",
+    "who": "Zelt soldier, occupying Mori.",
+    "unique": "A person of the Mori occupation.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Liberation of Mori"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Devin Kerr",
+    "where": "Mori Island, under occupation",
+    "who": "Zelt soldier, occupying Mori.",
+    "unique": "A person of the Mori occupation.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Liberation of Mori"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Orla Pennick",
+    "where": "Mori Island, under occupation",
+    "who": "Zelt soldier, occupying Mori.",
+    "unique": "A person of the Mori occupation.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Liberation of Mori"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Rurik Staines",
+    "where": "Mori Island, under occupation",
+    "who": "Zelt soldier, occupying Mori.",
+    "unique": "A person of the Mori occupation.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Liberation of Mori"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Nell Hartwick",
+    "where": "Mori Island, under occupation",
+    "who": "Zelt soldier, occupying Mori.",
+    "unique": "A person of the Mori occupation.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Liberation of Mori"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Commander Teodor Brightmark",
+    "where": "The Southern Stronghold, Mori",
+    "who": "Zelt's commander on Mori.",
+    "unique": "A person of the Mori occupation.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Liberation of Mori"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Jasper Seaguard",
+    "where": "Mori Harbor, the Southern Sea",
+    "who": "Harbor guard captain of Mori.",
+    "unique": "A person of the Mori occupation.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Liberation of Mori"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Emi Ferncrest",
+    "where": "Mori Harbor, the Southern Sea",
+    "who": "Innkeeper of Mori Harbor.",
+    "unique": "A person of the Mori occupation.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Liberation of Mori"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },

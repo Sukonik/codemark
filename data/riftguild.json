@@ -2,7 +2,7 @@
  "_note": "v0.46.23 (DRAFT). Land reserved for the Rift Guild on southern Mori Island. Nothing is built here yet: the Rift Guild Hall, the Zelt Embassy, the training grounds, the barracks, the merchant settlement, the duel courtyard and the occupation battle ground are all planned on these coordinates (x0,y0,x1,y1 tiles). The ferry, the Rune Guild meadow, the lantern trail and the watchtower are untouched. The lane gate (y 442 to 443) is two rows of water away.",
  "id": "rift",
  "name": "The Rift Guild",
- "stage": 2,
+ "stage": 3,
  "land": 988,
  "areas": {
   "east": [
@@ -212,7 +212,19 @@
  "challenges": 6,
  "bonusChallenge": "dina_and_cam",
  "registrar": "jin_matchwell",
- "occupation": "inevitable",
+ "occupation": {
+  "state": "implemented v0.46.33",
+  "stronghold": [
+   214,
+   432,
+   236,
+   439
+  ],
+  "hq": {
+   "keep": "rune_keep",
+   "fallback": "rune_guild_hall"
+  }
+ },
  "keeps": [
   "mb_pier",
   "rune_guild",

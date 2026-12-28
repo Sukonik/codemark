@@ -8306,6 +8306,200 @@
      ]
     }
    ]
+  },
+  {
+   "id": "liberation_of_mori",
+   "title": "Liberation of Mori",
+   "giver": "mara_ironpetal",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "moriOccupied"
+    }
+   ],
+   "hint": "Zelt has taken Mori. Mara Ironpetal is organizing the resistance.",
+   "done": [
+    [
+     "Mara Ironpetal",
+     "Mori is free because of you, and the island will not forget it. The guild, the harbor and the Ledger are open to you for as long as there is a Mori."
+    ]
+   ],
+   "reward": {
+    "gold": 1200,
+    "flags": {
+     "moriAftermath": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Chapter I, Mori Has Fallen: read Mara's letter and come to the resistance headquarters.",
+     "dialog": [
+      [
+       "Mara Ironpetal",
+       "Zelt came in at dawn. They have the harbor, the embassy and the whole south shore. Jin's trials are closed."
+      ],
+      [
+       "Mara Ironpetal",
+       "We are meeting at the Rune Keep if it stands, and the old Rune Guild Hall if it does not. Rai is already there. Find her."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter I: find Rai Bluewell at the resistance headquarters.",
+     "wait": {
+      "flag": "moriHQ"
+     },
+     "mapTargets": [
+      {
+       "npc": "rai_bluewell"
+      }
+     ],
+     "again": [
+      [
+       "Mara Ironpetal",
+       "Rai has the maps. She is at the headquarters."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter II, The Free Mori Resistance: ask Captain Jasper Seaguard for the harbor guard.",
+     "wait": {
+      "flag": "moriJasper"
+     },
+     "mapTargets": [
+      {
+       "npc": "jasper_seaguard"
+      }
+     ],
+     "again": [
+      [
+       "Rai Bluewell",
+       "Jasper Seaguard still has men. Ask him."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter II: ask Emi Ferncrest at the inn what she has heard.",
+     "wait": {
+      "flag": "moriEmi"
+     },
+     "mapTargets": [
+      {
+       "npc": "emi_ferncrest"
+      }
+     ],
+     "again": [
+      [
+       "Jasper Seaguard",
+       "Emi hears everything in that inn. Ask her."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter II: bring Sia Ambergale the news and the guard's maps.",
+     "wait": {
+      "flag": "moriSia"
+     },
+     "mapTargets": [
+      {
+       "npc": "sia_ambergale"
+      }
+     ],
+     "again": [
+      [
+       "Emi Ferncrest",
+       "Take what I told you to Sia. She will know how to use it."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter III, The Southern Stronghold: take Mara's plan and open the attack.",
+     "wait": {
+      "flag": "moriStronghold"
+     },
+     "mapTargets": [
+      {
+       "npc": "mara_ironpetal"
+      }
+     ],
+     "again": [
+      [
+       "Sia Ambergale",
+       "Mara has the final plan. Return to her."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter III: defeat eight of Zelt's soldiers on the open ground (southern Mori, west of the yards).",
+     "wait": {
+      "flag": "moriGarrison"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        225,
+        436
+       ],
+       "name": "The Southern Stronghold"
+      }
+     ],
+     "again": [
+      [
+       "Mara Ironpetal",
+       "The garrison is on the open battle ground, at the far western end of the south shore."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter III: defeat every Guardian who holds the stronghold.",
+     "wait": {
+      "flag": "moriGuardsDown"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        225,
+        436
+       ],
+       "name": "The Southern Stronghold"
+      }
+     ],
+     "again": [
+      [
+       "Mara Ironpetal",
+       "The Guardians who sided with Zelt will come out to meet you. Fight them as you would in the field. Your followers may help."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter III: defeat Commander Teodor Brightmark.",
+     "wait": {
+      "flag": "moriCommanderDown"
+     },
+     "mapTargets": [
+      {
+       "npc": "teodor_brightmark"
+      }
+     ],
+     "again": [
+      [
+       "Mara Ironpetal",
+       "The commander is the last. Take him."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter IV, A Free Mori: the banners are down. Mara is waiting.",
+     "dialog": [
+      [
+       "Mara Ironpetal",
+       "It is over. The Ledger is open, the courtyard is open and the harbor belongs to its people again. Thank you."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

@@ -21,7 +21,7 @@ import { tryCast } from './terminal.js';
 import * as C from './controls.js';
 import * as Music from './music.js';
 import { jonWatch, jonLost, duelTalk } from './jon.js';
-import { riftTalk } from './rift.js';
+import { riftTalk, moriWatch } from './rift.js';
 import { k7Talk, k7React } from './k7story.js';
 import { goldenInherit } from './inherit.js';
 import { manorTalk } from './manors.js';
@@ -650,7 +650,7 @@ export class WorldScene extends Phaser.Scene {
       G.advance(secs * MIN_PER_SEC); refreshClock();
       S.stats.played += secs;
       const mx = G.D.magic?.mana; if (mx && S.mana < mx.max) { S.mana = Math.min(mx.max, S.mana + mx.regenPerSecond * secs); refreshMana(); }
-      this.checkPlaces(); this.hazards(); jonWatch(this);
+      this.checkPlaces(); this.hazards(); jonWatch(this); moriWatch(this);
       if (G.pathDue() && !this.slimes.some(sl => Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 260)) openPathChoice();
       this.regenAcc += secs;
       if (this.regenAcc >= 4 / ((1 + G.songBuff('regen') / 100) * G.perkVal('regen_drops', 'regen', 1) || 1) && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + 1); this.regenAcc = 0; refreshHud(); }
