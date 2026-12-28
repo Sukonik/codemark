@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.36.11 A Seat at the Table** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.11/) · [guide](release-guides.md#a-seat-at-the-table-v0463611)) 2026-12-30. v0.46.36.11: A Seat at the Table.
+
 **v0.46.36.10 Travel, Loading and Interface Polish** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.10/) · [guide](release-guides.md#travel-loading-and-interface-polish-v0463610)) 2026-12-30. v0.46.36.10: Travel, Loading and Interface Polish.
 
 **v0.46.36.9 The Hollowglass Affair** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.9/) · [guide](release-guides.md#the-hollowglass-affair-v046369)) 2026-12-29. v0.46.36.9: The Hollowglass Affair.
@@ -970,7 +972,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.36.10) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.36.11) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.36.11** A Seat at the Table | 2026-12-30 | A Seat at the Table: the Black Pine Agreement, Mari, Tem and Ray reactions, The Price of a Crown | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.11/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.36.10** Travel, Loading and Interface Polish | 2026-12-30 | Travel, Loading and Interface Polish: lazy art, loading clock, passage status, Find Kingdom destinations | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.10/m/) | [source](https://github.com/Sukonik/codemark/commit/9cd76a3) |
 | **v0.46.36.9** The Hollowglass Affair | 2026-12-29 | The Hollowglass Affair: three truths, ward cores, final decision, Sora Minato | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.9/m/) | [source](https://github.com/Sukonik/codemark/commit/9441088) |
 | **v0.46.36.8** Save Loading | 2026-12-29 | Save Loading: loading screen with stages and progress, worker validation, sliced world build, recovery buttons | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.8/m/) | [source](https://github.com/Sukonik/codemark/commit/0f47d59) |

@@ -1,6 +1,31 @@
 {
  "versions": [
   {
+   "version": "v0.46.36.11",
+   "name": "A Seat at the Table",
+   "date": "2026-12-30",
+   "commit": "pending",
+   "summary": "Kiriya Kuromatsu invites you to Black Pine House. Do him a favor, hear the part of the Hollowglass story he is willing to sell, and read the Black Pine Agreement: 3,100 G a day, 3,500 if you negotiate well, in exchange for three commitments. Accept, negotiate, investigate, decline for now, work undercover or refuse. Mari, Tem and Ray each react, and none of them can accept or cancel it for you.",
+   "highlights": [
+    "The early invitation: only arriving in Markmel is needed",
+    "The Black Pine Agreement screen: 3,100 G a day, 3,500 G if negotiated, three commitments",
+    "Accept, negotiate, investigate, decline for now, undercover, refuse",
+    "Declining or investigating keeps the offer standing",
+    "Mari, Tem and Ray conversations remember what you told them, including the true figure",
+    "Ray's The Price of a Crown",
+    "The daily payment starts once and survives saves, reloads and renegotiation",
+    "Coronation ledger prepared for the sovereignty release",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "kiriya-invitation-desktop.png",
+    "agreement-desktop.png",
+    "agreement-phone.png",
+    "negotiated-desktop.png",
+    "signed-phone.png"
+   ]
+  },
+  {
    "version": "v0.46.36.10",
    "name": "Travel, Loading and Interface Polish",
    "date": "2026-12-30",
