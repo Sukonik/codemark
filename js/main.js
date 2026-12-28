@@ -38,9 +38,9 @@ function start(state) {
   G.autosave();
 }
 
-function title() {
+async function title() {
   if (game) game.scene.stop('world');
-  showTitle(G.loadLocal(), handlers);
+  showTitle(await G.loadSaved(), handlers);
 }
 
 const handlers = {
@@ -56,10 +56,10 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && G.S
 
 loadData()
   .then(async d => {
-    G.setData(d); title();
+    G.setData(d); await title();
     // a save arrived by link: offer to load it
     const m = /[#&]cmk=([^&]+)/.exec(location.hash);
-    if (m) { try { offerShared(await G.decodeTransfer('CMK' + (m[1].startsWith('CMK') ? m[1].slice(3) : m[1])), handlers, !!G.loadLocal()); } catch (e) { console.warn(e); } }
+    if (m) { try { offerShared(await G.decodeTransfer('CMK' + (m[1].startsWith('CMK') ? m[1].slice(3) : m[1])), handlers, !!(await G.loadSaved())); } catch (e) { console.warn(e); } }
   })
   .catch(e => { document.getElementById('titleButtons').innerHTML = `<p class="loading">${String(e.message).replace(/</g, '&lt;')}</p>`; });
 window.CODEMARK = G; window.CODEMARK_GAME = () => game; // debug handles for testing in the console

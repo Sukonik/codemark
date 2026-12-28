@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { createSaveStorage } from '../js/save-storage.js';
+const packet = (day, at) => JSON.stringify({ savedAt: at, state: { day } });
+const old = packet(70, '2026-12-27T10:00:00Z'), latest = packet(71, '2026-12-28T10:00:00Z');
+const localMap = new Map([['save', old], ['unrelated', 'keep']]), dbMap = new Map();
+let blocked = false, failDB = false;
+const local = () => ({ setItem(k, v) { if (blocked) throw new DOMException('Full', 'QuotaExceededError'); localMap.set(k, v); }, getItem: k => localMap.get(k) });
+const database = { async put(k, v) { if (failDB) throw Error('blocked'); dbMap.set(k, v); }, async get(k) { if (failDB) throw Error('blocked'); return dbMap.get(k); } };
+const s = createSaveStorage({ local, database });
+assert.equal(s.write('save', old), true);
+blocked = true;
+assert.equal(s.write('save', latest), false);
+assert.equal(s.status().pending, true);
+assert.equal(await s.flush(), true);
+assert.equal(s.status().backend, 'indexeddb');
+assert.equal(localMap.get('save'), old, 'old local copy survives');
+assert.equal(localMap.get('unrelated'), 'keep');
+const restarted = createSaveStorage({ local, database });
+assert.deepEqual(await restarted.readCandidates('save'), [latest, old], 'restart prefers the new fallback copy');
+failDB = true;
+s.write('save', latest); assert.equal(await s.flush(), false);
+assert.equal(s.status().failed, true); assert.equal(s.status().reason, 'quota');
+assert.equal((await restarted.readCandidates('save'))[0], old, 'still offers local save if database blocked');
+failDB = false; blocked = false;
+s.write('save', latest); assert.equal(await s.flush(), true); assert.equal(s.status().failed, false);
+s.failSerialization(); assert.equal(await s.flush(), false); assert.equal(s.status().reason, 'serialization');
+// A delayed write cannot make a newer successful local save report a failure.
+let release;
+const delayed = createSaveStorage({ local, database: { put: () => new Promise((_, reject) => { release = reject; }) } });
+blocked = true; delayed.write('save', old); await Promise.resolve();
+blocked = false; delayed.write('save', latest); release(Error('late abort'));
+assert.equal(await delayed.flush(), true); assert.equal(delayed.status().backend, 'local');
+// Writes to IndexedDB commit in request order, so older saves never overwrite newer ones.
+blocked = true;
+const ordered = createSaveStorage({ local, database });
+ordered.write('save', old); ordered.write('save', latest);
+assert.equal(await ordered.flush(), true); assert.equal(dbMap.get('save'), latest);
+console.log('Save storage: quota fallback, restart, errors, retry and write ordering passed.');

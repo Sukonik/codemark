@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.46.36.1",
+   "name": "Save Recovery",
+   "date": "2026-12-29",
+   "commit": "7a9f7e0",
+   "summary": "A fix for browsers that fail to save. If the normal browser storage is full or blocked, the game now saves to a backup store and brings back your newest progress on the title screen. The Save tab says plainly whether progress is saved, 7a9f7e0 or failed, and that Download file only requests a download. Leaving for the title screen is blocked after a failed save.",
+   "highlights": [
+    "Backup browser storage when normal autosaving fails",
+    "The newest intact save is recovered on the title screen",
+    "Clear messages: saved, saving, saved in backup, not saved, and download requested",
+    "Save and return to title refuses to leave after a failed save",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "save-tab-backup-desktop.png",
+    "save-tab-backup-phone.png",
+    "download-requested-phone.png"
+   ]
+  },
+  {
    "version": "v0.46.36",
    "name": "The Silver Moon Company",
    "date": "2026-12-29",

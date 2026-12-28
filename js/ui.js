@@ -89,7 +89,7 @@ function runExport(kind, o) {
   img.onload = () => { const cv = document.createElement('canvas'); cv.width = cv.height = 512; cv.getContext('2d').drawImage(img, 0, 0, 512, 512); URL.revokeObjectURL(url); cv.toBlob(b => saveBlob(b, base + '-crest.png')); };
   img.src = url;
 }
-function saveBlob(b, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Saved ' + name, 'good'); }
+function saveBlob(b, name) { const a = document.createElement('a'), url = URL.createObjectURL(b); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); toast('Saved ' + name, 'good'); }
 export function showCreator(onDone) {
   const C = G.D.crest, LD = G.lookData();
   $('title').hidden = true; $('creator').hidden = false;
@@ -2098,7 +2098,7 @@ function renderSave() {
       <div class="sv-chips">${chip('📅', esc(G.saveStamp()))}${chip('🪙', G.nfmt(S.gold) + ' gold')}${chip('📜', G.nfmt(n) + (n === 1 ? ' log entry' : ' log entries'))}${chip('💾', h.kb + ' KB')}</div>
       <div class="btns"><button class="primary" id="pNow">Save now</button><button class="ghost" id="pDownload">Download file</button><button class="ghost" id="pSend">Send to my other device</button></div>
       <p class="note sv-status${h.failed ? ' bad' : ''}" id="pMsg" role="status">${esc(G.savedAgo())}. The game also saves on its own every 20 seconds.</p>
-      ${h.text ? `<p class="note sv-tip${h.failed || h.big ? ' bad' : ''}">${esc(h.text)}</p>` : ''}</div>
+      <p id="pHealth" class="note sv-tip${h.failed || h.big ? ' bad' : ''}"${h.text ? '' : ' hidden'}>${esc(h.text)}</p></div>
     <h3 class="section">Load</h3>
     <div class="btns"><button class="primary" id="pFile">Load file</button><button class="ghost" id="pLoad">Load pasted save</button></div>
     <textarea id="pText" placeholder="Paste a link, a code, or the text of a save file here." spellcheck="false"></textarea>
@@ -2108,14 +2108,23 @@ function renderSave() {
   </div>`;
 }
 function bindSave() {
-  const msg = t => { $('pMsg').textContent = t; };
+  const msg = (t, bad = false) => { $('pMsg').textContent = t; $('pMsg').classList.toggle('bad', bad); };
+  const health = () => {
+    const h = G.saveHealth(), el = $('pHealth');
+    if (el) { el.textContent = h.text; el.hidden = !h.text; el.classList.toggle('bad', h.failed || h.big); }
+  };
   const link = async () => { G.autosave(); return G.transferLink(await G.encodeTransfer()); };
   const copy = async (text, ok) => {
     try { await navigator.clipboard.writeText(text); msg(ok); }
     catch { $('pText').value = text; $('pText').select(); msg('Copy blocked here. The text is in the box below, select it and copy.'); }
   };
-  $('pNow').onclick = () => {
-    const b = $('pNow'), ok = G.autosave(); msg(ok ? 'Saved just now. Your game is safe in this browser.' : 'This browser blocked saving. Use Download file.'); $('pMsg').classList.toggle('bad', !ok);
+  $('pNow').onclick = async () => {
+    const b = $('pNow'); b.disabled = true; G.autosave(); health();
+    msg('Saving progress...');
+    const ok = await G.finishSave();
+    if (!b.isConnected) return;
+    health(); msg(ok ? 'Saved just now in this browser.' : G.saveHealth().text, !ok);
+    b.disabled = false;
     if (ok) { toast('Game saved', 'good'); $('sheetSaved').textContent = G.savedAgo(); b.textContent = '✓ Saved'; b.disabled = true; setTimeout(() => { if (b.isConnected) { b.textContent = 'Save now'; b.disabled = false; } }, 1400); }
   };
   $('pSend').onclick = async () => {
@@ -2129,19 +2138,24 @@ function bindSave() {
   $('pLink').onclick = async () => copy(await link(), 'Link copied. Paste it into a text or email to yourself.');
   $('pCode').onclick = async () => { G.autosave(); copy(await G.encodeTransfer(), 'Code copied. Paste it into the load box on the other device.'); };
   $('pDownload').onclick = () => {
-    G.autosave();
+    G.autosave(); health(); G.finishSave().then(() => { if ($('pHealth')) health(); });
     try {
       const text = JSON.stringify(G.toPacket(), null, 1), name = G.packetName();
       const file = new File([text], name, { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name;
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      msg(`Saved ${name} (${Math.max(1, Math.round(text.length / 1024))} KB). Files can't go by text message; use the link for that.`);
-    } catch { msg('Downloads are blocked here. Use Copy link instead.'); }
+      const a = document.createElement('a'), url = URL.createObjectURL(file); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+      msg(`Download requested: ${name} (${Math.max(1, Math.round(file.size / 1024))} KB). Check Downloads or save the file when prompted. Browser autosave status is shown below.`);
+    } catch { msg('Could not start the download. Keep this page open and try Copy link or Copy code.', true); }
   };
   const load = async text => { try { const st = await G.parseImport(text); UI.handlers.onLoad(st); G.logEvent('Save loaded from another device'); closeSheet(); } catch (e) { msg(e.message); } };
   $('pLoad').onclick = () => load($('pText').value);
   $('pFile').onclick = () => { $('importFile').onchange = async e => { const f = e.target.files[0]; if (f) load(await f.text()); }; $('importFile').click(); };
-  $('pTitle').onclick = () => { G.autosave(); closeSheet(); UI.handlers.onTitle(); };
+  $('pTitle').onclick = async () => {
+    G.autosave(); const ok = await G.finishSave();
+    if (!$('pMsg')) return;
+    if (!ok) { health(); msg('Progress could not be saved in this browser. Download a file before leaving the game.', true); return; }
+    closeSheet(); UI.handlers.onTitle();
+  };
 }
 
 // ---------- places ----------
