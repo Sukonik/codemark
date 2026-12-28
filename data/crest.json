@@ -1569,6 +1569,18 @@
     "type": "flag",
     "id": "centralFriend"
    }
+  },
+  {
+   "id": "quest:harvest_of_kings",
+   "category": "quest",
+   "name": "The Harvest of Kings",
+   "icon": "apple",
+   "description": "Sign supply agreements with all eight Kingdom 8 estates.",
+   "text": "The Harvest of Kings. Eight estates now feed the towns of the Territories.",
+   "when": {
+    "type": "flag",
+    "id": "harvestAll"
+   }
   }
  ],
  "box": {

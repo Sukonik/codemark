@@ -5862,6 +5862,16 @@
    "color": "#6ad88a",
    "cat": "trophy",
    "blurb": "A hunter's trophy: The King Slime, an Alpha Beast of the Crownlands. DRAFT."
+  },
+  {
+   "id": "harvest_crate",
+   "name": "Harvest crate",
+   "value": 0,
+   "color": "#c8a868",
+   "quest": true,
+   "icon": "gem",
+   "cat": "quest",
+   "blurb": "The first shipment from the Kingdom 8 estates: tea, preserves and honey, sealed for Goldwick. DRAFT."
   }
  ],
  "fishing": {
