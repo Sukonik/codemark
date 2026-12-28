@@ -1533,6 +1533,18 @@
     "type": "flag",
     "id": "runeGuildBuilt"
    }
+  },
+  {
+   "id": "quest:liberator_of_mori",
+   "category": "quest",
+   "name": "Liberator of Mori",
+   "icon": "tower",
+   "description": "Drive Zelt's garrison and its commander off Mori Island.",
+   "text": "Liberator of Mori. The banners came down and the island was free again.",
+   "when": {
+    "type": "flag",
+    "id": "moriLiberated"
+   }
   }
  ],
  "box": {

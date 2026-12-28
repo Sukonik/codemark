@@ -16054,6 +16054,17 @@
  ],
  "places": [
   {
+   "id": "rift_stronghold",
+   "name": "Zelt's Southern Stronghold",
+   "rect": [
+    214,
+    432,
+    236,
+    439
+   ],
+   "wild": true
+  },
+  {
    "id": "rift_hall_grounds",
    "name": "The Rift Guild",
    "rect": [
@@ -31078,93 +31089,6 @@
    "note": "ferry cove"
   },
   {
-   "enemy": "moonlight_slime",
-   "rect": [
-    219,
-    396,
-    233,
-    430
-   ],
-   "max": 4,
-   "hours": [
-    20,
-    5
-   ],
-   "near": 640,
-   "roam": 4,
-   "note": "mori night"
-  },
-  {
-   "enemy": "moonlight_slime",
-   "rect": [
-    234,
-    422,
-    262,
-    431
-   ],
-   "max": 3,
-   "hours": [
-    20,
-    5
-   ],
-   "near": 640,
-   "roam": 4,
-   "note": "mori night"
-  },
-  {
-   "enemy": "lantern_frog",
-   "rect": [
-    226,
-    416,
-    233,
-    429
-   ],
-   "max": 3,
-   "hours": [
-    19,
-    5
-   ],
-   "near": 640,
-   "roam": 4,
-   "note": "mori night"
-  },
-  {
-   "enemy": "nightwood_wolf",
-   "rect": [
-    219,
-    398,
-    233,
-    418
-   ],
-   "max": 2,
-   "hours": [
-    21,
-    5
-   ],
-   "near": 640,
-   "roam": 5,
-   "note": "mori night"
-  },
-  {
-   "enemy": "unknown_courier",
-   "rect": [
-    219,
-    398,
-    233,
-    414
-   ],
-   "max": 1,
-   "hours": [
-    21,
-    5
-   ],
-   "near": 640,
-   "roam": 14,
-   "needFlag": "lanternTrailEnd",
-   "unlessFlag": "courierCaught",
-   "note": "mori night"
-  },
-  {
    "enemy": "caravan_guard",
    "rect": [
     534,
@@ -31452,6 +31376,60 @@
    "needFlag": "relic2",
    "unlessFlag": "wardenFallen",
    "note": "mk talia warden"
+  },
+  {
+   "enemy": "zelt_soldier",
+   "rect": [
+    215,
+    433,
+    235,
+    438
+   ],
+   "max": 4,
+   "hours": [
+    0,
+    24
+   ],
+   "roam": 5,
+   "needFlag": "moriStronghold",
+   "unlessFlag": "moriGarrison",
+   "note": "mori garrison"
+  },
+  {
+   "enemy": "zelt_soldier",
+   "rect": [
+    215,
+    433,
+    235,
+    438
+   ],
+   "max": 3,
+   "hours": [
+    0,
+    24
+   ],
+   "roam": 5,
+   "needFlag": "moriBig",
+   "unlessFlag": "moriGarrison",
+   "note": "mori garrison big"
+  },
+  {
+   "enemy": "zelt_pikeman",
+   "rect": [
+    215,
+    433,
+    235,
+    438
+   ],
+   "max": 3,
+   "hours": [
+    0,
+    24
+   ],
+   "roam": 5,
+   "needFlag": "moriFull",
+   "unlessFlag": "moriGarrison",
+   "note": "mori garrison full"
   }
  ],
  "lampPosts": [

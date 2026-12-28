@@ -26264,6 +26264,110 @@
        "I see nothing has changed. I'm very glad."
       ]
      ]
+    },
+    {
+     "atQuest": [
+      "liberation_of_mori",
+      5
+     ],
+     "if": [
+      "moriTier_ally"
+     ],
+     "set": [
+      "moriStronghold"
+     ],
+     "lines": [
+      [
+       "Mara Ironpetal",
+       "Here is the plan. The stronghold is on the open ground at the west end of the south shore. You go in with everyone who will follow you."
+      ],
+      [
+       "Mara Ironpetal",
+       "All six Rift Guardians are with us. That means the stronghold has only Zelt's soldiers and Commander Brightmark. That is the best odds we will ever have."
+      ],
+      [
+       "Mara Ironpetal",
+       "First the garrison, then the Guardians who stand with Zelt, then the commander. Nobody dies if we can help it. Go."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "liberation_of_mori",
+      5
+     ],
+     "if": [
+      "moriTier_limited"
+     ],
+     "set": [
+      "moriStronghold"
+     ],
+     "lines": [
+      [
+       "Mara Ironpetal",
+       "Here is the plan. The stronghold is on the open ground at the west end of the south shore. You go in with everyone who will follow you."
+      ],
+      [
+       "Mara Ironpetal",
+       "Four or five Rift Guardians are with us. One or two have chosen Zelt. They will come out to meet you, so expect a duel or two on the field."
+      ],
+      [
+       "Mara Ironpetal",
+       "First the garrison, then the Guardians who stand with Zelt, then the commander. Nobody dies if we can help it. Go."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "liberation_of_mori",
+      5
+     ],
+     "if": [
+      "moriTier_significant"
+     ],
+     "set": [
+      "moriStronghold"
+     ],
+     "lines": [
+      [
+       "Mara Ironpetal",
+       "Here is the plan. The stronghold is on the open ground at the west end of the south shore. You go in with everyone who will follow you."
+      ],
+      [
+       "Mara Ironpetal",
+       "Only two or three Rift Guardians are with us. The rest hold the stronghold with Zelt. Expect them to fight hard and fight together."
+      ],
+      [
+       "Mara Ironpetal",
+       "First the garrison, then the Guardians who stand with Zelt, then the commander. Nobody dies if we can help it. Go."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "liberation_of_mori",
+      5
+     ],
+     "if": [
+      "moriTier_full"
+     ],
+     "set": [
+      "moriStronghold"
+     ],
+     "lines": [
+      [
+       "Mara Ironpetal",
+       "Here is the plan. The stronghold is on the open ground at the west end of the south shore. You go in with everyone who will follow you."
+      ],
+      [
+       "Mara Ironpetal",
+       "Almost none of the Rift Guardians are with us. The stronghold has all of them, and Zelt's best soldiers. It is going to be the hardest fight of the island's life."
+      ],
+      [
+       "Mara Ironpetal",
+       "First the garrison, then the Guardians who stand with Zelt, then the commander. Nobody dies if we can help it. Go."
+      ]
+     ]
     }
    ],
    "sched": [
@@ -26283,6 +26387,10 @@
      "where": "The Rune House",
      "needFlag": "runeGuildBuilt"
     }
+   ],
+   "questChain": [
+    "the_broken_guild",
+    "liberation_of_mori"
    ]
   },
   {
@@ -26359,6 +26467,50 @@
       [
        "Yu Ashmark",
        "I see nothing has changed. I'm very glad."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "liberation_of_mori",
+      1
+     ],
+     "if": [
+      "moriHQKeep"
+     ],
+     "set": [
+      "moriHQ"
+     ],
+     "lines": [
+      [
+       "Rai Bluewell",
+       "We have the Rune Keep, and thank every rune that we rebuilt it. The upper floor is our map room, and the cellar is a hospital."
+      ],
+      [
+       "Rai Bluewell",
+       "Zelt has the harbor and the shore. We have the walls and each other. Ask Jasper Seaguard at the harbor for his guard, and Emi at the inn for what Zelt is saying."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "liberation_of_mori",
+      1
+     ],
+     "unless": [
+      "moriHQKeep"
+     ],
+     "set": [
+      "moriHQ"
+     ],
+     "lines": [
+      [
+       "Rai Bluewell",
+       "We are in the old Rune Guild Hall. It is small and crowded and it smells of chalk, but it has a door that locks."
+      ],
+      [
+       "Rai Bluewell",
+       "Zelt has the harbor and the shore. If we had rebuilt the guild, we would have a better fortress. Ask Jasper Seaguard for his guard, and Emi at the inn for what Zelt is saying."
       ]
      ]
     }
@@ -26482,6 +26634,25 @@
       [
        "Yu Ashmark",
        "I see nothing has changed. I'm very glad."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "liberation_of_mori",
+      4
+     ],
+     "set": [
+      "moriSia"
+     ],
+     "lines": [
+      [
+       "Sia Ambergale",
+       "Emi's note is good. The stronghold is lightly walled and heavily bored. We hit it in the middle of the day, when the soldiers are slow."
+      ],
+      [
+       "Sia Ambergale",
+       "Go to Mara. She has the plan and the nerve."
       ]
      ]
     }
@@ -27809,7 +27980,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "hideFlag": "moriHostile_sakura_kikka"
   },
   {
    "id": "miyuki_neko",
@@ -27881,7 +28053,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "hideFlag": "moriHostile_miyuki_neko"
   },
   {
    "id": "shio_pinku",
@@ -27953,7 +28126,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "hideFlag": "moriHostile_shio_pinku"
   },
   {
    "id": "fani_juhoshu",
@@ -28025,7 +28199,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "hideFlag": "moriHostile_fani_juhoshu"
   },
   {
    "id": "dina_mitsuri",
@@ -28097,7 +28272,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "hideFlag": "moriHostile_dina_mitsuri"
   },
   {
    "id": "cam_pike",
@@ -28169,7 +28345,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "hideFlag": "moriHostile_cam_pike"
   },
   {
    "id": "jin_matchwell",
@@ -28215,7 +28392,8 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild"
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild",
+   "hideFlag": "moriLiberated"
   },
   {
    "id": "brin_aldermark",
@@ -28237,7 +28415,8 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild"
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild",
+   "hideFlag": "moriLiberated"
   },
   {
    "id": "selma_coinwell",
@@ -28302,7 +28481,8 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild"
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild",
+   "hideFlag": "moriLiberated"
   },
   {
    "id": "tavi_rook",
@@ -28323,7 +28503,306 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild"
+   "tags": "original fantasy RPG Kingdom 10 Mori Rift Guild",
+   "hideFlag": "moriLiberated"
+  },
+  {
+   "id": "aldo_fenwick",
+   "name": "Aldo Fenwick",
+   "x": 252,
+   "y": 393,
+   "cloak": "#b8892a",
+   "skin": "#e0b898",
+   "role": "Zelt soldier, occupying Mori",
+   "where": "Mori Island, under occupation",
+   "lines": [
+    "Zelt garrison. Move along, citizen. The island is under the protection of the Crown of Zelt.",
+    "Orders are orders. Please do not stand near the flag."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Zelt soldier, occupying Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori occupation",
+   "needsFlag": "moriOccupied",
+   "hideFlag": "moriLiberated"
+  },
+  {
+   "id": "marta_rowe",
+   "name": "Marta Rowe",
+   "x": 255,
+   "y": 403,
+   "cloak": "#b8892a",
+   "skin": "#d8a878",
+   "role": "Zelt soldier, occupying Mori",
+   "where": "Mori Island, under occupation",
+   "lines": [
+    "Garrison of Zelt. The harbor is under inspection until further notice.",
+    "I am only doing my job. I did not choose this posting."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Zelt soldier, occupying Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori occupation",
+   "needsFlag": "moriOccupied",
+   "hideFlag": "moriLiberated"
+  },
+  {
+   "id": "hobb_tarrant",
+   "name": "Hobb Tarrant",
+   "x": 260,
+   "y": 401,
+   "cloak": "#b8892a",
+   "skin": "#e0b898",
+   "role": "Zelt soldier, occupying Mori",
+   "where": "Mori Island, under occupation",
+   "lines": [
+    "Zelt patrol. We are told it is for your own good. I hope somebody explains that to the locals.",
+    "Papers, please. Everyone's papers."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Zelt soldier, occupying Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori occupation",
+   "needsFlag": "moriOccupied",
+   "hideFlag": "moriLiberated"
+  },
+  {
+   "id": "ines_calloway",
+   "name": "Ines Calloway",
+   "x": 246,
+   "y": 401,
+   "cloak": "#b8892a",
+   "skin": "#d8a878",
+   "role": "Zelt soldier, occupying Mori",
+   "where": "Mori Island, under occupation",
+   "lines": [
+    "Zelt garrison. Move along, citizen. The island is under the protection of the Crown of Zelt.",
+    "Orders are orders. Please do not stand near the flag."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Zelt soldier, occupying Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori occupation",
+   "needsFlag": "moriOccupied",
+   "hideFlag": "moriLiberated"
+  },
+  {
+   "id": "devin_kerr",
+   "name": "Devin Kerr",
+   "x": 261,
+   "y": 397,
+   "cloak": "#b8892a",
+   "skin": "#e0b898",
+   "role": "Zelt soldier, occupying Mori",
+   "where": "Mori Island, under occupation",
+   "lines": [
+    "Garrison of Zelt. The harbor is under inspection until further notice.",
+    "I am only doing my job. I did not choose this posting."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Zelt soldier, occupying Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori occupation",
+   "needsFlag": "moriOccupied",
+   "hideFlag": "moriLiberated"
+  },
+  {
+   "id": "orla_pennick",
+   "name": "Orla Pennick",
+   "x": 278,
+   "y": 423,
+   "cloak": "#b8892a",
+   "skin": "#d8a878",
+   "role": "Zelt soldier, occupying Mori",
+   "where": "Mori Island, under occupation",
+   "lines": [
+    "Zelt patrol. We are told it is for your own good. I hope somebody explains that to the locals.",
+    "Papers, please. Everyone's papers."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Zelt soldier, occupying Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori occupation",
+   "needsFlag": "moriOccupied",
+   "hideFlag": "moriLiberated"
+  },
+  {
+   "id": "rurik_staines",
+   "name": "Rurik Staines",
+   "x": 274,
+   "y": 420,
+   "cloak": "#b8892a",
+   "skin": "#e0b898",
+   "role": "Zelt soldier, occupying Mori",
+   "where": "Mori Island, under occupation",
+   "lines": [
+    "Zelt garrison. Move along, citizen. The island is under the protection of the Crown of Zelt.",
+    "Orders are orders. Please do not stand near the flag."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Zelt soldier, occupying Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori occupation",
+   "needsFlag": "moriOccupied",
+   "hideFlag": "moriLiberated"
+  },
+  {
+   "id": "nell_hartwick",
+   "name": "Nell Hartwick",
+   "x": 262,
+   "y": 429,
+   "cloak": "#b8892a",
+   "skin": "#d8a878",
+   "role": "Zelt soldier, occupying Mori",
+   "where": "Mori Island, under occupation",
+   "lines": [
+    "Garrison of Zelt. The harbor is under inspection until further notice.",
+    "I am only doing my job. I did not choose this posting."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Zelt soldier, occupying Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori occupation",
+   "needsFlag": "moriOccupied",
+   "hideFlag": "moriLiberated"
+  },
+  {
+   "id": "teodor_brightmark",
+   "name": "Commander Teodor Brightmark",
+   "x": 226,
+   "y": 436,
+   "cloak": "#b8892a",
+   "skin": "#d8a878",
+   "role": "Zelt's commander on Mori",
+   "where": "The Southern Stronghold, Mori",
+   "lines": [
+    "Commander Teodor Brightmark, for the Crown of Zelt. I follow orders and I keep order. If you are here to take the island back, you may try.",
+    "The Prince wants this shore quiet. I am quiet. It is the people who are loud.",
+    "I admire a resistance. It makes my soldiers practice."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Zelt's commander on Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori occupation",
+   "needsFlag": "moriStronghold",
+   "hideFlag": "moriLiberated"
+  },
+  {
+   "id": "jasper_seaguard",
+   "name": "Jasper Seaguard",
+   "x": 257,
+   "y": 390,
+   "cloak": "#2a5a7a",
+   "skin": "#d8a878",
+   "role": "Harbor guard captain of Mori",
+   "where": "Mori Harbor, the Southern Sea",
+   "lines": [
+    "Jasper Seaguard, harbor guard of Mori. I have kept this harbor for twenty years and no foreign flag has stood on my pier.",
+    "Zelt's soldiers are polite. That is the worst of it.",
+    "My guards are scattered. Some are watching, some are hiding. A few are waiting for someone to tell them it is safe to be brave."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Harbor guard captain of Mori. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori occupation",
+   "stages": [
+    {
+     "atQuest": [
+      "liberation_of_mori",
+      2
+     ],
+     "set": [
+      "moriJasper"
+     ],
+     "lines": [
+      [
+       "Jasper Seaguard",
+       "Rai sent you. Good. I have eleven guards left who will fight and two dozen who will watch. Tell Mara I will bring the eleven."
+      ],
+      [
+       "Jasper Seaguard",
+       "I have a cousin on the Zelt supply boat. He tells me what the garrison eats and where it sleeps. Take that to Emi."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emi_ferncrest",
+   "name": "Emi Ferncrest",
+   "x": 242,
+   "y": 400,
+   "cloak": "#5a7a4a",
+   "skin": "#d8a878",
+   "role": "Innkeeper of Mori Harbor",
+   "where": "Mori Harbor, the Southern Sea",
+   "lines": [
+    "Emi Ferncrest, innkeeper. Rooms upstairs, soup on the stove and a cellar door I never discuss.",
+    "Zelt pays me for rooms. I pay Mara for her silence on what I overhear. It evens out.",
+    "If you hear a knock, two short and one long, that is a friend. Anything else, I never heard it."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Innkeeper of Mori Harbor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Mori occupation",
+   "stages": [
+    {
+     "atQuest": [
+      "liberation_of_mori",
+      3
+     ],
+     "set": [
+      "moriEmi"
+     ],
+     "lines": [
+      [
+       "Emi Ferncrest",
+       "Jasper sent you? Two short and one long. Good. Here is what I know."
+      ],
+      [
+       "Emi Ferncrest",
+       "The garrison is eight to ten soldiers on the open ground at the west end of the shore, with whoever the Prince's Guardians are at the moment. The commander sleeps in a tent there and has dinner at six."
+      ],
+      [
+       "Emi Ferncrest",
+       "Take this to Sia. She has the arrows and the nerve to use them."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

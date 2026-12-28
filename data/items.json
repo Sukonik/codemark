@@ -10056,6 +10056,46 @@
     "toast": "The Rift Warden crumbles. The old ruins fall quiet."
    },
    "aggro": 200
+  },
+  "zelt_soldier": {
+   "like": "bandit",
+   "name": "Zelt Soldier",
+   "hp": 34,
+   "damage": 4,
+   "speed": 56,
+   "xp": 40,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "tactical",
+   "aggro": 220,
+   "onKill": {
+    "tally": {
+     "key": "zelt_soldier",
+     "n": 8,
+     "flag": "moriGarrison",
+     "label": "Zelt soldiers"
+    }
+   }
+  },
+  "zelt_pikeman": {
+   "like": "bandit",
+   "name": "Zelt Pikeman",
+   "hp": 48,
+   "damage": 5,
+   "speed": 50,
+   "xp": 52,
+   "rescue": false,
+   "pilfer": null,
+   "tactics": "tactical",
+   "aggro": 220,
+   "onKill": {
+    "tally": {
+     "key": "zelt_soldier",
+     "n": 8,
+     "flag": "moriGarrison",
+     "label": "Zelt soldiers"
+    }
+   }
   }
  },
  "enemyTiers": {
