@@ -14687,6 +14687,84 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Captain Edda Thornfield",
+    "where": "Greenford, Central Territories",
+    "who": "Captain of the Greenford watch.",
+    "unique": "A guard captain of the Central Territories.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Six Neutral Towns"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Captain Corwen Stillwater",
+    "where": "Ashbridge, Central Territories",
+    "who": "Captain of the Ashbridge watch.",
+    "unique": "A guard captain of the Central Territories.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Six Neutral Towns"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Captain Lysa Brightcoin",
+    "where": "Goldwick, Central Territories",
+    "who": "Captain of the Goldwick watch.",
+    "unique": "A guard captain of the Central Territories.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Six Neutral Towns"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Captain Rhea Longmile",
+    "where": "Westhaven, Central Territories",
+    "who": "Captain of the Westhaven watch.",
+    "unique": "A guard captain of the Central Territories.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Six Neutral Towns"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Captain Orrin Lakeshaw",
+    "where": "Oakmere, Central Territories",
+    "who": "Captain of the Oakmere watch.",
+    "unique": "A guard captain of the Central Territories.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Six Neutral Towns"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Captain Hester Ironvale",
+    "where": "Silverbrook, Central Territories",
+    "who": "Captain of the Silverbrook watch.",
+    "unique": "A guard captain of the Central Territories.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Six Neutral Towns"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },

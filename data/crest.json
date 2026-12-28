@@ -1557,6 +1557,18 @@
     "type": "flag",
     "id": "alphasAll"
    }
+  },
+  {
+   "id": "quest:friend_of_territories",
+   "category": "quest",
+   "name": "Friend of the Territories",
+   "icon": "crown",
+   "description": "Be honored by three of the six neutral towns.",
+   "text": "Friend of the Territories. Three towns have voted you a seat at their councils.",
+   "when": {
+    "type": "flag",
+    "id": "centralFriend"
+   }
   }
  ],
  "box": {
