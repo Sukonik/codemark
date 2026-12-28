@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Follower Healing (v0.46.36.2)
+
+Follower Healing.
+
 ## Save Recovery (v0.46.36.1)
 
 Save Recovery.

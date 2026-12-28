@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.46.36.2",
+   "name": "Follower Healing",
+   "date": "2026-12-29",
+   "commit": "pending",
+   "summary": "Three healers now actually heal. Tsu Yakushi mends 6 HP every 8 seconds, and Eliza Lionheart and Mina Pearl mend 3 HP every 12 seconds. All three also clear poison, and Tsu keeps her fighting abilities. Cam Pike, the Emerald Healer, waits at the Rift Guild in southern Mori: register her trial with Jin Matchwell.",
+   "highlights": [
+    "Tsu Yakushi heals 6 HP every 8 seconds and clears poison, keeping her combat abilities",
+    "Eliza Lionheart and Mina Pearl heal 3 HP every 12 seconds and clear poison",
+    "Descriptions and generators updated; malformed healing data can no longer corrupt your HP",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "healing-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.36.1",
    "name": "Save Recovery",
    "date": "2026-12-29",
