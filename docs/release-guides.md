@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Six Rift Trials (v0.46.32)
+
+The Six Rift Trials.
+
 ## The Rift Guild (v0.46.31)
 
 The Rift Guild.

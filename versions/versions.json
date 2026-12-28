@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.46.32",
+   "name": "The Six Rift Trials",
+   "date": "2026-12-28",
+   "commit": "cc0df72",
+   "summary": "The Rift Guild's Guardians now put themselves to the test. Register with Jin Matchwell and fight each of the six one on one, in real time, with no followers allowed. Lose and you can try again at once. Win and that Guardian can join you; win all six and the guild's training yards and rest room open to you (but you still cannot join). Dina and Cam also offer an optional two-on-one trial.",
+   "highlights": [
+    "Six real-time one-on-one trials, each with its own moves: Sakura's combos, Miyuki's stunning lightning, Shio's barriers and charged magic, Fani's gunfire, Dina's heavy punches and Cam's healing",
+    "Jin Matchwell's Rift Trial Ledger: a registration screen with each Guardian's style and your record",
+    "Winning unlocks recruitment: all six are followers with perks, 22 lines each and pair banter",
+    "Dina and Cam are stronger together, in the party and in the optional seventh trial",
+    "All six wins open the guild facilities, never membership",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "registration-board-desktop.png",
+    "ledger-desktop.png",
+    "fight-sakura_kikka-desktop.png",
+    "follower-cam_pike-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.31",
    "name": "The Rift Guild",
    "date": "2026-12-28",

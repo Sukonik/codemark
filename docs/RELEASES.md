@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.32 The Six Rift Trials** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.32/) · [guide](release-guides.md#the-six-rift-trials-v04632)) 2026-12-28. v0.46.32: The Six Rift Trials.
+
 **v0.46.31 The Rift Guild** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.31/) · [guide](release-guides.md#the-rift-guild-v04631)) 2026-12-28. v0.46.31: The Rift Guild.
 
 **v0.46.30 Gold, Blood and Honor** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.30/) · [guide](release-guides.md#gold-blood-and-honor-v04630)) 2026-12-28. v0.46.30: Gold, Blood and Honor.
@@ -936,7 +938,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.31) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.32) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.32** The Six Rift Trials | 2026-12-28 | The Six Rift Trials: real-time duels, six recruitable Guardians, guild facilities, the Dina and Cam trial | [Play](https://sukonik.github.io/codemark/versions/v0.46.32/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.32/m/) | [source](https://github.com/Sukonik/codemark/commit/cc0df72) |
 | **v0.46.31** The Rift Guild | 2026-12-28 | The Rift Guild: southern Mori settlement, the six Guardians, the Zelt Embassy and the registrar | [Play](https://sukonik.github.io/codemark/versions/v0.46.31/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.31/m/) | [source](https://github.com/Sukonik/codemark/commit/4ab764f) |
 | **v0.46.30** Gold, Blood and Honor | 2026-12-28 | Gold, Blood and Honor: Goldleaf and Ivycourt estates, the Disputed Estate, Romina and Ona as followers | [Play](https://sukonik.github.io/codemark/versions/v0.46.30/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.30/m/) | [source](https://github.com/Sukonik/codemark/commit/a2b3ad5) |
 | **v0.46.29** The Champions of Markmel | 2026-12-27 | The Champions of Markmel: Reno, Ivan, Talia and six companions, with the Atlas and Town Map for Markmel | [Play](https://sukonik.github.io/codemark/versions/v0.46.29/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.29/m/) | [source](https://github.com/Sukonik/codemark/commit/999e33e) |

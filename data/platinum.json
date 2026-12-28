@@ -1938,6 +1938,68 @@
     "A small row of stalls and two shops: the Eastwind Shipping Office and the Coinwell Exchange. A chalk board lists ferry times to Mori Harbor and the price of a day's customs stamp.",
     "The prices are in Zelt gold. Silver is accepted, at a rate."
    ]
+  },
+  {
+   "id": "sign_rift_fac_martial",
+   "x": 258,
+   "y": 433,
+   "title": "Martial yard training post",
+   "needFlag": "riftFacilities",
+   "needText": "The guild's facilities open to those who have won all six Rift Trials.",
+   "lines": [
+    "A sturdy training post with a rack of wrapped wooden swords. Your name is now in the ledger, so the yard is yours to use.",
+    "You work through forms until the sun is hot. Dina's dent is still in the post."
+   ],
+   "train": {
+    "skill": "melee",
+    "xp": 160
+   },
+   "toast": "A hard morning at the post. Melee XP gained."
+  },
+  {
+   "id": "sign_rift_fac_range",
+   "x": 272,
+   "y": 433,
+   "title": "Shooting lane",
+   "needFlag": "riftFacilities",
+   "needText": "The guild's facilities open to those who have won all six Rift Trials.",
+   "lines": [
+    "A clear lane of ringed targets. Fani's tally board stays on the post, a little smugly.",
+    "You loose a few rounds of practice and feel the sight settle."
+   ],
+   "train": {
+    "skill": "hunting",
+    "xp": 140
+   },
+   "toast": "A steady hour at the range. Hunting XP gained."
+  },
+  {
+   "id": "sign_rift_fac_magic",
+   "x": 244,
+   "y": 433,
+   "title": "Magic courtyard circle",
+   "needFlag": "riftFacilities",
+   "needText": "The guild's facilities open to those who have won all six Rift Trials.",
+   "lines": [
+    "The scorched circle of stones, quiet now. The chalk runes hum faintly beneath your hand.",
+    "You breathe in time with the hum and feel entirely recovered."
+   ],
+   "restore": true,
+   "toast": "The circle's calm restores you fully."
+  },
+  {
+   "id": "sign_rift_fac_rest",
+   "x": 288,
+   "y": 425,
+   "title": "Guild rest room",
+   "needFlag": "riftFacilities",
+   "needText": "The guild's facilities open to those who have won all six Rift Trials.",
+   "lines": [
+    "A plain room with six beds, one of which is oddly large. A kettle is always on.",
+    "You are not a member, but the kettle is for everyone. You rest well."
+   ],
+   "restore": true,
+   "toast": "You rest fully in the guild's rest room."
   }
  ],
  "stones": [

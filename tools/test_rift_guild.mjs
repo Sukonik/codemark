@@ -15,9 +15,9 @@ for (const id of [...six, 'jin_matchwell', 'gareth_goldshore', 'brin_aldermark',
 for (const id of six) { const n = N(id); assert.ok(n.sched.length >= 4, id + ' has a daily routine'); const hrs = new Set(); for (const s of n.sched) { assert.ok('.,:n'.includes(tile(s.x, s.y)), id + ' stops on open ground'); for (let h = s.from; h !== s.to; h = (h + 1) % 24) hrs.add(h); } assert.equal(hrs.size, 24, id + ' is somewhere at every hour'); assert.ok(!D.followers.followers.some(f => f.id === id && !f.needsFlag), id + ' is not yet recruitable (v0.46.32)'); }
 assert.equal(D.sprites.people.miyuki_neko.species, 'beastfolk'); assert.equal(D.sprites.people.sakura_kikka.hairstyle, 'bob'); assert.equal(D.sprites.people.shio_pinku.hair, '#f0a0c0');
 assert.ok(new Set(six.map(i => N(i).lines[0])).size === 6); assert.ok(N('jin_matchwell').lines.join(' ').includes('Ledger') || N('jin_matchwell').lines.join(' ').includes('ledger'));
-for (const id of six) assert.ok(!N(id).quest && !N(id).stages, id + ' offers no quest yet');
+for (const id of six) assert.ok(!N(id).quest, id + ' offers no quest');
 // the player can not formally join the guild, and the plan keeps the battle ground clear
-assert.match(W.buildings.find(b => b.id === 'rift_guild_hall').lines.join(' '), /does not take members/); assert.equal(D.riftguild.stage, 1);
+assert.match(W.buildings.find(b => b.id === 'rift_guild_hall').lines.join(' '), /does not take members/); assert.ok(D.riftguild.stage >= 1);
 const bf = D.riftguild.plan.open_battle_ground; for (const b of W.buildings) assert.ok(!(b.x <= bf[2] && b.x + b.w >= bf[0] && b.y <= bf[3] && b.y + b.h >= bf[1]), b.id + ' keeps off the open battle ground'); for (const n of D.npcs.npcs) if (six.includes(n.id)) assert.ok(!(n.x >= bf[0] && n.x <= bf[2] && n.y >= bf[1] && n.y <= bf[3]), n.id + ' off the battle ground');
 // Atlas, Town Map
 assert.ok(D.worldmap.markers.some(m => m.id === 'rift_hall_grounds')); assert.ok(D.maps.towns.includes('rift_hall_grounds')); { G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] })); G.S.pos = { x: 276 * 32, y: 425 * 32 }; const c = Maps.contents('rift_hall_grounds'); assert.ok(c && c.blds.length >= 5); }

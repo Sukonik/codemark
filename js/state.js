@@ -148,6 +148,7 @@ function defaults() {
     tidelove: { promised: false, gifts: [], cass: 0 },
     mansion: { stage: 0, path: null, funds: 0, guests: 0 },   // v0.16.3: Nissa's dream (0 untold, 1 told, 2 saving together, 3 bought) and people sheltered there   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
+    rift: { trials: {}, duo: { wins: 0, losses: 0 }, trained: {} },   // v0.46.32: the Rift Trial Ledger
     jon: { courier: false, state: 'idle', nextDay: 0, dueAt: 0, fights: 0, wins: 0, losses: 0, friend: null, friendAsked: false, destLogged: false, duels: {} },   // v0.23.3 (duels: v0.23.5, wand duels at the Spark Wands Hall): the first encounter with Jon Saphir (data/jon.json)
     anna: { bonus: false, state: '', paid: false, mansion: false, gift4k: false, title: '', royal: false, outfit: 'annastasia' },   // v0.18.6: Annastasia Valcrest and King Aldric's gifts
     lyceria: { standing: 0, cleared: {}, duke: false },
@@ -4886,7 +4887,22 @@ export const clearRunes = () => { for (const k of Object.keys(RUNE)) delete RUNE
 export const runeDef = () => { const y = followerDef('yu_ashmark'); return y && partyIds().includes('yu_ashmark') ? y.runes || null : null; };
 const runeBonus = kind => { const rd = runeDef(); if (!rd) return 0; let t = 0; for (const [id, b] of Object.entries(rd)) if (runeActive(id)) t += b.perk?.[kind] || 0; return t; };
 export const runeSpeed = () => { const rd = runeDef(); return rd && runeActive('swiftstep') ? rd.swiftstep.speedPct || 0 : 0; };
-export const partyPerk = kind => { let t = 0; for (const id of partyIds()) t += followerDef(id)?.perk?.[kind] || 0; return t + runeBonus(kind); };
+export const partyPerk = kind => { let t = 0; for (const id of partyIds()) t += followerDef(id)?.perk?.[kind] || 0; for (const sy of D.followers?.synergy || []) if (sy.ids.every(i => partyIds().includes(i))) t += sy.perk?.[kind] || 0; return t + runeBonus(kind); };   // v0.46.32: Dina and Cam are stronger together
+export const riftWonCount = () => Object.keys(D.rift?.trials || {}).filter(k => !D.rift.trials[k].hidden && S.rift?.trials?.[k]?.wins).length;
+export function riftOutcome(id, win) {   // a win is recorded for good (first win pays more and unlocks recruitment); a loss costs nothing
+  const C = D.rift, t = C.trials[id], R = (S.rift ||= { trials: {}, duo: { wins: 0, losses: 0 }, trained: {} }), rec = (R.trials[id] ||= { wins: 0, losses: 0 });
+  if (!win) { rec.losses++; if (id === 'duo_dina') R.duo.losses++; return { gold: 0 }; }
+  const first = !rec.wins; rec.wins++; const gold = first ? C.gold.first : C.gold.again; S.gold += gold; S.stats.earned += gold; emit('gold');
+  if (id === 'duo_dina') { R.duo.wins++; S.flags.riftDuoWon = true; logEvent('Beat Dina and Cam together in the optional Rift Trial'); return { gold, first, all: false }; }
+  S.flags['riftWon_' + id] = true; if (first) logEvent(`Won the Rift Trial against ${t.name}`);
+  const all = riftWonCount() >= Object.keys(C.trials).filter(k => !C.trials[k].hidden).length, firstAll = all && !S.flags.riftFacilities;
+  if (all) { S.flags.riftFacilities = true; S.flags.riftAllSix = true; if (firstAll) logEvent('Won all six Rift Trials: the Rift Guild facilities are open'); }
+  questWaitCheck(); emit('quest'); autosave(); return { gold, first, all, firstAll };
+}
+export function riftTrain(sg) {   // v0.46.32: the guild's facilities, once a day each (xp, or a full rest)
+  const R = (S.rift ||= { trials: {}, duo: { wins: 0, losses: 0 }, trained: {} }); if (R.trained[sg.id] === S.time.day) return { ok: false };
+  R.trained[sg.id] = S.time.day; if (sg.train) addXp(sg.train.skill, sg.train.xp); if (sg.restore) { S.hp = S.maxHp; emit('hp'); } autosave(); return { ok: true };
+}
 // v0.46.26 the lines of a prison cell scene: the cell's own lines, then one exchange for each reunited friend who is in your party (data: cell.reunion[npcId]); sets reunion_<id> so the same talk is not repeated later at home
 export function cellLines(c) {
   const out = [...(c.freeLines || [])]; for (const [id, lines] of Object.entries(c.reunion || {})) if (partyIds().includes(id)) { out.push(...lines); if (c.reunionFlag) S.flags[c.reunionFlag + id] = true; }
