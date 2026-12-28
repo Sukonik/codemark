@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Save Loading (v0.46.36.8)
+
+Save Loading.
+
 ## Sea Routes and World Map (v0.46.36.7)
 
 Sea Routes and World Map.

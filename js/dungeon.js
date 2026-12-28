@@ -3,7 +3,7 @@ import {tickSummons,clearSummons} from './sovereign-summons.js';
 // boss rules from js/boss.js and data/bosses.json. Everything here is drawing and wiring; the rules are tested in Node.
 import * as G from './state.js';
 import { UI, toast, dialog, lumen, refreshHud, banner } from './ui.js';
-import { makeBossArt, loadPoseArt, bossDisplaySize } from './bossart.js';
+import { makeBossArt, makeBossArtSteps, loadPoseArt, bossDisplaySize, bossTex } from './bossart.js';
 import { makeDragonArt } from './dragonart.js';
 import { jonDown, jonAfterBoss } from './jon.js';
 import { mirageSpawn, popClone, mirageTick, realShadow, poseKey, poseData, clawFan, tailSweep, victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
@@ -14,8 +14,10 @@ import { k7Enter } from './k7story.js';
 const T = 32;
 const hex = s => parseInt(s.replace('#', ''), 16);
 
-export function setupDungeons(sc) {
-  makeBossArt(sc, G.D.jon && G.D.jon.recipe, { ...(G.D.jon && G.D.jon.duels), ...Object.fromEntries(Object.entries(G.D.rift?.trials || {}).map(([k, t]) => ['rift_' + k, { npc: t.npc, def: t.def }])), k7alex: G.D.k7story ? { npc: 'alex_oriomark', def: G.D.k7story.alex.def } : null, ...Object.fromEntries(G.bossDefs().filter(b => b.paper === true && b.npc).map(b => [b.id, { npc: b.npc, def: b }])) }, G.D.sprites && G.D.sprites.people);
+// v0.46.36.8: the boss pictures as a generator the world build can slice
+export function* bossArtSteps(sc) { yield* makeBossArtSteps(sc, G.D.jon && G.D.jon.recipe, { ...(G.D.jon && G.D.jon.duels), ...Object.fromEntries(Object.entries(G.D.rift?.trials || {}).map(([k, t]) => ['rift_' + k, { npc: t.npc, def: t.def }])), k7alex: G.D.k7story ? { npc: 'alex_oriomark', def: G.D.k7story.alex.def } : null, ...Object.fromEntries(G.bossDefs().filter(b => b.paper === true && b.npc).map(b => [b.id, { npc: b.npc, def: b }])) }, G.D.sprites && G.D.sprites.people); }
+export function setupDungeons(sc, artDone) {
+  if (!artDone) makeBossArt(sc, G.D.jon && G.D.jon.recipe, { ...(G.D.jon && G.D.jon.duels), ...Object.fromEntries(Object.entries(G.D.rift?.trials || {}).map(([k, t]) => ['rift_' + k, { npc: t.npc, def: t.def }])), k7alex: G.D.k7story ? { npc: 'alex_oriomark', def: G.D.k7story.alex.def } : null, ...Object.fromEntries(G.bossDefs().filter(b => b.paper === true && b.npc).map(b => [b.id, { npc: b.npc, def: b }])) }, G.D.sprites && G.D.sprites.people);
   makeDragonArt(sc);
   const ds = G.dungeonDefs();
   sc.dun = { defs: ds, torches: [], blades: [], lava: [], glyphs: [], lights: [], boss: null, intro: {}, coolUntil: 0, valves: [], doors: [], exits: [] };
@@ -104,7 +106,7 @@ function arenaOf(d) { const [a, b, c, e] = d.arena; return [a * T, b * T, (c + 1
 function spawnBoss(sc, d) {
   const def = G.bossOf(d.id); if (!def || !G.bossReady(def.id) || sc.dun.boss) return;
   const [bx, by] = d.bossAt, x = bx * T + 16, y = by * T + 16, [w, h] = bossDisplaySize(sc, def);
-  const s = sc.add.image(x, y, 'boss_' + def.art).setOrigin(0.5, 0.92).setDisplaySize(w, h).setDepth(y).setAlpha(0);
+  const s = sc.add.image(x, y, bossTex(sc, def.art)).setOrigin(0.5, 0.92).setDisplaySize(w, h).setDepth(y).setAlpha(0);
   sc.tweens.add({ targets: s, alpha: 1, duration: 700 });
   const cfg = { name: def.name, tier: 'boss', hp: def.hp, damage: def.damage, speed: def.speed, xp: def.xp, hitMs: def.hitMs, big: true, dboss: def };
   const sl = { kind: def.id, cfg, sp: { dboss: true, rect: [0, 0, 0, 0] }, x, y, s, hp: def.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: 1, bst: newBoss(def, sc.time.now), noted: true, w, h };

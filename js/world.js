@@ -34,7 +34,7 @@ import { updateElemental } from './elemental.js';
 import { makeVehicleArt, SEAT, VEHICLE_SIZE, VEHICLE_SCALE } from './vehart.js';
 import { updateHomeArt, homeTargets, homeDoor, useHomeFeature } from './interior.js';
 import { makeDragonArt } from './dragonart.js';
-import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
+import { setupDungeons, bossArtSteps, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
 const T = 32;
 export const TALK_FIRST = 26, TALK_MET = 42;   // pixels: about 0.8 tile for strangers, 1.3 tiles once met
@@ -46,7 +46,31 @@ const S0 = () => G.S;
 export class WorldScene extends Phaser.Scene {
   constructor() { super('world'); }
 
-  create() {
+  // v0.46.36.8: the world is built in slices of about 12 ms, one slice per frame, so the page keeps painting (and the loading screen keeps moving)
+  // while about 2.5 seconds of work gets done. createSteps() is the old create() as a generator: it yields whenever its slice is used up.
+  create() {   // (nothing is drawn until the build is done: the scene is hidden)
+    this.ready = false; this.sliceMs = matchMedia('(pointer:coarse)').matches ? 10 : 14; this.sys.setVisible(false); this.phaseName = 'Setup'; this.phaseMs = {}; this.phaseOrder = []; this.buildStart = performance.now(); this.buildGen = this.createSteps(); this.buildId = (this.buildId || 0) + 1;
+    window.CODEMARK_LOADSTATS = Object.assign(window.CODEMARK_LOADSTATS || {}, { worldStart: this.buildStart, worldMs: null, phases: this.phaseMs, frames: 0 });
+    this.pumpBuild(this.buildId);
+  }
+  slice() { return performance.now() > this.sliceEnd; }
+  finishLate() { if (!this.late) return; const g = this.late; this.late = null; for (const _ of g); }
+  pumpLate() { if (!this.late) return; const end = performance.now() + 6; for (;;) { if (this.late.next().done) { this.late = null; return; } if (performance.now() > end) return; } }
+  phase(name) { this.phaseName = name; if (!(name in this.phaseMs)) { this.phaseMs[name] = 0; this.phaseOrder.push(name); } window.dispatchEvent(new CustomEvent('codemark-load', { detail: { stage: 'world', phase: name, index: this.phaseOrder.length, total: 14 } })); }
+  pumpBuild(id) {
+    if (id !== this.buildId || !this.sys || this.sys.settings.status > 5) return;   // a newer build (scene restart) or a shutdown ended this one
+    const t0 = performance.now(); this.sliceEnd = t0 + this.sliceMs; let r;
+    try { r = this.buildGen.next(); } catch (e) { console.error(e); window.CODEMARK_LOADSTATS.error = String(e.message || e); window.dispatchEvent(new CustomEvent('codemark-load-error', { detail: { error: e } })); return; }
+    const t1 = performance.now(); this.phaseMs[this.phaseName] = (this.phaseMs[this.phaseName] || 0) + (t1 - t0); window.CODEMARK_LOADSTATS.frames++; if (t1 - t0 > 60) (window.CODEMARK_LOADSTATS.slow ||= []).push([this.phaseName, Math.round(t1 - t0)]);
+    if (r.done) {
+      this.ready = true; this.sys.setVisible(true); const st = window.CODEMARK_LOADSTATS; st.worldMs = Math.round(performance.now() - this.buildStart); st.workMs = Math.round(Object.values(this.phaseMs).reduce((a, b) => a + b, 0));
+      for (const k of Object.keys(this.phaseMs)) this.phaseMs[k] = Math.round(this.phaseMs[k]);
+      const t2 = performance.now(); requestAnimationFrame(() => requestAnimationFrame(() => { st.firstFrameMs = Math.round(performance.now() - t2); window.dispatchEvent(new CustomEvent('codemark-world-ready')); })); return;   // the loading screen stays up through the first full draw (textures upload to the graphics card then)
+    }
+    requestAnimationFrame(() => this.pumpBuild(id));
+  }
+  *createSteps() {
+    this.phase('Textures');
     if (G.S?.dragon) G.S.dragon.riding = false;   // v0.40.9.5: you always start a session on the ground
     calmCamera(this.cameras.main);   // v0.36.21: reduced motion turns off shakes and flashes
     const D = G.D, S = G.S, W = D.world;
@@ -54,16 +78,19 @@ export class WorldScene extends Phaser.Scene {
     this.oy = NORTH.length; this.cols = W.width; this.rows = W.height + this.oy; const ALLROWS = [...NORTH, ...W.rows]; this.allRows = ALLROWS;
     this.cooldown = 0; this.minuteAcc = 0; this.saveAcc = 0; this.regenAcc = 0; this.spawnAcc = 0; this.lowHpAt = -1e9;
 
-    registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); makeTileset(this); makeFishPets(this, G.D.pets?.fishes); makeVehicles(this); makeVehicleArt(this, G.D.vehicles?.models || []); makeUpgradeArt(this); makeProps(this); makeEstateProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
+    registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); if (this.slice()) yield; makeTileset(this); if (this.slice()) yield; makeFishPets(this, G.D.pets?.fishes); makeVehicles(this); if (this.slice()) yield; makeVehicleArt(this, G.D.vehicles?.models || []); if (this.slice()) yield; makeUpgradeArt(this); makeProps(this); if (this.slice()) yield; makeEstateProps(this); makeJungle(this); if (this.slice()) yield; makeBeasts(this); makePaperBoss(this); makeMarkShrine(this); if (this.slice()) yield;
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
     this.v6 = {};                                       // v0.26: people are drawn the first time you walk near them (see upgradeNpc), not all 260 at launch
     this.v6recipe = id => D.sprites.people?.[id] || D.sprites.outfits?.[id];
     // v0.12.3: paper-cut people from Sprite Studio v6, with the old sprite as the fallback
-    D.npcs.npcs.forEach(n => n.goblin ? makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }) : makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
+    this.phase('People pictures');
+    for (const n of D.npcs.npcs) { if (n.goblin) makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }); else makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }); if (this.slice()) yield; }
     makeDragonArt(this);   // v0.40.9.5: Borook's picture replaces the person picture the loop above made for him
-    G.weaponsOfTier('ok', false, true).forEach(w => makeWeapon(this, w));
+    this.phase('Weapons and camps');
+    for (const w of G.weaponsOfTier('ok', false, true)) { makeWeapon(this, w); if (this.slice()) yield; }
     makeCamp(this, W.tents || []); makeCampKit(this);
-    W.buildings.forEach(b => b.kind === 'base' ? makeBase(this, b, G.baseKind(b.base)) : makeBuilding(this, b));
+    this.phase('Building pictures');
+    for (const b of W.buildings) { if (b.kind === 'base') makeBase(this, b, G.baseKind(b.base)); else makeBuilding(this, b); if (this.slice()) yield; }
 
     // Terrain and resources stream in 24x24 chunks, never full-width row bands.
     this.BAND = 24;
@@ -113,8 +140,9 @@ export class WorldScene extends Phaser.Scene {
     };
 
     // collision grid
+    this.phase('Collision map');
     this.solid = new Uint8Array(this.cols * this.rows);
-    ALLROWS.forEach((r, yy) => [...r].forEach((ch, x) => { const y = yy - this.oy; if (SOLID.has(ch)) this.solid[(y + this.oy) * this.cols + x] = 1; }));
+    for (let yy = 0; yy < ALLROWS.length; yy++) { const r = ALLROWS[yy]; for (let x = 0; x < r.length; x++) if (SOLID.has(r[x])) this.solid[yy * this.cols + x] = 1; if ((yy & 31) === 31 && this.slice()) yield; }
     const block = (x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[(j + this.oy) * this.cols + i] = 1; };
     this.bldOn = b => (!b.needFlag || !!G.S.flags[b.needFlag]) && !(b.hideFlag && G.S.flags[b.hideFlag]);   // v0.46.27: Rune Guild construction sites and finished buildings appear when their flags say so
     this.blockTiles = block; W.buildings.forEach(b => { if (this.bldOn(b)) block(b.x, b.y, b.w, b.h); });
@@ -133,14 +161,18 @@ export class WorldScene extends Phaser.Scene {
     // resources
     // Resource state stays loaded. Pictures are created only in nearby terrain chunks.
     this.res = new Map(); this.cut = new Set(); this.resChunks = new Map(); this.resShown = new Set();
-    ALLROWS.forEach((r, yy) => [...r].forEach((ch, x) => {
-      const y = yy - this.oy;
-      const cfg = D.items.resources[ch]; if (!cfg) return;
-      const edge = Math.min(x, yy, this.cols - 1 - x, this.rows - 1 - yy) < 2;
-      const e = { x, y, ch, cfg, s: null, down: 0 };
-      if (!edge) this.res.set((y + this.oy) * this.cols + x, e);
-      const b = Math.floor(x / this.BAND) + ',' + Math.floor(yy / this.BAND); let L = this.resChunks.get(b); if (!L) this.resChunks.set(b, L = []); L.push(e);
-    }));
+    this.phase('Trees and plants');
+    for (let yy = 0; yy < ALLROWS.length; yy++) {
+      const r = ALLROWS[yy], y = yy - this.oy;
+      for (let x = 0; x < r.length; x++) {
+        const ch = r[x], cfg = D.items.resources[ch]; if (!cfg) continue;
+        const edge = Math.min(x, yy, this.cols - 1 - x, this.rows - 1 - yy) < 2;
+        const e = { x, y, ch, cfg, s: null, down: 0 };
+        if (!edge) this.res.set((y + this.oy) * this.cols + x, e);
+        const b = Math.floor(x / this.BAND) + ',' + Math.floor(yy / this.BAND); let L = this.resChunks.get(b); if (!L) this.resChunks.set(b, L = []); L.push(e);
+      }
+      if ((yy & 15) === 15 && this.slice()) yield;
+    }
     this.stumpTex = r => r.cfg.tex ? 'stump' : { tree: 'stump', jtree: 'stump', vine: 'stubble', bush: 'stubble', rock: 'rubble', wheat: 'stubble', apple_tree: 'stump', pear_tree: 'stump', grapevine: 'stubble', kiwi_vine: 'stubble' }[r.cfg.id];
     this.showRes = (r) => {
       const cfg = r.cfg, x = r.x, y = r.y, key = cfg.tex || (cfg.id === 'tree' ? 'tree' : cfg.id);
@@ -148,15 +180,20 @@ export class WorldScene extends Phaser.Scene {
       else r.s = (PLANT_FRAMES[key] ? this.add.image(x * T + T / 2, y * T + T, 'jplants', key) : this.add.image(x * T + T / 2, y * T + T, key)).setOrigin(0.5, cfg.id === 'tree' || cfg.tex ? 0.95 : 1).setDepth(y * T + T);
     };
 
+    if (this.slice()) yield;
+    this.phase('Ground around you');
     this.syncTerrain(true);                                   // camera terrain now; nearby resource art is budgeted
+    if (this.slice()) yield;
 
     // land plots: stakes, work in progress, finished buildings
     this.plotObjs = []; this.plotDoors = []; this.braceUntil = 0; this.braceReduce = 0.5;
-    this.drawPlots();
-    this.buildEstateProps();
+    this.phase('Land and estates');
+    this.drawPlots(); if (this.slice()) yield;
+    this.buildEstateProps(); if (this.slice()) yield;
     this.nudgePlayerOut();
 
     // buildings, lamps, shrine
+    this.phase('Buildings and lamps');
     this.gated = [];
     W.buildings.forEach(b => { const gim = this.add.image(b.x * T - 4, b.y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((b.y + b.h) * T); if (b.needFlag || b.hideFlag) { this.gated.push({ b, im: gim, on: this.bldOn(b) }); gim.setVisible(this.bldOn(b)); } if (b.crest === 'lion') this.add.image((b.door[0] + 0.5) * T + 38, (b.y + b.h) * T - 42, 'crest_lion').setDepth((b.y + b.h) * T + 1).setScale(0.78); });   // v0.40.9.6: the Lion's Mane Inn and the Lionheart Guild wear the lion crest
     this.lamps = W.lamps.map(([x, y]) => {
@@ -177,25 +214,26 @@ export class WorldScene extends Phaser.Scene {
     this.add.image(this.shrine.x, (sh.y + sh.h) * T + 6, 'shrine').setOrigin(0.5, 1).setDepth((sh.y + sh.h) * T);
     this.rune = this.add.image(this.shrine.x, (sh.y + sh.h) * T - 32, 'glow').setTint(0x9fd4ff).setBlendMode('ADD').setScale(0.5).setDepth(5001).setAlpha(0);
 
-    // caves and chests
+    if (this.slice()) yield;
+    this.phase('Caves, chests and sea');
     if (W.caves?.length) makeCave(this);
     (W.caves || []).forEach(c => { this.add.image(c.x * T, c.y * T, 'cave').setOrigin(0).setDepth((c.y + c.h) * T - 2); });
-    makeChest(this); makeTroll(this); makeSea(this, G.boatDefs()); makeSeaMobs(this); makeJadeMobs(this);
+    makeChest(this); makeTroll(this); if (this.slice()) yield; makeSea(this, G.boatDefs()); makeSeaMobs(this); if (this.slice()) yield; makeJadeMobs(this); if (this.slice()) yield;
     this.chests = (W.chests || []).map(c => {
       this.solid[(c.y + this.oy) * this.cols + c.x] = 1;
       return { ...c, s: this.add.image(c.x * T + 16, c.y * T + 30, S.chests[c.id] ? 'chest_open' : 'chest').setOrigin(0.5, 1).setDepth(c.y * T + 30) };
     });
     // the sea (v0.10): a water mask for boats and sea monsters, the sunken ship, your boat, and the secret purple boxes
     this.water = new Uint8Array(this.cols * this.rows);
-    ALLROWS.forEach((r, yy) => [...r].forEach((ch, x) => { const y = yy - this.oy; if (ch === '~') this.water[(y + this.oy) * this.cols + x] = 1; }));
+    for (let yy = 0; yy < ALLROWS.length; yy++) { const r = ALLROWS[yy]; for (let x = 0; x < r.length; x++) if (r[x] === '~') this.water[yy * this.cols + x] = 1; if ((yy & 31) === 31 && this.slice()) yield; }
     this.under = new Uint8Array(this.cols * this.rows);   // v0.46.5: bridges and boardwalks that boats and swimmers pass beneath
     for (const [x0, y0, x1, y1] of W.underpass || []) for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) this.under[(j + this.oy) * this.cols + i] = 1;
     for (const po of W.pois) if (po.water) {
       for (let j = po.y; j < po.y + po.h; j++) for (let i = po.x; i < po.x + po.w; i++) this.water[(j + this.oy) * this.cols + i] = 0;
       this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
     }
-    this.makeSprings();   // v0.43.1/2: after the water map exists
-    this.makeStones(); this.makeSigns(); this.makePavilions(); this.makeBeach(); this.makeFestival();   // v0.45.4, v0.46
+    this.makeSprings(); if (this.slice()) yield;   // v0.43.1/2: after the water map exists
+    this.makeStones(); if (this.slice()) yield; this.makeSigns(); if (this.slice()) yield; this.makePavilions(); this.makeBeach(); if (this.slice()) yield; this.makeFestival();   // v0.45.4, v0.46
     this.refreshCamp(); this.time.delayedCall(2600, () => this.campGiftNote());   // v0.44
     this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
     this.deepSpots = G.deepSpots().map(sp => ({ ...sp, s: this.add.image(sp.x * T + 16, sp.y * T + 20, 'glow').setBlendMode('ADD').setScale(0.9 + 0.15 * sp.tier).setTint([0x9fe8ff, 0x9fb8ff, 0xc89fff][sp.tier] || 0x9fe8ff).setDepth(5000).setVisible(false) }));   // v0.34.2
@@ -234,6 +272,8 @@ export class WorldScene extends Phaser.Scene {
     this.caches = (W.caches || []).map(c => ({ ...c, s: this.add.image(c.x * T + 16, c.y * T + 18, 'glow').setTint(0xffd36a).setBlendMode('ADD').setScale(0.35).setDepth(c.y * T + 20).setVisible(false) }));
     this.trail = []; this.bubbles = [];
 
+    if (this.slice()) yield;
+    this.phase('Banners and people');
     // banners
     this.banners = {};
     this.makeBanner('home'); if (S.owns.brewery) this.makeBanner('brewery');
@@ -259,10 +299,14 @@ export class WorldScene extends Phaser.Scene {
       }
     };
     this.ensureNpcArt = id => { const n = this.npcs.find(x => x.id === id); if (n?.lazyArt) this.upgradeNpc(n); return this.v6[id]; };
-    this.ensureNpcArt('annastasia'); this.upgradeNearNpcs(99); this.applyAnnaOutfit();
+    this.ensureNpcArt('annastasia');
+    this.phase('Nearby people');
+    for (const n of this.npcs) { if (!n.lazyArt || Math.abs(n.s.x - S.pos.x) > 420 || Math.abs(n.s.y - S.pos.y) > 420) continue; this.upgradeNpc(n); if (this.slice()) yield; }
+    this.applyAnnaOutfit();
     for (const n of this.npcs) { n.s.setDepth(n.s.y); }
     this.placeOrderNpcs();
     // v0.12.7: weapons stay sheathed. Nothing floats beside people any more; a follower's weapon lives in their pack (Followers > Pack and trade).
+    this.phase('You and your followers');
     this.heroGen = 0; this.heroKey = this.buildHero();                                   // v0.12.4: the hero is a v6 paper-cut person too (the old sprite is the fallback)
     this.player = this.heroKey ? this.add.sprite(S.pos.x, S.pos.y, this.heroKey, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(D.sprites.size || 42, D.sprites.size || 42) : this.add.image(S.pos.x, S.pos.y, 'hero').setOrigin(0.5, 0.92);
     if (this.heroKey) this.player.play(this.heroKey + ':idle');
@@ -270,13 +314,22 @@ export class WorldScene extends Phaser.Scene {
     this.lumenOrb = this.add.image(S.pos.x - 18, S.pos.y - 34, 'glow').setBlendMode('ADD').setScale(0.42).setDepth(6000);
     this.lumenCore = this.add.image(0, 0, 'spark').setDepth(6001);
     this.slimes = [];
-    this.fauna = []; this.buildFauna();                                    // v0.12.6: paper-cut farm and wild animals in the ranch, fields and woods
+    if (this.slice()) yield;
+    this.fauna = []; this.buildFauna(); if (this.slice()) yield;                                    // v0.12.6: paper-cut farm and wild animals in the ranch, fields and woods
 
+    this.phase('Light and controls');
     // camera + darkness
     this.cameras.main.setBounds(0, -this.oy * T, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
+    if (this.slice()) yield;
+    this.phase('Darkness');
     this.lightPool = Array.from({ length: 28 }, () => this.make.image({ key: 'light', add: false })); this.lightList = []; this.lightImg = this.make.image({ key: 'light', add: false });
     this.buildDark(); this.tide = this.add.rectangle(0, 0, 5000, 5000, 0x1f7fb0, 1).setOrigin(0).setScrollFactor(0).setDepth(7900).setAlpha(0);   // v0.33: the underwater tint
-    setupDungeons(this);
+    if (this.slice()) yield;
+    this.phase('Dungeons');
+    this.late = bossArtSteps(this);   // the boss pictures draw a little at a time once you are playing (anything about to show one finishes them first)
+    setupDungeons(this, true);
+    if (this.slice()) yield;
+    this.phase('Input and events');
     this.scale.on('resize', this.onResize, this);
     this.onResize();
 
@@ -640,6 +693,8 @@ export class WorldScene extends Phaser.Scene {
 
   // ---------- main loop ----------
   update(time, delta) {
+    if (!this.ready) return;   // v0.46.36.8: the world is still being built in slices
+    this.pumpLate();
     if (time > (this._retAt || 0)) {   // v0.39.4: retired owners sit on their bench, and stroll to the storehouse on visit days
       this._retAt = time + 600;
       for (const n of this.npcs) if (n.manor && G.ventureOwned(n.manor) && n.retireSpot) {

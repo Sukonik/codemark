@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.46.36.8",
+   "name": "Save Loading",
+   "date": "2026-12-29",
+   "commit": "0f47d59",
+   "summary": "Loading a save now shows a loading screen at once, with five stages (Reading save, Validating, Restoring progress, Building world, Ready), real file progress, and clear errors with Retry and Return to game. The world is built in small slices instead of one long freeze, and your running game stays untouched until the new save has passed validation.",
+   "highlights": [
+    "Loading screen opens before the file is read, with real byte progress",
+    "Five stages with an animated bar while there is no percentage",
+    "Reading and checking the save happen in a worker",
+    "The world builds in slices: the longest freeze fell from 2.5 s to about 0.5 s",
+    "Errors explain what happened, with Retry and Return to game",
+    "The first autosave waits until the world is up, so a failed load never overwrites your save",
+    "Nothing is dropped from the save, history and followers included",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "stage-reading-desktop.png",
+    "stage-building-phone.png",
+    "error-phone.png",
+    "error-build-desktop.png",
+    "ready-phone.png"
+   ]
+  },
+  {
    "version": "v0.46.36.7",
    "name": "Sea Routes and World Map",
    "date": "2026-12-29",

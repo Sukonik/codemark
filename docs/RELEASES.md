@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.36.8 Save Loading** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.8/) · [guide](release-guides.md#save-loading-v046368)) 2026-12-29. v0.46.36.8: Save Loading.
+
 **v0.46.36.7 Sea Routes and World Map** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.7/) · [guide](release-guides.md#sea-routes-and-world-map-v046367)) 2026-12-29. v0.46.36.7: Sea Routes and World Map.
 
 **v0.46.36.6 The Shadow Mantis** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.6/) · [guide](release-guides.md#the-shadow-mantis-v046366)) 2026-12-29. v0.46.36.6: The Shadow Mantis.
@@ -964,7 +966,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.36.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.36.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.36.8** Save Loading | 2026-12-29 | Save Loading: loading screen with stages and progress, worker validation, sliced world build, recovery buttons | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.8/m/) | [source](https://github.com/Sukonik/codemark/commit/0f47d59) |
 | **v0.46.36.7** Sea Routes and World Map | 2026-12-29 | Sea Routes and World Map: Melos Strait, wider Heron Passage, labelled Kingdoms 8 to 10, Find Kingdom | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.7/m/) | [source](https://github.com/Sukonik/codemark/commit/8de46ff) |
 | **v0.46.36.6** The Shadow Mantis | 2026-12-29 | The Shadow Mantis: Moonwater and Cedarveil onsen hotels, six commanders and two discovery quests | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.6/m/) | [source](https://github.com/Sukonik/codemark/commit/09bfa4c) |
 | **v0.46.36.5** Terrain Streaming | 2026-12-29 | Terrain Streaming: chunked terrain and spread-out sprite creation to remove crossing stutter | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.5/m/) | [source](https://github.com/Sukonik/codemark/commit/2c89def) |
