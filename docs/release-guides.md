@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Six Neutral Towns (v0.46.34.1)
+
+The Six Neutral Towns.
+
 ## The Wild Crownlands (v0.46.34)
 
 The Wild Crownlands.
