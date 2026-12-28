@@ -9688,6 +9688,202 @@
      ]
     }
    ]
+  },
+  {
+   "id": "mantis_moonwater",
+   "title": "The Moonwater Eleven",
+   "giver": "tsu_yakushi",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "leadTsukishiro"
+    }
+   ],
+   "hint": "Tem warned of an order inside Markmel. One estate stands by the east road. Optional.",
+   "done": [
+    [
+     "Hiyori Tsukishiro",
+     "Now you know what the Eleven are. We protect the Queen, and we protect her guests, and we are very tired of being accused of both. Come again for tea."
+    ]
+   ],
+   "reward": {
+    "gold": 400,
+    "flags": {
+     "mantisMoonwater": true,
+     "hiyoriTrust": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Tsu: an estate by the east road may hide more than a hotel.",
+     "dialog": [
+      [
+       "Tsu Yakushi",
+       "Tem named an order inside Markmel. Two estates, east and south. Start with the one by the east road, Moonwater. Be a guest first, and an investigator second."
+      ]
+     ]
+    },
+    {
+     "text": "Moonwater Onsen: stay a night in the guest wing.",
+     "wait": {
+      "flag": "mwStay"
+     },
+     "mapTargets": [
+      {
+       "npc": "ume_hashimoto"
+      }
+     ],
+     "again": [
+      [
+       "Tsu Yakushi",
+       "A hotel is the best cover for an order. Stay a night, and see what the staff do when they think nobody is looking."
+      ]
+     ]
+    },
+    {
+     "text": "Find the door in the inner residence.",
+     "wait": {
+      "flag": "mwSecret"
+     },
+     "mapTargets": [
+      {
+       "npc": "chihiro_akamatsu"
+      }
+     ],
+     "again": [
+      [
+       "Ume Hashimoto",
+       "Hm. The inner residence is staff only. I would not go in there."
+      ]
+     ]
+    },
+    {
+     "text": "Speak to Hiyori Tsukishiro, proprietor.",
+     "wait": {
+      "flag": "mwHiyori"
+     },
+     "mapTargets": [
+      {
+       "npc": "hiyori_tsukishiro"
+      }
+     ],
+     "again": [
+      [
+       "Chihiro Akamatsu",
+       "Hiyori is in the manor. She will want to speak to you."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Tsu what you found.",
+     "dialog": [
+      [
+       "Tsu Yakushi",
+       "The Eleven, loyal to the Queen herself. And a proprietor who prefers teapots to knives. That is a surprising answer."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mantis_cedarveil",
+   "title": "The Cedarveil Thirty-Two",
+   "giver": "tsu_yakushi",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "leadMorikage"
+    }
+   ],
+   "hint": "A second estate, by the north-south road. Optional.",
+   "done": [
+    [
+     "Akito Morikage",
+     "Kuri always said you would be careful. I did not expect you to be this careful. The Thirty-Two will remember it."
+    ]
+   ],
+   "reward": {
+    "gold": 400,
+    "flags": {
+     "mantisCedarveil": true,
+     "akitoTrust": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Tsu: the second estate stands beside the south road.",
+     "dialog": [
+      [
+       "Tsu Yakushi",
+       "Cedarveil is the other one. An old friend of Kuri Seiren runs it. Be a guest first, and ask nothing at the desk."
+      ]
+     ]
+    },
+    {
+     "text": "Cedarveil Onsen: stay a night in the east wing.",
+     "wait": {
+      "flag": "cvStay"
+     },
+     "mapTargets": [
+      {
+       "npc": "fumi_tanabe"
+      }
+     ],
+     "again": [
+      [
+       "Tsu Yakushi",
+       "The second estate stands beside the south road. Stay a night and listen to the stairs."
+      ]
+     ]
+    },
+    {
+     "text": "Find the locked gallery door.",
+     "wait": {
+      "flag": "cvSecret"
+     },
+     "mapTargets": [
+      {
+       "npc": "kengo_karasawa"
+      }
+     ],
+     "again": [
+      [
+       "Fumi Tanabe",
+       "The gallery's lock is the proprietor's business. I would not ask."
+      ]
+     ]
+    },
+    {
+     "text": "Speak to Akito Morikage, proprietor.",
+     "wait": {
+      "flag": "cvAkito"
+     },
+     "mapTargets": [
+      {
+       "npc": "akito_morikage"
+      }
+     ],
+     "again": [
+      [
+       "Kengo Karasawa",
+       "Akito is in the manor. He has been expecting a visitor."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Tsu what you found.",
+     "dialog": [
+      [
+       "Tsu Yakushi",
+       "Thirty-two defenders in a hotel, and an old friend of Kuri's at the head. They keep the city, and they do not like being used for errands."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

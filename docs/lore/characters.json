@@ -14895,6 +14895,162 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Hiyori Tsukishiro",
+    "where": "Moonwater Onsen, Markmel City",
+    "who": "Hotel proprietor and leader of Hiyori's Eleven (the Shadow Mantis).",
+    "unique": "A person of Markmel's onsen estates (the Shadow Mantis Ninja Order).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Shadow Mantis"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Chihiro Akamatsu",
+    "where": "Moonwater Onsen, Markmel City",
+    "who": "Steward and supplies master of Moonwater Onsen.",
+    "unique": "A person of Markmel's onsen estates (the Shadow Mantis Ninja Order).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Shadow Mantis"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Kaito Kurogane",
+    "where": "Moonwater Onsen, Markmel City",
+    "who": "Groundskeeper of Moonwater Onsen.",
+    "unique": "A person of Markmel's onsen estates (the Shadow Mantis Ninja Order).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Shadow Mantis"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Akito Morikage",
+    "where": "Cedarveil Onsen, Markmel City",
+    "who": "Proprietor of Cedarveil Onsen and leader of Akito's Thirty-Two (the Shadow Mantis).",
+    "unique": "A person of Markmel's onsen estates (the Shadow Mantis Ninja Order).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Shadow Mantis"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Gaku Sunahara",
+    "where": "Cedarveil Onsen, Markmel City",
+    "who": "Host of the Cedarveil Teahouse.",
+    "unique": "A person of Markmel's onsen estates (the Shadow Mantis Ninja Order).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Shadow Mantis"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Kengo Karasawa",
+    "where": "Cedarveil Onsen, Markmel City",
+    "who": "Maintenance supervisor of Cedarveil Onsen.",
+    "unique": "A person of Markmel's onsen estates (the Shadow Mantis Ninja Order).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Shadow Mantis"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ume Hashimoto",
+    "where": "Moonwater Onsen, Markmel City",
+    "who": "Receptionist of Moonwater Onsen.",
+    "unique": "Ordinary hotel staff, not order personnel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Shadow Mantis"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Riku Sasaki",
+    "where": "Moonwater Onsen, Markmel City",
+    "who": "Tea server of Moonwater Onsen.",
+    "unique": "Ordinary hotel staff, not order personnel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Shadow Mantis"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Nori Aizawa",
+    "where": "Moonwater Onsen, Markmel City",
+    "who": "Onsen attendant of Moonwater Onsen.",
+    "unique": "Ordinary hotel staff, not order personnel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Shadow Mantis"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Fumi Tanabe",
+    "where": "Cedarveil Onsen, Markmel City",
+    "who": "Innkeeper manager of Cedarveil Onsen.",
+    "unique": "Ordinary hotel staff, not order personnel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Shadow Mantis"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Mio Ishikawa",
+    "where": "Cedarveil Onsen, Markmel City",
+    "who": "Tea server of Cedarveil Onsen.",
+    "unique": "Ordinary hotel staff, not order personnel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Shadow Mantis"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Taka Morino",
+    "where": "Cedarveil Onsen, Markmel City",
+    "who": "Stable hand of Cedarveil Onsen.",
+    "unique": "Ordinary hotel staff, not order personnel.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Shadow Mantis"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },

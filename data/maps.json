@@ -20,7 +20,9 @@
   "yuhold",
   "markmel_city",
   "rift_hall_grounds",
-  "silver_moon_hall"
+  "silver_moon_hall",
+  "moonwater_onsen",
+  "cedarveil_onsen"
  ],
  "terrain": {
   "land": "#e6edcb",
