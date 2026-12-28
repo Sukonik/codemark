@@ -23605,7 +23605,99 @@
        "What I can tell you: there is an order inside Markmel's walls, calling itself the Shadow Mantis. Two estates, one on the east wall and one on the west. They are not an enemy. They are not exactly a friend. If you go, go with open eyes."
       ]
      ]
+    },
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      10
+     ],
+     "if": [
+      "holPublic"
+     ],
+     "set": [
+      "holTemTold"
+     ],
+     "lines": [
+      [
+       "Tem Ogi",
+       "I heard the proclamation from the dock at Nanhai. A hundred people looked at me. Not one of them looked away."
+      ],
+      [
+       "Tem Ogi",
+       "I am not forgiving Mari. I am not forgiving Henri. I want that said clearly. I will take the clearing. I will take it as a thing that is owed. If either of them wants more, they will have to earn it, and I am in no hurry."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      10
+     ],
+     "if": [
+      "holQuiet"
+     ],
+     "set": [
+      "holTemTold"
+     ],
+     "lines": [
+      [
+       "Tem Ogi",
+       "Cleared in silence. It is better than nothing and worse than it should be. I understand why Mari did it. That is not the same as being fine with it."
+      ],
+      [
+       "Tem Ogi",
+       "I do not forgive her or Henri. Do not tell me I should. If I ever do, it will be because of something they do later, and not because of anything they said."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      10
+     ],
+     "if": [
+      "holTestimony"
+     ],
+     "set": [
+      "holTemTold"
+     ],
+     "lines": [
+      [
+       "Tem Ogi",
+       "You used it to get the buyer. That I can respect. The stones are still somewhere, and I would like very much to know where. I would like to be there when you find out."
+      ],
+      [
+       "Tem Ogi",
+       "I do not forgive them. I am not going to fake it. But I am glad you kept looking."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      10
+     ],
+     "if": [
+      "holCrown"
+     ],
+     "set": [
+      "holTemTold"
+     ],
+     "lines": [
+      [
+       "Tem Ogi",
+       "You kept the papers. I am not surprised. I would be disappointed if you had thrown them away."
+      ],
+      [
+       "Tem Ogi",
+       "I am not cleared and I am not angry at you. I am angry at them, and I am not forgiving anyone yet. Nobody should ask me to. Take care of what you hold."
+      ]
+     ]
     }
+   ],
+   "questChain": [
+    "shadows_southern_crown",
+    "hollowglass_affair"
    ]
   },
   {
@@ -25522,6 +25614,190 @@
        ]
       }
      ]
+    },
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      6
+     ],
+     "unless": [
+      "holMari"
+     ],
+     "prompt": "Queen Mari holds the authorization you brought her. What do you ask of her?",
+     "lines": [
+      [
+       "Queen Mari Melos",
+       "Hiyori gave you that? I thought it was burned. No. She would not burn it. She never burns anything I ask her to."
+      ],
+      [
+       "Queen Mari Melos",
+       "Yes. I banned Hollowglass because it killed good people in dangerous digs. Then the wards began to fail, and I broke my own law to keep this kingdom whole. I approved the cores and a modest number of stones. I did not approve the rest. I did not look closely at who did."
+      ],
+      [
+       "Queen Mari Melos",
+       "When the shipment came in wrong, I let Tem Ogi be called a thief. I learned she was innocent within the month, from Henri. I did not say so. If I had, I would have had to say why I was buying cores in the dark. I chose silence. I would choose it again, and I hate that I would."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "private",
+       "label": "Ask for a private admission",
+       "sub": "She tells Tem herself, away from the Council",
+       "set": [
+        "holMari",
+        "holMariPrivate"
+       ],
+       "log": "Asked Mari to admit the embargo breach to Tem in private",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "A private word, then. I will find her, and I will say it plainly. She may throw the tea at me. She would be right."
+        ]
+       ]
+      },
+      {
+       "id": "public",
+       "label": "Demand public exoneration for Tem",
+       "sub": "Tem is cleared in front of the Council",
+       "set": [
+        "holMari",
+        "holMariPublic"
+       ],
+       "log": "Demanded Mari clear Tem Ogi publicly",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "Publicly. In front of the same Council that wanted a scapegoat. It will cost me the thing I was trying to protect. I know. Do it. Tem has paid enough for my silence."
+        ]
+       ]
+      },
+      {
+       "id": "held",
+       "label": "Hold the authorization for later",
+       "sub": "Keep it as political evidence",
+       "set": [
+        "holMari",
+        "holMariHeld",
+        "ascensionEvidenceHollowglass"
+       ],
+       "log": "Kept Mari's authorization as evidence",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "You are keeping the paper. I understand why. I would too. I only ask that you remember I gave it to you, and did not hide it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      9
+     ],
+     "unless": [
+      "holDecision"
+     ],
+     "prompt": "The cores are isolated. How should Markmel hear the truth about the Hollowglass?",
+     "lines": [
+      [
+       "Queen Mari Melos",
+       "The cores are isolated. Kengo says the wards will hold, but thinly. It does not repair what I did."
+      ],
+      [
+       "Queen Mari Melos",
+       "Tell me what to do with the truth. I will not decide this one for you."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "everything",
+       "label": "Clear Tem and expose everything",
+       "sub": "The embargo breach, the weak wards, the buyer",
+       "set": [
+        "holDecision",
+        "holPublic",
+        "temCleared"
+       ],
+       "log": "Chose to expose the whole Hollowglass affair",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "Everything. The Council will call me a hypocrite and Markmel will know its wards were weak. And the buyer will know we know. Do it. The shame is mine."
+        ],
+        [
+         "Queen Mari Melos",
+         "A proclamation names Tem Ogi innocent of every charge, and the buyer's trading alias is published. The wards are public knowledge. The city is angry, then afraid, then busy."
+        ]
+       ]
+      },
+      {
+       "id": "quiet",
+       "label": "Clear Tem, keep the weakness confidential",
+       "sub": "Protect the city while it mends",
+       "set": [
+        "holDecision",
+        "holQuiet",
+        "temCleared"
+       ],
+       "log": "Chose to clear Tem and keep the wards secret",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "Clear her, and keep the wards quiet until they are mended. I can live with that. I am not sure I should."
+        ],
+        [
+         "Queen Mari Melos",
+         "Tem Ogi is cleared of every charge by royal order. The weakness is not mentioned. The wards are repaired slowly, in the dark."
+        ]
+       ]
+      },
+      {
+       "id": "testimony",
+       "label": "Secure testimony against the buyer and trade concessions",
+       "sub": "Needs the customs ledger",
+       "if": [
+        "holLedger"
+       ],
+       "set": [
+        "holDecision",
+        "holTestimony",
+        "temCleared"
+       ],
+       "log": "Chose to use the affair to press the buyer and Zelt",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "Use it. Take what Henri and the buyer will give to keep this out of the open. I do not like that it is the same kind of silence. But it points at the right person this time."
+        ],
+        [
+         "Queen Mari Melos",
+         "Sora Minato is asked to testify and agrees. Henri offers trade concessions to stay out of the story. The buyer's alias is kept in reserve."
+        ]
+       ]
+      },
+      {
+       "id": "crown",
+       "label": "Hold the evidence for a chosen crown",
+       "sub": "No decision now",
+       "set": [
+        "holDecision",
+        "holCrown",
+        "ascensionEvidenceHollowglass"
+       ],
+       "log": "Kept the Hollowglass evidence for later",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "You hold it. For which crown, I will not ask. If you are ever in a position to use it, remember what it cost the people in this affair, and Tem most of all."
+        ],
+        [
+         "Queen Mari Melos",
+         "Tem Ogi is not cleared by royal order. Mari promises to clear her when she can. Tem says she will wait. She does not say she forgives anyone."
+        ]
+       ]
+      }
+     ]
     }
    ],
    "sched": [
@@ -26009,7 +26285,117 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      7
+     ],
+     "unless": [
+      "holHenri"
+     ],
+     "prompt": "Henri has Tem beside him and no escape. How do you press him?",
+     "lines": [
+      [
+       "Prince Henri Mercant de Zelt",
+       "You came a long way to make me uncomfortable. I admire that. Tem, you look well."
+      ],
+      [
+       "Tem Ogi",
+       "I did not come to be admired. I came because you helped me, and I was grateful, and I never asked why."
+      ],
+      [
+       "Prince Henri Mercant de Zelt",
+       "I will tell you part of it freely. Yes, I helped arrange the trade. Mari asked a favor through quiet channels and I had the connections. A kingdom with failing wards is a danger to everyone near it. That is true, and it is also convenient, and I will not pretend it is only the first."
+      ],
+      [
+       "Tem Ogi",
+       "You helped me. Now tell me what you were protecting when you did."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "seals",
+       "label": "Put the control seal on the table",
+       "sub": "Akito's finding",
+       "if": [
+        "holSeals"
+       ],
+       "set": [
+        "holHenri",
+        "holHenriSeals"
+       ],
+       "log": "Showed Henri the Zelt control seal",
+       "lines": [
+        [
+         "Prince Henri Mercant de Zelt",
+         "Where did you get that? No. Do not answer. A seal in the Zelt pattern. Yes. Cut in a workshop I fund. I did not order it used against Markmel. I ordered it made so that if Markmel's wards failed, Zelt could contain the failure from outside. I told myself it was safety. It was also leverage. Both are true."
+        ],
+        [
+         "Tem Ogi",
+         "You were protecting yourself."
+        ],
+        [
+         "Prince Henri Mercant de Zelt",
+         "I was protecting a position. It is not the same, and I am sorry it feels the same to you."
+        ]
+       ]
+      },
+      {
+       "id": "alias",
+       "label": "Check his account against the customs ledger",
+       "sub": "Needs Sora's ledger",
+       "if": [
+        "holLedger"
+       ],
+       "set": [
+        "holHenri",
+        "holHenriLedger"
+       ],
+       "log": "Checked Henri's account against the customs ledger",
+       "lines": [
+        [
+         "Prince Henri Mercant de Zelt",
+         "You have the customs book. Good. Then you can see my account is accurate where it can be checked. The date of the clearance. The count of the crates. The cores. And you can see where I said nothing. The alias on the receiving line. I did not name it because I did not name it to myself."
+        ],
+        [
+         "Tem Ogi",
+         "Who is Kuromatsu Trading?"
+        ],
+        [
+         "Prince Henri Mercant de Zelt",
+         "A firm that handles my interests in Markmel. I will say no more. Not yet. The stones are not where you think, and I will not make a promise I cannot keep about where they are."
+        ]
+       ]
+      },
+      {
+       "id": "tem",
+       "label": "Let Tem speak",
+       "sub": "Her story, his silence",
+       "set": [
+        "holHenri",
+        "holHenriTem"
+       ],
+       "log": "Let Tem Ogi question Henri",
+       "lines": [
+        [
+         "Tem Ogi",
+         "I remember who stood by me. I remember a man who paid my accusers and gave me back my sword. I did not ask what it cost him, because I was afraid of the answer."
+        ],
+        [
+         "Prince Henri Mercant de Zelt",
+         "It cost me nothing I could not afford, and everything I did not tell you. You were innocent. That is why I helped. It is also why you were useful to me, and I will not claim I did not know that."
+        ],
+        [
+         "Tem Ogi",
+         "I do not forgive that. Not today."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "bailian_ibel",
@@ -30332,6 +30718,36 @@
        "There was a disagreement, not long ago, between this house and the other one across the city. Akito wanted something done that the Queen did not want done. I will not say more today. Come back when you trust me, and I will say it all."
       ]
      ]
+    },
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      5
+     ],
+     "unless": [
+      "holAuth"
+     ],
+     "set": [
+      "holAuth"
+     ],
+     "lines": [
+      [
+       "Hiyori Tsukishiro",
+       "You found the receipts and the ledger. Then you know the cargo was more than it said."
+      ],
+      [
+       "Hiyori Tsukishiro",
+       "I will tell you why it was hidden. Markmel's wards began to fail. A legal repair would take years and would have shown everyone where the kingdom was thin. The Queen chose to buy cores in secret, from Zelt, and break her own embargo."
+      ],
+      [
+       "Hiyori Tsukishiro",
+       "Here is her original authorization. It names the cores and a modest number of Buzzstones, enough for the equipment that regulates the wards. It does not name the other twenty-eight crates. I do not know who added those. I do not know where the stones went. The Queen does not either, and that frightens me more than the embargo."
+      ],
+      [
+       "Hiyori Tsukishiro",
+       "Nar Kazama laughed when I told him I was afraid. He said we should drink on it. Please do not tell him I told you that."
+      ]
+     ]
     }
    ]
   },
@@ -30384,6 +30800,27 @@
      "x": 467,
      "y": 751,
      "where": "Moonwater Onsen, Markmel City"
+    }
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      3
+     ],
+     "unless": [
+      "holReceipts"
+     ],
+     "lines": [
+      [
+       "Chihiro Akamatsu",
+       "The receipts? They are in the shelf by the service door. Hiyori told me you might ask. I keep them in order, so you will not have to hunt."
+      ],
+      [
+       "Chihiro Akamatsu",
+       "Do not tell Akito I let you look. It will only make him feel better."
+      ]
+     ]
     }
    ]
   },
@@ -30513,6 +30950,32 @@
        "There was a falling out with Hiyori and her people, over something the Queen asked and would not explain. Hiyori guards the Queen. I guard the city. Both are honorable. Neither is comfortable. Come back when you want the rest."
       ]
      ]
+    },
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      2
+     ],
+     "unless": [
+      "holSeals"
+     ],
+     "set": [
+      "holSeals"
+     ],
+     "lines": [
+      [
+       "Akito Morikage",
+       "Tem sent you, then Kengo. They are both braver than they look."
+      ],
+      [
+       "Akito Morikage",
+       "When the cores came in, Kengo and Gaku opened them to check the damage. Inside several were seals cut in a Zelt pattern. They are control seals. A matching instrument could interrupt parts of Markmel's wards from a distance. Someone made these on purpose."
+      ],
+      [
+       "Akito Morikage",
+       "I demanded an investigation. I demanded Tem be cleared. The Queen said no, for fear of showing the world the wards were weak. Hiyori kept guarding her. I kept my oath to the city. We have not spoken since. I am not proud of any of it."
+      ]
+     ]
     }
    ]
   },
@@ -30566,6 +31029,27 @@
      "y": 755,
      "where": "Cedarveil Onsen, Markmel City"
     }
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      8
+     ],
+     "unless": [
+      "holWard1"
+     ],
+     "lines": [
+      [
+       "Gaku Sunahara",
+       "Henri did not give a list of the compromised cores. He did not have one. Kengo and I counted by the hum. Harbor post, palace vault, temple stone. We will be there."
+      ],
+      [
+       "Gaku Sunahara",
+       "Wherever you start, go in that order. The harbor first. If we touch the palace one before the harbor, the wards in the harbor will notice."
+      ]
+     ]
+    }
    ]
   },
   {
@@ -30617,6 +31101,32 @@
      "x": 427,
      "y": 764,
      "where": "Cedarveil Onsen, Markmel City"
+    }
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      1
+     ],
+     "set": [
+      "holKengo",
+      "holTem"
+     ],
+     "lines": [
+      [
+       "Kengo Karasawa",
+       "Tem sent you. Good. I was afraid she would not."
+      ],
+      [
+       "Kengo Karasawa",
+       "Most of the cargo went to the estates and the wards. Twelve crates were meant for the wards. This panel is from one of them. See it? Ward allocation: twelve. Remaining stock: private account. The manifest had forty. Somebody ordered twenty-eight more and put them in a private account."
+      ],
+      [
+       "Kengo Karasawa",
+       "I put it in pencil so I would not forget. I have never forgotten it. Look at the panel by the workshop door. Then go and ask Akito about the seals. He did not trust me with what they meant."
+      ]
+     ]
     }
    ]
   },
@@ -30745,6 +31255,49 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis"
+  },
+  {
+   "id": "sora_minato",
+   "name": "Sora Minato",
+   "x": 376,
+   "y": 730,
+   "cloak": "#3a4a5a",
+   "skin": "#e0b898",
+   "role": "Customs inspector of Melos Harbor",
+   "where": "Melos Harbor, Markmel City",
+   "proposed": true,
+   "still": true,
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel harbor customs",
+   "bio": "Customs inspector of Melos Harbor. PROPOSED character, DRAFT lines.",
+   "lines": [
+    "Sora Minato, customs. Every crate that crosses this pier gets a stamp, and every stamp gets a line in my book.",
+    "People think inspectors are the enemy. We are only the people who remember what the manifest said.",
+    "If a crate arrives that does not match its papers, I write it down. What happens after that is above my pay."
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "hollowglass_affair",
+      4
+     ],
+     "unless": [
+      "holLedger"
+     ],
+     "lines": [
+      [
+       "Sora Minato",
+       "The Eleven sent you? Or the Thirty-Two? Never mind. The ledger is on the bench by my office, with a ribbon at the page. I would like someone to read it."
+      ],
+      [
+       "Sora Minato",
+       "A royal clearance covered the whole cargo. But the receiving line had two signatures, and the second was a trading house I could not find in the registry. When I asked, I was told to stamp and be quiet. I stamped. I also wrote it down."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

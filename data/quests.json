@@ -9884,6 +9884,288 @@
      ]
     }
    ]
+  },
+  {
+   "id": "hollowglass_affair",
+   "title": "The Hollowglass Affair",
+   "giver": "tem_ogi",
+   "kind": "chain",
+   "case": true,
+   "mapPin": true,
+   "requiresAll": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "mantisMoonwater"
+    },
+    {
+     "type": "flag",
+     "id": "mantisCedarveil"
+    }
+   ],
+   "hint": "Tem Ogi in Nanhai will tell you what the Eleven and the Thirty-Two would not. Optional.",
+   "done": [
+    [
+     "Tem Ogi",
+     "You did the thing nobody wanted done, and you did it without making me pretend. I am not ready to forgive anyone. But I am not carrying this alone anymore."
+    ]
+   ],
+   "reward": {
+    "gold": 2500,
+    "flags": {
+     "hollowglassDone": true,
+     "temHeard": true
+    }
+   },
+   "clues": [
+    {
+     "flag": "holTem",
+     "text": "Tem was hired to escort ordinary estate supplies. The crates did not match the manifest, she refused to sign, and she was accused of diverting stones."
+    },
+    {
+     "flag": "holKengo",
+     "text": "Kengo kept a damaged crate panel: Ward allocation: twelve. Remaining stock: private account."
+    },
+    {
+     "flag": "holSeals",
+     "text": "Akito found Zelt-made control seals inside some of the Hollowglass cores."
+    },
+    {
+     "flag": "holReceipts",
+     "text": "Moonwater received twelve crates of forty. A trading alias signed for the rest."
+    },
+    {
+     "flag": "holLedger",
+     "text": "The customs ledger shows the royal clearance and, beneath it, a second signature: Kuromatsu Trading."
+    },
+    {
+     "flag": "holAuth",
+     "text": "Hiyori holds the Queen's original authorization for the cores and a modest number of Buzzstones."
+    },
+    {
+     "flag": "holMari",
+     "text": "Mari admitted the embargo breach and what she did after she learned Tem was innocent."
+    },
+    {
+     "flag": "holHenri",
+     "text": "Henri admitted arranging the trade. His account has details that check out, and gaps."
+    },
+    {
+     "flag": "holWards",
+     "text": "Three compromised cores are isolated. The wards are thinner, but no seal can reach them."
+    }
+   ],
+   "steps": [
+    {
+     "text": "Hear Tem Ogi's side in Nanhai.",
+     "dialog": [
+      [
+       "Tem Ogi",
+       "You came. Good. Hiyori and Akito both said you were careful, which is a thing people say about someone they have decided to use."
+      ],
+      [
+       "Tem Ogi",
+       "I was hired to escort estate supplies to Markmel. Ceramic bath filters and mineral salts for two hotels. Dull work, good pay. The crates did not match the manifest. Some were short, some had been opened and some of what was inside was cracked. I would not sign."
+      ],
+      [
+       "Tem Ogi",
+       "Then the merchants said I had taken stones out of the cargo, and that my fee was a bribe. I have never touched a Buzzstone in my life. The only powerful person who stood by me was Prince Henri. He paid the merchants and brought my things back. I have thought about that a great deal."
+      ],
+      [
+       "Tem Ogi",
+       "I want to know who really signed for what I would not. Start with Kengo Karasawa at Cedarveil. He saved a piece of the crates."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Kengo Karasawa about the damaged crate panel at Cedarveil.",
+     "wait": {
+      "flag": "holKengo"
+     },
+     "mapTargets": [
+      {
+       "npc": "kengo_karasawa"
+      }
+     ],
+     "again": [
+      [
+       "Tem Ogi",
+       "Kengo Karasawa, at the Cedarveil workshop. Tell him Tem sent you, and that I am not angry at him."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Akito Morikage what he found inside the cores.",
+     "wait": {
+      "flag": "holSeals"
+     },
+     "mapTargets": [
+      {
+       "npc": "akito_morikage"
+      }
+     ],
+     "again": [
+      [
+       "Kengo Karasawa",
+       "Akito knows what the seals are. I only know where I found the first one. Ask him."
+      ]
+     ]
+    },
+    {
+     "text": "Read Chihiro Akamatsu's delivery receipts at Moonwater.",
+     "wait": {
+      "flag": "holReceipts"
+     },
+     "mapTargets": [
+      {
+       "npc": "chihiro_akamatsu"
+      }
+     ],
+     "again": [
+      [
+       "Akito Morikage",
+       "Moonwater's steward keeps better books than any Council office. Chihiro Akamatsu. I would not tell him I sent you."
+      ]
+     ]
+    },
+    {
+     "text": "Check the customs ledger with Sora Minato at Melos Harbor.",
+     "wait": {
+      "flag": "holLedger"
+     },
+     "mapTargets": [
+      {
+       "npc": "sora_minato"
+      }
+     ],
+     "again": [
+      [
+       "Chihiro Akamatsu",
+       "The customs inspector at Melos Harbor, Sora Minato, wrote down more than she was meant to. Ask to see her ledger."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Hiyori Tsukishiro for the Queen's original authorization.",
+     "wait": {
+      "flag": "holAuth"
+     },
+     "mapTargets": [
+      {
+       "npc": "hiyori_tsukishiro"
+      }
+     ],
+     "again": [
+      [
+       "Sora Minato",
+       "Everything I stamped had a royal clearance. If you want the original, ask the Eleven. They guard the Queen and her papers."
+      ]
+     ]
+    },
+    {
+     "text": "Confront Queen Mari Melos with the authorization.",
+     "wait": {
+      "flag": "holMari"
+     },
+     "mapTargets": [
+      {
+       "npc": "queen_mari_melos"
+      }
+     ],
+     "again": [
+      [
+       "Hiyori Tsukishiro",
+       "Take it to her. She will not like it, and she will not lie to you."
+      ]
+     ]
+    },
+    {
+     "text": "Confront Prince Henri in the Gold Hall in Zelt City, with Tem.",
+     "wait": {
+      "flag": "holHenri"
+     },
+     "mapTargets": [
+      {
+       "npc": "prince_henri_mercant"
+      }
+     ],
+     "again": [
+      [
+       "Queen Mari Melos",
+       "Henri is in Zelt City. I think you will find he already knows you are coming."
+      ]
+     ]
+    },
+    {
+     "text": "Isolate the three compromised cores: the harbor, palace and temple wards.",
+     "wait": {
+      "flag": "holWards"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        386,
+        720
+       ],
+       "name": "Harbor ward post"
+      },
+      {
+       "xy": [
+        402,
+        716
+       ],
+       "name": "Palace ward vault"
+      },
+      {
+       "xy": [
+        437,
+        738
+       ],
+       "name": "Temple ward stone"
+      }
+     ],
+     "again": [
+      [
+       "Gaku Sunahara",
+       "The compromised cores are in the harbor post, the palace vault and the temple stone. Kengo and I will meet you at each. It is not a repair. It is a stop."
+      ]
+     ]
+    },
+    {
+     "text": "Decide with Queen Mari how Markmel hears the truth.",
+     "wait": {
+      "flag": "holDecision"
+     },
+     "mapTargets": [
+      {
+       "npc": "queen_mari_melos"
+      }
+     ],
+     "again": [
+      [
+       "Gaku Sunahara",
+       "That is the cores. The rest is Mari's, and yours. She asked to see you when it was done."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Tem what was done, in Nanhai.",
+     "wait": {
+      "flag": "holTemTold"
+     },
+     "mapTargets": [
+      {
+       "npc": "tem_ogi"
+      }
+     ],
+     "again": [
+      [
+       "Queen Mari Melos",
+       "Tem is in Nanhai. Whatever she says, let her say it. I have no right to ask her for anything."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

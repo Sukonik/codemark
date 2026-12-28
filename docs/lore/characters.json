@@ -15051,6 +15051,19 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Sora Minato",
+    "where": "Melos Harbor, Markmel City",
+    "who": "Customs inspector of Melos Harbor.",
+    "unique": "She questioned the royal clearance on a shipment of ceramic bath filters and kept her own notes.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Her book of stamps",
+     "hook": "The Hollowglass Affair"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },
