@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.36.6 The Shadow Mantis** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.6/) · [guide](release-guides.md#the-shadow-mantis-v046366)) 2026-12-29. v0.46.36.6: The Shadow Mantis.
+
 **v0.46.36.5 Terrain Streaming** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.5/) · [guide](release-guides.md#terrain-streaming-v046365)) 2026-12-29. v0.46.36.5: Terrain Streaming.
 
 **v0.46.36.4 Estate Residents** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.4/) · [guide](release-guides.md#estate-residents-v046364)) 2026-12-29. v0.46.36.4: Estate Residents.
@@ -960,7 +962,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.36.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.36.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.36.6** The Shadow Mantis | 2026-12-29 | The Shadow Mantis: Moonwater and Cedarveil onsen hotels, six commanders and two discovery quests | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.6/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.36.5** Terrain Streaming | 2026-12-29 | Terrain Streaming: chunked terrain and spread-out sprite creation to remove crossing stutter | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.5/m/) | [source](https://github.com/Sukonik/codemark/commit/2c89def) |
 | **v0.46.36.4** Estate Residents | 2026-12-29 | Estate Residents: stable, clear positions for assigned followers and a location for each resident | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.4/m/) | [source](https://github.com/Sukonik/codemark/commit/42fdf01) |
 | **v0.46.36.3** Clothing Trade | 2026-12-29 | Clothing Trade: mirror shops list each outfit once, with Buy buttons, bundles and spare-copy resale | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.3/m/) | [source](https://github.com/Sukonik/codemark/commit/285a24f) |

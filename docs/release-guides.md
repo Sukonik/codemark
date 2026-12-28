@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Shadow Mantis (v0.46.36.6)
+
+The Shadow Mantis.
+
 ## Terrain Streaming (v0.46.36.5)
 
 Terrain Streaming.

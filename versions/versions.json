@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.46.36.6",
+   "name": "The Shadow Mantis",
+   "date": "2026-12-29",
+   "commit": "pending",
+   "summary": "Two hotels in Markmel hide an order. Moonwater Onsen (Hiyori Tsukishiro) and Cedarveil Onsen (Akito Morikage) both work as ordinary hotels with a teahouse and an outdoor hot spring, and between them they shelter the Shadow Mantis Ninja Order: eleven who protect Queen Mari and thirty-two who defend Markmel. Follow Tem's warning and Tsu's leads, stay a night, find the private doors and learn who they are.",
+   "highlights": [
+    "Moonwater Onsen and Cedarveil Onsen: working hotels, teahouses and outdoor hot springs (rest, soak and tea, a fee each, once a day)",
+    "Six commanders: Hiyori, Chihiro, Kaito, Akito, Gaku and Kengo, with ordinary staff alongside",
+    "The order's true size: 11 loyal to the Queen and 32 defending Markmel",
+    "Private wings found through Tem's warning, Tsu's leads or Ray after the Curtain",
+    "Two discovery quests, The Moonwater Eleven and The Cedarveil Thirty-Two",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "moonwater-desktop.png",
+    "cedarveil-desktop.png",
+    "suite-sign-desktop.png",
+    "hiyori-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.36.5",
    "name": "Terrain Streaming",
    "date": "2026-12-29",
