@@ -2638,6 +2638,16 @@ export function endorseWhy(id) {
 }
 export function endorse(id) { if (endorseWhy(id)) return false; const e = followerDef(id).endorse; S.gold -= e.cost; (S.followers.endorsed ||= {})[id] = true; S.flags[e.flag] = true; logEvent(`${npcInfo(id).name} endorsed your claim (${e.cost} gold)`); emit('gold'); autosave(); return true; }
 export function tally(key, n, flag) { const t = (S.tally ||= {}); t[key] = (t[key] || 0) + 1; if (t[key] >= n && flag) { S.flags[flag] = true; questWaitCheck(); } return t[key]; }   // v0.46.29: "defeat N of them" for quests
+// v0.46.30 stages with choices (the Disputed Estate): data `choices: [{ id, label, sub, if, needGold, gold, set, lines, grantPlot, toast }]`. A choice whose `if` flags are not met is hidden; one you cannot afford is refused without charging.
+export const stageChoices = st => (st?.choices || []).filter(c => (c.if || []).every(f => S.flags[f]));
+export function applyChoice(st, id, n) {
+  const c = (st.choices || []).find(x => x.id === id), name = n?.name || '';
+  if (!c || (c.if || []).some(f => !S.flags[f])) return { ok: false, lines: [[name, 'That is not open to you.']] };
+  if (c.needGold && S.gold < c.needGold) return { ok: false, lines: [[name, `That costs ${c.needGold} gold, and you have ${S.gold}. Come back when you can.`]] };
+  if (c.needGold) { S.gold -= c.needGold; emit('gold'); } if (c.reward) { S.gold += c.reward; emit('gold'); }
+  for (const f of c.set || []) S.flags[f] = true; for (const [k, v] of Object.entries(c.give || {})) give(k, v); if (c.grantPlot) grantPlot(c.grantPlot);
+  if (c.log) logEvent(c.log); questWaitCheck(); emit('quest'); autosave(); return { ok: true, lines: c.lines || [], toast: c.toast };
+}
 export const totalKills = () => Object.values(S.stats.kills || {}).reduce((a, b) => a + b, 0);
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
 // v0.12.1: the Alder Archive reads your crest's history out of data/archive.json

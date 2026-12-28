@@ -25999,6 +25999,26 @@
        "Take another hundred and fifty. Catching a runner on foot in the dark is worth a lot more than a ledger."
       ]
      ]
+    },
+    {
+     "atQuest": [
+      "gold_blood_honor",
+      4
+     ],
+     "set": [
+      "deedProof",
+      "rayHouseHelp"
+     ],
+     "lines": [
+      [
+       "Ray Mercer",
+       "The Disputed Estate? Old Alder Goldleaf and Baroness Ivycourt did business together. I have read both families' copies. The ownership page is missing from each. Which tells me one thing: neither house wrote it. The Hollowells did."
+      ],
+      [
+       "Ray Mercer",
+       "Tell Pri and Ona that the old deed splits the profit, and gives the land to whoever works it. They will hate it. They will also be fair."
+      ]
+     ]
     }
    ],
    "relocate": {
@@ -26053,7 +26073,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "quest": "gold_blood_honor"
   },
   {
    "id": "cana_ivycourt",
@@ -26099,6 +26120,47 @@
        "That is only a rumor, mind. I am a diplomat. I can only prove what I have eaten. Speak to Reno next. The Royal Guard has been unhappy about its rotations."
       ]
      ]
+    },
+    {
+     "atQuest": [
+      "gold_blood_honor",
+      2
+     ],
+     "set": [
+      "gbhCana"
+     ],
+     "lines": [
+      [
+       "Cana Ivycourt",
+       "You are Pri's witness. Please sit. I find that having enough gold to purchase an estate does not mean one knows how to govern it."
+      ],
+      [
+       "Cana Ivycourt",
+       "The Disputed Estate has been Ivycourt land since my grandmother's time. A merchant's receipts do not outweigh a century of tenancy. I propose that the Goldleaves farm it under our seal, for a fair share. Is that so unreasonable?"
+      ],
+      [
+       "Cana Ivycourt",
+       "Go and look at the estate yourself. I am confident the records will say what I said."
+      ]
+     ]
+    }
+   ],
+   "sched": [
+    {
+     "from": 6,
+     "to": 16,
+     "x": 420,
+     "y": 732,
+     "where": "Markmel City, Markmel Kingdom",
+     "needFlag": "gbhOpen"
+    },
+    {
+     "from": 16,
+     "to": 6,
+     "x": 668,
+     "y": 819,
+     "where": "Ivycourt Manor, Silverbrook",
+     "needFlag": "gbhOpen"
     }
    ]
   },
@@ -27198,6 +27260,483 @@
     "Lysa Moonveil, Royal Court Mage. I study the Rift Cataclysm and the wards that kept the palace standing.",
     "The Rift is not finished with us. It is only quiet. I would rather be wrong in public than right too late.",
     "If you find an odd stone or a strange mark, bring it to me before you touch it. Curiosity has ended better mages than you."
+   ]
+  },
+  {
+   "id": "ona_goldleaf",
+   "name": "Ona Goldleaf",
+   "x": 549,
+   "y": 819,
+   "cloak": "#2a4aa8",
+   "skin": "#e4b48c",
+   "role": "Knight of House Goldleaf",
+   "where": "Goldleaf Estate, Central Territories",
+   "proposed": true,
+   "still": true,
+   "bio": "Knight of House Goldleaf. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Central Territories",
+   "lines": [
+    "Ona Goldleaf, Knight of House Goldleaf. My sister owns the orchards. I own the sword that guards them.",
+    "My sister earned everything she owns. Can you honestly say the same, Romina?",
+    "If you need a knight, I am at the training courtyard each morning. If you need a friend, ask my sister for the tea."
+   ]
+  },
+  {
+   "id": "romina_ivycourt",
+   "name": "Romina Ivycourt",
+   "x": 666,
+   "y": 819,
+   "cloak": "#2a2a30",
+   "skin": "#e4b48c",
+   "role": "Baroness of House Ivycourt",
+   "where": "Ivycourt Manor, Central Territories",
+   "proposed": true,
+   "still": true,
+   "bio": "Baroness of House Ivycourt. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Central Territories",
+   "lines": [
+    "Romina Ivycourt. Baroness, cousin to Cana and the one the family hides when guests are dull.",
+    "A knight protecting a merchant. How charming. Does your sister pay you by the hour, Ona?",
+    "If you want to watch a tournament, I am the one in charcoal. If you want to join, I am also the one you will lose to."
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "gold_blood_honor",
+      1
+     ],
+     "set": [
+      "gbhInvite",
+      "gbhOpen"
+     ],
+     "lines": [
+      [
+       "Romina Ivycourt",
+       "The Goldleaf mouse and her tin knight sent a witness. Welcome to Ivycourt Manor. I am Romina, the cousin who is allowed to be rude."
+      ],
+      [
+       "Romina Ivycourt",
+       "Cana's proposal is simple. A partnership. House Ivycourt provides land and a seal, House Goldleaf provides apples. In ten years the apples are ours and the seal is theirs. I think it is rather clever. I also think I would not sign it."
+      ],
+      [
+       "Romina Ivycourt",
+       "Speak to Cana, in the evening. She will say it better. She will say it worse, too."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "gold_blood_honor",
+      5
+     ],
+     "unless": [
+      "challengeResolved"
+     ],
+     "prompt": "Romina has challenged Ona to a duel. What will you do?",
+     "lines": [
+      [
+       "Romina Ivycourt",
+       "I am challenging Ona Goldleaf to a formal duel for the Disputed Estate. Not to the death. To the first blow that cannot be argued away."
+      ],
+      [
+       "Romina Ivycourt",
+       "A knight protecting a merchant. How charming. Does your sister pay you by the hour, Ona? You are here to witness. Or to bet. Choose."
+      ],
+      [
+       "Cana Ivycourt",
+       "She is going to do it whether we like it or not. Please keep it civilized."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "ona",
+       "label": "Stand for Ona",
+       "sub": "Back the knight in the duel",
+       "set": [
+        "challengeResolved",
+        "duelSide_ona",
+        "houseGoldleafFavor"
+       ],
+       "log": "Backed Ona Goldleaf in the Ladies' Challenge",
+       "lines": [
+        [
+         "Ona Goldleaf",
+         "You will watch my flank? Then I cannot lose."
+        ],
+        [
+         "Romina Ivycourt",
+         "Bold of you to stand in the way of my sword."
+        ],
+        [
+         "",
+         "The duel is short and loud. Ona's guard holds, Romina's counter lands a half-second late, and both women end up on the grass laughing."
+        ],
+        [
+         "Ona Goldleaf",
+         "Good. I owe you one."
+        ],
+        [
+         "Romina Ivycourt",
+         "I would like a rematch. And an apology from your face."
+        ]
+       ]
+      },
+      {
+       "id": "romina",
+       "label": "Stand for Romina",
+       "sub": "Back the baroness in the duel",
+       "set": [
+        "challengeResolved",
+        "duelSide_romina",
+        "houseIvycourtFavor"
+       ],
+       "log": "Backed Romina Ivycourt in the Ladies' Challenge",
+       "lines": [
+        [
+         "Romina Ivycourt",
+         "A second at last. Watch my back, and watch her sword."
+        ],
+        [
+         "",
+         "The duel is quick and bright. Romina's counter lands first, Ona's blade catches the ruby armguard, and both women step back with a laugh."
+        ],
+        [
+         "Romina Ivycourt",
+         "Next time, bring a bigger sword."
+        ],
+        [
+         "Ona Goldleaf",
+         "Next time, bring a shorter temper."
+        ]
+       ]
+      },
+      {
+       "id": "peace",
+       "label": "Propose a negotiated settlement",
+       "sub": "Stop the duel and open talks",
+       "set": [
+        "challengeResolved",
+        "duelPeace"
+       ],
+       "log": "Stopped the Ladies' Challenge and proposed a settlement",
+       "lines": [
+        [
+         "Romina Ivycourt",
+         "You want us to talk. At a time like this. Fine. Ona, I will lower my sword if you lower yours."
+        ],
+        [
+         "Ona Goldleaf",
+         "Pri will be relieved. So will my temper. Say your terms."
+        ],
+        [
+         "",
+         "The women put away their swords. For the first time in a year, nobody wins and nobody bleeds."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hollis_sealwright",
+   "name": "Hollis Sealwright",
+   "x": 607,
+   "y": 817,
+   "cloak": "#5a4a3a",
+   "skin": "#d8a878",
+   "role": "Notary of the Central Territories",
+   "where": "The Disputed Estate",
+   "proposed": true,
+   "still": true,
+   "bio": "Notary of the Central Territories. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Central Territories",
+   "lines": [
+    "Hollis Sealwright, Notary of the Central Territories. I record who owns what, and I record it twice.",
+    "Two houses and one estate. I have been asked to settle it at least a dozen times, and I have declined every time. I prefer to be asked by someone fair.",
+    "If you want a deed read honestly, bring it to me. If you want it read in your favor, bring it to the other notary. There is not one."
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "gold_blood_honor",
+      6
+     ],
+     "unless": [
+      "disputeResolved"
+     ],
+     "prompt": "Who gets the Disputed Estate?",
+     "lines": [
+      [
+       "Hollis Sealwright",
+       "I have read the deed aloud twice. It leaves the estate to the Hollowell family to farm forever, with half the profit to each house. The houses never knew. Both of them tore out the last page."
+      ],
+      [
+       "Hollis Sealwright",
+       "Neither house is lying. Both are wrong. It falls to you to put it right, and I will record it however you decide."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "goldleaf",
+       "label": "Favor House Goldleaf",
+       "sub": "Pri and Ona hold the estate",
+       "set": [
+        "disputeResolved",
+        "claim_goldleaf",
+        "houseGoldleafFavor",
+        "housePolitics_goldleaf"
+       ],
+       "reward": 500,
+       "log": "The Disputed Estate was settled in favor of House Goldleaf",
+       "toast": "House Goldleaf holds the Disputed Estate. +500 gold.",
+       "lines": [
+        [
+         "Hollis Sealwright",
+         "Recorded: House Goldleaf holds the estate, and the Hollowell family keep their fields."
+        ],
+        [
+         "Pri Goldleaf",
+         "You did not have to do that. I will not forget it. My stalls will give you a fair price any day."
+        ],
+        [
+         "Cana Ivycourt",
+         "I disagree. I will remember that you argued fairly, which is more than most do."
+        ]
+       ]
+      },
+      {
+       "id": "ivycourt",
+       "label": "Favor House Ivycourt",
+       "sub": "Cana and Romina hold the estate",
+       "set": [
+        "disputeResolved",
+        "claim_ivycourt",
+        "houseIvycourtFavor",
+        "housePolitics_ivycourt"
+       ],
+       "reward": 500,
+       "log": "The Disputed Estate was settled in favor of House Ivycourt",
+       "toast": "House Ivycourt holds the Disputed Estate. +500 gold.",
+       "lines": [
+        [
+         "Hollis Sealwright",
+         "Recorded: House Ivycourt holds the estate, and the Hollowell family keep their fields."
+        ],
+        [
+         "Cana Ivycourt",
+         "A sensible ruling. I will see that you are welcome in every house in the Territories."
+        ],
+        [
+         "Pri Goldleaf",
+         "I am disappointed. But you were fair, and my sister thinks well of you."
+        ]
+       ]
+      },
+      {
+       "id": "reconcile",
+       "label": "Reconcile the houses",
+       "sub": "A joint charter: the profit is shared as the old deed says",
+       "if": [
+        "deedProof"
+       ],
+       "set": [
+        "disputeResolved",
+        "claim_both",
+        "housesReconciled",
+        "houseGoldleafFavor",
+        "houseIvycourtFavor",
+        "housePolitics_joint"
+       ],
+       "reward": 800,
+       "log": "Reconciled House Goldleaf and House Ivycourt over the Disputed Estate",
+       "toast": "The houses are reconciled. +800 gold.",
+       "lines": [
+        [
+         "Hollis Sealwright",
+         "Recorded: a joint charter. The Hollowell family farm the land. Half the profit goes to each house. Both houses sign."
+        ],
+        [
+         "Cana Ivycourt",
+         "Technically, this is how they negotiate. I find that I do not mind."
+        ],
+        [
+         "Pri Goldleaf",
+         "Ladies, I think we may have finished negotiating."
+        ],
+        [
+         "Ona Goldleaf",
+         "Romina, I will not insult you today. I will try, anyway."
+        ]
+       ]
+      },
+      {
+       "id": "buy",
+       "label": "Buy the estate yourself",
+       "sub": "2,500 gold; the Hollowells keep their fields",
+       "if": [
+        "deedProof"
+       ],
+       "needGold": 2500,
+       "set": [
+        "disputeResolved",
+        "claim_player",
+        "disputeOwned",
+        "housePolitics_player"
+       ],
+       "grantPlot": "dm_disputed_estate",
+       "log": "Bought the Disputed Estate from both houses",
+       "toast": "The Disputed Estate is yours.",
+       "lines": [
+        [
+         "Hollis Sealwright",
+         "Recorded: the estate passes to you, with the Hollowell family's right to farm it and a fair share of the profit to each house. I have been asked to settle this a dozen times. You are the first who paid for it."
+        ],
+        [
+         "Pri Goldleaf",
+         "I did not expect that. I will not say it was a bad idea."
+        ],
+        [
+         "Cana Ivycourt",
+         "A bold choice. Do not forget you now owe both of us a courtesy."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "perrin_vinecrest",
+   "name": "Perrin Vinecrest",
+   "x": 619,
+   "y": 814,
+   "cloak": "#5a3a5a",
+   "skin": "#c89468",
+   "role": "Vintner of the Disputed Estate",
+   "where": "The Disputed Estate",
+   "proposed": true,
+   "still": true,
+   "bio": "Vintner of the Disputed Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Central Territories",
+   "lines": [
+    "Perrin Vinecrest. I tend the vines on the Disputed Estate, whoever owns it. A vine does not read deeds.",
+    "The grapes do not care for houses and crests. They care for rain and for someone who loves them. I do both.",
+    "Nobody has told me whom to sell the wine to, so I sell it to whoever is thirsty."
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "gold_blood_honor",
+      3
+     ],
+     "if": [
+      "dpAda"
+     ],
+     "set": [
+      "dpPerrin",
+      "dpResidents"
+     ],
+     "lines": [
+      [
+       "Perrin Vinecrest",
+       "Ada told you, then. Good. Both houses say they own it. In twenty years, I have paid rent to neither. Read the tin box."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "gold_blood_honor",
+      3
+     ],
+     "set": [
+      "dpPerrin"
+     ],
+     "lines": [
+      [
+       "Perrin Vinecrest",
+       "Both houses say they own it. In twenty years, I have paid rent to neither. The old baroness took a handshake and a cask of wine each autumn."
+      ],
+      [
+       "Perrin Vinecrest",
+       "Ask Ada. Her family worked the fields before mine."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ada_hollowell",
+   "name": "Ada Hollowell",
+   "x": 610,
+   "y": 821,
+   "cloak": "#6a7a4a",
+   "skin": "#e0b898",
+   "role": "Farmer of the Disputed Estate",
+   "where": "The Disputed Estate",
+   "proposed": true,
+   "still": true,
+   "bio": "Farmer of the Disputed Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Central Territories",
+   "lines": [
+    "Ada Hollowell. I farm the cabbages on the Disputed Estate, and my mother farmed them before me.",
+    "My family worked this land when the old baroness was alive. We never signed anything. Nobody asked us to.",
+    "If you are here about the deeds, I have an old tin box. It is under the farmhouse floor, and it is not nobody's business."
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "gold_blood_honor",
+      3
+     ],
+     "if": [
+      "dpPerrin"
+     ],
+     "set": [
+      "dpAda",
+      "dpResidents"
+     ],
+     "lines": [
+      [
+       "Ada Hollowell",
+       "Perrin said the same? Good. My mother told me the land was a gift to the family that worked it, with a document that was never recorded. Read the tin box."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "gold_blood_honor",
+      3
+     ],
+     "set": [
+      "dpAda"
+     ],
+     "lines": [
+      [
+       "Ada Hollowell",
+       "My mother told me the land was a gift to the family that worked it. A gift, not a loan. There was a document, but it was never recorded."
+      ],
+      [
+       "Ada Hollowell",
+       "It is in a tin box under the farmhouse floor, if the damp has not eaten it. I have never had the heart to read it. You do it."
+      ]
+     ]
+    }
    ]
   }
  ]

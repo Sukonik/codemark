@@ -14310,6 +14310,71 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Ona Goldleaf",
+    "where": "Goldleaf Estate, Central Territories",
+    "who": "Knight of House Goldleaf.",
+    "unique": "A person of the Central Territories.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Gold, Blood and Honor"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Romina Ivycourt",
+    "where": "Ivycourt Manor, Central Territories",
+    "who": "Baroness of House Ivycourt.",
+    "unique": "A person of the Central Territories.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Gold, Blood and Honor"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Hollis Sealwright",
+    "where": "The Disputed Estate",
+    "who": "Notary of the Central Territories.",
+    "unique": "A person of the Central Territories.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Gold, Blood and Honor"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Perrin Vinecrest",
+    "where": "The Disputed Estate",
+    "who": "Vintner of the Disputed Estate.",
+    "unique": "A person of the Central Territories.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Gold, Blood and Honor"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ada Hollowell",
+    "where": "The Disputed Estate",
+    "who": "Farmer of the Disputed Estate.",
+    "unique": "A person of the Central Territories.",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "Gold, Blood and Honor"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },

@@ -513,6 +513,24 @@
    "icon": "lotus",
    "kind": "town",
    "major": false
+  },
+  {
+   "id": "ivycourt_manor_land",
+   "icon": "house",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "goldleaf_estate_land",
+   "icon": "apple",
+   "kind": "town",
+   "major": false
+  },
+  {
+   "id": "disputed_estate_land",
+   "icon": "tree",
+   "kind": "town",
+   "major": false
   }
  ],
  "kingdoms": [

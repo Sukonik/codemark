@@ -14793,6 +14793,120 @@
      ]
     }
    }
+  },
+  {
+   "id": "romina_ivycourt",
+   "needsFlag": "challengeResolved",
+   "needsWhy": "Finish the Ladies' Challenge first (Gold, Blood and Honor)",
+   "perk": {
+    "meleeDmg": 2,
+    "defense": 1
+   },
+   "perkText": "Romina hits 2 harder in melee and takes 1 less damage. She loves a counterattack.",
+   "role": "combat",
+   "roleLabel": "Agile noble warrior",
+   "weapon": "sword",
+   "hit": 7,
+   "everyMs": 780,
+   "join": "Romina Ivycourt. You stood between a knight and a baroness and came out with all your teeth. I will travel with you.",
+   "advice": [],
+   "buffName": "Ruby Counter",
+   "buffText": "Romina answers every blow with a quicker one.",
+   "talk": {
+    "join": [
+     "Romina Ivycourt. You stood between a knight and a baroness and came out with all your teeth. I will travel with you.",
+     "I fight with a blade, a quick tongue and a very poor sense of when to stop. Two of the three are useful.",
+     "Cana says I should think before I speak. I say thinking is what you do between the first punch and the second.",
+     "If we meet a duelist, point me at the one with the biggest reputation. I enjoy shrinking them.",
+     "I wear charcoal because it hides bloodstains and smoke. The rubies are for luck. They have not failed me yet.",
+     "I am not my cousin. She wins arguments with silence. I win them with a sword and a grin.",
+     "Do not mistake me for spoiled. I have trained since I was twelve and bled in more tournaments than I can count.",
+     "Right. Lead on. I will take the left, and I will insult whoever is on the right."
+    ],
+    "kinship": [
+     "You laughed when I called a tournament judge a goat. Nobody laughs at that. I like you for it.",
+     "I have never traveled with someone who did not flinch at my temper. It is oddly restful.",
+     "You tell me the truth even when I do not want it. That is rarer than good steel.",
+     "When we part ways, I will miss the arguments more than the fights."
+    ],
+    "romance": [
+     "I am bad at tender things. I can only tell you that I thought of you in the middle of a duel, and I nearly lost.",
+     "Walk with me along the manor wall at sunset. I will not tease you. I will try very hard not to.",
+     "I put a ruby in your pack. If it is not a good luck charm, it is at least a pretty one.",
+     "Everybody thinks I am fearless. You are the first to see that I am only loud.",
+     "My heart does a foolish thing when you walk into a room. I would like to tell it to behave. It will not.",
+     "Stay close. I will fight for you, and argue with you, and I would very much like to do both for a very long time."
+    ],
+    "later": {
+     "any": [
+      "Another duel won, another insult unspent. I am practicing restraint. Badly.",
+      "Ona is a better swordswoman than I will admit to anyone but you."
+     ],
+     "kinship": [
+      "I told Cana you were the only person who had made me wait before speaking. She did not believe me."
+     ],
+     "romance": [
+      "I wrote your name on the inside of my armguard. If I fall, it will be the last thing I read."
+     ]
+    }
+   }
+  },
+  {
+   "id": "ona_goldleaf",
+   "needsFlag": "challengeResolved",
+   "needsWhy": "Finish the Ladies' Challenge first (Gold, Blood and Honor)",
+   "perk": {
+    "swordDmg": 2,
+    "defense": 3
+   },
+   "perkText": "Ona hits 2 harder with a sword and takes 3 less damage.",
+   "role": "combat",
+   "roleLabel": "Heavy swordswoman and knight",
+   "weapon": "sword",
+   "hit": 7,
+   "everyMs": 880,
+   "join": "Ona Goldleaf, Knight. You stood for the truth in the Ladies' Challenge. I will gladly carry my sword at your side.",
+   "advice": [],
+   "buffName": "A Knight's Guard",
+   "buffText": "Ona stands in front and guards the party with her longsword.",
+   "talk": {
+    "join": [
+     "Ona Goldleaf, Knight. You stood for the truth in the Ladies' Challenge. I will gladly carry my sword at your side.",
+     "I earned my knighthood with service, not with a surname. I carry that like a second shield.",
+     "My sister Pri built her business from three trees and a stubborn will. I will not let anyone take it from her.",
+     "I fight with a longsword and my temper, and I am working on the order of those two.",
+     "A knight does not boast. She stands where she said she would stand. That is all of it.",
+     "If a noble tries to impress you with a title, ask what they have done for the people who feed them.",
+     "I am a better listener than I sound. It is the armor. It makes me sound stern.",
+     "Right. Lead on. I will keep the road safe, and mind my sister's accounts afterward."
+    ],
+    "kinship": [
+     "You treat Pri as a person and not a purse. That earned you my respect before the first sword was drawn.",
+     "I did not expect to enjoy company. You are a pleasant surprise in a long road.",
+     "When you ask how I am, you wait for the answer. That is rare among people who carry weapons.",
+     "I am saving a place at the family table for you. Pri already knows, and she is delighted."
+    ],
+    "romance": [
+     "I was trained to be steady. You make me wobble, and I find that I do not mind.",
+     "Walk the orchard with me when the blossoms fall. I will tell you which tree my sister named after me.",
+     "I carved a tiny knight into a gold leaf and pressed it into your pack. It is silly. Keep it anyway.",
+     "I can face an army without blinking. And yet one smile from you, and my hands forget what to hold.",
+     "My sister says I look at you like a puzzle I want to solve. She is right, and I am pleased.",
+     "Stay with me. I would like my armor to know your name."
+    ],
+    "later": {
+     "any": [
+      "Romina still has a quick tongue. I have a quick sword. We are both getting much better at not using them.",
+      "A knight's rest is a short one. I treasure every minute of it."
+     ],
+     "kinship": [
+      "I told the squire you were the best person to have at your back. He said, who? I said, exactly."
+     ],
+     "romance": [
+      "I saved the first plum of the season for you. It is on the sill of the manor window, in case you pass by."
+     ]
+    }
+   }
   }
  ],
  "dance": {
@@ -15478,6 +15592,74 @@
      [
       "Reno",
       "Then I win the walk."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "romina_ivycourt",
+   "b": "ona_goldleaf",
+   "talks": [
+    [
+     [
+      "Romina",
+      "Does your armor ever come off, Ona?"
+     ],
+     [
+      "Ona",
+      "Does your mouth ever close, Romina?"
+     ],
+     [
+      "Romina",
+      "Only for tournaments."
+     ]
+    ],
+    [
+     [
+      "Ona",
+      "You are standing in my lane."
+     ],
+     [
+      "Romina",
+      "It is a wide lane."
+     ],
+     [
+      "Ona",
+      "It has a sword in it."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "pri_goldleaf",
+   "b": "cana_ivycourt",
+   "talks": [
+    [
+     [
+      "Pri",
+      "Cana has inherited three estates. I am working on my fourth."
+     ],
+     [
+      "Cana",
+      "She counts them every morning."
+     ],
+     [
+      "Pri",
+      "Somebody has to."
+     ]
+    ],
+    [
+     [
+      "Cana",
+      "Technically, this is how they negotiate."
+     ],
+     [
+      "Pri",
+      "Ladies, we are meant to be negotiating."
+     ],
+     [
+      "Cana",
+      "We are. Out loud."
      ]
     ]
    ]

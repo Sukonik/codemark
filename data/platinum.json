@@ -1826,6 +1826,48 @@
     "A fresh clump of silver-leaf healing herb, still wet. Asha said to pick it low, by the root, and say thank you.",
     "You wrap it in a damp leaf and tuck it into your pack."
    ]
+  },
+  {
+   "id": "sign_gbh_stone",
+   "x": 601,
+   "y": 812,
+   "title": "The boundary stone",
+   "needFlag": "dpResidents",
+   "needText": "Something has been recorded here. You should hear the residents first.",
+   "setFlag": "dpClue1",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "A grey boundary stone with two sets of marks cut into it: a leaf for Goldleaf and an ivy sprig for Ivycourt. The ivy is newer, cut over a smoother patch where something older was chiseled off.",
+    "Under the ivy, a pair of faint initials: M.G."
+   ]
+  },
+  {
+   "id": "sign_gbh_well",
+   "x": 615,
+   "y": 813,
+   "title": "The well plaque",
+   "needFlag": "dpClue1",
+   "needText": "Something has been recorded here. You should hear the residents first.",
+   "setFlag": "dpClue2",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "A bronze plaque bolted to the old well: Dug in the year of the long frost by the family of Hollowell, at the charge of the late Baroness M. Ivycourt and the late Alder Goldleaf, in equal share.",
+    "Both names. In equal share. Nobody mentioned this when the dispute began."
+   ]
+  },
+  {
+   "id": "sign_gbh_lintel",
+   "x": 606,
+   "y": 816,
+   "title": "The farmhouse lintel and the tin box",
+   "needFlag": "dpClue2",
+   "needText": "Something has been recorded here. You should hear the residents first.",
+   "setFlag": "deedProof",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "Under the farmhouse floor, a tin box: a deed signed by both the late Baroness and the late Alder, leaving the estate to the Hollowell family to farm in perpetuity, with half the profit to each house.",
+    "Neither house knew it existed, and each house's own copy is missing the last page."
+   ]
   }
  ],
  "stones": [

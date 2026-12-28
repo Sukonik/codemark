@@ -8131,6 +8131,181 @@
      ]
     }
    ]
+  },
+  {
+   "id": "gold_blood_honor",
+   "title": "Gold, Blood and Honor",
+   "giver": "pri_goldleaf",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "goldwick"
+    }
+   ],
+   "hint": "Pri Goldleaf and her sister Ona have been invited to Ivycourt Manor, and they would like a fair witness.",
+   "done": [
+    [
+     "Pri Goldleaf",
+     "Whatever the deed says, the Territories have seen what you did. I think that matters more. Come and see us at the estate, any time."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "housesAftermath": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Chapter I, An Unwelcome Invitation: hear Pri and Ona out at the Goldwick Exchange.",
+     "dialog": [
+      [
+       "Pri Goldleaf",
+       "You are the one Ray Mercer speaks of? Good. Come in. Ona and I have a problem, and we would like a fair witness."
+      ],
+      [
+       "Ona Goldleaf",
+       "Pri, she is not here to be recruited. Not yet."
+      ],
+      [
+       "Pri Goldleaf",
+       "Cana Ivycourt has invited us to Ivycourt Manor. She proposes a commercial agreement that would give her family a great deal of influence over our business. I find the terms unreasonable."
+      ],
+      [
+       "Ona Goldleaf",
+       "I find them insulting. It is the aristocracy undermining us again, in a very good hat."
+      ],
+      [
+       "Pri Goldleaf",
+       "Go to the Manor and hear them. Tell us what you think. Start with Romina, the one who manages the gate. She will not make you wait."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter I: hear Romina Ivycourt at Ivycourt Manor.",
+     "wait": {
+      "flag": "gbhInvite"
+     },
+     "mapTargets": [
+      {
+       "npc": "romina_ivycourt"
+      }
+     ],
+     "again": [
+      [
+       "Pri Goldleaf",
+       "Ivycourt Manor is outside Silverbrook, on the green-roofed hill. Romina keeps the gate."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter I: hear Baroness Cana Ivycourt (Markmel by day, the Manor in the evening).",
+     "wait": {
+      "flag": "gbhCana"
+     },
+     "mapTargets": [
+      {
+       "npc": "cana_ivycourt"
+      }
+     ],
+     "again": [
+      [
+       "Pri Goldleaf",
+       "Cana divides her time between Markmel City and the Manor. She is at the Manor in the evenings."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter II, A Disputed Estate: speak to the vintner Perrin Vinecrest and the farmer Ada Hollowell.",
+     "wait": {
+      "flag": "dpResidents"
+     },
+     "mapTargets": [
+      {
+       "npc": "perrin_vinecrest"
+      },
+      {
+       "npc": "ada_hollowell"
+      }
+     ],
+     "again": [
+      [
+       "Ona Goldleaf",
+       "The Disputed Estate lies between our land and theirs. Two people work it. Ask them what they have seen."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter II: find the proof (three clues at the estate, or Ray Mercer's help in Markmel).",
+     "wait": {
+      "flag": "deedProof"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        606,
+        816
+       ],
+       "name": "The Disputed Farmhouse"
+      }
+     ],
+     "again": [
+      [
+       "Ona Goldleaf",
+       "Look at the boundary stone, the well and the lintel. Or ask Ray Mercer, if he is in Markmel. He knows how to read an old deed."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter III, The Ladies' Challenge: Romina has challenged Ona. Hear her out at Ivycourt Manor.",
+     "wait": {
+      "flag": "challengeResolved"
+     },
+     "mapTargets": [
+      {
+       "npc": "romina_ivycourt"
+      }
+     ],
+     "again": [
+      [
+       "Pri Goldleaf",
+       "Romina has challenged Ona to a duel over the estate. Please do not let my sister be killed, and please do not let her kill anyone."
+      ]
+     ]
+    },
+    {
+     "text": "Chapter IV, The Four Claims: decide the estate with Notary Hollis Sealwright at the Disputed Farmhouse.",
+     "wait": {
+      "flag": "disputeResolved"
+     },
+     "mapTargets": [
+      {
+       "npc": "hollis_sealwright"
+      }
+     ],
+     "again": [
+      [
+       "Hollis Sealwright",
+       "I will read the deed aloud and record whatever you decide. I will do it twice, as is my habit."
+      ]
+     ]
+    },
+    {
+     "text": "Hear what the houses make of it.",
+     "dialog": [
+      [
+       "Pri Goldleaf",
+       "Whatever the deed says, you were fair to both of us. Ona will tell you the same, though more gruffly."
+      ],
+      [
+       "Ona Goldleaf",
+       "I would stand beside you in a fight. That is the best compliment I know."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

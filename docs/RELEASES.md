@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.30 Gold, Blood and Honor** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.30/) · [guide](release-guides.md#gold-blood-and-honor-v04630)) 2026-12-28. v0.46.30: Gold, Blood and Honor.
+
 **v0.46.29 The Champions of Markmel** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.29/) · [guide](release-guides.md#the-champions-of-markmel-v04629)) 2026-12-27. v0.46.29: The Champions of Markmel.
 
 **v0.46.28 Markmel: The Royal Capital** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.28/) · [guide](release-guides.md#markmel-the-royal-capital-v04628)) 2026-12-27. v0.46.28: Markmel, The Royal Capital.
@@ -932,7 +934,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.29) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.30) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.30** Gold, Blood and Honor | 2026-12-28 | Gold, Blood and Honor: Goldleaf and Ivycourt estates, the Disputed Estate, Romina and Ona as followers | [Play](https://sukonik.github.io/codemark/versions/v0.46.30/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.30/m/) | [source](https://github.com/Sukonik/codemark/commit/a2b3ad5) |
 | **v0.46.29** The Champions of Markmel | 2026-12-27 | The Champions of Markmel: Reno, Ivan, Talia and six companions, with the Atlas and Town Map for Markmel | [Play](https://sukonik.github.io/codemark/versions/v0.46.29/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.29/m/) | [source](https://github.com/Sukonik/codemark/commit/999e33e) |
 | **v0.46.28** Markmel: The Royal Capital | 2026-12-27 | Markmel: The Royal Capital: the palace compound, seven districts, routines and new people | [Play](https://sukonik.github.io/codemark/versions/v0.46.28/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.28/m/) | [source](https://github.com/Sukonik/codemark/commit/a9a4d14) |
 | **v0.46.27** The Rune Guild Reborn | 2026-12-27 | The Rune Guild Reborn: Terminal wire, one-day construction, the Rune House and the Ruin Recovery Office | [Play](https://sukonik.github.io/codemark/versions/v0.46.27/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.27/m/) | [source](https://github.com/Sukonik/codemark/commit/e6a8390) |

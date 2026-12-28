@@ -2171,6 +2171,7 @@ export class WorldScene extends Phaser.Scene {
     G.syncQuestChains();   // v0.46.20: a person who gives a run of cases offers the next one
     if (n.id === 'tala_mangubat' && n.quest === 'lit_lamp' && !G.S.quests.lit_lamp?.done && (G.S.quests.lit_lamp || G.questAvailable(G.quest('lit_lamp')))) return this.litLampTalk(n);
     const stage = G.npcStage(n);
+    if (stage?.choices) return dialog(G.stageLines(stage).map(l => Array.isArray(l) ? l : [n.name, l]), () => choose(n.name, stage.prompt || 'What will you do?', G.stageChoices(stage).map(c => ({ id: c.id, label: c.label, sub: c.sub })), id => { const r = G.applyChoice(stage, id, n); dialog(r.lines, () => { if (r.toast) toast(r.toast, 'gold big'); refreshHud(); refreshQuest(); }); }));   // v0.46.30
     if (stage) return dialog(G.stageLines(stage).map(l => Array.isArray(l) ? l : [n.name, l]), () => { if (G.applyStage(stage, n) === false) return toast('Required materials are no longer in your Backpack.'); if (stage.jeweler) toast(G.jewelerToast(), 'gold big'); else if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
     if (n.quest && (G.S.quests[n.quest] || G.questAvailable(G.quest(n.quest)))) return this.questTalk(n);

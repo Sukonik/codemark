@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.46.30",
+   "name": "Gold, Blood and Honor",
+   "date": "2026-12-28",
+   "commit": "a2b3ad5",
+   "summary": "The Central Territories get their rival houses. House Goldleaf and House Ivycourt now have estates, and both claim the same land between them. Investigate the old deeds, hear the families, back a duelist or stop the duel, and rule on the Disputed Estate: favor either house, reconcile them or buy it yourself. Romina Ivycourt and Ona Goldleaf become followers, whatever you decide, alongside Pri and Cana.",
+   "highlights": [
+    "Goldleaf Estate and Ivycourt Manor built on the reserved sites, joined by a trade road through the Disputed Estate",
+    "A four-chapter questline with real choices: the Ladies' Challenge and four ways to settle the estate (Ray Mercer can help)",
+    "Romina Ivycourt and Ona Goldleaf as followers with perks, 22 lines each and pair banter; Pri and Cana refreshed",
+    "Notary Hollis Sealwright, vintner Perrin Vinecrest and farmer Ada Hollowell (proposed)",
+    "A new choice-stage system, and outcomes saved for the houses' future political influence",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "goldleaf-estate-desktop.png",
+    "ivycourt-manor-desktop.png",
+    "disputed-estate-desktop.png",
+    "ladies-challenge-desktop.png",
+    "estate-ruling-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.29",
    "name": "The Champions of Markmel",
    "date": "2026-12-27",
