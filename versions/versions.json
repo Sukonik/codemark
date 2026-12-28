@@ -4,7 +4,7 @@
    "version": "v0.46.36.10",
    "name": "Travel, Loading and Interface Polish",
    "date": "2026-12-30",
-   "commit": "pending",
+   "commit": "9cd76a3",
    "summary": "Fewer hangs and clearer travel. Buildings and people now draw as you approach, so the worst frame over sixteen hops fell from about two seconds to about 0.2 s. The loading screen shows elapsed time and a clearly moving bar. Sea passages say Open or Charter required, name the quest and person that open them, and Find Kingdom suggests a harbor and a town. Melos Strait now opens with the Southern Charter.",
    "highlights": [
     "Buildings and detailed people draw as you approach; collision and quests never wait",
