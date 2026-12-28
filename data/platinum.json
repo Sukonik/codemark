@@ -2366,6 +2366,124 @@
     "A quiet room with a low table, a map of the south and a pot of tea. Someone has marked the Mori ferry in red.",
     "You read the briefing, sip tea and rest."
    ]
+  },
+  {
+   "id": "sign_mw_suite",
+   "x": 476,
+   "y": 750,
+   "title": "Moonwater guest suite",
+   "lines": [
+    "A quiet suite with a low bed, a paper screen and fresh flowers. Sixty gold for the night.",
+    "You sleep very well. A cat sits on the foot of the bed and judges you gently."
+   ],
+   "fee": 60,
+   "restore": true,
+   "cure": true,
+   "setFlag": "mwStay",
+   "toast": "A night in a quiet suite restores you fully. 60 gold."
+  },
+  {
+   "id": "sign_mw_onsen",
+   "x": 475,
+   "y": 762,
+   "title": "Moonwater outdoor onsen",
+   "lines": [
+    "A landscaped hot spring, ringed in sand and surrounded by blue-gray stones. Steam drifts over the garden wall.",
+    "You soak until your fingers are wrinkled and your worries are small."
+   ],
+   "fee": 30,
+   "restore": true,
+   "cure": true,
+   "toast": "The hot spring restores you. 30 gold."
+  },
+  {
+   "id": "sign_mw_tea",
+   "x": 484,
+   "y": 750,
+   "title": "Moonwater tea service",
+   "lines": [
+    "A low table, a pot of plum tea and a view of the garden. Fifteen gold.",
+    "You hear three conversations at once, and understand none of them, on purpose."
+   ],
+   "fee": 15,
+   "train": {
+    "skill": "stewardship",
+    "xp": 40
+   },
+   "toast": "A quiet cup of tea. Stewardship XP gained. 15 gold."
+  },
+  {
+   "id": "sign_cv_suite",
+   "x": 414,
+   "y": 755,
+   "title": "Cedarveil guest room",
+   "lines": [
+    "A neat room with a cedar bed frame, a lamp and a bowl of oranges. Fifty gold, breakfast included.",
+    "You sleep like a stone. At dawn, somebody has already swept the stairs."
+   ],
+   "fee": 50,
+   "restore": true,
+   "cure": true,
+   "setFlag": "cvStay",
+   "toast": "A night in a warm room restores you fully. 50 gold."
+  },
+  {
+   "id": "sign_cv_onsen",
+   "x": 404,
+   "y": 765,
+   "title": "Cedarveil outdoor onsen",
+   "lines": [
+    "A large spring under a cedar-beam veranda with a cooling bench. The water smells of pine and iron.",
+    "You soak and look at the cedar branches. A very large cat watches from a rock."
+   ],
+   "fee": 30,
+   "restore": true,
+   "cure": true,
+   "toast": "The hot spring restores you. 30 gold."
+  },
+  {
+   "id": "sign_cv_tea",
+   "x": 404,
+   "y": 763,
+   "title": "Cedarveil tea booth",
+   "lines": [
+    "A private booth with thick paper walls. A pot of barley tea, two cups and a view of a very interesting door.",
+    "You learn something about negotiation just by sitting still."
+   ],
+   "fee": 15,
+   "train": {
+    "skill": "stewardship",
+    "xp": 40
+   },
+   "toast": "A private booth and a pot of barley tea. Stewardship XP gained. 15 gold."
+  },
+  {
+   "id": "sign_mw_private",
+   "x": 461,
+   "y": 758,
+   "title": "Moonwater inner residence door",
+   "needFlag": "leadTsukishiro",
+   "needText": "It is only a door to the staff rooms. You have no reason to open it yet.",
+   "setFlag": "mwSecret",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "Behind the screen, a narrow corridor and eleven pairs of sandals, lined up with great precision. Eleven pegs beside them carry eleven plain gray cloaks, each with a tiny embroidered mantis.",
+    "A painted board on the wall reads: The Eleven. Beneath it, in careful letters: We keep the Queen. We keep the guests."
+   ]
+  },
+  {
+   "id": "sign_cv_private",
+   "x": 429,
+   "y": 754,
+   "title": "Cedarveil gallery door",
+   "needFlag": "leadMorikage",
+   "needText": "It is only a door to the staff rooms. You have no reason to open it yet.",
+   "setFlag": "cvSecret",
+   "toast": "A new clue is recorded in your MarkBook.",
+   "lines": [
+    "Behind the lock, a long room with thirty-two hooks along the wall and thirty-two training staves, each worn smooth in a different place. A mantis is carved into the lintel.",
+    "A rule is painted above the door: We defend Markmel. We do not do other people's errands."
+   ]
   }
  ],
  "stones": [

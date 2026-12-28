@@ -22672,6 +22672,11 @@
       ]
      ]
     }
+   ],
+   "questChain": [
+    "shadows_southern_crown",
+    "mantis_moonwater",
+    "mantis_cedarveil"
    ]
   },
   {
@@ -26579,6 +26584,29 @@
        "Tell Pri and Ona that the old deed splits the profit, and gives the land to whoever works it. They will hate it. They will also be fair."
       ]
      ]
+    },
+    {
+     "if": [
+      "curtainKnown"
+     ],
+     "unless": [
+      "raySaidMantis"
+     ],
+     "set": [
+      "raySaidMantis",
+      "leadTsukishiro",
+      "leadMorikage"
+     ],
+     "lines": [
+      [
+       "Ray Mercer",
+       "One more thing about the Curtain. The Black Ledger's guards avoid two hotels in Markmel as if they were poisoned: Moonwater on the east road and Cedarveil on the south. I asked why. Nobody would say."
+      ],
+      [
+       "Ray Mercer",
+       "I have a feeling the staff there are not only staff. Be polite. Bring your own tea."
+      ]
+     ]
     }
    ],
    "relocate": {
@@ -30229,6 +30257,494 @@
      ]
     }
    ]
+  },
+  {
+   "id": "hiyori_tsukishiro",
+   "name": "Hiyori Tsukishiro",
+   "x": 462,
+   "y": 751,
+   "cloak": "#e8e0f0",
+   "skin": "#e8d0c8",
+   "role": "Hotel proprietor and leader of Hiyori's Eleven (the Shadow Mantis)",
+   "where": "Moonwater Onsen, Markmel City",
+   "lines": [
+    "Hiyori Tsukishiro, proprietor of Moonwater Onsen. I hope your room is comfortable. The water is very hot. Please be careful of the stones.",
+    "I like running a hotel. It is orderly, it is kind, and it keeps my hands busy.",
+    "If a guest ever seems troubled, I find it is best to bring tea and say nothing. They always speak, eventually."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Hotel proprietor and leader of Hiyori's Eleven (the Shadow Mantis). PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis",
+   "sched": [
+    {
+     "from": 6,
+     "to": 11,
+     "x": 462,
+     "y": 751,
+     "where": "Moonwater Onsen, Markmel City"
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "x": 480,
+     "y": 750,
+     "where": "Moonwater Onsen, Markmel City"
+    },
+    {
+     "from": 15,
+     "to": 20,
+     "x": 464,
+     "y": 761,
+     "where": "Moonwater Onsen, Markmel City"
+    },
+    {
+     "from": 20,
+     "to": 6,
+     "x": 462,
+     "y": 751,
+     "where": "Moonwater Onsen, Markmel City"
+    }
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "mantis_moonwater",
+      3
+     ],
+     "set": [
+      "mwHiyori"
+     ],
+     "lines": [
+      [
+       "Hiyori Tsukishiro",
+       "Tem Ogi warned you, or Tsu did. They are always careful. Close the door, please. I will make tea."
+      ],
+      [
+       "Hiyori Tsukishiro",
+       "We are the Shadow Mantis Ninja Order, the Kage Kamakiri, though I prefer the shorter name. In Markmel, we are eleven: myself, Chihiro, Kaito and eight others. We protect Queen Mari personally. That is the whole of it."
+      ],
+      [
+       "Hiyori Tsukishiro",
+       "There was a disagreement, not long ago, between this house and the other one across the city. Akito wanted something done that the Queen did not want done. I will not say more today. Come back when you trust me, and I will say it all."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chihiro_akamatsu",
+   "name": "Chihiro Akamatsu",
+   "x": 476,
+   "y": 758,
+   "cloak": "#8a3a3a",
+   "skin": "#d8a878",
+   "role": "Steward and supplies master of Moonwater Onsen",
+   "where": "Moonwater Onsen, Markmel City",
+   "lines": [
+    "Chihiro Akamatsu, steward. Nothing leaves this kitchen empty-handed. Try the rice cakes. Please.",
+    "I know every employee by name and their mother's name too. It saves time at weddings.",
+    "If anything happens, I know where every guest sleeps and the fastest way out of each room. It is a hotelier's habit. Mostly."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Steward and supplies master of Moonwater Onsen. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis",
+   "sched": [
+    {
+     "from": 6,
+     "to": 11,
+     "x": 476,
+     "y": 758,
+     "where": "Moonwater Onsen, Markmel City"
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "x": 467,
+     "y": 751,
+     "where": "Moonwater Onsen, Markmel City"
+    },
+    {
+     "from": 15,
+     "to": 20,
+     "x": 476,
+     "y": 758,
+     "where": "Moonwater Onsen, Markmel City"
+    },
+    {
+     "from": 20,
+     "to": 6,
+     "x": 467,
+     "y": 751,
+     "where": "Moonwater Onsen, Markmel City"
+    }
+   ]
+  },
+  {
+   "id": "kaito_kurogane",
+   "name": "Kaito Kurogane",
+   "x": 467,
+   "y": 758,
+   "cloak": "#3a4a6a",
+   "skin": "#d8b898",
+   "role": "Groundskeeper of Moonwater Onsen",
+   "where": "Moonwater Onsen, Markmel City",
+   "lines": [
+    "Kaito Kurogane, grounds. I fix the fences and check the gates. I am not a talker.",
+    "If you wander off the path, I will find you. That is not a threat. It is a service.",
+    "Hiyori trusts everyone. Someone has to be careful for the both of us."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Groundskeeper of Moonwater Onsen. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis",
+   "sched": [
+    {
+     "from": 6,
+     "to": 11,
+     "x": 467,
+     "y": 758,
+     "where": "Moonwater Onsen, Markmel City"
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "x": 486,
+     "y": 750,
+     "where": "Moonwater Onsen, Markmel City"
+    },
+    {
+     "from": 15,
+     "to": 20,
+     "x": 461,
+     "y": 758,
+     "where": "Moonwater Onsen, Markmel City"
+    },
+    {
+     "from": 20,
+     "to": 6,
+     "x": 467,
+     "y": 758,
+     "where": "Moonwater Onsen, Markmel City"
+    }
+   ]
+  },
+  {
+   "id": "akito_morikage",
+   "name": "Akito Morikage",
+   "x": 402,
+   "y": 755,
+   "cloak": "#3a5a3a",
+   "skin": "#d8a878",
+   "role": "Proprietor of Cedarveil Onsen and leader of Akito's Thirty-Two (the Shadow Mantis)",
+   "where": "Cedarveil Onsen, Markmel City",
+   "lines": [
+    "Akito Morikage, proprietor of Cedarveil. Welcome. Sit by the fire. The rooms are warm and the stew is honest.",
+    "I have run this place for fifteen years. A good inn is a place where people can put down what they are carrying.",
+    "If you hear boots on the stairs at night, it is only the staff. We keep irregular hours."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Proprietor of Cedarveil Onsen and leader of Akito's Thirty-Two (the Shadow Mantis). PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis",
+   "sched": [
+    {
+     "from": 6,
+     "to": 11,
+     "x": 402,
+     "y": 755,
+     "where": "Cedarveil Onsen, Markmel City"
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "x": 404,
+     "y": 764,
+     "where": "Cedarveil Onsen, Markmel City"
+    },
+    {
+     "from": 15,
+     "to": 20,
+     "x": 414,
+     "y": 755,
+     "where": "Cedarveil Onsen, Markmel City"
+    },
+    {
+     "from": 20,
+     "to": 6,
+     "x": 402,
+     "y": 755,
+     "where": "Cedarveil Onsen, Markmel City"
+    }
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "mantis_cedarveil",
+      3
+     ],
+     "set": [
+      "cvAkito"
+     ],
+     "lines": [
+      [
+       "Akito Morikage",
+       "Kuri sent word you might come. An old friend and a careful one. Sit."
+      ],
+      [
+       "Akito Morikage",
+       "We are the Shadow Mantis Ninja Order. In Markmel, we are thirty-two. We defend the kingdom and its walls. We do not run errands for the throne anymore. That was a rule I made, and I will not unmake it."
+      ],
+      [
+       "Akito Morikage",
+       "There was a falling out with Hiyori and her people, over something the Queen asked and would not explain. Hiyori guards the Queen. I guard the city. Both are honorable. Neither is comfortable. Come back when you want the rest."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gaku_sunahara",
+   "name": "Gaku Sunahara",
+   "x": 399,
+   "y": 762,
+   "cloak": "#c8b080",
+   "skin": "#e8d8d0",
+   "role": "Host of the Cedarveil Teahouse",
+   "where": "Cedarveil Onsen, Markmel City",
+   "lines": [
+    "Gaku Sunahara. I pour the tea, which is a quiet sort of power. Please, sit.",
+    "Most arguments are made of misunderstandings. I prefer to deal with the misunderstandings first.",
+    "I am a patient man. You will find that I am patient at the very worst moments."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Host of the Cedarveil Teahouse. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis",
+   "sched": [
+    {
+     "from": 6,
+     "to": 11,
+     "x": 399,
+     "y": 762,
+     "where": "Cedarveil Onsen, Markmel City"
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "x": 407,
+     "y": 755,
+     "where": "Cedarveil Onsen, Markmel City"
+    },
+    {
+     "from": 15,
+     "to": 20,
+     "x": 399,
+     "y": 762,
+     "where": "Cedarveil Onsen, Markmel City"
+    },
+    {
+     "from": 20,
+     "to": 6,
+     "x": 407,
+     "y": 755,
+     "where": "Cedarveil Onsen, Markmel City"
+    }
+   ]
+  },
+  {
+   "id": "kengo_karasawa",
+   "name": "Kengo Karasawa",
+   "x": 417,
+   "y": 762,
+   "cloak": "#3a3a3a",
+   "skin": "#d8a878",
+   "role": "Maintenance supervisor of Cedarveil Onsen",
+   "where": "Cedarveil Onsen, Markmel City",
+   "lines": [
+    "Kengo Karasawa, maintenance. If it squeaks, I have already heard it. If it does not squeak, I am suspicious.",
+    "Please do not touch the wooden figures on the shelf. They bite. Only sometimes.",
+    "I fix hotels. It keeps me out of trouble. Mostly. A little."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Maintenance supervisor of Cedarveil Onsen. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis",
+   "sched": [
+    {
+     "from": 6,
+     "to": 11,
+     "x": 417,
+     "y": 762,
+     "where": "Cedarveil Onsen, Markmel City"
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "x": 427,
+     "y": 764,
+     "where": "Cedarveil Onsen, Markmel City"
+    },
+    {
+     "from": 15,
+     "to": 20,
+     "x": 417,
+     "y": 762,
+     "where": "Cedarveil Onsen, Markmel City"
+    },
+    {
+     "from": 20,
+     "to": 6,
+     "x": 427,
+     "y": 764,
+     "where": "Cedarveil Onsen, Markmel City"
+    }
+   ]
+  },
+  {
+   "id": "ume_hashimoto",
+   "name": "Ume Hashimoto",
+   "x": 471,
+   "y": 749,
+   "cloak": "#c8b8c8",
+   "skin": "#e8d0c8",
+   "role": "Receptionist of Moonwater Onsen",
+   "where": "Moonwater Onsen, Markmel City",
+   "lines": [
+    "Ume Hashimoto, front desk. A night in the guest wing is sixty gold, tea included. Shall I show you the suites?",
+    "We have six suites and one very opinionated cat."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Receptionist of Moonwater Onsen. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis"
+  },
+  {
+   "id": "riku_sasaki",
+   "name": "Riku Sasaki",
+   "x": 486,
+   "y": 746,
+   "cloak": "#a8a8b8",
+   "skin": "#d8a878",
+   "role": "Tea server of Moonwater Onsen",
+   "where": "Moonwater Onsen, Markmel City",
+   "lines": [
+    "Riku Sasaki, tea. Green, roasted or plum. Fifteen gold. I do not discuss other people's conversations.",
+    "I have an excellent memory and a terrible habit of forgetting things when asked."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Tea server of Moonwater Onsen. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis"
+  },
+  {
+   "id": "nori_aizawa",
+   "name": "Nori Aizawa",
+   "x": 469,
+   "y": 762,
+   "cloak": "#d8c8b8",
+   "skin": "#e0b898",
+   "role": "Onsen attendant of Moonwater Onsen",
+   "where": "Moonwater Onsen, Markmel City",
+   "lines": [
+    "Nori Aizawa, onsen attendant. The spring is outside, past the garden. Thirty gold for a soak and a towel.",
+    "It is very hot. Do not stay in too long. People fall asleep and I do not enjoy carrying them."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Onsen attendant of Moonwater Onsen. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis"
+  },
+  {
+   "id": "fumi_tanabe",
+   "name": "Fumi Tanabe",
+   "x": 418,
+   "y": 754,
+   "cloak": "#8a6a4a",
+   "skin": "#d8b898",
+   "role": "Innkeeper manager of Cedarveil Onsen",
+   "where": "Cedarveil Onsen, Markmel City",
+   "lines": [
+    "Fumi Tanabe, rooms. Fifty gold a night with breakfast, a hot soak and clean sheets. Please do not smoke in the beds.",
+    "Ten rooms, thirty-odd staff, and one very large kettle. I keep the lot in order."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Innkeeper manager of Cedarveil Onsen. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis"
+  },
+  {
+   "id": "mio_ishikawa",
+   "name": "Mio Ishikawa",
+   "x": 400,
+   "y": 766,
+   "cloak": "#c8a888",
+   "skin": "#e8c8b0",
+   "role": "Tea server of Cedarveil Onsen",
+   "where": "Cedarveil Onsen, Markmel City",
+   "lines": [
+    "Mio Ishikawa, tea. Barley, roasted or cherry. Fifteen gold. The booths are very private. The walls are very thin. Please keep that in mind.",
+    "I am here to serve tea. I hear nothing, I remember nothing and I enjoy my job."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Tea server of Cedarveil Onsen. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis"
+  },
+  {
+   "id": "taka_morino",
+   "name": "Taka Morino",
+   "x": 423,
+   "y": 763,
+   "cloak": "#7a5a3a",
+   "skin": "#d8a878",
+   "role": "Stable hand of Cedarveil Onsen",
+   "where": "Cedarveil Onsen, Markmel City",
+   "lines": [
+    "Taka Morino, stables. The horses are good, the hay is clean and the crates are none of my business.",
+    "Mr. Karasawa says the crates are emergency reserves. I did not know hotels had emergencies."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Stable hand of Cedarveil Onsen. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Markmel Shadow Mantis"
   }
  ]
 }

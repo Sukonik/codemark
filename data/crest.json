@@ -1617,6 +1617,18 @@
     "type": "flag",
     "id": "kunaiSouthNet"
    }
+  },
+  {
+   "id": "quest:mantis_both",
+   "category": "quest",
+   "name": "The Order in the Hotels",
+   "icon": "tower",
+   "description": "Learn who runs Moonwater and Cedarveil.",
+   "text": "The Order in the Hotels. The Eleven and the Thirty-Two keep Markmel behind two polite hotels.",
+   "when": {
+    "type": "flag",
+    "id": "mantisCedarveil"
+   }
   }
  ],
  "box": {

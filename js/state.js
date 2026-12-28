@@ -5062,7 +5062,9 @@ export function supplyCollect(id) { const e = supplyEstate(id), g = e ? supplyPr
 export const supplyReadiness = () => Math.round(supplyCount() * D.harvest.readinessEach * (1 + (supplyOwnsEstate() ? D.harvest.bonus.estate : 0)));   // read by the later war systems: army readiness and recovery
 export function riftTrain(sg) {   // v0.46.32: the guild's facilities, once a day each (xp, or a full rest)
   const R = (S.rift ||= { trials: {}, duo: { wins: 0, losses: 0 }, trained: {} }); if (R.trained[sg.id] === S.time.day) return { ok: false };
-  R.trained[sg.id] = S.time.day; if (sg.train) addXp(sg.train.skill, sg.train.xp); if (sg.restore) { S.hp = S.maxHp; emit('hp'); } autosave(); return { ok: true };
+  if (sg.fee && S.gold < sg.fee) return { ok: false, why: 'gold' };   // v0.46.36.6: the hotels and onsen charge a fee
+  if (sg.fee) { S.gold -= sg.fee; emit('gold'); }
+  R.trained[sg.id] = S.time.day; if (sg.train) addXp(sg.train.skill, sg.train.xp); if (sg.restore) { S.hp = S.maxHp; emit('hp'); } if (sg.cure && S.status?.poison > 0) curePoison(); autosave(); return { ok: true };
 }
 // v0.46.26 the lines of a prison cell scene: the cell's own lines, then one exchange for each reunited friend who is in your party (data: cell.reunion[npcId]); sets reunion_<id> so the same talk is not repeated later at home
 export function cellLines(c) {

@@ -33,5 +33,5 @@ assert.ok(D.platinum.signs.find(s => s.id === 'sign_sm_lantern_1').night);
   const S = fresh(); const d = D.platinum.signs.find(s => s.id === 'sign_kage_dummy'); assert.ok(G.riftTrain(d).ok && !G.riftTrain(d).ok); S.hp = 1; assert.ok(G.riftTrain(D.platinum.signs.find(s => s.id === 'sign_kage_prep')).ok && S.hp === S.maxHp);
   for (const [npc, flag] of [['tsu_yakushi', 'kunaiSouthNet'], ['tsu_yakushi', 'curtainKnown'], ['tsu_yakushi', 'moriLiberated'], ['kuri_seiren', 'kunaiSouthNet'], ['ka_raiden', 'kunaiSouthNet']]) assert.ok(N(npc).stages.some(s => (s.if || []).includes(flag) && (s.unless || []).length), npc + ' returns after ' + flag); }
 // nothing here starts a war, a coronation or the later Shadow Mantis releases
-{ const S = fresh(); for (const f of ['coronation', 'southernUltimatum']) assert.ok(!S.flags[f]); assert.ok(!D.npcs.npcs.some(n => /Hiyori|Akito Morikage/.test(n.name)), 'the commanders arrive in v0.46.36.1'); }
+{ const S = fresh(); for (const f of ['coronation', 'southernUltimatum']) assert.ok(!S.flags[f]); assert.ok(!D.followers.followers.some(f => /hiyori|akito/.test(f.id)), 'the Mantis commanders are not recruitable yet'); }
 console.log('Silver Moon tests passed: six companions with trials, routines and pairs; the Kunai southern network, Tem\'s warning and the Kagemori board, drills and returning talks.');
