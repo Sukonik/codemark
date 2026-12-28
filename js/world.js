@@ -83,11 +83,14 @@ export class WorldScene extends Phaser.Scene {
     });
     this.terrain = this.terrainStream.loaded;
     this.syncTerrain = force => {
-      const cam = this.cameras.main, zoom = cam.zoom || 1;
-      this.terrainStream.sync({ x: G.S.pos.x / T, y: G.S.pos.y / T + this.oy,
+      const cam = this.cameras.main, zoom = cam.zoom || 1, sig = Math.floor(G.S.pos.x / T / 6) + ',' + Math.floor((G.S.pos.y / T + this.oy) / 6) + ',' + cam.width + ',' + zoom;
+      // Nothing to do while you stay inside the same 6-tile cell and all chunks and art are already in place.
+      if (!force && sig === this.terrainSig && !this.terrainPending && !this.resourceLoadQueue.length && !this.resourceRetireQueue.length) return;
+      this.terrainSig = sig;
+      const st = this.terrainStream.sync({ x: G.S.pos.x / T, y: G.S.pos.y / T + this.oy,
         halfWidth: (cam.width || 960) / zoom / T / 2 + 2,
         halfHeight: (cam.height || 640) / zoom / T / 2 + 2,
-        width: this.cols, height: this.rows }, force);
+        width: this.cols, height: this.rows }, force); this.terrainPending = st.pending;
       // After travel, draw the new surroundings before finishing distant queued art.
       const focus = Math.floor(G.S.pos.x / T / this.BAND) + ',' + Math.floor((G.S.pos.y / T + this.oy) / this.BAND);
       if (focus !== this.resourceFocus) {
@@ -96,7 +99,7 @@ export class WorldScene extends Phaser.Scene {
         this.resourceLoadQueue.sort((a, b) => distance(a) - distance(b));
       }
       // Bound sprite churn independently of the number of trees in a new region.
-      let budget = 24;
+      let budget = force ? 600 : 24;   // the first draw (and a forced one) shows the trees around you at once; later work is spread out
       while (budget > 0 && this.resourceLoadQueue.length) {
         const q = this.resourceLoadQueue[0], list = this.resChunks.get(q.key) || [];
         if (!this.terrain.has(q.key) || q.next >= list.length) { this.resourceLoadQueue.shift(); continue; }

@@ -33,6 +33,7 @@ export class TerrainStream {
       this.remove(value, key); this.loaded.delete(key);
       if (++retired >= 2 && !force) break;
     }
-    return { built, retired, loaded: this.loaded.size, visible: plan.visible };
+    let pending = 0; for (const p of plan.wanted) if (!this.loaded.has(p.key)) pending++; for (const key of this.loaded.keys()) if (!plan.keep.has(key)) pending++;
+    return { built, retired, loaded: this.loaded.size, visible: plan.visible, pending };   // pending is 0 once everything wanted is loaded and nothing is left to retire
   }
 }
