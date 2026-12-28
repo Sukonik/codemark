@@ -8296,7 +8296,10 @@
      ]
     }
    },
-   "heal": 3,
+   "heal": {
+    "everyMs": 12000,
+    "amount": 3
+   },
    "life": {
     "milestones": [
      {
@@ -8316,7 +8319,8 @@
       }
      }
     ]
-   }
+   },
+   "buffText": "Eliza heals 3 HP every 12 seconds and clears poison."
   },
   {
    "id": "dee_lionheart",
@@ -9031,7 +9035,10 @@
      ]
     }
    },
-   "heal": 3,
+   "heal": {
+    "everyMs": 12000,
+    "amount": 3
+   },
    "life": {
     "milestones": [
      {
@@ -9051,7 +9058,8 @@
       }
      }
     ]
-   }
+   },
+   "buffText": "Mina heals 3 HP every 12 seconds and clears poison."
   },
   {
    "id": "cora_field",
@@ -12831,7 +12839,7 @@
    "join": "Tsu Yakushi. Healer, teacher and the reason the Guild has any manners. Let me come along. You are going to need someone who can fix you.",
    "advice": [],
    "buffName": "Tsu's Way",
-   "buffText": "Tsu takes 2 less damage and brings a little luck. She notices a wound before you do.",
+   "buffText": "Tsu heals 6 HP every 8 seconds and clears poison. Her existing defense and luck perks still apply.",
    "talk": {
     "join": [
      "Tsu Yakushi. Healer, teacher and the reason the Guild has any manners. Let me come along. You are going to need someone who can fix you.",
@@ -12869,6 +12877,10 @@
       "I caught myself humming in the clinic. Ina noticed. I blamed the tea."
      ]
     }
+   },
+   "heal": {
+    "everyMs": 8000,
+    "amount": 6
    }
   },
   {

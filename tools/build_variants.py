@@ -38,7 +38,7 @@ P = [  # id, name, species, kin, role, age, where, look, lines, archetype, weapo
   "captain", "sword", "Haughty knight", dict(weapon="sword", hit=7, everyMs=1000), life("Travel together for 3 days", dict(days=3), ["I will admit, in confidence, that I have enjoyed these three days. Do not repeat that. Or do, but only to people who will be impressed.", "Take this. It was my grandmother's. She would have found you tolerable."], dict(classes=["sword", "greatsword"])), 2),
  ("mina_pearl", "Mina Pearl", "human", "Human", "Young priestess", 20, "dr_hall", L("female", "lean", "braid", "none", "soft", "smile", "lantern", "staff", "none", "graceful", "ribbon", "#f6f0e0", "#7aa0d8", "#f4dcc8", "#c8a070"),
   ["Mina Pearl, priestess of the Quiet Lantern. I am new at this. Please forgive me if I pray out loud at the wrong moment.", "I can heal, and I can bless a door so it sticks shut. I have used the second more than the first.", "Thank you for asking me. Nobody asks the new priestess. I will do my very best."],
-  "medic", "staff", "Priestess", dict(role="medic", heal=3, everyMs=2300), life("Reach the Kingdom of Wisdom's Sacred Forest", dict(places=["ws_forest"]), ["It is so peaceful here. I think the Lantern would like it. I said a small prayer for you. It was a polite one.", "Take this. I blessed it. It might even work."], dict(gold=100)), None),
+  "medic", "staff", "Priestess", dict(role="medic", heal=dict(everyMs=12000, amount=3), everyMs=2300, buffText="Mina heals 3 HP every 12 seconds and clears poison."), life("Reach the Kingdom of Wisdom's Sacred Forest", dict(places=["ws_forest"]), ["It is so peaceful here. I think the Lantern would like it. I said a small prayer for you. It was a polite one.", "Take this. I blessed it. It might even work."], dict(gold=100)), None),
  ("cora_field", "Cora Field", "human", "Human", "Farm girl turned adventurer", 23, "ws_stalls", L("female", "athletic", "braid", "none", "soft", "smile", "pasture", "basket", "none", "grounded", "ribbon", "#4a7a6a", "#e8c8a0", "#f0d0b0", "#a85a30"),
   ["Cora Field. I milk cows, mend fences and, apparently, I can swing a pitchfork well enough to scare a goblin. Who knew.", "My uncle said an adventure is just a very long chore. So far he has been right every day.", "I can carry anything, cook anything, and I hum when I am nervous. Sorry in advance."],
   "chatter", "spear", "Farm girl", dict(weapon="spear", hit=4, everyMs=1100), life("Gather 20 logs together", dict(chopped=20), ["Wood stacks like hay. I could do this all day. I am a little worried that I could.", "Take this. It is a jar of cream, and also a spear. I could not decide."], dict(classes=["spear", "dagger"])), None),
@@ -69,7 +69,7 @@ for k, (pid, name, species, kin, role, age, where, Lk, lines, arch, weapon, labe
     bk = BANKS[arch]; join = list(bk["join"]); join[0] = lines[0]; ex = dict(extra)
     fol = {"id": pid, "role": "combat", "roleLabel": label, "weapon": weapon, "hit": 3, "everyMs": 1000, "join": join[0], "advice": [], "buffName": name.split()[0] + "'s Way",
         "talk": {"join": join, "kinship": bk["kin"], "romance": bk["rom"], "later": {"any": bk["lany"], "kinship": bk["lkin"], "romance": bk["lrom"]}}}
-    fol.update({kk: ex[kk] for kk in ("weapon", "hit", "everyMs", "role", "heal") if kk in ex})
+    fol.update({kk: ex[kk] for kk in ("weapon", "hit", "everyMs", "role", "heal", "buffText") if kk in ex})
     if fol["role"] == "medic": fol.pop("weapon", None)
     if kinFrom: fol["kinFrom"] = kinFrom
     fol["life"] = lf; FJ["followers"].append(fol)
