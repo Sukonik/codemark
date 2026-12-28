@@ -4,8 +4,8 @@
    "version": "v0.46.36.1",
    "name": "Save Recovery",
    "date": "2026-12-29",
-   "commit": "pending",
-   "summary": "A fix for browsers that fail to save. If the normal browser storage is full or blocked, the game now saves to a backup store and brings back your newest progress on the title screen. The Save tab says plainly whether progress is saved, pending or failed, and that Download file only requests a download. Leaving for the title screen is blocked after a failed save.",
+   "commit": "7a9f7e0",
+   "summary": "A fix for browsers that fail to save. If the normal browser storage is full or blocked, the game now saves to a backup store and brings back your newest progress on the title screen. The Save tab says plainly whether progress is saved, 7a9f7e0 or failed, and that Download file only requests a download. Leaving for the title screen is blocked after a failed save.",
    "highlights": [
     "Backup browser storage when normal autosaving fails",
     "The newest intact save is recovered on the title screen",
