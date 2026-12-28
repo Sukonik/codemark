@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Silver Moon Company (v0.46.36)
+
+The Silver Moon Company.
+
 ## The Crown Behind the Curtain (v0.46.35)
 
 The Crown Behind the Curtain.
