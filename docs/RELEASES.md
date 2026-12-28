@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.36.3 Clothing Trade** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.3/) · [guide](release-guides.md#clothing-trade-v046363)) 2026-12-29. v0.46.36.3: Clothing Trade.
+
 **v0.46.36.2 Follower Healing** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.2/) · [guide](release-guides.md#follower-healing-v046362)) 2026-12-29. v0.46.36.2: Follower Healing.
 
 **v0.46.36.1 Save Recovery** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.1/) · [guide](release-guides.md#save-recovery-v046361)) 2026-12-29. v0.46.36.1: Save Recovery.
@@ -954,7 +956,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.36.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.36.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.36.3** Clothing Trade | 2026-12-29 | Clothing Trade: mirror shops list each outfit once, with Buy buttons, bundles and spare-copy resale | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.3/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.36.2** Follower Healing | 2026-12-29 | Follower Healing: Tsu, Eliza Lionheart and Mina Pearl heal over time and clear poison | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.2/m/) | [source](https://github.com/Sukonik/codemark/commit/0485ef7) |
 | **v0.46.36.1** Save Recovery | 2026-12-29 | Save Recovery: backup browser storage, newest-save recovery and honest save messages | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.1/m/) | [source](https://github.com/Sukonik/codemark/commit/7a9f7e0) |
 | **v0.46.36** The Silver Moon Company | 2026-12-29 | The Silver Moon Company: six Fau companions, Shadows of the Southern Crown and Kagemori southern affairs | [Play](https://sukonik.github.io/codemark/versions/v0.46.36/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36/m/) | [source](https://github.com/Sukonik/codemark/commit/b909015) |

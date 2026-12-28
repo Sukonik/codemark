@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.46.36.3",
+   "name": "Clothing Trade",
+   "date": "2026-12-29",
+   "commit": "pending",
+   "summary": "Clothing stores with a fitting mirror work properly. Each outfit is listed once, with a Buy button, its price and your gold; the five-outfit bundle is listed separately with what it holds; and spare copies can be sold for a quarter of the price while one stays in your wardrobe.",
+   "highlights": [
+    "The duplicate Jeans and tee is gone: the higher-priced one was the bundle",
+    "Direct Buy buttons with clear prices, your gold and a purchase message",
+    "Bundles listed separately with their contents",
+    "Sell 1 or all spare copies at 25 percent; one copy always stays and exclusive gifts are never sold",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "mirror-shop-desktop.png",
+    "sell-spares-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.36.2",
    "name": "Follower Healing",
    "date": "2026-12-29",
