@@ -1,3 +1,4 @@
+import { TerrainStream } from './terrain-stream.js';
 import {allowedMob,copyAddConfig,clearAllSummons} from './sovereign-summons.js';
 import {FOLLOWER_PATTERNS, followerPattern, followerAuto, hostileTarget, selectFollowerTarget, meleeGoal} from './follower-tactics.js';
 import {navalProfile, navalState, navalSteering, navalTick, waterLine, cancelNaval, updateNavalEffects} from './naval-intelligence.js';
@@ -64,21 +65,50 @@ export class WorldScene extends Phaser.Scene {
     makeCamp(this, W.tents || []); makeCampKit(this);
     W.buildings.forEach(b => b.kind === 'base' ? makeBase(this, b, G.baseKind(b.base)) : makeBuilding(this, b));
 
-    // terrain
-    // v0.25.5.1: the terrain is built in bands of 24 rows, only near the player (one 260 x 716 layer made ~186,000 tile objects and
-    // iPad Safari killed the page). Bands farther than one away are destroyed and rebuilt when you come back.
-    this.terrain = new Map(); this.terrainAt = -1; this.BAND = 24;
-    this.syncTerrain = (force) => {
-      const py = Math.floor(G.S.pos.y / T) + this.oy, b0 = Math.max(0, Math.min(Math.floor((this.rows - 1) / this.BAND), Math.floor(py / this.BAND)));
-      if (!force && b0 === this.terrainAt) return; this.terrainAt = b0;
-      for (const [b, l] of this.terrain) if (Math.abs(b - b0) > 1) { l.tilemap.destroy(); this.terrain.delete(b); for (const r of this.resBands.get(b) || []) if (r.s) { r.s.destroy(); r.s = null; } }
-      for (let b = b0 - 1; b <= b0 + 1; b++) {
-        const y0 = b * this.BAND; if (b < 0 || y0 >= this.rows || this.terrain.has(b)) continue;
-        const data = ALLROWS.slice(y0, y0 + this.BAND).map(r => [...r].map(ch => TILE_INDEX[ch] ?? 0));
+    // Terrain and resources stream in 24x24 chunks, never full-width row bands.
+    this.BAND = 24;
+    this.resourceLoadQueue = []; this.resourceRetireQueue = [];
+    this.terrainStream = new TerrainStream({ chunk: this.BAND,
+      build: p => {
+        const x0 = p.col * this.BAND, y0 = p.row * this.BAND;
+        const data = ALLROWS.slice(y0, y0 + this.BAND).map(r => [...r.slice(x0, x0 + this.BAND)].map(ch => TILE_INDEX[ch] ?? 0));
         const map = this.make.tilemap({ data, tileWidth: T, tileHeight: T });
-        const layer = map.createLayer(0, map.addTilesetImage('tiles'), 0, (y0 - this.oy) * T).setDepth(-1e6);
-        this.terrain.set(b, layer);
-        for (const r of this.resBands.get(b) || []) if (!r.s) this.showRes(r);
+        const layer = map.createLayer(0, map.addTilesetImage('tiles'), x0 * T, (y0 - this.oy) * T).setDepth(-1e6);
+        this.resourceLoadQueue.push({ key: p.key, next: 0 }); return layer;
+      },
+      remove: (layer, key) => {
+        layer.tilemap.destroy();
+        for (const r of this.resChunks.get(key) || []) this.resourceRetireQueue.push({ key, r });
+      }
+    });
+    this.terrain = this.terrainStream.loaded;
+    this.syncTerrain = force => {
+      const cam = this.cameras.main, zoom = cam.zoom || 1, sig = Math.floor(G.S.pos.x / T / 6) + ',' + Math.floor((G.S.pos.y / T + this.oy) / 6) + ',' + cam.width + ',' + zoom;
+      // Nothing to do while you stay inside the same 6-tile cell and all chunks and art are already in place.
+      if (!force && sig === this.terrainSig && !this.terrainPending && !this.resourceLoadQueue.length && !this.resourceRetireQueue.length) return;
+      this.terrainSig = sig;
+      const st = this.terrainStream.sync({ x: G.S.pos.x / T, y: G.S.pos.y / T + this.oy,
+        halfWidth: (cam.width || 960) / zoom / T / 2 + 2,
+        halfHeight: (cam.height || 640) / zoom / T / 2 + 2,
+        width: this.cols, height: this.rows }, force); this.terrainPending = st.pending;
+      // After travel, draw the new surroundings before finishing distant queued art.
+      const focus = Math.floor(G.S.pos.x / T / this.BAND) + ',' + Math.floor((G.S.pos.y / T + this.oy) / this.BAND);
+      if (focus !== this.resourceFocus) {
+        this.resourceFocus = focus; const [cx, cy] = focus.split(',').map(Number);
+        const distance = q => { const [x, y] = q.key.split(',').map(Number); return Math.abs(x - cx) + Math.abs(y - cy); };
+        this.resourceLoadQueue.sort((a, b) => distance(a) - distance(b));
+      }
+      // Bound sprite churn independently of the number of trees in a new region.
+      let budget = force ? 600 : 24;   // the first draw (and a forced one) shows the trees around you at once; later work is spread out
+      while (budget > 0 && this.resourceLoadQueue.length) {
+        const q = this.resourceLoadQueue[0], list = this.resChunks.get(q.key) || [];
+        if (!this.terrain.has(q.key) || q.next >= list.length) { this.resourceLoadQueue.shift(); continue; }
+        const r = list[q.next++]; if (!r.s) this.showRes(r); budget--;
+      }
+      budget = 24;
+      while (budget-- > 0 && this.resourceRetireQueue.length) {
+        const { key, r } = this.resourceRetireQueue.shift();
+        if (!this.terrain.has(key) && r.s) { r.s.destroy(); r.s = null; }
       }
     };
 
@@ -101,16 +131,15 @@ export class WorldScene extends Phaser.Scene {
     };
 
     // resources
-    // v0.25.5.2: resources (trees, rocks, crops) are data until you are near them. Their pictures exist only in the bands around the player
-    // (the same 24-row bands as the terrain), which keeps ~15,000 image objects off phones and tablets.
-    this.res = new Map(); this.cut = new Set(); this.resBands = new Map(); this.resShown = new Set();
+    // Resource state stays loaded. Pictures are created only in nearby terrain chunks.
+    this.res = new Map(); this.cut = new Set(); this.resChunks = new Map(); this.resShown = new Set();
     ALLROWS.forEach((r, yy) => [...r].forEach((ch, x) => {
       const y = yy - this.oy;
       const cfg = D.items.resources[ch]; if (!cfg) return;
       const edge = Math.min(x, yy, this.cols - 1 - x, this.rows - 1 - yy) < 2;
       const e = { x, y, ch, cfg, s: null, down: 0 };
       if (!edge) this.res.set((y + this.oy) * this.cols + x, e);
-      const b = Math.floor(yy / 24); let L = this.resBands.get(b); if (!L) this.resBands.set(b, L = []); L.push(e);
+      const b = Math.floor(x / this.BAND) + ',' + Math.floor(yy / this.BAND); let L = this.resChunks.get(b); if (!L) this.resChunks.set(b, L = []); L.push(e);
     }));
     this.stumpTex = r => r.cfg.tex ? 'stump' : { tree: 'stump', jtree: 'stump', vine: 'stubble', bush: 'stubble', rock: 'rubble', wheat: 'stubble', apple_tree: 'stump', pear_tree: 'stump', grapevine: 'stubble', kiwi_vine: 'stubble' }[r.cfg.id];
     this.showRes = (r) => {
@@ -119,7 +148,7 @@ export class WorldScene extends Phaser.Scene {
       else r.s = (PLANT_FRAMES[key] ? this.add.image(x * T + T / 2, y * T + T, 'jplants', key) : this.add.image(x * T + T / 2, y * T + T, key)).setOrigin(0.5, cfg.id === 'tree' || cfg.tex ? 0.95 : 1).setDepth(y * T + T);
     };
 
-    this.syncTerrain(true);                                   // terrain bands and resource pictures near the player
+    this.syncTerrain(true);                                   // camera terrain now; nearby resource art is budgeted
 
     // land plots: stakes, work in progress, finished buildings
     this.plotObjs = []; this.plotDoors = []; this.braceUntil = 0; this.braceReduce = 0.5;
@@ -222,7 +251,7 @@ export class WorldScene extends Phaser.Scene {
       { const an = this.anims.get(k + ':idle'), nf = an ? an.frames.length : 1; sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * Math.min(3, nf)) }); }
       old.destroy(); n.s = sp; this.applyFollowerWardrobe(n); return true;
     };
-    this.upgradeNearNpcs = (budget = 3, range = 760) => {
+    this.upgradeNearNpcs = (budget = 1, range = 1200) => {
       const S = G.S; for (const n of this.npcs) {
         if (!n.lazyArt || budget <= 0) continue;
         if (Math.abs(n.s.x - S.pos.x) > range || Math.abs(n.s.y - S.pos.y) > range) continue;
