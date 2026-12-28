@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Estate Residents (v0.46.36.4)
+
+Estate Residents.
+
 ## Clothing Trade (v0.46.36.3)
 
 Clothing Trade.

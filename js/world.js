@@ -618,7 +618,7 @@ export class WorldScene extends Phaser.Scene {
         n.rx = tx; n.ry = ty; if (d > 220) { n.s.x = tx; n.s.y = ty; }
       }
     }
-    for (const n of this.npcs) if (n.rx !== undefined) { const dx = n.rx - n.s.x, dy = n.ry - n.s.y, d = Math.hypot(dx, dy); if (d > 1) { const st = Math.min(d, 36 * (delta / 1000)); n.s.x += dx / d * st; n.s.y += dy / d * st; n.s.setDepth(n.s.y); } }
+    for (const n of this.npcs) if (n.rx !== undefined && !G.waitingAt(n.id) && !G.partyIds().includes(n.id)) { const dx = n.rx - n.s.x, dy = n.ry - n.s.y, d = Math.hypot(dx, dy); if (d > 1) { const st = Math.min(d, 36 * (delta / 1000)); n.s.x += dx / d * st; n.s.y += dy / d * st; n.s.setDepth(n.s.y); } }
     if (this.syncTerrain) this.syncTerrain();
     if (this.upgradeNearNpcs && time > (this.npcTick || 0)) { this.npcTick = time + 350; this.upgradeNearNpcs(); this.spawnFaunaNear(); }
     const S = G.S, dt = Math.min(delta, 50) / 1000;
@@ -794,7 +794,7 @@ export class WorldScene extends Phaser.Scene {
     const W = G.D.sprites.wander || { radius: 56, speed: 22, pauseMin: 3000, pauseMax: 9000, near: 70, active: 700 }, S = G.S, dt = Math.min(delta, 50) / 1000;
     const party = G.partyIds();
     for (const n of this.npcs) {
-      const sp = n.s, k = this.v6[n.id]; if (!k || !sp.anims || n.goblin || n.still || !sp.visible || party.includes(n.id)) continue;
+      const sp = n.s, k = this.v6[n.id]; if (!k || !sp.anims || n.goblin || n.still || !sp.visible || party.includes(n.id) || G.waitingAt(n.id)) continue;
       const dx0 = sp.x - S.pos.x, dy0 = sp.y - S.pos.y; if (Math.abs(dx0) > W.active || Math.abs(dy0) > W.active) continue;
       const w = n.w ||= { hx: sp.x, hy: sp.y, lx: sp.x, ly: sp.y, until: time + W.pauseMin + Math.random() * (W.pauseMax - W.pauseMin), tx: null, ty: null };
       if (Math.hypot(sp.x - w.lx, sp.y - w.ly) > 2) { w.hx = sp.x; w.hy = sp.y; w.tx = null; }   // something else moved them: that is home now
@@ -2588,18 +2588,36 @@ export class WorldScene extends Phaser.Scene {
   // v0.39.1.2: one set of spots in front of any property you own, shared by followers and pets so nobody stands on anybody
   destSpots(destId) {
     const cache = this.homeSpotsCache ||= {}; if (cache[destId]) return cache[destId];
-    const def = G.plotDef(destId); if (def) return cache[destId] = this.homeSpots(def);
-    const dest = G.destinations().find(d => d.id === destId), spots = [];
-    if (dest) for (const [dx, dy] of [[0, 1], [2, 1], [-2, 1], [4, 1], [-4, 1], [0, 3], [2, 3], [-2, 3], [4, 3], [-4, 3], [6, 1], [-6, 1], [6, 3], [-6, 3]]) { const tx = dest.x + dx, ty = dest.y + dy; if (this.free(tx * T + 16, ty * T + 20)) spots.push({ x: tx * T + 16, y: ty * T + 20 }); }
+    const def = G.plotDef(destId), dest = G.destinations().find(d => d.id === destId);
+    if (!dest) return [];
+    const x0 = Math.floor(dest.x), y0 = Math.floor(dest.y), queue = [[x0, y0]], seen = new Set(), spots = [];
+    const blocked = (x, y) => {
+      if (!this.free(x * T + 16, y * T + 20)) return true;
+      if ((G.D.world.buildings || []).some(b => (!b.needFlag || G.S.flags[b.needFlag]) && !(b.hideFlag && G.S.flags[b.hideFlag]) && x >= b.x - 1 && x < b.x + b.w + 1 && y >= b.y - 1 && y < b.y + b.h + 1)) return true;
+      if (this.allSigns().some(p => Math.hypot(p.x - x, p.y - y) < 1.5)) return true;
+      if ((G.D.world.chests || []).some(p => Math.hypot(p.x - x, p.y - y) < 1.5)) return true;
+      if ((G.D.estateprops?.props || []).some(p => Math.hypot(p.x - x, p.y - y) < 1.5)) return true;
+      if ((this.npcs || []).some(n => n.s?.visible && !G.partyIds().includes(n.id) && G.waitingAt(n.id) !== destId && Math.hypot(n.s.x - (x * T + 16), n.s.y - (y * T + 20)) < 42)) return true;
+      return false;
+    };
+    // Walkable flood fill avoids placing people across a wall or in a neighboring building.
+    for (let i = 0; i < queue.length; i++) {
+      const [x, y] = queue[i], key = x + ',' + y; if (seen.has(key)) continue; seen.add(key);
+      if (Math.abs(x - x0) > 12 || Math.abs(y - y0) > 10 || !this.free(x * T + 16, y * T + 20)) continue;
+      for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) if (!seen.has((x + dx) + ',' + (y + dy))) queue.push([x + dx, y + dy]);
+      // Leave a clear lane directly in front of the entrance.
+      if ((Math.abs(x - x0) <= 1 && Math.abs(y - y0) <= 2) || blocked(x, y)) continue;
+      if (spots.every(p => Math.hypot(p.x / T - .5 - x, (p.y - 20) / T - y) >= 1.5)) spots.push({ x: x * T + 16, y: y * T + 20 });
+    }
     return cache[destId] = spots;
   }
   destMates(destId) {
-    const f = Object.entries(G.S.followers.waiting).filter(([, w]) => w === destId).map(([k]) => k).sort(), p = G.dogsAtHome().filter(d => d.plot === destId && !G.petInside(d.id)).map(d => d.id).sort();
+    const f = Object.entries(G.S.followers.waiting).filter(([id, w]) => w === destId && G.residentWhere(id) !== 'in').map(([k]) => k).sort(), p = G.dogsAtHome().filter(d => d.plot === destId && !G.petInside(d.id)).map(d => d.id).sort();
     return [...f, ...p];
   }
   destPoint(destId, id) {
     const spots = this.destSpots(destId), i = Math.max(0, this.destMates(destId).indexOf(id)), dest = G.destinations().find(d => d.id === destId), def = G.plotDef(destId);
-    return spots.length ? spots[i % spots.length] : { x: (def ? def.rect[0] + def.rect[2] / 2 : dest?.x ?? 0) * T, y: (def ? def.rect[1] + def.rect[3] + 1 : (dest?.y ?? 0) + 1) * T + 20 };
+    return spots[i] || { x: (def ? def.rect[0] + def.rect[2] / 2 : dest?.x ?? 0) * T, y: (def ? def.rect[1] + def.rect[3] + 1 : (dest?.y ?? 0) + 1) * T + 20 };
   }
   indoorSpots(hm) {                                                       // open floor in the big room, never under furniture, spread two tiles apart
     const cache = this.indoorCache ||= {}; if (cache[hm.id]) return cache[hm.id];
@@ -2611,7 +2629,7 @@ export class WorldScene extends Phaser.Scene {
   }
   waitSpot(id) {
     const wid = G.waitingAt(id); if (!wid || !G.destinations().find(d => d.id === wid)) return null;
-    const pt = this.destPoint(wid, id); return { x: pt.x, y: pt.y + 8 };
+    const pt = this.destPoint(wid, id); return { x: pt.x, y: pt.y };
   }
   updateGiftedCompanions() {
     const sprites=this.giftedAnimalSprites ||= {}, active=new Set(), S=G.S;
@@ -2834,6 +2852,7 @@ export class WorldScene extends Phaser.Scene {
       const def = G.followerDef(n.id); if (!def) continue;
       const idx = party.indexOf(n.id);
       if (idx >= 0) {
+        if (n.fstate !== 'party') { n.s.setAngle(0); n.act = null; n.wTarget = null; n.rx = undefined; n.ry = undefined; }
         n.fstate = 'party';
         if (n.id === 'bryn' && this.flying) { n.fx = S.pos.x; n.fy = S.pos.y; n.walking = 0; n.s.setPosition(S.pos.x, S.pos.y + 6 + Math.sin(time / 170) * 3).setDepth(S.pos.y + 1).setVisible(true).setFlipX(this.player.flipX).setAlpha(1); continue; }   // v0.40.9.5
         if (this.sailing || this.swimming) {                                     // they ride along in the boat, or swim beside you
@@ -2868,7 +2887,8 @@ export class WorldScene extends Phaser.Scene {
         if (idx === 0) this.pairBanter(time);
       } else {
         n.fstate0 = '';
-        const wait = G.waitingAt(n.id), slot = wait ? G.residentSlot(n.id) : null, want = wait ? 'wait:' + wait + (slot ? ':in:' + slot.room + ':' + Math.floor(G.S.time.min / 180) : '') : 'home';
+        const wait = G.waitingAt(n.id), slot = wait ? G.residentSlot(n.id) : null, want = wait ? 'wait:' + wait + (slot ? ':in:' + slot.room + ':' + slot.x + ':' + slot.y + ':' + (G.S.household.activity[n.id] || '') : ':out:' + this.destMates(wait).join(',')) : 'home';
+        if (wait) { n.s.setVisible(true).setAlpha(1); n.rx = undefined; n.ry = undefined; n.w = null; }
         if (n.fstate !== want) {
           n.fstate = want; const spot = slot ? { x: slot.x, y: slot.y } : wait ? this.waitSpot(n.id) : null;   // v0.38.16: residents inside follow the day
           const x = spot ? spot.x : n.x * T + 16, y = spot ? spot.y : n.y * T + 28;   // a lost property sends them home
@@ -2876,10 +2896,7 @@ export class WorldScene extends Phaser.Scene {
           n.act = slot ? residentActivity(n.id) : null; n.s.setAngle(n.act?.verb === 'sleeping' || n.act?.verb === 'napping' ? 85 : 0); n.wTarget = null;   // v0.38.18
           if (!spot) this.updateQuestNpcs(); else n.s.setVisible(true);
         }
-        if (slot && n.s.visible && n.act && n.act.verb !== 'sleeping' && n.act.verb !== 'napping') {                       // v0.38.22: residents stroll around their spot instead of standing still
-          if (!n.wTarget || time > (n.wNext || 0)) { n.wNext = time + 3500 + Math.random() * 5000; const x = slot.x + (Math.random() - 0.5) * 120, y = slot.y + (Math.random() - 0.5) * 70, tx = Math.floor(x / T), ty = Math.floor((y - 8) / T), h0 = slot.home, row = G.D.world.rows[ty]; n.wTarget = row && row[tx] && row[tx] !== 'H' && tx > h0.origin[0] && tx < h0.origin[0] + h0.size[0] - 1 && ty > h0.origin[1] && ty < h0.origin[1] + h0.size[1] - 1 ? { x, y } : null; }
-          if (n.wTarget) { const dx = n.wTarget.x - n.s.x, dy = n.wTarget.y - n.s.y, d = Math.hypot(dx, dy); if (d > 2) { const m = Math.min(d, 30 * dt); n.s.x += dx / d * m; n.s.y += dy / d * m; n.s.setFlipX(dx < 0).setDepth(n.s.y); if (n.wpn) n.wpn.setPosition(n.s.x + 15, n.s.y - 6).setDepth(n.s.y + 1); } }
-        }
+        if (slot) { n.s.setPosition(slot.x, slot.y).setDepth(slot.y); if (n.wpn) n.wpn.setPosition(slot.x + 15, slot.y - 6).setDepth(slot.y + 1); }
         if (n.wpn) n.wpn.setVisible(n.s.visible);
         if (n.act && time > (n.fxAt || 0) && Math.hypot(n.s.x - S.pos.x, n.s.y - S.pos.y) < 520) { n.fxAt = time + 3200 + (n.id.length % 5) * 400; this.float(n.s.x, n.s.y - 44, n.act.sym, '#ffe9a0'); }
       }
@@ -3366,6 +3383,7 @@ export class WorldScene extends Phaser.Scene {
   }
   updateQuestNpcs() {
     for (const n of this.npcs) {
+      if (G.waitingAt(n.id)) { n.s.setVisible(true).setAlpha(1); continue; }
       if (n.needsFlag || n.hideFlag) { if (!G.partyIds().includes(n.id)) n.s.setVisible((!n.needsFlag || !!G.S.flags[n.needsFlag]) && !(n.hideFlag && G.S.flags[n.hideFlag])); continue; }   // v0.14.2: the Salt-Knight appears on the docks once he has pledged
       if (n.rescue) { if (G.rescueHostageVisible(n.rescue)) { n.s.setVisible(true); continue; } this.placeRescued(n); continue; }   // v0.26.6: rescued people stay where you sent them   // v0.15.1: hostages stand at their site while the job is open
       if (!n.quest) continue;
@@ -3388,6 +3406,7 @@ export class WorldScene extends Phaser.Scene {
   }
   onEvent(type, info) {
     const S = G.S;
+    if (['land', 'load', 'followers', 'estate', 'day'].includes(type)) { this.homeSpotsCache = {}; this.indoorCache = {}; for (const n of this.npcs || []) if (G.waitingAt(n.id)) n.fstate = ''; }
     if (type === 'land' || type === 'load') this.drawPlots();
     if (type === 'ventures') { this.refreshEstateProps?.(); for (const f of this.faunaZones || []) if (f.z.needs && this.estateOwned(f.z.site, f.z.needs)) f.done = f.done && !!this.fauna.some(a => a.zone === f.z); }
     if (type === 'rescue' || type === 'crew') this.updateQuestNpcs();
