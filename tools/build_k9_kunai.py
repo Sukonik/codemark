@@ -99,6 +99,9 @@ for mid, (label, hit, ms, perk, ptext, _i, _k, _r, _l) in FS.items():
     nm = next(n["name"] for n in NJ["npcs"] if n["id"] == mid); first = nm.split()[0]; ln = LINES[mid]
     f = {"id": mid, "perk": perk, "perkText": first + " " + ptext, "role": "combat", "roleLabel": label, "weapon": "kunai", "hit": hit, "everyMs": ms, "join": ln["join"][0], "advice": [], "buffName": first + "'s Way", "buffText": first + " " + ptext,
          "talk": {"join": ln["join"], "kinship": ln["kin"], "romance": ln["rom"], "later": {"any": ln["later"], "kinship": ln["later_kin"], "romance": ln["later_rom"]}}}
+    if mid == "tsu_yakushi":
+        f["heal"] = {"everyMs": 8000, "amount": 6}
+        f["buffText"] = "Tsu heals 6 HP every 8 seconds and clears poison. Her existing defense and luck perks still apply."
     upsert(FJ["followers"], f)
     nn = next(n for n in NJ["npcs"] if n["id"] == mid); nn["lines"] = ln["npc"]; nn["guild"] = "kunai"
 # ---- the unique Storm Kunai
