@@ -2981,10 +2981,13 @@ export class WorldScene extends Phaser.Scene {
     if (this.riftTrial) return;   // v0.46.32: followers can not interfere in a Rift Trial
     if (n.downUntil) return;                                       // a medic patches you up now and then and clears poison
     if (time < (n.healAt || 0)) return;
+    // Ignore malformed follower data instead of turning player HP into NaN.
+    const heal = def.heal;
+    if (!heal || !Number.isFinite(heal.amount) || heal.amount <= 0 || !Number.isFinite(heal.everyMs) || heal.everyMs <= 0) return;
     const S = G.S; if (S.hp >= S.maxHp && !(S.status?.poison > 0)) return;
-    n.healAt = time + def.heal.everyMs;
+    n.healAt = time + heal.everyMs;
     if (S.status?.poison > 0) { G.curePoison(); this.float(n.s.x, n.s.y - 50, 'cured', '#9be39b'); }
-    if (S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + def.heal.amount); this.float(n.s.x, n.s.y - 50, `+${def.heal.amount} hp`, '#9be39b'); refreshHud(); }
+    if (S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + heal.amount); this.float(n.s.x, n.s.y - 50, `+${heal.amount} hp`, '#9be39b'); refreshHud(); }
   }
   followerFight(n, def, time,ctx=this.allyContext()) {
     if (this.riftTrial) return;   // v0.46.32: followers can not interfere in a Rift Trial
