@@ -1,0 +1,195 @@
+{
+ "_note": "v0.46.35 (DRAFT). The Black Ledger (Kuromatsu Syndicate) of Markmel's waterfront is the Curtain's hands. Three real-time fights are reused from js/rift.js (followers help). Prince Henri is their patron; his own admission is a later confrontation.",
+ "battles": {
+  "jinro": {
+   "name": "Jinro Arakawa",
+   "npc": "jinro_arakawa",
+   "flee": "Jinro Arakawa steps back. The fight is paused.",
+   "flags": [
+    "curJinro"
+   ],
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     58
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "jinro",
+    "riftId": "jinro",
+    "name": "Jinro Arakawa",
+    "art": "jinro_arakawa",
+    "hp": 460,
+    "damage": 6,
+    "speed": 58,
+    "xp": 900,
+    "hitMs": 1400,
+    "duel": {
+     "waveEvery": 99999999,
+     "waveRange": 0,
+     "waveDmg": 1,
+     "dashEvery": 5600,
+     "dashRange": 220,
+     "dashWindup": 520,
+     "dashMult": 3.2,
+     "dashDmg": 8,
+     "guardMs": 1300,
+     "openMs": 1800,
+     "heavyEvery": 4300,
+     "heavyRange": 100,
+     "heavyMin": 14,
+     "heavyMax": 26,
+     "heavyRadius": 86,
+     "heavyWindup": 750,
+     "heavyKnock": 100,
+     "shockEvery": 7600,
+     "shockRadius": 105,
+     "shockDmg": 10,
+     "shockWindup": 800
+    }
+   },
+   "intro": [
+    [
+     "Jinro Arakawa",
+     "You were told not to stand in the yard after dark. It is not even dark."
+    ],
+    [
+     "Jinro Arakawa",
+     "The crates are not yours and neither is the night. I am going to put you in the harbor."
+    ],
+    [
+     "",
+     "Jinro cracks his knuckles. He swings heavy blows with a warning ring, slams the ground and charges. Strike after his dash."
+    ]
+   ],
+   "down": [
+    [
+     "Jinro Arakawa",
+     "Enough. Enough. I have lost bigger fights than this and been paid for them."
+    ],
+    [
+     "Jinro Arakawa",
+     "The crates are in the second shed. The lists are with the Chairman. I never read them. I only move them."
+    ]
+   ],
+   "loss": [
+    [
+     "Jinro Arakawa",
+     "Not today. Go home."
+    ]
+   ],
+   "desc": "Warehouse enforcer: heavy punches with warning rings, shockwave, dash."
+  },
+  "kiriya": {
+   "name": "Kiriya Kuromatsu",
+   "npc": "kiriya_kuromatsu",
+   "flee": "Kiriya Kuromatsu steps back. The fight is paused.",
+   "flags": [
+    "curKiriya",
+    "curLedger"
+   ],
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     58
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "kiriya",
+    "riftId": "kiriya",
+    "name": "Kiriya Kuromatsu",
+    "art": "kiriya_kuromatsu",
+    "hp": 560,
+    "damage": 6,
+    "speed": 62,
+    "xp": 1300,
+    "hitMs": 1200,
+    "duel": {
+     "waveEvery": 2200,
+     "waveRange": 360,
+     "waveDmg": 8,
+     "dashEvery": 4600,
+     "dashRange": 240,
+     "dashWindup": 420,
+     "dashMult": 3.4,
+     "dashDmg": 9,
+     "guardMs": 1300,
+     "openMs": 2000,
+     "waveColor": 16764992,
+     "comboN": 2,
+     "keepAway": 100,
+     "chargeEvery": 5200,
+     "chargeRadius": 90,
+     "chargeMs": 900,
+     "chargeDmg": 13
+    }
+   },
+   "intro": [
+    [
+     "Kiriya Kuromatsu",
+     "Ah. You have been through my house, my books and my people. I confess it is rather rude."
+    ],
+    [
+     "Kiriya Kuromatsu",
+     "I had hoped to settle this over tea. Evidently we shall settle it over steel."
+    ],
+    [
+     "",
+     "Kiriya draws a slim blade. He throws golden bolts, dashes in pairs and marks the ground where a heavy strike will land. Move, then strike."
+    ]
+   ],
+   "down": [
+    [
+     "Kiriya Kuromatsu",
+     "Well. The ledger will not speak for itself, will it? Take it. You will find it very thorough."
+    ],
+    [
+     "Kiriya Kuromatsu",
+     "Do not imagine the patron cares about me. But do imagine, please, that he has noticed you."
+    ]
+   ],
+   "loss": [
+    [
+     "Kiriya Kuromatsu",
+     "A fine effort. I am not going to be the one to stop you from trying again."
+    ]
+   ],
+   "desc": "The Chairman: golden bolts, paired dashes, charged strikes, keeps his distance."
+  }
+ },
+ "order": [
+  {
+   "key": "jinro",
+   "need": "curCrates",
+   "done": "curJinro",
+   "rect": [
+    378,
+    721,
+    389,
+    726
+   ]
+  },
+  {
+   "key": "kiriya",
+   "need": "curVault",
+   "done": "curKiriya",
+   "rect": [
+    363,
+    720,
+    376,
+    726
+   ]
+  }
+ ],
+ "verdict": {
+  "public": "The public hearing",
+  "private": "A private word with the Queen",
+  "held": "Hold it for the throne"
+ }
+}

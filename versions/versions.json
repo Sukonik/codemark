@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.46.36.4",
+   "name": "Estate Residents",
+   "date": "2026-12-29",
+   "commit": "pending",
+   "summary": "People you assign to Larkwood and the other estates stay where you put them. They no longer vanish or wander off, they stand in clear spots away from buildings, furniture and the door, and the Property list tells you which room each one is in.",
+   "highlights": [
+    "Assigned followers no longer disappear because of quest flags or wander away",
+    "Distinct, clear positions away from buildings, furniture and occupied tiles",
+    "The entrance stays clear",
+    "The Property list shows each resident's room or outside location",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "estate-residents-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.36.3",
    "name": "Clothing Trade",
    "date": "2026-12-29",

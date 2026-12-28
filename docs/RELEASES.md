@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.36.4 Estate Residents** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.4/) · [guide](release-guides.md#estate-residents-v046364)) 2026-12-29. v0.46.36.4: Estate Residents.
+
 **v0.46.36.3 Clothing Trade** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.3/) · [guide](release-guides.md#clothing-trade-v046363)) 2026-12-29. v0.46.36.3: Clothing Trade.
 
 **v0.46.36.2 Follower Healing** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.2/) · [guide](release-guides.md#follower-healing-v046362)) 2026-12-29. v0.46.36.2: Follower Healing.
@@ -956,7 +958,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.36.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.36.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.36.4** Estate Residents | 2026-12-29 | Estate Residents: stable, clear positions for assigned followers and a location for each resident | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.4/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.36.3** Clothing Trade | 2026-12-29 | Clothing Trade: mirror shops list each outfit once, with Buy buttons, bundles and spare-copy resale | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.3/m/) | [source](https://github.com/Sukonik/codemark/commit/285a24f) |
 | **v0.46.36.2** Follower Healing | 2026-12-29 | Follower Healing: Tsu, Eliza Lionheart and Mina Pearl heal over time and clear poison | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.2/m/) | [source](https://github.com/Sukonik/codemark/commit/0485ef7) |
 | **v0.46.36.1** Save Recovery | 2026-12-29 | Save Recovery: backup browser storage, newest-save recovery and honest save messages | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.1/m/) | [source](https://github.com/Sukonik/codemark/commit/7a9f7e0) |
