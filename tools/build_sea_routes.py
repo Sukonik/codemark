@@ -44,4 +44,25 @@ SZ = load("data/seazones.json")
 for z in (SZ["zones"] if isinstance(SZ, dict) and "zones" in SZ else SZ):
     if z["id"] == "sz_jade_passage": z["rect"] = [290, 140, 321, 150]
 save("data/seazones.json", SZ)
+
+
+# ---- v0.46.36.10 travel usability: which passages are open, what a closed one needs, and where to go in each kingdom
+M = load("data/worldmap.json"); QZ = load("data/quests.json"); W = load("data/world.json")
+for g in W["gates"]:
+    if g["id"] == "k10_lane_gate": g["msg"] = "Heavy chain and black buoys close the south end of the sea. A Maritime Guild board reads: Charter required for private boats. Complete the Southern Charter with Pell Harrow at the Terrace Pier. The Southern Ferry runs to Melos Harbor in the meantime."
+save("data/world.json", W)
+for q in QZ["quests"]:
+    if q["id"] == "southern_charter": q["reward"]["flags"]["k10Open"] = True   # DRAFT: the Lane Warden's charter also covers Melos Strait
+save("data/quests.json", QZ)
+P = {p["id"]: p for p in M["passages"]}
+P["heron_passage"].update(gate="k9_passage", quest="across_shared_sea", contact="bo_vesper", note="Kingdom 8 to Kingdom 9")
+P["southern_lane"].update(gate="isles_lane_gate", quest="southern_charter", contact="pell_harrow", note="Kingdom 9 to the Southern Sea")
+P["melos_strait"].update(gate="k10_lane_gate", quest="southern_charter", contact="pell_harrow", note="The Southern Sea to Kingdom 10", alt="The Southern Ferry from the island piers also runs to Melos Harbor.")
+P["southern_sea"].pop("gate", None)
+for k in M["kingdoms"]:
+    k.pop("harbor", None); k.pop("town", None)
+DEST = {"Kingdom 1": ("port_marisol", "kingsreach"), "Kingdom 2": (None, "lyceria"), "Kingdom 3": (None, "voltgard"), "Kingdom 4": (None, "yuhold"), "Kingdom 5": (None, "tidegate"), "Kingdom 6": (None, "kawayan"), "Kingdom 8": ("nanhai_harbor", "dragons_reach"), "Kingdom 9": ("platinum_pier", "platinum_harbor"), "Kingdom 10": ("melos_harbor_pier", "markmel_city")}
+for k in M["kingdoms"]:
+    if k["text"] in DEST: k["harbor"], k["town"] = DEST[k["text"]]
+save("data/worldmap.json", M)
 print("sea routes built")

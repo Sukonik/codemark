@@ -7,7 +7,7 @@ import { makeBossArt, makeBossArtSteps, loadPoseArt, bossDisplaySize, bossTex } 
 import { makeDragonArt } from './dragonart.js';
 import { jonDown, jonAfterBoss } from './jon.js';
 import { mirageSpawn, popClone, mirageTick, realShadow, poseKey, poseData, clawFan, tailSweep, victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
-import { registerPerson } from './v6people.js';
+import { registerPerson, registerPersonSteps } from './v6people.js';
 import { newBoss, bossHurt, bossStep, exposed, breathSector } from './boss.js';
 import { k7Enter } from './k7story.js';
 
@@ -49,10 +49,11 @@ export function setupDungeons(sc, artDone) {
       const c = d.cell, [bx, y0, y1] = c.bars, bars = [];
       for (let y = y0; y <= y1; y++) { sc.solid[(y + sc.oy) * sc.cols + bx] = 1; bars.push(sc.add.image(bx * T + 16, y * T + 16, 'dun_bars').setDepth(y * T + 30)); }
       const list = c.prisoners || [{ ...(c.prisoner || { key: 'dragon_bryn', scale: 0.44, flip: true }), at: c.prisoner ? c.at : c.dragon }], prs = [];   // v0.41: any prisoners, one or several
-      list.forEach((pk, i) => { const pos = pk.at; const nid = pk.key.startsWith('npc_') ? pk.key.slice(4) : null, v6k = nid && sc.v6recipe?.(nid) ? (sc.v6[nid] || registerPerson(sc, nid, sc.v6recipe(nid), G.D.sprites.px || 96)) : null;   // an NPC prisoner wears their own V9 art
+      list.forEach((pk, i) => { const pos = pk.at; if (pk.key.startsWith('npc_')) sc.ensureFallbackTex?.(pk.key.slice(4)); const nid = pk.key.startsWith('npc_') ? pk.key.slice(4) : null, v6k = nid && sc.v6recipe?.(nid) ? (sc.v6[nid] || (sc.textures.exists('v6_' + nid) ? registerPerson(sc, nid, sc.v6recipe(nid), G.D.sprites.px || 96) : null)) : null, later = nid && sc.v6recipe?.(nid) && !v6k;   // v0.46.36.10: a prisoner whose picture is not drawn yet shows the small one and gets the detailed one a frame at a time after the world is up   // an NPC prisoner wears their own V9 art
           if (v6k) sc.v6[nid] = v6k;
-          const pr = (v6k ? sc.add.sprite(pos[0] * T + 16, pos[1] * T + 32, v6k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(G.D.sprites.size || 52, G.D.sprites.size || 52).setFlipX(!!pk.flip) : sc.add.image(pos[0] * T + 16, pos[1] * T + 30, pk.key).setOrigin(0.5, 0.92).setScale(pk.scale).setFlipX(!!pk.flip)).setDepth(pos[1] * T + 12); prs.push(pr);
+          const pr = (v6k ? sc.add.sprite(pos[0] * T + 16, pos[1] * T + 32, v6k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(G.D.sprites.size || 52, G.D.sprites.size || 52).setFlipX(!!pk.flip) : sc.add.sprite(pos[0] * T + 16, pos[1] * T + 30, pk.key).setOrigin(0.5, 0.92).setScale(pk.scale).setFlipX(!!pk.flip)).setDepth(pos[1] * T + 12); prs.push(pr);
           if (v6k && sc.anims.get(v6k + ':idle')) pr.play(v6k + ':idle');
+          if (later) sc.lateQ.push((function* () { const k = yield* registerPersonSteps(sc, nid, sc.v6recipe(nid), G.D.sprites.px || 96); if (k && pr.scene) { sc.v6[nid] = k; pr.setTexture(k, 'idle_0').setOrigin(0.5, 0.88).setScale(1).setDisplaySize(G.D.sprites.size || 52, G.D.sprites.size || 52); if (sc.anims.get(k + ':idle')) pr.play(k + ':idle'); } })());
         sc.tweens.add({ targets: pr, y: pr.y - 3, duration: 1100 + i * 170, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }); });
       (sc.dun.cells ||= {})[d.id] = { d, c, bars, prs, pr: prs[0], x: c.stand[0] * T + 16, y: c.stand[1] * T + 16 };   // one cell per dungeon
     }

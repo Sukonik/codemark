@@ -4,6 +4,7 @@ import { showTitle, startHud, closeSheet, offerShared, UI } from './ui.js';
 import { WorldScene } from './world.js';
 import * as V from './viewport.js';
 import * as Loading from './loading.js';
+import * as Perf from './perf.js';
 import { importSave, validate } from './save-import.js';
 
 const FILES = { camping: 'camping', bank: 'bank', jade: 'jade', platinum: 'platinum', kunai: 'kunai', k10: 'k10', runeguild: 'runeguild', rift: 'rift', central: 'central', harvest: 'harvest', curtain: 'curtain', silvermoon: 'silvermoon', hunting: 'hunting', springs: 'springs', jeweler: 'jeweler', wardrobe: 'wardrobe', swimming: 'swimming', transporter: 'transporter', housing2: 'housing2', world: 'world', rescues: 'rescues', tidelove: 'tidelove', castle: 'castle', pets: 'pets', applewick: 'applewick', lyceria: 'lyceria', bases: 'bases', status: 'status', story: 'story', subtitles: 'subtitles', vehicles: 'vehicles', maps: 'maps', worldmap: 'worldmap', beastfolk: 'beastfolk', teahaven: 'teahaven', order: 'order', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar', magic: 'magic', alignment: 'alignment', controls: 'controls', addons: 'addons', land: 'land', guilds: 'guilds', weapons: 'weapons', buffs: 'buffs', archive: 'archive', houses: 'houses', animals: 'animals', crops: 'crops', recipes: 'recipes', ventures: 'ventures', staff: 'staff', sprites: 'sprites', enchant: 'enchant', gear: 'gear', chests: 'chests', followers: 'followers', golden: 'golden_society', properties: 'properties', interiors: 'interiors', ringperks: 'ringperks', furniture: 'furniture', bonds: 'bonds', occupations: 'occupations', culture: 'culture', hevents: 'hevents', goldenbonds: 'golden_bonds', k7story: 'k7story', estates: 'estates', music: 'music', boats: 'boats', bards: 'bards', treasure: 'treasure', sea: 'sea', seazones: 'seazones', markbook: 'markbook', bosses: 'bosses', jon: 'jon', trees: 'trees', races: 'races', market: 'market', crowns: 'crowns', estateprops: 'estate_props', venues: 'venues' };
@@ -30,16 +31,22 @@ function waitForWorld(onPhase) {
     addEventListener('codemark-load', ph); addEventListener('codemark-world-ready', ok); addEventListener('codemark-load-error', bad);
   });
 }
+const busyNudge = () => { window.CODEMARK_BUSY_REJECTS = (window.CODEMARK_BUSY_REJECTS || 0) + 1; Loading.nudge(); };
+let busy = false;   // v0.46.36.10: one load at a time; a second tap or file while one is underway only nudges the loading screen
 const failMsg = e => { const m = String(e?.message || e || 'Something went wrong.'); return m.length > 200 ? m.slice(0, 200) + '…' : m; };
 async function start(state, opts = {}) {
+  if (!opts.fromImport) { if (busy) return busyNudge(); busy = true; }
+  try { return await startInner(state, opts); } finally { if (!opts.fromImport) busy = false; }
+}
+async function startInner(state, opts = {}) {
   const prev = opts.prev !== undefined ? opts.prev : (game && G.S ? G.S : null), stats = window.CODEMARK_LOADSTATS = { ...(opts.stats || {}), phases: {} }, t0 = performance.now();
   const retry = () => start(state, { ...opts, prev }), back = () => { if (prev) return start(prev, { prev: null, title: 'Returning to your game' }); Loading.close(); return title(); };
   if (!Loading.isOpen()) Loading.open({ title: opts.title || 'Loading your game', retry, back, backLabel: prev ? 'Return to game' : 'Back to title' });
   Loading.stage(2, 'Restoring your progress'); Loading.progress(null); await paintFirst();
   try {
     const t1 = performance.now(); G.setState(state); closeSheet(); startHud(); stats.restoreMs = Math.round(performance.now() - t1);
-    Loading.stage(3, 'Building the world'); Loading.progress(0, 'Starting'); await paintFirst();
-    const built = waitForWorld(d => { if (d.stage === 'world') Loading.progress(Math.min(0.98, d.index / WORLD_PHASES), d.phase); });
+    Loading.stage(3, 'Building the world'); Loading.progress(null, 'Starting'); Perf.mark('world build'); await paintFirst();
+    const built = waitForWorld(d => { if (d.stage === 'world') Loading.progress(null, `Step ${Math.min(d.index, WORLD_PHASES)} of ${WORLD_PHASES}: ${d.phase}`); });
     const tg = performance.now();
     if (!game) {
       game = new Phaser.Game({
@@ -56,7 +63,7 @@ async function start(state, opts = {}) {
       if (sc && sc.sys.isActive()) sc.scene.restart(); else game.scene.start('world');
     }
     stats.engineMs = Math.round(performance.now() - tg);   // starting (or restarting) the Phaser engine itself
-    await built; stats.totalMs = Math.round(performance.now() - (opts.t0 || t0));
+    await built; Perf.mark('playing'); stats.totalMs = Math.round(performance.now() - (opts.t0 || t0));
     Loading.done(); if (opts.after) opts.after();
     setTimeout(() => G.autosave(), 50);   // the first save of the new game happens once it is up, so a failed build never overwrites the save you had
   } catch (e) {
@@ -65,12 +72,14 @@ async function start(state, opts = {}) {
 }
 // A save file, link or code to load. The loading screen opens first; the running game is untouched until the save has passed validation.
 async function importAndStart(source, ctx = {}) {
+  if (busy) return busyNudge();
+  busy = true;
   const ac = new AbortController(), prev = !ctx.title && game && G.S ? G.S : null, t0 = performance.now();
-  Loading.open({ title: 'Loading your save', cancel: () => { ac.abort(); Loading.close(); }, retry: () => importAndStart(source, ctx), back: () => Loading.close(), backLabel: prev ? 'Return to game' : 'Back to title' });
+  Loading.open({ title: 'Loading your save', cancel: () => { ac.abort(); busy = false; Loading.close(); }, retry: () => importAndStart(source, ctx), back: () => Loading.close(), backLabel: prev ? 'Return to game' : 'Back to title' });
   await paintFirst();
   let r; try { r = await importSave(source, Loading, ac.signal); }
-  catch (e) { if (ac.signal.aborted) return; console.warn(e); Loading.fail(failMsg(e), e.hint || 'Nothing in your current game was changed.', { retry: () => importAndStart(source, ctx), back: () => Loading.close() }); return; }
-  await start(r.state, { prev, stats: r.stats, t0, title: 'Loading your save', after: ctx.after });
+  catch (e) { busy = false; if (ac.signal.aborted) return; console.warn(e); Loading.fail(failMsg(e), e.hint || 'Nothing in your current game was changed.', { retry: () => importAndStart(source, ctx), back: () => Loading.close() }); return; }
+  try { await start(r.state, { prev, stats: r.stats, t0, title: 'Loading your save', after: ctx.after, fromImport: true }); } finally { busy = false; }
 }
 
 async function title() {

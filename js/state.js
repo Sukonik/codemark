@@ -265,6 +265,7 @@ const MIGRATIONS = [
   s => { retroForge(s); },   // v0.40.7: Hammerdeep's Deep Gate. Players who finished Anvil and Ember, or already stood in Hammerdeep, keep their way down
   s => { retroForge(s); },   // v0.40.8: any one finished quest opens the Deep Gate, so run it again for saves already at the last revision
   s => { if (s.discovered && !Array.isArray(s.discovered)) s.discovered = [...new Set(Object.entries(s.discovered).map(([k, v]) => v === true ? k : typeof v === 'string' ? v : null).filter(Boolean))]; },   // v0.46.29: the oldest saves kept found places as an object ({ 0: 'emberwell', saltby: true })
+  s => { if (s.flags?.islesOpen) s.flags.k10Open = true; },   // rev -> next (v0.46.36.10): the Southern Charter now also opens Melos Strait for private boats; saves that already hold the charter get it
 ];
 // The Deep Gate opens for friends of the Forgewrights. Older saves finished Anvil and Ember (or walked down) before forgeFriend and hammerdeepOpen were saved, so recognise what they already did.
 export function retroForge(s) {

@@ -9,6 +9,6 @@ const t0=Date.now();await p.setInputFiles('#importFile',f);
 if(shot){await p.waitForTimeout(120);await p.screenshot({path:shot+'-120ms.png'});}
 const r=await p.waitForFunction(()=>{const g=CODEMARK_GAME&&CODEMARK_GAME();const sc=g&&g.scene.getScene('world');return sc&&sc.sys.isActive()&&(sc.ready===undefined?!!sc.player:sc.ready)&&window.CODEMARK.S?{ok:1}:false},null,{timeout:90000,polling:50}).catch(e=>null);
 const total=Date.now()-t0;await p.waitForTimeout(800);
-const o=await p.evaluate(()=>({lt:window.__lt,maxGap:Math.round(window.__gap),stats:window.CODEMARK_LOADSTATS||null,seen:window.__seen,tOpen:window.__tOpen,logN:CODEMARK.S.log.length,flags:Object.keys(CODEMARK.S.flags).length}));
+const o=await p.evaluate(()=>({lt:window.__lt,maxGap:Math.round(window.__gap),stats:window.CODEMARK_LOADSTATS||null,dd:window.__d,perf:window.CODEMARK_PERF?window.CODEMARK_PERF.report():null,seen:window.__seen,tOpen:window.__tOpen,logN:CODEMARK.S.log.length,flags:Object.keys(CODEMARK.S.flags).length}));
 if(shot){await p.screenshot({path:shot+'-done.png'})}
 console.log(JSON.stringify({file:f.split('/').pop(),mode,total,...o,errs:errs.slice(0,2)}));await b.close()})();

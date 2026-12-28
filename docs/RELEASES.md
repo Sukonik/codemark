@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.36.10 Travel, Loading and Interface Polish** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.10/) · [guide](release-guides.md#travel-loading-and-interface-polish-v0463610)) 2026-12-30. v0.46.36.10: Travel, Loading and Interface Polish.
+
 **v0.46.36.9 The Hollowglass Affair** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.9/) · [guide](release-guides.md#the-hollowglass-affair-v046369)) 2026-12-29. v0.46.36.9: The Hollowglass Affair.
 
 **v0.46.36.8 Save Loading** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.8/) · [guide](release-guides.md#save-loading-v046368)) 2026-12-29. v0.46.36.8: Save Loading.
@@ -968,7 +970,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.36.9) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.36.10) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.36.10** Travel, Loading and Interface Polish | 2026-12-30 | Travel, Loading and Interface Polish: lazy art, loading clock, passage status, Find Kingdom destinations | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.10/m/) | [source](https://github.com/Sukonik/codemark/commit/9cd76a3) |
 | **v0.46.36.9** The Hollowglass Affair | 2026-12-29 | The Hollowglass Affair: three truths, ward cores, final decision, Sora Minato | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.9/m/) | [source](https://github.com/Sukonik/codemark/commit/9441088) |
 | **v0.46.36.8** Save Loading | 2026-12-29 | Save Loading: loading screen with stages and progress, worker validation, sliced world build, recovery buttons | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.8/m/) | [source](https://github.com/Sukonik/codemark/commit/0f47d59) |
 | **v0.46.36.7** Sea Routes and World Map | 2026-12-29 | Sea Routes and World Map: Melos Strait, wider Heron Passage, labelled Kingdoms 8 to 10, Find Kingdom | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.7/m/) | [source](https://github.com/Sukonik/codemark/commit/8de46ff) |

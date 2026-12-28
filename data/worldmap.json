@@ -602,37 +602,49 @@
    "text": "Kingdom 1",
    "seat": "kingsreach",
    "x": 109,
-   "y": 232
+   "y": 232,
+   "harbor": "port_marisol",
+   "town": "kingsreach"
   },
   {
    "text": "Kingdom 2",
    "seat": "lyceria",
    "x": 104,
-   "y": 372
+   "y": 372,
+   "harbor": null,
+   "town": "lyceria"
   },
   {
    "text": "Kingdom 3",
    "seat": "voltgard",
    "x": 105,
-   "y": 457
+   "y": 457,
+   "harbor": null,
+   "town": "voltgard"
   },
   {
    "text": "Kingdom 4",
    "seat": "yuhold",
    "x": 200,
-   "y": 524
+   "y": 524,
+   "harbor": null,
+   "town": "yuhold"
   },
   {
    "text": "Kingdom 5",
    "seat": "tidegate",
    "x": 640,
-   "y": 574
+   "y": 574,
+   "harbor": null,
+   "town": "tidegate"
   },
   {
    "text": "Kingdom 6",
    "seat": "kawayan",
    "x": 815,
-   "y": 380
+   "y": 380,
+   "harbor": null,
+   "town": "kawayan"
   },
   {
    "text": "Kingdom 7",
@@ -648,7 +660,9 @@
    "y": 405,
    "icon": "leaf",
    "crest": "#5a9a5a",
-   "name": "Jade"
+   "name": "Jade",
+   "harbor": "nanhai_harbor",
+   "town": "dragons_reach"
   },
   {
    "text": "Kingdom 9",
@@ -657,13 +671,17 @@
    "y": 196,
    "icon": "gem",
    "crest": "#8a9ab8",
-   "name": "Platinum"
+   "name": "Platinum",
+   "harbor": "platinum_pier",
+   "town": "platinum_harbor"
   },
   {
    "text": "Kingdom 10",
    "seat": "markmel_city",
    "x": 430,
-   "y": 700
+   "y": 700,
+   "harbor": "melos_harbor_pier",
+   "town": "markmel_city"
   },
   {
    "text": "Uncharted waters",
@@ -1121,14 +1139,20 @@
    "x": 304,
    "y": 145,
    "text": "Heron Passage",
-   "note": "Kingdom 8 to Kingdom 9"
+   "note": "Kingdom 8 to Kingdom 9",
+   "gate": "k9_passage",
+   "quest": "across_shared_sea",
+   "contact": "bo_vesper"
   },
   {
    "id": "southern_lane",
    "x": 306,
    "y": 288,
    "text": "Southern Lane",
-   "note": "Kingdom 9 to the Southern Sea"
+   "note": "Kingdom 9 to the Southern Sea",
+   "gate": "isles_lane_gate",
+   "quest": "southern_charter",
+   "contact": "pell_harrow"
   },
   {
    "id": "southern_sea",
@@ -1141,7 +1165,11 @@
    "x": 277,
    "y": 500,
    "text": "Melos Strait",
-   "note": "The Southern Sea to Kingdom 10"
+   "note": "The Southern Sea to Kingdom 10",
+   "gate": "k10_lane_gate",
+   "quest": "southern_charter",
+   "contact": "pell_harrow",
+   "alt": "The Southern Ferry from the island piers also runs to Melos Harbor."
   }
  ]
 }

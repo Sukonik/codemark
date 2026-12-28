@@ -1,0 +1,589 @@
+{
+ "_note": "v0.46.34.1 (DRAFT). The six neutral towns of the Central Territories: standing orders for reputation, ranks with flags for later levies, supplies and endorsements, and a political lean (Goldleaf, Ivycourt or neutral) once a town knows you. Nobody has to choose a side.",
+ "cooldownDays": 3,
+ "allyAt": 10,
+ "ranks": [
+  {
+   "id": "stranger",
+   "name": "Stranger",
+   "at": 0
+  },
+  {
+   "id": "known",
+   "name": "Known",
+   "at": 10
+  },
+  {
+   "id": "trusted",
+   "name": "Trusted",
+   "at": 30,
+   "flag": "townTrusted_{t}"
+  },
+  {
+   "id": "honored",
+   "name": "Honored",
+   "at": 60,
+   "flag": "townHonored_{t}",
+   "gift": 250
+  }
+ ],
+ "sides": {
+  "goldleaf": "House Goldleaf",
+  "ivycourt": "House Ivycourt",
+  "neutral": "Neutral",
+  "crown": "The Crown"
+ },
+ "ask": "What can the town do for you, and what can you do for the town?",
+ "sideNotYet": "The council does not take sides on a stranger's word. Come back when the town knows you a little better.",
+ "leanLine": {
+  "goldleaf": "For what it is worth, most of us lean toward Goldleaf since the estate ruling.",
+  "ivycourt": "Most of us lean toward Ivycourt since the estate ruling.",
+  "both": "Since you reconciled the houses, nobody here feels they have to choose."
+ },
+ "sideDone": {
+  "goldleaf": "Then Goldleaf it is. The council will say so quietly, and the merchants will say so loudly.",
+  "ivycourt": "Then Ivycourt. The council will take the vote and the forge will take the credit.",
+  "neutral": "Neutral, then. We will trade with everyone and trust no flag too far.",
+  "other": "Understood."
+ },
+ "captainNoAlphas": "Nobody has brought down an Alpha Beast yet. If you do, bring the trophy to Westhaven.",
+ "captainSomeAlphas": "{n} of the five Alpha Beasts have fallen to you. Two thousand eyes on the roads are grateful.",
+ "captainAlphas": "All five Alpha Beasts are down. They are singing about you in three taverns, and I am embarrassed on their behalf.",
+ "towns": [
+  {
+   "id": "greenford",
+   "name": "Greenford",
+   "rep": "tam_reeve",
+   "repName": "Tam Reeve",
+   "captain": "edda_thornfield",
+   "lean": "neutral",
+   "favors": [
+    {
+     "id": "grain",
+     "name": "Granary stock",
+     "items": [
+      "grain"
+     ],
+     "what": "grain",
+     "n": 10,
+     "gold": 40,
+     "rep": 4,
+     "thanks": "Grain for the granary. That will feed six families through the lean week."
+    },
+    {
+     "id": "venison",
+     "name": "Venison for the feast",
+     "items": [
+      "venison",
+      "rabbit_meat"
+     ],
+     "what": "venison or rabbit meat",
+     "n": 3,
+     "gold": 45,
+     "rep": 4,
+     "thanks": "Fresh meat. The inn will be cheering by dusk."
+    }
+   ],
+   "board": "The Greenford notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
+   "greet": {
+    "stranger": [
+     "Tam Reeve of Greenford. The reeve's job is grain, gossip and keeping the bridge dry. I do not know you yet, so I will be polite and quick.",
+     "If you have grain or venison to spare, I can always use it."
+    ],
+    "known": [
+     "Back again. Grain is up, and so are the tempers.",
+     "The town has started to say your name without frowning. That is a good start."
+    ],
+    "trusted": [
+     "You are a friend of Greenford, and the council says so in public. I will say a good word for you at every road.",
+     "Whatever you need, ask. We will do what we can."
+    ],
+    "honored": [
+     "Greenford is in your debt, and we do not forget our debts. I will tell every caravan that Greenford owes you, and I will say it twice.",
+     "If the Territories ever need a voice, the council will say yours."
+    ]
+   },
+   "standing": {
+    "stranger": [
+     "Right now Greenford does not know whether you are a friend or a passing risk. Fill an order or two and that will change."
+    ],
+    "known": [
+     "The market stalls nod to you and the children point. In Greenford, that is a promise of better things."
+    ],
+    "trusted": [
+     "The council trusts you with the east gate key and the harbor board both, which is more than it sounds like. If trouble comes, we will answer when you call."
+    ],
+    "honored": [
+     "There is a seat for you at the council table of Greenford, and nobody would dare say otherwise."
+    ]
+   },
+   "sideAsk": "The council has been arguing about the houses again. Goldleaf, Ivycourt, or neither. Greenford would like your opinion, if you have earned the right to give one.",
+   "bye": "Of course. Greenford will be here.",
+   "captainLines": {
+    "stranger": [
+     "Captain Edda Thornfield, Greenford watch. State your business and keep to the road.",
+     "The grass is long. The frogs are long, too. Keep your eyes open past the bridge."
+    ],
+    "known": [
+     "Captain Edda Thornfield. The watch has noticed you are friendly. Do not let it go to your head.",
+     "Giant frogs have been seen in the south ditch. Very large, very wet."
+    ],
+    "trusted": [
+     "Edda Thornfield. If you hear the east bell, come. The watch will hold the bridge while you do.",
+     "The Alphas are the ones to watch. The rest is only weather."
+    ],
+    "honored": [
+     "Captain Thornfield, at your service. Greenford will turn out for you, and so will I.",
+     "You have done more for this town than any ten captains."
+    ]
+   }
+  },
+  {
+   "id": "ashbridge",
+   "name": "Ashbridge",
+   "rep": "joss_bridgewater",
+   "repName": "Joss Bridgewater",
+   "captain": "corwen_stillwater",
+   "lean": "neutral",
+   "favors": [
+    {
+     "id": "planks",
+     "name": "Bridge planks",
+     "items": [
+      "plank"
+     ],
+     "what": "planks",
+     "n": 4,
+     "gold": 50,
+     "rep": 4,
+     "thanks": "Good planks. The north span has been creaking since spring."
+    },
+    {
+     "id": "hides",
+     "name": "Frog hide ropes",
+     "items": [
+      "giant_frog_hide"
+     ],
+     "what": "giant frog hides",
+     "n": 2,
+     "gold": 60,
+     "rep": 5,
+     "thanks": "Marsh frog hide. Waterproof and tough. It makes the best ferry ropes in the Territories."
+    }
+   ],
+   "board": "The Ashbridge notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
+   "greet": {
+    "stranger": [
+     "Joss Bridgewater of Ashbridge. The bridge wardens hold the toll and the ferry holds the river. I do not know you yet, so I will be polite and quick.",
+     "Planks and frog hide are what we are short of."
+    ],
+    "known": [
+     "Back again. The bridge has held another week. I count that a victory.",
+     "The town has started to say your name without frowning. That is a good start."
+    ],
+    "trusted": [
+     "You are a friend of Ashbridge, and the council says so in public. Every river crossing is a promise we keep for strangers.",
+     "Whatever you need, ask. We will do what we can."
+    ],
+    "honored": [
+     "Ashbridge is in your debt, and we do not forget our debts. I will tell every caravan that Ashbridge owes you, and I will say it twice.",
+     "If the Territories ever need a voice, the council will say yours."
+    ]
+   },
+   "standing": {
+    "stranger": [
+     "Right now Ashbridge does not know whether you are a friend or a passing risk. Fill an order or two and that will change."
+    ],
+    "known": [
+     "The market stalls nod to you and the children point. In Ashbridge, that is a promise of better things."
+    ],
+    "trusted": [
+     "The council trusts you with the east gate key and the harbor board both, which is more than it sounds like. If trouble comes, we will answer when you call."
+    ],
+    "honored": [
+     "There is a seat for you at the council table of Ashbridge, and nobody would dare say otherwise."
+    ]
+   },
+   "sideAsk": "The council has been arguing about the houses again. Goldleaf, Ivycourt, or neither. Ashbridge would like your opinion, if you have earned the right to give one.",
+   "bye": "Of course. Ashbridge will be here.",
+   "captainLines": {
+    "stranger": [
+     "Captain Corwen Stillwater, bridge wardens. Toll is two copper. Questions are free.",
+     "Don't swim the river. There are big things in it."
+    ],
+    "known": [
+     "Stillwater. You have been crossing without trouble. Keep doing that.",
+     "A big frog sits at the marsh edge, loud as a drum. Leave it alone unless you are armed."
+    ],
+    "trusted": [
+     "Stillwater. The wardens will hold the bridge for your people if it ever comes to it.",
+     "Be careful in the Amber Marshes. The bullfrog is not a fable."
+    ],
+    "honored": [
+     "Captain Stillwater. The bridge is yours to cross, free, for as long as I command it.",
+     "Both banks know your name."
+    ]
+   }
+  },
+  {
+   "id": "goldwick",
+   "name": "Goldwick",
+   "rep": "dov_tallyman",
+   "repName": "Dov Tallyman",
+   "captain": "lysa_brightcoin",
+   "lean": "goldleaf",
+   "favors": [
+    {
+     "id": "legs",
+     "name": "Arcade frog legs",
+     "items": [
+      "giant_frog_leg"
+     ],
+     "what": "giant frog legs",
+     "n": 4,
+     "gold": 56,
+     "rep": 4,
+     "thanks": "Frog legs. The arcade will fry them and swear they are chicken."
+    },
+    {
+     "id": "gel",
+     "name": "Golden gel",
+     "items": [
+      "golden_gel"
+     ],
+     "what": "golden gel",
+     "n": 1,
+     "gold": 90,
+     "rep": 6,
+     "thanks": "Golden gel. The jewelers use it as a glaze, and the inn uses it in a dessert I would rather not ask about."
+    }
+   ],
+   "board": "The Goldwick notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
+   "greet": {
+    "stranger": [
+     "Dov Tallyman of Goldwick. The Exchange sets the price of everything between here and the coast. I do not know you yet, so I will be polite and quick.",
+     "Trophies, frog legs and a little golden gel are what the arcade wants this season."
+    ],
+    "known": [
+     "Back again. The arcade is busy and my books are balanced, which is the best a man can hope for.",
+     "The town has started to say your name without frowning. That is a good start."
+    ],
+    "trusted": [
+     "You are a friend of Goldwick, and the council says so in public. A friend with good goods is worth more than a mountain of coin.",
+     "Whatever you need, ask. We will do what we can."
+    ],
+    "honored": [
+     "Goldwick is in your debt, and we do not forget our debts. I will tell every caravan that Goldwick owes you, and I will say it twice.",
+     "If the Territories ever need a voice, the council will say yours."
+    ]
+   },
+   "standing": {
+    "stranger": [
+     "Right now Goldwick does not know whether you are a friend or a passing risk. Fill an order or two and that will change."
+    ],
+    "known": [
+     "The market stalls nod to you and the children point. In Goldwick, that is a promise of better things."
+    ],
+    "trusted": [
+     "The council trusts you with the east gate key and the harbor board both, which is more than it sounds like. If trouble comes, we will answer when you call."
+    ],
+    "honored": [
+     "There is a seat for you at the council table of Goldwick, and nobody would dare say otherwise."
+    ]
+   },
+   "sideAsk": "The council has been arguing about the houses again. Goldleaf, Ivycourt, or neither. Goldwick would like your opinion, if you have earned the right to give one.",
+   "bye": "Of course. Goldwick will be here.",
+   "captainLines": {
+    "stranger": [
+     "Captain Lysa Brightcoin, Goldwick watch. We guard the coin and the people who carry it.",
+     "Pri Goldleaf's name is good on this street. Keep it that way."
+    ],
+    "known": [
+     "Brightcoin. The merchants have taken a liking to you. That is not nothing.",
+     "Slimes have been in the grain cart again. Harmless, but sticky."
+    ],
+    "trusted": [
+     "Brightcoin. The watch will clear a road for your goods, any hour.",
+     "The King Slime is rumored to have a crown of gel. I do not want to know."
+    ],
+    "honored": [
+     "Captain Brightcoin. Goldwick will bar its gates for nobody but your enemies.",
+     "I will tell Pri you stood for us. She will want to give you a discount on everything."
+    ]
+   }
+  },
+  {
+   "id": "westhaven",
+   "name": "Westhaven",
+   "rep": "ruth_waymark",
+   "repName": "Ruth Waymark",
+   "captain": "rhea_longmile",
+   "lean": "neutral",
+   "favors": [
+    {
+     "id": "hides",
+     "name": "Map-case hides",
+     "items": [
+      "hide"
+     ],
+     "what": "hides",
+     "n": 4,
+     "gold": 48,
+     "rep": 4,
+     "thanks": "Tough hide. The map-room will turn it into cases that survive a flood."
+    },
+    {
+     "id": "trophy",
+     "name": "A hunter's trophy",
+     "items": [
+      "alpha_trophy_wolf",
+      "alpha_trophy_boar",
+      "alpha_trophy_bear",
+      "alpha_trophy_frog",
+      "alpha_trophy_slime"
+     ],
+     "what": "Alpha trophy",
+     "n": 1,
+     "gold": 200,
+     "rep": 10,
+     "thanks": "An Alpha trophy! The whole town will want to see it. You have made the road safer for everyone."
+    }
+   ],
+   "board": "The Westhaven notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
+   "greet": {
+    "stranger": [
+     "Ruth Waymark of Westhaven. Westhaven is the last warm lamp before the wild country. I do not know you yet, so I will be polite and quick.",
+     "Hides and trophies are what the roads need, and the map-room pays for both."
+    ],
+    "known": [
+     "Back again. Maps are drawn, supplies are packed and the weather is only mildly insulting.",
+     "The town has started to say your name without frowning. That is a good start."
+    ],
+    "trusted": [
+     "You are a friend of Westhaven, and the council says so in public. Every traveler who passes here is a story, and yours is getting long.",
+     "Whatever you need, ask. We will do what we can."
+    ],
+    "honored": [
+     "Westhaven is in your debt, and we do not forget our debts. I will tell every caravan that Westhaven owes you, and I will say it twice.",
+     "If the Territories ever need a voice, the council will say yours."
+    ]
+   },
+   "standing": {
+    "stranger": [
+     "Right now Westhaven does not know whether you are a friend or a passing risk. Fill an order or two and that will change."
+    ],
+    "known": [
+     "The market stalls nod to you and the children point. In Westhaven, that is a promise of better things."
+    ],
+    "trusted": [
+     "The council trusts you with the east gate key and the harbor board both, which is more than it sounds like. If trouble comes, we will answer when you call."
+    ],
+    "honored": [
+     "There is a seat for you at the council table of Westhaven, and nobody would dare say otherwise."
+    ]
+   },
+   "sideAsk": "The council has been arguing about the houses again. Goldleaf, Ivycourt, or neither. Westhaven would like your opinion, if you have earned the right to give one.",
+   "bye": "Of course. Westhaven will be here.",
+   "captainLines": {
+    "stranger": [
+     "Captain Rhea Longmile, Westhaven watch. Out past the lamp, the road belongs to the wild.",
+     "Greyfang the wolf hunts at dusk on the east plains. Do not be on the plains at dusk."
+    ],
+    "known": [
+     "Longmile. People say you have the stomach for the wild. That is either a compliment or a warning.",
+     "Tuskbreaker the boar lives in the silverwood. It has a bad temper and a good memory."
+    ],
+    "trusted": [
+     "Longmile. The road to the east is clear of trouble because of people like you. I will send a rider if it changes.",
+     "The Harvest Altar is quiet this season. That is good news, mostly."
+    ],
+    "honored": [
+     "Captain Longmile. Westhaven's lamp burns for you. The watch will walk any road with you.",
+     "Ironpaw the bear is the last of the five Alphas I fear. I hope you never meet."
+    ]
+   }
+  },
+  {
+   "id": "oakmere",
+   "name": "Oakmere",
+   "rep": "ned_oakley",
+   "repName": "Ned Oakley",
+   "captain": "orrin_lakeshaw",
+   "lean": "goldleaf",
+   "favors": [
+    {
+     "id": "grain",
+     "name": "Millpond grain",
+     "items": [
+      "grain"
+     ],
+     "what": "grain",
+     "n": 8,
+     "gold": 38,
+     "rep": 4,
+     "thanks": "Good grain. The mill will turn it into bread by tomorrow."
+    },
+    {
+     "id": "honey",
+     "name": "Muster honey",
+     "items": [
+      "honey",
+      "floral_honey"
+     ],
+     "what": "honey",
+     "n": 2,
+     "gold": 52,
+     "rep": 4,
+     "thanks": "Honey for the muster tea. The drill sergeant will be almost cheerful."
+    }
+   ],
+   "board": "The Oakmere notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
+   "greet": {
+    "stranger": [
+     "Ned Oakley of Oakmere. The muster hall keeps the lake road and the mill keeps the town fed. I do not know you yet, so I will be polite and quick.",
+     "Grain for the mill and honey for the muster are always welcome."
+    ],
+    "known": [
+     "Back again. The lake is calm, the mill is humming and the muster is drilled. A good week.",
+     "The town has started to say your name without frowning. That is a good start."
+    ],
+    "trusted": [
+     "You are a friend of Oakmere, and the council says so in public. If the Territories ever need a militia, I know where to find fifty good people.",
+     "Whatever you need, ask. We will do what we can."
+    ],
+    "honored": [
+     "Oakmere is in your debt, and we do not forget our debts. I will tell every caravan that Oakmere owes you, and I will say it twice.",
+     "If the Territories ever need a voice, the council will say yours."
+    ]
+   },
+   "standing": {
+    "stranger": [
+     "Right now Oakmere does not know whether you are a friend or a passing risk. Fill an order or two and that will change."
+    ],
+    "known": [
+     "The market stalls nod to you and the children point. In Oakmere, that is a promise of better things."
+    ],
+    "trusted": [
+     "The council trusts you with the east gate key and the harbor board both, which is more than it sounds like. If trouble comes, we will answer when you call."
+    ],
+    "honored": [
+     "There is a seat for you at the council table of Oakmere, and nobody would dare say otherwise."
+    ]
+   },
+   "sideAsk": "The council has been arguing about the houses again. Goldleaf, Ivycourt, or neither. Oakmere would like your opinion, if you have earned the right to give one.",
+   "bye": "Of course. Oakmere will be here.",
+   "captainLines": {
+    "stranger": [
+     "Captain Orrin Lakeshaw, Oakmere muster. We train every dawn. Join us or stay out of the road.",
+     "The lake is deep. Don't fish where the reeds are tall; the frogs do not share."
+    ],
+    "known": [
+     "Lakeshaw. The muster has seen you at the mill. That is a start.",
+     "The militia could use a few more spears. If the Territories ever need them, we will be ready."
+    ],
+    "trusted": [
+     "Lakeshaw. Fifty spears, drilled and willing, if you ever call.",
+     "The ruins at the Milestones are quiet. I hope they stay that way."
+    ],
+    "honored": [
+     "Captain Lakeshaw. Oakmere's muster is yours to call, in the name of peace.",
+     "I would rather follow you than most kings."
+    ]
+   }
+  },
+  {
+   "id": "silverbrook",
+   "name": "Silverbrook",
+   "rep": "hild_forgewright",
+   "repName": "Hild Forgewright",
+   "captain": "hester_ironvale",
+   "lean": "ivycourt",
+   "favors": [
+    {
+     "id": "bars",
+     "name": "Forge iron",
+     "items": [
+      "iron_bar"
+     ],
+     "what": "iron bars",
+     "n": 3,
+     "gold": 54,
+     "rep": 4,
+     "thanks": "Iron bars. The forge was down to its last ingots."
+    },
+    {
+     "id": "stones",
+     "name": "Whetstones",
+     "items": [
+      "whetstone"
+     ],
+     "what": "whetstones",
+     "n": 2,
+     "gold": 50,
+     "rep": 4,
+     "thanks": "Whetstones. Every blade in the Territories is thanking you."
+    }
+   ],
+   "board": "The Silverbrook notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
+   "greet": {
+    "stranger": [
+     "Hild Forgewright of Silverbrook. The forges of Silverbrook arm half the Territories and answer to nobody. I do not know you yet, so I will be polite and quick.",
+     "Iron bars and whetstones keep the fires lit."
+    ],
+    "known": [
+     "Back again. The forge is hot, the orders are in and the Ivycourts are leaving us alone. A good season.",
+     "The town has started to say your name without frowning. That is a good start."
+    ],
+    "trusted": [
+     "You are a friend of Silverbrook, and the council says so in public. A smith who owes you is a smith who sharpens your sword for free.",
+     "Whatever you need, ask. We will do what we can."
+    ],
+    "honored": [
+     "Silverbrook is in your debt, and we do not forget our debts. I will tell every caravan that Silverbrook owes you, and I will say it twice.",
+     "If the Territories ever need a voice, the council will say yours."
+    ]
+   },
+   "standing": {
+    "stranger": [
+     "Right now Silverbrook does not know whether you are a friend or a passing risk. Fill an order or two and that will change."
+    ],
+    "known": [
+     "The market stalls nod to you and the children point. In Silverbrook, that is a promise of better things."
+    ],
+    "trusted": [
+     "The council trusts you with the east gate key and the harbor board both, which is more than it sounds like. If trouble comes, we will answer when you call."
+    ],
+    "honored": [
+     "There is a seat for you at the council table of Silverbrook, and nobody would dare say otherwise."
+    ]
+   },
+   "sideAsk": "The council has been arguing about the houses again. Goldleaf, Ivycourt, or neither. Silverbrook would like your opinion, if you have earned the right to give one.",
+   "bye": "Of course. Silverbrook will be here.",
+   "captainLines": {
+    "stranger": [
+     "Captain Hester Ironvale, Silverbrook watch. The forges are hot and the guards are touchier.",
+     "Ivycourt Manor is on the hill. They are polite. They are also watching."
+    ],
+    "known": [
+     "Ironvale. The smiths have mentioned you. They never mention anyone.",
+     "Slimes in the slag ditch again. Harmless, but they ruin good boots."
+    ],
+    "trusted": [
+     "Ironvale. The watch will stand with the forge, and with you, if the wall goes up.",
+     "Armor rolls out of here by the cartload. If it ever has to go to war, I want to know whose war it is."
+    ],
+    "honored": [
+     "Captain Ironvale. Silverbrook's forges will arm your cause for the cost of the iron.",
+     "You are the only outsider I have ever invited to the guard's table."
+    ]
+   }
+  }
+ ],
+ "future": [
+  "military recruitment (levies)",
+  "supplies",
+  "royal treasury and commerce",
+  "political endorsements",
+  "allegiance in the continental war"
+ ]
+}
