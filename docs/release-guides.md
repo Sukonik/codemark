@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Gold, Blood and Honor (v0.46.30)
+
+Gold, Blood and Honor.
+
 ## The Champions of Markmel (v0.46.29)
 
 The Champions of Markmel.
