@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.46.34 The Wild Crownlands** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.34/) · [guide](release-guides.md#the-wild-crownlands-v04634)) 2026-12-28. v0.46.34: The Wild Crownlands.
+
 **v0.46.33 Liberation of Mori** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.33/) · [guide](release-guides.md#liberation-of-mori-v04633)) 2026-12-28. v0.46.33: Liberation of Mori.
 
 **v0.46.32 The Six Rift Trials** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.32/) · [guide](release-guides.md#the-six-rift-trials-v04632)) 2026-12-28. v0.46.32: The Six Rift Trials.
@@ -940,7 +942,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.46.33) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.46.34) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.46.34** The Wild Crownlands | 2026-12-28 | The Wild Crownlands: wildlife, slimes, giant frogs, five Alpha Beasts, six ruins and Rune Guild hunting contracts | [Play](https://sukonik.github.io/codemark/versions/v0.46.34/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.34/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.46.33** Liberation of Mori | 2026-12-28 | Liberation of Mori: the occupation, the resistance, the stronghold battles and a free island | [Play](https://sukonik.github.io/codemark/versions/v0.46.33/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.33/m/) | [source](https://github.com/Sukonik/codemark/commit/d36236d) |
 | **v0.46.32** The Six Rift Trials | 2026-12-28 | The Six Rift Trials: real-time duels, six recruitable Guardians, guild facilities, the Dina and Cam trial | [Play](https://sukonik.github.io/codemark/versions/v0.46.32/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.32/m/) | [source](https://github.com/Sukonik/codemark/commit/cc0df72) |
 | **v0.46.31** The Rift Guild | 2026-12-28 | The Rift Guild: southern Mori settlement, the six Guardians, the Zelt Embassy and the registrar | [Play](https://sukonik.github.io/codemark/versions/v0.46.31/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.31/m/) | [source](https://github.com/Sukonik/codemark/commit/4ab764f) |
