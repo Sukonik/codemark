@@ -148,6 +148,7 @@ function defaults() {
     tidelove: { promised: false, gifts: [], cass: 0 },
     mansion: { stage: 0, path: null, funds: 0, guests: 0 },   // v0.16.3: Nissa's dream (0 untold, 1 told, 2 saving together, 3 bought) and people sheltered there   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
+    central: { rep: {}, cool: {}, ally: {}, honored: {} },   // v0.46.34.1: the six neutral towns of the Central Territories
     mori: { state: 'free', first: 0, due: 0, warned: false, tier: '', hostile: [], down: {}, joined: {}, day: 0 },   // v0.46.33: Mori free, occupied or liberated
     rift: { trials: {}, duo: { wins: 0, losses: 0 }, trained: {} },   // v0.46.32: the Rift Trial Ledger
     jon: { courier: false, state: 'idle', nextDay: 0, dueAt: 0, fights: 0, wins: 0, losses: 0, friend: null, friendAsked: false, destLogged: false, duels: {} },   // v0.23.3 (duels: v0.23.5, wand duels at the Spark Wands Hall): the first encounter with Jon Saphir (data/jon.json)
@@ -4929,6 +4930,28 @@ export function moriDue() {   // the day the occupation lands: about five days a
   if (S.flags.riftAllSix && m.due > S.time.day + 1) m.due = S.time.day + 1;
   if (!m.warned && S.time.day >= m.due - 2) { m.warned = true; addMail('mori_warning', 'Jin Matchwell', 'Southern Mori', 'A word of warning', "The Representative has been counting ships in the strait and asking me for the ledger's keys. I do not like it. If you have friends you want beside you, speak to them soon. Jin."); }
   return S.time.day >= m.due;
+}
+// ---- v0.46.34.1 The Six Neutral Towns: regional reputation, standing orders, allegiances (data/central.json)
+export const centralRep = t => (S.central?.rep?.[t] || 0);
+export const centralRank = t => { const r = centralRep(t), k = D.central.ranks; let out = k[0]; for (const x of k) if (r >= x.at) out = x; return out; };
+export function centralFavorWhy(t, f) {
+  const c = (S.central ||= { rep: {}, cool: {}, ally: {}, honored: {} }), last = c.cool[t + ':' + f.id]; if (last != null && S.time.day - last < D.central.cooldownDays) return `Done. Again in ${D.central.cooldownDays - (S.time.day - last)} day${D.central.cooldownDays - (S.time.day - last) === 1 ? '' : 's'}`;
+  const have = f.items.reduce((a, i) => a + (S.inv[i] || 0), 0); return have >= f.n ? '' : `Needs ${f.n} ${f.what} (you have ${have})`;
+}
+export function centralDeliver(t, fid) {
+  const T_ = D.central.towns.find(x => x.id === t), f = T_?.favors.find(x => x.id === fid); if (!f || centralFavorWhy(t, f)) return null;
+  let need = f.n; for (const i of [...f.items].sort((a, b) => (item(a)?.value || 0) - (item(b)?.value || 0))) { const k = Math.min(need, S.inv[i] || 0); if (k) { take(i, k); need -= k; } }
+  S.gold += f.gold; S.stats.earned += f.gold; S.central.cool[t + ':' + f.id] = S.time.day; const before = centralRank(t).id; S.central.rep[t] = centralRep(t) + f.rep;
+  const rank = centralRank(t); if (rank.id !== before) { logEvent(`${T_.name} now holds you as ${rank.name}`); if (rank.flag) S.flags[rank.flag.replace('{t}', t)] = true; if (rank.gift && !S.central.honored[t]) { S.central.honored[t] = true; S.gold += rank.gift; addMail('central_' + t, T_.repName, T_.name, `${T_.name} honors you`, `The council has voted. ${T_.name} will remember what you did. A purse of ${rank.gift} gold is on its way with this letter. ${T_.repName}.`); } }
+  if (Object.keys(S.central.honored).length >= 3) S.flags.centralFriend = true;
+  logEvent(`Filled a standing order for ${T_.name} (${f.gold} gold)`); emit('gold'); checkDeeds(); autosave(); return { gold: f.gold, rep: f.rep, rank, up: rank.id !== before };
+}
+export function centralLean(t) {   // where the town leans before you speak to it: the estate dispute you settled in v0.46.30
+  const L = D.central.towns.find(x => x.id === t)?.lean; if (!L) return 'neutral'; if (S.flags.housesReconciled) return 'both'; if (S.flags.claim_goldleaf) return L === 'goldleaf' ? 'goldleaf' : 'neutral'; if (S.flags.claim_ivycourt) return L === 'ivycourt' ? 'ivycourt' : 'neutral'; return 'neutral';
+}
+export function centralChoose(t, side) {
+  const c = (S.central ||= { rep: {}, cool: {}, ally: {}, honored: {} }), T_ = D.central.towns.find(x => x.id === t); if (!T_ || centralRep(t) < D.central.allyAt) return false;
+  const prev = c.ally[t]; if (prev) delete S.flags[`townAlly_${t}_${prev}`]; c.ally[t] = side; S.flags[`townAlly_${t}_${side}`] = true; logEvent(`${T_.name} now stands ${side === 'neutral' ? 'neutral' : 'with ' + (D.central.sides[side] || side)}`); autosave(); return true;
 }
 export function riftTrain(sg) {   // v0.46.32: the guild's facilities, once a day each (xp, or a full rest)
   const R = (S.rift ||= { trials: {}, duo: { wins: 0, losses: 0 }, trained: {} }); if (R.trained[sg.id] === S.time.day) return { ok: false };

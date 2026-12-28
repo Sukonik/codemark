@@ -28803,6 +28803,138 @@
      ]
     }
    ]
+  },
+  {
+   "id": "edda_thornfield",
+   "name": "Captain Edda Thornfield",
+   "x": 618,
+   "y": 714,
+   "cloak": "#4a7a4a",
+   "skin": "#e0b898",
+   "role": "Captain of the Greenford watch",
+   "where": "Greenford, Central Territories",
+   "lines": [
+    "Captain Edda Thornfield, Greenford watch. State your business and keep to the road.",
+    "The grass is long. The frogs are long, too. Keep your eyes open past the bridge.",
+    "Captain Edda Thornfield. The watch has noticed you are friendly. Do not let it go to your head."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Captain of the Greenford watch. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Central Territories town guard"
+  },
+  {
+   "id": "corwen_stillwater",
+   "name": "Captain Corwen Stillwater",
+   "x": 550,
+   "y": 744,
+   "cloak": "#3a5a7a",
+   "skin": "#d8a878",
+   "role": "Captain of the Ashbridge watch",
+   "where": "Ashbridge, Central Territories",
+   "lines": [
+    "Captain Corwen Stillwater, bridge wardens. Toll is two copper. Questions are free.",
+    "Don't swim the river. There are big things in it.",
+    "Stillwater. You have been crossing without trouble. Keep doing that."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Captain of the Ashbridge watch. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Central Territories town guard"
+  },
+  {
+   "id": "lysa_brightcoin",
+   "name": "Captain Lysa Brightcoin",
+   "x": 552,
+   "y": 795,
+   "cloak": "#8a7a2a",
+   "skin": "#e0b898",
+   "role": "Captain of the Goldwick watch",
+   "where": "Goldwick, Central Territories",
+   "lines": [
+    "Captain Lysa Brightcoin, Goldwick watch. We guard the coin and the people who carry it.",
+    "Pri Goldleaf's name is good on this street. Keep it that way.",
+    "Brightcoin. The merchants have taken a liking to you. That is not nothing."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Captain of the Goldwick watch. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Central Territories town guard"
+  },
+  {
+   "id": "rhea_longmile",
+   "name": "Captain Rhea Longmile",
+   "x": 570,
+   "y": 776,
+   "cloak": "#5a5a6a",
+   "skin": "#e0b898",
+   "role": "Captain of the Westhaven watch",
+   "where": "Westhaven, Central Territories",
+   "lines": [
+    "Captain Rhea Longmile, Westhaven watch. Out past the lamp, the road belongs to the wild.",
+    "Greyfang the wolf hunts at dusk on the east plains. Do not be on the plains at dusk.",
+    "Longmile. People say you have the stomach for the wild. That is either a compliment or a warning."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Captain of the Westhaven watch. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Central Territories town guard"
+  },
+  {
+   "id": "orrin_lakeshaw",
+   "name": "Captain Orrin Lakeshaw",
+   "x": 692,
+   "y": 759,
+   "cloak": "#4a6a8a",
+   "skin": "#d8a878",
+   "role": "Captain of the Oakmere watch",
+   "where": "Oakmere, Central Territories",
+   "lines": [
+    "Captain Orrin Lakeshaw, Oakmere muster. We train every dawn. Join us or stay out of the road.",
+    "The lake is deep. Don't fish where the reeds are tall; the frogs do not share.",
+    "Lakeshaw. The muster has seen you at the mill. That is a start."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Captain of the Oakmere watch. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Central Territories town guard"
+  },
+  {
+   "id": "hester_ironvale",
+   "name": "Captain Hester Ironvale",
+   "x": 698,
+   "y": 820,
+   "cloak": "#5a5a62",
+   "skin": "#e0b898",
+   "role": "Captain of the Silverbrook watch",
+   "where": "Silverbrook, Central Territories",
+   "lines": [
+    "Captain Hester Ironvale, Silverbrook watch. The forges are hot and the guards are touchier.",
+    "Ivycourt Manor is on the hill. They are polite. They are also watching.",
+    "Ironvale. The smiths have mentioned you. They never mention anyone."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Captain of the Silverbrook watch. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Central Territories town guard"
   }
  ]
 }

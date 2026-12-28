@@ -106,5 +106,37 @@
   "ona_goldleaf": "The Knight Queen",
   "pri_goldleaf": "The Golden Queen",
   "_note": "All four stay eligible through the established romance and royal ascension systems. Their allegiance in the continental war will depend on their relationship with the player and the estate outcome."
+ },
+ "towns": {
+  "greenford": {
+   "rep": "tam_reeve",
+   "captain": "edda_thornfield",
+   "lean": "neutral"
+  },
+  "ashbridge": {
+   "rep": "joss_bridgewater",
+   "captain": "corwen_stillwater",
+   "lean": "neutral"
+  },
+  "goldwick": {
+   "rep": "dov_tallyman",
+   "captain": "lysa_brightcoin",
+   "lean": "goldleaf"
+  },
+  "westhaven": {
+   "rep": "ruth_waymark",
+   "captain": "rhea_longmile",
+   "lean": "neutral"
+  },
+  "oakmere": {
+   "rep": "ned_oakley",
+   "captain": "orrin_lakeshaw",
+   "lean": "goldleaf"
+  },
+  "silverbrook": {
+   "rep": "hild_forgewright",
+   "captain": "hester_ironvale",
+   "lean": "ivycourt"
+  }
  }
 }

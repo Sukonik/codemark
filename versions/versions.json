@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.46.34.1",
+   "name": "The Six Neutral Towns",
+   "date": "2026-12-28",
+   "commit": "ede5b7f",
+   "summary": "Greenford, Ashbridge, Goldwick, Westhaven, Oakmere and Silverbrook now have a place in the Territories' politics. Fill each town's standing orders to earn its trust, hear its guard captain's report on the roads and the Alpha Beasts, and once a town knows you, nudge where it leans: House Goldleaf, House Ivycourt, or neither. Three honored towns earn you the Friend of the Territories deed.",
+   "highlights": [
+    "Six neutral towns with representatives, guard captains and notice boards",
+    "Standing orders: items for gold and regional reputation, from Stranger to Honored",
+    "Honored towns send a gift and a letter; three earn the Friend of the Territories deed",
+    "A political lean for each town, shaped by how you settled the Disputed Estate, never forced",
+    "Reputation and allegiance saved for later levies, supplies, treasury and war",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "rep-menu-desktop.png",
+    "allegiance-desktop.png",
+    "captain-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.34",
    "name": "The Wild Crownlands",
    "date": "2026-12-28",

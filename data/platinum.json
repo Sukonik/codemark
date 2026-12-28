@@ -2060,6 +2060,66 @@
     "A grassy mound with a low stone door, carved with a crest of ivy and a gold ring. The door is bricked up. Fresh flowers lie in front of it.",
     "A small iron plate: HERE LIES THE FIRST OF THE HOUSES. LET THEM ARGUE ABOVE, AND REST BELOW."
    ]
+  },
+  {
+   "id": "sign_central_greenford",
+   "x": 613,
+   "y": 712,
+   "title": "Greenford notice board",
+   "lines": [
+    "The Greenford notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
+    "Beneath it, in a hand that has written the same note many times: Standing orders are taken at the representative's door. Fair price, fair standing."
+   ]
+  },
+  {
+   "id": "sign_central_ashbridge",
+   "x": 545,
+   "y": 742,
+   "title": "Ashbridge notice board",
+   "lines": [
+    "The Ashbridge notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
+    "Beneath it, in a hand that has written the same note many times: Standing orders are taken at the representative's door. Fair price, fair standing."
+   ]
+  },
+  {
+   "id": "sign_central_goldwick",
+   "x": 539,
+   "y": 795,
+   "title": "Goldwick notice board",
+   "lines": [
+    "The Goldwick notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
+    "Beneath it, in a hand that has written the same note many times: Standing orders are taken at the representative's door. Fair price, fair standing."
+   ]
+  },
+  {
+   "id": "sign_central_westhaven",
+   "x": 557,
+   "y": 776,
+   "title": "Westhaven notice board",
+   "lines": [
+    "The Westhaven notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
+    "Beneath it, in a hand that has written the same note many times: Standing orders are taken at the representative's door. Fair price, fair standing."
+   ]
+  },
+  {
+   "id": "sign_central_oakmere",
+   "x": 687,
+   "y": 757,
+   "title": "Oakmere notice board",
+   "lines": [
+    "The Oakmere notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
+    "Beneath it, in a hand that has written the same note many times: Standing orders are taken at the representative's door. Fair price, fair standing."
+   ]
+  },
+  {
+   "id": "sign_central_silverbrook",
+   "x": 685,
+   "y": 820,
+   "title": "Silverbrook notice board",
+   "lines": [
+    "The Silverbrook notice board. Posted bounties: slimes in the grass, giant frogs by the water, and five Alpha Beasts in the Territories. Rune Guild survey contracts at the Ruin Recovery Office.",
+    "Beneath it, in a hand that has written the same note many times: Standing orders are taken at the representative's door. Fair price, fair standing."
+   ]
   }
  ],
  "stones": [

@@ -22,6 +22,7 @@ import * as C from './controls.js';
 import * as Music from './music.js';
 import { jonWatch, jonLost, duelTalk } from './jon.js';
 import { riftTalk, moriWatch } from './rift.js';
+import { centralTalk } from './central.js';
 import { k7Talk, k7React } from './k7story.js';
 import { goldenInherit } from './inherit.js';
 import { manorTalk } from './manors.js';
@@ -2164,6 +2165,7 @@ export class WorldScene extends Phaser.Scene {
     if (goldenInherit(this, n)) return;   // v0.38.14
     if (residentTalk(this, n)) return;   // v0.38.16
     if (k7React(this, n)) return;   // v0.38.10   // v0.38.6: Alex and Jon in the lair
+    if (centralTalk(this, n)) return;   // v0.46.34.1: the six neutral towns
     if (riftTalk(this, n)) return;   // v0.46.32: the Rift Trial Ledger
     if (duelTalk(this, n)) return;   // v0.23.5: wand duels
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
