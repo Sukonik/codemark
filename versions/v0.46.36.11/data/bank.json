@@ -1,0 +1,64 @@
+{
+ "_note": "v0.45.2 (DRAFT). The two Jade banking branches you own after the Bank Owner quest. Income comes from interest on loans and fees, minus salaries and now and then a bad loan. Edit numbers here, not in code.",
+ "branches": [
+  {
+   "id": "nanhai",
+   "short": "Nanhai",
+   "name": "Nanhai Exchange Bank",
+   "npc": "lian_quill",
+   "deposits0": 14000,
+   "growth": 0.004,
+   "base": 40
+  },
+  {
+   "id": "landing",
+   "short": "Landing",
+   "name": "Jade Landing Counting House",
+   "npc": "tai_ledgewood",
+   "deposits0": 9000,
+   "growth": 0.005,
+   "base": 30
+  }
+ ],
+ "params": {
+  "loanRatio": 0.62,
+  "reserveRatio": 0.25,
+  "dailyRate": 0.0085,
+  "feeRate": 0.0006,
+  "feeBase": 20,
+  "salary": 55,
+  "managerSalary": 45,
+  "defaultChance": 0.1,
+  "defaultMin": 0.01,
+  "defaultMax": 0.03,
+  "drawerDays": 10,
+  "selfBonus": 0.15,
+  "visitDays": 3,
+  "loanMove": 0.1,
+  "managerShare": 0.8,
+  "switchDays": 2,
+  "moveStep": 500,
+  "magnateAt": 25000
+ },
+ "modes": {
+  "self": {
+   "name": "Run it yourself",
+   "blurb": "Profit builds up in each branch drawer (up to ten days). Collect it at the branch. Visit a branch every three days and it earns 15 percent more."
+  },
+  "manager": {
+   "name": "Keep the managers",
+   "blurb": "Each manager runs their branch and sends 80 percent of the profit to your purse at dawn. You can still open the ledger and move reserves."
+  }
+ },
+ "text": {
+  "claim": [
+   "Lian Quill closes the ledger and folds her hands. 'The papers are in order. Both branches are yours: this one and the Counting House at Jade Landing.'",
+   "'You may run them yourself, or keep the managers and take your share at dawn. You can change your mind later, with a short handover.'"
+  ],
+  "claimed": "You own the Jade banks. Bank Owner crest earned.",
+  "visit": "Lian Quill nods. 'The ledger, Owner.'",
+  "visit2": "Tai Ledgewood slides the ledger across. 'Owner. The numbers are honest, which is more than I can say for the weather.'",
+  "badloan": "A loan at {branch} went bad: {n} gold written off.",
+  "magnate": "Your banks have earned {n} gold in all. The papers call you a Banking Magnate."
+ }
+}

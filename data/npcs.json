@@ -23693,6 +23693,143 @@
        "I am not cleared and I am not angry at you. I am angry at them, and I am not forgiving anyone yet. Nobody should ask me to. Take care of what you hold."
       ]
      ]
+    },
+    {
+     "if": [
+      "kirOffered"
+     ],
+     "unless": [
+      "kirTem"
+     ],
+     "prompt": "Tem wants to know whether Kiriya spoke of her.",
+     "lines": [
+      [
+       "Tem Ogi",
+       "You were at Black Pine House. I heard. Did he mention my name?"
+      ]
+     ],
+     "choices": [
+      {
+       "id": "true",
+       "label": "He said he would negotiate your exoneration",
+       "sub": "The truth",
+       "set": [
+        "kirTem",
+        "kirTemTrue",
+        "kirTemHandover"
+       ],
+       "kiriya": {
+        "who": "tem",
+        "how": "truth",
+        "text": "You told Tem that Kiriya offered to negotiate her public exoneration."
+       },
+       "log": "Told Tem what Kiriya said about her",
+       "lines": [
+        [
+         "Tem Ogi",
+         "Negotiate. Not offer. He treats my name like a coin he has not decided to spend. And he knows too much about that shipment for an ordinary merchant."
+        ],
+        [
+         "Tem Ogi",
+         "I do not trust Mari's explanation. I do not trust him either. I will help you rebuild the handover and name who was standing on the pier. I am not going to assume Henri is guilty without proof. He stood by me when no one else did."
+        ]
+       ]
+      },
+      {
+       "id": "nothing",
+       "label": "He did not mention you",
+       "sub": "Spare her the insult",
+       "set": [
+        "kirTem",
+        "kirTemNothing",
+        "kirTemHandover"
+       ],
+       "kiriya": {
+        "who": "tem",
+        "how": "nothing",
+        "text": "You told Tem that Kiriya never mentioned her."
+       },
+       "log": "Told Tem Kiriya never mentioned her",
+       "lines": [
+        [
+         "Tem Ogi",
+         "Nothing. After what he did to my name. He is either very cautious or very certain. Either is worth knowing."
+        ],
+        [
+         "Tem Ogi",
+         "I will help you rebuild the handover and name who was on the pier. I will not assume Henri is guilty without proof."
+        ]
+       ]
+      },
+      {
+       "id": "more",
+       "label": "He promised to clear you completely",
+       "sub": "Not what he said",
+       "set": [
+        "kirTem",
+        "kirTemMisled"
+       ],
+       "kiriya": {
+        "who": "tem",
+        "how": "misled",
+        "text": "You told Tem that Kiriya promised to clear her completely."
+       },
+       "log": "Told Tem Kiriya promised more than he did",
+       "lines": [
+        [
+         "Tem Ogi",
+         "Completely. In so many words. Then I will hold him to it. And if he did not say it, I will hold you to it."
+        ],
+        [
+         "Tem Ogi",
+         "I will keep an eye on you both."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "if": [
+      "kirAccepted"
+     ],
+     "unless": [
+      "kirTemResents"
+     ],
+     "set": [
+      "kirTemResents"
+     ],
+     "lines": [
+      [
+       "Tem Ogi",
+       "You signed with him. With the man who framed me. I will not pretend that is not what it looks like."
+      ],
+      [
+       "Tem Ogi",
+       "Do not tell me it is for my sake. My suffering is not a coin you get to spend."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "price_of_a_crown",
+      2
+     ],
+     "unless": [
+      "priceTem"
+     ],
+     "set": [
+      "priceTem"
+     ],
+     "lines": [
+      [
+       "Tem Ogi",
+       "Ray's question. Here is my transport agreement, the original, with the estate's seal. The accusation says I was paid to look away. The agreement says I was paid to escort ordinary supplies, and nothing else. Someone altered the second page."
+      ],
+      [
+       "Tem Ogi",
+       "Take it. I would like it read aloud one day."
+      ]
+     ]
     }
    ],
    "questChain": [
@@ -24387,6 +24524,28 @@
       [
        "Percy Vane",
        "Please do not tell the Queen I said so. She has enough on her mind. Ask Rachel Greenstone. She keeps a second map of this court."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "price_of_a_crown",
+      1
+     ],
+     "unless": [
+      "priceMari"
+     ],
+     "set": [
+      "priceMari"
+     ],
+     "lines": [
+      [
+       "Percy Vane",
+       "Ray Mercer sent you? He is a careful man. Here are the complaints against Black Pine House. There were four. All four were closed within a week, by a royal instruction that carried the Queen's own seal."
+      ],
+      [
+       "Percy Vane",
+       "I filed them under protected deliveries. I have wondered, since, what was being protected."
       ]
      ]
     }
@@ -25798,6 +25957,247 @@
        ]
       }
      ]
+    },
+    {
+     "if": [
+      "kirOffered"
+     ],
+     "unless": [
+      "kirMariAsked"
+     ],
+     "prompt": "Mari has heard you were at Black Pine House. Do you tell her?",
+     "lines": [
+      [
+       "Queen Mari Melos",
+       "You have been at Black Pine House. Do not look surprised. This is my palace and Kiriya Kuromatsu is my city's worst-kept secret."
+      ],
+      [
+       "Queen Mari Melos",
+       "What did he propose?"
+      ]
+     ],
+     "choices": [
+      {
+       "id": "tell",
+       "label": "Tell her what he proposed",
+       "sub": "The partnership, and that it includes her removal",
+       "set": [
+        "kirMariAsked",
+        "kirMariKnows"
+       ],
+       "kiriya": {
+        "who": "mari",
+        "how": "terms",
+        "text": "You told Queen Mari that Kiriya offered a partnership that includes her removal."
+       },
+       "log": "Told Mari what Kiriya proposed",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "My removal. Of course it includes my removal. Thank you for saying it to my face."
+        ],
+        [
+         "Queen Mari Melos",
+         "Now tell me the rest. How much did he offer?"
+        ]
+       ]
+      },
+      {
+       "id": "silent",
+       "label": "Keep it to yourself",
+       "sub": "You are not obliged",
+       "set": [
+        "kirMariAsked",
+        "kirMariSilent",
+        "kirMari"
+       ],
+       "kiriya": {
+        "who": "mari",
+        "how": "silent",
+        "text": "You told Queen Mari nothing about Kiriya's offer."
+       },
+       "log": "Told Mari nothing of Kiriya's offer",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "You are not obliged. I will say only this. If it ever stops being only a conversation, I would like to hear it from you before I hear it from my spies."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "if": [
+      "kirMariKnows"
+     ],
+     "unless": [
+      "kirMari"
+     ],
+     "prompt": "Mari wants the figure. What do you tell her?",
+     "lines": [
+      [
+       "Queen Mari Melos",
+       "How much? Please."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "exact",
+       "label": "Tell her the real figure: {perDay} G a day",
+       "sub": "Truthful",
+       "set": [
+        "kirMari",
+        "kirMariExact"
+       ],
+       "kiriya": {
+        "who": "mari",
+        "how": "exact",
+        "counter": true,
+        "amount": "standing",
+        "text": "You told Queen Mari the real figure: {perDay} G a day."
+       },
+       "log": "Told Mari the real figure: {perDay} gold a day",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "{perDay} a day. A day. That is more than my whole household costs. Black Pine House could finance my replacement and still turn a profit."
+        ],
+        [
+         "Queen Mari Melos",
+         "I will tell you something, because you told me the truth. When the first complaints about Black Pine House reached me, I stopped the inquiry. It handled sensitive royal deliveries, and I was afraid the Hollowglass purchase would surface. I protected that house, and I protected the man who now wants me gone."
+        ],
+        [
+         "Queen Mari Melos",
+         "I will not match his money. I cannot promise unlimited treasury payments. But here is a counterproposal, and I am willing to negotiate it openly: royal backing, access to the records, witness protection, perhaps an estate or a legitimate income. Supporting my investigation does not require you to promise I stay Queen."
+        ],
+        [
+         "Queen Mari Melos",
+         "Think about it. I will not hold you to anything today."
+        ]
+       ]
+      },
+      {
+       "id": "less",
+       "label": "Tell her it was far less",
+       "sub": "A smaller number than the truth",
+       "set": [
+        "kirMari",
+        "kirMariLess"
+       ],
+       "kiriya": {
+        "who": "mari",
+        "how": "less",
+        "text": "You told Queen Mari the figure was far smaller than it is."
+       },
+       "log": "Understated Kiriya's figure to Mari",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "That is a modest sum for a man who wants a Queen removed. It sounds like an opening bid. I will take your word for it."
+        ],
+        [
+         "Queen Mari Melos",
+         "I have nothing to offer in return for modest honesty. If that changes, tell me."
+        ]
+       ]
+      },
+      {
+       "id": "nosay",
+       "label": "Refuse to give a figure",
+       "sub": "Some things stay between partners",
+       "set": [
+        "kirMari",
+        "kirMariNoSay"
+       ],
+       "kiriya": {
+        "who": "mari",
+        "how": "refused",
+        "text": "You refused to tell Queen Mari the figure."
+       },
+       "log": "Refused to tell Mari the figure",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "Between partners. How interesting that you already use the word. I will not press. I will remember that you chose not to say."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "if": [
+      "kirMari",
+      "kirMariExact"
+     ],
+     "unless": [
+      "kirMariRemembered"
+     ],
+     "set": [
+      "kirMariRemembered"
+     ],
+     "lines": [
+      [
+       "Queen Mari Melos",
+       "You told me the real number. I have not forgotten it, and neither has my treasurer. I am keeping my counterproposal open. It is not a trick."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "kirMari",
+      "kirMariLess"
+     ],
+     "unless": [
+      "kirMariRemembered"
+     ],
+     "set": [
+      "kirMariRemembered"
+     ],
+     "lines": [
+      [
+       "Queen Mari Melos",
+       "I have been thinking about the figure you gave me. I have a treasurer, and a spy, and neither of them agrees with you. I will not say more."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "kirMari",
+      "kirMariNoSay"
+     ],
+     "unless": [
+      "kirMariRemembered"
+     ],
+     "set": [
+      "kirMariRemembered"
+     ],
+     "lines": [
+      [
+       "Queen Mari Melos",
+       "You would not tell me the figure. I respect it, and I will bear it in mind."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "kirAccepted"
+     ],
+     "unless": [
+      "kirMariConfronted"
+     ],
+     "set": [
+      "kirMariConfronted"
+     ],
+     "lines": [
+      [
+       "Queen Mari Melos",
+       "You signed. I can admit what I did and still tell you what I think of someone who takes my accuser's money."
+      ],
+      [
+       "Queen Mari Melos",
+       "I am not asking you to undo it today. I am asking you to remember who told you the truth first."
+      ]
+     ]
     }
    ],
    "sched": [
@@ -25859,6 +26259,23 @@
       [
        "Princess Malt Melos",
        "I do not know who wrote them. I only know they were sent through the same channel that carries every sealed letter in this palace. If you find the one who carries the letters, you will find the road back to me."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "kirAccepted"
+     ],
+     "unless": [
+      "kirMaltSaid"
+     ],
+     "set": [
+      "kirMaltSaid"
+     ],
+     "lines": [
+      [
+       "Princess Malt Melos",
+       "I could back my mother stepping down. I am not sure about her stepping down to Kiriya Kuromatsu. His influence would not end with her. It would only change its address."
       ]
      ]
     }
@@ -26393,6 +26810,23 @@
         ]
        ]
       }
+     ]
+    },
+    {
+     "if": [
+      "kirAccepted"
+     ],
+     "unless": [
+      "kirHenriSus"
+     ],
+     "set": [
+      "kirHenriSus"
+     ],
+     "lines": [
+      [
+       "Prince Henri Mercant de Zelt",
+       "My financier is cultivating a sovereign of his own. I find that fascinating, and I am not at all surprised. Do tell him I said so."
+      ]
      ]
     }
    ]
@@ -26992,6 +27426,140 @@
        "Ray Mercer",
        "I have a feeling the staff there are not only staff. Be polite. Bring your own tea."
       ]
+     ]
+    },
+    {
+     "if": [
+      "kirOffered"
+     ],
+     "unless": [
+      "priceStarted"
+     ],
+     "prompt": "Ray Mercer wants to know about the offer. Will you look into it together?",
+     "lines": [
+      [
+       "Ray Mercer",
+       "Black Pine House made you an offer. Do not tell me the figure. Tell me whether you want to know what it costs."
+      ],
+      [
+       "Ray Mercer",
+       "A man willing to pay that much for protection has something worth finding."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Look into it together",
+       "sub": "Starts The Price of a Crown",
+       "set": [
+        "priceStarted"
+       ],
+       "startQuest": "price_of_a_crown",
+       "log": "Agreed to look into Kiriya's offer with Ray",
+       "lines": [
+        [
+         "Ray Mercer",
+         "Good. Three leads, any order. The offer stays open while we look. I will not touch it."
+        ]
+       ]
+      },
+      {
+       "id": "later",
+       "label": "Not yet",
+       "sub": "He will ask again",
+       "lines": [
+        [
+         "Ray Mercer",
+         "Keep the offer open. I would. I will be here."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "atQuest": [
+      "price_of_a_crown",
+      4
+     ],
+     "unless": [
+      "priceDone"
+     ],
+     "prompt": "You hold three pieces of the price. What will you do with them?",
+     "lines": [
+      [
+       "Ray Mercer",
+       "Mari's protection, Tem's agreement and Kiriya's money. Three leads, one man in the middle. What do you want to do with it?"
+      ]
+     ],
+     "choices": [
+      {
+       "id": "confront",
+       "label": "Confront Kiriya",
+       "sub": "With all three in hand",
+       "set": [
+        "priceDone",
+        "priceConfront",
+        "ascensionEvidencePrice"
+       ],
+       "log": "Chose to confront Kiriya with the price of the crown",
+       "lines": [
+        [
+         "Ray Mercer",
+         "Then we do it with the book open. He is better at silence than you are, so be better at questions."
+        ]
+       ]
+      },
+      {
+       "id": "negotiate",
+       "label": "Negotiate conditions from strength",
+       "sub": "Make him pay for his own paper",
+       "set": [
+        "priceDone",
+        "priceNegotiate",
+        "ascensionEvidencePrice"
+       ],
+       "log": "Chose to use the evidence to negotiate with Kiriya",
+       "lines": [
+        [
+         "Ray Mercer",
+         "It is a legitimate use, and a dangerous one. Remember that anything you sign, he keeps."
+        ]
+       ]
+      },
+      {
+       "id": "mari",
+       "label": "Support Mari",
+       "sub": "Bring her the evidence",
+       "set": [
+        "priceDone",
+        "priceMariSide",
+        "ascensionEvidencePrice"
+       ],
+       "log": "Chose to bring Mari the evidence against Kiriya",
+       "lines": [
+        [
+         "Ray Mercer",
+         "Mari will take it, and she will want something for it. She always does. Make sure it is something you can give."
+        ]
+       ]
+      },
+      {
+       "id": "both",
+       "label": "Expose both",
+       "sub": "Mari's protection and Kiriya's money",
+       "set": [
+        "priceDone",
+        "priceBoth",
+        "ascensionEvidencePrice"
+       ],
+       "log": "Chose to expose both Mari's protection and Kiriya's money",
+       "lines": [
+        [
+         "Ray Mercer",
+         "Both. It will cost you a friend or two. It will also leave no one holding the whole story but you."
+        ]
+       ]
+      }
      ]
     }
    ],
@@ -30022,7 +30590,340 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10 Markmel Black Ledger"
+   "tags": "original fantasy RPG Kingdom 10 Markmel Black Ledger",
+   "quest": "a_seat_at_the_table",
+   "stages": [
+    {
+     "atQuest": [
+      "a_seat_at_the_table",
+      1
+     ],
+     "unless": [
+      "kirFavorDone"
+     ],
+     "prompt": "Kiriya has done you a good turn. What do you give him in return?",
+     "lines": [
+      [
+       "Kiriya Kuromatsu",
+       "Kiriya Kuromatsu sends a porter before you finish your tea. Your follower's confiscated property has been recovered, an estate debt of yours has been quietly settled, and a settlement short of supplies has received a wagon. The ledger says 1,200 gold of value came back to you."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "Now. One small thing in return. Nothing political. A shipment of mine is detained at the harbor, and a warehouse search is planned by Ray Mercer. Either would be a kindness. Neither is a condition."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "shipment",
+       "label": "Release the detained shipment",
+       "sub": "A shipment of his sits in the harbor warehouse. A word from you releases it",
+       "set": [
+        "kirFavorDone",
+        "kirFavorShipment"
+       ],
+       "reward": 1200,
+       "log": "Release the detained shipment",
+       "lines": [
+        [
+         "Kiriya Kuromatsu",
+         "Thank you. It was a shipment of Black Pine's own, detained on a technicality. By tonight it will be on the road."
+        ],
+        [
+         "Kiriya Kuromatsu",
+         "I will not insult you by pretending it is nothing. I will tell you what was in it after I tell you the rest."
+        ]
+       ]
+      },
+      {
+       "id": "ray",
+       "label": "Ask Ray Mercer to postpone his warehouse search",
+       "sub": "A short delay, nothing more",
+       "set": [
+        "kirFavorDone",
+        "kirFavorRay"
+       ],
+       "reward": 1200,
+       "log": "Ask Ray to postpone a warehouse search",
+       "lines": [
+        [
+         "Kiriya Kuromatsu",
+         "Ray Mercer is a careful man. A few days, that is all I want. I am sure you can be persuasive."
+        ],
+        [
+         "Kiriya Kuromatsu",
+         "I will not insult you by pretending the warehouse is empty. I will tell you what is in it after I tell you the rest."
+        ]
+       ]
+      },
+      {
+       "id": "none",
+       "label": "No favors yet",
+       "sub": "You would rather decide on the merits",
+       "set": [
+        "kirFavorDone",
+        "kirFavorNone"
+       ],
+       "reward": 1200,
+       "log": "Refuse to do a favor first",
+       "lines": [
+        [
+         "Kiriya Kuromatsu",
+         "You would like to decide on the merits. That is rarer than people think. The gift stands anyway, and so does the offer. Gifts are not a trap."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "atQuest": [
+      "a_seat_at_the_table",
+      2
+     ],
+     "if": [
+      "kirFavorShipment"
+     ],
+     "unless": [
+      "holMari",
+      "kirTruth"
+     ],
+     "set": [
+      "kirTruth"
+     ],
+     "lines": [
+      [
+       "Kiriya Kuromatsu",
+       "Here is what I can tell you, and every word is true. Years ago Queen Mari banned Hollowglass. Then Markmel's wards began to fail. She bought Hollowglass cores from Zelt, in secret, under a royal authorization she has never shown anyone. She broke her own embargo."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "Tem Ogi was innocent. The Queen knew within the month, and said nothing, because saying so would have shown the world what she had done and how weak her wards were."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "A Queen who breaks her own laws should not decide which laws apply to everyone else."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "The shipment you released held the missing Buzzstones. You should know that."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "What I have not told you is my own part. That is not an accident. A man does not sell his whole stock on the first night."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "a_seat_at_the_table",
+      2
+     ],
+     "if": [
+      "kirFavorShipment",
+      "holMari"
+     ],
+     "unless": [
+      "kirTruth"
+     ],
+     "set": [
+      "kirTruth"
+     ],
+     "lines": [
+      [
+       "Kiriya Kuromatsu",
+       "You have already been to Mari, then, and you have her account. I cannot be first with the facts. So I will sell you my reading of them instead."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "Here is how I read what she told you. She chose silence three times: when the cargo came in wrong, when Tem was blamed, and when the wards kept failing. A person who chooses silence three times is not protecting a kingdom. She is protecting herself."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "A Queen who breaks her own laws should not decide which laws apply to everyone else."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "The shipment you released held the missing Buzzstones. You should know that."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "You have the pages I did not have, so I will leave the rest where it is."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "a_seat_at_the_table",
+      2
+     ],
+     "if": [
+      "kirFavorRay"
+     ],
+     "unless": [
+      "holMari",
+      "kirTruth"
+     ],
+     "set": [
+      "kirTruth"
+     ],
+     "lines": [
+      [
+       "Kiriya Kuromatsu",
+       "Here is what I can tell you, and every word is true. Years ago Queen Mari banned Hollowglass. Then Markmel's wards began to fail. She bought Hollowglass cores from Zelt, in secret, under a royal authorization she has never shown anyone. She broke her own embargo."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "Tem Ogi was innocent. The Queen knew within the month, and said nothing, because saying so would have shown the world what she had done and how weak her wards were."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "A Queen who breaks her own laws should not decide which laws apply to everyone else."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "The warehouse Ray wanted to search held the missing Buzzstones. You should know that."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "What I have not told you is my own part. That is not an accident. A man does not sell his whole stock on the first night."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "a_seat_at_the_table",
+      2
+     ],
+     "if": [
+      "kirFavorRay",
+      "holMari"
+     ],
+     "unless": [
+      "kirTruth"
+     ],
+     "set": [
+      "kirTruth"
+     ],
+     "lines": [
+      [
+       "Kiriya Kuromatsu",
+       "You have already been to Mari, then, and you have her account. I cannot be first with the facts. So I will sell you my reading of them instead."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "Here is how I read what she told you. She chose silence three times: when the cargo came in wrong, when Tem was blamed, and when the wards kept failing. A person who chooses silence three times is not protecting a kingdom. She is protecting herself."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "A Queen who breaks her own laws should not decide which laws apply to everyone else."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "The warehouse Ray wanted to search held the missing Buzzstones. You should know that."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "You have the pages I did not have, so I will leave the rest where it is."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "a_seat_at_the_table",
+      2
+     ],
+     "if": [
+      "kirFavorNone"
+     ],
+     "unless": [
+      "holMari",
+      "kirTruth"
+     ],
+     "set": [
+      "kirTruth"
+     ],
+     "lines": [
+      [
+       "Kiriya Kuromatsu",
+       "Here is what I can tell you, and every word is true. Years ago Queen Mari banned Hollowglass. Then Markmel's wards began to fail. She bought Hollowglass cores from Zelt, in secret, under a royal authorization she has never shown anyone. She broke her own embargo."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "Tem Ogi was innocent. The Queen knew within the month, and said nothing, because saying so would have shown the world what she had done and how weak her wards were."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "A Queen who breaks her own laws should not decide which laws apply to everyone else."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "Since you would not do a favor, I will not claim the shipment was a kindness. It held the missing Buzzstones. I would sooner you heard that from me."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "What I have not told you is my own part. That is not an accident. A man does not sell his whole stock on the first night."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "a_seat_at_the_table",
+      2
+     ],
+     "if": [
+      "kirFavorNone",
+      "holMari"
+     ],
+     "unless": [
+      "kirTruth"
+     ],
+     "set": [
+      "kirTruth"
+     ],
+     "lines": [
+      [
+       "Kiriya Kuromatsu",
+       "You have already been to Mari, then, and you have her account. I cannot be first with the facts. So I will sell you my reading of them instead."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "Here is how I read what she told you. She chose silence three times: when the cargo came in wrong, when Tem was blamed, and when the wards kept failing. A person who chooses silence three times is not protecting a kingdom. She is protecting herself."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "A Queen who breaks her own laws should not decide which laws apply to everyone else."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "Since you would not do a favor, I will not claim the shipment was a kindness. It held the missing Buzzstones. I would sooner you heard that from me."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "You have the pages I did not have, so I will leave the rest where it is."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "curKiriya"
+     ],
+     "unless": [
+      "kirAfterCase"
+     ],
+     "set": [
+      "kirAfterCase"
+     ],
+     "lines": [
+      [
+       "Kiriya Kuromatsu",
+       "You beat me in my own garden. That makes you more interesting, not less. A man who can be beaten is a man who has stopped lying to himself about what he is worth."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "The offer is still the offer. I have only lost my taste for being coy about it."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "reika_kaneshiro",
@@ -30202,6 +31103,28 @@
       [
        "Satoru Hanamura",
        "The crates in the yard are tagged with a small black pine. Three of them hold the Chairman's private deliveries. Open them, and then see Reika. Please be quick. The guards change at the bell."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "price_of_a_crown",
+      3
+     ],
+     "unless": [
+      "priceMoney"
+     ],
+     "set": [
+      "priceMoney"
+     ],
+     "lines": [
+      [
+       "Satoru Hanamura",
+       "Ray Mercer's friend again. I will tell you only this. The partnership income is paid from a private account, the same one that bought the extra Buzzstones. It has no name on it. It has a lot of money in it."
+      ],
+      [
+       "Satoru Hanamura",
+       "I do not know where the stones went. I only know who paid. Please do not quote me."
       ]
      ]
     }
@@ -30974,6 +31897,23 @@
       [
        "Akito Morikage",
        "I demanded an investigation. I demanded Tem be cleared. The Queen said no, for fear of showing the world the wards were weak. Hiyori kept guarding her. I kept my oath to the city. We have not spoken since. I am not proud of any of it."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "kirAccepted"
+     ],
+     "unless": [
+      "kirAkitoAsked"
+     ],
+     "set": [
+      "kirAkitoAsked"
+     ],
+     "lines": [
+      [
+       "Akito Morikage",
+       "You signed with Kuromatsu. I will ask one question and then leave you to your business. Does the deal leave Markmel's walls and its government exposed? Because that is what we keep."
       ]
      ]
     }

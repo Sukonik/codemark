@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## A Seat at the Table (v0.46.36.11)
+
+A Seat at the Table.
+
 ## Travel, Loading and Interface Polish (v0.46.36.10)
 
 Travel, Loading and Interface Polish.

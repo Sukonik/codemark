@@ -10167,6 +10167,264 @@
      ]
     }
    ]
+  },
+  {
+   "id": "a_seat_at_the_table",
+   "title": "A Seat at the Table",
+   "giver": "kiriya_kuromatsu",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "markmel_city"
+    }
+   ],
+   "hint": "Kiriya Kuromatsu of Black Pine House has sent word. Optional.",
+   "done": [
+    [
+     "Kiriya Kuromatsu",
+     "Whatever you decided, you did it with your eyes open. That is rarer than you would think. Black Pine House is always open to you, as a guest or as a partner."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "seatDone": true
+    }
+   },
+   "clues": [
+    {
+     "flag": "kirFavorDone",
+     "text": "Kiriya did you a favor first, and asked for one in return."
+    },
+    {
+     "flag": "kirTruth",
+     "text": "Kiriya sold you part of the Hollowglass story: true, and incomplete."
+    },
+    {
+     "flag": "kirResponded",
+     "text": "You have answered the Black Pine Agreement."
+    }
+   ],
+   "steps": [
+    {
+     "text": "Dine with Kiriya Kuromatsu at Black Pine House.",
+     "dialog": [
+      [
+       "Kiriya Kuromatsu",
+       "Kiriya Kuromatsu. Please, sit. The sea bream is very good tonight, and I would not waste it on anyone I did not mean to impress."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "You have been in Markmel a short while and you already have more reputation than standing. That is a useful kind of person. Mari needed my ships. Henri needs my money. You, however, might actually know what to do with both."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "I am proposing a partnership. It turns an adventurer's fame into wealth and into a place in whatever government you help build. My price is a seat in that government, and that Queen Mari leaves sovereign power. Not her death. Malt, or someone else, may follow her. I have no quarrel with Tem Ogi, and I am willing to negotiate her public exoneration."
+      ],
+      [
+       "Kiriya Kuromatsu",
+       "Before politics, let me be useful. I will do you a favor first, and then I will ask you for one. Come back to my table when you are ready."
+      ]
+     ]
+    },
+    {
+     "text": "Accept Kiriya's first favor, and see what he asks in return.",
+     "wait": {
+      "flag": "kirFavorDone"
+     },
+     "mapTargets": [
+      {
+       "npc": "kiriya_kuromatsu"
+      }
+     ],
+     "again": [
+      [
+       "Kiriya Kuromatsu",
+       "A favor first. I always think it is the polite way to begin."
+      ]
+     ]
+    },
+    {
+     "text": "Hear what Kiriya has to sell you about the Hollowglass cargo.",
+     "wait": {
+      "flag": "kirTruth"
+     },
+     "mapTargets": [
+      {
+       "npc": "kiriya_kuromatsu"
+      }
+     ],
+     "again": [
+      [
+       "Kiriya Kuromatsu",
+       "I have something to tell you. It is true. It is not all of it. Come and sit."
+      ]
+     ]
+    },
+    {
+     "text": "Read the Black Pine Agreement and answer it.",
+     "wait": {
+      "flag": "kirResponded"
+     },
+     "mapTargets": [
+      {
+       "npc": "kiriya_kuromatsu"
+      }
+     ],
+     "again": [
+      [
+       "Kiriya Kuromatsu",
+       "The paper is on the table. It says what I told you, and a little more."
+      ]
+     ]
+    },
+    {
+     "text": "The offer stands. Talk to Mari, Tem and Ray, then return to Kiriya.",
+     "wait": {
+      "flag": "kirClosed"
+     },
+     "mapTargets": [
+      {
+       "npc": "queen_mari_melos"
+      },
+      {
+       "npc": "tem_ogi"
+      },
+      {
+       "npc": "ray_mercer"
+      }
+     ],
+     "again": [
+      [
+       "Kiriya Kuromatsu",
+       "Take your time. Ask your questions. You will find my offer considerably more reliable than most people's answers."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "price_of_a_crown",
+   "title": "The Price of a Crown",
+   "giver": "ray_mercer",
+   "kind": "chain",
+   "case": true,
+   "auto": true,
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "priceStarted"
+    }
+   ],
+   "hint": "Ray Mercer wants to know what a man pays for a crown. Optional.",
+   "done": [
+    [
+     "Ray Mercer",
+     "A man willing to pay that much for protection has something worth finding, and now you hold three pieces of it. What you do with them is yours. I will be somewhere nearby, writing it down."
+    ]
+   ],
+   "reward": {
+    "gold": 800,
+    "flags": {
+     "priceDone": true
+    }
+   },
+   "clues": [
+    {
+     "flag": "priceMari",
+     "text": "Mari's protection: the earlier complaints, and the royal instruction that halted scrutiny of Black Pine House."
+    },
+    {
+     "flag": "priceTem",
+     "text": "Tem's shipment: her original transport agreement against the altered accusations."
+    },
+    {
+     "flag": "priceMoney",
+     "text": "Kiriya's money: the partnership income and the concealed Buzzstone purchases."
+    }
+   ],
+   "steps": [
+    {
+     "text": "Hear Ray: a man who pays that much for protection has something worth finding.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "Keep the offer open. A man willing to pay that much for protection has something worth finding. Three leads: Mari's protection, Tem's shipment, Kiriya's money."
+      ]
+     ]
+    },
+    {
+     "text": "Mari's protection: ask Steward Percy Vane for the complaints and the royal instruction.",
+     "wait": {
+      "flag": "priceMari"
+     },
+     "mapTargets": [
+      {
+       "npc": "steward_percy_vane"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "The palace steward, Percy Vane, files everything. Ask him about the complaints against Black Pine House."
+      ]
+     ]
+    },
+    {
+     "text": "Tem's shipment: ask Tem for her original transport agreement.",
+     "wait": {
+      "flag": "priceTem"
+     },
+     "mapTargets": [
+      {
+       "npc": "tem_ogi"
+      }
+     ],
+     "again": [
+      [
+       "Percy Vane",
+       "Tem Ogi kept her own copy of the transport agreement. It is the one thing the accusers did not alter."
+      ]
+     ]
+    },
+    {
+     "text": "Kiriya's money: ask Satoru Hanamura about the partnership income and the Buzzstone purchases.",
+     "wait": {
+      "flag": "priceMoney"
+     },
+     "mapTargets": [
+      {
+       "npc": "satoru_hanamura"
+      }
+     ],
+     "again": [
+      [
+       "Tem Ogi",
+       "Satoru Hanamura at the Waterline Teahouse keeps the Kuromatsu books. He will know what the income looks like on paper."
+      ]
+     ]
+    },
+    {
+     "text": "Take what you have to Ray and decide what to do with it.",
+     "wait": {
+      "flag": "priceDone"
+     },
+     "mapTargets": [
+      {
+       "npc": "ray_mercer"
+      }
+     ],
+     "again": [
+      [
+       "Satoru Hanamura",
+       "Now you have it. Take it to Ray Mercer."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

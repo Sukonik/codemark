@@ -20,7 +20,8 @@ const chain = ['sign_hol_panel', 'sign_hol_receipts', 'sign_hol_ledger', 'sign_h
 assert.deepEqual(chain.map(s => s.needFlag), ['holTem', 'holKengo', 'holReceipts', 'holHenri', 'holWard1', 'holWard2']); assert.equal(chain.at(-1).setFlag, 'holWards');
 // truth 1: the buyer. The panel names a private account, the receipts and ledger name only an alias; where the stones went stays hidden
 assert.match(chain[0].lines.join(' '), /Ward allocation: twelve\. Remaining stock: private account/); assert.match(chain[2].lines.join(' '), /Kuromatsu Trading/);
-const whole = JSON.stringify([q, N('tem_ogi'), N('kengo_karasawa'), N('akito_morikage'), N('chihiro_akamatsu'), N('hiyori_tsukishiro'), N('sora_minato'), N('gaku_sunahara'), N('queen_mari_melos').stages.filter(s => s.atQuest?.[0] === q.id), N('prince_henri_mercant').stages, chain.map(s => s.lines)]);
+const hs = n => N(n).stages.filter(s => s.atQuest?.[0] === q.id);
+const whole = JSON.stringify([q, hs('tem_ogi'), N('kengo_karasawa'), N('akito_morikage'), N('chihiro_akamatsu'), N('hiyori_tsukishiro'), N('sora_minato'), N('gaku_sunahara'), N('queen_mari_melos').stages.filter(s => s.atQuest?.[0] === q.id), hs('prince_henri_mercant'), chain.map(s => s.lines)]);
 assert.ok(!/Black Ledger|Black Pine|Kiriya|Reika|Jinro|warehouse/i.test(whole), 'the buyer behind the alias and the hidden stones are not revealed here');
 // truth 2: Mari, three ways; truth 3: Henri, three ways with different evidence
 const mari = N('queen_mari_melos').stages.find(s => s.atQuest?.[0] === q.id && s.atQuest[1] === 6), henri = N('prince_henri_mercant').stages.find(s => s.atQuest?.[0] === q.id);

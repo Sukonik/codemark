@@ -34,6 +34,7 @@ import { updateElemental } from './elemental.js';
 import { makeVehicleArt, SEAT, VEHICLE_SIZE, VEHICLE_SCALE } from './vehart.js';
 import { updateHomeArt, homeTargets, homeDoor, useHomeFeature } from './interior.js';
 import { makeDragonArt } from './dragonart.js';
+import { kiriyaTalk } from './kiriya.js';
 import { setupDungeons, bossArtSteps, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
 const T = 32;
@@ -2298,6 +2299,7 @@ export class WorldScene extends Phaser.Scene {
     if (residentTalk(this, n)) return;   // v0.38.16
     if (k7React(this, n)) return;   // v0.38.10   // v0.38.6: Alex and Jon in the lair
     if (centralTalk(this, n)) return;   // v0.46.34.1: the six neutral towns
+    if (kiriyaTalk(this, n)) return;   // v0.46.36.11: the Black Pine Agreement
     if (riftTalk(this, n)) return;   // v0.46.32: the Rift Trial Ledger
     if (duelTalk(this, n)) return;   // v0.23.5: wand duels
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
