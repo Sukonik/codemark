@@ -62,6 +62,6 @@ for (const id of ['aka', 'misa']) { const def = J[id].def, st = newBoss(def, 0);
 // ---- shops, housing, map ----
 for (const s of ['tp_inn', 'tp_teahouse', 'tp_loft', 'tp_spring', 'tp_market']) { const sh = biz.shops[s]; assert.ok(sh && sh.proposed, s); for (const g of sh.sells) assert.ok(Object.keys(g.give).every(i => items.has(i)), s + ' sells known items'); for (const b of sh.buys) assert.ok(items.has(b), s + ' buys ' + b); }
 assert.equal(land.plots.filter(p => p.place === 'merienda').length, 2); assert.ok(land.blueprints.find(b => b.id === 'kubo_house').places.includes('merienda'));
-assert.ok(wm.markers.some(m => m.id === 'merienda')); assert.ok(!JSON.stringify(wm).match(/Third Sea|Nanhai|Kingdom 8/));
+assert.ok(wm.markers.some(m => m.id === 'merienda')); assert.ok(!JSON.stringify(wm).match(/Third Sea|Nanhai/));
 assert.ok(wm.plan.zones.find(z => z.id === 'k6').rect[1] <= pl.rect[1], 'Kingdom 6 reaches the town'); assert.ok(wm.plan.zones.find(z => z.id === 'k7').rect[3] < pl.rect[1], 'Kingdom 7 stays north of it');
 console.log('Tea Party Guild tests passed.');

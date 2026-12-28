@@ -636,3 +636,14 @@ body[data-royal="papercraft"] .mbface.big{border-radius:8px}
 .wd-preset-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.1)}
 .wd-preset.full .wd-preset-n{background:var(--gold,#e8c15a);color:#1a1d18}
 .wd-preset-list{list-style:none;margin:4px 0 8px;padding:0;font-size:13px;display:grid;gap:2px}.wd-preset-list small{opacity:.7}
+/* v0.46.36.7 world map: kingdom crests, Find Kingdom, sea passages and docks */
+.wmKd{position:absolute;transform:translate(-50%,calc(-100% - 17px));display:flex;align-items:center;gap:5px;padding:2px 8px 2px 3px;border-radius:999px;background:rgba(246,237,212,.94);border:1.5px solid #6a5630;box-shadow:0 1px 4px rgba(60,40,10,.35);pointer-events:none;z-index:2;white-space:nowrap;opacity:.82}
+.wmKd.on{opacity:1;border-color:#3a2c10}.wmKd.p-right{transform:translate(18px,-50%)}.wmKd.p-left{transform:translate(calc(-100% - 18px),-50%)}.wmKd.p-below{transform:translate(-50%,17px)}
+.wmCrest{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#f0c85a;border:1.5px solid #3a3226;color:#2a2010;flex:none}
+.wmKdT{display:flex;flex-direction:column;line-height:1.05;font-family:Georgia,serif;color:#3a2c10;text-align:left}
+.wmKdT b{font-size:12px;font-weight:800;letter-spacing:.03em}.wmKdT small{font-size:10px;font-style:italic;font-weight:600}
+.wmLb.passage{font-size:11px;color:#1f4a78;font-style:italic;opacity:.95;letter-spacing:.04em;text-shadow:0 0 3px #e6f0f4,0 0 3px #e6f0f4}
+.wmLb.dock{font-size:10px;color:#3a2c10;background:rgba(246,237,212,.9);border:1px solid #6a5630;border-radius:8px;padding:0 4px;opacity:1;font-style:normal}
+.wmFind{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0}.wmFindL{font:700 12px Georgia,serif;margin-right:2px}.wmFind .r-btn{min-width:30px;padding:3px 8px}
+@media (max-width:480px){.wmKd{padding:1px 6px 1px 2px;gap:3px}.wmCrest{width:18px;height:18px}.wmCrest svg{width:13px;height:13px}.wmKdT b{font-size:10.5px}.wmKdT small{font-size:9px}.wmFind .r-btn{min-width:28px;padding:3px 6px}}
+.wmRegion.off{display:none}

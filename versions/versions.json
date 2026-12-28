@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.46.36.7",
+   "name": "Sea Routes and World Map",
+   "date": "2026-12-29",
+   "commit": "8de46ff",
+   "summary": "The sea routes between Kingdoms 8, 9 and 10 are open: a stone block that closed the Southern Sea is now the wide Melos Strait, and the Heron Passage is wider. The World Map labels every kingdom with its number and crest, names sea passages and docks as you zoom, and has Find Kingdom buttons.",
+   "highlights": [
+    "Melos Strait opens the Southern Sea to Kingdom 10 (28 tiles wide)",
+    "Heron Passage widened from 5 to 11 tiles; charter gates still control access",
+    "Kingdom 8 (Jade) and Kingdom 9 (Platinum) labelled on the World Map, with crests",
+    "Find Kingdom buttons centre the map on any kingdom",
+    "Named sea passages and docks appear as you zoom in",
+    "Real sailing check: 8 to 9 to 10 and back, no blocked steps",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "overview-explored-desktop.png",
+    "overview-explored-phone.png",
+    "find-k9-phone.png",
+    "zoom-strait-desktop.png",
+    "zoom-heron-phone.png"
+   ]
+  },
+  {
    "version": "v0.46.36.6",
    "name": "The Shadow Mantis",
    "date": "2026-12-29",

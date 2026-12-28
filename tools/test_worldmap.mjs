@@ -21,7 +21,7 @@ assert.ok(!WM.revealAround(18, 18), 'same place reveals nothing new');
 G.discover('saltby'); WM.syncDiscovered(); assert.ok(S.worldmap.fog.split('1').length - 1 > open0, 'discovering opens the place');
 assert.ok(WM.markers().some(m => m.id === 'emberwell') && WM.markers().some(m => m.id === 'saltby') && !WM.markers().some(m => m.id === 'yuhold'), 'only found places show');
 assert.ok(WM.labels().some(l => l.text === 'Kingdom 1' && !l.on), 'a kingdom is a faint rumour until its seat is found');
-G.discover('kingsreach'); assert.ok(WM.labels().some(l => /Kingdom 1: Aldermark/.test(l.text)), 'found seat names the kingdom');
+G.discover('kingsreach'); assert.ok(WM.labels().some(l => l.text === 'Kingdom 1' && l.sub === 'Aldermark'), 'found seat names the kingdom');
 assert.ok(WM.labels().some(l => l.unknown), 'the lands beyond the chart are hinted');
 assert.ok(WM.exploredPct() > 0 && WM.exploredPct() <= 100);
 S.pos.x = 50 * 32; S.pos.y = -20 * 32; assert.ok(WM.revealAround(50, -20), 'the north (negative y) can be revealed'); // Teahaven side

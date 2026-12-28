@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Sea Routes and World Map (v0.46.36.7)
+
+Sea Routes and World Map.
+
 ## The Shadow Mantis (v0.46.36.6)
 
 The Shadow Mantis.

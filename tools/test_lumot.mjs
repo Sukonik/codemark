@@ -27,7 +27,7 @@ assert.ok(biz.shops.kw_palengke.sells.some(s => s.give.abaca_rope), 'the rope is
 const bp = land.blueprints.filter(b => ['kubo_house', 'bato_house'].includes(b.id)); assert.equal(bp.length, 2);
 assert.equal(land.plots.filter(p => ['kw_kubo1', 'kw_bato1', 'lm_kubo1', 'lm_bato1'].includes(p.id)).length, 4);
 assert.ok(wm.markers.some(m => m.id === 'lumot') && wm.markers.some(m => m.id === 'shademere_swamp'));
-assert.ok(!JSON.stringify(wm).match(/Third Sea|Nanhai|Kingdom 8/));
+assert.ok(!JSON.stringify(wm).match(/Third Sea|Nanhai/));
 // Lumen guesses about adaptations, for fun, and says so
 const L = items.adaptations.lumen; assert.ok(L.first.length >= 2 && /lamp/i.test(L.first.join(' ')) && /know/i.test(L.first.join(' ')));
 for (const k of Object.keys(items.adaptations.elements)) assert.ok(L.elements[k], 'a guess for ' + k);
