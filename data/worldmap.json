@@ -537,6 +537,42 @@
    "icon": "star",
    "kind": "town",
    "major": true
+  },
+  {
+   "id": "cl_watchtower",
+   "icon": "arch",
+   "kind": "wild",
+   "major": false
+  },
+  {
+   "id": "cl_chapel",
+   "icon": "arch",
+   "kind": "wild",
+   "major": false
+  },
+  {
+   "id": "cl_milestones",
+   "icon": "arch",
+   "kind": "wild",
+   "major": false
+  },
+  {
+   "id": "cl_halls",
+   "icon": "arch",
+   "kind": "wild",
+   "major": false
+  },
+  {
+   "id": "cl_altar",
+   "icon": "arch",
+   "kind": "wild",
+   "major": false
+  },
+  {
+   "id": "cl_barrow",
+   "icon": "arch",
+   "kind": "wild",
+   "major": false
   }
  ],
  "kingdoms": [

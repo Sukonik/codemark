@@ -5796,6 +5796,72 @@
    "icon": "gem",
    "cat": "quest",
    "blurb": "A bronze insignia of Markmel's missing defenders, found in the Forgotten Armory. DRAFT."
+  },
+  {
+   "id": "giant_frog_hide",
+   "name": "Giant frog hide",
+   "value": 22,
+   "color": "#6a8a4a",
+   "cat": "material",
+   "blurb": "Thick, damp skin from a Crownlands giant frog. Rune Guild surveyors use it for map cases. DRAFT."
+  },
+  {
+   "id": "giant_frog_leg",
+   "name": "Giant frog leg",
+   "value": 12,
+   "color": "#d8b88a",
+   "cat": "meat",
+   "blurb": "A plump leg. Better fried than described. DRAFT.",
+   "icon": "steak"
+  },
+  {
+   "id": "golden_gel",
+   "name": "Golden gel",
+   "value": 45,
+   "color": "#e8c840",
+   "cat": "material",
+   "blurb": "The gel of a rare golden slime. It never quite sets. DRAFT.",
+   "icon": "gem"
+  },
+  {
+   "id": "alpha_trophy_wolf",
+   "name": "Greyfang's pelt",
+   "value": 220,
+   "color": "#9aa0a8",
+   "cat": "trophy",
+   "blurb": "A hunter's trophy: Greyfang, an Alpha Beast of the Crownlands. DRAFT."
+  },
+  {
+   "id": "alpha_trophy_boar",
+   "name": "Tuskbreaker's tusk",
+   "value": 200,
+   "color": "#e8e0c8",
+   "cat": "trophy",
+   "blurb": "A hunter's trophy: Tuskbreaker, an Alpha Beast of the Crownlands. DRAFT."
+  },
+  {
+   "id": "alpha_trophy_bear",
+   "name": "Ironpaw's claw",
+   "value": 260,
+   "color": "#4a3a2a",
+   "cat": "trophy",
+   "blurb": "A hunter's trophy: Ironpaw, an Alpha Beast of the Crownlands. DRAFT."
+  },
+  {
+   "id": "alpha_trophy_frog",
+   "name": "Bellowgrand's crest",
+   "value": 180,
+   "color": "#5a9a5a",
+   "cat": "trophy",
+   "blurb": "A hunter's trophy: Bellowgrand, an Alpha Beast of the Crownlands. DRAFT."
+  },
+  {
+   "id": "alpha_trophy_slime",
+   "name": "The King Slime's crown gel",
+   "value": 240,
+   "color": "#6ad88a",
+   "cat": "trophy",
+   "blurb": "A hunter's trophy: The King Slime, an Alpha Beast of the Crownlands. DRAFT."
   }
  ],
  "fishing": {
@@ -10096,6 +10162,381 @@
      "label": "Zelt soldiers"
     }
    }
+  },
+  "meadow_slime": {
+   "tactics": "defensive",
+   "name": "Meadow Slime",
+   "hp": 9,
+   "damage": 2,
+   "speed": 38,
+   "xp": 20,
+   "drop": "gel",
+   "dropChance": 0.7,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 40
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 5
+     }
+    ]
+   },
+   "tier": "weak"
+  },
+  "marsh_slime": {
+   "tactics": "defensive",
+   "name": "Marsh Slime",
+   "hp": 16,
+   "damage": 3,
+   "speed": 36,
+   "xp": 34,
+   "drop": "gel",
+   "dropChance": 0.8,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 40
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 5
+     }
+    ]
+   },
+   "tier": "common"
+  },
+  "golden_slime": {
+   "tactics": "defensive",
+   "name": "Golden Slime",
+   "hp": 20,
+   "damage": 2,
+   "speed": 60,
+   "xp": 90,
+   "drop": "golden_gel",
+   "dropChance": 0.9,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 40
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 5
+     }
+    ]
+   },
+   "tier": "common"
+  },
+  "giant_frog": {
+   "tactics": "defensive",
+   "name": "Giant Frog",
+   "sprite": "giant_frog",
+   "tier": "common",
+   "hp": 30,
+   "damage": 4,
+   "speed": 58,
+   "xp": 56,
+   "aggro": 170,
+   "hitMs": 1300,
+   "drop": "giant_frog_leg",
+   "dropChance": 0.7,
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 30
+     },
+     {
+      "kind": "ok",
+      "w": 60
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   }
+  },
+  "marsh_giant_frog": {
+   "tactics": "defensive",
+   "name": "Marsh Giant Frog",
+   "sprite": "marsh_giant_frog",
+   "tier": "common",
+   "hp": 46,
+   "damage": 5,
+   "speed": 54,
+   "xp": 78,
+   "aggro": 200,
+   "hitMs": 1300,
+   "drop": "giant_frog_hide",
+   "dropChance": 0.7,
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 30
+     },
+     {
+      "kind": "ok",
+      "w": 60
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   }
+  },
+  "alpha_wolf": {
+   "tactics": "territorial",
+   "name": "Greyfang, Alpha Wolf",
+   "sprite": "dire_wolf",
+   "tier": "super",
+   "hp": 150,
+   "damage": 7,
+   "speed": 70,
+   "xp": 420,
+   "aggro": 260,
+   "hitMs": 1400,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 55
+     },
+     {
+      "kind": "super",
+      "w": 25
+     },
+     {
+      "kind": "buzzstone",
+      "w": 20
+     }
+    ]
+   },
+   "big": true,
+   "respawnDays": 4,
+   "alpha": true,
+   "drop": "alpha_trophy_wolf",
+   "dropChance": 1.0,
+   "onKill": {
+    "flags": [
+     "alphaWolfDown"
+    ],
+    "toast": "An Alpha Beast falls. The Crownlands remember.",
+    "tally": {
+     "key": "alpha",
+     "n": 5,
+     "flag": "alphasAll",
+     "label": "Alpha Beasts"
+    }
+   }
+  },
+  "alpha_boar": {
+   "tactics": "territorial",
+   "name": "Tuskbreaker, Alpha Boar",
+   "sprite": "wild_boar",
+   "tier": "super",
+   "hp": 190,
+   "damage": 8,
+   "speed": 54,
+   "xp": 440,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 40
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 5
+     }
+    ]
+   },
+   "big": true,
+   "aggro": 260,
+   "respawnDays": 4,
+   "alpha": true,
+   "drop": "alpha_trophy_boar",
+   "dropChance": 1.0,
+   "onKill": {
+    "flags": [
+     "alphaBoarDown"
+    ],
+    "toast": "An Alpha Beast falls. The Crownlands remember.",
+    "tally": {
+     "key": "alpha",
+     "n": 5,
+     "flag": "alphasAll",
+     "label": "Alpha Beasts"
+    }
+   }
+  },
+  "alpha_bear": {
+   "name": "Ironpaw, Alpha Bear",
+   "sprite": "black_bear",
+   "tier": "super",
+   "hp": 260,
+   "damage": 9,
+   "speed": 50,
+   "xp": 520,
+   "aggro": 260,
+   "hitMs": 1600,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 55
+     },
+     {
+      "kind": "super",
+      "w": 25
+     },
+     {
+      "kind": "buzzstone",
+      "w": 20
+     }
+    ]
+   },
+   "cause": "bear",
+   "big": true,
+   "respawnDays": 4,
+   "tactics": "territorial",
+   "alpha": true,
+   "drop": "alpha_trophy_bear",
+   "dropChance": 1.0,
+   "onKill": {
+    "flags": [
+     "alphaBearDown"
+    ],
+    "toast": "An Alpha Beast falls. The Crownlands remember.",
+    "tally": {
+     "key": "alpha",
+     "n": 5,
+     "flag": "alphasAll",
+     "label": "Alpha Beasts"
+    }
+   }
+  },
+  "alpha_frog": {
+   "tactics": "territorial",
+   "name": "Bellowgrand, Alpha Bullfrog",
+   "sprite": "alpha_frog",
+   "tier": "super",
+   "hp": 170,
+   "damage": 7,
+   "speed": 62,
+   "xp": 400,
+   "aggro": 260,
+   "hitMs": 1300,
+   "drop": "alpha_trophy_frog",
+   "dropChance": 1.0,
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 30
+     },
+     {
+      "kind": "ok",
+      "w": 60
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "big": true,
+   "respawnDays": 4,
+   "alpha": true,
+   "onKill": {
+    "flags": [
+     "alphaFrogDown"
+    ],
+    "toast": "An Alpha Beast falls. The Crownlands remember.",
+    "tally": {
+     "key": "alpha",
+     "n": 5,
+     "flag": "alphasAll",
+     "label": "Alpha Beasts"
+    }
+   }
+  },
+  "alpha_slime": {
+   "tactics": "territorial",
+   "name": "The King Slime",
+   "hp": 210,
+   "damage": 6,
+   "speed": 44,
+   "xp": 430,
+   "drop": "alpha_trophy_slime",
+   "dropChance": 1.0,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 40
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 5
+     }
+    ]
+   },
+   "tier": "super",
+   "big": true,
+   "aggro": 260,
+   "respawnDays": 4,
+   "alpha": true,
+   "onKill": {
+    "flags": [
+     "alphaSlimeDown"
+    ],
+    "toast": "An Alpha Beast falls. The Crownlands remember.",
+    "tally": {
+     "key": "alpha",
+     "n": 5,
+     "flag": "alphasAll",
+     "label": "Alpha Beasts"
+    }
+   },
+   "sprite": "slime"
   }
  },
  "enemyTiers": {

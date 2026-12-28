@@ -2611,11 +2611,12 @@ export function ruinIdentify(n = 1, rnd = Math.random) {
 }
 export function ruinContractWhy(c) {
   const day = S.time.day, last = S.ruin.cd[c.id]; if (last != null && day - last < RUIN().cooldownDays) return `Done. Again in ${RUIN().cooldownDays - (day - last)} day${RUIN().cooldownDays - (day - last) === 1 ? '' : 's'}`;
+  if (c.items) { const h = c.items.reduce((a, i) => a + (S.inv[i] || 0), 0); return h >= c.n ? '' : `Needs ${c.n} ${c.what || 'trophy'}${c.n === 1 ? '' : 's'} (you have ${h})`; }   // v0.46.34: hunting contracts
   const have = RUIN().items.filter(i => i.rarity === c.rarity).reduce((a, i) => a + (S.inv[i.id] || 0), 0); return have >= c.n ? '' : `Needs ${c.n} ${c.rarity} find${c.n === 1 ? '' : 's'} (you have ${have})`;
 }
 export function ruinDeliver(id) {
   const c = RUIN().contracts.find(x => x.id === id); if (!c || ruinContractWhy(c)) return 0;
-  let need = c.n, gold = c.gold; for (const i of RUIN().items.filter(i => i.rarity === c.rarity).sort((a, b) => a.value - b.value)) { const k = Math.min(need, S.inv[i.id] || 0); if (k) { take(i.id, k); gold += i.value * k; need -= k; } }
+  let need = c.n, gold = c.gold; const pool = c.items ? c.items.map(id => ({ id, value: item(id)?.value || 0 })) : RUIN().items.filter(i => i.rarity === c.rarity); for (const i of pool.sort((a, b) => a.value - b.value)) { const k = Math.min(need, S.inv[i.id] || 0); if (k) { take(i.id, k); gold += i.value * k; need -= k; } }
   S.gold += gold; S.stats.earned += gold; S.ruin.cd[c.id] = S.time.day; S.ruin.exchanged++; if (c.find) ruinFind(c.find, 1); logEvent(`Filled the ${c.name} contract for ${gold} gold`); emit('gold'); autosave(); return gold;
 }
 export function syncQuestChains() {

@@ -2000,6 +2000,66 @@
    ],
    "restore": true,
    "toast": "You rest fully in the guild's rest room."
+  },
+  {
+   "id": "sign_cl_watchtower",
+   "x": 653,
+   "y": 781,
+   "title": "The Fallen Watchtower",
+   "lines": [
+    "A tower base stands in the grass, a ring of fallen blocks around it. A carved plaque, half buried: GREENFORD WATCH, BUILT IN THE YEAR OF THE LONG PEACE. The peace did not last as long as the stone.",
+    "Somebody has scratched a small spiral on the lowest block. A mapmaker's mark, or a child's."
+   ]
+  },
+  {
+   "id": "sign_cl_chapel",
+   "x": 575,
+   "y": 844,
+   "title": "The Sunken Chapel",
+   "lines": [
+    "A chapel roof rises from the marsh like the back of a sleeping animal. The bell is gone. The door is not.",
+    "The names of a dozen baronial families are cut into the lintel. Two of them have been chiseled out."
+   ]
+  },
+  {
+   "id": "sign_cl_milestones",
+   "x": 766,
+   "y": 761,
+   "title": "The King's Road Milestones",
+   "lines": [
+    "A line of broken milestones leading nowhere, each carved with a distance to a city that is no longer named on the maps.",
+    "The last stone says only: HOME, 40. The number has been rubbed smooth by hands."
+   ]
+  },
+  {
+   "id": "sign_cl_halls",
+   "x": 699,
+   "y": 801,
+   "title": "The Halls of the Hollow Crown",
+   "lines": [
+    "Pillars without a roof, standing in a ring of silver birches. A crown is carved over the missing door, with its center cut away.",
+    "A scholar has pinned a note to a pillar: Rune Guild survey markers will be placed here. Please do not take the stones. They are heavier than they look."
+   ]
+  },
+  {
+   "id": "sign_cl_altar",
+   "x": 670,
+   "y": 856,
+   "title": "The Harvest Altar",
+   "lines": [
+    "A stone table, scattered with dried corn and ribbons that someone renews every year. Nobody admits to it.",
+    "Carved on the side: To the fields that fed the kings. The fields are still fed. The kings are not here to say thanks."
+   ]
+  },
+  {
+   "id": "sign_cl_barrow",
+   "x": 571,
+   "y": 729,
+   "title": "The Barrow of the First Baron",
+   "lines": [
+    "A grassy mound with a low stone door, carved with a crest of ivy and a gold ring. The door is bricked up. Fresh flowers lie in front of it.",
+    "A small iron plate: HERE LIES THE FIRST OF THE HOUSES. LET THEM ARGUE ABOVE, AND REST BELOW."
+   ]
   }
  ],
  "stones": [
