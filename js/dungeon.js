@@ -15,7 +15,7 @@ const T = 32;
 const hex = s => parseInt(s.replace('#', ''), 16);
 
 export function setupDungeons(sc) {
-  makeBossArt(sc, G.D.jon && G.D.jon.recipe, { ...(G.D.jon && G.D.jon.duels), k7alex: G.D.k7story ? { npc: 'alex_oriomark', def: G.D.k7story.alex.def } : null, ...Object.fromEntries(G.bossDefs().filter(b => b.paper === true && b.npc).map(b => [b.id, { npc: b.npc, def: b }])) }, G.D.sprites && G.D.sprites.people);
+  makeBossArt(sc, G.D.jon && G.D.jon.recipe, { ...(G.D.jon && G.D.jon.duels), ...Object.fromEntries(Object.entries(G.D.rift?.trials || {}).map(([k, t]) => ['rift_' + k, { npc: t.npc, def: t.def }])), k7alex: G.D.k7story ? { npc: 'alex_oriomark', def: G.D.k7story.alex.def } : null, ...Object.fromEntries(G.bossDefs().filter(b => b.paper === true && b.npc).map(b => [b.id, { npc: b.npc, def: b }])) }, G.D.sprites && G.D.sprites.people);
   makeDragonArt(sc);
   const ds = G.dungeonDefs();
   sc.dun = { defs: ds, torches: [], blades: [], lava: [], glyphs: [], lights: [], boss: null, intro: {}, coolUntil: 0, valves: [], doors: [], exits: [] };
@@ -160,6 +160,7 @@ export function bossTick(sc, sl, time, dt, d) {
   if (def.mirage) return mirageTick(sc, sl, time, dt);   // v0.36.18: a phantom copy
   st.hp = sl.hp;
   const ux = d > 0 ? (S.pos.x - sl.x) / d : 0, uy = d > 0 ? (S.pos.y - sl.y) / d : 0;
+  if (def.duel?.partner) { const pt = sc.slimes.find(m => m !== sl && m.hp > 0 && m.cfg.dboss?.riftDuo && m.cfg.dboss.id === def.duel.partner); st.support = pt ? def.duel.supportDef || 0 : 0; if (pt && def.duel.supportRegen && sl.hp > 0) { sl.hp = Math.min(def.hp, sl.hp + def.duel.supportRegen * dt); st.hp = sl.hp; } }   // v0.46.32: Cam beside Dina adds +6 defense and +4 HP a second
   if (def.duel?.regenPerSec && sl.hp > 0) { sl.hp = Math.min(def.hp, sl.hp + def.duel.regenPerSec * dt); st.hp = sl.hp; }   // v0.42.4: a light regeneration
   if (def.drake && time >= st.stunUntil && st.phase !== 'rear' && sl.hp > 0) sl.hp = Math.min(def.hp, sl.hp + def.drake.regenPerSec * (st.enraged ? 1.5 : 1) * dt);   // Urulok mends faster than you can hurt him; only a stun stops it
   const r = bossStep(def, st, { dist: d, ux, uy, intelligent:G.intelligenceOn() }, time);
@@ -232,18 +233,37 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
       sc.tweens.add({ targets: c, x: tx, y: ty, duration: 700, onComplete: () => { c.destroy(); if (Math.hypot(S.pos.x - tx, S.pos.y - 10 - ty) < 30) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); } });
     } break;
     case 'melee': sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); break;
+    case 'heavy': {   // v0.46.32 Heavy Punch: a ring warns, then 22 to 44 damage and knockback if you are still inside
+      ring(sc, sl.x, sl.y, a.radius, 0xff8a5a, a.ms); sc.float(sl.x, sl.y - sl.h, 'HEAVY PUNCH!', '#ffb060');
+      sc.time.delayedCall(a.ms, () => { if (!sc.jonFight || sl.hp <= 0) return; ring(sc, sl.x, sl.y, a.radius, 0xffffff, 220); sc.cameras.main.shake(260, 0.01); const dd = Math.hypot(S.pos.x - sl.x, S.pos.y - sl.y);
+        if (dd < a.radius) { sc.hitPlayer(sl, { damage: a.min + Math.floor(Math.random() * (a.max - a.min + 1)), cause: 'boss' }); const k = a.knock / (dd || 1); sc.moveBody(S.pos, (S.pos.x - sl.x) * k * 0.5, (S.pos.y - sl.y) * k * 0.5); } });
+      break;
+    }
+    case 'barrier': sc.float(sl.x, sl.y - sl.h, 'BARRIER', '#d0b8ff'); sl.s.setTint(0xc8b0ff); sc.time.delayedCall(a.ms, () => { if (sl.s.active) sl.s.clearTint(); }); break;
+    case 'evade': { sc.float(sl.x, sl.y - sl.h, 'evades', '#bfe6ff'); const sx = -a.uy * 46, sy = a.ux * 46; sc.moveBody(sl, sx, sy); sl.s.setAlpha(0.55); sc.time.delayedCall(a.ms, () => { if (sl.s.active) sl.s.setAlpha(1); }); break; }
+    case 'buff': sc.float(sl.x, sl.y - sl.h, '+' + a.def + ' DEFENSE', '#8fe8a0'); sl.s.setTint(0xb8f0c0); sc.time.delayedCall(a.ms, () => { if (sl.s.active) sl.s.clearTint(); }); break;
+    case 'charge': {   // charged magic: a bright circle where you stand, then it bursts
+      const tx = S.pos.x, ty = S.pos.y; ring(sc, tx, ty, a.radius, 0xff7acb, a.ms); sc.float(sl.x, sl.y - sl.h, 'charging...', '#ff9ad0');
+      sc.time.delayedCall(a.ms, () => { if (!sc.jonFight || sl.hp <= 0) return; ring(sc, tx, ty, a.radius, 0xffffff, 200); sc.cameras.main.shake(180, 0.006); if (Math.hypot(S.pos.x - tx, S.pos.y - ty) < a.radius) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); });
+      break;
+    }
+    case 'pulse': {   // Cam's Healing Pulse mends herself and her partner
+      for (const m of sc.slimes) if (m.hp > 0 && m.cfg.dboss?.riftDuo && Math.hypot(m.x - sl.x, m.y - sl.y) < 400) { m.hp = Math.min(m.cfg.dboss.hp, m.hp + a.amount); m.bst.hp = m.hp; sc.float(m.x, m.y - m.h, '+' + a.amount, '#8fe8a0'); }
+      if (!sc.slimes.some(m => m !== sl && m.cfg.dboss?.riftDuo && m.hp > 0)) { sl.hp = Math.min(def.hp, sl.hp + a.amount); sl.bst.hp = sl.hp; sc.float(sl.x, sl.y - sl.h, '+' + a.amount, '#8fe8a0'); }
+      ring(sc, sl.x, sl.y, 90, 0x8fffa0, 600); break;
+    }
     case 'windup': if (!ai) sc.float(sl.x, sl.y - sl.h, 'charging!', '#ffe9a0'); break;
     case 'open': if (!ai) sc.float(sl.x, sl.y - sl.h, 'OPEN', '#9fe8ff'); break;
     case 'enrage': if (ai) ring(sc, sl.x, sl.y, 70, 0x8fffa0, 900); else sc.float(sl.x, sl.y - sl.h - 10, 'enraged', '#ff8f7a'); sc.cameras.main.shake(200, 0.006); break;
     case 'arrow': {   // v0.42.4 purple arrows that steal your health
       const dmg = a.min + Math.floor(Math.random() * (a.max - a.min + 1)), tx = S.pos.x, ty = S.pos.y - 10, ang = Math.atan2(ty - (sl.y - 14), tx - sl.x);
-      const c = sc.add.rectangle(sl.x, sl.y - 14, 22, 4, 0xc070ff, 0.95).setStrokeStyle(1, 0xffffff).setRotation(ang).setDepth(7000);
+      const c = sc.add.rectangle(sl.x, sl.y - 14, 22, 4, a.color || 0xc070ff, 0.95).setStrokeStyle(1, 0xffffff).setRotation(ang).setDepth(7000);
       sc.tweens.add({ targets: c, x: tx, y: ty, duration: 480, onComplete: () => { c.destroy(); if (Math.hypot(S.pos.x - tx, S.pos.y - 10 - ty) < 30) { sc.hitPlayer(sl, { damage: dmg, cause: 'boss' }); if (a.steal && sl.hp > 0) { sl.hp = Math.min(def.hp, sl.hp + Math.round(dmg * a.steal)); sl.bst.hp = sl.hp; sc.tweens.add({ targets: sl.s, alpha: 0.6, duration: 90, yoyo: true }); } } } });
       break;
     }
     case 'wave': {
-      const c = sc.add.ellipse(sl.x, sl.y - 14, 26, 12, 0x7fd6ff, 0.8).setStrokeStyle(2, 0xffffff).setDepth(7000), tx = S.pos.x, ty = S.pos.y - 10;
-      sc.tweens.add({ targets: c, x: tx, y: ty, duration: 650, onComplete: () => { c.destroy(); if (Math.hypot(S.pos.x - tx, S.pos.y - 10 - ty) < 34) sc.hitPlayer(sl, { damage: Math.max(1, Math.round(a.dmg * water)), cause: 'boss' }); } });
+      const c = sc.add.ellipse(sl.x, sl.y - 14, 26, 12, a.color || 0x7fd6ff, 0.8).setStrokeStyle(2, 0xffffff).setDepth(7000), tx = S.pos.x, ty = S.pos.y - 10;
+      sc.tweens.add({ targets: c, x: tx, y: ty, duration: 650, onComplete: () => { c.destroy(); if (Math.hypot(S.pos.x - tx, S.pos.y - 10 - ty) < 34) sc.hitPlayer(sl, { damage: Math.max(1, Math.round(a.dmg * water)), cause: 'boss', stun: a.stun }); } });
       break;
     }
     case 'warn': ring(sc, sl.x, sl.y, a.radius, 0xffb060, a.ms); sc.float(sl.x, sl.y - sl.h, 'SLAM!', '#ffb060'); break;

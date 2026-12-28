@@ -27790,6 +27790,25 @@
      "y": 425,
      "where": "Southern Mori, the Rift Guild"
     }
+   ],
+   "stages": [
+    {
+     "if": [
+      "riftWon_sakura_kikka"
+     ],
+     "unless": [
+      "riftSaid_sakura_kikka"
+     ],
+     "set": [
+      "riftSaid_sakura_kikka"
+     ],
+     "lines": [
+      [
+       "Sakura Kikka",
+       "You beat me. I will say it again, so it sinks in. Ask me to join you from the Followers menu, and I will say yes before you finish the sentence."
+      ]
+     ]
+    }
    ]
   },
   {
@@ -27842,6 +27861,25 @@
      "x": 285,
      "y": 425,
      "where": "Southern Mori, the Rift Guild"
+    }
+   ],
+   "stages": [
+    {
+     "if": [
+      "riftWon_miyuki_neko"
+     ],
+     "unless": [
+      "riftSaid_miyuki_neko"
+     ],
+     "set": [
+      "riftSaid_miyuki_neko"
+     ],
+     "lines": [
+      [
+       "Miyuki Neko",
+       "I lost, fair and square. Ask me to join you. I promise I will only borrow things I can return."
+      ]
+     ]
     }
    ]
   },
@@ -27896,6 +27934,25 @@
      "y": 431,
      "where": "Southern Mori, the Rift Guild"
     }
+   ],
+   "stages": [
+    {
+     "if": [
+      "riftWon_shio_pinku"
+     ],
+     "unless": [
+      "riftSaid_shio_pinku"
+     ],
+     "set": [
+      "riftSaid_shio_pinku"
+     ],
+     "lines": [
+      [
+       "Shio Pinku",
+       "You are strong, and kind. If you would like me with you, I will come. I will leave Prince Henri a letter, so he does not worry."
+      ]
+     ]
+    }
    ]
   },
   {
@@ -27948,6 +28005,25 @@
      "x": 266,
      "y": 438,
      "where": "Southern Mori, the Rift Guild"
+    }
+   ],
+   "stages": [
+    {
+     "if": [
+      "riftWon_fani_juhoshu"
+     ],
+     "unless": [
+      "riftSaid_fani_juhoshu"
+     ],
+     "set": [
+      "riftSaid_fani_juhoshu"
+     ],
+     "lines": [
+      [
+       "Fani Juhoshu",
+       "A bargain, then. Zelt pays me to be here. You do not need to pay me anything to ask. Ask me from the Followers menu."
+      ]
+     ]
     }
    ]
   },
@@ -28002,6 +28078,25 @@
      "y": 425,
      "where": "Southern Mori, the Rift Guild"
     }
+   ],
+   "stages": [
+    {
+     "if": [
+      "riftWon_dina_mitsuri"
+     ],
+     "unless": [
+      "riftSaid_dina_mitsuri"
+     ],
+     "set": [
+      "riftSaid_dina_mitsuri"
+     ],
+     "lines": [
+      [
+       "Dina Mitsuri",
+       "Um, you can ask me to join you. I would like that. I will try to hit softly."
+      ]
+     ]
+    }
    ]
   },
   {
@@ -28054,6 +28149,25 @@
      "x": 286,
      "y": 425,
      "where": "Southern Mori, the Rift Guild"
+    }
+   ],
+   "stages": [
+    {
+     "if": [
+      "riftWon_cam_pike"
+     ],
+     "unless": [
+      "riftSaid_cam_pike"
+     ],
+     "set": [
+      "riftSaid_cam_pike"
+     ],
+     "lines": [
+      [
+       "Cam Pike",
+       "Dina is very quiet today. She is proud of you. If you would like me with you, ask. Dina will probably come too."
+      ]
+     ]
     }
    ]
   },

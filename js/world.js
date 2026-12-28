@@ -21,6 +21,7 @@ import { tryCast } from './terminal.js';
 import * as C from './controls.js';
 import * as Music from './music.js';
 import { jonWatch, jonLost, duelTalk } from './jon.js';
+import { riftTalk } from './rift.js';
 import { k7Talk, k7React } from './k7story.js';
 import { goldenInherit } from './inherit.js';
 import { manorTalk } from './manors.js';
@@ -1428,7 +1429,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'beach') return this.beachSpot(t.ref);
     if (t.kind === 'festival') return this.festivalSpot(t.ref);
     if (t.kind === 'psign' && t.ref.dynamic === 'kunai') { const L = G.kunaiRosterLines(); return dialog(L.map((l, i) => [i ? '' : t.ref.title, l])); }
-    if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); if (sg.night && !G.isNight()) return dialog([[sg.title, sg.dayText || 'There is nothing to see here in the daylight.']]); { const LN = [...sg.lines, ...(sg.altFlag && G.S.flags[sg.altFlag] ? sg.altLines || [] : [])]; return dialog([[sg.title, LN[0]], ['', LN.slice(1).join(' ')]], () => { if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; for (const [k, n] of Object.entries(sg.give || {})) G.give(k, n); G.logEvent(sg.give ? `Found: ${sg.title}` : `Read ${sg.title}`); G.questWaitCheck(); G.autosave(); refreshQuest(); toast(sg.toast || 'The log is saved on your device.', 'gold'); } }); } }
+    if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); if (sg.night && !G.isNight()) return dialog([[sg.title, sg.dayText || 'There is nothing to see here in the daylight.']]); { const LN = [...sg.lines, ...(sg.altFlag && G.S.flags[sg.altFlag] ? sg.altLines || [] : [])]; return dialog([[sg.title, LN[0]], ['', LN.slice(1).join(' ')]], () => { if (sg.train || sg.restore) { const r = G.riftTrain(sg); toast(r.ok ? (sg.toast || 'Trained.') : 'You have trained here today. Come back tomorrow.', r.ok ? 'gold' : 'good'); refreshHud(); } if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; for (const [k, n] of Object.entries(sg.give || {})) G.give(k, n); G.logEvent(sg.give ? `Found: ${sg.title}` : `Read ${sg.title}`); G.questWaitCheck(); G.autosave(); refreshQuest(); toast(sg.toast || 'The log is saved on your device.', 'gold'); } }); } }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
@@ -2162,6 +2163,7 @@ export class WorldScene extends Phaser.Scene {
     if (goldenInherit(this, n)) return;   // v0.38.14
     if (residentTalk(this, n)) return;   // v0.38.16
     if (k7React(this, n)) return;   // v0.38.10   // v0.38.6: Alex and Jon in the lair
+    if (riftTalk(this, n)) return;   // v0.46.32: the Rift Trial Ledger
     if (duelTalk(this, n)) return;   // v0.23.5: wand duels
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
     if (G.bardDef(n.id) && (G.bardsOn() || G.bardDef(n.id).always) && !G.partyIds().includes(n.id)) return openBard(n.id);
@@ -2921,6 +2923,7 @@ export class WorldScene extends Phaser.Scene {
   }
   // v0.33 signature powers of the Thatch siblings (data: follower.power). Automatic, on a cooldown, no extra buttons.
   followerPower(n, def, time) {
+    if (this.riftTrial) return;   // v0.46.32: followers can not interfere in a Rift Trial
     const rk = G.ketakRank(), p0 = def.power, p = rk ? { ...p0, everyMs: Math.round(p0.everyMs * (1 - 0.12 * rk)), amount: Math.round((p0.amount || 0) * (1 + 0.25 * rk)), stunMs: Math.round((p0.stunMs || 0) * (1 + 0.25 * rk)), breakMs: Math.round((p0.breakMs || 0) * (1 + 0.25 * rk)) } : p0;   // v0.33.4: Ketak ranks
     if (n.downUntil || time < (n.powerAt || 0)) return;
     const S = G.S, ctx=this.allyContext(), foes = r => followerAuto(S.followers.settings)?this.slimes.filter(m => this.allyHostile(m,ctx) && Math.hypot(m.x-S.pos.x,m.y-S.pos.y)<r):[];
@@ -2970,6 +2973,7 @@ export class WorldScene extends Phaser.Scene {
     }
   }
   followerHeal(n, def, time) {
+    if (this.riftTrial) return;   // v0.46.32: followers can not interfere in a Rift Trial
     if (n.downUntil) return;                                       // a medic patches you up now and then and clears poison
     if (time < (n.healAt || 0)) return;
     const S = G.S; if (S.hp >= S.maxHp && !(S.status?.poison > 0)) return;
@@ -2978,6 +2982,7 @@ export class WorldScene extends Phaser.Scene {
     if (S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + def.heal.amount); this.float(n.s.x, n.s.y - 50, `+${def.heal.amount} hp`, '#9be39b'); refreshHud(); }
   }
   followerFight(n, def, time,ctx=this.allyContext()) {
+    if (this.riftTrial) return;   // v0.46.32: followers can not interfere in a Rift Trial
     const S=G.S,settings=S.followers.settings;
     if (!followerAuto(settings)||n.downUntil||time<(n.hitAt||0))return;
     const fw=G.followerWeapon(n.id),pattern=followerPattern(settings),range=fw?.ranged?Math.min(190,fw.reach):pattern==='hold'||this.sailing?90:Math.max(36,Math.min(60,fw?.reach||44));
@@ -2996,6 +3001,7 @@ export class WorldScene extends Phaser.Scene {
   // Followers chatter now and then with lines of their own (8 from the start, 4 more with kinship, 6 more with romance).
   // v0.40.9.7: a follower with `charge` (Onette) asks to rush a group of foes (or a few goblins), dashes in and hits hard, then calls for your help.
   followerCharge(n, def, time, ctx) {
+    if (this.riftTrial) return;   // v0.46.32: followers can not interfere in a Rift Trial
     const c = def.charge, S = G.S; if (!c || !followerAuto(S.followers.settings) || n.downUntil || !G.compShown(n.id)) return;
     if (n.charge) {
       const t = n.charge.target;
@@ -3051,7 +3057,8 @@ export class WorldScene extends Phaser.Scene {
       const o = this.add.circle(tx * T + 8 + Math.random() * 16, ty * T + 20, 5 + Math.random() * 5, 0xffffff, 0.32).setDepth(ty * T + 40); this.steamN++;
       this.tweens.add({ targets: o, y: o.y - 46 - Math.random() * 20, x: o.x + (Math.random() - 0.5) * 18, alpha: 0, scale: 1.8, duration: 1500 + Math.random() * 600, onComplete: () => { o.destroy(); this.steamN--; } }); break; }
   }
-  followerBomb(n, def, time, ctx) {   // Wilma Portia throws something odd when two or more foes crowd you
+  followerBomb(n, def, time, ctx) {
+    if (this.riftTrial) return;   // v0.46.32: followers can not interfere in a Rift Trial   // Wilma Portia throws something odd when two or more foes crowd you
     const b = def.bomb, S = G.S; if (!b || !followerAuto(S.followers.settings)) return; if (n.downUntil || !G.compShown(n.id) || time < (n.bombAt || 0) || time < (this.bombLook || 0)) return; this.bombLook = time + 900;
     const foes = this.slimes.filter(sl => sl.hp > 0 && !sl.cfg?.dboss && Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 260 && this.allyHostile(sl, ctx)); if (foes.length < (b.minFoes || 2)) return;
     foes.sort((a, c) => Math.hypot(a.x - n.fx, a.y - n.fy) - Math.hypot(c.x - n.fx, c.y - n.fy)); const t = foes[0]; n.bombAt = time + (b.everyMs || 16000);
