@@ -1070,6 +1070,44 @@ export const caravan = () => D.biz?.caravan;
 export const tradeTier = () => { const c = caravan(); let t = 0; if (c) c.tiers.forEach(([min], i) => { if ((S.trade?.earned || 0) >= min) t = i; }); return t; };
 export const tradeNext = () => { const c = caravan(), t = tradeTier(); return c && c.tiers[t + 1] ? [c.tiers[t + 1][0] - (S.trade?.earned || 0), c.tiers[t + 1][1]] : null; };
 export const caravanPerk = shop => { const c = caravan(); return c && shop === c.shop ? c.base + c.perTier * tradeTier() : 0; };
+// Shop purchases validate the whole offer before publishing inventory/gold changes.
+export function shopPurchase(shop, offerId) {
+  const cfg = D.biz?.shops?.[shop], o = cfg?.sells?.find(x => x.id === offerId);
+  if (!o) return { ok: false, msg: 'That offer is no longer available.' };
+  if (!shopOpen(shop)) return { ok: false, msg: cfg.closed || 'The shop is closed.' };
+  const lock = thStandWhy(o); if (lock) return { ok: false, msg: lock };
+  const price = stallDeal(o.price, shop), goods = Object.entries(o.give || {});
+  if (!Number.isFinite(price) || price < 0 || goods.some(([id, n]) => !D.items.items.some(it => it.id === id) || !Number.isInteger(n) || n <= 0)) return { ok: false, msg: 'This offer needs correcting. No gold was taken.' };
+  const styles = goods.map(([id]) => WD().styles.find(st => st.item === id));
+  if (goods.length && styles.every(Boolean) && styles.every(styleOwned)) return { ok: false, msg: 'You already own every outfit in this offer.' };
+  if (S.gold < price) return { ok: false, msg: `You need ${price - S.gold} more gold.` };
+  S.gold -= price;
+  for (const [id, n] of goods) S.inv[id] = (S.inv[id] || 0) + n;
+  if (o.heal) S.hp = S.maxHp;
+  logEvent(`Bought ${o.name} for ${price} gold`);
+  emit('inv'); emit('gold'); autosave();
+  return { ok: true, msg: o.heal ? `Bought ${o.name}. Fully healed.` : `Bought ${o.name} for ${price} gold.`, price };
+}
+export function clothingResale(shop) {
+  const cfg = D.biz?.shops?.[shop];
+  if (!cfg || !(cfg.sells || []).some(o => Object.keys(o.give || {}).some(id => WD().styles.some(st => st.item === id)))) return [];
+  // Only ordinary, purchasable clothes. Preserve one copy and all exclusive gifts.
+  return WD().styles.filter(st => st.item && !st.free && !st.exclusiveTo && st.price > 0 && (S.inv[st.item] || 0) > 1).map(st => ({
+    id: st.item, name: st.name, count: S.inv[st.item] - 1,
+    price: Math.max(1, Math.floor(st.price * 0.25))
+  }));
+}
+export function sellClothing(shop, id, count = 1) {
+  if (!shopOpen(shop)) return { ok: false, msg: 'The shop is closed.' };
+  const row = clothingResale(shop).find(x => x.id === id);
+  if (!row || !Number.isInteger(count) || count <= 0 || count > row.count) return { ok: false, msg: 'Only spare copies can be sold. One stays in your wardrobe.' };
+  const gold = row.price * count;
+  S.inv[id] -= count; S.gold += gold;
+  S.stats.sold[id] = (S.stats.sold[id] || 0) + count; S.stats.earned += gold;
+  logEvent(`Sold ${count} spare ${row.name} for ${gold} gold`);
+  emit('inv'); emit('gold'); addXp('commerce', gold * 2); autosave();
+  return { ok: true, msg: `Sold ${count} spare ${row.name} for ${gold} gold.`, gold };
+}
 export function sell(id, n, shop) {
   n = Math.min(n, S.inv[id] || 0); if (!n) return 0;
   const g = priceFor(id, shop) * n;
