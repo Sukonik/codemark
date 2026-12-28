@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.46.34",
+   "name": "The Wild Crownlands",
+   "date": "2026-12-28",
+   "commit": "dd3c9d6",
+   "summary": "The open lands of the Central Territories come alive. Hunt deer, rabbits and rare game, fight meadow, marsh and golden slimes and giant frogs, and track the five Alpha Beasts for their trophies. Six old ruins hold chests and Rune Guild finds, and the Ruin Recovery Office posts new survey, frog hide and Alpha hunt contracts.",
+   "highlights": [
+    "Slime and giant frog families across the grasslands and marshes, plus rare golden slimes",
+    "Five Alpha Beasts: Greyfang, Tuskbreaker, Ironpaw, Bellowgrand and the King Slime, each with a trophy and days before they return",
+    "Wildlife and three rare game animals for the hunting journal",
+    "Six explorable ruins with chests, plaques and Atlas markers",
+    "New Rune Guild contracts: a Crownlands survey, marsh frog hides and an Alpha hunt",
+    "The Crownlands Alpha Hunter deed",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "alpha-bear-desktop.png",
+    "alpha-bullfrog-desktop.png",
+    "ruin-halls-desktop.png",
+    "golden-slime-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.33",
    "name": "Liberation of Mori",
    "date": "2026-12-28",

@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Wild Crownlands (v0.46.34)
+
+The Wild Crownlands.
+
 ## Liberation of Mori (v0.46.33)
 
 Liberation of Mori.

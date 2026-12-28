@@ -1523,6 +1523,18 @@
    }
   },
   {
+   "id": "quest:liberator_of_mori",
+   "category": "quest",
+   "name": "Liberator of Mori",
+   "icon": "tower",
+   "description": "Drive Zelt's garrison and its commander off Mori Island.",
+   "text": "Liberator of Mori. The banners came down and the island was free again.",
+   "when": {
+    "type": "flag",
+    "id": "moriLiberated"
+   }
+  },
+  {
    "id": "quest:rune_guild_restored",
    "category": "quest",
    "name": "The Rune Guild Restored",
@@ -1535,15 +1547,15 @@
    }
   },
   {
-   "id": "quest:liberator_of_mori",
-   "category": "quest",
-   "name": "Liberator of Mori",
-   "icon": "tower",
-   "description": "Drive Zelt's garrison and its commander off Mori Island.",
-   "text": "Liberator of Mori. The banners came down and the island was free again.",
+   "id": "hunt:alphas",
+   "category": "hunt",
+   "name": "Crownlands Alpha Hunter",
+   "icon": "paw",
+   "description": "Defeat all five Alpha Beasts of the Central Territories.",
+   "text": "Crownlands Alpha Hunter. Greyfang, Tuskbreaker, Ironpaw, Bellowgrand and the King Slime have all fallen.",
    "when": {
     "type": "flag",
-    "id": "moriLiberated"
+    "id": "alphasAll"
    }
   }
  ],
