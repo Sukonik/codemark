@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.47.0.2",
+   "name": "Audius Music Player",
+   "date": "2026-12-30",
+   "commit": "pending",
+   "summary": "An optional, off-by-default AddOn: search independent artists, tracks, albums and playlists on Audius from the Music tab and listen while you play, with a Nako Gold shortcut. It uses Audius' own player in one iframe, downloads nothing and makes no network request until you use it. The original soundtrack and the gameplay screen are unchanged.",
+   "highlights": [
+    "System > AddOns > Audius Music Player, off by default",
+    "Game Music or Audius source switch inside the Music tab only",
+    "Search artists, tracks, albums, playlists; artwork and credits",
+    "Nako Gold shortcut",
+    "One provider player, keeps playing when the menu closes",
+    "No account, no download, no request until used",
+    "Original soundtrack and HUD untouched"
+   ],
+   "screenshots": [
+    "nako-gold-desktop.png",
+    "search-phone.png",
+    "playing-desktop.png"
+   ]
+  },
+  {
    "version": "v0.47.0.1",
    "name": "Physical Piers and Shipyards",
    "date": "2026-12-30",

@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Audius Music Player (v0.47.0.2)
+
+Audius Music Player.
+
 ## Physical Piers and Shipyards (v0.47.0.1)
 
 Physical Piers and Shipyards.
