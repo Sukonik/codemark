@@ -412,7 +412,7 @@ export class WorldScene extends Phaser.Scene {
     UI.dogPos = k => { const id = G.petOutId(k || 'dog'), sp = id && this.dogSprite(id); return sp ? { x: sp.gx ?? sp.x, y: sp.gy ?? sp.y } : { x: G.S.pos.x, y: G.S.pos.y }; };
     UI.handlers.onSleep = full => this.sleep(full);
     UI.handlers.combatLocked = () => combatLocked({boss:!!this.dun?.boss,duel:!!this.jonFight,now:this.time.now,lastCombat:this.lastCombatAt??-Infinity});
-    UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d), ferry: (d, to) => this.ferryRide(d, to) });
+    UI.handlers.onDock = dock => openDock(dock, { swim: () => this.startSwim(), canSwim: () => !!this.shoreLaunch(2.6) && !this.swimming && !this.sailing, fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d), ferry: (d, to) => this.ferryRide(d, to) });
     UI.handlers.onDance = id => this.dance(id);
     UI.handlers.onBoat = () => this.boatButton();
     UI.handlers.onResetLight = () => { this.buildDark(); this.darkKey = ''; if (this.lampGlow) this.lampGlow.setVisible(false); this.lumenOrb.setPosition(G.S.pos.x - 18, G.S.pos.y - 34); };
@@ -566,6 +566,11 @@ export class WorldScene extends Phaser.Scene {
   landBoat(silent = false) { cancelNaval(this); G.S.boat.using = null; if (G.rentCheck()) toast(G.D.boats.rental.lines.back, 'good'); this.boatImg.setVisible(false); if (!silent) toast('You step ashore. The boat is back in your bag.', 'good'); }
   landSpot() {                                                  // a free land tile next to you, docks first
     const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T); let best = null, bd = 99;
+    for (const d of G.D.world.docks || []) {   // v0.47.1: a pier within six tiles is the place to step ashore, deck first (vertical piers and long decks included)
+      if (Math.hypot(d.launch[0] - cx, d.launch[1] - cy) > 6) continue; let pd = 99, pb = null;
+      for (let y = d.rect[1]; y <= d.rect[3]; y++) for (let x = d.rect[0]; x <= d.rect[2]; x++) { if (this.solid[(y + this.oy) * this.cols + x] || this.water[(y + this.oy) * this.cols + x]) continue; const dd = Math.hypot(x - cx, y - cy); if (dd < pd) { pd = dd; pb = [x, y]; } }
+      if (pb) return pb;
+    }
     for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) {
       if (x < 0 || y < -this.oy || x >= this.cols || y >= this.rows - this.oy || this.solid[(y + this.oy) * this.cols + x] || this.water[(y + this.oy) * this.cols + x]) continue;
       const d = Math.hypot(x - cx, y - cy) - (G.tileAt(x, y) === '=' ? 0.6 : 0); if (d < bd) { bd = d; best = [x, y]; }
@@ -1552,10 +1557,11 @@ export class WorldScene extends Phaser.Scene {
         if (r && !r.down) consider({ kind: 'res', ref: r, label: r.cfg.label }, dist(x * T + 16, y * T + 18), 46);
       }
     }
-    if (!best && !this.sailing && !this.swimming && !this.flying && !G.inDungeon() && this.shoreLaunch(1.45)) best = { kind: 'swim', label: 'Swim', d: 0 };   // v0.44.7: Swim only when the water is next to you, and never ahead of a tree, a door or a person; the Swim button reaches further
-    if (!best) for (const n of this.npcs) if (party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), TALK_MET);
+    // v0.47.1: standing at a pier, the pier menu comes first (Swim used to win and the pier could never be opened). Swim is one of the pier's own choices and the Swim button still works anywhere by the water.
     const dock = !this.sailing && G.nearDock(px, py);
     if (!best && dock && !(this.fishUntil > this.time.now)) best = { kind: 'dock', ref: dock, label: 'Pier', d: 0 };
+    if (!best && !this.sailing && !this.swimming && !this.flying && !G.inDungeon() && this.shoreLaunch(1.45)) best = { kind: 'swim', label: 'Swim', d: 0 };   // v0.44.7: Swim only when the water is next to you, and never ahead of a tree, a door or a person; the Swim button reaches further
+    if (!best) for (const n of this.npcs) if (party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), TALK_MET);
     if (!best && !this.sailing && G.inReach(Math.floor(px / T), Math.floor(py / T))) {   // v0.24 the great oasis: stand next to its water to drink and refill
       const cx = Math.floor(px / T), cy = Math.floor(py / T);
       for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (G.tileAt(x, y) === '~') { best = { kind: 'oasis', label: G.S.reach.water >= G.waterCap() ? 'Water' : 'Drink', d: 0 }; break; }
@@ -1633,6 +1639,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'secret') return this.openSecretBox(t.ref);
     if (t.kind === 'mermaid') return this.mermaidTalk(t.ref);
     if (t.kind === 'dungeon' || t.kind === 'dungeonExit' || t.kind === 'valve' || t.kind === 'cell') return useDungeonTarget(this, t);
+    if (t.kind === 'door' && t.ref.shipyard) { const dk = G.D.world.docks.find(x => x.id === t.ref.shipyard); if (dk) return UI.handlers.onDock(dk); }   // v0.47.1: the shipyard's door opens the pier menu
     if (t.kind === 'door') {
       const k = t.ref.kind;
       if (t.ref.lockedUnless && !G.S.flags[t.ref.lockedUnless]) return dialog([['', t.ref.closedText || 'The door is closed for now.']]);   // v0.46.28: palace rooms that open with royal progress

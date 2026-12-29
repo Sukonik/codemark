@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.47.0.1",
+   "name": "Physical Piers and Shipyards",
+   "date": "2026-12-30",
+   "commit": "758f2f1",
+   "summary": "Fixed the bug where Swim was chosen before the Pier, so the pier menu could not be opened. Every pier in every kingdom now opens its menu first (sail, ferry, rent, boatyard, fish, swim). All 35 piers are either a Small Pier or a Regional Shipyard, with a regional style, and ten shipyards have a deck house built out over the water. Landing from a boat now steps onto the pier deck.",
+   "highlights": [
+    "Pier menu first, Swim second, in every kingdom",
+    "Swim is a choice inside the pier menu",
+    "Small Pier and Regional Shipyard tiers with their own services",
+    "Deck houses over the water in four regional styles",
+    "Landing goes to the pier deck, vertical piers included",
+    "Strait stays open water"
+   ],
+   "screenshots": [
+    "shipyard-desktop.png",
+    "pier-menu-desktop.png",
+    "pier-menu-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.0",
    "name": "Open Kingdoms and Stability",
    "date": "2026-12-30",

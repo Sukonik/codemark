@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.0.1 Physical Piers and Shipyards** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.0.1/) · [guide](release-guides.md#physical-piers-and-shipyards-v04701)) 2026-12-30. v0.47.0.1: Physical Piers and Shipyards.
+
 **v0.47.0 Open Kingdoms and Stability** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.0/) · [guide](release-guides.md#open-kingdoms-and-stability-v0470)) 2026-12-30. v0.47.0: Open Kingdoms and Stability.
 
 **v0.46.36.11 A Seat at the Table** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.46.36.11/) · [guide](release-guides.md#a-seat-at-the-table-v0463611)) 2026-12-30. v0.46.36.11: A Seat at the Table.
@@ -974,7 +976,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.0) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.0.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.0.1** Physical Piers and Shipyards | 2026-12-30 | Physical Piers and Shipyards: pier before Swim, pier tiers, deck houses over the water, landing on the deck | [Play](https://sukonik.github.io/codemark/versions/v0.47.0.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.0.1/m/) | [source](https://github.com/Sukonik/codemark/commit/758f2f1) |
 | **v0.47.0** Open Kingdoms and Stability | 2026-12-30 | Open Kingdoms and Stability: open sea routes, coast instead of stone, three-way ferry and inns, camping everywhere, frame guard, spawn limits, memory release | [Play](https://sukonik.github.io/codemark/versions/v0.47.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.0/m/) | [source](https://github.com/Sukonik/codemark/commit/8ca9160) |
 | **v0.46.36.11** A Seat at the Table | 2026-12-30 | A Seat at the Table: the Black Pine Agreement, Mari, Tem and Ray reactions, The Price of a Crown | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.11/m/) | [source](https://github.com/Sukonik/codemark/commit/891ff80) |
 | **v0.46.36.10** Travel, Loading and Interface Polish | 2026-12-30 | Travel, Loading and Interface Polish: lazy art, loading clock, passage status, Find Kingdom destinations | [Play](https://sukonik.github.io/codemark/versions/v0.46.36.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.46.36.10/m/) | [source](https://github.com/Sukonik/codemark/commit/9cd76a3) |
