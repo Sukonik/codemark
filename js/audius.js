@@ -1,0 +1,56 @@
+// v0.47.0.2 Audius Music Player (optional AddOn, off by default). Search and browse use Audius' public API;
+// playback uses Audius' own embeddable player in ONE iframe. Nothing is downloaded or bundled, and nothing here runs until the AddOn is on and you search.
+// Only a generic app name goes out with a request: no save data, name or house.
+export const API = 'https://api.audius.co/v1', APP = 'CODEMARK', FEATURED = { handle: 'nakogold', label: 'Nako Gold' };
+export const st = { q: '', kind: 'tracks', status: 'idle', items: [], artist: null, view: '', err: '', now: null };
+const qs = o => Object.entries({ ...o, app_name: APP }).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+export const art = o => o?.artwork?.['480x480'] || o?.artwork?.['150x150'] || o?.profile_picture?.['480x480'] || o?.profile_picture?.['150x150'] || '';
+// one shape for every result, so the screen has one way to draw them
+export function norm(kind, o) {
+  if (kind === 'artists') return { kind: 'artist', id: o.id, title: o.name, sub: `@${o.handle}${o.track_count != null ? ` · ${o.track_count} tracks` : ''}`, art: art(o), handle: o.handle };
+  if (kind === 'tracks') return { kind: 'track', id: o.id, title: o.title, sub: `${o.user?.name || 'Unknown artist'}${o.genre ? ' · ' + o.genre : ''}`, art: art(o), artist: o.user?.name || '' };
+  return { kind: o.is_album ? 'album' : 'playlist', id: o.id, title: o.playlist_name, sub: `${o.user?.name || 'Unknown artist'} · ${o.is_album ? 'Album' : 'Playlist'}${o.track_count != null ? ` · ${o.track_count} tracks` : ''}`, art: art(o), artist: o.user?.name || '' };
+}
+export const embedUrl = it => it && it.id && /^[A-Za-z0-9]+$/.test(it.id) && (it.kind === 'track' || it.kind === 'album' || it.kind === 'playlist') ? `https://audius.co/embed/${it.kind === 'track' ? 'track' : 'playlist'}/${it.id}?flavor=compact` : '';
+async function get(path, params, f = globalThis.fetch) {
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, to = ctl && setTimeout(() => ctl.abort(), 9000);
+  try { const r = await f(`${API}${path}?${qs(params)}`, ctl ? { signal: ctl.signal } : {}); if (!r.ok) throw new Error('Audius answered ' + r.status); const j = await r.json(); return j.data || []; } finally { if (to) clearTimeout(to); }
+}
+const fail = e => { st.status = 'error'; st.err = /abort/i.test(String(e)) ? 'Audius took too long. Check your connection and try again.' : 'Could not reach Audius. Check your connection and try again.'; };
+export async function search(q, kind = st.kind, f) {
+  st.q = String(q || '').trim().slice(0, 80); st.kind = kind; st.artist = null; st.view = 'results'; if (st.q.length < 2) { st.status = 'idle'; st.items = []; return; }
+  st.status = 'loading'; st.err = ''; const mine = st.q + '|' + kind; st._tok = mine;
+  try { const path = kind === 'artists' ? '/users/search' : kind === 'tracks' ? '/tracks/search' : '/playlists/search';
+    const d = await get(path, { query: st.q, limit: 20 }, f); if (st._tok !== mine) return;
+    st.items = d.filter(o => !o.is_delete && !o.is_unlisted).filter(o => kind === 'albums' ? o.is_album : kind === 'playlists' ? !o.is_album : true).map(o => norm(kind, o)); st.status = st.items.length ? 'ok' : 'empty';
+  } catch (e) { if (st._tok === mine) fail(e); }
+}
+export async function openArtist(it, f) {   // an artist's tracks, then their albums and playlists
+  st.view = 'artist'; st.artist = it; st.status = 'loading'; st.err = '';
+  try { const [t, p] = await Promise.all([get(`/users/${it.id}/tracks`, { limit: 30 }, f), get(`/users/${it.id}/albums`, { limit: 20 }, f).catch(() => [])]);
+    st.items = [...p.filter(o => !o.is_delete && (!o.user || o.user.id === it.id)).map(o => norm('albums', { ...o, is_album: true })), ...t.filter(o => !o.is_delete && !o.is_unlisted).map(o => norm('tracks', { ...o, user: o.user || { name: it.title } }))]; st.status = st.items.length ? 'ok' : 'empty';
+  } catch (e) { fail(e); }
+}
+export async function openFeatured(f) {
+  st.view = 'artist'; st.status = 'loading'; st.err = '';
+  try { const [u] = await get(`/users/handle/${FEATURED.handle}`, {}, f).then(d => [d]); const it = norm('artists', Array.isArray(u) ? u[0] : u); return openArtist(it, f); } catch (e) { fail(e); }
+}
+export const back = () => { st.view = st.q ? 'results' : ''; st.artist = null; if (st.q) { st.status = 'idle'; return search(st.q, st.kind); } st.items = []; st.status = 'idle'; };
+// ---- the one player (browser only)
+let dock = null;
+const dom = () => typeof document !== 'undefined';
+export function load(it) {
+  const url = embedUrl(it); if (!url || !dom()) return false; st.now = it;
+  if (!dock) { dock = document.createElement('div'); dock.id = 'auDock'; dock.className = 'au-dock'; document.body.appendChild(dock); }
+  dock.innerHTML = ''; const fr = document.createElement('iframe'); fr.src = url; fr.title = 'Audius player'; fr.allow = 'autoplay; encrypted-media'; fr.referrerPolicy = 'no-referrer'; fr.setAttribute('loading', 'eager'); dock.appendChild(fr); tick(); return true;
+}
+export function unload() { st.now = null; if (dock) { dock.remove(); dock = null; } }
+export const loaded = () => !!dock;
+// the dock sits over the slot in the Music tab while it is open, and out of sight (still playing) when it is not
+function tick() {
+  if (!dock) return; const slot = document.getElementById('auSlot');
+  if (slot) { const r = slot.getBoundingClientRect(); Object.assign(dock.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: '1', pointerEvents: 'auto' }); }
+  else Object.assign(dock.style, { left: '-9999px', top: '0px', width: '320px', height: '140px', opacity: '0', pointerEvents: 'none' });
+  requestAnimationFrame(tick);
+}
+export const place = () => { if (dock) { tick; } };

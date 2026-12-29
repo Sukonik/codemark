@@ -183,6 +183,7 @@ function defaults() {
       // v0.34.1: fits are ship fittings bought at Joko's Yard
     sea: { krakenSeen: 0, mermaidTalks: 0 },
     music: { on: true, track: 'hearth', auto: true, volume: 1 },
+    audius: { source: 'game', last: null },   // v0.47.0.2 the optional Audius Music Player AddOn: which source the Music tab shows and what you last chose
     tips: {},
     familiar: { name: D.familiar.name, form: 'orb', human: false, lamp: { on: true, mode: 'glow', known: ['glow'], style: 'classic' } },
     created: new Date().toISOString(),
@@ -1006,6 +1007,9 @@ export function discover(id) {
 }
 
 // ---------- optional content preferences ----------
+export const audiusOn = () => !!getAddonStatus('audius-music').eligible;
+export function setAudiusSource(v) { if (!S.audius) S.audius = { source: 'game', last: null }; S.audius.source = v === 'audius' ? 'audius' : 'game'; emit('music'); autosave(); }
+export function setAudiusLast(it) { if (!S.audius) S.audius = { source: 'audius', last: null }; S.audius.last = it ? { kind: it.kind, id: it.id, title: it.title, sub: it.sub, art: it.art } : null; autosave(); }
 export function getAddonStatus(id) { return addonStatus(D.addons || { addons: [] }, S?.addons, id); }
 export function addonChangeWhy(id, value) {
   if (id === ENTOURAGE_ID && value === false && S?.followers?.party?.length > 4) {
