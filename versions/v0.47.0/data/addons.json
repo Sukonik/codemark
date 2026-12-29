@@ -1,0 +1,83 @@
+{
+ "schemaVersion": 1,
+ "addons": [
+  {
+   "id": "bards-and-music",
+   "number": 1,
+   "name": "Bards & Music",
+   "description": "Music skill, the Ska Bard Guild in Port Marisol, instruments, songs and duets with island bards. Ska comes first.",
+   "version": "0.10.0",
+   "defaultEnabled": true,
+   "implemented": true,
+   "dependencies": [],
+   "conflicts": []
+  },
+  {
+   "id": "followers-and-household",
+   "number": 2,
+   "name": "Followers & Household",
+   "description": "Recruit followers, build kinship or romance, and send companions to wait at your properties. Classic capacity is four; The Entourage expands it.",
+   "version": "0.9.0",
+   "defaultEnabled": true,
+   "implemented": true,
+   "dependencies": [],
+   "conflicts": []
+  },
+  {
+   "id": "quest-compass",
+   "number": 3,
+   "name": "Quest Compass",
+   "description": "A dedicated map of your active quests, rescues and missions with named pins, an in-game direction arrow and personal waypoints. Switch it off for a plain exploration game; no quest or reward changes.",
+   "version": "0.25.3",
+   "defaultEnabled": true,
+   "implemented": true,
+   "dependencies": [],
+   "conflicts": []
+  },
+  {
+   "id": "enemy-intelligence",
+   "number": 4,
+   "name": "Real Battles III: Enemy Intelligence",
+   "description": "Optional land enemy personalities: aggressive, defensive, cowardly, protective, territorial and tactical. Ranged enemies use their own weapon range; existing Urulok tactics are retained. Independent of difficulty.",
+   "instructions": [
+    "Turn ON outside combat to enable enemy personalities. Trolls charge, wounded bandits retreat, hirelings advance cautiously and wolves flank. Discover enemies to read their tactics in the Bestiary.",
+    "Turn OFF to retain classic movement. Enemy health, damage, rewards and save progression are unchanged by this toggle."
+   ],
+   "version": "0.40",
+   "defaultEnabled": false,
+   "implemented": true,
+   "dependencies": [],
+   "conflicts": []
+  },
+  {
+   "id": "the-entourage",
+   "number": 5,
+   "name": "The Entourage: Followers II 👑",
+   "description": "Optional expanded follower capacity. Recruit a larger entourage as your character gains experience, while keeping all existing relationships and properties.",
+   "version": "0.39.7.4",
+   "defaultEnabled": true,
+   "implemented": true,
+   "dependencies": [
+    "followers-and-household"
+   ],
+   "conflicts": [],
+   "instructions": [
+    "Turn ON: Start with six follower slots. Unlock eight at 40, ten at 90 and twelve at 140 earned skill levels.",
+    "Turn OFF: Return to the classic four-follower limit. If you have more than four active followers, send the extras to a property from People > Followers first.",
+    "Press F to manage your party, see available slots and track Kinship and Romance XP.",
+    "For everyday travel, four followers are recommended. Larger parties are optional."
+   ]
+  },
+  {
+   "id": "camping-and-hunting",
+   "number": 6,
+   "name": "Camping and Hunting",
+   "description": "Portable camping from Jon Saphir's Thumb Drive 18 (campfire, cooking, a wooden cabin or stone lodge, a camp button at the top left) and a better way to hunt: a Hunt button (key H) that shoots a brown arrow or slashes, a Hunting skill with perks. Switch it off for the plain game; nothing you own is lost.",
+   "version": "0.44",
+   "defaultEnabled": true,
+   "implemented": true,
+   "dependencies": [],
+   "conflicts": []
+  }
+ ]
+}
