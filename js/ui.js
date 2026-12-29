@@ -11,6 +11,7 @@ import { zipRead } from './zip.js';
 import * as G from './state.js';
 import { crestSVG, ICONS, SHAPES, FIELDS } from './crest.js';
 import * as C from './controls.js';
+import * as AU from './audius.js';
 import { runCommand } from './terminal.js';
 import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
 import { weaponIconURL } from './textures.js';
@@ -304,6 +305,7 @@ export function wireMusicPad() {
   q('mpLamp').onclick = () => { const on = G.lampToggle(); toast(on ? 'Lumen: light on' : 'Lumen: light off'); refreshMusicPad(); };
   for (const b of document.querySelectorAll('.mp-btn')) b.addEventListener('pointerdown', e => e.stopPropagation());
   G.on(t => { if (t === 'music' || t === 'inv' || t === 'load' || t === 'addon-settings') refreshMusicPad(); });
+G.on(t => { if ((t === 'addon-settings' || t === 'load') && AU.loaded() && !G.audiusOn()) audiusStop(); });   // turning the AddOn off (or loading another save) stops the stream and gives the soundtrack back
   refreshMusicPad();
 }
 export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day ${G.S.time.day}</span>${G.clock()}`; }
@@ -3154,7 +3156,34 @@ export function openRescue(id) {
   }]);
 }
 
+// v0.47.0.2 Audius Music Player: lives only in this tab, only when the AddOn is on
+const AUK = ['artists', 'tracks', 'albums', 'playlists'];
+function audiusPane() {
+  const S = G.S, s = AU.st, now = S.audius?.last, card = it => `<li class="row au-row"><span class="au-art">${it.art ? `<img src="${esc(it.art)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='\u266b'">` : '<span>♫</span>'}</span><span class="grow"><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></span>${it.kind === 'artist' ? `<button data-au="artist" data-i="${esc(it.id)}">Browse</button>` : `<button data-au="play" data-i="${esc(it.id)}" data-k="${it.kind}" class="primary">Play</button>`}</li>`;
+  const body = s.status === 'loading' ? '<p class="note">Searching Audius...</p>' : s.status === 'error' ? `<p class="note">${esc(s.err)}</p>` : s.status === 'empty' ? '<p class="note">Nothing found. Try another name or title.</p>' : s.items.length ? `<ul class="list">${s.items.map(card).join('')}</ul>` : '<p class="note">Search for an artist, a song, an album or a playlist.</p>';
+  return `<div class="au-search"><input type="search" data-au-q placeholder="Search artists, songs, albums..." value="${esc(s.q)}" maxlength="80" aria-label="Search Audius"><button data-au="go" class="primary">Search</button></div>
+    <div class="au-kinds" role="tablist">${AUK.map(k => `<button data-au="kind" data-k="${k}" class="${s.kind === k && s.view === 'results' ? 'on' : ''}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}<button data-au="featured" class="${s.view === 'artist' && s.artist?.handle === AU.FEATURED.handle ? 'on' : ''}">${AU.FEATURED.label}</button></div>
+    ${s.view === 'artist' && s.artist ? `<p><button data-au="back">Back</button> <b>${esc(s.artist.title)}</b></p>` : ''}
+    ${AU.st.now ? `<div id="auSlot" class="au-slot"></div><p class="note">Now: ${esc(AU.st.now.title)}. Press play in the player above. It keeps playing when you close this menu.</p>` : now ? `<p class="note">Last time: <b>${esc(now.title)}</b> <button data-au="play" data-i="${esc(now.id)}" data-k="${now.kind}">Play again</button></p>` : ''}
+    ${body}<p class="note">Powered by Audius. Music streams from Audius, so it needs an internet connection and nothing is saved to your device. Availability depends on the artist and on Audius. Turn it off any time in System > AddOns.</p>`;
+}
+function audiusStart(it) { const m = G.S.music; if (m.on) { AU.st.pausedGame = true; Music.toggle(); refreshMusicPad(); } AU.load(it); G.setAudiusLast(it); }
+function audiusStop() { const had = AU.loaded(); AU.unload(); const m = G.S.music; if (had && AU.st.pausedGame && !m.on && G.S.audio.soundtrack !== false) { Music.toggle(); refreshMusicPad(); } AU.st.pausedGame = false; }
+async function audiusAct(b) {
+  const a = b.dataset.au, s = AU.st, find = id => s.items.find(x => x.id === id) || (G.S.audius?.last?.id === id ? G.S.audius.last : null);
+  if (a === 'go') { await AU.search(document.querySelector('[data-au-q]')?.value ?? s.q, s.kind); }
+  else if (a === 'kind') { await AU.search(document.querySelector('[data-au-q]')?.value || s.q, b.dataset.k); }
+  else if (a === 'featured') await AU.openFeatured();
+  else if (a === 'artist') { const it = find(b.dataset.i); if (it) await AU.openArtist(it); }
+  else if (a === 'back') await AU.back();
+  else if (a === 'play') { const it = find(b.dataset.i); if (it) { audiusStart({ ...it, kind: b.dataset.k || it.kind }); } }
+}
 function renderMusic() {
+  const au = G.audiusOn(), src = au && G.S.audius?.source === 'audius';
+  const sw = au ? `<div class="au-source" role="tablist"><button data-mu="src" data-s="game" class="${src ? '' : 'on'}">🎼 Game Music</button><button data-mu="src" data-s="audius" class="${src ? 'on' : ''}">♫ Audius</button></div>` : '';
+  return sw + (src ? audiusPane() : renderGameMusic());
+}
+function renderGameMusic() {
   const S = G.S, m = S.music, t = Music.current(), tracks = G.D.music.tracks, B = S.bards, on = m.on && S.audio.soundtrack !== false;
   const bardsHtml = G.bardsOn() ? `<h3 class="section">Bards</h3><p>Music level ${G.skillLevel('music')}. Play duets with bards on the islands. The Ska Bard Guild in Port Marisol sells instruments.</p>
     <ul class="list">${G.D.bards.instruments.filter(i => S.inv[i.id] > 0).map(i => `<li class="row"><span class="grow"><b>${esc(i.name)}${B.instrument === i.id ? ' (in hand)' : ''}</b><small>${esc(i.blurb)}</small></span>${B.instrument === i.id ? '' : `<button data-inst="${i.id}">Use</button>`}</li>`).join('') || '<li class="row"><small>No instrument yet. You can still hum along.</small></li>'}</ul>
@@ -3168,7 +3197,10 @@ function renderMusic() {
     <p class="note">The soundtrack is made in your browser, so it costs no download. Turn it off any time in System > AddOns. Press ${esc(C.keyLabel(S.controls.keys.music) || 'the pad')} to pause.</p>${bardsHtml}`;
 }
 function bindMusic(body) {
+  body.onkeydown = e => { if (e.key === 'Enter' && e.target.matches?.('[data-au-q]')) { e.preventDefault(); audiusAct({ dataset: { au: 'go' } }).then(renderSheet); } };
   body.onclick = e => {
+    const au = e.target.closest('[data-au]'); if (au) { const run = audiusAct(au); renderSheet(); run.then(renderSheet); return; }
+    const sb = e.target.closest('[data-mu="src"]'); if (sb) { if (sb.dataset.s === 'game') audiusStop(); G.setAudiusSource(sb.dataset.s); renderSheet(); return; }
     const b = e.target.closest('[data-mu],[data-inst],[data-song]'); if (!b || b.dataset.mu === 'vol') return;
     if (b.dataset.inst) G.equipInstrument(b.dataset.inst);
     else if (b.dataset.song) { if (G.playSong(b.dataset.song)) toast(`Playing ${G.D.bards.songs.find(x => x.id === b.dataset.song).name}`, 'good'); }
