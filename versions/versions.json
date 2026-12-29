@@ -4,7 +4,7 @@
    "version": "v0.47.0",
    "name": "Open Kingdoms and Stability",
    "date": "2026-12-30",
-   "commit": "pending",
+   "commit": "8ca9160",
    "summary": "Finding Kingdom 8 now opens the sea to Kingdoms 9 and 10. The huge stone block beside Melos Strait is beach and coast, a three-way ferry joins Jade South Harbor, Platinum Harbor and Melos Harbor with an inn at each, and camping works anywhere outdoors in every kingdom. A bad frame can no longer freeze the game silently, ordinary enemies exist only near you (7 alive instead of about 70), memory is released as you travel (peak heap 88 MB instead of 163 MB), and the missing dungeon doors are back.",
    "highlights": [
     "Discover Kingdom 8 and Kingdoms 9 and 10 open; charter quests are optional",
