@@ -693,3 +693,5 @@ body[data-royal="papercraft"] .mbface.big{border-radius:8px}
 .kirBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.kirBtns button{min-height:44px;padding:8px 14px;font-size:14px}.kirBtns .danger{border-color:#d9533f;color:#ffb3a5}
 .kirLog{margin-top:10px;font-size:13px;color:#aab6a2}
 .kirBtns{position:sticky;bottom:-18px;background:#1d261f;padding:8px 0 2px;border-top:1px solid #3d4c3b}
+.wmFind3{margin-top:0}.wmFind3 .r-btn{flex:1 1 30%;min-height:36px;font-weight:700}
+.wmTravel li small{display:block;font-weight:400}

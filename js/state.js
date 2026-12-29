@@ -6,6 +6,7 @@ import { questItemIds, questItemCount } from './inventory.js';
 // The whole save is one plain object, which is also the Packet format.
 
 import { VERSION } from './version.js';
+import { report as reportError } from './errors.js';
 import { ENTOURAGE_ID, entourageProgress, relationshipCredit, relationshipDelta, backfillRelationshipXp } from './entourage.js';
 import { objectives as qcObjectives, guidanceTarget as qcGuidance } from './quest-compass.js';
 import { live as bossLive } from './boss.js';
@@ -29,7 +30,8 @@ export function setData(d) {
   dirty();
 }
 export function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
-export function emit(type, info) { for (const fn of listeners) fn(type, info); }
+// v0.47.0: one listener that throws must not abort the change that fired the event (a companion joining, a quest step). The error is recorded and the other listeners still run.
+export function emit(type, info) { for (const fn of [...listeners]) { try { fn(type, info); } catch (e) { reportError('event:' + type, e); } } }
 export function setState(s) {
   S = migrate(s); dirty(); recalcMaxHp(); campGift();   // v0.44: every player gets Jon's Thumb Drive 18 on their next login
   syncCrestBox(S);
@@ -267,6 +269,7 @@ const MIGRATIONS = [
   s => { retroForge(s); },   // v0.40.8: any one finished quest opens the Deep Gate, so run it again for saves already at the last revision
   s => { if (s.discovered && !Array.isArray(s.discovered)) s.discovered = [...new Set(Object.entries(s.discovered).map(([k, v]) => v === true ? k : typeof v === 'string' ? v : null).filter(Boolean))]; },   // v0.46.29: the oldest saves kept found places as an object ({ 0: 'emberwell', saltby: true })
   s => { if (s.flags?.islesOpen) s.flags.k10Open = true; },   // rev -> next (v0.46.36.10): the Southern Charter now also opens Melos Strait for private boats; saves that already hold the charter get it
+  s => { if (['nanhai', 'sunmere', 'kjade'].some(id => s.discovered?.includes(id))) for (const f of ['k9Open', 'islesOpen', 'k10Open']) (s.flags ||= {})[f] = true; },   // rev -> next (v0.47.0): saves that have already found Kingdom 8 get the open sea routes
 ];
 // The Deep Gate opens for friends of the Forgewrights. Older saves finished Anvil and Ember (or walked down) before forgeFriend and hammerdeepOpen were saved, so recognise what they already did.
 export function retroForge(s) {
@@ -326,6 +329,7 @@ export function deferPath() { S.profile.askAfter = S.stats.played + (D.alignment
 export const hasJumpDrive = () => !!S?.flags.jumpDrive;
 
 // v0.21.4: chain quests (kind "chain") have several steps. A step with a `wait.flag` moves on by itself when that flag is set (for example when a base is cleared).
+const OPEN_KINGDOMS = ['k9Open', 'islesOpen', 'k10Open'];
 export function questWaitCheck() {
   let moved = false;
   syncQuestChains();
@@ -333,6 +337,7 @@ export function questWaitCheck() {
   followerLifeCheck();   // v0.40.9.3
   if (partyHasTag('lionheart')) S.flags.lionheartJoined = true;   // v0.40.9.6
   for (const id of ['nanhai', 'sunmere', 'kjade']) if (S.discovered?.includes(id)) S.flags['disc_' + id] = true;
+  if (S.flags.disc_nanhai || S.flags.disc_sunmere || S.flags.disc_kjade) for (const f of OPEN_KINGDOMS) S.flags[f] = true;   // v0.47.0: finding Kingdom 8 was the last real barrier; Kingdoms 9 and 10 then open to private boats (the charter quests stay as optional story)
   if (S.flags.k8Open) S.flags.k8GateFound = true; if (S.flags.disc_nanhai || S.discovered?.some(p => p.startsWith('jh_'))) S.flags.k8LandingSeen = true;   // v0.39.8: places you have already found count for The Eighth Signal, even from old saves
   for (const q of D.quests?.quests || []) {
     const st = S.quests?.[q.id]; if (!st || st.done || q.kind !== 'chain') continue;
@@ -455,7 +460,8 @@ export function giveGift(npcId, itemId) {
 // Data is followers.json. Relationship progress lives with the person in the MarkBook (S.markbook.met[id].travel / .bond);
 // S.followers holds who is with you, who waits where, today's morning bonus and the four romance quests.
 export const FD = () => D.followers || { followers: [], offers: [], cap: 4 };
-export const followerDef = id => FD().followers.find(f => f.id === id) || derivedFollower(id);
+let fdSrc = null, fdLen = -1, fdMap = null;   // v0.46.36.12: followers by id in a map, rebuilt only if the list changes
+export const followerDef = id => { const fl = FD().followers; if (fdSrc !== fl || fdLen !== fl.length) { fdSrc = fl; fdLen = fl.length; fdMap = new Map(); for (const f of fl) if (!fdMap.has(f.id)) fdMap.set(f.id, f); } return fdMap.get(id) || derivedFollower(id); };
 // v0.15.3: a freed or rescued person who rises to Follower or Thane gets a follower card built from data (rescues.json followerTemplate)
 export function derivedFollower(id) {
   const c = S?.crew?.find(x => x.npc === id && (x.kind === 'follower' || x.kind === 'thane')), T = EM().followerTemplate; if (!c || !T) return null;
@@ -902,7 +908,7 @@ export function readNote(id) {
   return { note: n, first, count: S.isleNotes.length, total: notesList().length, reward };
 }
 // v0.33 Coral Square: real diving. A dive point on the shore (world.dives) takes you under with a diver's set (any of six colors, data/items.json "diveGear"); a surface point brings you back. Followers dive with you, pets and horses wait on the shore.
-export const underwater = () => !!(D.world?.places || []).find(q => q.id === placeNow())?.underwater;
+export const underwater = () => !!placeById(placeNow())?.underwater;
 export const diveGearOwned = () => Object.keys(D.items.diveGear?.sets || {}).find(id => S.inv[id] > 0) || null;
 export function diveIn(dv) {
   if (!diveGearOwned()) return { ok: false, msg: D.items.diveGear?.need || 'You need a diver\'s set.' };
@@ -1163,12 +1169,24 @@ export const plotDef = id => byId(D.land?.plots || NONE, id);
 export const blueprint = id => byId(D.land?.blueprints || NONE, id);
 export const guildDef = id => (D.guilds?.guilds || []).find(g => g.id === id);
 export const ownedPlot = id => S.land.plots[id];
+// v0.46.36.12: places are looked up through a 16-tile grid (built once, in the same order as the list, so the first match is still the same place) instead of scanning every place on every call
+let pgSrc = null, pgLen = -1, pgCells = null, pgById = null;
+function placeGrid() {
+  const ps = D.world.places || [];
+  if (pgSrc !== ps || pgLen !== ps.length) {
+    pgSrc = ps; pgLen = ps.length; pgCells = new Map(); pgById = new Map();
+    for (const pl of ps) { if (!pgById.has(pl.id)) pgById.set(pl.id, pl); const [x0, y0, x1, y1] = pl.rect; for (let cy = y0 >> 4; cy <= y1 >> 4; cy++) for (let cx = x0 >> 4; cx <= x1 >> 4; cx++) { const k = cx + ',' + cy; let a = pgCells.get(k); if (!a) pgCells.set(k, a = []); a.push(pl); } }
+  }
+  return pgCells;
+}
+const placeAt = (tx, ty) => (placeGrid().get((tx >> 4) + ',' + (ty >> 4)) || []).find(pl => { const [x0, y0, x1, y1] = pl.rect; return tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1; });
+const placeById = id => { placeGrid(); return pgById.get(id); };
 export function placeOfTile(tx, ty) {
-  return (D.world.places || []).find(pl => { const [x0, y0, x1, y1] = pl.rect; return tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1; })?.id || null;
+  return placeAt(tx, ty)?.id || null;
 }
 // A town or camp (where monsters never go). Wild places, like the Gloomwild, are named regions where they do.
 export function tileAt(x, y) { const w = D.world, n = w.north?.rows; return y < 0 ? n?.[y + n.length]?.[x] : w.rows[y]?.[x]; }   // v0.21.6.1: y may be negative (the Teahaven territory north of row 0)
-export function townOfTile(tx, ty) { const p = (D.world.places || []).find(pl => { const [x0, y0, x1, y1] = pl.rect; return tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1; }); return p && !p.wild && !(p.wildRects || []).some(([a, b, c, d]) => tx >= a && tx <= c && ty >= b && ty <= d) ? p.id : null; }   // v0.24.5: the Reach's open dunes are wild, its town strip is not
+export function townOfTile(tx, ty) { const p = placeAt(tx, ty); return p && !p.wild && !(p.wildRects || []).some(([a, b, c, d]) => tx >= a && tx <= c && ty >= b && ty <= d) ? p.id : null; }   // v0.24.5: the Reach's open dunes are wild, its town strip is not
 export const placeNow = () => placeOfTile(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
 // v0.26.11: a plot's rect can straddle two town boundaries (the Ashcombe Farmstead's door row is in Fort Dunmore), so being at the plot counts as being in its town.
 export const atPlot = def => { if (!S || !def) return false; if (placeNow() === def.place) return true; const [x, y, w, h] = def.rect, tx = Math.floor(S.pos.x / 32), ty = Math.floor(S.pos.y / 32); return tx >= x - 3 && tx <= x + w + 2 && ty >= y - 3 && ty <= y + h + 2; };
@@ -3382,12 +3400,13 @@ export const shopOpen = id => { const h = D.biz?.shops?.[id]?.hours; return !h |
 export const inHours = (h, [from, to]) => from <= to ? h >= from && h < to : h >= from || h < to;
 // v0.27.3: the harbor ferry between two docks that name each other in `ferry.to`. A flat fare, no boat needed.
 export const ferryFare = () => D.boats?.ferry?.fare ?? 40;
-export const ferryFareFor = d => d?.ferry?.fare ?? ferryFare();
+export const ferryFareFor = (d, toId) => d?.ferry?.fares?.[toId] ?? d?.ferry?.fare ?? ferryFare();   // v0.46.36.12: a pier can run two ferries at different fares
+export const ferryLabelFor = (d, toId) => d?.ferry?.labels?.[toId] || d?.ferry?.label || 'Harbor ferry';
 export function ferryRide(dockId, toId) {
   const d = (D.world.docks || []).find(x => x.id === dockId), dests = [].concat(d?.ferry?.to || []), tid = toId || dests[0], to = dests.includes(tid) && (D.world.docks || []).find(x => x.id === tid);
   if (!to) return { ok: false, msg: 'No ferry runs from here.' };
   if (S.boat?.using) return { ok: false, msg: 'Land your boat first. The ferry takes passengers, not boats.' };
-  const fare = ferryFareFor(d); if (S.gold < fare) return { ok: false, msg: `The fare is ${fare} gold.` };
+  const fare = ferryFareFor(d, tid); if (S.gold < fare) return { ok: false, msg: `The fare is ${fare} gold.` };
   S.gold -= fare; logEvent(`Took the harbor ferry to ${to.name}`); emit('inv'); autosave(); return { ok: true, to, fare };
 }
 export const withThe = name => (/^The /.test(name) ? name : 'the ' + name);   // v0.22.5: pirate ships already start with The
@@ -4671,13 +4690,27 @@ export const hasCampKit = () => !!S?.inv?.[CP().drive || 'jons_thumb_drive_18'];
 export function campGift() {   // the gift arrives once, on the next login of any save (and in every new game)
   if (!S || S.flags.campGift) return false; S.flags.campGift = true; give(CP().drive || 'jons_thumb_drive_18', 1); logEvent("Jon Saphir sent Jon's Thumb Drive 18 (portable camping)"); emit('inv'); return true;
 }
+let campObstacles = () => [];
+export const setCampObstacles = fn => { campObstacles = fn || (() => []); };   // the world tells us where people are standing right now
+// v0.46.36.12: a camp can go anywhere outdoors. Kingdom borders decide who rules the ground, not whether you may light a fire on it.
+// What stops a camp is physical: a dungeon, a building or estate interior, water or impassable ground, a pier or bridge, a plant in the way, a door or a wall, a built plot, a cave mouth, or a person standing there. The reason given says which.
 export function campWhy(tx, ty) {   // why you cannot set up a camp on this tile, or '' when you can
   const W = CP().why || {}; if (!campingOn()) return W.off; if (!hasCampKit()) return W.drive;
-  if (inDungeon() || bathAtTile(tx, ty) || homeAt(tx, ty)) return W.inside;
-  if (townOfTile(tx, ty)) return W.town;
-  const c = tileAt(tx, ty); if (c === '~') return W.wet; if (!CP().allowedTiles?.includes(c)) return W.ground;
-  if ((D.world.buildings || []).some(b => tx >= b.x - 3 && tx <= b.x + b.w + 3 && ty >= b.y - 3 && ty <= b.y + b.h + 4) || (D.land?.plots || []).some(p => tx >= p.rect[0] - 2 && tx <= p.rect[0] + p.rect[2] + 2 && ty >= p.rect[1] - 2 && ty <= p.rect[1] + p.rect[3] + 3)) return W.near;
-  if ((D.world.dungeons || []).some(d => Math.hypot(tx - d.entrance[0], ty - d.entrance[1]) < 7)) return W.near;
+  if (inDungeon()) return W.dungeon || W.inside;
+  if (bathAtTile(tx, ty) || homeAt(tx, ty)) return W.interior || W.inside;
+  const c = tileAt(tx, ty); if (c === '~') return W.wet;
+  if (c === undefined) return W.edge || W.ground;
+  if (c === 'P' || c === '=') return W.pier || W.ground;
+  if (CP().blockedTiles?.includes(c)) return W.rock || W.ground;
+  if (D.world.treeChars?.[c] || D.items.resources?.[c]) return W.plant || W.ground;
+  for (const b of D.world.buildings || []) {
+    if (tx >= b.x && tx < b.x + b.w && ty >= b.y && ty < b.y + b.h) return W.building || W.near;
+    if (b.door && Math.abs(tx - b.door[0]) <= 2 && Math.abs(ty - b.door[1]) <= 2) return W.door || W.near;
+    if (tx >= b.x - 1 && tx <= b.x + b.w && ty >= b.y - 1 && ty <= b.y + b.h) return W.wall || W.near;
+  }
+  for (const p of D.land?.plots || []) if (S.land?.plots?.[p.id] && tx >= p.rect[0] - 1 && tx <= p.rect[0] + p.rect[2] && ty >= p.rect[1] - 1 && ty <= p.rect[1] + p.rect[3]) return W.plot || W.near;   // a plot you have started or built; open stakes are just outdoor land
+  if ((D.world.dungeons || []).some(d => Math.hypot(tx - d.entrance[0], ty - d.entrance[1]) < 3)) return W.cave || W.near;
+  if (campObstacles().some(o => Math.hypot(tx + 0.5 - o.x, ty + 0.5 - o.y) < 1.6)) return W.person || W.near;
   return '';
 }
 export const campDist = (px, py) => S.camp ? Math.hypot(px / 32 - (S.camp.x + 0.5), py / 32 - (S.camp.y + 0.5)) : Infinity;

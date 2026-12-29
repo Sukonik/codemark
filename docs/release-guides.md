@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Open Kingdoms and Stability (v0.47.0)
+
+Open Kingdoms and Stability.
+
 ## A Seat at the Table (v0.46.36.11)
 
 A Seat at the Table.

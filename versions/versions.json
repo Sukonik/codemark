@@ -1,6 +1,33 @@
 {
  "versions": [
   {
+   "version": "v0.47.0",
+   "name": "Open Kingdoms and Stability",
+   "date": "2026-12-30",
+   "commit": "8ca9160",
+   "summary": "Finding Kingdom 8 now opens the sea to Kingdoms 9 and 10. The huge stone block beside Melos Strait is beach and coast, a three-way ferry joins Jade South Harbor, Platinum Harbor and Melos Harbor with an inn at each, and camping works anywhere outdoors in every kingdom. A bad frame can no longer freeze the game silently, ordinary enemies exist only near you (7 alive instead of about 70), memory is released as you travel (peak heap 88 MB instead of 163 MB), and the missing dungeon doors are back.",
+   "highlights": [
+    "Discover Kingdom 8 and Kingdoms 9 and 10 open; charter quests are optional",
+    "The southern stone block is now beaches, boardwalks, piers and roads; Melos Strait stays open water",
+    "Three Kingdoms Ferry (20 to 30 G) with the Jade Coast, Silver Anchor and Melos Harbor inns",
+    "Camps and Jon's Thumb Drive 18 allowed anywhere outdoors in every kingdom, with the specific reason when blocked",
+    "Frame guard and CODEMARK_ERRORS: errors are recorded, shown and repeated",
+    "Missing dungeon doors fixed (a regression since v0.46.36.10)",
+    "Companion join crash paths fixed",
+    "Enemies alive: 69 to 7; peak memory 163 MB to 88 MB; textures 1,655 to 943",
+    "Find Kingdom 8, 9 and 10 and a ferry and passage guide on the map",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "coast-strait-east-pier-desktop.png",
+    "coast-west-bank-phone.png",
+    "map-find-desktop.png",
+    "map-travel-phone.png",
+    "silver-anchor-inn-desktop.png",
+    "camp-markmel-desktop.png"
+   ]
+  },
+  {
    "version": "v0.46.36.11",
    "name": "A Seat at the Table",
    "date": "2026-12-30",

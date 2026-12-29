@@ -65,4 +65,17 @@ DEST = {"Kingdom 1": ("port_marisol", "kingsreach"), "Kingdom 2": (None, "lyceri
 for k in M["kingdoms"]:
     if k["text"] in DEST: k["harbor"], k["town"] = DEST[k["text"]]
 save("data/worldmap.json", M)
+
+
+# ---- v0.46.36.12 the Southern Ferry now also leaves from Platinum Terrace Pier and Resort Pier (30 G), so Kairo Island, Mori Island,
+# Melos Harbor and Greenford can be reached without a private boat. The Southern Lane charter still governs PRIVATE craft only.
+W = load("data/world.json"); docks = {d["id"]: d for d in W["docks"]}
+SOUTH = ["ch_pier", "mb_pier", "melos_harbor_pier", "greenford_landing"]
+for src in ("terrace_pier", "resort_pier"):
+    f = docks[src]["ferry"]; f["to"] = [x for x in f["to"] if x not in SOUTH] + SOUTH; f.setdefault("fares", {}); f["labels"] = {}
+    for s in SOUTH: f["fares"][s] = 30; f["labels"][s] = "Southern Ferry"
+for s in SOUTH:
+    f = docks[s]["ferry"]; f["to"] = [x for x in f["to"] if x not in ("terrace_pier", "resort_pier")] + ["terrace_pier", "resort_pier"]; f.setdefault("fares", {}); f.setdefault("labels", {})
+    for x in ("terrace_pier", "resort_pier"): f["fares"][x] = 30; f["labels"][x] = "Southern Ferry"
+save("data/world.json", W)
 print("sea routes built")

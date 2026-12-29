@@ -208,3 +208,15 @@ export function kingdomDestinations(label) {
   const nm = k.seat && c.kingdomNames[k.seat] && found(k.seat) ? c.kingdomNames[k.seat] : '';
   return { text: k.text, sub: nm, x: k.x, y: k.y, dests: out };
 }
+
+// v0.46.36.12: how to get around by sea: every ferry with its fare and stops, and every sea passage with what opens it. Piers you have not found are counted, not named.
+export function travelInfo() {
+  const docks = G.D.world.docks || [], byId = new Map(docks.map(d => [d.id, d])), groups = new Map();
+  for (const d of docks) for (const tid of [].concat(d.ferry?.to || [])) {
+    const label = G.ferryLabelFor(d, tid), g = groups.get(label) || { label, fares: new Set(), stops: new Set() };
+    g.fares.add(G.ferryFareFor(d, tid)); g.stops.add(d.id); g.stops.add(tid); groups.set(label, g);
+  }
+  const ferries = [...groups.values()].map(g => { const stops = [...g.stops].map(id => byId.get(id)).filter(Boolean), known = stops.filter(d => found(d.id) || revealedAt(d.launch[0], d.launch[1])); return { label: g.label, fare: Math.min(...g.fares), fareMax: Math.max(...g.fares), stops: known.map(d => d.name), hidden: stops.length - known.length }; });
+  const passages = (cfg().passages || []).filter(p => p.gate && (found(p.id) || revealedAt(p.x, p.y))).map(p => passageInfo(p.id));
+  return { ferries, passages };
+}
