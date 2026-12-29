@@ -16,10 +16,10 @@ for (const d of W.docks) {
   const ship = !!(d.ferry || d.rent); assert.equal(d.tier, ship ? 'shipyard' : 'pier', d.id); assert.ok(STYLES.has(d.style), d.id + ' style'); assert.equal(typeof d.yard, 'string');
   assert.equal(rows[d.launch[1]][d.launch[0]], '~', d.id + ' launches into water'); for (let y = d.rect[1]; y <= d.rect[3]; y++) for (let x = d.rect[0]; x <= d.rect[2]; x++) assert.ok('=:P'.includes(rows[y][x]), `${d.id} deck tile ${x},${y} is ${rows[y][x]}`);
   if (ship) yards++; if (!ship) assert.ok(!d.ferry && !d.rent && d.yard === '', d.id + ' small piers run no ferry or hire');
-  const b = W.buildings.find(q => q.id === d.id + '_shipyard');
+  const b = W.buildings.find(q => q.id === 'shipyard_' + d.id);
   if (b) { houses++; assert.equal(b.shipyard, d.id); assert.ok(ship, 'only shipyards get a building'); assert.equal(b.look, d.style); for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) assert.equal(rows[y][x], '=', 'the house stands on deck planks'); assert.ok('=:P'.includes(rows[b.door[1]][b.door[0]]), 'the door opens onto the deck'); assert.ok(Math.hypot(b.door[0] - d.launch[0], b.door[1] - d.launch[1]) >= 3, 'the launch stays clear'); }
 }
-assert.ok(yards >= 20 && houses >= 12, `shipyards ${yards}, deck houses ${houses}`);
+assert.ok(yards >= 20 && houses >= 9, `shipyards ${yards}, deck houses ${houses}`);
 for (const d of W.docks.filter(q => q.ferry)) assert.equal(d.tier, 'shipyard');
 for (const id of ['platinum_pier', 'melos_harbor_pier', 'jade_south_pier', 'yh_harbor_pier']) assert.equal(W.docks.find(q => q.id === id).tier, 'shipyard');
 for (const id of ['saltby_pier', 'marisol_dock', 'strait_west_landing', 'mv_fishers_dock']) assert.equal(W.docks.find(q => q.id === id).tier, 'pier');

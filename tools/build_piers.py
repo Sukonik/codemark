@@ -22,7 +22,7 @@ for d in W["docks"]:
     shipyard = bool(d.get("ferry") or d.get("rent")); d["tier"] = "shipyard" if shipyard else "pier"
     near = sorted(((math.hypot(b["x"] - d["launch"][0], b["y"] - d["launch"][1]), k) for k, b in yards)); d["yard"] = near[0][1] if shipyard and near and near[0][0] <= 120 else ""
     d["style"] = region(d)
-    if not shipyard or d["id"] + "_shipyard" in have or (250 <= d["launch"][0] <= 300 and 449 <= d["launch"][1] <= 549): continue   # the strait itself stays open water
+    if not shipyard or "shipyard_" + d["id"] in have or (250 <= d["launch"][0] <= 300 and 449 <= d["launch"][1] <= 549) or d["id"] in ("yh_harbor_pier", "mv_east_pier"): continue   # the strait itself stays open water
     x0, y0, x1, y1 = d["rect"]; lx, ly = d["launch"]; ok = None
     for bw, bh in ((4, 3), (3, 2)):       # a deck house on the water just north of the deck, with its door on the deck; a smaller one where the water is tight
         for x in range(x0, x1 - bw + 2):
@@ -35,9 +35,9 @@ for d in W["docks"]:
     x, y, bw, bh = ok
     for yy in range(y, y + bh):
         for xx in range(x, x + bw): rows[yy][xx] = "="
-    W["buildings"].append({"id": d["id"] + "_shipyard", "name": d["name"].replace(" Pier", "").replace(" Landing", "").replace(" Dock", "").replace(" Harbor", " Harbor") + " Shipyard", "kind": "hall", "look": d["style"], "x": x, "y": y, "w": bw, "h": bh, "roof": ROOF[d["style"]], "door": [x + bw // 2, y + bh], "keeper": "The shipwright", "shipyard": d["id"], "lines": ["A shipyard built out over the water: ferries, boat hire and the boatyard under one roof. The door opens onto the deck."]})
+    W["buildings"].append({"id": "shipyard_" + d["id"], "name": d["name"].replace(" Pier", "").replace(" Landing", "").replace(" Dock", "").replace(" Harbor", " Harbor") + " Shipyard", "kind": "hall", "look": d["style"], "x": x, "y": y, "w": bw, "h": bh, "roof": ROOF[d["style"]], "door": [x + bw // 2, y + bh], "keeper": "The shipwright", "shipyard": d["id"], "lines": ["A shipyard built out over the water: ferries, boat hire and the boatyard under one roof. The door opens onto the deck."]})
     placed += 1
 W["rows"] = ["".join(r) for r in rows]
 save("data/world.json", W)
-placed += sum(1 for d in W["docks"] if d["id"] + "_shipyard" in have)
+placed += sum(1 for d in W["docks"] if "shipyard_" + d["id"] in have)
 print("piers built:", sum(1 for d in W["docks"] if d["tier"] == "shipyard"), "shipyards,", len(W["docks"]) - sum(1 for d in W["docks"] if d["tier"] == "shipyard"), "small piers;", placed, "shipyard buildings placed")
