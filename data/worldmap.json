@@ -595,6 +595,12 @@
    "icon": "house",
    "kind": "town",
    "major": false
+  },
+  {
+   "id": "jade_south_harbor",
+   "icon": "anchor",
+   "kind": "port",
+   "major": false
   }
  ],
  "kingdoms": [

@@ -20,7 +20,7 @@ assert.ok(WM.passageInfo('southern_sea').open && !WM.passageInfo('southern_sea')
 i = WM.passageInfo('melos_strait'); assert.ok(!i.open && /Southern Ferry/.test(i.alt) && i.contact.name === 'Pell Harrow');
 // the Southern Charter now opens Melos Strait too, and saves that already hold the charter get it
 assert.ok(D.quests.quests.find(q => q.id === 'southern_charter').reward.flags.k10Open);
-{ const old = G.newState('O', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }); old.flags.islesOpen = true; delete old.flags.k10Open; old.rev = old.rev - 1; G.setState(old); assert.equal(G.S.flags.k10Open, true, 'migration'); }
+{ const old = G.newState('O', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }); old.flags.islesOpen = true; delete old.flags.k10Open; old.rev = old.rev - 2; G.setState(old); assert.equal(G.S.flags.k10Open, true, 'migration'); }
 // Find Kingdom: undiscovered places are not named, discovered ones are
 G.setState(G.newState('T2', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }));
 let k = WM.kingdomDestinations('Kingdom 8'); assert.equal(k.dests.length, 0, 'nothing named before you have been there'); assert.ok(k.x > 0);

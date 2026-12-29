@@ -35,9 +35,11 @@ import { makeVehicleArt, SEAT, VEHICLE_SIZE, VEHICLE_SCALE } from './vehart.js';
 import { updateHomeArt, homeTargets, homeDoor, useHomeFeature } from './interior.js';
 import { makeDragonArt } from './dragonart.js';
 import { kiriyaTalk } from './kiriya.js';
+import { guard, onNotice } from './errors.js';
 import { setupDungeons, bossArtSteps, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
 const T = 32;
+const SPAWN_RANGE = 1900, DESPAWN_RANGE = 2700;   // pixels (about 59 and 84 tiles): ordinary enemies appear within the first and are removed beyond the second
 export const TALK_FIRST = 26, TALK_MET = 42;   // pixels: about 0.8 tile for strangers, 1.3 tiles once met
 const DROP_MS = 3 * 60 * 1000;   // a drop fades after three minutes (to test)
 const MIN_PER_SEC = 2;      // 1 real second = 2 game minutes; a day is 12 real minutes
@@ -393,6 +395,7 @@ export class WorldScene extends Phaser.Scene {
       if (e.code === 'Escape') { if (UI.busy()) closeSheet(); else openMenu('skills'); }   // Esc is the only key for the main menu
     });
     this.input.keyboard.on('keyup', e => { if (['wheel', 'spellwheel'].includes(C.resolve(e.code)?.id)) wheelRelease(); });
+    G.setCampObstacles(() => this.npcs.filter(n => n.s?.visible && !G.partyIds().includes(n.id)).map(n => ({ x: n.s.x / T, y: n.s.y / T })));
     UI.onAction = () => this.act();
     UI.handlers.onRod = () => this.rodButton();
     UI.handlers.onCamp = () => this.campMenu();
@@ -734,6 +737,9 @@ export class WorldScene extends Phaser.Scene {
   // ---------- main loop ----------
   update(time, delta) {
     if (!this.ready) return;   // v0.46.36.8: the world is still being built in slices
+    const g = (name, fn) => guard(this, name, fn);   // v0.46.36.12: a part of the frame that throws is recorded and the rest of the frame still runs
+    g('streaming', () => {
+    if (time > (this._evictAt || 0)) { this._evictAt = time + 8000; window.CODEMARK_PERF?.mark('art: release'); this.evictFar(); window.CODEMARK_PERF?.mark('playing'); }
     this.pumpLate();
     if (time > (this._retAt || 0)) {   // v0.39.4: retired owners sit on their bench, and stroll to the storehouse on visit days
       this._retAt = time + 600;
@@ -746,12 +752,14 @@ export class WorldScene extends Phaser.Scene {
     if (this.syncTerrain) this.syncTerrain();
     if (this.upgradeNearNpcs) { const P = window.CODEMARK_PERF; P?.mark('art: detailed people'); this.upgradeNearNpcs(); P?.mark('art: small people'); this.pumpFallbacks(); P?.mark('art: buildings'); this.pumpBuildings(); P?.mark('playing'); }
     if (this.upgradeNearNpcs && time > (this.npcTick || 0)) { this.npcTick = time + 350; this.spawnFaunaNear(); }
+    });
     const S = G.S, dt = Math.min(delta, 50) / 1000;
     this.cooldown = Math.max(0, this.cooldown - delta);
     if (UI.busy()) { setAction(null); this.syncSprites(time); return; }
     if (UI.combatHeld) this.swing();   // v0.26.4.1: hold the combat button to keep swinging
-    this.raceTick(delta, time);
+    g('race', () => this.raceTick(delta, time));
 
+    g('movement', () => {
     // movement
     const k = this.keys;
     let vx = (k.D.isDown || k.RIGHT.isDown ? 1 : 0) - (k.A.isDown || k.LEFT.isDown ? 1 : 0) + UI.joy.x;
@@ -768,7 +776,9 @@ export class WorldScene extends Phaser.Scene {
       this.aimX = vx; this.aimY = vy;   // the way you last flew or walked: where Borook's fire goes
     }
     if (this.heroKey && this.player.anims) { const want = this.moving ? 'walk' : 'idle', cur = this.player.anims.currentAnim?.key; if (cur !== this.heroKey + ':' + want) this.player.play(this.heroKey + ':' + want, true); }
+    });
 
+    g('clock', () => {
     // time
     this.minuteAcc += delta;
     if (this.minuteAcc >= 1000) {
@@ -781,18 +791,19 @@ export class WorldScene extends Phaser.Scene {
       this.regenAcc += secs;
       if (this.regenAcc >= 4 / ((1 + G.songBuff('regen') / 100) * G.perkVal('regen_drops', 'regen', 1) || 1) && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + 1); this.regenAcc = 0; refreshHud(); }
     }
+    });
     this.saveAcc += delta;
-    if (this.saveAcc > 20000) { this.saveAcc = 0; G.autosave(); }
+    g('autosave', () => { if (this.saveAcc > 20000) { this.saveAcc = 0; G.autosave(); } });
 
-    this.updateResources(time);
-    this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); this.updateBolts(dt); this.workBob(time); this.warnMobs(time); updateDungeons(this, time, delta);
-    this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
-    this.updateFollowers(time); this.updateSchedules(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time); this.updateGiftedCompanions();
-    updateHomeArt(this); cacheArt(this); updateElemental(this, time); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
-    this.updateWalkers(time, delta);
-    this.syncSprites(time);
-    this.updateDark();
-    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; WM.tick(); { const rm = G.kidnapReminder(); if (rm) lumen(rm); } this.huntTracks(); this.deepGlow(); this.checkTips(); this.followerAdvice(); this.updateBoatButton(); this.updateCompassRoute(); refreshCompassGuide(); }
+    g('resources', () => { this.updateResources(time); });
+    g('enemies', () => { this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); this.updateBolts(dt); this.workBob(time); this.warnMobs(time); updateDungeons(this, time, delta); });
+    g('effects', () => { this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time); });
+    g('companions', () => { this.updateFollowers(time); this.updateSchedules(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time); this.updateGiftedCompanions(); });
+    g('art', () => { updateHomeArt(this); cacheArt(this); updateElemental(this, time); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); } /* the Act label does not need 60 updates a second */ });
+    g('walkers', () => { this.updateWalkers(time, delta); });
+    g('sprites', () => this.syncSprites(time));
+    g('light', () => { this.updateDark(); });
+    g('tips', () => { this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; WM.tick(); { const rm = G.kidnapReminder(); if (rm) lumen(rm); } this.huntTracks(); this.deepGlow(); this.checkTips(); this.followerAdvice(); this.updateBoatButton(); this.updateCompassRoute(); refreshCompassGuide(); } });
   }
 
   buildHero() {                                                           // (re)draw the hero from G.heroRecipe(); returns a texture key, or null to keep the old sprite
@@ -1079,7 +1090,40 @@ export class WorldScene extends Phaser.Scene {
   }
   // v0.46.36.10: a creature's picture is drawn the first time it appears (85 to 170 ms each). A wave of new kinds used to draw a dozen at once (a 1.3 second freeze); now one new kind per spawn pass, and the pass repeats a second later until they are all in.
   mobArtWait(kind) { const spec = G.D.sprites?.mobs?.[kind]; if (!spec || (this.mobKeys && kind in this.mobKeys) || this.textures.exists('v6m_' + kind)) return false; if (this.artBudget > 0) { this.artBudget--; return false; } this.artDeferred = true; return true; }
+  // v0.47.0: pictures of things far behind you are released (building art, the small and detailed pictures of people who are not with you, creature art nobody is using), so memory stops growing as you travel.
+  // They are drawn again, by the same lazy code, if you come back. Followers, people in cells, anything a live object still draws with, and everything near you are never touched.
+  evictFar(maxOps = 80) {
+    const S = G.S, T2 = this.time.now, far = (x, y, r) => Math.abs(x - S.pos.x) > r || Math.abs(y - S.pos.y) > r; let ops = 0;
+    const protectedIds = new Set([...G.partyIds(), ...Object.keys(G.S.followers?.waiting || {})]);
+    const usedKeys = new Set(); for (const c of Object.values(this.dun?.cells || {})) for (const s of c.prs || []) if (s?.texture?.key) usedKeys.add(s.texture.key);
+    for (const [id, im] of this.bldImgs) {   // building pictures
+      if (ops >= maxOps) break; if (im.lazy || !im.scene) continue; const b = G.D.world.buildings.find(q => q.id === id); if (!b || !far((b.x + b.w / 2) * T, (b.y + b.h / 2) * T, 3200)) continue;
+      im.setTexture('bld_blank'); im.lazy = true; im.setVisible(false); if (this.textures.exists('bld_' + id)) this.textures.remove('bld_' + id); if (!this.bldPending.includes(b)) this.bldPending.push(b); ops++;
+    }
+    for (const n of this.npcs) {   // people: the small picture, then the detailed one
+      if (ops >= maxOps) break; if (protectedIds.has(n.id) || n.downUntil || !n.s?.scene || !far(n.s.x, n.s.y, 3400)) continue;
+      const fb = 'npc_' + n.id, v6 = this.v6[n.id]; if (v6 && usedKeys.has(v6)) continue;
+      if (v6 && !n.lazyArt && n.s.anims) {   // swap the detailed sprite for the shared plain picture, and release its art
+        const old = n.s, im = this.add.image(old.x, old.y - 2, 'npc_generic').setOrigin(0.5, 0.92).setScale(n.scale || 1).setVisible(old.visible).setAlpha(old.alpha).setDepth(old.depth);
+        old.destroy(); n.s = im; n.lazyArt = true; n.fbDone = false; delete this.v6[n.id]; if (this.anims.exists(v6 + ':idle')) this.anims.remove(v6 + ':idle'); if (this.anims.exists(v6 + ':walk')) this.anims.remove(v6 + ':walk'); if (this.textures.exists(v6)) this.textures.remove(v6); if (this.textures.exists(v6 + 'w')) this.textures.remove(v6 + 'w'); ops++;
+      } else if (n.lazyArt && n.s.texture?.key === fb && this.textures.exists(fb)) { n.s.setTexture('npc_generic'); this.textures.remove(fb); n.fbDone = false; ops++; }
+    }
+    this.mobUsed ||= {}; for (const m of this.slimes) this.mobUsed[m.kind] = T2;   // creature art nobody has used for three minutes
+    for (const [kind, key] of Object.entries(this.mobKeys || {})) {
+      if (ops >= maxOps) break; if (!key || T2 - (this.mobUsed[kind] ?? (this.mobUsed[kind] = T2)) < 180000) continue; if (this.slimes.some(m => m.kind === kind)) continue;
+      for (const a of ['idle', 'walk', 'attack']) if (this.anims.exists(key + ':' + a)) this.anims.remove(key + ':' + a); if (this.textures.exists(key)) this.textures.remove(key); delete this.mobKeys[kind]; ops++;
+    }
+    return ops;
+  }
+  // v0.46.36.12: ordinary wild enemies only exist near you. The spawn pass used to fill all 234 spawn areas across the whole map (about 70 enemies alive at once, and a picture drawn for every kind of creature in the world).
+  // Anything tied to a quest, a base, a rescue, a cave, a boss, an alpha or a respawn timer is persistent and is never held back or removed.
+  regularSpawn(cfg, sp) { return !!sp && !(cfg?.alpha || cfg?.boss || cfg?.dboss || cfg?.rescue || cfg?.summon || cfg?.keyHunt || cfg?.respawnDays || sp.needFlag || sp.unlessFlag || sp.whileBase || sp.cave || sp.base || sp.rescue || sp.kidnap || sp.summon || sp.respawnMin || sp.night || sp.dusk || sp.ship || sp.kraken); }
+  spawnTooFar(sp, cfg) {
+    if (!this.regularSpawn(cfg, sp)) return false; const S = G.S, [x0, y0, x1, y1] = sp.rect;
+    const dx = Math.max(x0 * T - S.pos.x, 0, S.pos.x - (x1 + 1) * T), dy = Math.max(y0 * T - S.pos.y, 0, S.pos.y - (y1 + 1) * T); return Math.hypot(dx, dy) > SPAWN_RANGE;
+  }
   trySpawn(sp) {
+    if (this.spawnTooFar(sp, G.enemyDef(sp.enemy))) return;
     if (this.mobArtWait(sp.enemy)) return;
     if (sp.sea) return this.trySeaSpawn(sp);
     const S = G.S, cfg = G.enemyDef(sp.enemy), cave = sp.cave && G.D.world.caves?.find(c => c.id === sp.cave);
@@ -1126,6 +1170,7 @@ export class WorldScene extends Phaser.Scene {
       const sl = this.slimes[i];if(!sl)continue;const cfg = sl.cfg, sp = sl.sp;
       if(sl.sovereignOwner&&(sl.sovereignOwner.hp<=0||this.dun?.boss!==sl.sovereignOwner||time>=sl.sovereignExpires)){sl.hp=0;this.removeMob(sl);continue;}
       const d = Phaser.Math.Distance.Between(sl.x, sl.y, S.pos.x, S.pos.y);
+      if (d > DESPAWN_RANGE && sl.hp > 0 && !sl.minion && !sl.sovereignOwner && this.regularSpawn(cfg, sp)) { this.removeMob(sl, i); continue; }   // far behind you: gone until you come back
       if (cfg.dboss) {
         if(cfg.dboss.drake) {
           if(sl.burn && time>=sl.burn.next){const burn=sl.burn;burn.next=time+600;burn.n--;this.hurtSlime(sl,burn.dmg,0,0,'other',[burn.element||'fire']);if(burn.n<=0)sl.burn=null;}
@@ -2494,7 +2539,8 @@ export class WorldScene extends Phaser.Scene {
     }
   }
   applyAnnaOutfit() {                                                     // v0.18.6: Annastasia changes outfits
-    const n = this.npcs?.find(x => x.id === 'annastasia'), oid = G.S.anna?.outfit || 'annastasia', k = n && (this.v6[oid] || (this.v6recipe(oid) && registerPerson(this, oid, this.v6recipe(oid), D.sprites.px || 96) && (this.v6[oid] = 'v6_' + oid))); if (!n || !k || n.s.texture?.key === k) return;
+    const n = this.npcs?.find(x => x.id === 'annastasia'), oid = G.S.anna?.outfit || 'annastasia', k = n && (this.v6[oid] || (this.v6recipe(oid) && registerPerson(this, oid, this.v6recipe(oid), G.D.sprites.px || 96) && (this.v6[oid] = 'v6_' + oid))); if (!n || !k || n.s.texture?.key === k) return;
+    if (!n.s.play) return;   // still the plain picture: the detailed one is drawn when she is near, and the outfit is applied then
     n.s.setTexture(k, 'idle_0'); n.s.play(k + ':idle');
   }
   rescueTalk(n) {                                                         // v0.15.1: free the hostage, then choose what they become

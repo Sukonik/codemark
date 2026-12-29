@@ -2611,6 +2611,48 @@
     "The gaming salon is open to anyone with a few coins. A small board lists the house rules: low stakes, no credit, no questions.",
     "A smaller note below, in a different hand: some friends prefer to take quiet loans upstairs."
    ]
+  },
+  {
+   "id": "sign_inn_jade",
+   "x": 299,
+   "y": 525,
+   "title": "Jade Coast Inn (a night)",
+   "fee": 50,
+   "restore": true,
+   "cure": true,
+   "toast": "A night at the Jade Coast Inn restores you fully. 50 gold.",
+   "lines": [
+    "A salt-weathered inn of pale timber and jade-green shutters, steps from the pier. Hot baths, a long common table and rooms with a view of the strait.",
+    "You sleep well, and wake to the sound of gulls."
+   ]
+  },
+  {
+   "id": "sign_inn_silver_anchor",
+   "x": 265,
+   "y": 145,
+   "title": "Silver Anchor Inn (a night)",
+   "fee": 50,
+   "restore": true,
+   "cure": true,
+   "toast": "A night at the Silver Anchor Inn restores you fully. 50 gold.",
+   "lines": [
+    "A tall white inn with a silver anchor hanging over the door. Merchants and ferry passengers fill the lower room all day.",
+    "You sleep well, and wake to the sound of gulls."
+   ]
+  },
+  {
+   "id": "sign_inn_melos",
+   "x": 397,
+   "y": 706,
+   "title": "Melos Harbor Inn (a night)",
+   "fee": 50,
+   "restore": true,
+   "cure": true,
+   "toast": "A night at the Melos Harbor Inn restores you fully. 50 gold.",
+   "lines": [
+    "A broad, lamplit inn beside the Melos pier, popular with sailors and with anyone arriving late.",
+    "You sleep well, and wake to the sound of gulls."
+   ]
   }
  ],
  "stones": [

@@ -1,5 +1,5 @@
 {
- "_note": "v0.44 Portable camping (DRAFT). Jon's Thumb Drive 18 is a gift to every player on their next login. Set up a campfire on open ground (grass, beach or grassland, near forests too) outside towns; add a wooden cabin or stone lodge; cook at the fire; rest. Rules are checked in js/state.js campWhy.",
+ "_note": "v0.44 Portable camping (DRAFT). Jon's Thumb Drive 18 is a gift to every player on their next login. Set up a campfire on open ground (grass, beach or grassland, near forests too) outside towns; add a wooden cabin or stone lodge; cook at the fire; rest. Rules are checked in js/state.js campWhy. v0.47.0: camps are allowed anywhere outdoors in every kingdom; only physical obstacles stop one, and the message says which (blockedTiles, why.*).",
  "drive": "jons_thumb_drive_18",
  "addon": "camping-and-hunting",
  "allowedTiles": ".,nj",
@@ -48,11 +48,23 @@
   "off": "Camping is switched off in System settings.",
   "drive": "You need Jon's Thumb Drive 18.",
   "have": "You already have a camp. Pack it up first, or move it here.",
-  "town": "You cannot camp inside a town. Step out into the open.",
-  "ground": "The ground here is no good for a camp. Try grass, beach or grassland.",
+  "town": "Camps are allowed in towns and kingdoms. Something else is in the way.",
+  "ground": "You cannot camp on this ground. Try grass, beach, sand or a clearing.",
   "near": "Too close to a building. Move a few steps away.",
   "inside": "You cannot camp indoors.",
-  "wet": "Not on the water."
+  "wet": "You cannot camp on water. Step onto dry land.",
+  "dungeon": "You cannot camp inside a dungeon. Step back outside.",
+  "interior": "You cannot camp indoors, inside a building or an estate interior.",
+  "rock": "This ground is impassable (rock, a wall or a cliff). Move to open ground.",
+  "pier": "You cannot camp on a pier or a bridge. Step onto the shore.",
+  "plant": "A tree or plant grows here. Step into a gap.",
+  "building": "That is inside a building. Step outside.",
+  "door": "That would block a door. Move a few steps away.",
+  "wall": "That would be against a building wall. Move one step away.",
+  "plot": "A built or started plot is here. Camp beside it, not on it.",
+  "cave": "That would block a cave entrance. Move a few steps away.",
+  "person": "Someone is standing there. Step away from them.",
+  "edge": "That is off the edge of the map."
  },
  "furniture": {
   "camp_chest": {
@@ -238,5 +250,20 @@
   "rewardGold": 40,
   "rewardPerTile": 0.5,
   "remindEveryDays": 3
- }
+ },
+ "blockedTiles": [
+  "H",
+  "^",
+  "κ",
+  "Q",
+  "T",
+  "R",
+  "J",
+  "V",
+  "A",
+  "Y",
+  "G",
+  "K",
+  "b"
+ ]
 }
