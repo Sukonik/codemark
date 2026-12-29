@@ -3,7 +3,7 @@ import {tickSummons,clearSummons} from './sovereign-summons.js';
 // boss rules from js/boss.js and data/bosses.json. Everything here is drawing and wiring; the rules are tested in Node.
 import * as G from './state.js';
 import { UI, toast, dialog, lumen, refreshHud, banner } from './ui.js';
-import { makeBossArt, makeBossArtSteps, loadPoseArt, bossDisplaySize, bossTex } from './bossart.js';
+import { makeDungeonArt, makeBossArt, makeBossArtSteps, loadPoseArt, bossDisplaySize, bossTex } from './bossart.js';
 import { makeDragonArt } from './dragonart.js';
 import { jonDown, jonAfterBoss } from './jon.js';
 import { mirageSpawn, popClone, mirageTick, realShadow, poseKey, poseData, clawFan, tailSweep, victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
@@ -17,6 +17,7 @@ const hex = s => parseInt(s.replace('#', ''), 16);
 // v0.46.36.8: the boss pictures as a generator the world build can slice
 export function* bossArtSteps(sc) { yield* makeBossArtSteps(sc, G.D.jon && G.D.jon.recipe, { ...(G.D.jon && G.D.jon.duels), ...Object.fromEntries(Object.entries(G.D.rift?.trials || {}).map(([k, t]) => ['rift_' + k, { npc: t.npc, def: t.def }])), k7alex: G.D.k7story ? { npc: 'alex_oriomark', def: G.D.k7story.alex.def } : null, ...Object.fromEntries(G.bossDefs().filter(b => b.paper === true && b.npc).map(b => [b.id, { npc: b.npc, def: b }])) }, G.D.sprites && G.D.sprites.people); }
 export function setupDungeons(sc, artDone) {
+  makeDungeonArt(sc);
   if (!artDone) makeBossArt(sc, G.D.jon && G.D.jon.recipe, { ...(G.D.jon && G.D.jon.duels), ...Object.fromEntries(Object.entries(G.D.rift?.trials || {}).map(([k, t]) => ['rift_' + k, { npc: t.npc, def: t.def }])), k7alex: G.D.k7story ? { npc: 'alex_oriomark', def: G.D.k7story.alex.def } : null, ...Object.fromEntries(G.bossDefs().filter(b => b.paper === true && b.npc).map(b => [b.id, { npc: b.npc, def: b }])) }, G.D.sprites && G.D.sprites.people);
   makeDragonArt(sc);
   const ds = G.dungeonDefs();

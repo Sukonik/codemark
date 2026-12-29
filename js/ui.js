@@ -1125,7 +1125,7 @@ function renderAdaptations() {
 const tpFace = {};
 function teaFace(npc) {
   if (tpFace[npc]) return tpFace[npc];
-  try { const sc = window.CODEMARK_GAME?.()?.scene?.scenes?.find(x => x.slimes), tx = sc?.textures?.get('boss_tp_' + npc.split('_')[0]); const src = tx?.getSourceImage?.(); if (src) { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0); const px = g.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (px[(y * c.width + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  try { const sc = window.CODEMARK_GAME?.()?.scene?.scenes?.find(x => x.slimes); sc?.finishLate?.(); const tx = sc?.textures?.get('boss_tp_' + npc.split('_')[0]); const src = tx?.getSourceImage?.(); if (src) { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0); const px = g.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (px[(y * c.width + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     const w = x1 - x0 + 1, h = y1 - y0 + 1, o = document.createElement('canvas'); o.width = w; o.height = h; o.getContext('2d').drawImage(c, x0, y0, w, h, 0, 0, w, h); return (tpFace[npc] = o.toDataURL()); } } catch (e) { /* the card still works without a face */ }
   return '';
 }
