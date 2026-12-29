@@ -1,0 +1,352 @@
+{
+ "_note": "DRAFT. v0.20.0 The BlackBeast Order (Lyceria); v0.20.2 adds the Black Magic arts, status reactions and stronger bound servants. Lore from docs/lore/world.md; every line, price and number is proposed (DRAFT) until Nate reviews it.",
+ "plots": [
+  "ly_lamplight_townhouse",
+  "ly_saffron_court",
+  "ly_fort"
+ ],
+ "letterItem": "black_beast_letter",
+ "hall": "order_hall",
+ "npcs": {
+  "matron": "isadora_kael",
+  "master": "varek_sorn",
+  "guard": "elodie_march"
+ },
+ "status": {
+  "steward": 1,
+  "servant": 2,
+  "titles": [
+   [
+    0,
+    "Clean ledger"
+   ],
+   [
+    1,
+    "Whispered about"
+   ],
+   [
+    4,
+    "Marked"
+   ],
+   [
+    9,
+    "Bound master"
+   ]
+  ]
+ },
+ "hires": {
+  "steward": {
+   "cost": 300,
+   "xp": 20,
+   "label": "Bound steward",
+   "blurb": "Follows routines on their own. Adds a little Black Magic status.",
+   "names": [
+    "Orsolya Vane",
+    "Matthias Greel",
+    "Ilka Dorn",
+    "Pavel Okonski",
+    "Selene Marr"
+   ]
+  },
+  "servant": {
+   "cost": 120,
+   "xp": 10,
+   "label": "Bound servant",
+   "blurb": "Cheaper to keep, acts only on your orders. Adds more Black Magic status.",
+   "names": [
+    "Tobin Ash",
+    "Reva Quill",
+    "Dov Sarnai",
+    "Mina Holt",
+    "Jory Fenn"
+   ]
+  }
+ },
+ "boundWage": 0.5,
+ "dawnXp": 2,
+ "letter": {
+  "toast": "A letter with a black beast seal is waiting in your pack",
+  "log": "A letter with a black beast seal arrived. It invites you to a hall behind the spice market in Lyceria.",
+  "tip": "A letter with a black beast seal. Read it in your bag, then look for a hall behind the Lantern Market."
+ },
+ "guardLines": [
+  "Elodie March: Move along. The hall is not open to strangers.",
+  "Elodie March: I used to guard people for an oath. Now I guard a door for a wage. The door asks fewer questions.",
+  "Elodie March: You have a good face for a stranger. Keep walking."
+ ],
+ "guardInvited": [
+  "Elodie March: You carry the seal. Fine. The Grand Matron is waiting. Do not touch anything, and do not apologize to me.",
+  "Elodie March: I had an oath once. If you want to know how a knight falls, ask me when I am drunk. I do not drink.",
+  "Elodie March: Whatever you decide in there, decide it with your own head."
+ ],
+ "matron": {
+  "intro": [
+   "Isadora Kael: You came. Most people burn the letter. The ones who read it to the end are the ones I like to meet.",
+   "Isadora Kael: I will be plain, because I am too old to be anything else. The Order keeps servants and stewards for people who own more than they can mind. We bind them to their masters. It is an old art, and it is ours.",
+   "Isadora Kael: There is a cost, and I will not hide it. The more you lean on us, the more the binding leaves its mark on you. Black Magic. Most people forgive it. A few do not."
+  ],
+  "ask": "Will you work with the Order?",
+  "yes": "Work with them",
+  "no": "Walk away",
+  "joined": [
+   "Isadora Kael: Good. You are welcome here, and there is no penalty for saying yes. Varek Sorn will see to your household.",
+   "Isadora Kael: You may now hire bound stewards and servants through Varek. You will also find a Stewardship skill in your pack of talents. It grows with every hand you keep."
+  ],
+  "walked": [
+   "Isadora Kael: A wise person asks before they sign. Walk away if you like. The door will still be here, and so will I."
+  ],
+  "again": [
+   "Isadora Kael: You came back. People do. Same offer, same door."
+  ],
+  "member": [
+   "Isadora Kael: The Order remembers every contract. Yours is a good one so far.",
+   "Isadora Kael: Speak to Varek if you want hands for your houses. Come to me when you want to talk about something larger.",
+   "Isadora Kael: Rumors say someone out there wants the Order broken. I would not say that name in this hall."
+  ]
+ },
+ "master": {
+  "intro": [
+   "Varek Sorn: Welcome. I handle the household side of the Order: stewards that run a property on their own, servants that wait on your word.",
+   "Varek Sorn: Both are bound. Stewards are bound lightly. Servants are bound harder, which is why they are cheaper to keep and why you will feel it more.",
+   "Varek Sorn: Choose, or do not. I am here either way."
+  ],
+  "ask": "What do you need?",
+  "steward": "Hire a bound steward",
+  "servant": "Hire a bound servant",
+  "none": "Not now",
+  "bought": "Varek Sorn: It is done. They are yours. Treat them kindly. A bound person who is treated badly can be a poor investment.",
+  "full": "Varek Sorn: You are at the staff limit. Let someone go, then come back.",
+  "poor": "Varek Sorn: That is more than you carry. Come back with it.",
+  "tiers": [
+   "Varek Sorn: There are three arts the Order teaches, and I teach them in order. Shadow Tether first. It comes with time, and with a longer record than you have today.",
+   "Varek Sorn: The older arts need a longer partnership than a few hires. Come back when the Order has more of your name."
+  ]
+ },
+ "arts": [
+  {
+   "spell": "black.tether",
+   "days": 3,
+   "status": 1,
+   "gold": 150,
+   "intro": [
+    "Varek Sorn: Shadow Tether first. It roots a foe where it stands for a few seconds. It is the gentlest of our arts and the easiest to forgive.",
+    "Varek Sorn: A hundred and fifty gold, and one more mark on your name. That is the price of every art I teach."
+   ],
+   "done": "Varek Sorn: There. Your shadow knows how to hold things now. Do not practice on friends."
+  },
+  {
+   "spell": "black.hollow",
+   "days": 10,
+   "status": 3,
+   "gold": 400,
+   "intro": [
+    "Varek Sorn: Hollow Command. For a short while, a foe forgets whose side it is on and fights for you.",
+    "Varek Sorn: It will not work on the great things, only on the ordinary kind. Four hundred gold."
+   ],
+   "done": "Varek Sorn: Remember, it is borrowed loyalty. It always goes home."
+  },
+  {
+   "spell": "black.covenant",
+   "days": 20,
+   "status": 6,
+   "gold": 900,
+   "intro": [
+    "Varek Sorn: Black Covenant. If the foe you mark falls while the mark holds, it does not stay fallen. It stays with you, as a servant.",
+    "Varek Sorn: Nine hundred gold. This is the art the Order is built on. Think before you ask me for it."
+   ],
+   "done": "Varek Sorn: It is done. You now hold the oldest contract we have. Use it kindly, or at least sparingly."
+  }
+ ],
+ "artsLines": {
+  "wait": "Varek Sorn: The older arts come to those the Order knows well. {need}",
+  "none": "Varek Sorn: You have learned all three of the old arts. There is nothing left I can teach you, only more I can ask of you.",
+  "poor": "Varek Sorn: That is more gold than you carry.",
+  "ask": "Learn {name} for {gold} gold?"
+ },
+ "covenant": {
+  "status": 3,
+  "skip": [
+   "dboss",
+   "rescue",
+   "neutral",
+   "guaranteed"
+  ],
+  "bound": "Bound by the Black Covenant: {name} now serves you."
+ },
+ "boundBoost": 1.5,
+ "disc": {
+  "goods": [
+   [
+    4,
+    0.02
+   ],
+   [
+    9,
+    0.03
+   ]
+  ]
+ },
+ "reactionAt": 4,
+ "reactions": {
+  "royal": {
+   "role": "king|queen|princess|prince|royal",
+   "lines": [
+    "A cool glance. The court has heard you keep company with a certain hall. It says nothing, and says it clearly.",
+    "Polite, with a little frost on it. Royalty does not forget a black beast seal."
+   ]
+  },
+  "knight": {
+   "role": "knight|oath|captain",
+   "lines": [
+    "A knight's eyes drop to your hands and then away. Oaths are about protection, and the Order's are not.",
+    "A stiff nod. A kind gift or a good deed would soften it, and everyone here knows it."
+   ]
+  },
+  "mage": {
+   "role": "mage|scholar|lecturer|academy|archivist",
+   "lines": [
+    "The academies are wary of binding magic. Still, there is a curious spark in the way they look at you.",
+    "A scholar's tone: disapproving, and also, quietly, very interested in how you did it."
+   ]
+  },
+  "noble": {
+   "role": "baron|baroness|lord|lady|duke|duchess|noble|house",
+   "lines": [
+    "Oh, warmer today. Several of the old houses are not so fussy about whom they speak to.",
+    "A knowing smile. Some doors open easier when you carry the seal."
+   ]
+  },
+  "guild": {
+   "role": "merchant|trader|guildmaster|guild master|exchange",
+   "lines": [
+    "A merchant does not care where your coin has been. They may even shave a little off the price."
+   ]
+  }
+ },
+ "hallBook": {
+  "title": "The Old Arts",
+  "blurb": "Varek Sorn teaches three arts of the Order, in order, as the Order comes to know you."
+ },
+ "break": {
+  "_note": "DRAFT. v0.21 Break the Order. Nadia Sahrani (registry) is the ally. Optional: the Order never forces it. Every line and number is proposed.",
+  "npc": "nadia_sahrani",
+  "key": "moon_key",
+  "hours": [
+   21,
+   5
+  ],
+  "relocate": {
+   "isadora_kael": [
+    130,
+    256
+   ],
+   "varek_sorn": [
+    133,
+    256
+   ]
+  },
+  "brokenTitle": "Ledger burner",
+  "statusDrop": {
+   "steward": 1,
+   "servant": 2,
+   "covenant": 3,
+   "burn": 2
+  },
+  "reward": {
+   "gold": 400,
+   "lyceria": 8,
+   "items": {
+    "indigo_token": 1
+   }
+  },
+  "intro": [
+   "Nadia Sahrani: You are the one with the black seal in your pack. Do not look around. Nobody here is listening, and that is the only reason I am talking.",
+   "Nadia Sahrani: The Order calls them stewards and servants. They are people. Someone wrote their names in a ledger and bound them to a master with a spell, so they cannot leave.",
+   "Nadia Sahrani: I free who I can at night. It is slow. A real end needs the ledgers burned, and the ledgers are in the hall behind the spice market.",
+   "Nadia Sahrani: I cannot walk in there. You can, because the Order thinks you are theirs. Come to me when you are ready. I will not ask twice, and I will not think less of you if you say no."
+  ],
+  "again": [
+   "Nadia Sahrani: Still thinking? Good. It is a big thing to think about."
+  ],
+  "freeAsk": "Free a bound hand first? They are yours to release. I will see they are looked after.",
+  "freeNone": "Nadia Sahrani: You have no bound hands, so there is nothing to untie. That makes this easier.",
+  "free": "{name} is free. They look at their own hands for a while, then thank you in a whisper. Black Magic status drops by {n}.",
+  "freeOne": "Free {name}",
+  "freeSkip": "Not now",
+  "freeWait": "Nadia Sahrani: Free your bound hands first. I will not hand a key to someone who is still holding the leash.",
+  "keyLines": [
+   "Nadia Sahrani: Then it is time. This is a Moon Key. It opens the ledger room behind the hall, and only after the lamps are lit, between nine at night and five in the morning.",
+   "Nadia Sahrani: Elodie March guards the door. She was a knight once and she has not forgotten it. Talk to her and say what you came to do.",
+   "Nadia Sahrani: When the ledgers burn, every binding in them ends. Isadora will not forgive it. Do not expect her to."
+  ],
+  "keyHave": [
+   "Nadia Sahrani: You have the key. Go after dark. Elodie is at the hall door. I will be somewhere quiet, waiting to hear."
+  ],
+  "guardDay": [
+   "Elodie March: Come back after the lamps are lit. The hall keeps its ledgers behind a door that only opens at night, and I would rather nobody saw me look the other way."
+  ],
+  "guardNight": [
+   "Elodie March: That key. Nadia gave it to you. I had a feeling she would.",
+   "Elodie March: I swore an oath once to protect people. I have spent years guarding a door that does the opposite. I am tired of it.",
+   "Elodie March: The ledger room is behind the matron's chair. I did not see you pass. Decide this with your own head."
+  ],
+  "burnAsk": "Burn the Order's ledgers? Every binding in them ends.",
+  "burnYes": "Burn them",
+  "burnNo": "Not yet",
+  "burnNoLine": "Elodie March: Take your time. The door will still be here.",
+  "scene": [
+   "Isadora Kael: Forty years of careful paper, and you put a candle to it. Do you know what that costs?",
+   "Isadora Kael: Not gold. Order. Without the ledgers every servant in Lyceria can walk away, and every master will be left standing in an empty house, wondering what he did.",
+   "Isadora Kael: I will not stay to be hated in this city. Aldermark has fewer questions and cheaper rooms. The Order will be small there, and quiet. I hope you are proud.",
+   "Varek Sorn: I have no more arts to teach you that the ledgers did not write for me. Those I taught you, you keep. The rest dies with the paper. Do not come asking.",
+   "Elodie March: I am putting down the door. Go on. I will find Nadia."
+  ],
+  "toast": "The BlackBeast Order is broken. Its ledgers are ash.",
+  "log": "Burned the BlackBeast Order's ledgers. Every binding ended. Isadora Kael and Varek Sorn left for Aldermark; the Order is small now.",
+  "after": {
+   "nadia": [
+    "Nadia Sahrani: The ledgers are ash and the hands are free. I heard it from three households before breakfast. Thank you.",
+    "Nadia Sahrani: Some of them have nowhere to go. If you need honest hands, they would be glad of honest work, for a fair wage. Ask me."
+   ],
+   "matron": [
+    "Isadora Kael: A small room in Kingsreach, a clerk who does not ask, and a view of the road. It is enough for an old woman. Do not visit me with that look.",
+    "Isadora Kael: The Order lives on in a few ledgers I carry in my head. Nobody is bound anymore. If anyone tells you otherwise, they are selling something."
+   ],
+   "master": [
+    "Varek Sorn: I teach nothing now. The old arts stay with those who already learned them. I keep accounts, and I am bad at it.",
+    "Varek Sorn: If you want honest staff, ask Nadia. I wish her well. I will not say that twice."
+   ],
+   "guard": [
+    "Elodie March: I put my door down. The lamps are brighter than I remember. I am helping Nadia, quietly. If you need a sword for the night work, find us."
+   ]
+  },
+  "freedHire": {
+   "ask": "Who would you like to hire back?",
+   "none": "Nadia Sahrani: Everyone I could reach has found work. Come back if there are more.",
+   "bought": "{name} is hired as a {label}, for an ordinary wage. They are not bound to anyone now.",
+   "poor": "Nadia Sahrani: That is more gold than you carry.",
+   "full": "Nadia Sahrani: Your staff is full. Let someone go first.",
+   "menu": "Hire a freed hand",
+   "label": {
+    "steward": "steward",
+    "servant": "servant"
+   }
+  },
+  "reactionsBroken": {
+   "royal": {
+    "role": "king|queen|princess|prince|royal",
+    "lines": [
+     "A small, approving nod. The court heard about the ledgers, and it remembers who lit the match.",
+     "Warm, for a royal. A nod that says nobody will mention the hall again."
+    ]
+   },
+   "knight": {
+    "role": "knight|oath|captain",
+    "lines": [
+     "A knight meets your eyes. The kind of look you earn by choosing the harder road.",
+     "A firm handshake. Oaths are about protection, and you protected."
+    ]
+   }
+  }
+ }
+}

@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Physical Piers and Shipyards (v0.47.0.1)
+
+Physical Piers and Shipyards.
+
 ## Open Kingdoms and Stability (v0.47.0)
 
 Open Kingdoms and Stability.
