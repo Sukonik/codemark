@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Unified Music Player (v0.47.0.4)
+
+Unified Music Player.
+
 ## Audius Polish (v0.47.0.3)
 
 Audius Polish.

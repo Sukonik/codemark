@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.47.0.4",
+   "name": "Unified Music Player",
+   "date": "2026-12-30",
+   "commit": "821145e",
+   "summary": "One music pad for both sources. The pad now shows a cover, the real title and its source, follows whichever music is actually playing (the wrong-song bug is fixed), and shows Audius playing state and progress from the provider player's own events. The original soundtrack gets generated cover art in eight collections. The pad stays close to its old size.",
+   "highlights": [
+    "HUD shows the source that is actually sounding",
+    "Cover, title and source line in about 288 by 48 px",
+    "Audius playing state and progress line from the official embed's events",
+    "Source chip to switch between Game Music and Audius",
+    "NOW PLAYING card in the Music tab for both sources",
+    "Original soundtrack covers drawn in code, eight collections",
+    "Both soundtracks never play at once"
+   ],
+   "screenshots": [
+    "hud-game-desktop.png",
+    "hud-audius-desktop.png",
+    "music-tab-game-desktop.png",
+    "music-tab-audius-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.0.3",
    "name": "Audius Polish",
    "date": "2026-12-30",

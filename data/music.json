@@ -26,7 +26,8 @@
     "4 . . 5 . 4 . . 2 . . . 0 . . .",
     "2 . . 4 . 5 . . 7 . 5 . 4 . . .",
     "4 . 2 . 0 . . . 2 . . . . . . ."
-   ]
+   ],
+   "collection": "Adventure"
   },
   {
    "id": "road",
@@ -53,7 +54,8 @@
     "2 . 4 . 5 . 4 . 2 . . . . . . .",
     "4 . 5 . 7 . 5 . 4 . 2 . 4 . . .",
     "2 . 0 . -1 . 0 . . . . . . . . ."
-   ]
+   ],
+   "collection": "Adventure"
   },
   {
    "id": "saltby",
@@ -80,7 +82,8 @@
     ". . 5 . . 4 . . 2 . . 4 . . . .",
     ". . 7 . . 8 . . 7 . . 5 . . 4 .",
     ". . 5 . . 4 . . 2 . . 0 . . . ."
-   ]
+   ],
+   "collection": "Harbor"
   },
   {
    "id": "cairn",
@@ -107,7 +110,8 @@
     "0 . . . -1 . . . 0 . . . . . . .",
     "2 . . . 4 . . . 5 . . . 4 . . .",
     "2 . . . 0 . . . . . . . . . . ."
-   ]
+   ],
+   "collection": "Underground"
   },
   {
    "id": "lullaby",
@@ -134,7 +138,8 @@
     "2 . . . . . 4 . . . 5 . . . . .",
     "7 . . . . . 5 . . . 4 . . . . .",
     "2 . . . . . 0 . . . . . . . . ."
-   ]
+   ],
+   "collection": "Adventure"
   },
   {
    "id": "tide",
@@ -161,7 +166,8 @@
     ". . 4 . 5 . . 7 . . 5 . 4 . . .",
     ". . 7 . 9 . . 7 . . 5 . 4 . . .",
     ". . 2 . 4 . . 2 . . 0 . . . . ."
-   ]
+   ],
+   "collection": "Ocean"
   },
   {
    "id": "abyss",
@@ -188,7 +194,8 @@
     "-1 . . . . . 0 . . . . . . . . .",
     "2 . . . . . 1 . . . 0 . . . . .",
     "-1 . . . . . . . . . . . . . . ."
-   ]
+   ],
+   "collection": "Ocean"
   },
   {
    "id": "tribal_rush",
@@ -245,7 +252,8 @@
      "rain"
     ]
    },
-   "style_note": "Italian hard trance and eurotrance pulse, tribal toms, xylophone arpeggios, thunderous kicks, birds and rain on leaves."
+   "style_note": "Italian hard trance and eurotrance pulse, tribal toms, xylophone arpeggios, thunderous kicks, birds and rain on leaves.",
+   "collection": "Wilderness"
   },
   {
    "id": "night_canopy",
@@ -297,7 +305,8 @@
      "howler"
     ]
    },
-   "style_note": "Tropical night soundscape: retro synth pulses, atmospheric pads, rain on the forest floor, a far howler."
+   "style_note": "Tropical night soundscape: retro synth pulses, atmospheric pads, rain on the forest floor, a far howler.",
+   "collection": "Night"
   },
   {
    "id": "howler_moon",
@@ -346,7 +355,8 @@
      "birds"
     ]
    },
-   "style_note": "Bass-house groove with an offbeat bass, supersaw leads and nocturnal calls."
+   "style_note": "Bass-house groove with an offbeat bass, supersaw leads and nocturnal calls.",
+   "collection": "Night"
   },
   {
    "id": "jaguar_hour",
@@ -397,7 +407,8 @@
      "rain"
     ]
    },
-   "style_note": "Shuffle drops, rolling bass, night-club kicks and a growl in the dark."
+   "style_note": "Shuffle drops, rolling bass, night-club kicks and a growl in the dark.",
+   "collection": "Night"
   },
   {
    "id": "lunar_drift",
@@ -462,7 +473,8 @@
     "arpEvery": 1,
     "lead": "vox"
    },
-   "style_note": "Uplifting trance: steady four on the floor, a hypnotic arpeggio and a sung 'ooh' lead."
+   "style_note": "Uplifting trance: steady four on the floor, a hypnotic arpeggio and a sung 'ooh' lead.",
+   "collection": "Starlight"
   },
   {
    "id": "penumbra",
@@ -524,7 +536,8 @@
     "arpEvery": 2,
     "lead": "vox"
    },
-   "style_note": "Slow, hypnotic and a little cold: the road toward Alex's walls."
+   "style_note": "Slow, hypnotic and a little cold: the road toward Alex's walls.",
+   "collection": "Starlight"
   },
   {
    "id": "neon_highway",
@@ -568,7 +581,8 @@
     "arpEvery": 1,
     "lead": "saw"
    },
-   "style_note": "Nineties trance and arcade-racing retrowave for the open road on horseback."
+   "style_note": "Nineties trance and arcade-racing retrowave for the open road on horseback.",
+   "collection": "Travel"
   },
   {
    "id": "midnight_radio",
@@ -609,7 +623,8 @@
      "sweep"
     ]
    },
-   "style_note": "Lo-fi night drive: cassette-warm pads, radio sweeps and a steady midtempo pulse."
+   "style_note": "Lo-fi night drive: cassette-warm pads, radio sweeps and a steady midtempo pulse.",
+   "collection": "Travel"
   }
  ],
  "modes": {
@@ -719,5 +734,64 @@
   "madi_bellrose": "neon_highway",
   "dara_lyravale": "midnight_radio"
  },
- "themesNote": "A companion's own theme plays on open ground while they are in your party. The Golden Voices arrive with the Golden Society estates (docs/plans/golden-society.md)."
+ "themesNote": "A companion's own theme plays on open ground while they are in your party. The Golden Voices arrive with the Golden Society estates (docs/plans/golden-society.md).",
+ "collections": {
+  "Adventure": {
+   "hue": [
+    42,
+    152
+   ],
+   "glyph": "road"
+  },
+  "Harbor": {
+   "hue": [
+    200,
+    32
+   ],
+   "glyph": "wave"
+  },
+  "Ocean": {
+   "hue": [
+    212,
+    170
+   ],
+   "glyph": "wave"
+  },
+  "Underground": {
+   "hue": [
+    28,
+    260
+   ],
+   "glyph": "peak"
+  },
+  "Wilderness": {
+   "hue": [
+    128,
+    64
+   ],
+   "glyph": "leaf"
+  },
+  "Night": {
+   "hue": [
+    262,
+    205
+   ],
+   "glyph": "moon"
+  },
+  "Starlight": {
+   "hue": [
+    285,
+    225
+   ],
+   "glyph": "star"
+  },
+  "Travel": {
+   "hue": [
+    18,
+    190
+   ],
+   "glyph": "road"
+  }
+ },
+ "collectionsNote": "v0.47.0.4 (DRAFT): original cover art for the soundtrack is drawn in code from these collections (two hues and a glyph, varied per track). Swap for painted covers under the same track ids later."
 }

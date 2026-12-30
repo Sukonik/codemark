@@ -12,6 +12,7 @@ import * as G from './state.js';
 import { crestSVG, ICONS, SHAPES, FIELDS } from './crest.js';
 import * as C from './controls.js';
 import * as AU from './audius.js';
+import { coverUri } from './musicart.js';
 import { runCommand } from './terminal.js';
 import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
 import { weaponIconURL } from './textures.js';
@@ -292,18 +293,37 @@ function refreshCastBtn() {
   b.style.setProperty('--cd', (left && x ? Math.min(100, 100 * left / (x.cooldown * 1000)) : 0) + '%');
   b.classList.toggle('low', !!x && S.mana < x.mana);
 }
+// v0.47.0.4 one pad for both sources: what is shown comes from the source that is actually sounding
+const gameCover = t => coverUri(t, G.D.music.collections);
+const mpMode = () => G.audiusOn() && AU.loaded() ? 'audius' : 'game';
+const PLAYSVG = '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.500l13 7.500-13 7.500z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>', PAUSESVG = '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>', STOPSVG = '<svg viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
 export function refreshMusicPad() {
   if (!G.S) return; const m = G.S.music, on = m.on && G.S.audio.soundtrack !== false, l = G.S.familiar.lamp, t = Music.current();
-  const pl = $('mpPlay'); if (!pl) return;
-  pl.innerHTML = on ? '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.500l13 7.500-13 7.500z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
-  pl.classList.toggle('off', !on); $('mpLamp').classList.toggle('on', l?.on !== false);
-  $('mpName').textContent = t ? t.name : ''; $('musicPad').title = t ? `Now playing: ${t.name} (${t.mood})` : '';
+  const pl = $('mpPlay'); if (!pl) return; const au = mpMode() === 'audius', now = AU.st.now, pad = $('musicPad');
+  pad.classList.toggle('au', au); pad.classList.toggle('au-on', G.audiusOn());
+  const art = $('mpArt'), cov = au ? now?.art : gameCover(t), sig = (au ? 'a' + (now?.id || '') : 'g' + (t?.id || ''));
+  if (art.dataset.sig !== sig) { art.dataset.sig = sig; art.innerHTML = cov ? `<img src="${esc(cov)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '\u266b'; }
+  if (au) {
+    pl.innerHTML = STOPSVG; pl.setAttribute('aria-label', 'Stop Audius and return to game music'); pl.classList.remove('off'); pl.classList.toggle('live', AU.st.playing);
+    $('mpName').textContent = now?.title || 'Audius'; $('mpSub').textContent = `${now?.sub?.split(' · ')[0] || ''} · Audius`.replace(/^ · /, '');
+    $('musicPad').style.setProperty('--prog', AU.st.dur ? (100 * AU.st.pos / AU.st.dur).toFixed(1) + '%' : '0%');
+    $('musicPad').title = `${AU.st.playing ? 'Playing' : 'Ready'}: ${now?.title || ''}. Tap the title to open the Music tab.`;
+  } else {
+    pl.innerHTML = on ? PAUSESVG : PLAYSVG; pl.setAttribute('aria-label', 'Pause or play music'); pl.classList.toggle('off', !on); pl.classList.remove('live');
+    $('mpName').textContent = t ? t.name : ''; $('mpSub').textContent = t ? `${t.collection || 'CODEMARK'} · Game`.replace(/^/, '') : ''; $('musicPad').style.setProperty('--prog', '0%');
+    $('musicPad').title = t ? `Now playing: ${t.name} (${t.mood})` : '';
+  }
+  $('mpPrev').hidden = $('mpNext').hidden = au; $('mpLamp').classList.toggle('on', l?.on !== false);
+  const sw = $('mpSrc'); sw.hidden = !G.audiusOn(); if (!sw.hidden) { sw.textContent = au ? 'G' : 'A'; sw.title = au ? 'Back to game music' : 'Switch to Audius'; sw.setAttribute('aria-label', au ? 'Switch to game music' : 'Switch to Audius'); }
 }
 export function wireMusicPad() {
   const q = id => $(id); if (!q('mpPlay')) return;
-  q('mpPlay').onclick = () => Music.toggle(); q('mpNext').onclick = () => Music.next(); q('mpPrev').onclick = () => Music.prev();
+  q('mpPlay').onclick = () => { if (mpMode() === 'audius') { audiusStop(); G.setAudiusSource('game'); refreshMusicPad(); } else Music.toggle(); }; q('mpNext').onclick = () => Music.next(); q('mpPrev').onclick = () => Music.prev();
   q('mpLamp').onclick = () => { const on = G.lampToggle(); toast(on ? 'Lumen: light on' : 'Lumen: light off'); refreshMusicPad(); };
-  for (const b of document.querySelectorAll('.mp-btn')) b.addEventListener('pointerdown', e => e.stopPropagation());
+  q('mpArt').onclick = q('mpInfo').onclick = () => openTab('music');
+  q('mpSrc').onclick = () => { if (mpMode() === 'audius') { audiusStop(); G.setAudiusSource('game'); } else { G.setAudiusSource('audius'); const last = G.S.audius?.last; if (last) audiusStart(last); else openTab('music'); } refreshMusicPad(); };
+  let lastTick = 0, wasPlaying = false; AU.onState(() => { const n = Date.now(); if (AU.st.playing !== wasPlaying) { wasPlaying = AU.st.playing; if (document.getElementById('auSlot')) renderSheet(); } if (n - lastTick > 900) { lastTick = n; refreshMusicPad(); } });   // progress arrives five times a second; the pad needs it about once
+  for (const b of document.querySelectorAll('.mp-btn,.mp-art,.mp-info')) b.addEventListener('pointerdown', e => e.stopPropagation());
   G.on(t => { if (t === 'music' || t === 'inv' || t === 'load' || t === 'addon-settings') refreshMusicPad(); });
 G.on(t => { if ((t === 'addon-settings' || t === 'load') && AU.loaded() && !G.audiusOn()) audiusStop(); });   // turning the AddOn off (or loading another save) stops the stream and gives the soundtrack back
   refreshMusicPad();
@@ -3167,7 +3187,7 @@ function audiusPane() {
     : s.status === 'empty' ? `<div class="au-msg"><b>Nothing found</b><span>Try another artist or song title.</span></div>`
     : s.items.length ? `<ul class="list">${s.items.map(card).join('')}</ul>`
     : `<div class="au-msg"><b>Find something to play</b><span>Search above, or try one of these.</span><div class="au-try">${AUTRY.map(x => `<button data-au="try" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;
-  const nowCard = playing ? `<div class="au-now"><span class="au-art">${playing.art ? `<img src="${esc(playing.art)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='\u266b'">` : '\u266b'}</span><span class="grow"><b>${esc(playing.title)}</b><small>${esc(playing.sub || '')}</small></span><button data-au="stop" aria-label="Stop Audius and return to game music">Stop</button></div><div id="auSlot" class="au-slot"></div><p class="note">Press play in the player above. It keeps playing when you close this menu.</p>`
+  const nowCard = playing ? `<div class="au-now"><span class="au-art">${playing.art ? `<img src="${esc(playing.art)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='\u266b'">` : '\u266b'}</span><span class="grow"><small class="mu-tag">NOW PLAYING${AU.st.playing ? '' : ' \u00b7 press play below'}</small><b>${esc(playing.title)}</b><small>${esc(playing.sub || '')}</small></span><button data-au="stop" aria-label="Stop Audius and return to game music">Stop</button></div><div id="auSlot" class="au-slot"></div><p class="note">The player above is Audius' own. The pad on the game screen shows when it is playing but cannot control it, so come back here to pause. It keeps playing when you close this menu.</p>`
     : now ? `<div class="au-now"><span class="au-art">${now.art ? `<img src="${esc(now.art)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='\u266b'">` : '\u266b'}</span><span class="grow"><b>${esc(now.title)}</b><small>Last played</small></span><button data-au="play" data-i="${esc(now.id)}" data-k="${now.kind}" class="primary">Play again</button></div>` : '';
   return `${nowCard}<div class="au-search"><input type="search" enterkeyhint="search" data-au-q placeholder="Search Audius" value="${esc(s.q)}" maxlength="80" aria-label="Search Audius"><button data-au="go" class="primary">Search</button></div>
     <div class="au-kinds" role="group" aria-label="Search for">${AUK.map(k => `<button data-au="kind" data-k="${k}" aria-pressed="${s.kind === k && s.view === 'results'}" class="${s.kind === k && s.view === 'results' ? 'on' : ''}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}<button data-au="featured" class="${s.view === 'artist' && s.artist?.handle === AU.FEATURED.handle ? 'on' : ''}">\u2605 ${AU.FEATURED.label}</button></div>
@@ -3195,15 +3215,17 @@ function renderMusic() {
   return sw + (src ? audiusPane() : renderGameMusic() + door);
 }
 function renderGameMusic() {
+  const cur = Music.current(), onG = G.S.music.on && G.S.audio.soundtrack !== false;
+  const nowG = `<div class="au-now mu-now"><span class="au-art big"><img src="${esc(gameCover(cur))}" alt=""></span><span class="grow"><small class="mu-tag">NOW PLAYING</small><b>${esc(cur.name)}</b><small>CODEMARK Soundtrack \u00b7 ${esc(cur.collection || '')} \u00b7 ${onG ? 'playing' : 'paused'}</small></span></div>`;
   const S = G.S, m = S.music, t = Music.current(), tracks = G.D.music.tracks, B = S.bards, on = m.on && S.audio.soundtrack !== false;
   const bardsHtml = G.bardsOn() ? `<h3 class="section">Bards</h3><p>Music level ${G.skillLevel('music')}. Play duets with bards on the islands. The Ska Bard Guild in Port Marisol sells instruments.</p>
     <ul class="list">${G.D.bards.instruments.filter(i => S.inv[i.id] > 0).map(i => `<li class="row"><span class="grow"><b>${esc(i.name)}${B.instrument === i.id ? ' (in hand)' : ''}</b><small>${esc(i.blurb)}</small></span>${B.instrument === i.id ? '' : `<button data-inst="${i.id}">Use</button>`}</li>`).join('') || '<li class="row"><small>No instrument yet. You can still hum along.</small></li>'}</ul>
     <h3 class="section">Songs</h3>${B.songs.length ? `<ul class="list">${B.songs.map(id => { const so = G.D.bards.songs.find(x => x.id === id), act = G.songBuffLeft(); return `<li class="row"><span class="grow"><b>${esc(so.name)}</b><small>${esc(so.text)}${act && act.song.id === id ? ` · ${act.minutes} min left` : ''}</small></span><button data-song="${id}">Play</button></li>`; }).join('')}</ul>` : '<p class="empty">Play a good duet (70% or better) to learn songs.</p>'}` : '';
-  return `<ul class="list"><li class="row"><span class="grow"><b>${esc(t.name)}</b><small>${esc(t.mood)} · ${on ? 'playing' : 'paused'}</small></span>
+  return nowG + `<ul class="list"><li class="row"><span class="grow"><b>${esc(t.name)}</b><small>${esc(t.mood)} · ${on ? 'playing' : 'paused'}</small></span>
       <button data-mu="prev" aria-label="Previous track">Prev</button><button data-mu="toggle" class="primary">${on ? 'Pause' : 'Play'}</button><button data-mu="next" aria-label="Next track">Next</button></li></ul>
     <p><label><input type="checkbox" data-mu="auto" ${m.auto ? 'checked' : ''}> Follow the scene (town, road, night, sea)</label></p>
     <p><label>Volume <input type="range" min="0" max="100" value="${Math.round((m.volume ?? 1) * 100)}" data-mu="vol"></label></p>
-    <h3 class="section">Tracks</h3><ul class="list">${tracks.map(x => `<li class="row"><span class="grow"><b>${esc(x.name)}${x.id === t.id ? ' (now)' : ''}</b><small>${esc(x.mood)}</small></span><button data-mu="pick" data-id="${x.id}">Play</button></li>`).join('')}</ul>
+    <h3 class="section">Tracks</h3><ul class="list">${tracks.map(x => `<li class="row au-row"><span class="au-art"><img src="${esc(gameCover(x))}" alt="" loading="lazy"></span><span class="grow"><b>${esc(x.name)}${x.id === t.id ? ' (now)' : ''}</b><small>${esc(x.mood)}</small></span><button data-mu="pick" data-id="${x.id}">Play</button></li>`).join('')}</ul>
     <h3 class="section">Regional sounds</h3><ul class="list">${(G.D.music.regions || []).map(r => `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${esc(r.style)}</small></span><span class="${r.status === 'playing' ? 'r-badge' : 'tag-planned'}">${r.status === 'playing' ? 'Playing' : 'Planned'}</span></li>`).join('')}</ul>
     <p class="note">The soundtrack is made in your browser, so it costs no download. Turn it off any time in System > AddOns. Press ${esc(C.keyLabel(S.controls.keys.music) || 'the pad')} to pause.</p>${bardsHtml}`;
 }
