@@ -183,6 +183,7 @@ function defaults() {
       // v0.34.1: fits are ship fittings bought at Joko's Yard
     sea: { krakenSeen: 0, mermaidTalks: 0 },
     music: { on: true, track: 'hearth', auto: true, volume: 1 },
+    schools: { sessions: {}, last: {}, spar: {}, tournament: { entered: 0, wins: 0, champion: false, lastDay: -99 } },   // v0.47.1 The Golden Martial Schools
     audius: { source: 'game', last: null },   // v0.47.0.2 the optional Audius Music Player AddOn: which source the Music tab shows and what you last chose
     tips: {},
     familiar: { name: D.familiar.name, form: 'orb', human: false, lamp: { on: true, mode: 'glow', known: ['glow'], style: 'classic' } },
@@ -5105,6 +5106,42 @@ export function harvestSync() {   // the six neutral towns lean less on Zelt: st
 export function supplyProfit(e) { const s = S.supply, a = s?.agreements?.[e.id]; if (!a) return 0; const days = Math.min(D.harvest.maxDays, S.time.day - (s.collected[e.id] ?? a.day)); return Math.round(days * e.daily * (1 + supplyBonus(e))); }
 export function supplyCollect(id) { const e = supplyEstate(id), g = e ? supplyProfit(e) : 0; if (!g) return 0; S.gold += g; S.stats.earned += g; S.supply.collected[e.id] = S.time.day; emit('gold'); autosave(); return g; }
 export const supplyReadiness = () => Math.round(supplyCount() * D.harvest.readinessEach * (1 + (supplyOwnsEstate() ? D.harvest.bonus.estate : 0)));   // read by the later war systems: army readiness and recovery
+// ---------- v0.47.1 The Golden Martial Schools (data/schools.json) ----------
+export const SCHOOLS = () => D.schools || { ranks: [], schools: [], tournament: {} };
+export const schoolDef = id => SCHOOLS().schools.find(x => x.id === id);
+const sch = () => (S.schools ||= { sessions: {}, last: {}, spar: {}, tournament: { entered: 0, wins: 0, champion: false, lastDay: -99 } });
+export function schoolStanding(id) {
+  const sd = schoolDef(id), n = sch().sessions[id] || 0; let ri = 0; sd.ranks.forEach((r, i) => { if (n >= r.sessions) ri = i; });
+  const next = sd.ranks[ri + 1]; return { sessions: n, rank: ri, rankName: sd.ranks[ri].name, next: next ? next.name : '', toNext: next ? next.sessions - n : 0, master: ri === sd.ranks.length - 1 };
+}
+export function schoolSession(id) {   // once a day per school: pay the fee, gain skill XP, climb the ranks
+  const sd = schoolDef(id), st = sch(); if (!sd) return { ok: false, msg: 'Nothing to train here.' };
+  if (st.last[id] === S.time.day) return { ok: false, msg: 'You have trained here today. Come back tomorrow.' };
+  if (S.gold < sd.fee) return { ok: false, msg: `Training costs ${sd.fee} gold.` };
+  const before = schoolStanding(id).rank; S.gold -= sd.fee; emit('gold'); st.last[id] = S.time.day; st.sessions[id] = (st.sessions[id] || 0) + 1; addXp(sd.skill, sd.xp);
+  const now = schoolStanding(id); let msg = `${sd.name}: a good session. ${sd.skill[0].toUpperCase() + sd.skill.slice(1)} XP gained.`;
+  if (now.rank > before) { const r = sd.ranks[now.rank]; msg = `${sd.name}: you are now a ${r.name}.`; if (r.gear) { const g = giveGear(r.gear.id); if (g.ok && !g.dup) msg += ` Received the ${r.gear.name}.`; } logEvent(`Became a ${r.name} at the ${sd.name}`); if (now.master) { S.flags['goldenMaster_' + id] = true; msg += ` ${sd.instructorName} says a follower of this school will now walk with you.`; } }
+  autosave(); return { ok: true, msg, rankUp: now.rank > before };
+}
+// a bout is a fair fight settled by training, gear and a daily roll (a roll that cannot be rigged: seeded by the day and the names)
+const seeded = (a, b) => { let h = 2166136261; for (const c of a + '|' + b) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return ((h >>> 0) % 10000) / 10000; };
+export const fighterPower = () => skillLevel('melee') * 2 + Math.round((equippedWeapon()?.damage || 4) / 2) + Object.values(sch().sessions).reduce((a, n) => a + Math.floor(n / 3), 0) + Math.floor(totalDefenseValue() / 6);
+const totalDefenseValue = () => armorDefense();
+function bout(you, foe, tag) { const p = 1 / (1 + Math.exp((foe - you) / 6)), roll = seeded(String(S.time.day) + tag, S.house?.name || 'house'); return { win: roll < p, p: Math.round(p * 100) }; }
+export function schoolSpar(id) {
+  const sd = schoolDef(id), st = sch(), who = sd.instructorName; if (st.spar[id] === S.time.day) return { ok: false, lines: [`${who}: Once a day. Rest, and come back tomorrow.`] };
+  st.spar[id] = S.time.day; const stand = schoolStanding(id), foe = 12 + stand.rank * 6 + 4, r = bout(fighterPower(), foe, 'spar_' + id);
+  if (r.win) { addXp(sd.skill, Math.round(sd.xp / 2)); S.flags['goldenSparWon_' + id] = true; autosave(); return { ok: true, win: true, lines: [`${who}: Ready? Begin.`, 'The bout is close for three exchanges, then your timing lands first.', `${who}: Well fought. (Win chance was ${r.p} percent. Bonus ${sd.skill} XP gained.)`] }; }
+  autosave(); return { ok: true, win: false, lines: [`${who}: Ready? Begin.`, 'You hold on for a while, but the instructor reads you first.', `${who}: Not today. Train, and try me again tomorrow. (Win chance was ${r.p} percent.)`] };
+}
+export function tournamentEnter() {
+  const T = SCHOOLS().tournament, t = sch().tournament; if (S.time.day - t.lastDay < T.everyDays) return { ok: false, lines: [`Marshal Tobin Reeve: The next bracket opens in ${T.everyDays - (S.time.day - t.lastDay)} days.`] };
+  if (S.gold < T.fee) return { ok: false, lines: [`Marshal Tobin Reeve: Entry is ${T.fee} gold.`] };
+  S.gold -= T.fee; emit('gold'); t.lastDay = S.time.day; t.entered++; const lines = ['Marshal Tobin Reeve: Eight names, three rounds. Good luck.']; let won = 0, power = fighterPower();
+  for (let rd = 1; rd <= T.rounds; rd++) { const foe = 10 + rd * 8 + t.wins * 3, r = bout(power, foe, 'tourn' + t.entered + 'r' + rd); if (!r.win) { lines.push(`Round ${rd}: you are knocked out in a hard bout (${r.p} percent chance). Train more and enter again.`); break; } won++; lines.push(`Round ${rd}: a win (${r.p} percent chance).`); }
+  if (won === T.rounds) { const first = !t.champion, purse = first ? T.purse : T.purseAgain; t.wins++; t.champion = true; S.flags.goldenChampion = true; S.gold += purse; emit('gold'); if (first) giveGear(SCHOOLS().tournamentGear.id); lines.push(`You win the Golden Tournament. Purse: ${purse} gold.${first ? ' The marshal pins the Golden Tournament Medal on you.' : ''}`); logEvent('Won the Golden Tournament'); }
+  autosave(); return { ok: true, won: won === T.rounds, lines };
+}
 export function riftTrain(sg) {   // v0.46.32: the guild's facilities, once a day each (xp, or a full rest)
   const R = (S.rift ||= { trials: {}, duo: { wins: 0, losses: 0 }, trained: {} }); if (R.trained[sg.id] === S.time.day) return { ok: false };
   if (sg.fee && S.gold < sg.fee) return { ok: false, why: 'gold' };   // v0.46.36.6: the hotels and onsen charge a fee

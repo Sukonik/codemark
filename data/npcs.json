@@ -32238,6 +32238,372 @@
      ]
     }
    ]
+  },
+  {
+   "id": "ilse_vane",
+   "name": "Headmistress Ilse Vane",
+   "x": 468,
+   "y": 856,
+   "cloak": "#b8892a",
+   "skin": "#e0b898",
+   "role": "Headmistress of the Golden Martial Arts Academy",
+   "where": "Zelt, the Golden Quarter",
+   "lines": [
+    "Welcome to the Academy. We teach one thing above all: control. The swing is easy. The stopping is the art.",
+    "Train at the sign by the door, once a day. Spar with me when you feel ready. Master the discipline and my best student, Ren Redcurrent, will want to walk with you."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Headmistress of the Golden Martial Arts Academy. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt Golden Martial Schools"
+  },
+  {
+   "id": "hale_stormbloom",
+   "name": "Master Hale Stormbloom",
+   "x": 484,
+   "y": 855,
+   "cloak": "#6a3a3a",
+   "skin": "#d8a878",
+   "role": "Master of the Stormbloom Dojo",
+   "where": "Zelt, the Golden Quarter",
+   "lines": [
+    "Stormbloom hands have held this door for four generations. Strike, breathe, strike. That is the whole of it.",
+    "Master the dojo and my daughter Aka will have earned the right to choose her own road. She will choose yours, I suspect."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Master of the Stormbloom Dojo. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt Golden Martial Schools"
+  },
+  {
+   "id": "mirae_violetmist",
+   "name": "Elder Mirae Violetmist",
+   "x": 460,
+   "y": 860,
+   "cloak": "#5a3a7a",
+   "skin": "#e0b898",
+   "role": "Elder of the Violetmist hill folk",
+   "where": "Zelt, the Golden Quarter",
+   "lines": [
+    "We keep no school, only a yard. Climb it. Fall off it. Climb it again.",
+    "When the yard stops frightening you, my daughter Shan will tell you she was waiting for you all along. She says that to everyone, but she means it about you."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Elder of the Violetmist hill folk. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt Golden Martial Schools"
+  },
+  {
+   "id": "tomas_hearthblade",
+   "name": "Old Tomas Hearthblade",
+   "x": 484,
+   "y": 860,
+   "cloak": "#7a4a2a",
+   "skin": "#d8a878",
+   "role": "Cook of the Hearthblade Restaurant",
+   "where": "Zelt, the Golden Quarter",
+   "lines": [
+    "A warrior who cannot feed her army has already lost. That is the Hearthblade creed, and my niece Uki believes it harder than I do.",
+    "Cook with us once a day. When the kitchen respects you, Uki will want to travel with you and cook along the way."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cook of the Hearthblade Restaurant. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt Golden Martial Schools"
+  },
+  {
+   "id": "odo_coincrest",
+   "name": "Merchant Odo Coincrest",
+   "x": 493,
+   "y": 855,
+   "cloak": "#5a6a3a",
+   "skin": "#d8a878",
+   "role": "Head of the Coincrest Merchant House",
+   "where": "Zelt, the Golden Quarter",
+   "lines": [
+    "Every blade needs a budget. Every war needs a ledger. We teach the second kind of fighting here.",
+    "Learn our trade and my cousin Nabi will see you as an equal partner, which is the highest rank we give."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Head of the Coincrest Merchant House. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt Golden Martial Schools"
+  },
+  {
+   "id": "tobin_reeve",
+   "name": "Marshal Tobin Reeve",
+   "x": 474,
+   "y": 862,
+   "cloak": "#8a2a2a",
+   "skin": "#c89468",
+   "role": "Marshal of the Golden Tournament",
+   "where": "Zelt, the Golden Quarter",
+   "lines": [
+    "The Golden Tournament runs a bracket once every seven days. Entry is 100 gold, and the winner takes the purse.",
+    "Spar in the schools first. The arena is kind to those who prepared and honest with those who did not."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Marshal of the Golden Tournament. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt Golden Martial Schools"
+  },
+  {
+   "id": "ren_redcurrent",
+   "name": "Ren Redcurrent",
+   "x": 472,
+   "y": 856,
+   "cloak": "#b8312a",
+   "skin": "#e0b898",
+   "role": "Student of the Golden Academy",
+   "where": "Zelt, the Golden Quarter",
+   "lines": [
+    "Ren Redcurrent, student of the Golden Academy. You earned my respect in the yard, so I am coming along.",
+    "I know two stances. Swift Stance is quick and light. Iron Stance holds the line. I will call them out as I change."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "A swift student of the Golden Academy with two stances, Swift and Iron. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt Golden Martial Schools",
+   "stages": [
+    {
+     "if": [
+      "goldenMaster_academy"
+     ],
+     "unless": [
+      "goldenSaid_ren_redcurrent"
+     ],
+     "set": [
+      "goldenSaid_ren_redcurrent"
+     ],
+     "lines": [
+      [
+       "Ren Redcurrent",
+       "You earned it. Ask me to join you from the Followers menu. I will say yes before you finish the sentence."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aka_stormbloom",
+   "name": "Aka Stormbloom",
+   "x": 488,
+   "y": 855,
+   "cloak": "#6a3a3a",
+   "skin": "#e0b898",
+   "role": "Heir of the Stormbloom Dojo",
+   "where": "Zelt, the Golden Quarter",
+   "lines": [
+    "Aka Stormbloom. My family's dojo has stood for four generations, and I will not let anyone buy it. You fight clean, so I will fight beside you.",
+    "I use my hands. Palms, elbows, knees. Weapons are for people who do not trust themselves."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "A hand to hand fighter defending her family's dojo. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt Golden Martial Schools",
+   "stages": [
+    {
+     "if": [
+      "goldenMaster_dojo"
+     ],
+     "unless": [
+      "goldenSaid_aka_stormbloom"
+     ],
+     "set": [
+      "goldenSaid_aka_stormbloom"
+     ],
+     "lines": [
+      [
+       "Aka Stormbloom",
+       "You earned it. Ask me to join you from the Followers menu. I will say yes before you finish the sentence."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shan_violetmist",
+   "name": "Shan Violetmist",
+   "x": 464,
+   "y": 860,
+   "cloak": "#6a4a9a",
+   "skin": "#d8b090",
+   "role": "Acrobat of the Violetmist hill folk",
+   "where": "Zelt, the Golden Quarter",
+   "lines": [
+    "Shan Violetmist, from the free hill community nobody ever bothers to name. Twin blades, no master, no leash. I like you, so I will come along.",
+    "I do not bow to schools. I bow to good tricks. You have a few. Show me more."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "An acrobatic dual blade fighter from an independent hill community. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt Golden Martial Schools",
+   "stages": [
+    {
+     "if": [
+      "goldenMaster_grounds"
+     ],
+     "unless": [
+      "goldenSaid_shan_violetmist"
+     ],
+     "set": [
+      "goldenSaid_shan_violetmist"
+     ],
+     "lines": [
+      [
+       "Shan Violetmist",
+       "You earned it. Ask me to join you from the Followers menu. I will say yes before you finish the sentence."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uki_hearthblade",
+   "name": "Uki Hearthblade",
+   "x": 488,
+   "y": 860,
+   "cloak": "#7a4a2a",
+   "skin": "#e0b898",
+   "role": "Warrior chef of the Hearthblade Restaurant",
+   "where": "Zelt, the Golden Quarter",
+   "lines": [
+    "Uki Hearthblade, warrior and chef. A blade in one hand, a ladle in the other. I will cook for your party if you let me join it.",
+    "People think soldiers eat badly. I decided to change that, one pot at a time."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "A warrior chef, blade at one hip and ladle at the other. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt Golden Martial Schools",
+   "stages": [
+    {
+     "if": [
+      "goldenMaster_restaurant"
+     ],
+     "unless": [
+      "goldenSaid_uki_hearthblade"
+     ],
+     "set": [
+      "goldenSaid_uki_hearthblade"
+     ],
+     "lines": [
+      [
+       "Uki Hearthblade",
+       "You earned it. Ask me to join you from the Followers menu. I will say yes before you finish the sentence."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ryo_lostroad",
+   "name": "Ryo Lostroad",
+   "x": 501,
+   "y": 863,
+   "cloak": "#4a5a6a",
+   "skin": "#c89468",
+   "role": "Heavy fighter who is always lost",
+   "where": "Zelt, the Golden Quarter",
+   "lines": [
+    "Ryo Lostroad. I was on my way to the tournament, but I have been walking for three days and this is not the arena. Hello. Where are we?",
+    "I am a heavy fighter. I hit hard and I turn around slowly. Mostly because I do not know which way to turn."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy fighter who is always lost. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt Golden Martial Schools",
+   "stages": [
+    {
+     "if": [
+      "goldenChampion"
+     ],
+     "unless": [
+      "goldenSaid_ryo_lostroad"
+     ],
+     "set": [
+      "goldenSaid_ryo_lostroad"
+     ],
+     "lines": [
+      [
+       "Ryo Lostroad",
+       "You won the tournament? I was looking for the tournament. Ah. Well. Ask me to join you from the Followers menu and I will follow you, if I can find you."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nabi_coincrest",
+   "name": "Nabi Coincrest",
+   "x": 497,
+   "y": 855,
+   "cloak": "#5a6a3a",
+   "skin": "#d8a878",
+   "role": "Merchant and strategist of Coincrest",
+   "where": "Zelt, the Golden Quarter",
+   "lines": [
+    "Nabi Coincrest, merchant and strategist. I do my best work with a ledger and a good eye. I think you could use both.",
+    "Gold is only gold when it moves. I move it. Quietly, and in your favor if we are friends."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "A merchant and strategist who reads a ledger like a battle map. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Zelt Golden Martial Schools",
+   "stages": [
+    {
+     "if": [
+      "goldenMaster_merchant"
+     ],
+     "unless": [
+      "goldenSaid_nabi_coincrest"
+     ],
+     "set": [
+      "goldenSaid_nabi_coincrest"
+     ],
+     "lines": [
+      [
+       "Nabi Coincrest",
+       "You earned it. Ask me to join you from the Followers menu. I will say yes before you finish the sentence."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

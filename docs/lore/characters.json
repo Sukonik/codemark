@@ -15064,6 +15064,162 @@
     },
     "setting": "Kingdom 10",
     "proposed": true
+   },
+   {
+    "name": "Headmistress Ilse Vane",
+    "where": "Zelt, the Golden Quarter",
+    "who": "Headmistress of the Golden Martial Arts Academy.",
+    "unique": "Proposed for the Golden Martial Schools plan (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Golden Martial Schools"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Master Hale Stormbloom",
+    "where": "Zelt, the Golden Quarter",
+    "who": "Master of the Stormbloom Dojo.",
+    "unique": "Proposed for the Golden Martial Schools plan (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Golden Martial Schools"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Elder Mirae Violetmist",
+    "where": "Zelt, the Golden Quarter",
+    "who": "Elder of the Violetmist hill folk.",
+    "unique": "Proposed for the Golden Martial Schools plan (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Golden Martial Schools"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Old Tomas Hearthblade",
+    "where": "Zelt, the Golden Quarter",
+    "who": "Cook of the Hearthblade Restaurant.",
+    "unique": "Proposed for the Golden Martial Schools plan (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Golden Martial Schools"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Merchant Odo Coincrest",
+    "where": "Zelt, the Golden Quarter",
+    "who": "Head of the Coincrest Merchant House.",
+    "unique": "Proposed for the Golden Martial Schools plan (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Golden Martial Schools"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Marshal Tobin Reeve",
+    "where": "Zelt, the Golden Quarter",
+    "who": "Marshal of the Golden Tournament.",
+    "unique": "Proposed for the Golden Martial Schools plan (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Golden Martial Schools"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ren Redcurrent",
+    "where": "Zelt, the Golden Quarter",
+    "who": "Student of the Golden Academy.",
+    "unique": "Proposed for the Golden Martial Schools plan (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Golden Martial Schools"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Aka Stormbloom",
+    "where": "Zelt, the Golden Quarter",
+    "who": "Heir of the Stormbloom Dojo.",
+    "unique": "Proposed for the Golden Martial Schools plan (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Golden Martial Schools"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Shan Violetmist",
+    "where": "Zelt, the Golden Quarter",
+    "who": "Acrobat of the Violetmist hill folk.",
+    "unique": "Proposed for the Golden Martial Schools plan (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Golden Martial Schools"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Uki Hearthblade",
+    "where": "Zelt, the Golden Quarter",
+    "who": "Warrior chef of the Hearthblade Restaurant.",
+    "unique": "Proposed for the Golden Martial Schools plan (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Golden Martial Schools"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Ryo Lostroad",
+    "where": "Zelt, the Golden Quarter",
+    "who": "Heavy fighter who is always lost.",
+    "unique": "Proposed for the Golden Martial Schools plan (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Golden Martial Schools"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
+   },
+   {
+    "name": "Nabi Coincrest",
+    "where": "Zelt, the Golden Quarter",
+    "who": "Merchant and strategist of Coincrest.",
+    "unique": "Proposed for the Golden Martial Schools plan (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Golden Martial Schools"
+    },
+    "setting": "Kingdom 10",
+    "proposed": true
    }
   ]
  },

@@ -601,6 +601,12 @@
    "icon": "anchor",
    "kind": "port",
    "major": false
+  },
+  {
+   "id": "golden_quarter",
+   "icon": "star",
+   "kind": "town",
+   "major": false
   }
  ],
  "kingdoms": [

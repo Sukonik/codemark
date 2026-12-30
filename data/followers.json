@@ -15594,6 +15594,341 @@
      ]
     }
    }
+  },
+  {
+   "id": "ren_redcurrent",
+   "needsFlag": "goldenMaster_academy",
+   "needsWhy": "Master the Golden Martial Arts Academy first",
+   "perk": {
+    "meleeDmg": 3,
+    "defense": 1
+   },
+   "perkText": "Ren hits 3 harder in melee and takes 1 less damage. Swift Stance and Iron Stance in one fighter.",
+   "role": "combat",
+   "roleLabel": "Academy student, two stances",
+   "join": "Ren Redcurrent, student of the Golden Academy. You earned my respect in the yard, so I am coming along.",
+   "advice": [],
+   "buffName": "Swift and Iron Stance",
+   "buffText": "Ren hits 3 harder in melee and takes 1 less damage. Swift Stance and Iron Stance in one fighter.",
+   "talk": {
+    "join": [
+     "Ren Redcurrent, student of the Golden Academy. You earned my respect in the yard, so I am coming along.",
+     "I know two stances. Swift Stance is quick and light. Iron Stance holds the line. I will call them out as I change.",
+     "My teachers say I think too hard in a fight. I say someone has to.",
+     "I have never left Zelt for longer than a week. Do not laugh. Everything out there is new to me.",
+     "If I fall behind, tell me. I would rather be told than be a weight.",
+     "The Academy taught me a bow before every bout. I bow to you now. It is the first time I meant it for a stranger.",
+     "I will carry my share. And if there is a tournament anywhere on the road, tell me early so I can stretch.",
+     "Right. Swift or Iron, I am with you. Lead on."
+    ],
+    "kinship": [
+     "You watch how I move instead of how I look. Almost nobody does.",
+     "I told my old teacher about you. She said I stand taller since I left. I think she is right.",
+     "When I doubt a stance, I think of how calmly you read the fight. It helps more than you know.",
+     "I wrote your name on the back of my practice belt. For luck. Do not read into it. A little, you can."
+    ],
+    "romance": [
+     "I train until I am too tired to think, and still I think of you. It is a terrible plan and it does not work.",
+     "Walk the wall with me at sunset? I will not say anything clever. I only want the company.",
+     "I tied my red sash on your sword hand once, while you slept. Forgive me. It looked right.",
+     "In a bout you decide fast. I wish I could decide about this as fast, and I already have.",
+     "I do not want a rival or a master. I want you beside me, whichever stance the day needs.",
+     "There. I said it plainly. Now I will bow, so I do not have to look at your face."
+    ],
+    "later": {
+     "any": [
+      "Swift in the morning, Iron by dusk. The road keeps teaching me which one I need.",
+      "I beat my own record on the practice post today. Nobody saw. You will have to take my word."
+     ],
+     "kinship": [
+      "You were right about my footwork. I fixed it. I owe you a very good breakfast."
+     ],
+     "romance": [
+      "I still bow when you walk in. It is not formality. It is the only way I can hide the smile."
+     ]
+    }
+   }
+  },
+  {
+   "id": "aka_stormbloom",
+   "needsFlag": "goldenMaster_dojo",
+   "needsWhy": "Master the Stormbloom Dojo first",
+   "perk": {
+    "unarmedDmg": 4,
+    "defense": 1
+   },
+   "perkText": "Aka hits 4 harder unarmed and takes 1 less damage. Palms, elbows and a family grudge.",
+   "role": "combat",
+   "roleLabel": "Hand to hand fighter",
+   "join": "Aka Stormbloom. My family's dojo has stood for four generations, and I will not let anyone buy it. You fight clean, so I will fight beside you.",
+   "advice": [],
+   "buffName": "Stormbloom Palm",
+   "buffText": "Aka hits 4 harder unarmed and takes 1 less damage. Palms, elbows and a family grudge.",
+   "talk": {
+    "join": [
+     "Aka Stormbloom. My family's dojo has stood for four generations, and I will not let anyone buy it. You fight clean, so I will fight beside you.",
+     "I use my hands. Palms, elbows, knees. Weapons are for people who do not trust themselves.",
+     "I am not good at being told what to do. I am good at being told where to hit.",
+     "That nobleman, Henri, thinks a name is the same as skill. I would like to show him the difference.",
+     "I will be loud when I am angry and quiet when I am worried. Learn which is which. It saves time.",
+     "My grandfather taught me to stand like a storm. Still on the outside. Everything on the inside.",
+     "If you need someone to hold a door against ten people, I am your woman.",
+     "Fine. Let us go. Do not fall behind, and do not let me get bored."
+    ],
+    "kinship": [
+     "You let me finish a thought without fixing it. That is rare. Thank you.",
+     "I told my father I had met someone who fought fair. He asked if I had finally lost. I said no. He was confused.",
+     "When the dojo feels heavy, I think of the road and I feel lighter. That is your doing.",
+     "I made you a hand wrap. Do not make it strange. It is just cloth. It took me two evenings."
+    ],
+    "romance": [
+     "I punch things when I do not know what to say. Please stand a little back. I am about to say something.",
+     "I like it when you are near. I like it a lot. It makes me want to practice and it makes me want to stop.",
+     "Come to the roof of the dojo tonight. The stars are very rude there. They pretend not to watch.",
+     "I was taught to never lower my guard. You make me lower it without asking. How dare you.",
+     "I do not want a savior. I want an equal who happens to like me back.",
+     "If that is a yes, do not say it. Just stand next to me until I stop shaking."
+    ],
+    "later": {
+     "any": [
+      "Another day of training and not one stranger has tried to buy my dojo. I count that as winning.",
+      "I taught a kid a palm strike today. She nearly broke a plank. I have never been so proud."
+     ],
+     "kinship": [
+      "My father asked about you again. I said you were fine. He nodded like I had said a poem."
+     ],
+     "romance": [
+      "You make the quiet hours the best ones. Do not tell anyone I said so."
+     ]
+    }
+   }
+  },
+  {
+   "id": "shan_violetmist",
+   "needsFlag": "goldenMaster_grounds",
+   "needsWhy": "Master the Violetmist Training Grounds first",
+   "perk": {
+    "meleeDmg": 2,
+    "nightDmg": 1,
+    "luckPct": 2
+   },
+   "perkText": "Shan hits 2 harder in melee, 1 more after dark, and tumbles into lucky finds. Quick on every beam.",
+   "role": "combat",
+   "roleLabel": "Acrobatic dual blade fighter",
+   "join": "Shan Violetmist, from the free hill community nobody ever bothers to name. Twin blades, no master, no leash. I like you, so I will come along.",
+   "advice": [],
+   "buffName": "Violet Mist Step",
+   "buffText": "Shan hits 2 harder in melee, 1 more after dark, and tumbles into lucky finds. Quick on every beam.",
+   "talk": {
+    "join": [
+     "Shan Violetmist, from the free hill community nobody ever bothers to name. Twin blades, no master, no leash. I like you, so I will come along.",
+     "I do not bow to schools. I bow to good tricks. You have a few. Show me more.",
+     "I fight on rooftops, beams and anything with an edge. Do not be surprised if I am above you.",
+     "My people do not have a crest. We have a laugh. You will hear it often.",
+     "I will not lie to you. I am here for the road and the stories. And a little because you are interesting.",
+     "If a fight goes badly, I will be the one who is already gone and back with help. That is a talent, not cowardice.",
+     "Please keep snacks in the pack. I fight better fed and I tell better jokes.",
+     "Right then. Where first? Somewhere high, I hope."
+    ],
+    "kinship": [
+     "You never asked me to pick a school. Thank you for that.",
+     "I told my sister about you. She said you sounded dull. I said you were not. We argued all night.",
+     "You laugh at my jokes even when they fail. I notice. I keep count.",
+     "I braided a violet cord for your pack. It is lucky. It is also very stylish."
+    ],
+    "romance": [
+     "I am not good at staying. You make staying seem like an idea worth trying.",
+     "Meet me on the roof at midnight. Bring nothing but yourself. I will bring the moon.",
+     "I danced a little for you today, in the middle of a fight. I hope it did not distract you. I hope it did.",
+     "People ask if I fear falling. I do not. I fear not having someone to look down at when I land.",
+     "I like your voice. It is the first thing I hear when I wake and the last when I sleep.",
+     "Stay. That is all. I am asking, which I never do. Stay."
+    ],
+    "later": {
+     "any": [
+      "I found a roof today with a view of three towns. I took you there in my head the whole time.",
+      "My blades are sharp, my boots are quiet and I owe you one tale. Tonight, if the fire holds."
+     ],
+     "kinship": [
+      "You remembered my favorite song. Do you know how rare that is for a hill girl?"
+     ],
+     "romance": [
+      "I still want to dance in a fight. Now I save the best turn for the end, for you."
+     ]
+    }
+   },
+   "weapon": "dagger",
+   "hit": 6,
+   "everyMs": 650
+  },
+  {
+   "id": "uki_hearthblade",
+   "needsFlag": "goldenMaster_restaurant",
+   "needsWhy": "Master the Hearthblade Restaurant first",
+   "perk": {
+    "meleeDmg": 1,
+    "defense": 2,
+    "springSense": 1
+   },
+   "perkText": "Uki takes 2 off every blow with a full belly, hits 1 harder and always finds the best water. The party eats well.",
+   "role": "combat",
+   "roleLabel": "Warrior chef",
+   "join": "Uki Hearthblade, warrior and chef. A blade in one hand, a ladle in the other. I will cook for your party if you let me join it.",
+   "advice": [],
+   "buffName": "Hearthblade Feast",
+   "buffText": "Uki takes 2 off every blow with a full belly, hits 1 harder and always finds the best water. The party eats well.",
+   "talk": {
+    "join": [
+     "Uki Hearthblade, warrior and chef. A blade in one hand, a ladle in the other. I will cook for your party if you let me join it.",
+     "People think soldiers eat badly. I decided to change that, one pot at a time.",
+     "A good stew is a good plan. Warm bodies fight better and argue less.",
+     "I have a recipe for every mood. Sad, angry, wounded, bored. Tell me yours and I will fix it.",
+     "My restaurant is in good hands. I want to see what the world eats. Everything I find, I will try.",
+     "If a fight breaks out at dinner, we finish dinner first. After that, we finish the fight.",
+     "Please do not touch my knives. Not out of vanity. They are sharper than your sense of humor.",
+     "Fine, load the pack. Anything you cannot eat, I will find a way to make you eat."
+    ],
+    "kinship": [
+     "You always say thank you after a meal. Most people forget. It is why I keep cooking for you.",
+     "I wrote down your favorite dish. It is a small book. It has three pages already.",
+     "When the party is tired, I make soup. When the party is proud, I make cake. When you are sad, I make nothing and sit with you.",
+     "I put a little extra salt in your bowl. You never complain. That is how I know you are kind."
+    ],
+    "romance": [
+     "I have cooked for hundreds. I have never wanted to be tasted by someone's approval. Until you.",
+     "Sit by the fire. I made something with no name. It is for you only. Eat slowly. I will watch your face.",
+     "A warrior chef is supposed to be tough. My heart does a little flip every time you praise my sauce.",
+     "I would give up my best pot for one more evening beside you.",
+     "I do not want to be the cook you hire. I want to be the one you come home to.",
+     "Taste this and tell me the truth. If it is love, say so. If it is salt, say so more kindly."
+    ],
+    "later": {
+     "any": [
+      "Fresh herbs by the road today. A good day. I made a pie in your honor and nobody else gets any.",
+      "I tried a stew from a new town. Not bad. Not mine. I stole the idea and improved it."
+     ],
+     "kinship": [
+      "Someone asked who I cook for. I said you. I did not even pause."
+     ],
+     "romance": [
+      "Every meal I make has a pinch of you in it. Do not ask which pinch."
+     ]
+    }
+   },
+   "weapon": "sword",
+   "hit": 6,
+   "everyMs": 900
+  },
+  {
+   "id": "ryo_lostroad",
+   "needsFlag": "goldenChampion",
+   "needsWhy": "Win the Golden Tournament first",
+   "perk": {
+    "meleeDmg": 4,
+    "swordDmg": 1
+   },
+   "perkText": "Ryo hits 4 harder in melee and 1 more with swords. Slow, huge and usually in the wrong direction.",
+   "role": "combat",
+   "roleLabel": "Heavy fighter, always lost",
+   "join": "Ryo Lostroad. I was on my way to the tournament, but I have been walking for three days and this is not the arena. Hello. Where are we?",
+   "advice": [],
+   "buffName": "Wrong Way Charge",
+   "buffText": "Ryo hits 4 harder in melee and 1 more with swords. Slow, huge and usually in the wrong direction.",
+   "talk": {
+    "join": [
+     "Ryo Lostroad. I was on my way to the tournament, but I have been walking for three days and this is not the arena. Hello. Where are we?",
+     "I am a heavy fighter. I hit hard and I turn around slowly. Mostly because I do not know which way to turn.",
+     "I have a very good sense of direction. It just points somewhere else from where I need to go.",
+     "Please let me join your party. If I follow you, at least one of us knows where we are.",
+     "I will watch your back. And your front. And whichever side I mistake for the front.",
+     "I will carry the heavy things. Someone tell me which way. I will carry them there.",
+     "I once got lost in a straight hallway. I do not like to talk about it. Please do not make me.",
+     "Right. Lead on. I will be right behind you. Or beside you. Or somewhere nearby."
+    ],
+    "kinship": [
+     "You have never once sighed when I asked the way. I want you to know I noticed.",
+     "I drew you a map of where I have been lost. It is very detailed. It is also somehow wrong.",
+     "When I follow you I stop being afraid. I just walk and trust. It is the best feeling I know.",
+     "I told a guard you were my friend. I did not know how to prove it. He believed me anyway."
+    ],
+    "romance": [
+     "I always know exactly where you are. It is the only thing I never get wrong.",
+     "Walk with me. Not because I need a guide. Because I would like to be lost beside you and not mind.",
+     "I wrote you a note. I forgot to give it to you. I found it last week. I forgot again. Here, I think.",
+     "I do not need the road anymore. I only need you to stay near me and tell me the way.",
+     "I would walk into any storm if you held the lantern. That is not a joke. I am just bad at jokes.",
+     "Yes, I am sure. For once in my life I know exactly where I want to be."
+    ],
+    "later": {
+     "any": [
+      "We took a wrong turn. Good news, I did not take it. Bad news, I followed you into it.",
+      "I found the arena. It was behind me. It is always behind me. I will let it be."
+     ],
+     "kinship": [
+      "You always find me. Somehow. I do not know how, and I do not want to know. Thank you."
+     ],
+     "romance": [
+      "Every road home leads to you. I finally got a map right."
+     ]
+    }
+   },
+   "weapon": "sword",
+   "hit": 9,
+   "everyMs": 1300
+  },
+  {
+   "id": "nabi_coincrest",
+   "needsFlag": "goldenMaster_merchant",
+   "needsWhy": "Master the Coincrest Merchant House first",
+   "perk": {
+    "luckPct": 6,
+    "defense": 1
+   },
+   "perkText": "Nabi brings a sharp eye for gold, more from fallen foes, and a ledger mind that steadies the party.",
+   "role": "support",
+   "roleLabel": "Merchant and strategist",
+   "join": "Nabi Coincrest, merchant and strategist. I do my best work with a ledger and a good eye. I think you could use both.",
+   "advice": [],
+   "buffName": "Coincrest Ledger",
+   "buffText": "Nabi brings a sharp eye for gold, more from fallen foes, and a ledger mind that steadies the party.",
+   "talk": {
+    "join": [
+     "Nabi Coincrest, merchant and strategist. I do my best work with a ledger and a good eye. I think you could use both.",
+     "Gold is only gold when it moves. I move it. Quietly, and in your favor if we are friends.",
+     "My family trades in Zelt and beyond. I know who is buying, who is selling and who is lying about both.",
+     "I do not fight much. When I do, I fight like I trade: patiently, and I never take the first offer.",
+     "I know a baron who owes a favor and a farmer who owes a debt. Both can help. I will tell you which and when.",
+     "If we make an estate pay, I will make it pay well. That is my idea of a good time.",
+     "Do not worry about the cost of my services. I already priced them. You can afford me. Barely.",
+     "Good. Let us go. And mind the purse. It is lighter than it looks, until I lighten it more."
+    ],
+    "kinship": [
+     "You pay what you promise, to the coin. That is rarer than gold.",
+     "I told Cana about you. She said you sounded like a good investment. From her, that is a ring.",
+     "I keep a secret ledger of favors. Yours is the only name in it that I never want to settle.",
+     "I bargained a price down today, then paid more. Do not ask why. You will like it."
+    ],
+    "romance": [
+     "I have priced everything I have ever wanted. You are the one thing I cannot put a number on.",
+     "Dine with me. I will pay. That is my highest compliment and I only offer it once.",
+     "My heart is not for sale. It is, however, on loan. To you. Interest free.",
+     "I plan three steps ahead. With you I stop at step one and enjoy it.",
+     "Pri says I am hopeless. She is right. I am hopeless in your direction.",
+     "Call this a contract if you must. I only need your signature and your smile."
+    ],
+    "later": {
+     "any": [
+      "A good market today. Salt is up, silk is down, and our purse is a little fatter than this morning.",
+      "I sold a rumor for a fair price and bought a better one. Never stop trading."
+     ],
+     "kinship": [
+      "I checked the books. We are doing well. I am glad it was you who led us here."
+     ],
+     "romance": [
+      "Every deal I make is better with you in the room. I tell people it is luck. It is you."
+     ]
+    }
+   }
   }
  ],
  "dance": {
@@ -16776,6 +17111,116 @@
      ]
     ]
    ]
+  },
+  {
+   "a": "ren_redcurrent",
+   "b": "aka_stormbloom",
+   "talks": [
+    [
+     [
+      "Ren",
+      "Aka, your elbow strike is a little high."
+     ],
+     [
+      "Aka",
+      "Ren, your stance is a little polite."
+     ],
+     [
+      "Ren",
+      "Politeness has served me well."
+     ],
+     [
+      "Aka",
+      "Politeness has never broken a plank."
+     ]
+    ],
+    [
+     [
+      "Aka",
+      "Our schools have been rivals for years."
+     ],
+     [
+      "Ren",
+      "I know. I would like to be a rival who shares tea."
+     ],
+     [
+      "Aka",
+      "Fine. One cup. No bowing."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "uki_hearthblade",
+   "b": "ryo_lostroad",
+   "talks": [
+    [
+     [
+      "Uki",
+      "Ryo, dinner is that way."
+     ],
+     [
+      "Ryo",
+      "Which way is that?"
+     ],
+     [
+      "Uki",
+      "The way that smells like soup."
+     ],
+     [
+      "Ryo",
+      "Ah. I was heading the other way."
+     ]
+    ],
+    [
+     [
+      "Ryo",
+      "Your stew found me before I found the camp."
+     ],
+     [
+      "Uki",
+      "It does that. It is very loud."
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "shan_violetmist",
+   "b": "nabi_coincrest",
+   "talks": [
+    [
+     [
+      "Nabi",
+      "Shan, you are standing on the awning."
+     ],
+     [
+      "Shan",
+      "It has an excellent view."
+     ],
+     [
+      "Nabi",
+      "It is also someone's rented awning."
+     ],
+     [
+      "Shan",
+      "Put it on my tab."
+     ]
+    ],
+    [
+     [
+      "Shan",
+      "Do you ever stop pricing things?"
+     ],
+     [
+      "Nabi",
+      "Do you ever stop climbing them?"
+     ],
+     [
+      "Shan",
+      "Fair. Even trade."
+     ]
+    ]
+   ]
   }
  ],
  "synergy": [
@@ -16790,6 +17235,18 @@
     "defense": 2
    },
    "text": "Dina and Cam fight best together: +3 unarmed damage and +2 defense while both are with you."
+  },
+  {
+   "ids": [
+    "ren_redcurrent",
+    "aka_stormbloom"
+   ],
+   "name": "Golden Six",
+   "perk": {
+    "meleeDmg": 1,
+    "defense": 1
+   },
+   "text": "Ren and Aka, rival schools on one side: +1 melee damage and +1 defense while both are with you."
   }
  ]
 }

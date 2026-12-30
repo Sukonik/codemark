@@ -2653,6 +2653,87 @@
     "A broad, lamplit inn beside the Melos pier, popular with sailors and with anyone arriving late.",
     "You sleep well, and wake to the sound of gulls."
    ]
+  },
+  {
+   "id": "sign_school_academy",
+   "x": 472,
+   "y": 856,
+   "title": "Golden Martial Arts Academy: training",
+   "school": "academy",
+   "fee": 40,
+   "lines": [
+    "Discipline before glory: stances, footwork and control.",
+    "Train once a day. Spar with the instructor when you want a test of what you have learned."
+   ]
+  },
+  {
+   "id": "sign_school_dojo",
+   "x": 488,
+   "y": 855,
+   "title": "Stormbloom Dojo: training",
+   "school": "dojo",
+   "fee": 30,
+   "lines": [
+    "Hand to hand: palms, elbows and knees. A storm is still outside and fierce within.",
+    "Train once a day. Spar with the instructor when you want a test of what you have learned."
+   ]
+  },
+  {
+   "id": "sign_school_grounds",
+   "x": 464,
+   "y": 860,
+   "title": "Violetmist Training Grounds: training",
+   "school": "grounds",
+   "fee": 30,
+   "lines": [
+    "Acrobatics and dual blades on beams, ropes and poles.",
+    "Train once a day. Spar with the instructor when you want a test of what you have learned."
+   ]
+  },
+  {
+   "id": "sign_school_restaurant",
+   "x": 488,
+   "y": 860,
+   "title": "Hearthblade Restaurant: training",
+   "school": "restaurant",
+   "fee": 25,
+   "lines": [
+    "Warrior cuisine: feed an army well and it fights better.",
+    "Train once a day. Spar with the instructor when you want a test of what you have learned."
+   ]
+  },
+  {
+   "id": "sign_school_merchant",
+   "x": 497,
+   "y": 855,
+   "title": "Coincrest Merchant House: training",
+   "school": "merchant",
+   "fee": 25,
+   "lines": [
+    "Trade, estates and the quiet war of ledgers.",
+    "Train once a day. Spar with the instructor when you want a test of what you have learned."
+   ]
+  },
+  {
+   "id": "sign_golden_tournament",
+   "x": 473,
+   "y": 861,
+   "title": "Golden Tournament bracket",
+   "tournament": true,
+   "lines": [
+    "A chalk bracket of eight names and a gold purse painted on the board. Entry is 100 gold. One bracket every seven days.",
+    "The marshal checks the list and nods. Anyone may enter."
+   ]
+  },
+  {
+   "id": "sign_golden_quarter",
+   "x": 476,
+   "y": 849,
+   "title": "The Golden Quarter",
+   "lines": [
+    "Five schools and an arena, south of Zelt City. Gold and crimson banners line the road.",
+    "Every school keeps its own way. Every school will tell you the others are wrong, politely."
+   ]
   }
  ],
  "stones": [
