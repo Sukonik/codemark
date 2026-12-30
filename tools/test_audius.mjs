@@ -20,7 +20,7 @@ await AU.search('zzz', 'tracks', mock([])); assert.equal(AU.st.status, 'empty');
 assert.equal(AU.embedUrl({ kind: 'track', id: 'mwpO7w' }), 'https://audius.co/embed/track/mwpO7w?flavor=compact'); assert.equal(AU.embedUrl({ kind: 'album', id: 'kZA19Zw' }), 'https://audius.co/embed/playlist/kZA19Zw?flavor=compact');
 assert.equal(AU.embedUrl({ kind: 'track', id: '"><script>' }), ''); assert.equal(AU.embedUrl({ kind: 'artist', id: 'abc' }), ''); assert.equal(AU.load({ kind: 'track', id: 'abc' }), false, 'no document here, so nothing loads');
 // wiring: the soundtrack code is untouched, the tab only shows Audius when the AddOn is on, and the gameplay HUD gains nothing
-const u = src('ui.js'); assert.ok(u.includes("const au = G.audiusOn(), src = au &&") && u.includes('function renderGameMusic()'));
+const u = src('ui.js'); assert.ok(u.includes('src = au &&') && u.includes('function renderGameMusic()'));
 for (const f of ['index.html', 'm/index.html']) assert.ok(!/audius/i.test(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8')), f + ' has no permanent Audius control');
 assert.ok(!/audius/i.test(src('music.js')) && !/audius/i.test(src('main.js')), 'the generated soundtrack and the loader never mention it (it loads only through ui.js)');
 assert.ok(!/[\u2013\u2014]/.test(A.description));

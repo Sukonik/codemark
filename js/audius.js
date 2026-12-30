@@ -12,7 +12,10 @@ export function norm(kind, o) {
   return { kind: o.is_album ? 'album' : 'playlist', id: o.id, title: o.playlist_name, sub: `${o.user?.name || 'Unknown artist'} · ${o.is_album ? 'Album' : 'Playlist'}${o.track_count != null ? ` · ${o.track_count} tracks` : ''}`, art: art(o), artist: o.user?.name || '' };
 }
 export const embedUrl = it => it && it.id && /^[A-Za-z0-9]+$/.test(it.id) && (it.kind === 'track' || it.kind === 'album' || it.kind === 'playlist') ? `https://audius.co/embed/${it.kind === 'track' ? 'track' : 'playlist'}/${it.id}?flavor=compact` : '';
-async function get(path, params, f = globalThis.fetch) {
+async function get(path, params, f = globalThis.fetch, tries = 2) {   // one quiet retry: the public API is sometimes slow on the first call
+  try { return await get1(path, params, f); } catch (e) { if (tries > 1) return get(path, params, f, tries - 1); throw e; }
+}
+async function get1(path, params, f) {
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, to = ctl && setTimeout(() => ctl.abort(), 9000);
   try { const r = await f(`${API}${path}?${qs(params)}`, ctl ? { signal: ctl.signal } : {}); if (!r.ok) throw new Error('Audius answered ' + r.status); const j = await r.json(); return j.data || []; } finally { if (to) clearTimeout(to); }
 }

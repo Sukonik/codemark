@@ -1,0 +1,99 @@
+{
+ "_note": "v0.38.21 (DRAFT): numbers for the 16 signature rings. Each ring also gives +21 health.",
+ "regen_drops": {
+  "regen": 2,
+  "drops": 0.1,
+  "name": "Hearth",
+  "text": "Health regenerates twice as fast and foes drop 10 percent more."
+ },
+ "vocal_blast": {
+  "name": "Vocal Blast",
+  "text": "Teaches the Red Magic spell Vocal Blast: damage and a stun to every foe around you."
+ },
+ "coin3": {
+  "mult": 3,
+  "name": "Rosegold",
+  "text": "Coin you find in chests and drops is worth three times as much."
+ },
+ "mp_half": {
+  "mult": 0.5,
+  "name": "Moonthread",
+  "text": "Spells cost half as much mana."
+ },
+ "estate2": {
+  "mult": 2,
+  "name": "Kingswell Seal",
+  "text": "All your Golden Society estates pay twice the gold each morning."
+ },
+ "envoy": {
+  "days": 2,
+  "standing": 10,
+  "name": "Envoy",
+  "text": "Send Priya to any kingdom to raise your standing there by 10. She returns after two days."
+ },
+ "weekly_weapon": {
+  "days": 7,
+  "name": "Curator",
+  "text": "Each week brings you a weapon of Epic rank or better. Also +6 strength."
+ },
+ "daily_clothes": {
+  "name": "Starflower",
+  "text": "Each morning a new piece of clothing finds its way to you."
+ },
+ "weekly_armor": {
+  "days": 7,
+  "name": "Sunshield",
+  "text": "Each week brings you a piece of armor. Also +5 defense."
+ },
+ "calm": {
+  "tiers": [
+   "weak",
+   "common"
+  ],
+  "name": "Ironheart",
+  "text": "Weak and common monsters will not attack you unless you strike first. Also +8 defense."
+ },
+ "elemental": {
+  "range": 150,
+  "speed": 150,
+  "everyMs": 1300,
+  "fire": {
+   "damage": 3,
+   "burn": 1
+  },
+  "electric": {
+   "damage": 2,
+   "stunChance": 0.25,
+   "stunMs": 900
+  },
+  "ice": {
+   "damage": 2,
+   "slowMs": 2200
+  },
+  "name": "Elemental",
+  "text": "A little spirit follows you and fights beside you. Fire, lightning or ice, on or off, in Menu > People > Rings."
+ },
+ "fleet": {
+  "name": "Fleet",
+  "text": "You move 18 percent faster."
+ },
+ "lantern": {
+  "name": "Stagelight",
+  "text": "Your light reaches 60 percent farther."
+ },
+ "fortune": {
+  "luck": 0.15,
+  "drops": 0.05,
+  "name": "Fortune",
+  "text": "Luck leans your way, and foes drop a little more."
+ },
+ "gatherer": {
+  "extra": 1,
+  "name": "Gatherer",
+  "text": "Gathering yields one extra."
+ },
+ "stormheart": {
+  "name": "Stormheart",
+  "text": "+4 damage and +6 defense."
+ }
+}

@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.47.0.3",
+   "name": "Audius Polish",
+   "date": "2026-12-30",
+   "commit": "7e8904b",
+   "summary": "A quick interface pass on the Audius Music Player: a one-tap way to turn it on from the Music tab, a clear start screen with suggestions, loading and error states with Try again, a Now Playing card with Stop, and bigger touch targets that fit a phone. Still off by default.",
+   "highlights": [
+    "Turn on Audius from the Music tab in one tap",
+    "Start screen with one-tap suggestions",
+    "Loading, empty and error states with Try again",
+    "Now playing card with Stop",
+    "44 px touch targets, no sideways scroll on phone",
+    "One quiet automatic retry when Audius is slow"
+   ],
+   "screenshots": [
+    "door-desktop.png",
+    "empty-phone.png",
+    "artist-desktop.png"
+   ]
+  },
+  {
    "version": "v0.47.0.2",
    "name": "Audius Music Player",
    "date": "2026-12-30",
