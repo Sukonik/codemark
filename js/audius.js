@@ -2,7 +2,7 @@
 // playback uses Audius' own embeddable player in ONE iframe. Nothing is downloaded or bundled, and nothing here runs until the AddOn is on and you search.
 // Only a generic app name goes out with a request: no save data, name or house.
 export const API = 'https://api.audius.co/v1', APP = 'CODEMARK', FEATURED = { handle: 'nakogold', label: 'Nako Gold' };
-export const st = { q: '', kind: 'tracks', status: 'idle', items: [], artist: null, view: '', err: '', now: null };
+export const st = { playing: false, pos: 0, dur: 0, q: '', kind: 'tracks', status: 'idle', items: [], artist: null, view: '', err: '', now: null };
 const qs = o => Object.entries({ ...o, app_name: APP }).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
 export const art = o => o?.artwork?.['480x480'] || o?.artwork?.['150x150'] || o?.profile_picture?.['480x480'] || o?.profile_picture?.['150x150'] || '';
 // one shape for every result, so the screen has one way to draw them
@@ -45,9 +45,22 @@ const dom = () => typeof document !== 'undefined';
 export function load(it) {
   const url = embedUrl(it); if (!url || !dom()) return false; st.now = it;
   if (!dock) { dock = document.createElement('div'); dock.id = 'auDock'; dock.className = 'au-dock'; document.body.appendChild(dock); }
-  dock.innerHTML = ''; const fr = document.createElement('iframe'); fr.src = url; fr.title = 'Audius player'; fr.allow = 'autoplay; encrypted-media'; fr.referrerPolicy = 'no-referrer'; fr.setAttribute('loading', 'eager'); dock.appendChild(fr); tick(); return true;
+  dock.innerHTML = ''; const fr = document.createElement('iframe'); fr.src = url; fr.title = 'Audius player'; fr.allow = 'autoplay; encrypted-media'; fr.referrerPolicy = 'no-referrer'; fr.setAttribute('loading', 'eager'); dock.appendChild(fr); st.playing = false; st.pos = st.dur = 0; listen(); fire(); tick(); return true;
 }
-export function unload() { st.now = null; if (dock) { dock.remove(); dock = null; } }
+// v0.47.0.4 the official embed announces itself: ready, play, pause, ended and progress (position, duration). It takes no commands and does not say which album track is playing, so the HUD shows state and progress, not controls.
+let listener = null; const subs = new Set();
+export const onState = f => { subs.add(f); return () => subs.delete(f); };
+const fire = () => { for (const f of subs) { try { f(); } catch (e) { /* a display listener must never break playback */ } } };
+export function handle(msg) {
+  let d = msg; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return false; } }
+  if (!d || d.from !== 'audiusembed') return false;
+  if (d.event === 'play') st.playing = true; else if (d.event === 'pause' || d.event === 'ended') st.playing = false;
+  else if (d.event === 'progress' && d.data) { st.pos = +d.data.position || 0; st.dur = +d.data.duration || 0; if (st.pos > 0 && !st.playing) st.playing = true; }
+  else if (d.event !== 'ready') return false;
+  fire(); return true;
+}
+function listen() { if (listener || typeof window === 'undefined') return; listener = e => { if (e.origin !== 'https://audius.co' || !dock || e.source !== dock.querySelector('iframe')?.contentWindow) return; handle(e.data); }; window.addEventListener('message', listener); }
+export function unload() { st.now = null; st.playing = false; st.pos = st.dur = 0; fire(); if (dock) { dock.remove(); dock = null; } }
 export const loaded = () => !!dock;
 // the dock sits over the slot in the Music tab while it is open, and out of sight (still playing) when it is not
 function tick() {
