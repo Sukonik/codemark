@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Music Source Selector (v0.47.2.1)
+
+Music Source Selector.
+
 ## The Grand Transporter (v0.47.2)
 
 The Grand Transporter.
