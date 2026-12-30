@@ -723,3 +723,6 @@ body[data-royal="papercraft"] .mbface.big{border-radius:8px}
 @media(max-width:400px){.mp-info{max-width:64px}}
 .au-art.big{width:72px;height:72px}.au-art img{display:block}.mu-tag{display:block;letter-spacing:.12em;font-size:10px;color:var(--gold,#e8c15a)}.mu-now{padding:12px}.mu-now b{font-size:18px}
 .au-slot{height:128px;background:#000;overflow:hidden}.au-dock{background:#000}
+
+/* v0.47.2 Grand Transporter: region headings inside a kingdom */
+.tp-group{list-style:none;margin:10px 0 2px;padding:2px 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold,#e8c15a);border-bottom:1px solid var(--line)}

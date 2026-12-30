@@ -635,10 +635,10 @@ export function transporterCheck() {   // the disc arrives the first time you ha
   const t = D.transporter; if (!t || !S || S.flags.transporterGiven || !S.discovered.includes(t.grantWhenDiscovered)) return false;
   S.flags.transporterGiven = true; give(t.item, 1); logEvent('Received the USB-C Traveler Thumb Drive (the Transporter)'); emit('transporter'); autosave(); return true;
 }
-const regionReached = r => !r.seat || S.discovered.includes(r.seat) || (r.id === 'k7' && !!S.flags.k7RoadOpen);
+const regionReached = r => !r.seat || S.discovered.includes(r.seat) || (r.seats || []).some(p => S.discovered.includes(p)) || (r.id === 'k7' && !!S.flags.k7RoadOpen);   // v0.47.2: seats lists the other places that count as arriving in a kingdom
 export function transporterList() {
   const px = S.pos.x / 32, py = S.pos.y / 32, way = (x, y) => { const dx = x - px, dy = y - py, d = Math.round(Math.hypot(dx, dy)); return { dist: d, dir: (dy < -Math.abs(dx) * .5 ? 'north' : dy > Math.abs(dx) * .5 ? 'south' : '') + (dx > Math.abs(dy) * .5 ? 'east' : dx < -Math.abs(dy) * .5 ? 'west' : '') || 'right here' }; };
-  return TRN().regions.filter(r => !r.hideUntilReached || regionReached(r)).map(r => ({ id: r.id, name: r.name, clue: r.clue || '', reached: regionReached(r), inns: r.inns.map(i => { const b = D.world.buildings.find(x => x.id === i.shop), visited = S.discovered.includes(i.place) || i.place === 'emberwell'; return { ...i, name: b?.name || i.town, door: b?.door, visited, ...(!visited && b ? way(b.door[0], b.door[1]) : {}) }; }) }));   // v0.39.3: places you have not been show how far and which way
+  return TRN().regions.filter(r => !r.hideUntilReached || regionReached(r)).map(r => ({ id: r.id, name: r.name, clue: r.clue || '', reached: regionReached(r), inns: r.inns.map(i => { const dk = i.dock && D.world.docks.find(x => x.id === i.dock), b = dk ? { name: dk.name, door: [dk.rect[0] + 1, dk.rect[1] - 1] } : D.world.buildings.find(x => x.id === i.shop), visited = S.discovered.includes(i.place) || i.place === 'emberwell'; return { ...i, name: b?.name || i.town, door: b?.door, visited, ...(!visited && b ? way(b.door[0], b.door[1]) : {}) }; }) }));   // v0.39.3: places you have not been show how far and which way
 }
 // ---------- v0.39.4 the Retirement Update: kinship with the owners who retired ----------
 const retiredOwner = id => (D.npcs.npcs.find(n => n.id === id) || {}).manor;

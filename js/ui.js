@@ -2710,7 +2710,7 @@ export function openTransporter(active) {
   openSheet('Transporter', [{
     id: 'tp', label: 'Inns',
     render: () => `<p class="note">Pick an inn you have visited and the Transporter takes you there (about 30 minutes pass). It works from a boat too (the boat goes back in your bag), but not underwater or in a fight. Your own properties and other beds you have slept in are on the next tab.</p>${G.transporterList().map(r => r.reached
-      ? `<h3 class="section">${esc(r.name)}</h3><ul class="list">${r.inns.map(i => row(i.visited ? i.shop : i.shop, i.name, i.visited ? i.town : `${i.town} · not visited yet. About ${i.dist} steps to the ${i.dir}.`, i.visited ? 'Travel' : 'Guide me', i.visited ? 'data-tp' : 'data-tg')).join('')}</ul>`
+      ? `<h3 class="section">${esc(r.name)}</h3><ul class="list">${r.inns.map((i, n) => (i.group && i.group !== r.inns[n - 1]?.group ? `<li class="tp-group">${esc(i.group)}</li>` : '') + row(i.visited ? i.shop : i.shop, i.name + (i.dock ? ' (harbor)' : ''), i.visited ? i.town : `${i.town} · not visited yet. About ${i.dist} steps to the ${i.dir}.`, i.visited ? 'Travel' : 'Guide me', i.visited ? 'data-tp' : 'data-tg')).join('')}</ul>`
       : `<h3 class="section">${esc(r.name.split(':')[0])}</h3><ul class="list"><li class="row"><span class="grow"><b>Not reached yet</b><small>${esc(r.clue || 'The Transporter only works in kingdoms you have reached.')}</small></span><button disabled>Locked</button></li></ul>`).join('')}`,
     bind: body => go(body),
   }, {
