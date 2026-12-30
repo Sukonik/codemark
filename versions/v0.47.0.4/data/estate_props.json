@@ -1,0 +1,1546 @@
+{
+ "_note": "v0.39.8.2 decorations and upgrade herds for the estates. Built by tools/build_estate_props.py.",
+ "props": [
+  {
+   "site": "golden_pineapple",
+   "kind": "basket",
+   "x": 356,
+   "y": 182
+  },
+  {
+   "site": "golden_pineapple",
+   "kind": "basket",
+   "x": 357,
+   "y": 182
+  },
+  {
+   "site": "golden_pineapple",
+   "kind": "basket",
+   "x": 356,
+   "y": 191
+  },
+  {
+   "site": "golden_pineapple",
+   "kind": "basket",
+   "x": 357,
+   "y": 191
+  },
+  {
+   "site": "golden_pineapple",
+   "kind": "sorting_table",
+   "x": 354,
+   "y": 183
+  },
+  {
+   "site": "golden_pineapple",
+   "kind": "sorting_table",
+   "x": 355,
+   "y": 183
+  },
+  {
+   "site": "golden_pineapple",
+   "kind": "crate",
+   "x": 358,
+   "y": 191,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_pineapple",
+   "kind": "crate",
+   "x": 357,
+   "y": 192,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_pineapple",
+   "kind": "crate",
+   "x": 358,
+   "y": 192,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_pineapple",
+   "kind": "crate",
+   "x": 361,
+   "y": 192,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_pineapple",
+   "kind": "crate",
+   "x": 357,
+   "y": 193,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_pineapple",
+   "kind": "crate",
+   "x": 358,
+   "y": 193,
+   "needs": "oven"
+  },
+  {
+   "site": "passion_valley",
+   "kind": "basket",
+   "x": 416,
+   "y": 182
+  },
+  {
+   "site": "passion_valley",
+   "kind": "basket",
+   "x": 417,
+   "y": 182
+  },
+  {
+   "site": "passion_valley",
+   "kind": "basket",
+   "x": 416,
+   "y": 191
+  },
+  {
+   "site": "passion_valley",
+   "kind": "basket",
+   "x": 417,
+   "y": 191
+  },
+  {
+   "site": "passion_valley",
+   "kind": "sorting_table",
+   "x": 414,
+   "y": 183
+  },
+  {
+   "site": "passion_valley",
+   "kind": "sorting_table",
+   "x": 415,
+   "y": 183
+  },
+  {
+   "site": "passion_valley",
+   "kind": "crate",
+   "x": 418,
+   "y": 191,
+   "needs": "oven"
+  },
+  {
+   "site": "passion_valley",
+   "kind": "crate",
+   "x": 417,
+   "y": 192,
+   "needs": "oven"
+  },
+  {
+   "site": "passion_valley",
+   "kind": "crate",
+   "x": 418,
+   "y": 192,
+   "needs": "oven"
+  },
+  {
+   "site": "passion_valley",
+   "kind": "crate",
+   "x": 417,
+   "y": 193,
+   "needs": "oven"
+  },
+  {
+   "site": "passion_valley",
+   "kind": "crate",
+   "x": 418,
+   "y": 193,
+   "needs": "oven"
+  },
+  {
+   "site": "passion_valley",
+   "kind": "crate",
+   "x": 419,
+   "y": 193,
+   "needs": "oven"
+  },
+  {
+   "site": "crimson_hibiscus",
+   "kind": "basket",
+   "x": 354,
+   "y": 210
+  },
+  {
+   "site": "crimson_hibiscus",
+   "kind": "basket",
+   "x": 355,
+   "y": 210
+  },
+  {
+   "site": "crimson_hibiscus",
+   "kind": "basket",
+   "x": 354,
+   "y": 219
+  },
+  {
+   "site": "crimson_hibiscus",
+   "kind": "basket",
+   "x": 355,
+   "y": 219
+  },
+  {
+   "site": "crimson_hibiscus",
+   "kind": "sorting_table",
+   "x": 352,
+   "y": 211
+  },
+  {
+   "site": "crimson_hibiscus",
+   "kind": "sorting_table",
+   "x": 353,
+   "y": 211
+  },
+  {
+   "site": "crimson_hibiscus",
+   "kind": "crate",
+   "x": 356,
+   "y": 219,
+   "needs": "oven"
+  },
+  {
+   "site": "crimson_hibiscus",
+   "kind": "crate",
+   "x": 355,
+   "y": 220,
+   "needs": "oven"
+  },
+  {
+   "site": "crimson_hibiscus",
+   "kind": "crate",
+   "x": 356,
+   "y": 220,
+   "needs": "oven"
+  },
+  {
+   "site": "crimson_hibiscus",
+   "kind": "crate",
+   "x": 355,
+   "y": 221,
+   "needs": "oven"
+  },
+  {
+   "site": "crimson_hibiscus",
+   "kind": "crate",
+   "x": 356,
+   "y": 221,
+   "needs": "oven"
+  },
+  {
+   "site": "crimson_hibiscus",
+   "kind": "crate",
+   "x": 357,
+   "y": 221,
+   "needs": "oven"
+  },
+  {
+   "site": "sunset_winery",
+   "kind": "basket",
+   "x": 420,
+   "y": 210
+  },
+  {
+   "site": "sunset_winery",
+   "kind": "basket",
+   "x": 421,
+   "y": 210
+  },
+  {
+   "site": "sunset_winery",
+   "kind": "basket",
+   "x": 420,
+   "y": 219
+  },
+  {
+   "site": "sunset_winery",
+   "kind": "basket",
+   "x": 421,
+   "y": 219
+  },
+  {
+   "site": "sunset_winery",
+   "kind": "sorting_table",
+   "x": 418,
+   "y": 211
+  },
+  {
+   "site": "sunset_winery",
+   "kind": "sorting_table",
+   "x": 419,
+   "y": 211
+  },
+  {
+   "site": "sunset_winery",
+   "kind": "cask",
+   "x": 418,
+   "y": 210,
+   "needs": "oven"
+  },
+  {
+   "site": "sunset_winery",
+   "kind": "cask",
+   "x": 419,
+   "y": 210,
+   "needs": "oven"
+  },
+  {
+   "site": "sunset_winery",
+   "kind": "cask",
+   "x": 419,
+   "y": 218,
+   "needs": "oven"
+  },
+  {
+   "site": "sunset_winery",
+   "kind": "cask",
+   "x": 420,
+   "y": 218,
+   "needs": "oven"
+  },
+  {
+   "site": "sunset_winery",
+   "kind": "cask",
+   "x": 421,
+   "y": 218,
+   "needs": "oven"
+  },
+  {
+   "site": "mandarin_coast",
+   "kind": "basket",
+   "x": 354,
+   "y": 242
+  },
+  {
+   "site": "mandarin_coast",
+   "kind": "basket",
+   "x": 355,
+   "y": 242
+  },
+  {
+   "site": "mandarin_coast",
+   "kind": "basket",
+   "x": 354,
+   "y": 251
+  },
+  {
+   "site": "mandarin_coast",
+   "kind": "basket",
+   "x": 355,
+   "y": 251
+  },
+  {
+   "site": "mandarin_coast",
+   "kind": "sorting_table",
+   "x": 352,
+   "y": 243
+  },
+  {
+   "site": "mandarin_coast",
+   "kind": "sorting_table",
+   "x": 353,
+   "y": 243
+  },
+  {
+   "site": "mandarin_coast",
+   "kind": "crate",
+   "x": 356,
+   "y": 251,
+   "needs": "oven"
+  },
+  {
+   "site": "mandarin_coast",
+   "kind": "crate",
+   "x": 355,
+   "y": 252,
+   "needs": "oven"
+  },
+  {
+   "site": "mandarin_coast",
+   "kind": "crate",
+   "x": 356,
+   "y": 252,
+   "needs": "oven"
+  },
+  {
+   "site": "mandarin_coast",
+   "kind": "crate",
+   "x": 357,
+   "y": 252,
+   "needs": "oven"
+  },
+  {
+   "site": "mandarin_coast",
+   "kind": "crate",
+   "x": 355,
+   "y": 253,
+   "needs": "oven"
+  },
+  {
+   "site": "mandarin_coast",
+   "kind": "crate",
+   "x": 356,
+   "y": 253,
+   "needs": "oven"
+  },
+  {
+   "site": "crimson_flower_winery",
+   "kind": "basket",
+   "x": 420,
+   "y": 242
+  },
+  {
+   "site": "crimson_flower_winery",
+   "kind": "basket",
+   "x": 421,
+   "y": 242
+  },
+  {
+   "site": "crimson_flower_winery",
+   "kind": "basket",
+   "x": 420,
+   "y": 251
+  },
+  {
+   "site": "crimson_flower_winery",
+   "kind": "basket",
+   "x": 421,
+   "y": 251
+  },
+  {
+   "site": "crimson_flower_winery",
+   "kind": "sorting_table",
+   "x": 418,
+   "y": 243
+  },
+  {
+   "site": "crimson_flower_winery",
+   "kind": "sorting_table",
+   "x": 419,
+   "y": 243
+  },
+  {
+   "site": "crimson_flower_winery",
+   "kind": "cask",
+   "x": 418,
+   "y": 242,
+   "needs": "oven"
+  },
+  {
+   "site": "crimson_flower_winery",
+   "kind": "cask",
+   "x": 419,
+   "y": 242,
+   "needs": "oven"
+  },
+  {
+   "site": "crimson_flower_winery",
+   "kind": "cask",
+   "x": 419,
+   "y": 250,
+   "needs": "oven"
+  },
+  {
+   "site": "crimson_flower_winery",
+   "kind": "cask",
+   "x": 420,
+   "y": 250,
+   "needs": "oven"
+  },
+  {
+   "site": "crimson_flower_winery",
+   "kind": "cask",
+   "x": 421,
+   "y": 250,
+   "needs": "oven"
+  },
+  {
+   "site": "tropical_honey",
+   "kind": "basket",
+   "x": 390,
+   "y": 252
+  },
+  {
+   "site": "tropical_honey",
+   "kind": "basket",
+   "x": 391,
+   "y": 252
+  },
+  {
+   "site": "tropical_honey",
+   "kind": "sorting_table",
+   "x": 388,
+   "y": 253
+  },
+  {
+   "site": "tropical_honey",
+   "kind": "sorting_table",
+   "x": 389,
+   "y": 253
+  },
+  {
+   "site": "tropical_honey",
+   "kind": "hive",
+   "x": 394,
+   "y": 257,
+   "needs": "oven"
+  },
+  {
+   "site": "tropical_honey",
+   "kind": "hive",
+   "x": 395,
+   "y": 257,
+   "needs": "oven"
+  },
+  {
+   "site": "tropical_honey",
+   "kind": "hive",
+   "x": 399,
+   "y": 257,
+   "needs": "oven"
+  },
+  {
+   "site": "tropical_honey",
+   "kind": "hive",
+   "x": 396,
+   "y": 259,
+   "needs": "oven"
+  },
+  {
+   "site": "tropical_honey",
+   "kind": "hive",
+   "x": 399,
+   "y": 259,
+   "needs": "oven"
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 392,
+   "y": 177
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 392,
+   "y": 188
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 393,
+   "y": 177
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 393,
+   "y": 188
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 394,
+   "y": 177
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 394,
+   "y": 188
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 395,
+   "y": 177
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 395,
+   "y": 188
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 396,
+   "y": 177
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 396,
+   "y": 188
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 397,
+   "y": 177
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 397,
+   "y": 188
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 398,
+   "y": 177
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 398,
+   "y": 188
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 399,
+   "y": 177
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 399,
+   "y": 188
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 400,
+   "y": 177
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 400,
+   "y": 188
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 401,
+   "y": 177
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 401,
+   "y": 188
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 402,
+   "y": 177
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 402,
+   "y": 188
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 403,
+   "y": 177
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 403,
+   "y": 188
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 403,
+   "y": 178
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 403,
+   "y": 179
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 403,
+   "y": 183
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 403,
+   "y": 184
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 403,
+   "y": 185
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 403,
+   "y": 186
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "fence",
+   "x": 403,
+   "y": 187
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "trough",
+   "x": 399,
+   "y": 180
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "trough",
+   "x": 395,
+   "y": 185
+  },
+  {
+   "site": "highland_cattle",
+   "kind": "trough",
+   "x": 399,
+   "y": 185
+  },
+  {
+   "site": "jadeleaf",
+   "kind": "basket",
+   "x": 360,
+   "y": 330
+  },
+  {
+   "site": "jadeleaf",
+   "kind": "basket",
+   "x": 361,
+   "y": 330
+  },
+  {
+   "site": "jadeleaf",
+   "kind": "basket",
+   "x": 360,
+   "y": 339
+  },
+  {
+   "site": "jadeleaf",
+   "kind": "basket",
+   "x": 361,
+   "y": 339
+  },
+  {
+   "site": "jadeleaf",
+   "kind": "sorting_table",
+   "x": 358,
+   "y": 331
+  },
+  {
+   "site": "jadeleaf",
+   "kind": "sorting_table",
+   "x": 359,
+   "y": 331
+  },
+  {
+   "site": "jadeleaf",
+   "kind": "crate",
+   "x": 362,
+   "y": 339,
+   "needs": "oven"
+  },
+  {
+   "site": "jadeleaf",
+   "kind": "crate",
+   "x": 361,
+   "y": 340,
+   "needs": "oven"
+  },
+  {
+   "site": "jadeleaf",
+   "kind": "crate",
+   "x": 362,
+   "y": 340,
+   "needs": "oven"
+  },
+  {
+   "site": "jadeleaf",
+   "kind": "crate",
+   "x": 363,
+   "y": 340,
+   "needs": "oven"
+  },
+  {
+   "site": "jadeleaf",
+   "kind": "crate",
+   "x": 361,
+   "y": 341,
+   "needs": "oven"
+  },
+  {
+   "site": "jadeleaf",
+   "kind": "crate",
+   "x": 362,
+   "y": 341,
+   "needs": "oven"
+  },
+  {
+   "site": "silver_blossom",
+   "kind": "basket",
+   "x": 360,
+   "y": 388
+  },
+  {
+   "site": "silver_blossom",
+   "kind": "basket",
+   "x": 361,
+   "y": 388
+  },
+  {
+   "site": "silver_blossom",
+   "kind": "basket",
+   "x": 360,
+   "y": 397
+  },
+  {
+   "site": "silver_blossom",
+   "kind": "basket",
+   "x": 361,
+   "y": 397
+  },
+  {
+   "site": "silver_blossom",
+   "kind": "sorting_table",
+   "x": 358,
+   "y": 389
+  },
+  {
+   "site": "silver_blossom",
+   "kind": "sorting_table",
+   "x": 359,
+   "y": 389
+  },
+  {
+   "site": "silver_blossom",
+   "kind": "crate",
+   "x": 362,
+   "y": 397,
+   "needs": "oven"
+  },
+  {
+   "site": "silver_blossom",
+   "kind": "crate",
+   "x": 363,
+   "y": 397,
+   "needs": "oven"
+  },
+  {
+   "site": "silver_blossom",
+   "kind": "crate",
+   "x": 361,
+   "y": 398,
+   "needs": "oven"
+  },
+  {
+   "site": "silver_blossom",
+   "kind": "crate",
+   "x": 362,
+   "y": 398,
+   "needs": "oven"
+  },
+  {
+   "site": "silver_blossom",
+   "kind": "crate",
+   "x": 363,
+   "y": 398,
+   "needs": "oven"
+  },
+  {
+   "site": "silver_blossom",
+   "kind": "crate",
+   "x": 361,
+   "y": 399,
+   "needs": "oven"
+  },
+  {
+   "site": "imperial_rice_winery",
+   "kind": "basket",
+   "x": 360,
+   "y": 446
+  },
+  {
+   "site": "imperial_rice_winery",
+   "kind": "basket",
+   "x": 361,
+   "y": 446
+  },
+  {
+   "site": "imperial_rice_winery",
+   "kind": "basket",
+   "x": 360,
+   "y": 455
+  },
+  {
+   "site": "imperial_rice_winery",
+   "kind": "basket",
+   "x": 361,
+   "y": 455
+  },
+  {
+   "site": "imperial_rice_winery",
+   "kind": "sorting_table",
+   "x": 358,
+   "y": 447
+  },
+  {
+   "site": "imperial_rice_winery",
+   "kind": "sorting_table",
+   "x": 359,
+   "y": 447
+  },
+  {
+   "site": "imperial_rice_winery",
+   "kind": "cask",
+   "x": 358,
+   "y": 446,
+   "needs": "oven"
+  },
+  {
+   "site": "imperial_rice_winery",
+   "kind": "cask",
+   "x": 359,
+   "y": 446,
+   "needs": "oven"
+  },
+  {
+   "site": "imperial_rice_winery",
+   "kind": "cask",
+   "x": 359,
+   "y": 454,
+   "needs": "oven"
+  },
+  {
+   "site": "imperial_rice_winery",
+   "kind": "cask",
+   "x": 360,
+   "y": 454,
+   "needs": "oven"
+  },
+  {
+   "site": "imperial_rice_winery",
+   "kind": "cask",
+   "x": 361,
+   "y": 454,
+   "needs": "oven"
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 362,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 362,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 363,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 363,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 364,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 364,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 365,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 365,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 366,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 366,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 367,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 367,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 368,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 368,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 369,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 369,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 370,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 370,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 371,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 371,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 372,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 372,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 373,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 373,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 374,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 374,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 375,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 375,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 376,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 376,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 377,
+   "y": 493
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 377,
+   "y": 504
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 377,
+   "y": 494
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 377,
+   "y": 495
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 377,
+   "y": 496
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 377,
+   "y": 497
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 377,
+   "y": 498
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 377,
+   "y": 499
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "fence",
+   "x": 377,
+   "y": 500
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "trough",
+   "x": 365,
+   "y": 496
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "trough",
+   "x": 369,
+   "y": 496
+  },
+  {
+   "site": "green_valley_ranch",
+   "kind": "trough",
+   "x": 373,
+   "y": 496
+  },
+  {
+   "site": "golden_harvest",
+   "kind": "basket",
+   "x": 598,
+   "y": 330
+  },
+  {
+   "site": "golden_harvest",
+   "kind": "basket",
+   "x": 599,
+   "y": 330
+  },
+  {
+   "site": "golden_harvest",
+   "kind": "basket",
+   "x": 598,
+   "y": 339
+  },
+  {
+   "site": "golden_harvest",
+   "kind": "basket",
+   "x": 599,
+   "y": 339
+  },
+  {
+   "site": "golden_harvest",
+   "kind": "sorting_table",
+   "x": 596,
+   "y": 331
+  },
+  {
+   "site": "golden_harvest",
+   "kind": "sorting_table",
+   "x": 597,
+   "y": 331
+  },
+  {
+   "site": "golden_harvest",
+   "kind": "crate",
+   "x": 600,
+   "y": 339,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_harvest",
+   "kind": "crate",
+   "x": 599,
+   "y": 340,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_harvest",
+   "kind": "crate",
+   "x": 600,
+   "y": 340,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_harvest",
+   "kind": "crate",
+   "x": 601,
+   "y": 340,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_harvest",
+   "kind": "crate",
+   "x": 599,
+   "y": 341,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_harvest",
+   "kind": "crate",
+   "x": 600,
+   "y": 341,
+   "needs": "oven"
+  },
+  {
+   "site": "emerald_fields",
+   "kind": "basket",
+   "x": 598,
+   "y": 388
+  },
+  {
+   "site": "emerald_fields",
+   "kind": "basket",
+   "x": 599,
+   "y": 388
+  },
+  {
+   "site": "emerald_fields",
+   "kind": "basket",
+   "x": 598,
+   "y": 397
+  },
+  {
+   "site": "emerald_fields",
+   "kind": "basket",
+   "x": 599,
+   "y": 397
+  },
+  {
+   "site": "emerald_fields",
+   "kind": "sorting_table",
+   "x": 596,
+   "y": 389
+  },
+  {
+   "site": "emerald_fields",
+   "kind": "sorting_table",
+   "x": 597,
+   "y": 389
+  },
+  {
+   "site": "emerald_fields",
+   "kind": "crate",
+   "x": 600,
+   "y": 397,
+   "needs": "oven"
+  },
+  {
+   "site": "emerald_fields",
+   "kind": "crate",
+   "x": 599,
+   "y": 398,
+   "needs": "oven"
+  },
+  {
+   "site": "emerald_fields",
+   "kind": "crate",
+   "x": 600,
+   "y": 398,
+   "needs": "oven"
+  },
+  {
+   "site": "emerald_fields",
+   "kind": "crate",
+   "x": 601,
+   "y": 398,
+   "needs": "oven"
+  },
+  {
+   "site": "emerald_fields",
+   "kind": "crate",
+   "x": 602,
+   "y": 398,
+   "needs": "oven"
+  },
+  {
+   "site": "emerald_fields",
+   "kind": "crate",
+   "x": 603,
+   "y": 398,
+   "needs": "oven"
+  },
+  {
+   "site": "silver_orchard_winery",
+   "kind": "basket",
+   "x": 598,
+   "y": 446
+  },
+  {
+   "site": "silver_orchard_winery",
+   "kind": "basket",
+   "x": 599,
+   "y": 446
+  },
+  {
+   "site": "silver_orchard_winery",
+   "kind": "basket",
+   "x": 598,
+   "y": 455
+  },
+  {
+   "site": "silver_orchard_winery",
+   "kind": "basket",
+   "x": 599,
+   "y": 455
+  },
+  {
+   "site": "silver_orchard_winery",
+   "kind": "sorting_table",
+   "x": 596,
+   "y": 447
+  },
+  {
+   "site": "silver_orchard_winery",
+   "kind": "sorting_table",
+   "x": 597,
+   "y": 447
+  },
+  {
+   "site": "silver_orchard_winery",
+   "kind": "cask",
+   "x": 596,
+   "y": 446,
+   "needs": "oven"
+  },
+  {
+   "site": "silver_orchard_winery",
+   "kind": "cask",
+   "x": 597,
+   "y": 446,
+   "needs": "oven"
+  },
+  {
+   "site": "silver_orchard_winery",
+   "kind": "cask",
+   "x": 597,
+   "y": 454,
+   "needs": "oven"
+  },
+  {
+   "site": "silver_orchard_winery",
+   "kind": "cask",
+   "x": 598,
+   "y": 454,
+   "needs": "oven"
+  },
+  {
+   "site": "silver_orchard_winery",
+   "kind": "cask",
+   "x": 599,
+   "y": 454,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_blossom_apiary",
+   "kind": "basket",
+   "x": 598,
+   "y": 494
+  },
+  {
+   "site": "golden_blossom_apiary",
+   "kind": "basket",
+   "x": 599,
+   "y": 494
+  },
+  {
+   "site": "golden_blossom_apiary",
+   "kind": "basket",
+   "x": 598,
+   "y": 503
+  },
+  {
+   "site": "golden_blossom_apiary",
+   "kind": "basket",
+   "x": 599,
+   "y": 503
+  },
+  {
+   "site": "golden_blossom_apiary",
+   "kind": "sorting_table",
+   "x": 596,
+   "y": 495
+  },
+  {
+   "site": "golden_blossom_apiary",
+   "kind": "sorting_table",
+   "x": 597,
+   "y": 495
+  },
+  {
+   "site": "golden_blossom_apiary",
+   "kind": "hive",
+   "x": 610,
+   "y": 501,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_blossom_apiary",
+   "kind": "hive",
+   "x": 613,
+   "y": 501,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_blossom_apiary",
+   "kind": "hive",
+   "x": 610,
+   "y": 503,
+   "needs": "oven"
+  },
+  {
+   "site": "golden_blossom_apiary",
+   "kind": "hive",
+   "x": 613,
+   "y": 503,
+   "needs": "oven"
+  }
+ ],
+ "herds": [
+  {
+   "site": "highland_cattle",
+   "zone": "highland_cattle_herd2",
+   "animal": "cow",
+   "rect": [
+    393,
+    178,
+    402,
+    187
+   ],
+   "max": 3,
+   "needs": "oven"
+  },
+  {
+   "site": "highland_cattle",
+   "zone": "highland_cattle_herd2",
+   "animal": "goat",
+   "rect": [
+    393,
+    178,
+    402,
+    187
+   ],
+   "max": 2,
+   "needs": "oven"
+  },
+  {
+   "site": "green_valley_ranch",
+   "zone": "green_valley_ranch_herd2",
+   "animal": "cow",
+   "rect": [
+    363,
+    494,
+    376,
+    503
+   ],
+   "max": 3,
+   "needs": "oven"
+  },
+  {
+   "site": "green_valley_ranch",
+   "zone": "green_valley_ranch_herd2",
+   "animal": "goat",
+   "rect": [
+    363,
+    494,
+    376,
+    503
+   ],
+   "max": 2,
+   "needs": "oven"
+  }
+ ]
+}
