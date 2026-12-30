@@ -741,21 +741,24 @@
     42,
     152
    ],
-   "glyph": "road"
+   "glyph": "road",
+   "art": "art/covers/adventure.webp"
   },
   "Harbor": {
    "hue": [
     200,
     32
    ],
-   "glyph": "wave"
+   "glyph": "wave",
+   "art": "art/covers/ocean.webp"
   },
   "Ocean": {
    "hue": [
     212,
     170
    ],
-   "glyph": "wave"
+   "glyph": "wave",
+   "art": "art/covers/ocean.webp"
   },
   "Underground": {
    "hue": [
@@ -769,14 +772,16 @@
     128,
     64
    ],
-   "glyph": "leaf"
+   "glyph": "leaf",
+   "art": "art/covers/wilderness.webp"
   },
   "Night": {
    "hue": [
     262,
     205
    ],
-   "glyph": "moon"
+   "glyph": "moon",
+   "art": "art/covers/night.webp"
   },
   "Starlight": {
    "hue": [
@@ -793,5 +798,5 @@
    "glyph": "road"
   }
  },
- "collectionsNote": "v0.47.0.4 (DRAFT): original cover art for the soundtrack is drawn in code from these collections (two hues and a glyph, varied per track). Swap for painted covers under the same track ids later."
+ "collectionsNote": "v0.47.0.5 (DRAFT): Adventure, Wilderness, Night and Ocean (also used for Harbor) use the supplied sample covers in art/covers/ (sample art from Nate, better art coming; swap the files, same names). The other collections are drawn in code by js/musicart.js. A track can carry its own `cover` path."
 }
