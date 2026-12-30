@@ -297,6 +297,7 @@ function refreshCastBtn() {
 const gameCover = t => coverUri(t, G.D.music.collections);
 const mpMode = () => G.audiusOn() && AU.loaded() ? 'audius' : 'game';
 const PLAYSVG = '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.500l13 7.500-13 7.500z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>', PAUSESVG = '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>', STOPSVG = '<svg viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+const ICON_NOTES = '<svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M212.92,17.69a8,8,0,0,0-6.86-1.45l-128,32A8,8,0,0,0,72,56V166.08A36,36,0,1,0,88,196V110.25l112-28v51.83A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.69ZM52,216a20,20,0,1,1,20-20A20,20,0,0,1,52,216ZM88,93.75V62.25l112-28v31.5ZM180,184a20,20,0,1,1,20-20A20,20,0,0,1,180,184Z"/></svg>', ICON_CARET = '<svg viewBox="0 0 256 256" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>', ICON_CHECK = '<svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>';   // Phosphor Icons, MIT
 export function refreshMusicPad() {
   if (!G.S) return; const m = G.S.music, on = m.on && G.S.audio.soundtrack !== false, l = G.S.familiar.lamp, t = Music.current();
   const pl = $('mpPlay'); if (!pl) return; const au = mpMode() === 'audius', now = AU.st.now, pad = $('musicPad');
@@ -314,14 +315,40 @@ export function refreshMusicPad() {
     $('musicPad').title = t ? `Now playing: ${t.name} (${t.mood})` : '';
   }
   $('mpPrev').hidden = $('mpNext').hidden = au; $('mpLamp').classList.toggle('on', l?.on !== false);
-  const sw = $('mpSrc'); sw.hidden = !G.audiusOn(); if (!sw.hidden) { sw.textContent = au ? 'G' : 'A'; sw.title = au ? 'Back to game music' : 'Switch to Audius'; sw.setAttribute('aria-label', au ? 'Switch to game music' : 'Switch to Audius'); }
+  const sw = $('mpSrc'); sw.hidden = !G.audiusAvailable(); if (!sw.dataset.ic) { sw.dataset.ic = 1; sw.innerHTML = ICON_NOTES + ICON_CARET; } sw.title = 'Choose music source'; sw.setAttribute('aria-haspopup', 'true'); sw.setAttribute('aria-label', `Choose music source. Current source: ${au ? 'Audius' : 'Game soundtrack'}`);
+}
+// v0.47.2.1 the music source selector: one button, a labelled menu, never a silent switch
+let srcToken = 0;
+export function chooseSource(src) {   // game or audius; the same source is a no-op; late work from an older choice is ignored
+  const cur = mpMode(); if (src === cur) return false; const tok = ++srcToken;
+  if (src === 'game') { audiusStop(); G.setAudiusSource('game'); }
+  else { if (!G.audiusOn()) return false; G.setAudiusSource('audius'); const last = G.S.audius?.last; if (last && tok === srcToken) audiusStart(last); else if (!last) openTab('music'); }
+  refreshMusicPad(); return true;
+}
+function closeSourceMenu(back = true) { const m = $('mpSrcMenu'); if (!m) return; const trig = m._trig; m.remove(); document.removeEventListener('pointerdown', m._out, true); document.removeEventListener('keydown', m._key, true); if (back && trig) trig.focus(); trig?.setAttribute('aria-expanded', 'false'); }
+function openSourceMenu(trig) {
+  if ($('mpSrcMenu')) return closeSourceMenu(); const au = G.audiusOn(), cur = mpMode(), phone = window.innerWidth <= 640;
+  const m = document.createElement('div'); m.id = 'mpSrcMenu'; m.className = 'mp-menu' + (phone ? ' sheet' : ''); m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Music source'); m._trig = trig;
+  const row = (id, name, sub, on, dis) => `<button role="radio" aria-checked="${on}" data-src="${id}" class="mp-opt${on ? ' on' : ''}" ${dis ? 'disabled' : ''}><span class="grow"><b>${name}</b><small>${sub}</small></span>${on ? ICON_CHECK : ''}</button>`;
+  m.innerHTML = `<h3>Music source</h3><div role="radiogroup" aria-label="Music source">${row('game', 'Game soundtrack', 'Contextual music from CODEMARK.', cur === 'game')}${au ? row('audius', 'Audius', 'Your Audius music and queue.', cur === 'audius') : `<div class="mp-opt off"><span class="grow"><b>Audius</b><small>Optional independent music. Nothing is contacted until you turn it on.</small></span><button data-src="enable" class="primary">Enable Audius</button></div>`}</div><button class="mp-more" data-src="more">More music settings</button>`;
+  document.body.appendChild(m); trig.setAttribute('aria-expanded', 'true');
+  if (!phone) { const r = trig.getBoundingClientRect(); m.style.top = Math.round(r.bottom + 8) + 'px'; m.style.right = Math.max(8, Math.round(window.innerWidth - r.right)) + 'px'; }
+  const items = () => [...m.querySelectorAll('[role=radio]:not([disabled])')];
+  m.onclick = e => { const b = e.target.closest('[data-src]'); if (!b) return; const s = b.dataset.src;
+    if (s === 'enable') { G.preferAddon('audius-music', true); toast('Audius Music Player is on. Choose it from this menu.', 'good'); closeSourceMenu(false); refreshMusicPad(); openSourceMenu(trig); return; }
+    if (s === 'more') { closeSourceMenu(false); openTab('music'); return; }
+    chooseSource(s); closeSourceMenu(); };
+  m._out = e => { if (!m.contains(e.target) && e.target !== trig && !trig.contains(e.target)) closeSourceMenu(false); };
+  m._key = e => { if (e.key === 'Escape') { e.preventDefault(); closeSourceMenu(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const it = items(), i = it.indexOf(document.activeElement); e.preventDefault(); it[(i + (e.key === 'ArrowDown' ? 1 : it.length - 1)) % it.length]?.focus(); } else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.matches?.('[role=radio]')) { e.preventDefault(); document.activeElement.click(); } };
+  document.addEventListener('pointerdown', m._out, true); document.addEventListener('keydown', m._key, true);
+  (m.querySelector('[role=radio].on') || m.querySelector('button'))?.focus();
 }
 export function wireMusicPad() {
   const q = id => $(id); if (!q('mpPlay')) return;
   q('mpPlay').onclick = () => { if (mpMode() === 'audius') { audiusStop(); G.setAudiusSource('game'); refreshMusicPad(); } else Music.toggle(); }; q('mpNext').onclick = () => Music.next(); q('mpPrev').onclick = () => Music.prev();
   q('mpLamp').onclick = () => { const on = G.lampToggle(); toast(on ? 'Lumen: light on' : 'Lumen: light off'); refreshMusicPad(); };
   q('mpArt').onclick = q('mpInfo').onclick = () => openTab('music');
-  q('mpSrc').onclick = () => { if (mpMode() === 'audius') { audiusStop(); G.setAudiusSource('game'); } else { G.setAudiusSource('audius'); const last = G.S.audius?.last; if (last) audiusStart(last); else openTab('music'); } refreshMusicPad(); };
+  q('mpSrc').onclick = e => { e.stopPropagation(); openSourceMenu(q('mpSrc')); };
   let lastTick = 0, wasPlaying = false; AU.onState(() => { const n = Date.now(); if (AU.st.playing !== wasPlaying) { wasPlaying = AU.st.playing; if (document.getElementById('auSlot')) renderSheet(); } if (n - lastTick > 900) { lastTick = n; refreshMusicPad(); } });   // progress arrives five times a second; the pad needs it about once
   for (const b of document.querySelectorAll('.mp-btn,.mp-art,.mp-info')) b.addEventListener('pointerdown', e => e.stopPropagation());
   G.on(t => { if (t === 'music' || t === 'inv' || t === 'load' || t === 'addon-settings') refreshMusicPad(); });
@@ -1703,9 +1730,9 @@ function bindControls(body) {
 document.addEventListener('keydown', e => {
   if (e.code !== 'Space' && e.code !== 'Enter' && e.code !== 'NumpadEnter') return;
   const b = e.target.closest?.('button, a, [role="button"]');
-  if (b && !b.closest('#sheet, #dialog, #title, #creator')) { e.preventDefault(); b.blur(); }
+  if (b && !b.closest('#sheet, #dialog, #title, #creator, #mpSrcMenu')) { e.preventDefault(); b.blur(); }
 }, true);
-document.addEventListener('pointerup', e => { const b = e.target.closest?.('button'); if (b && !b.closest('#sheet, #dialog, #title, #creator')) setTimeout(() => b.blur(), 0); }, true);
+document.addEventListener('pointerup', e => { const b = e.target.closest?.('button'); if (b && !b.closest('#sheet, #dialog, #title, #creator, #mpSrcMenu')) setTimeout(() => b.blur(), 0); }, true);
 // While a key button is waiting, the next key press becomes the binding.
 document.addEventListener('keydown', e => {
   if (!rebinding) return;

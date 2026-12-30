@@ -27,7 +27,8 @@
     "2 . . 4 . 5 . . 7 . 5 . 4 . . .",
     "4 . 2 . 0 . . . 2 . . . . . . ."
    ],
-   "collection": "Adventure"
+   "collection": "Adventure",
+   "cover": "art/covers/hearthside.webp"
   },
   {
    "id": "road",
@@ -83,7 +84,8 @@
     ". . 7 . . 8 . . 7 . . 5 . . 4 .",
     ". . 5 . . 4 . . 2 . . 0 . . . ."
    ],
-   "collection": "Harbor"
+   "collection": "Harbor",
+   "cover": "art/covers/lantern_harbor.webp"
   },
   {
    "id": "cairn",
@@ -111,7 +113,8 @@
     "2 . . . 4 . . . 5 . . . 4 . . .",
     "2 . . . 0 . . . . . . . . . . ."
    ],
-   "collection": "Underground"
+   "collection": "Underground",
+   "cover": "art/covers/frostbound.webp"
   },
   {
    "id": "lullaby",
@@ -139,7 +142,8 @@
     "7 . . . . . 5 . . . 4 . . . . .",
     "2 . . . . . 0 . . . . . . . . ."
    ],
-   "collection": "Adventure"
+   "collection": "Adventure",
+   "cover": "art/covers/silverwood.webp"
   },
   {
    "id": "tide",
@@ -253,7 +257,8 @@
     ]
    },
    "style_note": "Italian hard trance and eurotrance pulse, tribal toms, xylophone arpeggios, thunderous kicks, birds and rain on leaves.",
-   "collection": "Wilderness"
+   "collection": "Wilderness",
+   "cover": "art/covers/emerald_spring.webp"
   },
   {
    "id": "night_canopy",
@@ -474,7 +479,8 @@
     "lead": "vox"
    },
    "style_note": "Uplifting trance: steady four on the floor, a hypnotic arpeggio and a sung 'ooh' lead.",
-   "collection": "Starlight"
+   "collection": "Starlight",
+   "cover": "art/covers/astral_ruins.webp"
   },
   {
    "id": "penumbra",
@@ -537,7 +543,8 @@
     "lead": "vox"
    },
    "style_note": "Slow, hypnotic and a little cold: the road toward Alex's walls.",
-   "collection": "Starlight"
+   "collection": "Starlight",
+   "cover": "art/covers/astral_ruins.webp"
   },
   {
    "id": "neon_highway",
@@ -582,7 +589,8 @@
     "lead": "saw"
    },
    "style_note": "Nineties trance and arcade-racing retrowave for the open road on horseback.",
-   "collection": "Travel"
+   "collection": "Travel",
+   "cover": "art/covers/amber_dunes.webp"
   },
   {
    "id": "midnight_radio",
@@ -624,7 +632,8 @@
     ]
    },
    "style_note": "Lo-fi night drive: cassette-warm pads, radio sweeps and a steady midtempo pulse.",
-   "collection": "Travel"
+   "collection": "Travel",
+   "cover": "art/covers/jade_after_dark.webp"
   }
  ],
  "modes": {
@@ -798,5 +807,5 @@
    "glyph": "road"
   }
  },
- "collectionsNote": "v0.47.0.5 (DRAFT): Adventure, Wilderness, Night and Ocean (also used for Harbor) use the supplied sample covers in art/covers/ (sample art from Nate, better art coming; swap the files, same names). The other collections are drawn in code by js/musicart.js. A track can carry its own `cover` path."
+ "collectionsNote": "v0.47.0.5 (DRAFT): Adventure, Wilderness, Night and Ocean (also used for Harbor) use the supplied sample covers in art/covers/ (sample art from Nate, better art coming; swap the files, same names). The other collections are drawn in code by js/musicart.js. A track can carry its own `cover` path. v0.47.2.1: eight more sample covers (from Nate's handoff) are assigned per track via `cover`; the track cover wins over the collection cover."
 }

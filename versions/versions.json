@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.47.2.1",
+   "name": "Music Source Selector",
+   "date": "2026-12-31",
+   "commit": "125ae8e",
+   "summary": "The G/A letter chip is replaced by a music-notes button that opens a labelled Music source menu (Game soundtrack or Audius, with Enable Audius when it is off). It works by keyboard and touch, becomes a bottom sheet on phones, and contacts nothing until Audius is enabled. Eight more painted covers now illustrate the game soundtrack, so all 15 tracks have art.",
+   "highlights": [
+    "Music-notes source button and a labelled Music source menu",
+    "Enable Audius from the menu, no network until then",
+    "Keyboard and screen reader friendly, bottom sheet on phone",
+    "Eight more soundtrack covers, all 15 tracks illustrated"
+   ],
+   "screenshots": [
+    "selector-on-desktop.png",
+    "selector-on-phone.png",
+    "hud-desktop.png"
+   ]
+  },
+  {
    "version": "v0.47.2",
    "name": "The Grand Transporter",
    "date": "2026-12-31",
