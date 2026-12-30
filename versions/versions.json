@@ -4,7 +4,7 @@
    "version": "v0.47.0.5",
    "name": "Soundtrack Cover Art",
    "date": "2026-12-30",
-   "commit": "pending",
+   "commit": "1f12b71",
    "summary": "Four painted sample covers (a sunset path, a jungle ruin, a moonlit ruin and an underwater arch) now illustrate the original soundtrack in the HUD pad and the Music tab. Easy to swap when final art arrives.",
    "highlights": [
     "Four sample covers for the game soundtrack",
