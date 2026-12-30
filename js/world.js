@@ -1586,6 +1586,20 @@ export class WorldScene extends Phaser.Scene {
     if (best?.kind === 'slime') this.tip('slime');
   }
 
+  schoolSign(sg) {
+    const s = G.schoolDef(sg.school), st = G.schoolStanding(sg.school), who = s.instructorName;
+    const opts = [{ id: 'train', label: `Train (${s.fee} G)` }, { id: 'spar', label: 'Spar' }, { id: 'x', label: 'Not now' }];
+    return choose(sg.title, `${sg.lines[0]} Rank: ${st.rankName}, ${st.sessions} sessions${st.next ? `, ${st.toNext} to ${st.next}` : ', mastered'}.`, opts, id => {
+      if (id === 'train') { const r = G.schoolSession(sg.school); toast(r.msg, r.ok ? 'gold big' : 'good'); refreshHud(); }
+      else if (id === 'spar') { const r = G.schoolSpar(sg.school); dialog(r.lines.map(l => ['', l])); refreshHud(); }
+    });
+  }
+  tournamentSign(sg) {
+    const T = G.SCHOOLS().tournament, t = G.S.schools.tournament, left = Math.max(0, T.everyDays - (G.S.time.day - t.lastDay));
+    return choose(sg.title, `${sg.lines[0]} ${t.champion ? 'Champion of the Golden Tournament.' : ''} ${left ? `Next bracket in ${left} days.` : 'The bracket is open.'}`, [{ id: 'enter', label: `Enter (${T.fee} G)` }, { id: 'x', label: 'Not now' }], id => {
+      if (id === 'enter') { const r = G.tournamentEnter(); dialog(r.lines.map(l => ['', l])); refreshHud(); }
+    });
+  }
   // ---------- actions ----------
   act() {
     if (UI.busy()) return;
@@ -1609,6 +1623,8 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'beach') return this.beachSpot(t.ref);
     if (t.kind === 'festival') return this.festivalSpot(t.ref);
     if (t.kind === 'psign' && t.ref.dynamic === 'kunai') { const L = G.kunaiRosterLines(); return dialog(L.map((l, i) => [i ? '' : t.ref.title, l])); }
+    if (t.kind === 'psign' && t.ref.school) return this.schoolSign(t.ref);   // v0.47.1 the Golden Martial Schools
+    if (t.kind === 'psign' && t.ref.tournament) return this.tournamentSign(t.ref);
     if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); if (sg.night && !G.isNight()) return dialog([[sg.title, sg.dayText || 'There is nothing to see here in the daylight.']]); { const LN = [...sg.lines, ...(sg.altFlag && G.S.flags[sg.altFlag] ? sg.altLines || [] : [])]; return dialog([[sg.title, LN[0]], ['', LN.slice(1).join(' ')]], () => { if (sg.train || sg.restore) { const r = G.riftTrain(sg); toast(r.ok ? (sg.toast || 'Trained.') : r.why === 'gold' ? `That costs ${sg.fee} gold.` : 'You have done that here today. Come back tomorrow.', r.ok ? 'gold' : 'good'); refreshHud(); } if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; for (const [k, n] of Object.entries(sg.give || {})) G.give(k, n); G.logEvent(sg.give ? `Found: ${sg.title}` : `Read ${sg.title}`); G.questWaitCheck(); G.autosave(); refreshQuest(); toast(sg.toast || 'The log is saved on your device.', 'gold'); } }); } }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);

@@ -1548,6 +1548,150 @@
    },
    "unique": true,
    "blurb": "A blue glass drop on a green cord, given to keepers of springs. Take less damage and swim steady."
+  },
+  {
+   "id": "academy_headband",
+   "name": "Golden Academy Headband",
+   "slot": "head",
+   "tier": "ok",
+   "color": "#d8a830",
+   "defense": 2,
+   "price": 60
+  },
+  {
+   "id": "academy_uniform",
+   "name": "Golden Academy Uniform",
+   "slot": "armor",
+   "tier": "ok",
+   "color": "#d8a830",
+   "defense": 13,
+   "price": 160
+  },
+  {
+   "id": "academy_sash",
+   "name": "Golden Academy Master's Sash",
+   "slot": "wrist",
+   "tier": "ok",
+   "color": "#b8312a",
+   "defense": 4,
+   "price": 260
+  },
+  {
+   "id": "dojo_headband",
+   "name": "Stormbloom Headband",
+   "slot": "head",
+   "tier": "ok",
+   "color": "#8a3a3a",
+   "defense": 2,
+   "price": 60
+  },
+  {
+   "id": "dojo_uniform",
+   "name": "Stormbloom Uniform",
+   "slot": "armor",
+   "tier": "ok",
+   "color": "#8a3a3a",
+   "defense": 13,
+   "price": 160
+  },
+  {
+   "id": "dojo_sash",
+   "name": "Stormbloom Master's Sash",
+   "slot": "wrist",
+   "tier": "ok",
+   "color": "#d8b040",
+   "defense": 4,
+   "price": 260
+  },
+  {
+   "id": "grounds_headband",
+   "name": "Violetmist Headband",
+   "slot": "head",
+   "tier": "ok",
+   "color": "#7a5aa8",
+   "defense": 2,
+   "price": 60
+  },
+  {
+   "id": "grounds_uniform",
+   "name": "Violetmist Uniform",
+   "slot": "armor",
+   "tier": "ok",
+   "color": "#7a5aa8",
+   "defense": 13,
+   "price": 160
+  },
+  {
+   "id": "grounds_sash",
+   "name": "Violetmist Master's Sash",
+   "slot": "wrist",
+   "tier": "ok",
+   "color": "#e8d8f4",
+   "defense": 4,
+   "price": 260
+  },
+  {
+   "id": "restaurant_headband",
+   "name": "Hearthblade Headband",
+   "slot": "head",
+   "tier": "ok",
+   "color": "#c8782a",
+   "defense": 2,
+   "price": 60
+  },
+  {
+   "id": "restaurant_uniform",
+   "name": "Hearthblade Uniform",
+   "slot": "armor",
+   "tier": "ok",
+   "color": "#c8782a",
+   "defense": 13,
+   "price": 160
+  },
+  {
+   "id": "restaurant_sash",
+   "name": "Hearthblade Master's Sash",
+   "slot": "wrist",
+   "tier": "ok",
+   "color": "#f4f0e8",
+   "defense": 4,
+   "price": 260
+  },
+  {
+   "id": "merchant_headband",
+   "name": "Coincrest Headband",
+   "slot": "head",
+   "tier": "ok",
+   "color": "#5a6a3a",
+   "defense": 2,
+   "price": 60
+  },
+  {
+   "id": "merchant_uniform",
+   "name": "Coincrest Uniform",
+   "slot": "armor",
+   "tier": "ok",
+   "color": "#5a6a3a",
+   "defense": 13,
+   "price": 160
+  },
+  {
+   "id": "merchant_sash",
+   "name": "Coincrest Master's Sash",
+   "slot": "wrist",
+   "tier": "ok",
+   "color": "#d8b040",
+   "defense": 4,
+   "price": 260
+  },
+  {
+   "id": "golden_tournament_medal",
+   "name": "Golden Tournament Medal",
+   "slot": "jewelry",
+   "tier": "ok",
+   "color": "#e8c15a",
+   "defense": 3,
+   "price": 400
   }
  ],
  "slots": [

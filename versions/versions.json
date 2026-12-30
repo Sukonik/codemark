@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.47.1",
+   "name": "The Golden Martial Schools",
+   "date": "2026-12-31",
+   "commit": "94aa9a2",
+   "summary": "A new training district south of Zelt City with five martial schools and a tournament arena. Train once a day at each school to rise from Novice to Master and earn school clothing, spar with the instructors, and enter the weekly Golden Tournament. Mastering a school brings its follower into your party: Ren, Aka, Shan, Uki and Nabi, and Ryo joins after you win the tournament.",
+   "highlights": [
+    "The Golden Quarter: Academy, Stormbloom Dojo, Violetmist Grounds, Hearthblade Restaurant, Coincrest House, Arena",
+    "Daily training, four ranks and school clothing per school",
+    "Sparring with each instructor",
+    "The weekly Golden Tournament, with a purse and a medal",
+    "The Golden Six: six proposed followers with full talk",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "quarter-desktop.png",
+    "school-menu-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.0.5",
    "name": "Soundtrack Cover Art",
    "date": "2026-12-30",

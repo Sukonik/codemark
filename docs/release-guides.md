@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Golden Martial Schools (v0.47.1)
+
+The Golden Martial Schools.
+
 ## Soundtrack Cover Art (v0.47.0.5)
 
 Soundtrack Cover Art.
