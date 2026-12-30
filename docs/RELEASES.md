@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.0.5 Soundtrack Cover Art** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.0.5/) · [guide](release-guides.md#soundtrack-cover-art-v04705)) 2026-12-30. v0.47.0.5: Soundtrack Cover Art.
+
 **v0.47.0.4 Unified Music Player** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.0.4/) · [guide](release-guides.md#unified-music-player-v04704)) 2026-12-30. v0.47.0.4: Unified Music Player.
 
 **v0.47.0.3 Audius Polish** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.0.3/) · [guide](release-guides.md#audius-polish-v04703)) 2026-12-30. v0.47.0.3: Audius Polish.
@@ -982,7 +984,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.0.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.0.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.0.5** Soundtrack Cover Art | 2026-12-30 | Soundtrack Cover Art: four sample covers for the original soundtrack | [Play](https://sukonik.github.io/codemark/versions/v0.47.0.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.0.5/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.47.0.4** Unified Music Player | 2026-12-30 | Unified Music Player: one pad for both sources, covers, Audius state and progress, soundtrack cover art | [Play](https://sukonik.github.io/codemark/versions/v0.47.0.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.0.4/m/) | [source](https://github.com/Sukonik/codemark/commit/821145e) |
 | **v0.47.0.3** Audius Polish | 2026-12-30 | Audius Polish: easier enable, clear states, Now Playing and Stop, phone-friendly controls | [Play](https://sukonik.github.io/codemark/versions/v0.47.0.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.0.3/m/) | [source](https://github.com/Sukonik/codemark/commit/7e8904b) |
 | **v0.47.0.2** Audius Music Player | 2026-12-30 | Audius Music Player: optional Music tab source with Audius search and playback (AddOn, off by default) | [Play](https://sukonik.github.io/codemark/versions/v0.47.0.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.0.2/m/) | [source](https://github.com/Sukonik/codemark/commit/5c9f175) |
