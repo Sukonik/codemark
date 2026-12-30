@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.2 The Grand Transporter** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.2/) · [guide](release-guides.md#the-grand-transporter-v0472)) 2026-12-31. v0.47.2: The Grand Transporter.
+
 **v0.47.1 The Golden Martial Schools** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.1/) · [guide](release-guides.md#the-golden-martial-schools-v0471)) 2026-12-31. v0.47.1: The Golden Martial Schools.
 
 **v0.47.0.5 Soundtrack Cover Art** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.0.5/) · [guide](release-guides.md#soundtrack-cover-art-v04705)) 2026-12-30. v0.47.0.5: Soundtrack Cover Art.
@@ -986,7 +988,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.2** The Grand Transporter | 2026-12-31 | The Grand Transporter: Kingdoms 8 to 10 inns and harbors, grouped by region | [Play](https://sukonik.github.io/codemark/versions/v0.47.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.2/m/) | [source](https://github.com/Sukonik/codemark/commit/8cd9b68) |
 | **v0.47.1** The Golden Martial Schools | 2026-12-31 | The Golden Martial Schools: five schools, ranks, clothing, tournament and the Golden Six | [Play](https://sukonik.github.io/codemark/versions/v0.47.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.1/m/) | [source](https://github.com/Sukonik/codemark/commit/94aa9a2) |
 | **v0.47.0.5** Soundtrack Cover Art | 2026-12-30 | Soundtrack Cover Art: four sample covers for the original soundtrack | [Play](https://sukonik.github.io/codemark/versions/v0.47.0.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.0.5/m/) | [source](https://github.com/Sukonik/codemark/commit/1f12b71) |
 | **v0.47.0.4** Unified Music Player | 2026-12-30 | Unified Music Player: one pad for both sources, covers, Audius state and progress, soundtrack cover art | [Play](https://sukonik.github.io/codemark/versions/v0.47.0.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.0.4/m/) | [source](https://github.com/Sukonik/codemark/commit/821145e) |

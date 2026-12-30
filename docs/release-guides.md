@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Grand Transporter (v0.47.2)
+
+The Grand Transporter.
+
 ## The Golden Martial Schools (v0.47.1)
 
 The Golden Martial Schools.

@@ -209,7 +209,244 @@
    "seat": "nanhai",
    "hideUntilReached": true,
    "clue": "Beyond the Eighth Signal Gate.",
-   "inns": []
+   "inns": [
+    {
+     "shop": "jade_coast_inn",
+     "town": "Jade South Harbor",
+     "place": "jade_south_harbor",
+     "group": "Jade Coast"
+    },
+    {
+     "dock": "jade_south_pier",
+     "shop": "dock:jade_south_pier",
+     "town": "Jade South Harbor",
+     "place": "jade_south_harbor",
+     "group": "Jade Coast"
+    },
+    {
+     "shop": "dr_inn",
+     "town": "Dragon's Reach",
+     "place": "dr_tangelo",
+     "group": "Dragon's Reach"
+    },
+    {
+     "dock": "dragons_reach_harbor",
+     "shop": "dock:dragons_reach_harbor",
+     "town": "Dragon's Reach",
+     "place": "dragons_reach",
+     "group": "Dragon's Reach"
+    },
+    {
+     "shop": "ws_inn",
+     "town": "Wisdom Isle",
+     "place": "ws_city",
+     "group": "Wisdom Isle"
+    },
+    {
+     "dock": "wisdom_harbor",
+     "shop": "dock:wisdom_harbor",
+     "town": "Wisdom Isle",
+     "place": "ws_city",
+     "group": "Wisdom Isle"
+    },
+    {
+     "dock": "nanhai_harbor",
+     "shop": "dock:nanhai_harbor",
+     "town": "Nanhai",
+     "place": "nanhai",
+     "group": "Nanhai"
+    },
+    {
+     "dock": "sunmere_harbor",
+     "shop": "dock:sunmere_harbor",
+     "town": "Sunmere",
+     "place": "sunmere",
+     "group": "Sunmere"
+    }
+   ],
+   "seats": [
+    "nanhai",
+    "sunmere",
+    "jade_south_harbor",
+    "dragons_reach",
+    "wisdom_isle"
+   ]
+  },
+  {
+   "id": "k9",
+   "name": "Kingdom 9: Platinum",
+   "seat": "platinum_harbor",
+   "hideUntilReached": true,
+   "clue": "Find the Platinum Coast across the Shared Sea. Discovering Kingdom 8 opens the sea routes.",
+   "inns": [
+    {
+     "shop": "silver_anchor_inn",
+     "town": "Platinum Harbor",
+     "place": "platinum_harbor",
+     "group": "Platinum"
+    },
+    {
+     "dock": "platinum_pier",
+     "shop": "dock:platinum_pier",
+     "town": "Platinum Harbor",
+     "place": "platinum",
+     "group": "Platinum"
+    },
+    {
+     "dock": "emerald_pier",
+     "shop": "dock:emerald_pier",
+     "town": "Emerald Isle",
+     "place": "pt_emerald",
+     "group": "Platinum"
+    },
+    {
+     "dock": "kagemori_landing",
+     "shop": "dock:kagemori_landing",
+     "town": "Kagemori",
+     "place": "kagemori_landing",
+     "group": "Platinum"
+    },
+    {
+     "dock": "resort_pier",
+     "shop": "dock:resort_pier",
+     "town": "Resort Pier",
+     "place": "pt_resort_pier",
+     "group": "Platinum"
+    },
+    {
+     "shop": "ch_inn",
+     "town": "Coralhearth",
+     "place": "coralhearth_harbor",
+     "group": "Kairo"
+    },
+    {
+     "dock": "ch_pier",
+     "shop": "dock:ch_pier",
+     "town": "Coralhearth",
+     "place": "coralhearth",
+     "group": "Kairo"
+    },
+    {
+     "shop": "mb_inn",
+     "town": "Moonbell",
+     "place": "moonbell_harbor",
+     "group": "Mori"
+    },
+    {
+     "dock": "mb_pier",
+     "shop": "dock:mb_pier",
+     "town": "Moonbell",
+     "place": "moonbell",
+     "group": "Mori"
+    }
+   ],
+   "seats": [
+    "platinum_harbor",
+    "platinum",
+    "coralhearth",
+    "moonbell",
+    "kagemori_landing",
+    "pt_resort_pier",
+    "pt_emerald"
+   ]
+  },
+  {
+   "id": "k10",
+   "name": "Kingdom 10: Markmel",
+   "seat": "markmel_city",
+   "hideUntilReached": true,
+   "clue": "Sail south through Melos Strait to the mainland of Kingdom 10.",
+   "inns": [
+    {
+     "shop": "mk_inn",
+     "town": "Markmel",
+     "place": "markmel_city",
+     "group": "Markmel"
+    },
+    {
+     "shop": "melos_harbor_inn",
+     "town": "Melos Harbor",
+     "place": "markmel_city",
+     "group": "Markmel"
+    },
+    {
+     "dock": "melos_harbor_pier",
+     "shop": "dock:melos_harbor_pier",
+     "town": "Melos Harbor",
+     "place": "markmel_city",
+     "group": "Markmel"
+    },
+    {
+     "shop": "gf_inn",
+     "town": "Greenford",
+     "place": "greenford",
+     "group": "Central Territories"
+    },
+    {
+     "shop": "ab_inn",
+     "town": "Ashbridge",
+     "place": "ashbridge",
+     "group": "Central Territories"
+    },
+    {
+     "shop": "gw_inn",
+     "town": "Goldwick",
+     "place": "goldwick",
+     "group": "Central Territories"
+    },
+    {
+     "shop": "wh_inn",
+     "town": "Westhaven",
+     "place": "westhaven",
+     "group": "Central Territories"
+    },
+    {
+     "shop": "om_inn",
+     "town": "Oakmere",
+     "place": "oakmere",
+     "group": "Central Territories"
+    },
+    {
+     "dock": "greenford_landing",
+     "shop": "dock:greenford_landing",
+     "town": "Greenford Landing",
+     "place": "central_territories",
+     "group": "Central Territories"
+    },
+    {
+     "shop": "zc_inn",
+     "town": "Zelt City",
+     "place": "zelt_city",
+     "group": "Zelt"
+    },
+    {
+     "shop": "fc_inn",
+     "town": "Fau City",
+     "place": "fau_city",
+     "group": "Fau"
+    },
+    {
+     "shop": "sm_inn",
+     "town": "Silver Moon Hall",
+     "place": "silver_moon_hall",
+     "group": "Fau"
+    },
+    {
+     "shop": "sb_inn",
+     "town": "Silverbrook",
+     "place": "silverbrook",
+     "group": "Fau"
+    }
+   ],
+   "seats": [
+    "markmel_city",
+    "melos_harbor",
+    "zelt_city",
+    "greenford",
+    "fau_city",
+    "kingdom_10",
+    "central_territories"
+   ]
   }
  ],
  "markets": [

@@ -1,0 +1,308 @@
+{
+ "_note": "v0.47.1 The Golden Martial Schools (DRAFT). Five schools, once a day each at their sign: pay the fee, gain skill XP, and rise Novice, Student (3 sessions), Adept (7), Master (12). Each rank gives a piece of school clothing; Master also opens the school's follower. Sparring is a free bout with the instructor once a day.",
+ "ranks": [
+  "Novice",
+  "Student",
+  "Adept",
+  "Master"
+ ],
+ "tournament": {
+  "fee": 100,
+  "everyDays": 7,
+  "rounds": 3,
+  "purse": 600,
+  "purseAgain": 250,
+  "trophyGear": "golden_tournament_medal"
+ },
+ "schools": [
+  {
+   "id": "academy",
+   "name": "Golden Martial Arts Academy",
+   "building": "academy",
+   "skill": "melee",
+   "xp": 180,
+   "fee": 40,
+   "instructor": "ilse_vane",
+   "instructorName": "Ilse Vane",
+   "blurb": "Discipline before glory: stances, footwork and control.",
+   "ranks": [
+    {
+     "name": "Novice",
+     "sessions": 0
+    },
+    {
+     "name": "Student",
+     "sessions": 3,
+     "gear": {
+      "id": "academy_headband",
+      "name": "Golden Academy Headband",
+      "slot": "head",
+      "tier": "ok",
+      "color": "#d8a830",
+      "defense": 2,
+      "price": 60
+     }
+    },
+    {
+     "name": "Adept",
+     "sessions": 7,
+     "gear": {
+      "id": "academy_uniform",
+      "name": "Golden Academy Uniform",
+      "slot": "armor",
+      "tier": "ok",
+      "color": "#d8a830",
+      "defense": 13,
+      "price": 160
+     }
+    },
+    {
+     "name": "Master",
+     "sessions": 12,
+     "gear": {
+      "id": "academy_sash",
+      "name": "Golden Academy Master's Sash",
+      "slot": "wrist",
+      "tier": "ok",
+      "color": "#b8312a",
+      "defense": 4,
+      "price": 260
+     }
+    }
+   ]
+  },
+  {
+   "id": "dojo",
+   "name": "Stormbloom Dojo",
+   "building": "dojo",
+   "skill": "melee",
+   "xp": 170,
+   "fee": 30,
+   "instructor": "hale_stormbloom",
+   "instructorName": "Hale Stormbloom",
+   "blurb": "Hand to hand: palms, elbows and knees. A storm is still outside and fierce within.",
+   "ranks": [
+    {
+     "name": "Novice",
+     "sessions": 0
+    },
+    {
+     "name": "Student",
+     "sessions": 3,
+     "gear": {
+      "id": "dojo_headband",
+      "name": "Stormbloom Headband",
+      "slot": "head",
+      "tier": "ok",
+      "color": "#8a3a3a",
+      "defense": 2,
+      "price": 60
+     }
+    },
+    {
+     "name": "Adept",
+     "sessions": 7,
+     "gear": {
+      "id": "dojo_uniform",
+      "name": "Stormbloom Uniform",
+      "slot": "armor",
+      "tier": "ok",
+      "color": "#8a3a3a",
+      "defense": 13,
+      "price": 160
+     }
+    },
+    {
+     "name": "Master",
+     "sessions": 12,
+     "gear": {
+      "id": "dojo_sash",
+      "name": "Stormbloom Master's Sash",
+      "slot": "wrist",
+      "tier": "ok",
+      "color": "#d8b040",
+      "defense": 4,
+      "price": 260
+     }
+    }
+   ]
+  },
+  {
+   "id": "grounds",
+   "name": "Violetmist Training Grounds",
+   "building": "grounds",
+   "skill": "hunting",
+   "xp": 160,
+   "fee": 30,
+   "instructor": "mirae_violetmist",
+   "instructorName": "Mirae Violetmist",
+   "blurb": "Acrobatics and dual blades on beams, ropes and poles.",
+   "ranks": [
+    {
+     "name": "Novice",
+     "sessions": 0
+    },
+    {
+     "name": "Student",
+     "sessions": 3,
+     "gear": {
+      "id": "grounds_headband",
+      "name": "Violetmist Headband",
+      "slot": "head",
+      "tier": "ok",
+      "color": "#7a5aa8",
+      "defense": 2,
+      "price": 60
+     }
+    },
+    {
+     "name": "Adept",
+     "sessions": 7,
+     "gear": {
+      "id": "grounds_uniform",
+      "name": "Violetmist Uniform",
+      "slot": "armor",
+      "tier": "ok",
+      "color": "#7a5aa8",
+      "defense": 13,
+      "price": 160
+     }
+    },
+    {
+     "name": "Master",
+     "sessions": 12,
+     "gear": {
+      "id": "grounds_sash",
+      "name": "Violetmist Master's Sash",
+      "slot": "wrist",
+      "tier": "ok",
+      "color": "#e8d8f4",
+      "defense": 4,
+      "price": 260
+     }
+    }
+   ]
+  },
+  {
+   "id": "restaurant",
+   "name": "Hearthblade Restaurant",
+   "building": "restaurant",
+   "skill": "cooking",
+   "xp": 150,
+   "fee": 25,
+   "instructor": "tomas_hearthblade",
+   "instructorName": "Tomas Hearthblade",
+   "blurb": "Warrior cuisine: feed an army well and it fights better.",
+   "ranks": [
+    {
+     "name": "Novice",
+     "sessions": 0
+    },
+    {
+     "name": "Student",
+     "sessions": 3,
+     "gear": {
+      "id": "restaurant_headband",
+      "name": "Hearthblade Headband",
+      "slot": "head",
+      "tier": "ok",
+      "color": "#c8782a",
+      "defense": 2,
+      "price": 60
+     }
+    },
+    {
+     "name": "Adept",
+     "sessions": 7,
+     "gear": {
+      "id": "restaurant_uniform",
+      "name": "Hearthblade Uniform",
+      "slot": "armor",
+      "tier": "ok",
+      "color": "#c8782a",
+      "defense": 13,
+      "price": 160
+     }
+    },
+    {
+     "name": "Master",
+     "sessions": 12,
+     "gear": {
+      "id": "restaurant_sash",
+      "name": "Hearthblade Master's Sash",
+      "slot": "wrist",
+      "tier": "ok",
+      "color": "#f4f0e8",
+      "defense": 4,
+      "price": 260
+     }
+    }
+   ]
+  },
+  {
+   "id": "merchant",
+   "name": "Coincrest Merchant House",
+   "building": "merchant",
+   "skill": "commerce",
+   "xp": 150,
+   "fee": 25,
+   "instructor": "odo_coincrest",
+   "instructorName": "Odo Coincrest",
+   "blurb": "Trade, estates and the quiet war of ledgers.",
+   "ranks": [
+    {
+     "name": "Novice",
+     "sessions": 0
+    },
+    {
+     "name": "Student",
+     "sessions": 3,
+     "gear": {
+      "id": "merchant_headband",
+      "name": "Coincrest Headband",
+      "slot": "head",
+      "tier": "ok",
+      "color": "#5a6a3a",
+      "defense": 2,
+      "price": 60
+     }
+    },
+    {
+     "name": "Adept",
+     "sessions": 7,
+     "gear": {
+      "id": "merchant_uniform",
+      "name": "Coincrest Uniform",
+      "slot": "armor",
+      "tier": "ok",
+      "color": "#5a6a3a",
+      "defense": 13,
+      "price": 160
+     }
+    },
+    {
+     "name": "Master",
+     "sessions": 12,
+     "gear": {
+      "id": "merchant_sash",
+      "name": "Coincrest Master's Sash",
+      "slot": "wrist",
+      "tier": "ok",
+      "color": "#d8b040",
+      "defense": 4,
+      "price": 260
+     }
+    }
+   ]
+  }
+ ],
+ "tournamentGear": {
+  "id": "golden_tournament_medal",
+  "name": "Golden Tournament Medal",
+  "slot": "jewelry",
+  "tier": "ok",
+  "color": "#e8c15a",
+  "defense": 3,
+  "price": 400
+ }
+}
