@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Soundtrack Cover Art (v0.47.0.5)
+
+Soundtrack Cover Art.
+
 ## Unified Music Player (v0.47.0.4)
 
 Unified Music Player.

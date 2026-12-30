@@ -16,5 +16,6 @@ export function coverSvg(track, collections) {
 }
 export function coverUri(track, collections) {
   if (!track) return ''; const k = track.id; if (cache.has(k)) return cache.get(k);
+  const file = track.cover || collections?.[track.collection]?.art; if (file) { cache.set(k, file); return file; }   // painted cover first; the drawn one below is the fallback
   const u = 'data:image/svg+xml;utf8,' + encodeURIComponent(coverSvg(track, collections)); cache.set(k, u); return u;
 }
