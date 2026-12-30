@@ -1,0 +1,208 @@
+{
+ "_note": "v0.46.34.2 (DRAFT). Supply agreements with the eight Kingdom 8 estates. A retainer (waived if you saved the estate in Last Harvest) buys a standing profit share, collectable every visit (at most maxDays of it). Owning any estate adds profit. Agreements raise standing in the six neutral towns and feed wartime readiness.",
+ "maxDays": 10,
+ "readinessEach": 5,
+ "bonus": {
+  "saved": 0.25,
+  "estate": 0.1
+ },
+ "buyers": {
+  "goldleaf": "House Goldleaf",
+  "ivycourt": "House Ivycourt",
+  "both": "Both houses",
+  "neutral": "The open market"
+ },
+ "ask": "Shall we put a supply agreement on paper?",
+ "agreedAsk": "What shall we do about the harvest?",
+ "bye": "Of course. The fields will be here.",
+ "collected": "Your share: {g} gold. The ledger is square.",
+ "nothing": "Nothing to collect yet. Give the harvest a few days.",
+ "progress": "That is {n} of the eight estates signed.",
+ "estates": [
+  {
+   "id": "jadeleaf",
+   "owner": "mo_jadeleaf",
+   "name": "Jadeleaf Manor",
+   "goodName": "Jade terrace tea",
+   "retainer": 200,
+   "daily": 10,
+   "greet": [
+    "You are the one Pri Goldleaf mentioned? A trade road from Kingdom 8 to the Territories? Sit. Tea first, then terms."
+   ],
+   "back": [
+    "Back for your share, or for more tea? Either way, sit."
+   ],
+   "terms": [
+    "Jade terrace tea, picked at dawn and dried in the shade. The Territories have never tasted anything like it.",
+    "The terms are simple. Your caravan takes the tea south. I take a fair share of what it fetches, and I keep my knees."
+   ],
+   "signed": "Then we are partners. The first crates will be ready by the evening bell.",
+   "about": [
+    "Jadeleaf Manor grows the finest terrace tea on the Jade coast. The slopes are steep and the pickers are patient.",
+    "Liang Tao has refused three merchant houses in ten years, and was polite each time."
+   ]
+  },
+  {
+   "id": "silver_blossom",
+   "owner": "mo_silver_blossom",
+   "name": "Silver Blossom Manor",
+   "goodName": "Silver blossom preserves",
+   "retainer": 220,
+   "daily": 11,
+   "greet": [
+    "Ah, the Territories! A kind person once told me the roads are wide and the people are thirsty. Let us talk terms."
+   ],
+   "back": [
+    "More preserves? The hives are busy. Or only a visit?"
+   ],
+   "terms": [
+    "Blossom preserves and pressed petals, sold by the jar. A little sweet, a little floral, and very easy to pack.",
+    "A third of the profit comes to the manor, the rest to your caravan. That is generous. I am a generous woman."
+   ],
+   "signed": "Agreed. Mind the jars on the road. The Territories are not kind to glass.",
+   "about": [
+    "Silver Blossom Manor is all petals, sugar and quiet patience. The petals are gathered under the first moon of spring.",
+    "Ilse Quan keeps the recipes in her head, and says so loudly, to discourage burglars."
+   ]
+  },
+  {
+   "id": "golden_harvest",
+   "owner": "mo_golden_harvest",
+   "name": "Golden Harvest Manor",
+   "goodName": "Golden grain",
+   "retainer": 260,
+   "daily": 13,
+   "greet": [
+    "The Dowager Suyin Hale does not bargain with strangers. But you saved a cousin's harvest, or someone like you did. Speak."
+   ],
+   "back": [
+    "The granary is full and the ledgers agree. Sit, if you must."
+   ],
+   "terms": [
+    "Golden grain by the sackful, threshed and cleaned. The Territories need flour more than they will admit.",
+    "I name the price and I do not haggle. It has never needed haggling. Sign here."
+   ],
+   "signed": "Done. The grain will roll within the week.",
+   "about": [
+    "Golden Harvest Manor holds the biggest granary on the Jade coast. The Dowager walks the rows each dawn.",
+    "Suyin Hale is rumored to know every sack by name. She says that is nonsense, and then names one."
+   ]
+  },
+  {
+   "id": "emerald_fields",
+   "owner": "mo_emerald_fields",
+   "name": "Emerald Fields Manor",
+   "goodName": "Fresh vegetables and herbs",
+   "retainer": 150,
+   "daily": 8,
+   "greet": [
+    "Hm. You do not look like a merchant. You look like someone who carries things. That is better."
+   ],
+   "back": [
+    "Greens are up. Herbs are down. What do you need?"
+   ],
+   "terms": [
+    "Greens, herbs and beans, picked fresh and packed in damp leaves. They keep three days, if you hurry.",
+    "It is not much, but it is honest. Take what you can carry and pay me what is fair."
+   ],
+   "signed": "Good. Hurry the carts. Vegetables forgive nobody.",
+   "about": [
+    "Emerald Fields is all greens and herbs, a small manor with big gardens.",
+    "Old Teo Abara trusts nobody who does not know the difference between thyme and tarragon."
+   ]
+  },
+  {
+   "id": "imperial_rice_winery",
+   "owner": "mo_imperial_rice_winery",
+   "name": "Imperial Rice Winery",
+   "goodName": "Rice wine",
+   "retainer": 300,
+   "daily": 14,
+   "greet": [
+    "A trade road, you say? My wine has crossed the sea before. Why not a road?"
+   ],
+   "back": [
+    "The casks are aging nicely. What shall we pour today?"
+   ],
+   "terms": [
+    "Rice wine, aged in cedar casks, clear as water and twice as dangerous. The Territories will love it too much.",
+    "Ten percent to the winery. The rest to whoever is brave enough to sell it. Make it stick."
+   ],
+   "signed": "Excellent. Ten casks to start. Do not drink the samples.",
+   "about": [
+    "The Imperial Rice Winery has poured for emperors and the odd lost fisherman. The cellars are cold and old.",
+    "Takumi Reyes says the wine remembers who drank it. Nobody has proved him wrong."
+   ]
+  },
+  {
+   "id": "silver_orchard_winery",
+   "owner": "mo_silver_orchard_winery",
+   "name": "Silver Orchard Winery",
+   "goodName": "Orchard wine and cider",
+   "retainer": 280,
+   "daily": 12,
+   "greet": [
+    "Ah, the one who is bringing trade from the Territories? I have heard good things. And a few bad ones. Let us talk."
+   ],
+   "back": [
+    "A fresh press today. Taste first, then talk."
+   ],
+   "terms": [
+    "Orchard wine and a crisp cider, bottled in silver-stoppered flasks. The Ivycourts and the Goldleaves will both want it.",
+    "Do not tell either I said so. I would like to sell to both."
+   ],
+   "signed": "We have a deal. I will fill the first flasks tonight.",
+   "about": [
+    "Silver Orchard Winery presses wine and cider from the best fruit on the coast.",
+    "Calla Brightwater never discusses the vintages without the person actually tasting them."
+   ]
+  },
+  {
+   "id": "green_valley_ranch",
+   "owner": "mo_green_valley_ranch",
+   "name": "Green Valley Cattle Ranch",
+   "goodName": "Beef, hides and horses",
+   "retainer": 320,
+   "daily": 15,
+   "greet": [
+    "A trade road from the valley to the Territories? Finally. I have forty head and nowhere to send them. Sit."
+   ],
+   "back": [
+    "The herd is well. The horses are better. What shall we talk about?"
+   ],
+   "terms": [
+    "Beef, hides and a string of cavalry-trained horses the army will want one day. I do not sell the horses cheaply.",
+    "A supply agreement with me is also a promise: when war comes, the horses ride first for you."
+   ],
+   "signed": "Agreed. The herd drives start at dawn. The horses wait for the day you need them.",
+   "about": [
+    "Green Valley is the biggest ranch for three days in any direction. The cattle are placid and the horses are not.",
+    "Gudrun Alder can tell you the lineage of any horse in the valley, and has opinions on every one."
+   ],
+   "flag": "supplyCavalry"
+  },
+  {
+   "id": "golden_blossom_apiary",
+   "owner": "mo_golden_blossom_apiary",
+   "name": "Golden Blossom Apiary",
+   "goodName": "Blossom honey and beeswax",
+   "retainer": 180,
+   "daily": 9,
+   "greet": [
+    "Oh, you are the one with the trade road. Sit, sit! Have some honey. It is free for the first spoon."
+   ],
+   "back": [
+    "Honey is thick this season. Spoon?"
+   ],
+   "terms": [
+    "Blossom honey in clay jars and beeswax in fat blocks. The Territories' candlemakers will weep with joy.",
+    "I will give you a little extra honey for the road. The bees will not mind. They never mind."
+   ],
+   "signed": "Splendid. The jars will be sealed before sunset.",
+   "about": [
+    "Golden Blossom Apiary hums from dawn to dusk. The honey is amber and a little smoky.",
+    "Auntie Fenmei Rook talks to the bees. She says they answer. Nobody has asked what they say."
+   ]
+  }
+ ]
+}

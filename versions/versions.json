@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.47.2",
+   "name": "The Grand Transporter",
+   "date": "2026-12-31",
+   "commit": "pending",
+   "summary": "The Transporter now reaches Kingdoms 8, 9 and 10: 17 inns and 13 harbors, grouped by kingdom and region (Jade Coast, Platinum, Kairo, Mori, Markmel, the Central Territories, Zelt and Fau). As before, you can only travel to places you have walked to; harbors put you on the pier deck. Every earlier destination is kept.",
+   "highlights": [
+    "17 inns and 13 harbors across Kingdoms 8, 9 and 10",
+    "Grouped by kingdom and region",
+    "Physical discovery still required, with Guide me for places you have not visited",
+    "Harbors arrive on the deck",
+    "All earlier destinations kept"
+   ],
+   "screenshots": [
+    "transporter-desktop.png",
+    "transporter-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.1",
    "name": "The Golden Martial Schools",
    "date": "2026-12-31",
