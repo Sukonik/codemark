@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.0.3 Audius Polish** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.0.3/) · [guide](release-guides.md#audius-polish-v04703)) 2026-12-30. v0.47.0.3: Audius Polish.
+
 **v0.47.0.2 Audius Music Player** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.0.2/) · [guide](release-guides.md#audius-music-player-v04702)) 2026-12-30. v0.47.0.2: Audius Music Player.
 
 **v0.47.0.1 Physical Piers and Shipyards** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.0.1/) · [guide](release-guides.md#physical-piers-and-shipyards-v04701)) 2026-12-30. v0.47.0.1: Physical Piers and Shipyards.
@@ -978,7 +980,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.0.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.0.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.0.3** Audius Polish | 2026-12-30 | Audius Polish: easier enable, clear states, Now Playing and Stop, phone-friendly controls | [Play](https://sukonik.github.io/codemark/versions/v0.47.0.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.0.3/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.47.0.2** Audius Music Player | 2026-12-30 | Audius Music Player: optional Music tab source with Audius search and playback (AddOn, off by default) | [Play](https://sukonik.github.io/codemark/versions/v0.47.0.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.0.2/m/) | [source](https://github.com/Sukonik/codemark/commit/5c9f175) |
 | **v0.47.0.1** Physical Piers and Shipyards | 2026-12-30 | Physical Piers and Shipyards: pier before Swim, pier tiers, deck houses over the water, landing on the deck | [Play](https://sukonik.github.io/codemark/versions/v0.47.0.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.0.1/m/) | [source](https://github.com/Sukonik/codemark/commit/758f2f1) |
 | **v0.47.0** Open Kingdoms and Stability | 2026-12-30 | Open Kingdoms and Stability: open sea routes, coast instead of stone, three-way ferry and inns, camping everywhere, frame guard, spawn limits, memory release | [Play](https://sukonik.github.io/codemark/versions/v0.47.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.0/m/) | [source](https://github.com/Sukonik/codemark/commit/8ca9160) |
