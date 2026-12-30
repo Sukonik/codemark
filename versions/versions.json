@@ -4,7 +4,7 @@
    "version": "v0.47.0.4",
    "name": "Unified Music Player",
    "date": "2026-12-30",
-   "commit": "pending",
+   "commit": "821145e",
    "summary": "One music pad for both sources. The pad now shows a cover, the real title and its source, follows whichever music is actually playing (the wrong-song bug is fixed), and shows Audius playing state and progress from the provider player's own events. The original soundtrack gets generated cover art in eight collections. The pad stays close to its old size.",
    "highlights": [
     "HUD shows the source that is actually sounding",
