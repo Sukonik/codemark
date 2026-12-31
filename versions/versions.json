@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "v0.47.3.1",
+   "name": "Goblin Art Fix",
+   "date": "2027-01-01",
+   "commit": "9575d51",
+   "summary": "Fixed blue goblins loading with the wrong art. Arriving in Teahaven by boat or the Transporter left some goblins drawn as the plain human placeholder; every goblin now gets their own picture.",
+   "highlights": [
+    "Goblins get their own picture when you arrive",
+    "Same fix covers any person without a detailed recipe",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "teahaven-after.png"
+   ]
+  },
+  {
    "version": "v0.47.3",
    "name": "The Capital Cities and Crownlands",
    "date": "2026-12-31",
