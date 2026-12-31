@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.47.2.3",
+   "name": "Music Library",
+   "date": "2026-12-31",
+   "commit": "pending",
+   "summary": "The Audius player grows a library. Browse many playlists, tracks and albums by mood without typing, favorite tracks with a heart, build your own playlists, and add anything to the queue or play it next. Up next can be reordered by jumping, removing or clearing.",
+   "highlights": [
+    "Mood chips: Trending, Chill, Focus, Synthwave, Jazz, Epic, Acoustic, Workout",
+    "Favorites with a heart, Play all and queue all",
+    "Your own playlists, saved with the game",
+    "Play next, Add to queue and Add to playlist from a track menu",
+    "Up next with remove and Clear",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "playlists-phone.png",
+    "menu-desktop.png",
+    "library-lists-desktop.png"
+   ]
+  },
+  {
    "version": "v0.47.2.2",
    "name": "Custom Music Player",
    "date": "2026-12-31",

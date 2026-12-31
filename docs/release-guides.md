@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Music Library (v0.47.2.3)
+
+Music Library.
+
 ## Custom Music Player (v0.47.2.2)
 
 Custom Music Player.
