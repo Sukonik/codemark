@@ -184,7 +184,7 @@ function defaults() {
     sea: { krakenSeen: 0, mermaidTalks: 0 },
     music: { on: true, track: 'hearth', auto: true, volume: 1 },
     schools: { sessions: {}, last: {}, spar: {}, tournament: { entered: 0, wins: 0, champion: false, lastDay: -99 } },   // v0.47.1 The Golden Martial Schools
-    audius: { source: 'game', last: null },   // v0.47.0.2 the optional Audius Music Player AddOn: which source the Music tab shows and what you last chose
+    audius: { source: 'game', last: null, favorites: [], lists: [] },   // v0.47.0.2 the optional Audius Music Player AddOn: which source the Music tab shows and what you last chose
     tips: {},
     familiar: { name: D.familiar.name, form: 'orb', human: false, lamp: { on: true, mode: 'glow', known: ['glow'], style: 'classic' } },
     created: new Date().toISOString(),
@@ -1010,6 +1010,16 @@ export function discover(id) {
 // ---------- optional content preferences ----------
 export const audiusOn = () => !!getAddonStatus('audius-music').eligible;
 export const audiusAvailable = () => !!(D.addons?.addons || []).some(a => a.id === 'audius-music');   // the selector shows whenever the AddOn exists, so it can offer Enable
+// v0.47.2.3 the Audius library: favorite tracks and your own playlists (small, saved with the game)
+const trackLite = t => ({ kind: 'track', id: t.id, title: t.title, sub: t.sub || t.artist || '', art: t.art || '', thumb: t.thumb || '', artist: t.artist || '', dur: t.dur || 0 });
+const lib = () => { const a = (S.audius ||= { source: 'game', last: null }); a.favorites ||= []; a.lists ||= []; return a; };
+export const audiusFavs = () => lib().favorites; export const audiusLists = () => lib().lists;
+export const audiusIsFav = id => lib().favorites.some(x => x.id === id);
+export function audiusToggleFav(t) { const a = lib(), i = a.favorites.findIndex(x => x.id === t.id); if (i >= 0) a.favorites.splice(i, 1); else { if (a.favorites.length >= 200) return { ok: false, msg: 'Favorites are full (200). Remove one first.' }; a.favorites.unshift(trackLite(t)); } emit('music'); autosave(); return { ok: true, fav: i < 0 }; }
+export function audiusNewList(name) { const a = lib(), n = String(name || '').trim().slice(0, 40); if (!n) return { ok: false, msg: 'Give the playlist a name.' }; if (a.lists.length >= 20) return { ok: false, msg: 'You can keep 20 playlists.' }; if (a.lists.some(l => l.name.toLowerCase() === n.toLowerCase())) return { ok: false, msg: 'You already have a playlist with that name.' }; const l = { id: 'pl' + Date.now().toString(36) + a.lists.length, name: n, tracks: [] }; a.lists.push(l); emit('music'); autosave(); return { ok: true, list: l }; }
+export function audiusListAdd(listId, t) { const l = lib().lists.find(x => x.id === listId); if (!l) return { ok: false, msg: 'No such playlist.' }; if (l.tracks.some(x => x.id === t.id)) return { ok: false, msg: `Already in ${l.name}.` }; if (l.tracks.length >= 100) return { ok: false, msg: 'That playlist is full (100).' }; l.tracks.push(trackLite(t)); emit('music'); autosave(); return { ok: true, name: l.name }; }
+export function audiusListRemove(listId, trackId) { const l = lib().lists.find(x => x.id === listId); if (!l) return false; l.tracks = l.tracks.filter(x => x.id !== trackId); emit('music'); autosave(); return true; }
+export function audiusListDelete(listId) { const a = lib(); a.lists = a.lists.filter(x => x.id !== listId); emit('music'); autosave(); return true; }
 export function setAudiusSource(v) { if (!S.audius) S.audius = { source: 'game', last: null }; S.audius.source = v === 'audius' ? 'audius' : 'game'; emit('music'); autosave(); }
 export function setAudiusLast(it) { if (!S.audius) S.audius = { source: 'audius', last: null }; S.audius.last = it ? { kind: it.kind, id: it.id, title: it.title, sub: it.sub, art: it.art, thumb: it.thumb, artist: it.artist, dur: it.dur } : null; autosave(); }
 export function getAddonStatus(id) { return addonStatus(D.addons || { addons: [] }, S?.addons, id); }

@@ -2,7 +2,7 @@
 // playback uses the API's own stream endpoint in ONE audio element that CODEMARK controls (v0.47.2.2). Nothing is downloaded or bundled, and nothing here runs until the AddOn is on and you search.
 // Only a generic app name goes out with a request: no save data, name or house.
 export const API = 'https://api.audius.co/v1', APP = 'CODEMARK', FEATURED = { handle: 'nakogold', label: 'Nako Gold' };
-export const st = { playing: false, loading: false, pos: 0, dur: 0, queue: [], qi: -1, volume: 1, playErr: '', q: '', kind: 'tracks', status: 'idle', items: [], artist: null, view: '', err: '', now: null };
+export const st = { mood: 'trending', lib: { tab: 'fav', open: null }, playing: false, loading: false, pos: 0, dur: 0, queue: [], qi: -1, volume: 1, playErr: '', q: '', kind: 'tracks', status: 'idle', items: [], artist: null, view: '', err: '', now: null };
 const qs = o => Object.entries({ ...o, app_name: APP }).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
 export const art = o => o?.artwork?.['480x480'] || o?.artwork?.['150x150'] || o?.profile_picture?.['480x480'] || o?.profile_picture?.['150x150'] || '';
 export const artSmall = o => o?.artwork?.['150x150'] || o?.profile_picture?.['150x150'] || art(o);
@@ -28,6 +28,18 @@ export async function search(q, kind = st.kind, f) {
     const d = await get(path, { query: st.q, limit: 20 }, f); if (st._tok !== mine) return;
     st.items = d.filter(o => !o.is_delete && !o.is_unlisted).filter(o => kind === 'albums' ? o.is_album : kind === 'playlists' ? !o.is_album : true).map(o => norm(kind, o)); st.status = st.items.length ? 'ok' : 'empty';
   } catch (e) { if (st._tok === mine) fail(e); }
+}
+// v0.47.2.3 browse without typing: moods give the Playlists, Tracks and Albums tabs a lot to open with
+export const MOODS = [{ id: 'trending', label: 'Trending' }, { id: 'chill', label: 'Chill', q: 'chill' }, { id: 'focus', label: 'Focus', q: 'lofi focus' }, { id: 'synth', label: 'Synthwave', q: 'synthwave' }, { id: 'jazz', label: 'Jazz', q: 'jazz' }, { id: 'epic', label: 'Epic', q: 'epic cinematic' }, { id: 'acoustic', label: 'Acoustic', q: 'acoustic' }, { id: 'workout', label: 'Workout', q: 'workout' }];
+export async function browse(kind = 'playlists', mood = 'trending', f) {
+  const m = MOODS.find(x => x.id === mood) || MOODS[0]; st.kind = kind; st.q = ''; st.artist = null; st.view = 'results'; st.mood = m.id; st.status = 'loading'; st.err = ''; const key = 'b|' + kind + '|' + m.id; st._tok = key;
+  try {
+    const d = kind === 'tracks' ? await get(m.q ? '/tracks/search' : '/tracks/trending', m.q ? { query: m.q, limit: 25 } : { time: 'week', limit: 25 }, f)
+      : kind === 'playlists' ? await get(m.q ? '/playlists/search' : '/playlists/trending', m.q ? { query: m.q, limit: 25 } : { time: 'week', limit: 25 }, f)
+      : await get('/playlists/search', { query: (m.q || 'album'), limit: 25 }, f);
+    if (st._tok !== key) return;
+    st.items = d.filter(o => !o.is_delete && !o.is_unlisted).filter(o => kind === 'albums' ? o.is_album : kind === 'playlists' ? (!o.is_album && (o.track_count || 0) >= 3) : true).map(o => norm(kind, o)); st.status = st.items.length ? 'ok' : 'empty';
+  } catch (e) { if (st._tok === key) fail(e); }
 }
 export async function openArtist(it, f) {   // an artist's tracks, then their albums and playlists
   st.view = 'artist'; st.artist = it; st.status = 'loading'; st.err = '';
@@ -75,6 +87,12 @@ export async function playSelection(it, f) {
     st.queue = list; st.collection = it.title; return startAt(0);
   } catch (e) { if (st._play === tok) { st.loading = false; st.now = null; st.playErr = 'Could not load that. Check your connection and try again.'; fire(); } return false; }
 }
+// queue: add to the end, play next, remove, clear what is still to come
+export async function tracksOf(it, f) { if (it.kind === 'track') return [it]; const d = await get(`/playlists/${it.id}/tracks`, { limit: 100 }, f); return d.filter(o => !o.is_delete && !o.is_unlisted).map(o => norm('tracks', o)); }
+export function enqueue(items, mode = 'end') { items = [].concat(items).filter(i => i && i.kind === 'track' && streamUrl(i.id)); if (!items.length || !st.now) return false; const at = mode === 'next' ? st.qi + 1 : st.queue.length; st.queue.splice(at, 0, ...items); fire(); return true; }
+export function removeAt(i) { if (i === st.qi || i < 0 || i >= st.queue.length) return false; st.queue.splice(i, 1); if (i < st.qi) st.qi--; fire(); return true; }
+export function clearNext() { if (st.qi < 0) return false; st.queue.length = st.qi + 1; fire(); return true; }
+export function playTracks(list, title, at = 0) { list = list.filter(i => i && streamUrl(i.id)); if (!list.length) return false; const a0 = engine(); if (a0 && !st.now) { try { a0.src = SILENT; const p0 = a0.play(); p0 && p0.catch && p0.catch(() => {}); } catch (e) { /* unlock only */ } } st.queue = list.slice(); st.collection = title || ''; return startAt(Math.max(0, Math.min(at, list.length - 1))); }
 export const jump = i => (i >= 0 && i < st.queue.length) ? startAt(i) : false;
 export function next() { return st.qi < st.queue.length - 1 ? startAt(st.qi + 1) : false; }
 export function prev() { if (audio && audio.currentTime > 3) { audio.currentTime = 0; return true; } return st.qi > 0 ? startAt(st.qi - 1) : (audio ? (audio.currentTime = 0, true) : false); }
