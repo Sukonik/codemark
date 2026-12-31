@@ -1,17 +1,18 @@
 // v0.47.0.2 Audius Music Player (optional AddOn, off by default). Search and browse use Audius' public API;
-// playback uses Audius' own embeddable player in ONE iframe. Nothing is downloaded or bundled, and nothing here runs until the AddOn is on and you search.
+// playback uses the API's own stream endpoint in ONE audio element that CODEMARK controls (v0.47.2.2). Nothing is downloaded or bundled, and nothing here runs until the AddOn is on and you search.
 // Only a generic app name goes out with a request: no save data, name or house.
 export const API = 'https://api.audius.co/v1', APP = 'CODEMARK', FEATURED = { handle: 'nakogold', label: 'Nako Gold' };
-export const st = { playing: false, pos: 0, dur: 0, q: '', kind: 'tracks', status: 'idle', items: [], artist: null, view: '', err: '', now: null };
+export const st = { playing: false, loading: false, pos: 0, dur: 0, queue: [], qi: -1, volume: 1, playErr: '', q: '', kind: 'tracks', status: 'idle', items: [], artist: null, view: '', err: '', now: null };
 const qs = o => Object.entries({ ...o, app_name: APP }).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
 export const art = o => o?.artwork?.['480x480'] || o?.artwork?.['150x150'] || o?.profile_picture?.['480x480'] || o?.profile_picture?.['150x150'] || '';
+export const artSmall = o => o?.artwork?.['150x150'] || o?.profile_picture?.['150x150'] || art(o);
+export const artMirrors = o => (o?.artwork?.mirrors || o?.profile_picture?.mirrors || []).slice(0, 2);
 // one shape for every result, so the screen has one way to draw them
 export function norm(kind, o) {
-  if (kind === 'artists') return { kind: 'artist', id: o.id, title: o.name, sub: `@${o.handle}${o.track_count != null ? ` · ${o.track_count} tracks` : ''}`, art: art(o), handle: o.handle };
-  if (kind === 'tracks') return { kind: 'track', id: o.id, title: o.title, sub: `${o.user?.name || 'Unknown artist'}${o.genre ? ' · ' + o.genre : ''}`, art: art(o), artist: o.user?.name || '' };
-  return { kind: o.is_album ? 'album' : 'playlist', id: o.id, title: o.playlist_name, sub: `${o.user?.name || 'Unknown artist'} · ${o.is_album ? 'Album' : 'Playlist'}${o.track_count != null ? ` · ${o.track_count} tracks` : ''}`, art: art(o), artist: o.user?.name || '' };
+  if (kind === 'artists') return { kind: 'artist', id: o.id, title: o.name, sub: `@${o.handle}${o.track_count != null ? ` · ${o.track_count} tracks` : ''}`, art: art(o), thumb: artSmall(o), handle: o.handle };
+  if (kind === 'tracks') return { kind: 'track', id: o.id, title: o.title, sub: `${o.user?.name || 'Unknown artist'}${o.genre ? ' · ' + o.genre : ''}`, art: art(o), thumb: artSmall(o), artist: o.user?.name || '', dur: o.duration || 0, album: o.album_backlink?.playlist_name || '' };
+  return { kind: o.is_album ? 'album' : 'playlist', id: o.id, title: o.playlist_name, sub: `${o.user?.name || 'Unknown artist'} · ${o.is_album ? 'Album' : 'Playlist'}${o.track_count != null ? ` · ${o.track_count} tracks` : ''}`, art: art(o), thumb: artSmall(o), artist: o.user?.name || '' };
 }
-export const embedUrl = it => it && it.id && /^[A-Za-z0-9]+$/.test(it.id) && (it.kind === 'track' || it.kind === 'album' || it.kind === 'playlist') ? `https://audius.co/embed/${it.kind === 'track' ? 'track' : 'playlist'}/${it.id}?flavor=compact` : '';
 async function get(path, params, f = globalThis.fetch, tries = 2) {   // one quiet retry: the public API is sometimes slow on the first call
   try { return await get1(path, params, f); } catch (e) { if (tries > 1) return get(path, params, f, tries - 1); throw e; }
 }
@@ -39,34 +40,47 @@ export async function openFeatured(f) {
   try { const [u] = await get(`/users/handle/${FEATURED.handle}`, {}, f).then(d => [d]); const it = norm('artists', Array.isArray(u) ? u[0] : u); return openArtist(it, f); } catch (e) { fail(e); }
 }
 export const back = () => { st.view = st.q ? 'results' : ''; st.artist = null; if (st.q) { st.status = 'idle'; return search(st.q, st.kind); } st.items = []; st.status = 'idle'; };
-// ---- the one player (browser only)
-let dock = null;
-const dom = () => typeof document !== 'undefined';
-export function load(it) {
-  const url = embedUrl(it); if (!url || !dom()) return false; st.now = it;
-  if (!dock) { dock = document.createElement('div'); dock.id = 'auDock'; dock.className = 'au-dock'; document.body.appendChild(dock); }
-  dock.innerHTML = ''; const fr = document.createElement('iframe'); fr.src = url; fr.title = 'Audius player'; fr.allow = 'autoplay; encrypted-media'; fr.referrerPolicy = 'no-referrer'; fr.setAttribute('loading', 'eager'); dock.appendChild(fr); st.playing = false; st.pos = st.dur = 0; listen(); fire(); tick(); return true;
-}
-// v0.47.0.4 the official embed announces itself: ready, play, pause, ended and progress (position, duration). It takes no commands and does not say which album track is playing, so the HUD shows state and progress, not controls.
-let listener = null; const subs = new Set();
+// ---- the player: one <audio> element, fed from the API's stream endpoint (browser only). The same state drives the HUD pad and the Music tab.
+let audio = null; const subs = new Set(); const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=';
 export const onState = f => { subs.add(f); return () => subs.delete(f); };
 const fire = () => { for (const f of subs) { try { f(); } catch (e) { /* a display listener must never break playback */ } } };
-export function handle(msg) {
-  let d = msg; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return false; } }
-  if (!d || d.from !== 'audiusembed') return false;
-  if (d.event === 'play') st.playing = true; else if (d.event === 'pause' || d.event === 'ended') st.playing = false;
-  else if (d.event === 'progress' && d.data) { st.pos = +d.data.position || 0; st.dur = +d.data.duration || 0; if (st.pos > 0 && !st.playing) st.playing = true; }
-  else if (d.event !== 'ready') return false;
-  fire(); return true;
+export const streamUrl = id => /^[A-Za-z0-9]+$/.test(String(id || '')) ? `${API}/tracks/${id}/stream?app_name=${APP}` : '';
+export const current = () => st.queue[st.qi] || null;
+export const loaded = () => !!st.now;
+function engine() {
+  if (audio || typeof Audio === 'undefined') return audio; audio = new Audio(); audio.preload = 'auto'; audio.volume = st.volume;
+  const on = (n, f) => audio.addEventListener(n, f);
+  on('playing', () => { st.playing = true; st.loading = false; st.playErr = ''; fire(); }); on('pause', () => { if (!audio.ended) { st.playing = false; fire(); } });
+  on('waiting', () => { st.loading = true; fire(); }); on('canplay', () => { st.loading = false; fire(); });
+  on('timeupdate', () => { st.pos = audio.currentTime || 0; st.dur = isFinite(audio.duration) ? audio.duration : st.dur; fire(); });
+  on('durationchange', () => { if (isFinite(audio.duration)) st.dur = audio.duration; fire(); });
+  on('ended', () => { if (st.qi < st.queue.length - 1) next(); else { st.playing = false; st.pos = 0; fire(); } });
+  on('error', () => { st.playing = false; st.loading = false; st.playErr = 'This track could not be played. Try the next one.'; fire(); });
+  return audio;
 }
-function listen() { if (listener || typeof window === 'undefined') return; listener = e => { if (e.origin !== 'https://audius.co' || !dock || e.source !== dock.querySelector('iframe')?.contentWindow) return; handle(e.data); }; window.addEventListener('message', listener); }
-export function unload() { st.now = null; st.playing = false; st.pos = st.dur = 0; fire(); if (dock) { dock.remove(); dock = null; } }
-export const loaded = () => !!dock;
-// the dock sits over the slot in the Music tab while it is open, and out of sight (still playing) when it is not
-function tick() {
-  if (!dock) return; const slot = document.getElementById('auSlot');
-  if (slot) { const r = slot.getBoundingClientRect(); Object.assign(dock.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: '1', pointerEvents: 'auto' }); }
-  else Object.assign(dock.style, { left: '-9999px', top: '0px', width: '320px', height: '140px', opacity: '0', pointerEvents: 'none' });
-  requestAnimationFrame(tick);
+function startAt(i) {
+  const a = engine(); const it = st.queue[i]; if (!a || !it) return false; st.qi = i; st.now = it; st.pos = 0; st.dur = it.dur || 0; st.loading = true; st.playErr = ''; a.src = streamUrl(it.id); fire();
+  try { const p = a.play(); if (p && p.catch) p.catch(e => { st.loading = false; st.playing = false; st.playErr = /NotAllowed/i.test(String(e)) ? 'Press play to start.' : 'This track could not be played. Try the next one.'; fire(); }); } catch (e) { st.playErr = 'This track could not be played.'; }
+  mediaSession(it); return true;
 }
-export const place = () => { if (dock) { tick; } };
+function mediaSession(it) { try { if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: it.title, artist: it.artist || '', artwork: it.art ? [{ src: it.art, sizes: '480x480' }] : [] }); navigator.mediaSession.setActionHandler('previoustrack', prev); navigator.mediaSession.setActionHandler('nexttrack', next); navigator.mediaSession.setActionHandler('play', resume); navigator.mediaSession.setActionHandler('pause', pause); } } catch (e) { /* optional */ } }
+// pick something: a track plays alone, an album or playlist queues all its tracks
+export async function playSelection(it, f) {
+  if (!it) return false; const tok = (st._play = (st._play || 0) + 1);
+  const a0 = engine(); if (a0 && !st.now) { try { a0.src = SILENT; const p0 = a0.play(); p0 && p0.catch && p0.catch(() => {}); } catch (e) { /* unlock only */ } }   // keeps the tap's permission alive while an album's track list loads
+  if (it.kind === 'track') { st.queue = [it]; return startAt(0); }
+  st.loading = true; st.playErr = ''; st.now = { ...it, title: it.title, artist: it.artist || '' }; fire();
+  try { const d = await get(`/playlists/${it.id}/tracks`, { limit: 100 }, f); if (st._play !== tok) return false;
+    const list = d.filter(o => !o.is_delete && !o.is_unlisted).map(o => norm('tracks', o)); if (!list.length) { st.loading = false; st.now = null; st.playErr = 'That has no playable tracks.'; fire(); return false; }
+    st.queue = list; st.collection = it.title; return startAt(0);
+  } catch (e) { if (st._play === tok) { st.loading = false; st.now = null; st.playErr = 'Could not load that. Check your connection and try again.'; fire(); } return false; }
+}
+export const jump = i => (i >= 0 && i < st.queue.length) ? startAt(i) : false;
+export function next() { return st.qi < st.queue.length - 1 ? startAt(st.qi + 1) : false; }
+export function prev() { if (audio && audio.currentTime > 3) { audio.currentTime = 0; return true; } return st.qi > 0 ? startAt(st.qi - 1) : (audio ? (audio.currentTime = 0, true) : false); }
+export function pause() { audio && audio.pause(); }
+export function resume() { if (!audio || !st.now) return; const p = audio.play(); p && p.catch && p.catch(() => { st.playErr = 'Press play to start.'; fire(); }); }
+export const toggle = () => { if (st.playing) pause(); else resume(); };
+export function seek(sec) { if (audio && isFinite(audio.duration)) { audio.currentTime = Math.max(0, Math.min(audio.duration, sec)); } }
+export function setVolume(v) { st.volume = Math.max(0, Math.min(1, v)); if (audio) audio.volume = st.volume; }
+export function unload() { if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); } st.queue = []; st.qi = -1; st.now = null; st.playing = false; st.loading = false; st.pos = st.dur = 0; st.playErr = ''; st._play = (st._play || 0) + 1; fire(); }

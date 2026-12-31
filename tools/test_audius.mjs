@@ -16,26 +16,31 @@ await AU.search('x', 'tracks', mock([])); assert.equal(AU.st.status, 'idle', 'on
 await AU.search('zzz', 'albums', mock([{ id: 'a1', playlist_name: 'GoldNeonBass', is_album: true, track_count: 18, user: { name: 'Nako Gold' } }, { id: 'p1', playlist_name: 'Mix', is_album: false, user: { name: 'Q' } }])); assert.deepEqual(AU.st.items.map(i => i.kind), ['album'], 'albums are separate from playlists');
 await AU.search('zzz', 'tracks', async () => { throw new Error('offline'); }); assert.equal(AU.st.status, 'error'); assert.match(AU.st.err, /Could not reach Audius/);
 await AU.search('zzz', 'tracks', mock([])); assert.equal(AU.st.status, 'empty');
-// only well-formed ids reach the embed, one player type per kind
-assert.equal(AU.embedUrl({ kind: 'track', id: 'mwpO7w' }), 'https://audius.co/embed/track/mwpO7w?flavor=compact'); assert.equal(AU.embedUrl({ kind: 'album', id: 'kZA19Zw' }), 'https://audius.co/embed/playlist/kZA19Zw?flavor=compact');
-assert.equal(AU.embedUrl({ kind: 'track', id: '"><script>' }), ''); assert.equal(AU.embedUrl({ kind: 'artist', id: 'abc' }), ''); assert.equal(AU.load({ kind: 'track', id: 'abc' }), false, 'no document here, so nothing loads');
+// only well-formed ids reach the stream endpoint
+assert.equal(AU.streamUrl('mwpO7w'), 'https://api.audius.co/v1/tracks/mwpO7w/stream?app_name=CODEMARK'); assert.equal(AU.streamUrl('"><x'), ''); assert.equal(AU.streamUrl(''), '');
 // wiring: the soundtrack code is untouched, the tab only shows Audius when the AddOn is on, and the gameplay HUD gains nothing
 const u = src('ui.js'); assert.ok(u.includes('src = au &&') && u.includes('function renderGameMusic()'));
 for (const f of ['index.html', 'm/index.html']) assert.ok(!/audius/i.test(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8')), f + ' has no permanent Audius control');
 assert.ok(!/audius/i.test(src('music.js')) && !/audius/i.test(src('main.js')), 'the generated soundtrack and the loader never mention it (it loads only through ui.js)');
 assert.ok(!/[\u2013\u2014]/.test(A.description));
-console.log('Audius tests passed: off by default, no request until a search, hidden and unlisted tracks filtered, errors explained, only valid ids embed, HUD and soundtrack untouched.');
-// v0.47.0.4 unified player: the embed's own events drive the shared state; nothing is invented
-{ const A = await import('../js/audius.js'); let n = 0; const off = A.onState(() => n++);
-  assert.ok(!A.handle({ event: 'play', from: 'someoneelse' }), 'only the Audius embed counts'); assert.ok(!A.handle('not json'));
-  assert.ok(A.handle(JSON.stringify({ event: 'play', from: 'audiusembed' })) && A.st.playing === true);
-  assert.ok(A.handle({ event: 'progress', data: { position: 30, duration: 120 }, from: 'audiusembed' }) && A.st.pos === 30 && A.st.dur === 120);
-  assert.ok(A.handle({ event: 'pause', from: 'audiusembed' }) && A.st.playing === false); assert.ok(n >= 3); off();
+console.log('Audius tests passed: off by default, no request until a search, hidden and unlisted tracks filtered, errors explained, only valid ids stream, HUD and soundtrack untouched.');
+// v0.47.2.2 custom player: queue and transport come from our own state, not an embed
+{ const A = AU; let n = 0; const off = A.onState(() => n++);
+  const trk = (id, title) => ({ id, kind: 'track', title, artist: 'Nako Gold', dur: 100 });
+  A.st.queue = [trk('a1', 'One'), trk('b2', 'Two'), trk('c3', 'Three')]; A.st.qi = 0; A.st.now = A.st.queue[0];
+  assert.equal(A.current().title, 'One'); assert.ok(A.loaded());
+  assert.equal(A.next(), false, 'no audio element here, so nothing starts, and nothing throws'); assert.equal(A.jump(9), false);
+  await A.playSelection(null); A.unload(); assert.ok(!A.loaded() && A.st.queue.length === 0 && A.st.qi === -1, 'unload clears the queue');
+  assert.ok(n >= 1); off();
+  const mock = data => async url => { assert.ok(/\/playlists\/9kz9gqj\/tracks\?/.test(url)); return { ok: true, json: async () => ({ data }) }; };
+  await A.playSelection({ kind: 'album', id: '9kz9gqj', title: 'GoldNeonBass' }, mock([{ id: 'x1', title: 'Air', duration: 292, user: { name: 'Nako Gold' } }, { id: 'x2', title: 'Gone', is_delete: true }, { id: 'x3', title: 'Sand', duration: 200, user: { name: 'Nako Gold' } }]));
+  assert.deepEqual(A.st.queue.map(x => x.title), ['Air', 'Sand'], 'an album queues its playable tracks in order'); assert.equal(A.st.collection, 'GoldNeonBass'); A.unload();
   const u2 = src('ui.js'); assert.ok(u2.includes("const mpMode = () => G.audiusOn() && AU.loaded() ? 'audius' : 'game'"), 'the pad follows the source that is sounding');
+  assert.ok(!/iframe|audius\.co\/embed|auDock|auSlot/.test(src('audius.js') + u2), 'no embed anywhere'); assert.ok(u2.includes('data-au="prev"') && u2.includes('data-au="next"') && u2.includes('data-au-seek') && u2.includes('Up next'), 'transport, seek and queue are ours');
   const mj = rd('data/music.json'); assert.ok(mj.tracks.every(t => mj.collections[t.collection]), 'every soundtrack track has a collection and so a cover');
   const { coverSvg, coverUri } = await import('../js/musicart.js'); const c1 = coverUri(mj.tracks[0], mj.collections), c2 = coverUri(mj.tracks[1], mj.collections); const drawn = { id: 'synthetic', collection: 'Starlight' }, painted = mj.tracks.find(x => mj.collections[x.collection].art); assert.ok(c1 !== c2 || mj.tracks[0].collection === mj.tracks[1].collection, 'covers differ'); assert.ok(coverUri(drawn, mj.collections).startsWith('data:image/svg+xml'), 'a track with no painted cover and a collection without art is drawn'); assert.match(coverUri(painted, mj.collections), /^art\/covers\/\w+\.webp$/); for (const c of Object.values(mj.collections)) if (c.art) assert.ok(fs.existsSync(new URL('../' + c.art, import.meta.url)), c.art + ' exists'); assert.ok(coverSvg(mj.tracks[0], mj.collections).includes('<svg'));
   for (const f of ['index.html', 'm/index.html']) { const h = fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'); for (const id of ['mpArt', 'mpInfo', 'mpSub', 'mpSrc', 'mpPlay', 'mpPrev', 'mpNext', 'mpLamp']) assert.ok(h.includes(`id="${id}"`), f + ' ' + id); }
-  console.log('Unified player tests passed: embed events drive shared state, pad follows the sounding source, every track has a cover.'); }
+  console.log('Custom player tests passed: stream url, album queue, transport state, no embed, covers for every track.'); }
 // v0.47.2.1 source selector: a labelled menu instead of the G/A letter chip, eight more covers assigned
 { const u3 = src('ui.js'), mj = rd('data/music.json');
   assert.ok(u3.includes('function openSourceMenu') && u3.includes("role', 'dialog'") && u3.includes('aria-checked') && u3.includes('Enable Audius') && u3.includes('Choose music source. Current source:'), 'menu, radios, enable path and accessible name');

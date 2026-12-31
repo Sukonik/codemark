@@ -1011,7 +1011,7 @@ export function discover(id) {
 export const audiusOn = () => !!getAddonStatus('audius-music').eligible;
 export const audiusAvailable = () => !!(D.addons?.addons || []).some(a => a.id === 'audius-music');   // the selector shows whenever the AddOn exists, so it can offer Enable
 export function setAudiusSource(v) { if (!S.audius) S.audius = { source: 'game', last: null }; S.audius.source = v === 'audius' ? 'audius' : 'game'; emit('music'); autosave(); }
-export function setAudiusLast(it) { if (!S.audius) S.audius = { source: 'audius', last: null }; S.audius.last = it ? { kind: it.kind, id: it.id, title: it.title, sub: it.sub, art: it.art } : null; autosave(); }
+export function setAudiusLast(it) { if (!S.audius) S.audius = { source: 'audius', last: null }; S.audius.last = it ? { kind: it.kind, id: it.id, title: it.title, sub: it.sub, art: it.art, thumb: it.thumb, artist: it.artist, dur: it.dur } : null; autosave(); }
 export function getAddonStatus(id) { return addonStatus(D.addons || { addons: [] }, S?.addons, id); }
 export function addonChangeWhy(id, value) {
   if (id === ENTOURAGE_ID && value === false && S?.followers?.party?.length > 4) {
