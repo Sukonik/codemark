@@ -937,8 +937,8 @@
    "leaf": "#2f7a3a",
    "leaf2": "#5aa84a",
    "fruit": null,
-   "item": "plant_fiber",
-   "label": "Pick",
+   "item": "logs",
+   "label": "Chop brush",
    "xp": 13,
    "respawn": 60,
    "chance": 0.5,
@@ -948,7 +948,8 @@
      "chance": 0.4
     }
    ],
-   "estateCrop": true
+   "estateCrop": true,
+   "pass": true
   },
   {
    "id": "pineapple_plant",
@@ -981,8 +982,8 @@
    "leaf": "#3a8a3a",
    "leaf2": "#5aa84a",
    "fruit": "#d82a4a",
-   "item": "plant_fiber",
-   "label": "Pick",
+   "item": "logs",
+   "label": "Chop brush",
    "xp": 13,
    "respawn": 60,
    "chance": 0.5,
@@ -992,7 +993,8 @@
      "chance": 0.6
     }
    ],
-   "estateCrop": true
+   "estateCrop": true,
+   "pass": true
   },
   {
    "id": "passion_vine",
@@ -1117,18 +1119,19 @@
    "leaf": "#2c6a34",
    "leaf2": "#4f9a48",
    "fruit": null,
-   "item": "plant_fiber",
-   "label": "Pick",
+   "item": "logs",
+   "label": "Chop brush",
    "xp": 4,
    "respawn": 40,
    "chance": 0.5,
    "drops": [
     {
      "item": "plant_fiber",
-     "chance": 0.3
+     "chance": 0.5
     }
    ],
-   "wildShrub": true
+   "wildShrub": true,
+   "pass": true
   },
   {
    "id": "beach_shrub",
@@ -1139,18 +1142,19 @@
    "leaf": "#3f7a48",
    "leaf2": "#7aa85a",
    "fruit": null,
-   "item": "plant_fiber",
-   "label": "Pick",
+   "item": "logs",
+   "label": "Chop brush",
    "xp": 4,
    "respawn": 40,
    "chance": 0.5,
    "drops": [
     {
      "item": "plant_fiber",
-     "chance": 0.3
+     "chance": 0.5
     }
    ],
-   "wildShrub": true
+   "wildShrub": true,
+   "pass": true
   },
   {
    "id": "lime_tree",
@@ -1173,6 +1177,152 @@
     }
    ],
    "estateCrop": true
+  },
+  {
+   "id": "young_oak",
+   "name": "Young oak",
+   "zone": "temperate",
+   "shape": "round",
+   "trunk": "#7a5a3a",
+   "leaf": "#6aa04a",
+   "leaf2": "#86b85a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 8,
+   "respawn": 45,
+   "chance": 0.55,
+   "drops": [
+    {
+     "item": "plant_fiber",
+     "chance": 0.3
+    }
+   ],
+   "young": 0.62,
+   "pass": true
+  },
+  {
+   "id": "young_pine",
+   "name": "Young pine",
+   "zone": "temperate",
+   "shape": "conifer",
+   "trunk": "#6a4a2e",
+   "leaf": "#3f7a4a",
+   "leaf2": "#58946a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 8,
+   "respawn": 45,
+   "chance": 0.55,
+   "drops": [
+    {
+     "item": "plant_fiber",
+     "chance": 0.3
+    }
+   ],
+   "young": 0.62,
+   "pass": true
+  },
+  {
+   "id": "young_birch",
+   "name": "Young birch",
+   "zone": "temperate",
+   "shape": "tall",
+   "trunk": "#d8d4c8",
+   "leaf": "#8aac4a",
+   "leaf2": "#a4c45a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 8,
+   "respawn": 45,
+   "chance": 0.55,
+   "drops": [
+    {
+     "item": "papery_bark",
+     "chance": 0.25
+    }
+   ],
+   "young": 0.62,
+   "pass": true
+  },
+  {
+   "id": "young_maple",
+   "name": "Young maple",
+   "zone": "temperate",
+   "shape": "round",
+   "trunk": "#7a5a3a",
+   "leaf": "#c8782a",
+   "leaf2": "#e09a3a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 8,
+   "respawn": 45,
+   "chance": 0.55,
+   "drops": [
+    {
+     "item": "plant_fiber",
+     "chance": 0.3
+    }
+   ],
+   "young": 0.62,
+   "pass": true
+  },
+  {
+   "id": "crown_oak",
+   "name": "The Crown Oak",
+   "zone": "temperate",
+   "shape": "round",
+   "trunk": "#5a3e24",
+   "leaf": "#4a8a3a",
+   "leaf2": "#6aa84a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 40,
+   "respawn": 240,
+   "chance": 0.9,
+   "drops": [
+    {
+     "item": "logs",
+     "chance": 1.0
+    },
+    {
+     "item": "plant_fiber",
+     "chance": 0.6
+    }
+   ],
+   "unique": true,
+   "glow": "#e8c15a"
+  },
+  {
+   "id": "moon_willow",
+   "name": "Moonlit willow",
+   "zone": "temperate",
+   "shape": "blossom",
+   "trunk": "#6a5a6a",
+   "leaf": "#9ab4d8",
+   "leaf2": "#c8d8f0",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 40,
+   "respawn": 240,
+   "chance": 0.9,
+   "drops": [
+    {
+     "item": "logs",
+     "chance": 1.0
+    },
+    {
+     "item": "papery_bark",
+     "chance": 0.5
+    }
+   ],
+   "unique": true,
+   "glow": "#b8c8f8"
   }
  ],
  "items": [
@@ -2123,5 +2273,6 @@
     "coconut_palm": 2
    }
   }
- ]
+ ],
+ "_passNote": "v0.47.3: trees marked pass: true are shrubs and bushland. Anyone can walk through them (player, followers, pets, people, enemies) and you can still chop them for logs."
 }

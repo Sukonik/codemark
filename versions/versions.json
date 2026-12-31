@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.47.3",
+   "name": "The Capital Cities and Crownlands",
+   "date": "2026-12-31",
+   "commit": "ecf3f7f",
+   "summary": "Phase 1 of the capitals release. Shrubs and young trees you can walk through (still choppable for logs), two one-of-a-kind trees, trees thinned around towns and people, a cleaner Markmel with a Crown Promenade and three new halls, plus a full map audit and plans for Mari, Malt, Ray Mercer, the Cobra and Kunai guilds, Fau and Zelt.",
+   "highlights": [
+    "Walk-through shrubs and bushland, still choppable for logs",
+    "Young trees you can pass, grown trees stay solid",
+    "The Crown Oak and the Moonlit Willow, unique trees",
+    "Trees thinned around roads, buildings and people in 23 towns",
+    "Markmel: Crown Promenade and three new halls",
+    "Map audit report and capital plans"
+   ],
+   "screenshots": [
+    "markmel-promenade-desktop.png",
+    "markmel-south-desktop.png",
+    "markmel-promenade-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.2.3",
    "name": "Music Library",
    "date": "2026-12-31",
