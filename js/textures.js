@@ -908,7 +908,7 @@ export function makeSea(scene, boats = []) {
 
 // ---------- v0.11 The Gloomwild: jungle plants, mark shrines and the beasts ----------
 // v0.24.1: map characters for the regional trees come from world.json (treeChars): [tree id, ground tile]
-export function registerTreeChars(map) { for (const [ch, [, ground]] of Object.entries(map || {})) { TILE_INDEX[ch] = ground; SOLID.add(ch); } }
+export function registerTreeChars(map, passIds = new Set()) { for (const [ch, [id, ground]] of Object.entries(map || {})) { TILE_INDEX[ch] = ground; if (passIds.has(id)) SOLID.delete(ch); else SOLID.add(ch); } }   // v0.47.3: shrubs and bushland (trees.json pass: true) are walkable but still choppable
 export function makeTrees(scene, trees) {
   const shapes = {
     round: (c, t) => { ellipse(c, 22, 20, 17, 15, t.leaf); ellipse(c, 15, 17, 9, 8, t.leaf2); ellipse(c, 29, 24, 9, 7, t.leaf2); },
@@ -929,13 +929,16 @@ export function makeTrees(scene, trees) {
   };
   for (const t of trees || []) canvas(scene, 'tree_' + t.id, 44, 56, (ctx) => {
     ellipse(ctx, 22, 50, 14, 4, 'rgba(0,0,0,.28)');
+    if (t.young) { ctx.save(); ctx.translate(22, 50); ctx.scale(t.young, t.young); ctx.translate(-22, -50); }   // v0.47.3: a young tree is the same tree drawn smaller
     const wide = t.shape === 'baobab', trunkTop = t.shape === 'shrub' ? 36 : t.shape === 'conifer' ? 30 : t.shape === 'palm' ? 14 : t.shape === 'banana' ? 18 : 26;
     ctx.fillStyle = t.trunk;
     if (t.shape === 'palm') { ctx.beginPath(); ctx.moveTo(21, 50); ctx.quadraticCurveTo(26, 34, 24, 16); ctx.lineTo(28, 16); ctx.quadraticCurveTo(30, 34, 26, 50); ctx.fill(); }
     else if (wide) { ctx.beginPath(); ctx.moveTo(12, 50); ctx.quadraticCurveTo(15, 30, 17, 10); ctx.lineTo(27, 10); ctx.quadraticCurveTo(29, 30, 32, 50); ctx.fill(); }
     else if (!['spiky', 'hive', 'trellis', 'pineapple', 'cabbage'].includes(t.shape)) ctx.fillRect(19, trunkTop, 6, 50 - trunkTop);   // v0.39.7.4.1: crop and hive shapes carry no tree trunk
     (shapes[t.shape] || shapes.round)(ctx, t);
+    if (t.glow) { ctx.save(); ctx.globalAlpha = .28; ellipse(ctx, 22, 20, 21, 19, t.glow); ctx.restore(); }   // a unique tree wears a soft halo
     if (t.fruit) [[12, 18], [24, 12], [30, 22], [20, 26], [15, 26]].forEach(([x, y], i) => { if (t.shape === 'conifer' || t.shape === 'spiky' || t.shape === 'flat' && i > 2) return; ellipse(ctx, x, Math.min(y + (t.shape === 'baobab' ? -6 : t.shape === 'palm' ? -4 : 0), 40), 2.6, 2.6, t.fruit); });
+    if (t.young) ctx.restore();
   });
 }
 export const PLANT_FRAMES = { jtree: [0, 0, 54, 66], vine: [54, 0, 34, 48], bush: [88, 0, 36, 28] };   // one shared texture, so a screen full of jungle plants batches into few draw calls

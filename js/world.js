@@ -89,7 +89,7 @@ export class WorldScene extends Phaser.Scene {
     this.oy = NORTH.length; this.cols = W.width; this.rows = W.height + this.oy; const ALLROWS = [...NORTH, ...W.rows]; this.allRows = ALLROWS;
     this.cooldown = 0; this.minuteAcc = 0; this.saveAcc = 0; this.regenAcc = 0; this.spawnAcc = 0; this.lowHpAt = -1e9;
 
-    registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); if (this.slice()) yield; makeTileset(this); if (this.slice()) yield; makeFishPets(this, G.D.pets?.fishes); makeVehicles(this); if (this.slice()) yield; makeVehicleArt(this, G.D.vehicles?.models || []); if (this.slice()) yield; makeUpgradeArt(this); makeProps(this); if (this.slice()) yield; makeEstateProps(this); makeJungle(this); if (this.slice()) yield; makeBeasts(this); makePaperBoss(this); makeMarkShrine(this); if (this.slice()) yield;
+    registerTreeChars(G.D.world.treeChars, new Set((G.D.trees?.trees || []).filter(t => t.pass).map(t => t.id))); makeTrees(this, G.D.trees?.trees); if (this.slice()) yield; makeTileset(this); if (this.slice()) yield; makeFishPets(this, G.D.pets?.fishes); makeVehicles(this); if (this.slice()) yield; makeVehicleArt(this, G.D.vehicles?.models || []); if (this.slice()) yield; makeUpgradeArt(this); makeProps(this); if (this.slice()) yield; makeEstateProps(this); makeJungle(this); if (this.slice()) yield; makeBeasts(this); makePaperBoss(this); makeMarkShrine(this); if (this.slice()) yield;
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
     this.v6 = {};                                       // v0.26: people are drawn the first time you walk near them (see upgradeNpc), not all 260 at launch
     this.v6recipe = id => D.sprites.people?.[id] || D.sprites.outfits?.[id];
