@@ -4,7 +4,7 @@
    "version": "v0.47.2.3",
    "name": "Music Library",
    "date": "2026-12-31",
-   "commit": "pending",
+   "commit": "c42c0ce",
    "summary": "The Audius player grows a library. Browse many playlists, tracks and albums by mood without typing, favorite tracks with a heart, build your own playlists, and add anything to the queue or play it next. Up next can be reordered by jumping, removing or clearing.",
    "highlights": [
     "Mood chips: Trending, Chill, Focus, Synthwave, Jazz, Epic, Acoustic, Workout",
