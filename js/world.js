@@ -336,7 +336,7 @@ export class WorldScene extends Phaser.Scene {
     this.pumpFallbacks = (budgetMs = 3) => {   // the small picture of a person 50 tiles away or closer, drawn when you get there
       const S = G.S, end = performance.now() + budgetMs;
       for (const n of this.npcs) {
-        if (n.fbDone || !n.lazyArt) continue; if (this.textures.exists('npc_' + n.id)) { n.fbDone = true; continue; }
+        if (n.fbDone || this.v6[n.id]) continue; if (this.textures.exists('npc_' + n.id)) { n.fbDone = true; if (n.s?.setTexture && n.s.texture?.key === 'npc_generic') n.s.setTexture('npc_' + n.id); continue; }   // v0.47.3.1: goblins and other people without a paper-cut recipe used to be skipped here, so arriving by boat or Transporter left them as the plain human placeholder
         if (Math.abs(n.s.x - S.pos.x) > 1700 || Math.abs(n.s.y - S.pos.y) > 1700) continue;
         this.makeFallback(n); n.fbDone = true; if (n.s?.setTexture && this.textures.exists('npc_' + n.id)) n.s.setTexture('npc_' + n.id); if (performance.now() > end) return;
       }

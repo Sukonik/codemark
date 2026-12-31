@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Goblin Art Fix (v0.47.3.1)
+
+v0.47.3.1: Goblin Art Fix.
+
 ## The Capital Cities and Crownlands (v0.47.3)
 
 The Capital Cities and Crownlands.

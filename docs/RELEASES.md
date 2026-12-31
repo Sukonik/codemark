@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.3.1 Goblin Art Fix** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.3.1/) · [guide](release-guides.md#goblin-art-fix-v04731)) 2027-01-01. v0.47.3.1: Goblin Art Fix.
+
 **v0.47.3 The Capital Cities and Crownlands** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.3/) · [guide](release-guides.md#the-capital-cities-and-crownlands-v0473)) 2026-12-31. v0.47.3: The Capital Cities and Crownlands (phase 1).
 
 **v0.47.2.3 Music Library** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.2.3/) · [guide](release-guides.md#music-library-v04723)) 2026-12-31. v0.47.2.3: Music Library.
@@ -996,7 +998,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.3.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.3.1** Goblin Art Fix | 2027-01-01 | Goblin Art Fix: goblins and other recipe-less people get their own small picture on arrival | [Play](https://sukonik.github.io/codemark/versions/v0.47.3.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.3.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.47.3** The Capital Cities and Crownlands | 2026-12-31 | The Capital Cities and Crownlands, phase 1: walk-through shrubs and young trees, unique trees, Markmel cleanup and halls, map audit and plans | [Play](https://sukonik.github.io/codemark/versions/v0.47.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.3/m/) | [source](https://github.com/Sukonik/codemark/commit/ecf3f7f) |
 | **v0.47.2.3** Music Library | 2026-12-31 | Music Library: mood browsing, favorites, your own playlists and a real queue | [Play](https://sukonik.github.io/codemark/versions/v0.47.2.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.2.3/m/) | [source](https://github.com/Sukonik/codemark/commit/c42c0ce) |
 | **v0.47.2.2** Custom Music Player | 2026-12-31 | Custom Music Player: own player on the Audius API with transport, seek and queue | [Play](https://sukonik.github.io/codemark/versions/v0.47.2.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.2.2/m/) | [source](https://github.com/Sukonik/codemark/commit/44f06ed) |
