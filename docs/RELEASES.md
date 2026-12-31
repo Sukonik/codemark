@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.2.3 Music Library** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.2.3/) · [guide](release-guides.md#music-library-v04723)) 2026-12-31. v0.47.2.3: Music Library.
+
 **v0.47.2.2 Custom Music Player** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.2.2/) · [guide](release-guides.md#custom-music-player-v04722)) 2026-12-31. v0.47.2.2: Custom Music Player.
 
 **v0.47.2.1 Music Source Selector** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.2.1/) · [guide](release-guides.md#music-source-selector-v04721)) 2026-12-31. v0.47.2.1: Music Source Selector.
@@ -992,7 +994,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.2.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.2.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.2.3** Music Library | 2026-12-31 | Music Library: mood browsing, favorites, your own playlists and a real queue | [Play](https://sukonik.github.io/codemark/versions/v0.47.2.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.2.3/m/) | [source](https://github.com/Sukonik/codemark/commit/c42c0ce) |
 | **v0.47.2.2** Custom Music Player | 2026-12-31 | Custom Music Player: own player on the Audius API with transport, seek and queue | [Play](https://sukonik.github.io/codemark/versions/v0.47.2.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.2.2/m/) | [source](https://github.com/Sukonik/codemark/commit/44f06ed) |
 | **v0.47.2.1** Music Source Selector | 2026-12-31 | Music Source Selector: labelled source menu and eight more soundtrack covers | [Play](https://sukonik.github.io/codemark/versions/v0.47.2.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.2.1/m/) | [source](https://github.com/Sukonik/codemark/commit/125ae8e) |
 | **v0.47.2** The Grand Transporter | 2026-12-31 | The Grand Transporter: Kingdoms 8 to 10 inns and harbors, grouped by region | [Play](https://sukonik.github.io/codemark/versions/v0.47.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.2/m/) | [source](https://github.com/Sukonik/codemark/commit/8cd9b68) |
