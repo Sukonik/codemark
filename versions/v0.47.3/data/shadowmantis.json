@@ -1,0 +1,57 @@
+{
+ "_note": "v0.46.36.6 (DRAFT). The Shadow Mantis Ninja Order (also the Kage Kamakiri Order). 43 order members only; hotel staff and guests are extra.",
+ "names": [
+  "The Shadow Mantis Ninja Order",
+  "Kage Kamakiri Order",
+  "Shadow Mantis"
+ ],
+ "eleven": {
+  "estate": "Moonwater Onsen",
+  "oath": "protect Queen Mari personally",
+  "named": [
+   "hiyori_tsukishiro",
+   "chihiro_akamatsu",
+   "kaito_kurogane"
+  ],
+  "unnamed": 8
+ },
+ "thirtyTwo": {
+  "estate": "Cedarveil Onsen",
+  "oath": "defend Markmel",
+  "named": [
+   "akito_morikage",
+   "gaku_sunahara",
+   "kengo_karasawa"
+  ],
+  "unnamed": 29
+ },
+ "ordinaryStaff": [
+  "ume_hashimoto",
+  "riku_sasaki",
+  "nori_aizawa",
+  "fumi_tanabe",
+  "mio_ishikawa",
+  "taka_morino"
+ ],
+ "total": 43,
+ "estates": {
+  "moonwater": {
+   "place": "moonwater_onsen",
+   "side": "east",
+   "services": [
+    "suite 60 G",
+    "onsen 30 G",
+    "tea 15 G"
+   ]
+  },
+  "cedarveil": {
+   "place": "cedarveil_onsen",
+   "side": "south-west by the north-south road (the plan's west wall)",
+   "services": [
+    "room 50 G",
+    "onsen 30 G",
+    "tea 15 G"
+   ]
+  }
+ }
+}

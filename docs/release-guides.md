@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Capital Cities and Crownlands (v0.47.3)
+
+The Capital Cities and Crownlands.
+
 ## Music Library (v0.47.2.3)
 
 Music Library.
