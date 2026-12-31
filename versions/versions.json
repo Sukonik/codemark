@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.47.2.2",
+   "name": "Custom Music Player",
+   "date": "2026-12-31",
+   "commit": "44f06ed",
+   "summary": "The Audius embed is replaced by CODEMARK's own player built on the Audius API. A clean Now Playing card with artwork, seek bar, previous, play or pause and next, an Up next queue for albums and playlists, and the same controls on the HUD pad. No white box, no embed, better image loading.",
+   "highlights": [
+    "Custom player on the Audius API, no embed",
+    "Previous, play or pause, next and a seek bar",
+    "Albums and playlists queue their tracks with Up next",
+    "HUD pad shows the real track and controls it",
+    "Artwork fades in with fallbacks",
+    "Media keys and lock screen controls"
+   ],
+   "screenshots": [
+    "player-phone.png",
+    "browse-desktop.png",
+    "hud-desktop.png"
+   ]
+  },
+  {
    "version": "v0.47.2.1",
    "name": "Music Source Selector",
    "date": "2026-12-31",

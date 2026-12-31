@@ -302,19 +302,20 @@ export function refreshMusicPad() {
   if (!G.S) return; const m = G.S.music, on = m.on && G.S.audio.soundtrack !== false, l = G.S.familiar.lamp, t = Music.current();
   const pl = $('mpPlay'); if (!pl) return; const au = mpMode() === 'audius', now = AU.st.now, pad = $('musicPad');
   pad.classList.toggle('au', au); pad.classList.toggle('au-on', G.audiusOn());
-  const art = $('mpArt'), cov = au ? now?.art : gameCover(t), sig = (au ? 'a' + (now?.id || '') : 'g' + (t?.id || ''));
+  const curA = au ? (AU.current() || now) : null, art = $('mpArt'), cov = au ? (curA?.thumb || curA?.art) : gameCover(t), sig = (au ? 'a' + (curA?.id || '') : 'g' + (t?.id || ''));
   if (art.dataset.sig !== sig) { art.dataset.sig = sig; art.innerHTML = cov ? `<img src="${esc(cov)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '\u266b'; }
   if (au) {
-    pl.innerHTML = STOPSVG; pl.setAttribute('aria-label', 'Stop Audius and return to game music'); pl.classList.remove('off'); pl.classList.toggle('live', AU.st.playing);
-    $('mpName').textContent = now?.title || 'Audius'; $('mpSub').textContent = `${now?.sub?.split(' · ')[0] || ''} · Audius`.replace(/^ · /, '');
+    const cur = AU.current() || now, busy = AU.st.loading && !AU.st.playing;
+    pl.innerHTML = AU.st.playing ? PAUSESVG : PLAYSVG; pl.setAttribute('aria-label', AU.st.playing ? 'Pause' : 'Play'); pl.classList.remove('off'); pl.classList.toggle('live', AU.st.playing); pl.classList.toggle('busy', busy);
+    $('mpName').textContent = cur?.title || 'Audius'; $('mpSub').textContent = `${cur?.artist || (cur?.sub || '').split(' \u00b7 ')[0] || ''} \u00b7 Audius`.replace(/^ \u00b7 /, '');
     $('musicPad').style.setProperty('--prog', AU.st.dur ? (100 * AU.st.pos / AU.st.dur).toFixed(1) + '%' : '0%');
-    $('musicPad').title = `${AU.st.playing ? 'Playing' : 'Ready'}: ${now?.title || ''}. Tap the title to open the Music tab.`;
+    $('musicPad').title = `${AU.st.playing ? 'Playing' : 'Paused'}: ${cur?.title || ''}. Tap the title to open the Music tab.`;
   } else {
     pl.innerHTML = on ? PAUSESVG : PLAYSVG; pl.setAttribute('aria-label', 'Pause or play music'); pl.classList.toggle('off', !on); pl.classList.remove('live');
     $('mpName').textContent = t ? t.name : ''; $('mpSub').textContent = t ? `${t.collection || 'CODEMARK'} · Game`.replace(/^/, '') : ''; $('musicPad').style.setProperty('--prog', '0%');
     $('musicPad').title = t ? `Now playing: ${t.name} (${t.mood})` : '';
   }
-  $('mpPrev').hidden = $('mpNext').hidden = au; $('mpLamp').classList.toggle('on', l?.on !== false);
+  $('mpPrev').hidden = $('mpNext').hidden = false; $('mpPrev').disabled = $('mpNext').disabled = au && AU.st.queue.length < 2; $('mpLamp').classList.toggle('on', l?.on !== false);
   const sw = $('mpSrc'); sw.hidden = !G.audiusAvailable(); if (!sw.dataset.ic) { sw.dataset.ic = 1; sw.innerHTML = ICON_NOTES + ICON_CARET; } sw.title = 'Choose music source'; sw.setAttribute('aria-haspopup', 'true'); sw.setAttribute('aria-label', `Choose music source. Current source: ${au ? 'Audius' : 'Game soundtrack'}`);
 }
 // v0.47.2.1 the music source selector: one button, a labelled menu, never a silent switch
@@ -345,11 +346,15 @@ function openSourceMenu(trig) {
 }
 export function wireMusicPad() {
   const q = id => $(id); if (!q('mpPlay')) return;
-  q('mpPlay').onclick = () => { if (mpMode() === 'audius') { audiusStop(); G.setAudiusSource('game'); refreshMusicPad(); } else Music.toggle(); }; q('mpNext').onclick = () => Music.next(); q('mpPrev').onclick = () => Music.prev();
+  q('mpPlay').onclick = () => { if (mpMode() === 'audius') AU.toggle(); else Music.toggle(); }; q('mpNext').onclick = () => { if (mpMode() === 'audius') AU.next(); else Music.next(); }; q('mpPrev').onclick = () => { if (mpMode() === 'audius') AU.prev(); else Music.prev(); };
   q('mpLamp').onclick = () => { const on = G.lampToggle(); toast(on ? 'Lumen: light on' : 'Lumen: light off'); refreshMusicPad(); };
   q('mpArt').onclick = q('mpInfo').onclick = () => openTab('music');
   q('mpSrc').onclick = e => { e.stopPropagation(); openSourceMenu(q('mpSrc')); };
-  let lastTick = 0, wasPlaying = false; AU.onState(() => { const n = Date.now(); if (AU.st.playing !== wasPlaying) { wasPlaying = AU.st.playing; if (document.getElementById('auSlot')) renderSheet(); } if (n - lastTick > 900) { lastTick = n; refreshMusicPad(); } });   // progress arrives five times a second; the pad needs it about once
+  let lastTick = 0, sig = ''; AU.onState(() => {   // progress arrives about four times a second: the pad needs it about once, the open Music tab updates its own bar in place
+    const n = Date.now(), s2 = `${AU.st.qi}|${AU.st.playing}|${AU.st.loading}|${AU.st.playErr}|${AU.st.now?.id}`;
+    if (s2 !== sig) { sig = s2; refreshMusicPad(); if (document.getElementById('auPlayer')) renderSheet(); return; }
+    const pos = document.querySelector('[data-au-pos]'); if (pos) { const sk = document.querySelector('[data-au-seek]'); pos.textContent = fmtTime(AU.st.pos); if (sk && document.activeElement !== sk) { sk.max = Math.max(1, Math.floor(AU.st.dur)); sk.value = Math.floor(AU.st.pos); sk.style.setProperty('--p', AU.st.dur ? (100 * AU.st.pos / AU.st.dur) + '%' : '0%'); } const du = document.querySelector('[data-au-dur]'); if (du) du.textContent = fmtTime(AU.st.dur); }
+    if (n - lastTick > 900) { lastTick = n; refreshMusicPad(); } });
   for (const b of document.querySelectorAll('.mp-btn,.mp-art,.mp-info')) b.addEventListener('pointerdown', e => e.stopPropagation());
   G.on(t => { if (t === 'music' || t === 'inv' || t === 'load' || t === 'addon-settings') refreshMusicPad(); });
 G.on(t => { if ((t === 'addon-settings' || t === 'load') && AU.loaded() && !G.audiusOn()) audiusStop(); });   // turning the AddOn off (or loading another save) stops the stream and gives the soundtrack back
@@ -3206,22 +3211,31 @@ export function openRescue(id) {
 // v0.47.0.2 Audius Music Player: lives only in this tab, only when the AddOn is on
 const AUK = ['artists', 'tracks', 'albums', 'playlists'];
 const AUTRY = ['Nako Gold', 'lofi', 'synthwave', 'ambient', 'jazz'];
+const fmtTime = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+// artwork: a quiet placeholder, fade in when loaded, one fallback mirror, then the note tile
+const auImg = (it, big) => { const src = big ? (it.art || it.thumb) : (it.thumb || it.art); return src ? `<img src="${esc(src)}" alt="" ${big ? '' : 'loading="lazy" '}decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('in')" onerror="if(!this.dataset.r&&'${esc(it.art || '')}'&&this.src!=='${esc(it.art || '')}'){this.dataset.r=1;this.src='${esc(it.art || '')}'}else{this.remove()}">` : ''; };
+const IC = { prev: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 5v14M19 5L9 12l10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>', next: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>', play: '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>', pause: '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>' };
 function audiusPane() {
-  const S = G.S, s = AU.st, now = S.audius?.last, playing = AU.st.now, card = it => `<li class="row au-row"><span class="au-art">${it.art ? `<img src="${esc(it.art)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='\u266b'">` : '<span>\u266b</span>'}</span><span class="grow"><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></span>${it.kind === 'artist' ? `<button data-au="artist" data-i="${esc(it.id)}" aria-label="Browse ${esc(it.title)}">Browse</button>` : `<button data-au="play" data-i="${esc(it.id)}" data-k="${it.kind}" class="primary" aria-label="Play ${esc(it.title)}">Play</button>`}</li>`;
+  const S = G.S, s = AU.st, last = S.audius?.last, cur = AU.current() || s.now, busy = s.loading && !s.playing;
+  const row = it => `<li class="row au-row"><span class="au-art">${auImg(it)}<i>\u266b</i></span><span class="grow"><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></span>${it.kind === 'artist' ? `<button data-au="artist" data-i="${esc(it.id)}" aria-label="Browse ${esc(it.title)}">Browse</button>` : `<button data-au="play" data-i="${esc(it.id)}" data-k="${it.kind}" class="primary" aria-label="Play ${esc(it.title)}">Play</button>`}</li>`;
   const sk = '<ul class="list">' + '<li class="row au-row au-sk"><span class="au-art"></span><span class="grow"><b>&nbsp;</b><small>&nbsp;</small></span></li>'.repeat(4) + '</ul>';
   const body = s.status === 'loading' ? sk
     : s.status === 'error' ? `<div class="au-msg"><b>Could not load music</b><span>${esc(s.err)}</span><button data-au="go">Try again</button></div>`
     : s.status === 'empty' ? `<div class="au-msg"><b>Nothing found</b><span>Try another artist or song title.</span></div>`
-    : s.items.length ? `<ul class="list">${s.items.map(card).join('')}</ul>`
+    : s.items.length ? `<ul class="list">${s.items.map(row).join('')}</ul>`
     : `<div class="au-msg"><b>Find something to play</b><span>Search above, or try one of these.</span><div class="au-try">${AUTRY.map(x => `<button data-au="try" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;
-  const nowCard = playing ? `<div class="au-now"><span class="au-art">${playing.art ? `<img src="${esc(playing.art)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='\u266b'">` : '\u266b'}</span><span class="grow"><small class="mu-tag">NOW PLAYING${AU.st.playing ? '' : ' \u00b7 press play below'}</small><b>${esc(playing.title)}</b><small>${esc(playing.sub || '')}</small></span><button data-au="stop" aria-label="Stop Audius and return to game music">Stop</button></div><div id="auSlot" class="au-slot"></div><p class="note">The player above is Audius' own. The pad on the game screen shows when it is playing but cannot control it, so come back here to pause. It keeps playing when you close this menu.</p>`
-    : now ? `<div class="au-now"><span class="au-art">${now.art ? `<img src="${esc(now.art)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='\u266b'">` : '\u266b'}</span><span class="grow"><b>${esc(now.title)}</b><small>Last played</small></span><button data-au="play" data-i="${esc(now.id)}" data-k="${now.kind}" class="primary">Play again</button></div>` : '';
-  return `${nowCard}<div class="au-search"><input type="search" enterkeyhint="search" data-au-q placeholder="Search Audius" value="${esc(s.q)}" maxlength="80" aria-label="Search Audius"><button data-au="go" class="primary">Search</button></div>
+  const up = s.queue.length > 1 ? `<h3 class="section">Up next</h3><ol class="au-queue">${s.queue.map((t, i) => i === s.qi ? '' : `<li><button data-au="jump" data-i="${i}" class="${i < s.qi ? 'past' : ''}"><span class="n">${i + 1}</span><span class="grow"><b>${esc(t.title)}</b><small>${esc(t.artist || '')}</small></span><span class="d">${fmtTime(t.dur)}</span></button></li>`).join('')}</ol>` : '';
+  const player = cur ? `<section class="au-player" id="auPlayer" aria-label="Now playing"><div class="au-hero"><span class="au-cover">${auImg(cur, true)}<i>\u266b</i></span><div class="au-meta"><small class="mu-tag">${busy ? 'LOADING' : s.playing ? 'NOW PLAYING' : 'PAUSED'}</small><b class="au-title">${esc(cur.title)}</b><span class="au-artist">${esc(cur.artist || (cur.sub || '').split(' \u00b7 ')[0] || '')}</span>${s.collection ? `<small class="au-album">${esc(s.collection)}</small>` : ''}</div></div>
+      <div class="au-seek"><span data-au-pos>${fmtTime(s.pos)}</span><input type="range" min="0" max="${Math.max(1, Math.floor(s.dur))}" value="${Math.floor(s.pos)}" step="1" data-au-seek aria-label="Seek" style="--p:${s.dur ? 100 * s.pos / s.dur : 0}%"><span data-au-dur>${fmtTime(s.dur)}</span></div>
+      <div class="au-ctl"><button data-au="prev" aria-label="Previous track">${IC.prev}</button><button data-au="toggle" class="au-big${busy ? ' busy' : ''}" aria-label="${s.playing ? 'Pause' : 'Play'}">${s.playing ? IC.pause : IC.play}</button><button data-au="next" aria-label="Next track" ${s.qi >= s.queue.length - 1 ? 'disabled' : ''}>${IC.next}</button></div>
+      ${s.playErr ? `<p class="au-err">${esc(s.playErr)}</p>` : ''}<p class="au-back"><button data-au="stop">Back to game music</button></p>${up}</section>`
+    : last ? `<div class="au-resume"><span class="au-art">${auImg(last)}<i>\u266b</i></span><span class="grow"><b>${esc(last.title)}</b><small>Last played</small></span><button data-au="play" data-i="${esc(last.id)}" data-k="${last.kind}" class="primary">Play again</button></div>` : '';
+  return `${player}<div class="au-search"><input type="search" enterkeyhint="search" data-au-q placeholder="Search Audius" value="${esc(s.q)}" maxlength="80" aria-label="Search Audius"><button data-au="go" class="primary">Search</button></div>
     <div class="au-kinds" role="group" aria-label="Search for">${AUK.map(k => `<button data-au="kind" data-k="${k}" aria-pressed="${s.kind === k && s.view === 'results'}" class="${s.kind === k && s.view === 'results' ? 'on' : ''}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}<button data-au="featured" class="${s.view === 'artist' && s.artist?.handle === AU.FEATURED.handle ? 'on' : ''}">\u2605 ${AU.FEATURED.label}</button></div>
     ${s.view === 'artist' && s.artist ? `<p class="au-crumb"><button data-au="back">\u2190 Back</button> <b>${esc(s.artist.title)}</b></p>` : ''}
-    ${body}<p class="note au-credit">Powered by Audius. Streams over the internet, nothing is saved to your device. Turn it off any time in System > AddOns.</p>`;
+    ${body}<p class="note au-credit">Powered by the Audius API. Streams over the internet, nothing is saved to your device. Turn it off any time in System > AddOns.</p>`;
 }
-function audiusStart(it) { const m = G.S.music; if (m.on) { AU.st.pausedGame = true; Music.toggle(); refreshMusicPad(); } AU.load(it); G.setAudiusLast(it); }
+function audiusStart(it) { const m = G.S.music; if (m.on) { AU.st.pausedGame = true; Music.toggle(); refreshMusicPad(); } AU.setVolume(G.S.music.volume ?? 1); AU.playSelection(it); G.setAudiusLast(it); }
 function audiusStop() { const had = AU.loaded(); AU.unload(); const m = G.S.music; if (had && AU.st.pausedGame && !m.on && G.S.audio.soundtrack !== false) { Music.toggle(); refreshMusicPad(); } AU.st.pausedGame = false; }
 async function audiusAct(b) {
   const a = b.dataset.au, s = AU.st, find = id => s.items.find(x => x.id === id) || (G.S.audius?.last?.id === id ? G.S.audius.last : null);
@@ -3229,7 +3243,11 @@ async function audiusAct(b) {
   else if (a === 'kind') { await AU.search(document.querySelector('[data-au-q]')?.value || s.q, b.dataset.k); }
   else if (a === 'featured') await AU.openFeatured();
   else if (a === 'try') { await AU.search(b.dataset.q, b.dataset.q === 'Nako Gold' ? 'artists' : 'tracks'); }
-  else if (a === 'stop') audiusStop();
+  else if (a === 'stop') { audiusStop(); G.setAudiusSource('game'); refreshMusicPad(); }
+  else if (a === 'toggle') AU.toggle();
+  else if (a === 'prev') AU.prev();
+  else if (a === 'next') AU.next();
+  else if (a === 'jump') AU.jump(+b.dataset.i);
   else if (a === 'enable') { G.preferAudio && 0; G.preferAddon('audius-music', true); G.setAudiusSource('audius'); }
   else if (a === 'artist') { const it = find(b.dataset.i); if (it) await AU.openArtist(it); }
   else if (a === 'back') await AU.back();
@@ -3267,7 +3285,7 @@ function bindMusic(body) {
     else { const a = b.dataset.mu; if (a === 'prev') Music.prev(); else if (a === 'next') Music.next(); else if (a === 'toggle') Music.toggle(); else if (a === 'pick') Music.pick(b.dataset.id); else if (a === 'auto') Music.setAuto(b.checked); }
     refreshMusicPad(); if (b.dataset.mu !== 'auto') renderSheet();
   };
-  body.oninput = e => { const r = e.target.closest('[data-mu="vol"]'); if (r) Music.setVolume(r.value / 100); };
+  body.oninput = e => { const r = e.target.closest('[data-mu="vol"]'); if (r) { Music.setVolume(r.value / 100); AU.setVolume(r.value / 100); } const sk = e.target.closest('[data-au-seek]'); if (sk) { AU.seek(+sk.value); sk.style.setProperty('--p', (100 * sk.value / Math.max(1, sk.max)) + '%'); } };
 }
 // v0.21.8: the boatyard is one tab, shown at the pier and inside the Saltby Boathouse
 function boatyardTab(shopId = 'saltby_boathouse', tier = '') {
