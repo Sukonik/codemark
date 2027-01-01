@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.47.5",
+   "name": "Fau and Zelt Capitals",
+   "date": "2027-01-01",
+   "commit": "9b276c5",
+   "summary": "Fau and Zelt grow into real capitals: five landmark halls each (armory, hall of banners, riding hall, gate watch and chapel in Fau; bazaar, exchange, theatre, fountain court and embassy house in Zelt), paved boulevards, shrubs, and a unique tree for each. Queen Mari and Princess Malt get new daily routines at the Royal Theatre and the Temple of the Tides.",
+   "highlights": [
+    "Fau: Silver Armory, Hall of Banners, Riding Hall, Gate Watch, Chapel",
+    "Zelt: Grand Bazaar, Gold Exchange, Gilded Theatre, Lion Fountain Court, Embassy Row",
+    "Silver Birch and Gilded Plum unique trees",
+    "Mari and Malt daily routines",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "zelt-desktop.png",
+    "fau-desktop.png",
+    "zelt-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.4",
    "name": "Goldstone Gate and Markmel Halls",
    "date": "2027-01-01",

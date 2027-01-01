@@ -1,0 +1,241 @@
+{
+ "_note": "v0.46.17 Kingdom 10 land (DRAFT). Regions, neutral towns, battlefields, the royal rivals and the twelve generals. Alignments and specialties are proposals; names and relationships are Nate's. No war mechanics yet.",
+ "shares": {
+  "planned": {
+   "markmel": 0.3,
+   "central": 0.35,
+   "zelt": 0.18,
+   "fau": 0.17
+  },
+  "actual": {
+   "markmel": 0.301,
+   "central": 0.349,
+   "zelt": 0.18,
+   "fau": 0.17
+  }
+ },
+ "regions": [
+  {
+   "id": "markmel",
+   "name": "Markmel Kingdom",
+   "seat": "markmel_city",
+   "identity": "Royal capital, fertile countryside and coastal settlements"
+  },
+  {
+   "id": "central_territories",
+   "name": "The Central Territories",
+   "identity": "Independent towns, grasslands, forests and rivers"
+  },
+  {
+   "id": "zelt",
+   "name": "Zelt",
+   "seat": "zelt_city",
+   "identity": "Wealthy merchant settlements, farmland and aristocratic estates"
+  },
+  {
+   "id": "fau",
+   "name": "Fau",
+   "seat": "fau_city",
+   "identity": "Fortifications, military academies, cavalry grounds and estates"
+  }
+ ],
+ "neutralTowns": [
+  {
+   "id": "greenford",
+   "name": "Greenford",
+   "identity": "Agricultural town",
+   "importance": "food and supplies",
+   "align": "neutral"
+  },
+  {
+   "id": "ashbridge",
+   "name": "Ashbridge",
+   "identity": "River crossing",
+   "importance": "transportation",
+   "align": "neutral"
+  },
+  {
+   "id": "goldwick",
+   "name": "Goldwick",
+   "identity": "Merchant town",
+   "importance": "trade and financing",
+   "align": "neutral"
+  },
+  {
+   "id": "silverbrook",
+   "name": "Silverbrook",
+   "identity": "Craftsmen and smiths",
+   "importance": "military equipment",
+   "align": "neutral"
+  },
+  {
+   "id": "oakmere",
+   "name": "Oakmere",
+   "identity": "Rural settlement",
+   "importance": "recruitment",
+   "align": "neutral"
+  },
+  {
+   "id": "westhaven",
+   "name": "Westhaven",
+   "identity": "Travelers and merchants",
+   "importance": "commercial routes",
+   "align": "neutral"
+  }
+ ],
+ "villages": [
+  "melos_harbor",
+  "tidewatch",
+  "orchard_end"
+ ],
+ "crownlandsFrontier": [
+  {
+   "id": "verdant_plains",
+   "name": "The Verdant Plains"
+  },
+  {
+   "id": "amber_marshes",
+   "name": "The Amber Marshes"
+  },
+  {
+   "id": "silverwood",
+   "name": "The Silverwood Forest"
+  },
+  {
+   "id": "golden_highlands",
+   "name": "The Golden Highlands"
+  },
+  {
+   "id": "moonlit_lakes",
+   "name": "The Moonlit Lakes"
+  }
+ ],
+ "battlefields": [
+  {
+   "id": "west_grasslands",
+   "name": "Western Grasslands",
+   "rect": [
+    598,
+    742,
+    660,
+    806
+   ],
+   "battle": "Battle I, the Golden Offensive"
+  },
+  {
+   "id": "east_plains",
+   "name": "Eastern Plains",
+   "rect": [
+    746,
+    714,
+    804,
+    768
+   ],
+   "battle": "Battle II, the Silver Advance"
+  },
+  {
+   "id": "south_frontier",
+   "name": "Southern Frontier",
+   "rect": [
+    624,
+    830,
+    704,
+    876
+   ],
+   "battle": "Battle III, the Crown's Last Stand"
+  }
+ ],
+ "crownEstates": [
+  {
+   "id": "ce_zelt_manor",
+   "name": "Merchant's Manor",
+   "kingdom": "Zelt",
+   "status": "reserved"
+  },
+  {
+   "id": "ce_zelt_vineyard",
+   "name": "Golden Vineyard",
+   "kingdom": "Zelt",
+   "status": "reserved"
+  },
+  {
+   "id": "ce_zelt_coast",
+   "name": "Coastal Residence",
+   "kingdom": "Zelt",
+   "status": "reserved"
+  },
+  {
+   "id": "ce_fau_commander",
+   "name": "Commander's Estate",
+   "kingdom": "Fau",
+   "status": "reserved"
+  },
+  {
+   "id": "ce_fau_highland",
+   "name": "Highland Manor",
+   "kingdom": "Fau",
+   "status": "reserved"
+  },
+  {
+   "id": "ce_fau_cavalry",
+   "name": "Cavalry Estate",
+   "kingdom": "Fau",
+   "status": "reserved"
+  }
+ ],
+ "princes": {
+  "fau": "prince_luke_urode",
+  "zelt": "prince_henri_mercant"
+ },
+ "generals": {
+  "fau": [
+   {
+    "id": "bailian_ibel"
+   },
+   {
+    "id": "tiberias_jeru"
+   },
+   {
+    "id": "sibila_grey"
+   },
+   {
+    "id": "firuz_afra"
+   },
+   {
+    "id": "odo_germa"
+   },
+   {
+    "id": "almaric_velbi"
+   },
+   {
+    "id": "godric_ibel"
+   },
+   {
+    "id": "hospin_thewel"
+   }
+  ],
+  "zelt": [
+   {
+    "id": "reis_chat"
+   },
+   {
+    "id": "guy_luis"
+   },
+   {
+    "id": "temar_thom"
+   },
+   {
+    "id": "heron_finch"
+   }
+  ]
+ },
+ "ferry": {
+  "docks": [
+   "melos_harbor_pier",
+   "greenford_landing",
+   "ch_pier",
+   "mb_pier"
+  ],
+  "fare": 30
+ }
+}

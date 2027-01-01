@@ -26203,10 +26203,17 @@
    "sched": [
     {
      "from": 8,
-     "to": 19,
+     "to": 17,
      "x": 401,
      "y": 724,
      "where": "The Throne Room, the Royal Palace"
+    },
+    {
+     "from": 17,
+     "to": 19,
+     "x": 445,
+     "y": 748,
+     "where": "The Royal Theatre"
     },
     {
      "from": 19,
@@ -26283,6 +26290,20 @@
    "sched": [
     {
      "from": 8,
+     "to": 12,
+     "x": 405,
+     "y": 732,
+     "where": "The Crown Inn"
+    },
+    {
+     "from": 12,
+     "to": 14,
+     "x": 453,
+     "y": 753,
+     "where": "The Temple of the Tides"
+    },
+    {
+     "from": 14,
      "to": 17,
      "x": 405,
      "y": 732,

@@ -7,8 +7,8 @@ G.setData(Object.fromEntries(fs.readdirSync(new URL('../data/', import.meta.url)
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }));
 const W = G.D.world, S = G.S, TR = G.D.trees;
-assert.equal(TR.trees.length, 59, '59 tree kinds (53 and the young trees and the unique trees)');
-const ids = new Set(TR.trees.map(t => t.id)); assert.equal(ids.size, 59);
+assert.equal(TR.trees.length, 61, '61 tree kinds (53, the young trees and four unique trees)');
+const ids = new Set(TR.trees.map(t => t.id)); assert.equal(ids.size, 61);
 for (const t of TR.trees) {
   assert.ok(['logs', 'plant_fiber', 'coral_shard'].includes(t.item) && G.item(t.item), t.id + ' gives wood or fibre');
   assert.ok(t.drops.length >= 1, t.id + ' has its own drop');
