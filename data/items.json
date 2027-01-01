@@ -5707,13 +5707,13 @@
   },
   {
    "id": "rai_research",
-   "name": "Rai's research folio",
+   "name": "Raina's research folio",
    "value": 0,
    "color": "#cfe4f4",
    "quest": true,
    "icon": "gem",
    "cat": "quest",
-   "blurb": "Rai Bluewell's Highland inscription translations, taken back from the Keep's research chamber. DRAFT."
+   "blurb": "Raina Bluesea's Highland inscription translations, taken back from the Keep's research chamber. DRAFT."
   },
   {
    "id": "weathered_rune_fragment",
@@ -5785,7 +5785,7 @@
    "color": "#a8a090",
    "icon": "pile",
    "cat": "other",
-   "blurb": "A bundle of fragments from a chest or a ruin boss. Rai Bluewell identifies them at the Ruin Recovery Office. DRAFT."
+   "blurb": "A bundle of fragments from a chest or a ruin boss. Raina Bluesea identifies them at the Ruin Recovery Office. DRAFT."
   },
   {
    "id": "defender_insignia",

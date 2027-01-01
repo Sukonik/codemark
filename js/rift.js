@@ -107,7 +107,7 @@ export function riftDown(sc, sl) {
     const lines = key === 'commander' ? C.mori.commander.down : cu ? cu.down : C.mori.battle[key]?.down || [];
     if (cu) { for (const f of cu.flags || []) S.flags[f] = true; G.questWaitCheck(); }
     else if (key !== 'commander') G.moriDown(key === 'duo_dina' ? ['dina_mitsuri', 'cam_pike'] : [key]);
-    dialog(L(lines, B.name), () => { sl.s.destroy(); showHidden(sc); busy = false; if (key === 'commander') { G.moriLiberate(); toast('Mori is free', 'gold big'); dialog(L(C.mori.liberated, 'Mara Ironpetal'), refreshHud); } else toast(cu ? `${B.name} is beaten` : `${B.name} stands down`, 'good'); refreshHud(); sc.updateQuestNpcs?.(); });
+    dialog(L(lines, B.name), () => { sl.s.destroy(); showHidden(sc); busy = false; if (key === 'commander') { G.moriLiberate(); toast('Mori is free', 'gold big'); dialog(L(C.mori.liberated, 'Mara Irontown'), refreshHud); } else toast(cu ? `${B.name} is beaten` : `${B.name} stands down`, 'good'); refreshHud(); sc.updateQuestNpcs?.(); });
     return;
   }
   const r = G.riftOutcome(id, true), t = C.trials[id]; busy = true;

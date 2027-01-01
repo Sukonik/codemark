@@ -2681,7 +2681,7 @@ export function runeBuildCheck() {
 }
 export const runeStatus = () => { const R = S.runeGuild; return !R?.offered ? 'none' : R.built ? 'built' : R.invested ? 'building' : 'offered'; };
 export const runeHoursLeft = () => { const R = S.runeGuild; return R?.invested && !R.built ? Math.max(0, Math.ceil((R.dueAt - nowMin()) / 60)) : 0; };
-// ---- the Ruin Recovery Office (data/ruins.json): unsorted finds from chests and bosses, identified by Rai, exchanged at fixed values, and Sia's repeatable contracts
+// ---- the Ruin Recovery Office (data/ruins.json): unsorted finds from chests and bosses, identified by Raina, exchanged at fixed values, and Siara's repeatable contracts
 export const RUIN = () => D.ruins || { items: [], table: [], contracts: [], cooldownDays: 3 };
 export const ruinRarity = id => RUIN().items.find(i => i.id === id)?.rarity || null;
 export function ruinFind(n = 1, chance = 1, rnd = Math.random) {   // a find from a chest or a boss; only once you have met the guild
@@ -5062,7 +5062,7 @@ export function moriOccupy() {
   S.flags.moriOccupied = true; S.flags['moriTier_' + tier] = true; if (tier === 'significant' || tier === 'full') S.flags.moriBig = true; if (tier === 'full') S.flags.moriFull = true;
   for (const id of m.hostile) S.flags['moriHostile_' + id] = true; if (S.flags.runeGuildBuilt) S.flags.moriHQKeep = true;
   logEvent(`Zelt occupied Mori (${tier === 'ally' ? 'no Rift Guardian stands against you' : m.hostile.length + ' Rift Guardians side with Zelt'})`);
-  addMail('mori_fallen', 'Mara Ironpetal', 'Mori Island', 'Zelt has taken Mori', "Zelt ships came in at dawn. Soldiers are at the harbor, the embassy flag is up over the whole south shore and Jin's trials are closed by order. We are meeting at the " + (S.flags.runeGuildBuilt ? 'Rune Keep' : 'old Rune Guild Hall') + ". Come when you can. Mara.");
+  addMail('mori_fallen', 'Mara Irontown', 'Mori Island', 'Zelt has taken Mori', "Zelt ships came in at dawn. Soldiers are at the harbor, the embassy flag is up over the whole south shore and Jin's trials are closed by order. We are meeting at the " + (S.flags.runeGuildBuilt ? 'Rune Keep' : 'old Rune Guild Hall') + ". Come when you can. Mara.");
   questWaitCheck(); emit('quest'); autosave(); return true;
 }
 export function moriDown(ids) {   // a hostile Guardian falls in the stronghold: they live, and may be asked to join afterwards

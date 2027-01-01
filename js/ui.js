@@ -3080,18 +3080,18 @@ function legendsTab(which) {
   const L0 = which === 'voltgard' ? G.D.jon.legend : G.TH().lore || { entries: [] }, L = { ...L0, entries: L0.entries.filter(e => !e.flag || G.S.flags[e.flag]) };   // v0.23.5: Voltgard's legends, some of them told only once you have met Jon
   return { id: 'legends', label: 'Legends', render: () => `<p>${esc(L.intro || '')}</p><ul class="list">${L.entries.map(e => `<li class="row"><span class="grow"><b>${esc(e.title)}</b><small>${esc(e.text)}</small></span></li>`).join('')}</ul><p class="note">Folk tales as the Blue Goblins tell them. DRAFT.</p>` };
 }
-function ruinTab() {   // v0.46.27 the Ruin Recovery Office: Rai identifies unsorted finds, Sia posts repeatable recovery contracts
+function ruinTab() {   // v0.46.27 the Ruin Recovery Office: Raina identifies unsorted finds, Siara posts repeatable recovery contracts
   const R = () => G.RUIN(), nm = id => G.item(id).name;
   return { id: 'ruin', label: 'Recovery', render: () => {
     const f = G.S.inv.ruin_find || 0;
     const rows = R().contracts.map(c => { const why = G.ruinContractWhy(c); return `<li class="row"><span class="grow"><b>${esc(c.name)}</b><small>${esc(c.text)} · ${c.n} ${esc(c.items ? (c.what || 'trophy') : c.rarity + ' find')}${c.n === 1 ? '' : 's'}, paid at their value plus ${c.gold} gold${c.find ? ' and a fresh unsorted find' : ''}${why ? ' · ' + esc(why) : ''}</small></span><button data-ruin="${c.id}" ${why ? 'disabled' : ''}>Fill</button></li>`; }).join('');
     const price = R().items.map(i => `<li class="row"><span class="dot" style="background:${G.item(i.id).color}"></span><span class="grow"><b>${esc(nm(i.id))}</b><small>${esc(i.rarity)} · worth ${i.value} gold · you have ${G.S.inv[i.id] || 0}</small></span></li>`).join('');
-    return `<p><b>Rai Bluewell</b> identifies what the ruins give up. <b>Sia Ambergale</b> posts the contracts. Quest items are never taken here.</p>
+    return `<p><b>Raina Bluesea</b> identifies what the ruins give up. <b>Siara Amberglow</b> posts the contracts. Quest items are never taken here.</p>
       <ul class="list"><li class="row"><span class="grow"><b>Unsorted ruin finds</b><small>Chests and boss fights in any kingdom leave them behind. You have ${f}.</small></span><button data-ident="1" ${f ? '' : 'disabled'}>Identify 1</button><button data-ident="all" ${f ? '' : 'disabled'}>All</button></li></ul>
       <h3>Contracts</h3><ul class="list">${rows}</ul><h3>Exchange values</h3><ul class="list">${price}</ul><p class="note">Sell identified finds on the Trade tab, one at a time or all at once.</p>`;
   }, bind: body => body.onclick = e => {
     const i = e.target.closest('[data-ident]'), c = e.target.closest('[data-ruin]');
-    if (i) { const r = G.ruinIdentify(i.dataset.ident === 'all' ? 99 : 1); const t = Object.entries(r).map(([k, n]) => `${n} ${G.item(k).name}`).join(', '); if (t) toast('Rai identifies: ' + t, 'gold big'); refreshHud(); renderSheet(); }
+    if (i) { const r = G.ruinIdentify(i.dataset.ident === 'all' ? 99 : 1); const t = Object.entries(r).map(([k, n]) => `${n} ${G.item(k).name}`).join(', '); if (t) toast('Raina identifies: ' + t, 'gold big'); refreshHud(); renderSheet(); }
     if (c) { const g = G.ruinDeliver(c.dataset.ruin); if (g) { toast(`Contract filled: ${g} gold.`, 'gold big'); refreshHud(); renderSheet(); } }
   } };
 }

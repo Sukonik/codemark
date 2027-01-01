@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Goldstone Keep and the Rune Names (v0.47.12)
+
+v0.47.12: Goldstone Keep and the Rune Names.
+
 ## Fau Walls and Gates (v0.47.11)
 
 v0.47.11: Fau Walls and Gates.

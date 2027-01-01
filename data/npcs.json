@@ -28898,7 +28898,7 @@
   },
   {
    "id": "mara_ironpetal",
-   "name": "Mara Ironpetal",
+   "name": "Mara Irontown",
    "x": 251,
    "y": 397,
    "cloak": "#c8ccd8",
@@ -28906,8 +28906,8 @@
    "role": "The Crimson Blade of the Rune Guild",
    "where": "Mori Harbor, the Southern Sea",
    "lines": [
-    "Mara Ironpetal, Crimson Blade of the Rune Guild. Yu Ashmark is our leader, and Zelt has him. We are going to get him back.",
-    "Sia says I should wait for a plan. Rai says the plan is nearly ready. I say we go now. We have not settled it.",
+    "Mara Irontown, Crimson Blade of the Rune Guild. Yu Ashmark is our leader, and Zelt has him. We are going to get him back.",
+    "Siara says I should wait for a plan. Raina says the plan is nearly ready. I say we go now. We have not settled it.",
     "If a Zelt soldier is in town, tell me. I am not looking for trouble. I am just looking."
    ],
    "proposed": true,
@@ -28938,10 +28938,10 @@
      "lines": [
       [
        "",
-       "Mara Ironpetal sees Yu at last."
+       "Mara Irontown sees Yu at last."
       ],
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "You took your time! We were starting to think we'd have to conquer Zelt ourselves."
       ],
       [
@@ -28963,15 +28963,15 @@
      ],
      "lines": [
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "Here is the plan. The stronghold is on the open ground at the west end of the south shore. You go in with everyone who will follow you."
       ],
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "All six Rift Guardians are with us. That means the stronghold has only Zelt's soldiers and Commander Brightmark. That is the best odds we will ever have."
       ],
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "First the garrison, then the Guardians who stand with Zelt, then the commander. Nobody dies if we can help it. Go."
       ]
      ]
@@ -28989,15 +28989,15 @@
      ],
      "lines": [
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "Here is the plan. The stronghold is on the open ground at the west end of the south shore. You go in with everyone who will follow you."
       ],
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "Four or five Rift Guardians are with us. One or two have chosen Zelt. They will come out to meet you, so expect a duel or two on the field."
       ],
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "First the garrison, then the Guardians who stand with Zelt, then the commander. Nobody dies if we can help it. Go."
       ]
      ]
@@ -29015,15 +29015,15 @@
      ],
      "lines": [
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "Here is the plan. The stronghold is on the open ground at the west end of the south shore. You go in with everyone who will follow you."
       ],
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "Only two or three Rift Guardians are with us. The rest hold the stronghold with Zelt. Expect them to fight hard and fight together."
       ],
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "First the garrison, then the Guardians who stand with Zelt, then the commander. Nobody dies if we can help it. Go."
       ]
      ]
@@ -29041,15 +29041,15 @@
      ],
      "lines": [
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "Here is the plan. The stronghold is on the open ground at the west end of the south shore. You go in with everyone who will follow you."
       ],
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "Almost none of the Rift Guardians are with us. The stronghold has all of them, and Zelt's best soldiers. It is going to be the hardest fight of the island's life."
       ],
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "First the garrison, then the Guardians who stand with Zelt, then the commander. Nobody dies if we can help it. Go."
       ]
      ]
@@ -29080,7 +29080,7 @@
   },
   {
    "id": "rai_bluewell",
-   "name": "Rai Bluewell",
+   "name": "Raina Bluesea",
    "x": 254,
    "y": 399,
    "cloak": "#cfe4f4",
@@ -29088,7 +29088,7 @@
    "role": "The Sapphire Mage of the Rune Guild",
    "where": "Mori Harbor, the Southern Sea",
    "lines": [
-    "Rai Bluewell, Sapphire Mage of the Rune Guild. I decode runes, and I am trying to get my confiscated research back.",
+    "Raina Bluesea, Sapphire Mage of the Rune Guild. I decode runes, and I am trying to get my confiscated research back.",
     "They stole six months of my work. And they translated the third inscription incorrectly.",
     "If you see a Zelt scholar quoting my notes, tell them to cite the source. It would be polite."
    ],
@@ -29117,15 +29117,15 @@
      ],
      "lines": [
       [
-       "Rai Bluewell",
-       "Rai Bluewell. I decoded the inscriptions in the Golden Highlands, and the king's scholars took the research, put their own names on it and translated the third line wrongly."
+       "Raina Bluesea",
+       "Raina Bluesea. I decoded the inscriptions in the Golden Highlands, and the king's scholars took the research, put their own names on it and translated the third line wrongly."
       ],
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Yu refused to sign a false report. That is why he is in a prison, and it is also why our charter was revoked. We cannot go home, and we cannot ask for help from anyone with a royal seal."
       ],
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "We have a small guild hall on the north-east meadow, past the harbor plaza. It is empty without him, but it is ours. Come and see it. Mara will be there already, talking."
       ]
      ]
@@ -29143,10 +29143,10 @@
      "lines": [
       [
        "",
-       "Rai Bluewell sees Yu at last."
+       "Raina Bluesea sees Yu at last."
       ],
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Your notes survived. Most of them. I can explain the missing pages later."
       ],
       [
@@ -29168,11 +29168,11 @@
      ],
      "lines": [
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "We have the Rune Keep, and thank every rune that we rebuilt it. The upper floor is our map room, and the cellar is a hospital."
       ],
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Zelt has the harbor and the shore. We have the walls and each other. Ask Jasper Seaguard at the harbor for his guard, and Emi at the inn for what Zelt is saying."
       ]
      ]
@@ -29190,11 +29190,11 @@
      ],
      "lines": [
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "We are in the old Rune Guild Hall. It is small and crowded and it smells of chalk, but it has a door that locks."
       ],
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Zelt has the harbor and the shore. If we had rebuilt the guild, we would have a better fortress. Ask Jasper Seaguard for his guard, and Emi at the inn for what Zelt is saying."
       ]
      ]
@@ -29225,7 +29225,7 @@
   },
   {
    "id": "sia_ambergale",
-   "name": "Sia Ambergale",
+   "name": "Siara Amberglow",
    "x": 250,
    "y": 400,
    "cloak": "#1f2c4a",
@@ -29233,7 +29233,7 @@
    "role": "The Amber Archer of the Rune Guild, a Dark Elf ranger",
    "where": "Mori Harbor, the Southern Sea",
    "lines": [
-    "Sia Ambergale, Amber Archer of the Rune Guild. I scout, I shoot, and I carry a bow that a prince wanted for his shelf.",
+    "Siara Amberglow, Amber Archer of the Rune Guild. I scout, I shoot, and I carry a bow that a prince wanted for his shelf.",
     "Apparently everything beautiful in Zelt belongs to the prince. Perhaps someone should explain that to the sunset.",
     "I have been looking for routes across the mainland to Yu's prison. Some of them are even legal."
    ],
@@ -29261,16 +29261,16 @@
      ],
      "lines": [
       [
-       "Sia Ambergale",
-       "Sia Ambergale. I have been counting ferry crossings and walking the coasts for a week. Zelt will not let a boat near Goldstone Keep, and the roads on the mainland are tolled and watched."
+       "Siara Amberglow",
+       "Siara Amberglow. I have been counting ferry crossings and walking the coasts for a week. Zelt will not let a boat near Goldstone Keep, and the roads on the mainland are tolled and watched."
       ],
       [
-       "Sia Ambergale",
+       "Siara Amberglow",
        "I do not follow many people. Yu happens to be worth following. If you can help us find a way in, I will owe you something rare: a favor."
       ],
       [
-       "Sia Ambergale",
-       "Talk to Rai next. She is the one who knows why Zelt wanted him."
+       "Siara Amberglow",
+       "Talk to Raina next. She is the one who knows why Zelt wanted him."
       ]
      ]
     },
@@ -29284,15 +29284,15 @@
      ],
      "lines": [
       [
-       "Sia Ambergale",
+       "Siara Amberglow",
        "I scouted Goldstone Keep for nine days. A walled compound on the Goldstone Road, north-west of Zelt City. A guarded gate, a courtyard full of sentries and a stair arch in the north wall."
       ],
       [
-       "Sia Ambergale",
+       "Siara Amberglow",
        "Under the courtyard are the cells, an interrogation room, an armory of confiscated gear, a research chamber and an archive. The commander is Captain Viktor Lockward. He keeps the cell key."
       ],
       [
-       "Sia Ambergale",
+       "Siara Amberglow",
        "Reis Chat signs the warrants and never comes to the Keep. That is good news. We can win without starting a war. Bring the sword, and watch the corridors."
       ]
      ]
@@ -29310,10 +29310,10 @@
      "lines": [
       [
        "",
-       "Sia Ambergale sees Yu at last."
+       "Siara Amberglow sees Yu at last."
       ],
       [
-       "Sia Ambergale",
+       "Siara Amberglow",
        "Next time you disappear, leave a better trail."
       ],
       [
@@ -29332,11 +29332,11 @@
      ],
      "lines": [
       [
-       "Sia Ambergale",
+       "Siara Amberglow",
        "Emi's note is good. The stronghold is lightly walled and heavily bored. We hit it in the middle of the day, when the soldiers are slow."
       ],
       [
-       "Sia Ambergale",
+       "Siara Amberglow",
        "Go to Mara. She has the plan and the nerve."
       ]
      ]
@@ -29577,7 +29577,7 @@
    ],
    "tags": "original fantasy RPG Kingdom 10 Rune Guild",
    "lines": [
-    "Yu Ashmark. Mara talks about me too much, Rai talks about me too little, and Sia counts the days. They are good friends.",
+    "Yu Ashmark. Mara talks about me too much, Raina talks about me too little, and Siara counts the days. They are good friends.",
     "The runes on my armor are older than the Rune Guild. They hum, a little, when we are near something that remembers.",
     "I will rebuild what Zelt took. It will not be quick. It will be ours."
    ],
@@ -31747,7 +31747,7 @@
      "lines": [
       [
        "Jasper Seaguard",
-       "Rai sent you. Good. I have eleven guards left who will fight and two dozen who will watch. Tell Mara I will bring the eleven."
+       "Raina sent you. Good. I have eleven guards left who will fight and two dozen who will watch. Tell Mara I will bring the eleven."
       ],
       [
        "Jasper Seaguard",
@@ -31798,7 +31798,7 @@
       ],
       [
        "Emi Ferncrest",
-       "Take this to Sia. She has the arrows and the nerve to use them."
+       "Take this to Siara. She has the arrows and the nerve to use them."
       ]
      ]
     },

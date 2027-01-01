@@ -120,8 +120,8 @@ for rid in newplaces:   # the ruin places come first so their chests, signs and 
     p = WJ["places"].pop(next(i for i, q in enumerate(WJ["places"]) if q["id"] == rid)); WJ["places"].insert(0, p)
 # ---- 6. Rune Guild recovery and hunting contracts
 RU["contracts"] = [c for c in RU["contracts"] if not c["id"].startswith("cl_")] + [
-  {"id": "cl_survey", "name": "Crownlands survey", "text": "Sia maps the old ruins of the Central Territories", "rarity": "common", "n": 4, "gold": 70},
-  {"id": "cl_frog_hides", "name": "Marsh frog hides", "text": "Rai needs map cases and the marsh frogs have the best skin", "items": ["giant_frog_hide"], "what": "frog hide", "n": 3, "gold": 60},
+  {"id": "cl_survey", "name": "Crownlands survey", "text": "Siara maps the old ruins of the Central Territories", "rarity": "common", "n": 4, "gold": 70},
+  {"id": "cl_frog_hides", "name": "Marsh frog hides", "text": "Raina needs map cases and the marsh frogs have the best skin", "items": ["giant_frog_hide"], "what": "frog hide", "n": 3, "gold": 60},
   {"id": "cl_alpha", "name": "Alpha hunt", "text": "A hunter's trophy from one of the five Alpha Beasts", "items": [t[0] for t in TROPHY], "what": "Alpha trophy", "n": 1, "gold": 220}]
 RU["sites"] = SITES; RU["trophies"] = [t[0] for t in TROPHY]
 # ---- 7. deeds

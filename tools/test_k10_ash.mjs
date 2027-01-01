@@ -22,8 +22,8 @@ const gs = W.spawns.filter(s => ['caravan_guard', 'caravan_captain'].includes(s.
 const cap = G.enemyDef('caravan_captain'); assert.ok(cap.hp > G.enemyDef('caravan_guard').hp && !cap.rescue && cap.onKill.flags.includes('warehouseKey')); for (const f of cap.onKill.flags) S.flags[f] = true; for (const [k, n] of Object.entries(cap.onKill.give)) G.give(k, n); G.questWaitCheck(); assert.equal(S.quests[q.id].step, 6);
 const T = [SG('sign_ash_door'), ...[1, 2, 3].map(i => SG('sign_ash_crate_' + i))]; assert.deepEqual(T.map(s => s.needFlag), ['warehouseKey', 'warehouseOpen', 'crateA', 'crateB']); assert.deepEqual(T.map(s => s.setFlag), ['warehouseOpen', 'crateA', 'crateB', 'ashEvidence']);
 for (const s of T) { S.flags[s.setFlag] = true; G.questWaitCheck(); } assert.equal(S.quests[q.id].step, 7); const g0 = S.gold; assert.equal(G.chainAdvance(q), 'done'); assert.equal(S.gold - g0, 800); assert.ok(S.flags.caseAshDone && S.flags.ashbridgeContacts);
-// the Rune Guild crossover is ready: the last crate has extra lines for a player who has met Rai Bluewell
-assert.equal(T[3].altFlag, 'raiBluewellMet'); assert.ok(T[3].altLines.length === 1 && /Rai Bluewell/.test(T[3].altLines[0]));
+// the Rune Guild crossover is ready: the last crate has extra lines for a player who has met Raina Bluesea
+assert.equal(T[3].altFlag, 'raiBluewellMet'); assert.ok(T[3].altLines.length === 1 && /Raina Bluesea/.test(T[3].altLines[0]));
 // everything is on land, in the right places
 for (const s of [...M, bl, ...T]) { assert.ok(W.rows[s.y][s.x] !== '~' && !'H^'.includes(W.rows[s.y][s.x]), s.id + ' is on land'); } const wh = W.buildings.find(b => b.id === 'ash_warehouse'); assert.ok(wh && wh.look === 'dockshed'); const yard = W.places.find(p => p.id === 'ash_warehouse_yard'); assert.ok(yard.wild && W.places.indexOf(yard) < W.places.findIndex(p => p.id === 'ashbridge'));
 assert.ok(T.every(s => s.x >= yard.rect[0] && s.x <= yard.rect[2] && s.y >= yard.rect[1] && s.y <= yard.rect[3]), 'the crates are in the yard');

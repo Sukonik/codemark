@@ -39,6 +39,7 @@ import { guard, onNotice } from './errors.js';
 import { setupDungeons, bossArtSteps, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
 import { makeCityWalls } from './citywalls.js';
+import { makeDressing } from './props.js';
 const T = 32;
 const SPAWN_RANGE = 1900, DESPAWN_RANGE = 2700;   // pixels (about 59 and 84 tiles): ordinary enemies appear within the first and are removed beyond the second
 export const TALK_FIRST = 26, TALK_MET = 42;   // pixels: about 0.8 tile for strangers, 1.3 tiles once met
@@ -261,7 +262,7 @@ export class WorldScene extends Phaser.Scene {
       this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
     }
     this.makeSprings(); if (this.slice()) yield;   // v0.43.1/2: after the water map exists
-    this.makeStones(); this.makeCityWalls(); if (this.slice()) yield; this.makeSigns(); if (this.slice()) yield; this.makePavilions(); this.makeBeach(); if (this.slice()) yield; this.makeFestival();   // v0.45.4, v0.46
+    this.makeStones(); this.makeCityWalls(); this.propsCtl = makeDressing(this, G.D.props, this.oy, this.cols, this.solid); if (this.slice()) yield; this.makeSigns(); if (this.slice()) yield; this.makePavilions(); this.makeBeach(); if (this.slice()) yield; this.makeFestival();   // v0.45.4, v0.46
     this.refreshCamp(); this.time.delayedCall(2600, () => this.campGiftNote());   // v0.44
     this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
     this.deepSpots = G.deepSpots().map(sp => ({ ...sp, s: this.add.image(sp.x * T + 16, sp.y * T + 20, 'glow').setBlendMode('ADD').setScale(0.9 + 0.15 * sp.tier).setTint([0x9fe8ff, 0x9fb8ff, 0xc89fff][sp.tier] || 0x9fe8ff).setDepth(5000).setVisible(false) }));   // v0.34.2
@@ -997,7 +998,7 @@ export class WorldScene extends Phaser.Scene {
     if (!Number.isFinite(tx + ty) || !Number.isFinite(this.lumenOrb.x + this.lumenOrb.y)) { tx = S.pos.x - 13; ty = S.pos.y - 36; this.lumenOrb.x = tx; this.lumenOrb.y = ty; }   // never let the light fall to the map corner
     if (Math.hypot(this.lumenOrb.x - tx, this.lumenOrb.y - ty) > 40) { this.lumenOrb.x = tx; this.lumenOrb.y = ty; }
     if (this.bubbles) for (const bb of this.bubbles) bb.t.setPosition(bb.n.s.x, bb.n.s.y - 58);
-    if (this.sailing || this.swimming) this.checkToll(); this.checkGate(); if (this.cityWalls && time > (this._cwAt || 0)) { this._cwAt = time + 120; this.cityWalls.update(G.S.pos.x, G.S.pos.y, m => toast(m, '')); }   // v0.31: the Tidegate chain stops boats too; v0.42: and swimmers
+    if (this.sailing || this.swimming) this.checkToll(); this.checkGate(); if (this.propsCtl) this.propsCtl.update(time); if (this.cityWalls && time > (this._cwAt || 0)) { this._cwAt = time + 120; this.cityWalls.update(G.S.pos.x, G.S.pos.y, m => toast(m, '')); }   // v0.31: the Tidegate chain stops boats too; v0.42: and swimmers
     this.updateSwim(time, 0);
     if (this.sailing) { const rock = Math.sin(time / 420) * 1.5; this.boatImg.setPosition(S.pos.x, S.pos.y + 8 + rock).setDepth(S.pos.y - 1); this.player.y -= 4 - rock * 0.3; }
     const ns = G.nearestSecret(S.pos.x, S.pos.y, 170);                  // Lumen pulses purple when a secret box is close (stronger the nearer it is)
@@ -3695,6 +3696,7 @@ export class WorldScene extends Phaser.Scene {
       for (const [x, y] of G.D.world.lamps) Lc(x * T + 16, y * T + 10, 90);
       for (const f of this.fires) Lc(f.x, f.y + 4, 150);
       if (inD) for (const l of this.dun.lights) Lc(l.x, l.y, 120);
+      for (const l of this.propsCtl?.lights || []) Lc(l.x, l.y, l.r);   // v0.47.12 braziers and the rune circle
       if (this.rune.alpha > 0.05) Lc(this.rune.x, this.rune.y, 110 * this.rune.alpha);
       return;
     }

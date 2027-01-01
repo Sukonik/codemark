@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.47.12",
+   "name": "Goldstone Keep and the Rune Names",
+   "date": "2027-01-04",
+   "commit": "d57a689",
+   "summary": "The Rune Guild founders now carry your names: Mara Irontown, Raina Bluesea and Siara Amberglow. Goldstone Keep, where Yu Ashmark is rescued, gets an art pass: a cobbled parade ground, drill yard, flags and banners outside, and a different floor and furnishings in every dungeon room, including a glowing rune circle in the research chamber.",
+   "highlights": [
+    "Mara Irontown, Raina Bluesea, Siara Amberglow (ids and saves unchanged)",
+    "Goldstone Keep surface dressed: parade ground, flags, braziers, banners, drill yard",
+    "Every dungeon room has its own floor and furniture",
+    "New reusable set-dressing layer (props and floors)",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "keep-yard-desktop.png",
+    "research-chamber-desktop.png",
+    "armory-desktop.png",
+    "keep-yard-phone.png",
+    "research-chamber-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.11",
    "name": "Fau Walls and Gates",
    "date": "2027-01-03",

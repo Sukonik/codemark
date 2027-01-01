@@ -43,7 +43,7 @@ for (const s of HS.sites) { const r = s.rect; if (BUILT.has(s.id)) { assert.ok(H
 const dist = (r, t) => Math.hypot((r[0] + r[2]) / 2 - (t[0] + t[2]) / 2, (r[1] + r[3]) / 2 - (t[1] + t[3]) / 2); const S = id => HS.sites.find(s => s.id === id).rect;
 assert.ok(dist(S('goldleaf_estate'), near.goldwick) < 40 && dist(S('ivycourt_manor'), near.silverbrook) < 40, 'each house is beside its settlement'); assert.ok(S('disputed_estate')[0] > S('goldleaf_estate')[2] && S('disputed_estate')[2] < S('ivycourt_manor')[0], 'the disputed estate lies between the two houses');
 assert.deepEqual(HS.houses.map(h => h.id), ['ivycourt', 'goldleaf']); assert.deepEqual(HS.houses[0].members, ['cana_ivycourt', 'romina_ivycourt']); assert.deepEqual(HS.houses[1].members, ['pri_goldleaf', 'ona_goldleaf']);
-// ---- identities: Cana and Pri keep their ids and follower data; Sia is a Dark Elf everywhere the player reads
+// ---- identities: Cana and Pri keep their ids and follower data; Siara is a Dark Elf everywhere the player reads
 for (const id of ['cana_ivycourt', 'pri_goldleaf']) assert.ok(N(id) && D.followers.followers.find(f => f.id === id), id + ' keeps its id and follower card'); assert.match(N('cana_ivycourt').role, /Baroness/); assert.match(N('pri_goldleaf').role, /estate owner/);
 const sia = N('sia_ambergale'), sf = D.followers.followers.find(f => f.id === 'sia_ambergale'); assert.equal(sia.species, 'Dark Elf'); assert.match(sia.role, /Dark Elf/); assert.match(sia.bio, /Dark Elf/); assert.match(sf.roleLabel, /^Dark Elf/); assert.equal(D.sprites.people.sia_ambergale.species, 'elf', 'art stays on the existing Elf framework');
 const reg = JSON.stringify(rd('docs/lore/characters.json')); assert.match(reg, /Dark Elf ranger/);

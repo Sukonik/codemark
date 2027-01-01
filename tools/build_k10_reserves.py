@@ -3,7 +3,7 @@
 Land first, buildings later (the Rune Guild approach):
 - Southern Mori: about 990 land tiles for the Rift Guild grounds (data/riftguild.json holds every planned footprint on one set of coordinates). Natural grass, a road from the Silkwood crossroads, a plain signboard. Nothing else is built.
 - Central Territories: three reserved sites for House Ivycourt (Ivycourt Manor, near Silverbrook), House Goldleaf (Goldleaf Estate, near Goldwick) and the disputed estate between them (data/k10houses.json).
-- Sia Ambergale is identified as a Dark Elf in her role, bio and follower card; Cana Ivycourt becomes a Baroness; Pri Goldleaf is an estate owner.
+- Siara Amberglow is identified as a Dark Elf in her role, bio and follower card; Cana Ivycourt becomes a Baroness; Pri Goldleaf is an estate owner.
 Names are Nate's and Ari's. Lore is DRAFT. Player text: no em dashes."""
 import json, pathlib, random
 R = pathlib.Path(__file__).resolve().parent.parent
@@ -80,14 +80,14 @@ save("data/k10houses.json", {"_note": "v0.46.23 (DRAFT). The rival houses of the
     "sites": [{"id": "ivycourt_manor", "name": "Ivycourt Manor", "near": "silverbrook", "rect": SITES["ivycourt_manor"], "plan": "Formal gardens, a manor house, servants' quarters, private guards and a small council chamber."},
               {"id": "goldleaf_estate", "name": "Goldleaf Estate", "near": "goldwick", "rect": SITES["goldleaf_estate"], "plan": "Orchards, warehouses, merchant stalls and Ona's private training courtyard."},
               {"id": "disputed_estate", "name": "The Disputed Estate", "near": "between", "rect": SITES["disputed_estate"], "plan": "Fertile farmland, a small vineyard, a freshwater pond, a strategic trade road and space for future estate construction."}]})
-# ---- 3. people: Sia is a Dark Elf in every player-facing place; Cana is a Baroness; Pri owns estates
+# ---- 3. people: Siara is a Dark Elf in every player-facing place; Cana is a Baroness; Pri owns estates
 sia = NPC("sia_ambergale"); sia["role"] = "The Amber Archer of the Rune Guild, a Dark Elf ranger"; sia["species"] = "Dark Elf"; sia["bio"] = "Dark Elf ranger and archer of the Rune Guild, with the Ambermoon Bow. PROPOSED character, DRAFT lines."
 f = next(x for x in FJ["followers"] if x["id"] == "sia_ambergale"); f["roleLabel"] = "Dark Elf amber archer"; f["species"] = "Dark Elf"
 cana = NPC("cana_ivycourt"); cana["role"] = "Baroness of House Ivycourt and noble diplomat of the Markmel court"; cana["bio"] = "Baroness of House Ivycourt, landowner and noble diplomat who keeps her ties to the Markmel court. PROPOSED character, DRAFT lines."
 pri = NPC("pri_goldleaf"); pri["role"] = "Orchard merchant, entrepreneur and estate owner of House Goldleaf"; pri["bio"] = "Merchant of House Goldleaf, owner of orchards and estates near Goldwick. PROPOSED character, DRAFT lines."
 for g in CJ["people"].values():
     for c in g:
-        if c["name"] == "Sia Ambergale": c["who"] = "The Amber Archer of the Rune Guild, a Dark Elf ranger."
+        if c["name"] == "Siara Amberglow": c["who"] = "The Amber Archer of the Rune Guild, a Dark Elf ranger."
         if c["name"] == "Cana Ivycourt": c["who"] = "Baroness of House Ivycourt and noble diplomat of the Markmel court."
         if c["name"] == "Pri Goldleaf": c["who"] = "Merchant of House Goldleaf, orchard owner and entrepreneur."
 next(g for g in WJ["gates"] if g["id"] == "k10_lane_gate")["back"] = [252, 441]   # boats turned back at the chain now wait one row north of it, in the open water south of the new shore

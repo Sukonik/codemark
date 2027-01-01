@@ -1,5 +1,5 @@
 {
- "_note": "v0.46.27 (DRAFT). Ruin finds: unsorted bundles from chests (30 percent) and bosses (two each) after you have joined the Rune Guild; Rai identifies them; the Ruin Recovery Office buys the seven results at their value. Contracts can be filled again every cooldownDays days.",
+ "_note": "v0.46.27 (DRAFT). Ruin finds: unsorted bundles from chests (30 percent) and bosses (two each) after you have joined the Rune Guild; Raina identifies them; the Ruin Recovery Office buys the seven results at their value. Contracts can be filled again every cooldownDays days.",
  "cooldownDays": 3,
  "items": [
   {
@@ -72,7 +72,7 @@
   {
    "id": "survey",
    "name": "Ruin survey",
-   "text": "Sia wants a quick sweep of the rubble",
+   "text": "Siara wants a quick sweep of the rubble",
    "rarity": "common",
    "n": 3,
    "gold": 40
@@ -106,7 +106,7 @@
   {
    "id": "cl_survey",
    "name": "Crownlands survey",
-   "text": "Sia maps the old ruins of the Central Territories",
+   "text": "Siara maps the old ruins of the Central Territories",
    "rarity": "common",
    "n": 4,
    "gold": 70
@@ -114,7 +114,7 @@
   {
    "id": "cl_frog_hides",
    "name": "Marsh frog hides",
-   "text": "Rai needs map cases and the marsh frogs have the best skin",
+   "text": "Raina needs map cases and the marsh frogs have the best skin",
    "items": [
     "giant_frog_hide"
    ],
