@@ -332,8 +332,13 @@ export const hasJumpDrive = () => !!S?.flags.jumpDrive;
 
 // v0.21.4: chain quests (kind "chain") have several steps. A step with a `wait.flag` moves on by itself when that flag is set (for example when a base is cleared).
 const OPEN_KINGDOMS = ['k9Open', 'islesOpen', 'k10Open'];
+// v0.47.8 a follower's unlockable gift: handed over once, when your bond with them reaches the level in data/followers.json (gift.at)
+export function followerGiftCheck() {
+  for (const id of partyIds()) { const f = followerDef(id), g = f?.gift; if (!g || S.flags['fgift_' + id] || (S.markbook?.met?.[id]?.affection || 0) < g.at) continue; S.flags['fgift_' + id] = true; const r = giveGear(g.gear); logEvent(`${npcInfo(id)?.name || id} gave you a gift`); emit('gift', { id, gear: g.gear, text: g.text, dup: !!r?.dup }); }
+}
 export function questWaitCheck() {
   let moved = false;
+  followerGiftCheck();
   syncQuestChains();
   retroForge(S);   // v0.40.7
   followerLifeCheck();   // v0.40.9.3
@@ -5034,7 +5039,8 @@ export const clearRunes = () => { for (const k of Object.keys(RUNE)) delete RUNE
 export const runeDef = () => { const y = followerDef('yu_ashmark'); return y && partyIds().includes('yu_ashmark') ? y.runes || null : null; };
 const runeBonus = kind => { const rd = runeDef(); if (!rd) return 0; let t = 0; for (const [id, b] of Object.entries(rd)) if (runeActive(id)) t += b.perk?.[kind] || 0; return t; };
 export const runeSpeed = () => { const rd = runeDef(); return rd && runeActive('swiftstep') ? rd.swiftstep.speedPct || 0 : 0; };
-export const partyPerk = kind => { let t = 0; for (const id of partyIds()) t += followerDef(id)?.perk?.[kind] || 0; for (const sy of D.followers?.synergy || []) if (sy.ids.every(i => partyIds().includes(i))) t += sy.perk?.[kind] || 0; return t + runeBonus(kind); };   // v0.46.32: Dina and Cam are stronger together
+export const perkGrowth = (id, kind) => { const g = followerDef(id)?.growth?.[kind]; return g ? Math.min(g.max, Math.floor((S.markbook?.met?.[id]?.affection || 0) / g.every) * g.per) : 0; };   // v0.47.8: a bond makes some perks grow
+export const partyPerk = kind => { let t = 0; for (const id of partyIds()) t += (followerDef(id)?.perk?.[kind] || 0) + perkGrowth(id, kind); for (const sy of D.followers?.synergy || []) if (sy.ids.every(i => partyIds().includes(i))) t += sy.perk?.[kind] || 0; return t + runeBonus(kind); };   // v0.46.32: Dina and Cam are stronger together
 export const riftWonCount = () => Object.keys(D.rift?.trials || {}).filter(k => !D.rift.trials[k].hidden && S.rift?.trials?.[k]?.wins).length;
 export function riftOutcome(id, win) {   // a win is recorded for good (first win pays more and unlocks recruitment); a loss costs nothing
   const C = D.rift, t = C.trials[id], R = (S.rift ||= { trials: {}, duo: { wins: 0, losses: 0 }, trained: {} }), rec = (R.trials[id] ||= { wins: 0, losses: 0 });

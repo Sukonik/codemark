@@ -1692,6 +1692,30 @@
    "color": "#e8c15a",
    "defense": 3,
    "price": 400
+  },
+  {
+   "id": "mari_signet_ring",
+   "name": "Mari's Signet Ring",
+   "slot": "ring",
+   "tier": "epic",
+   "stat": {
+    "maxHp": 12,
+    "defense": 1
+   },
+   "color": "#d8b858",
+   "blurb": "The Queen of Markmel's own ring, given as a gift. DRAFT."
+  },
+  {
+   "id": "malt_tide_compass",
+   "name": "Malt's Tide Compass",
+   "slot": "jewelry",
+   "tier": "epic",
+   "stat": {
+    "damage": 1,
+    "maxHp": 6
+   },
+   "color": "#b8903a",
+   "blurb": "A brass compass that always points to Melos Harbor, given as a gift. DRAFT."
   }
  ],
  "slots": [

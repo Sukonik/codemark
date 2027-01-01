@@ -357,7 +357,8 @@ export function wireMusicPad() {
     if (n - lastTick > 900) { lastTick = n; refreshMusicPad(); } });
   for (const b of document.querySelectorAll('.mp-btn,.mp-art,.mp-info')) b.addEventListener('pointerdown', e => e.stopPropagation());
   G.on(t => { if (t === 'music' || t === 'inv' || t === 'load' || t === 'addon-settings') refreshMusicPad(); });
-G.on(t => { if ((t === 'addon-settings' || t === 'load') && AU.loaded() && !G.audiusOn()) audiusStop(); });   // turning the AddOn off (or loading another save) stops the stream and gives the soundtrack back
+G.on(t => { if ((t === 'addon-settings' || t === 'load') && AU.loaded() && !G.audiusOn()) audiusStop(); });
+G.on((t, i) => { if (t === 'gift' && i?.text) toast(i.text, 'gold big'); });   // v0.47.8 a follower's gift   // turning the AddOn off (or loading another save) stops the stream and gives the soundtrack back
   refreshMusicPad();
 }
 export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day ${G.S.time.day}</span>${G.clock()}`; }

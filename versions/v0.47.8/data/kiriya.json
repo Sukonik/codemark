@@ -1,0 +1,42 @@
+{
+ "_note": "v0.46.36.11 A Seat at the Table (DRAFT). Kiriya Kuromatsu's partnership. Figures and wording are proposals. The ambition routes other than the Knight path are hooks for the sovereignty releases. The coronation ledger is prepared here and not used yet.",
+ "offer": {
+  "perDay": 3100,
+  "negotiatedPerDay": 3500,
+  "conditionsPick": 2,
+  "commitments": [
+   {"id": "removal", "text": "Support Queen Mari's removal from sovereign office (not her death; a successor of your choosing may follow)."},
+   {"id": "seat", "text": "Guarantee Kiriya Kuromatsu a seat on the council, and political protection."},
+   {"id": "business", "text": "Keep his businesses operating while the investigation runs, even if Ray Mercer or the Shadow Mantis are obstructed."}
+  ],
+  "conditions": [
+   {"id": "tem", "text": "Tem Ogi is publicly cleared."},
+   {"id": "debts", "text": "Indebted merchants are relieved of their Black Pine loans."},
+   {"id": "wards", "text": "The compromised ward equipment is surrendered."}
+  ],
+  "leverage": ["holLedger", "holAuth", "holMari", "holHenri", "priceMari", "priceTem", "priceMoney", "curKiriya"],
+  "leverageNeeded": 2
+ },
+ "ambition": {
+  "knight": "You hold no crown and want none yet. I can offer commercial income, enhancement supplies and protection for your followers' businesses. You may back a successor without ever sitting on the throne.",
+  "markmel": "If you mean to rule Markmel: financial backing, evidence against corrupt officials, and a plan for Mari's debt to Zelt.",
+  "silver_tiger": "If you mean the Silver Tiger's seat: supply agreements that make Fau less dependent on Zelt.",
+  "golden_lion": "If you mean the Golden Lion's: a way into Henri's inner circle, and perhaps support for replacing him."
+ },
+ "panel": {
+  "title": "The Black Pine Agreement",
+  "intro": "Kiriya Kuromatsu slides a single sheet across the table. It is very clearly written.",
+  "introAfterCase": "Kiriya Kuromatsu is not smiling as much as before. He still slides the sheet across the table. It is still very clearly written.",
+  "income": "Equity in the Kuromatsu holdings, paid every dawn.",
+  "negotiatedNote": "Pressed successfully: 3,500 G a day replaces 3,100 G. It does not stack.",
+  "signNote": "Signing creates a pledge. Kiriya keeps it, and can reveal the payments and the promise if you turn on him.",
+  "standingNote": "Declining for now, or investigating, leaves 3,100 G a day standing. Talking to Mari, Tem or Ray never accepts or cancels it.",
+  "needLeverage": "He listens, and he does not move. He says: Bring me something I do not already know, and we will speak again. The offer stays at 3,100.",
+  "hollowglassExtra": "He smiles a little. You have been reading the Hollowglass papers, then. Good. I can tell you what they leave out."
+ },
+ "ledger": {
+  "pages": 6,
+  "removed": ["buzzstone_consignment", "tem_framing", "henri_instructions"],
+  "note": "Prepared for the coronation release. Nothing reads these yet."
+ }
+}
