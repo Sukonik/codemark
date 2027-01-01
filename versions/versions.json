@@ -4,7 +4,7 @@
    "version": "v0.47.17",
    "name": "Gate Guard Knights",
    "date": "2027-01-08",
-   "commit": "pending",
+   "commit": "c32e0b4",
    "summary": "The city gate guards are now real NPCs: heavy armored knights in their kingdom's colors with a helm and a tall polearm spear, with varied bodies, faces and skin. They are the first soldier template (data/soldiers.json) for future knights, captains and archers.",
    "highlights": [
     "Gate guards as full NPCs in kingdom-colored plate",
