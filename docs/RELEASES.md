@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.15 The Rift Guild Guardians** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.15/) · [guide](release-guides.md#the-rift-guild-guardians-v04715)) 2027-01-06. v0.47.15: The Rift Guild Guardians.
+
 **v0.47.14 Siara and Yu Unbound** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.14/) · [guide](release-guides.md#siara-and-yu-unbound-v04714)) 2027-01-05. v0.47.14: Siara and Yu Unbound.
 
 **v0.47.13 Mara and Raina Unbound** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.13/) · [guide](release-guides.md#mara-and-raina-unbound-v04713)) 2027-01-05. v0.47.13: Mara and Raina Unbound.
@@ -1020,7 +1022,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.14) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.15) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.15** The Rift Guild Guardians | 2027-01-06 | Rift Guild Guardians: outfits, talents, gifts and grounds | [Play](https://sukonik.github.io/codemark/versions/v0.47.15/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.15/m/) | [source](https://github.com/Sukonik/codemark/commit/5c73df3) |
 | **v0.47.14** Siara and Yu Unbound | 2027-01-05 | Siara and Yu: outfits, latent talents, gifts | [Play](https://sukonik.github.io/codemark/versions/v0.47.14/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.14/m/) | [source](https://github.com/Sukonik/codemark/commit/ced90d8) |
 | **v0.47.13** Mara and Raina Unbound | 2027-01-05 | Mara and Raina: outfits, latent talents that awaken while traveling together, gifts | [Play](https://sukonik.github.io/codemark/versions/v0.47.13/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.13/m/) | [source](https://github.com/Sukonik/codemark/commit/98c149b) |
 | **v0.47.12** Goldstone Keep and the Rune Names | 2027-01-04 | Rune Guild renames and a Goldstone Keep art pass | [Play](https://sukonik.github.io/codemark/versions/v0.47.12/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.12/m/) | [source](https://github.com/Sukonik/codemark/commit/d57a689) |

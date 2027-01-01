@@ -1,6 +1,6 @@
 // Which build this is. tools/snapshot_version.py rewrites this file inside
 // each archived copy in versions/<v>/ (ARCHIVE = true, VERSIONS_URL = '../').
-export const VERSION = 'v0.47.14';
-export const VERSION_NAME = 'Siara and Yu Unbound';
+export const VERSION = 'v0.47.15';
+export const VERSION_NAME = 'The Rift Guild Guardians';
 export const ARCHIVE = false;
 export const VERSIONS_URL = 'versions/';

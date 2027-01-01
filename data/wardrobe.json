@@ -2320,6 +2320,424 @@
      "trim": "#c8d4e8"
     }
    }
+  },
+  {
+   "id": "sakura_gi",
+   "set": "casual",
+   "name": "Sakura's pink training gi",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_sakura_gi",
+   "price": 0,
+   "color": "#f0b8c8",
+   "blurb": "Sakura's pink training gi. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "sakura_kikka",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "tunic",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "headband",
+     "bandages"
+    ],
+    "col": {
+     "top": "#f0b8c8",
+     "skirt": "#f4f0e8",
+     "legs": "#f4f0e8",
+     "boots": "#3a2a2a",
+     "cloak": "#2a2a32",
+     "sleeves": "#f0b8c8",
+     "trim": "#c84a7a"
+    }
+   }
+  },
+  {
+   "id": "sakura_kimono",
+   "set": "casual",
+   "name": "Sakura's festival kimono",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_sakura_kimono",
+   "price": 0,
+   "color": "#e0708a",
+   "blurb": "Sakura's festival kimono. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "sakura_kikka",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "obi",
+     "flower"
+    ],
+    "col": {
+     "top": "#e0708a",
+     "skirt": "#e0708a",
+     "legs": "#e0708a",
+     "boots": "#3a2a2a",
+     "cloak": "#2a2a32",
+     "sleeves": "#f0b8c8",
+     "trim": "#f4e4a0"
+    }
+   }
+  },
+  {
+   "id": "miyuki_suit",
+   "set": "casual",
+   "name": "Miyuki's storm ninja suit",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_miyuki_suit",
+   "price": 0,
+   "color": "#2a2a4a",
+   "blurb": "Miyuki's storm ninja suit. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "miyuki_neko",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "none",
+    "legs": "stockings",
+    "boots": "short",
+    "cloak": "short",
+    "extras": [
+     "ninjabelt",
+     "headband"
+    ],
+    "col": {
+     "top": "#2a2a4a",
+     "skirt": "#2a2a4a",
+     "legs": "#1a1a2a",
+     "boots": "#1a1a26",
+     "cloak": "#f4d860",
+     "sleeves": "#2a2a4a",
+     "trim": "#f4d860"
+    }
+   }
+  },
+  {
+   "id": "miyuki_casual",
+   "set": "casual",
+   "name": "Miyuki's rooftop hoodie set",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_miyuki_casual",
+   "price": 0,
+   "color": "#f4d860",
+   "blurb": "Miyuki's rooftop hoodie set. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "miyuki_neko",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "mini",
+    "legs": "thighhigh",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ribbon"
+    ],
+    "col": {
+     "top": "#f4d860",
+     "skirt": "#2a2a4a",
+     "legs": "#2a2a4a",
+     "boots": "#f4f0e8",
+     "cloak": "#2a2a32",
+     "sleeves": "#f4d860",
+     "trim": "#2a2a4a"
+    }
+   }
+  },
+  {
+   "id": "shio_battle",
+   "set": "casual",
+   "name": "Shio's rose battle robes",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_shio_battle",
+   "price": 0,
+   "color": "#e06a9a",
+   "blurb": "Shio's rose battle robes. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "shio_pinku",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "tall",
+    "cloak": "short",
+    "extras": [
+     "circlet",
+     "gems"
+    ],
+    "col": {
+     "top": "#e06a9a",
+     "skirt": "#a83a6a",
+     "legs": "#a83a6a",
+     "boots": "#3a2030",
+     "cloak": "#f4f0e8",
+     "sleeves": "#e06a9a",
+     "trim": "#f4e4a0"
+    }
+   }
+  },
+  {
+   "id": "shio_court",
+   "set": "casual",
+   "name": "Shio's court gown",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_shio_court",
+   "price": 0,
+   "color": "#f0a0c0",
+   "blurb": "Shio's court gown. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "shio_pinku",
+   "costume": {
+    "top": "bodice",
+    "shoulders": "covered",
+    "sleeves": "none",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "choker",
+     "pendant",
+     "ribbon"
+    ],
+    "col": {
+     "top": "#f0a0c0",
+     "skirt": "#f0a0c0",
+     "legs": "#f0a0c0",
+     "boots": "#3a2030",
+     "cloak": "#2a2a32",
+     "sleeves": "#f0a0c0",
+     "trim": "#d8b858"
+    }
+   }
+  },
+  {
+   "id": "fani_plate",
+   "set": "casual",
+   "name": "Fani's gunner plate",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_fani_plate",
+   "price": 0,
+   "color": "#8a8a98",
+   "blurb": "Fani's gunner plate. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "fani_juhoshu",
+   "costume": {
+    "top": "corset",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "overskirt",
+    "legs": "thighhigh",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "pauldron",
+     "bracers"
+    ],
+    "col": {
+     "top": "#8a8a98",
+     "skirt": "#5a5a68",
+     "legs": "#2a2a32",
+     "boots": "#3a3a44",
+     "cloak": "#2a2a32",
+     "sleeves": "#8a8a98",
+     "trim": "#d8a830"
+    }
+   }
+  },
+  {
+   "id": "fani_offduty",
+   "set": "casual",
+   "name": "Fani's off-duty jacket",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_fani_offduty",
+   "price": 0,
+   "color": "#3a5a4a",
+   "blurb": "Fani's off-duty jacket. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "fani_juhoshu",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "none",
+    "legs": "stockings",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "pendant"
+    ],
+    "col": {
+     "top": "#3a5a4a",
+     "skirt": "#3a3a44",
+     "legs": "#2a2a32",
+     "boots": "#3a2a1a",
+     "cloak": "#2a2a32",
+     "sleeves": "#3a5a4a",
+     "trim": "#d8a830"
+    }
+   }
+  },
+  {
+   "id": "dina_gear",
+   "set": "casual",
+   "name": "Dina's heavy fighter gear",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_dina_gear",
+   "price": 0,
+   "color": "#c86a3a",
+   "blurb": "Dina's heavy fighter gear. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "dina_mitsuri",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "none",
+    "skirt": "none",
+    "legs": "stockings",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "bracers",
+     "bandages",
+     "headband"
+    ],
+    "col": {
+     "top": "#c86a3a",
+     "skirt": "#5a3a22",
+     "legs": "#3a2a22",
+     "boots": "#3a2a1a",
+     "cloak": "#2a2a32",
+     "sleeves": "#c86a3a",
+     "trim": "#f4e4a0"
+    }
+   }
+  },
+  {
+   "id": "dina_cozy",
+   "set": "casual",
+   "name": "Dina's cozy sweater",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_dina_cozy",
+   "price": 0,
+   "color": "#e8d0a8",
+   "blurb": "Dina's cozy sweater. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "dina_mitsuri",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "none",
+    "legs": "stockings",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ruffles"
+    ],
+    "col": {
+     "top": "#e8d0a8",
+     "skirt": "#e8d0a8",
+     "legs": "#3a5a8a",
+     "boots": "#5a3a22",
+     "cloak": "#2a2a32",
+     "sleeves": "#e8d0a8",
+     "trim": "#c8a878"
+    }
+   }
+  },
+  {
+   "id": "cam_robes",
+   "set": "casual",
+   "name": "Cam's healer's robes",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_cam_robes",
+   "price": 0,
+   "color": "#f4f0e8",
+   "blurb": "Cam's healer's robes. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "cam_pike",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "circlet",
+     "pendant"
+    ],
+    "col": {
+     "top": "#f4f0e8",
+     "skirt": "#f4f0e8",
+     "legs": "#f4f0e8",
+     "boots": "#8a6a4a",
+     "cloak": "#4a8a6a",
+     "sleeves": "#f4f0e8",
+     "trim": "#4a8a6a"
+    }
+   }
+  },
+  {
+   "id": "cam_day",
+   "set": "casual",
+   "name": "Cam's day dress",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_cam_day",
+   "price": 0,
+   "color": "#8ac8a8",
+   "blurb": "Cam's day dress. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "cam_pike",
+   "costume": {
+    "top": "bodice",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "overskirt",
+    "legs": "stockings",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "flower"
+    ],
+    "col": {
+     "top": "#8ac8a8",
+     "skirt": "#f4f0e8",
+     "legs": "#f4f0e8",
+     "boots": "#5a3a22",
+     "cloak": "#2a2a32",
+     "sleeves": "#8ac8a8",
+     "trim": "#4a8a6a"
+    }
+   }
   }
  ],
  "shops": {

@@ -1,0 +1,188 @@
+{
+ "_note": "v0.38.22 (DRAFT): furniture and decorations bought with gold and placed in the decor slots of your homes (js/interior.js paints them). Purely cosmetic, with a little comfort each. Selling one back returns half.",
+ "comfort": {
+  "furniture": 4,
+  "decor": 3,
+  "plants": 2,
+  "lighting": 3
+ },
+ "refund": 0.5,
+ "items": [
+  {
+   "id": "armchair",
+   "name": "Armchair",
+   "cat": "furniture",
+   "price": 150,
+   "paint": "armchair"
+  },
+  {
+   "id": "table",
+   "name": "Side table",
+   "cat": "furniture",
+   "price": 90,
+   "paint": "table"
+  },
+  {
+   "id": "shelf",
+   "name": "Bookshelf",
+   "cat": "furniture",
+   "price": 180,
+   "paint": "shelf"
+  },
+  {
+   "id": "bench",
+   "name": "Bench",
+   "cat": "furniture",
+   "price": 60,
+   "paint": "bench"
+  },
+  {
+   "id": "chest",
+   "name": "Storage chest",
+   "cat": "furniture",
+   "price": 110,
+   "paint": "chest"
+  },
+  {
+   "id": "case",
+   "name": "Display case",
+   "cat": "furniture",
+   "price": 260,
+   "paint": "case"
+  },
+  {
+   "id": "piano",
+   "name": "Piano",
+   "cat": "furniture",
+   "price": 900,
+   "paint": "piano"
+  },
+  {
+   "id": "lute",
+   "name": "Lute on a stand",
+   "cat": "furniture",
+   "price": 320,
+   "paint": "lute"
+  },
+  {
+   "id": "drums",
+   "name": "Drum set",
+   "cat": "furniture",
+   "price": 380,
+   "paint": "drums"
+  },
+  {
+   "id": "rug",
+   "name": "Round rug",
+   "cat": "decor",
+   "price": 80,
+   "paint": "rug"
+  },
+  {
+   "id": "rug_gold",
+   "name": "Gilded rug",
+   "cat": "decor",
+   "price": 260,
+   "paint": "rug",
+   "color": "#c8a84a"
+  },
+  {
+   "id": "painting",
+   "name": "Painting",
+   "cat": "decor",
+   "price": 140,
+   "paint": "painting"
+  },
+  {
+   "id": "mirror",
+   "name": "Standing mirror",
+   "cat": "decor",
+   "price": 200,
+   "paint": "mirror"
+  },
+  {
+   "id": "vase",
+   "name": "Vase of flowers",
+   "cat": "decor",
+   "price": 70,
+   "paint": "vase"
+  },
+  {
+   "id": "statue",
+   "name": "Marble statue",
+   "cat": "decor",
+   "price": 420,
+   "paint": "statue"
+  },
+  {
+   "id": "clock",
+   "name": "Grandfather clock",
+   "cat": "decor",
+   "price": 300,
+   "paint": "clock"
+  },
+  {
+   "id": "banner",
+   "name": "House banner",
+   "cat": "decor",
+   "price": 110,
+   "paint": "banner"
+  },
+  {
+   "id": "fountain",
+   "name": "Indoor fountain",
+   "cat": "decor",
+   "price": 800,
+   "paint": "fountain"
+  },
+  {
+   "id": "bowl",
+   "name": "Fruit bowl",
+   "cat": "decor",
+   "price": 40,
+   "paint": "bowl"
+  },
+  {
+   "id": "plant",
+   "name": "Potted plant",
+   "cat": "plants",
+   "price": 40,
+   "paint": "plant"
+  },
+  {
+   "id": "tree",
+   "name": "Potted tree",
+   "cat": "plants",
+   "price": 120,
+   "paint": "tree"
+  },
+  {
+   "id": "flowers",
+   "name": "Flower box",
+   "cat": "plants",
+   "price": 60,
+   "paint": "flowers"
+  },
+  {
+   "id": "lamp",
+   "name": "Standing lamp",
+   "cat": "lighting",
+   "price": 70,
+   "paint": "lamp"
+  },
+  {
+   "id": "candles",
+   "name": "Candle stand",
+   "cat": "lighting",
+   "price": 50,
+   "paint": "candles"
+  },
+  {
+   "id": "chandelier",
+   "name": "Chandelier",
+   "cat": "lighting",
+   "price": 340,
+   "paint": "chandelier"
+  }
+ ]
+}
