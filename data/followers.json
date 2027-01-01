@@ -14017,19 +14017,19 @@
    "weapon": "sword",
    "hit": 7,
    "everyMs": 850,
-   "join": "Mara Ironpetal, the Crimson Blade! Yu believed in us before anyone else did, and I am not leaving him behind. Can I come with you?",
+   "join": "Mara Irontown, the Crimson Blade! Yu believed in us before anyone else did, and I am not leaving him behind. Can I come with you?",
    "advice": [],
    "buffName": "Mara's Way",
    "buffText": "Mara hits 2 harder in melee and takes 1 less damage. She charges first and talks afterwards.",
    "talk": {
     "join": [
-     "Mara Ironpetal, the Crimson Blade! Yu believed in us before anyone else did, and I am not leaving him behind. Can I come with you?",
-     "I have a sword, a very good plan and about four terrible ones. Ask Rai which is which.",
+     "Mara Irontown, the Crimson Blade! Yu believed in us before anyone else did, and I am not leaving him behind. Can I come with you?",
+     "I have a sword, a very good plan and about four terrible ones. Ask Raina which is which.",
      "If a fight starts, point me at the biggest one. If it is a duel, point me at the one with the most expensive boots.",
      "Prince Henri still owes me two hundred gold, an apology and a new pair of boots. I will take them in any order.",
      "I am the loudest one in the guild and also the fastest. Those two facts are connected.",
      "Do not worry about me getting hurt. I am wearing a great deal of silver, and I have excellent luck.",
-     "Rai thinks. Sia scouts. I charge. It has worked so far, mostly.",
+     "Raina thinks. Siara scouts. I charge. It has worked so far, mostly.",
      "Right! Lead on. And if you see a guard who looks bored, let me know. I have a duel to offer."
     ],
     "kinship": [
@@ -14049,12 +14049,12 @@
     "later": {
      "any": [
       "The guild feels quiet. I practice with the training dummy and give it a name every day. Today it was Henri.",
-      "Rai wrote a plan on three pages. I wrote one on a napkin. We will see whose works.",
+      "Raina wrote a plan on three pages. I wrote one on a napkin. We will see whose works.",
       "I kept the first duel challenge note you gave me. It is on the wall by my bed."
      ],
      "kinship": [
       "Come back soon. I have a new move to show you and I want to see your face when it works.",
-      "I told Sia about the day you saved my sword. She pretended not to be impressed. She was."
+      "I told Siara about the day you saved my sword. She pretended not to be impressed. She was."
      ],
      "romance": [
       "I wrote your name on the practice post. It is the only post I never hit.",
@@ -14069,19 +14069,19 @@
     "luckPct": 3,
     "nightDmg": 1
    },
-   "perkText": "Rai brings a little luck and hits 1 harder after dark. She reads every rune before she trusts it.",
+   "perkText": "Raina brings a little luck and hits 1 harder after dark. She reads every rune before she trusts it.",
    "role": "combat",
    "roleLabel": "Sapphire elemental mage",
    "weapon": "staff",
    "hit": 5,
    "everyMs": 1100,
-   "join": "Rai Bluewell, Sapphire Mage. There is still so much we have not discovered together. We have to bring Yu home. May I come with you?",
+   "join": "Raina Bluesea, Sapphire Mage. There is still so much we have not discovered together. We have to bring Yu home. May I come with you?",
    "advice": [],
-   "buffName": "Rai's Way",
-   "buffText": "Rai brings a little luck and hits 1 harder after dark. She reads every rune before she trusts it.",
+   "buffName": "Raina's Way",
+   "buffText": "Raina brings a little luck and hits 1 harder after dark. She reads every rune before she trusts it.",
    "talk": {
     "join": [
-     "Rai Bluewell, Sapphire Mage. There is still so much we have not discovered together. We have to bring Yu home. May I come with you?",
+     "Raina Bluesea, Sapphire Mage. There is still so much we have not discovered together. We have to bring Yu home. May I come with you?",
      "I can read most runes and fix most small spells. I cannot fix Mara's plans. Nobody can.",
      "If you find an inscription, please tell me before you touch it. Some of them are polite. Some are not.",
      "King Hugo's scholars translated the third inscription wrongly. I will be annoyed about it until I am old.",
@@ -14112,7 +14112,7 @@
      ],
      "kinship": [
       "I saved a chair beside the window. It is the best place for reading. It is yours when you come back.",
-      "Sia said you were worth waiting for. I said I already knew."
+      "Siara said you were worth waiting for. I said I already knew."
      ],
      "romance": [
       "I wrote your name in the margin of the oldest book I own. It is the only margin I have ever used.",
@@ -14127,19 +14127,19 @@
     "rangedDmg": 3,
     "springSense": 4
    },
-   "perkText": "Sia hits 3 harder at range and senses springs 4 tiles further. She finds the quiet way through.",
+   "perkText": "Siara hits 3 harder at range and senses springs 4 tiles further. She finds the quiet way through.",
    "role": "combat",
    "roleLabel": "Dark Elf amber archer",
    "weapon": "bow",
    "hit": 6,
    "everyMs": 950,
-   "join": "Sia Ambergale. Ranger, archer, and the only one in the guild who reads maps right. I will come along.",
+   "join": "Siara Amberglow. Ranger, archer, and the only one in the guild who reads maps right. I will come along.",
    "advice": [],
-   "buffName": "Sia's Way",
-   "buffText": "Sia hits 3 harder at range and senses springs 4 tiles further. She finds the quiet way through.",
+   "buffName": "Siara's Way",
+   "buffText": "Siara hits 3 harder at range and senses springs 4 tiles further. She finds the quiet way through.",
    "talk": {
     "join": [
-     "Sia Ambergale. Ranger, archer, and the only one in the guild who reads maps right. I will come along.",
+     "Siara Amberglow. Ranger, archer, and the only one in the guild who reads maps right. I will come along.",
      "I do not follow many people. Yu happens to be worth following. So far you are not worse.",
      "Keep behind me when we cross rough ground. It is not a rule. It is just good tracking.",
      "Henri wanted my bow for his collection. I told him he would need a bigger sunset. He did not laugh.",
@@ -14165,7 +14165,7 @@
     "later": {
      "any": [
       "I scouted the northern ridge today. No trouble. It was lovely, and I would like to tell somebody about it.",
-      "Mara bought another sword. Rai bought more books. I bought something we should not discuss.",
+      "Mara bought another sword. Raina bought more books. I bought something we should not discuss.",
       "The bow is well. So am I. Do not worry on my account. Worry on Yu's."
      ],
      "kinship": [
@@ -14246,7 +14246,7 @@
      "Yu Ashmark, founder of the Rune Guild. If you are taking me with you, I will do what I do best: hit things with a sword and make everyone around me a little better at it.",
      "I cast enchantments in the middle of a fight. Please do not ask me to explain it during one.",
      "Power, protection, speed, and a sharper edge for my blade. I rotate through them. They never overlap, so you cannot hold me to a promise of more.",
-     "Mara will tell you I always take a plan too seriously. Rai will tell you I never read the map. Sia will tell you both of them are right.",
+     "Mara will tell you I always take a plan too seriously. Raina will tell you I never read the map. Siara will tell you both of them are right.",
      "The silver on my armor is real. The runes engraved in it are older than the guild. They glow when I cast, so you can always tell when to stand behind me.",
      "I was in Goldstone Keep for a long time. Thank you. That is all I can say about it, and I mean it more than I can say.",
      "I would like to see the Rune Guild whole again. Help me with that and I will help you with anything.",
@@ -16416,7 +16416,7 @@
       "When we take Zelt, do I finally get my two hundred gold?"
      ],
      [
-      "Sia",
+      "Siara",
       "That is a very specific future."
      ],
      [
@@ -16424,13 +16424,13 @@
       "I am a very specific person."
      ],
      [
-      "Sia",
+      "Siara",
       "With interest, I would charge forty extra."
      ]
     ],
     [
      [
-      "Sia",
+      "Siara",
       "You are standing in my arrow lane again."
      ],
      [
@@ -16438,7 +16438,7 @@
       "I am standing in front. It is what a sword does."
      ],
      [
-      "Sia",
+      "Siara",
       "A sword that gets shot is a very loud sword."
      ],
      [
@@ -16454,7 +16454,7 @@
    "talks": [
     [
      [
-      "Rai",
+      "Raina",
       "Please do not charge the gate. I have three alternatives and one of them does not involve a gate."
      ],
      [
@@ -16462,7 +16462,7 @@
       "Which one is the fun one?"
      ],
      [
-      "Rai",
+      "Raina",
       "None. They are alternatives."
      ],
      [
@@ -16476,7 +16476,7 @@
       "I bought a sword."
      ],
      [
-      "Rai",
+      "Raina",
       "I bought three books."
      ],
      [
@@ -16484,7 +16484,7 @@
       "Yu is going to ask where the treasury went."
      ],
      [
-      "Rai",
+      "Raina",
       "We will tell him it is invested."
      ]
     ]
@@ -16496,37 +16496,37 @@
    "talks": [
     [
      [
-      "Rai",
+      "Raina",
       "That inscription is wrong. The third glyph is upside down."
      ],
      [
-      "Sia",
+      "Siara",
       "You can tell from here?"
      ],
      [
-      "Rai",
+      "Raina",
       "I can tell from anywhere. It is a gift and a curse."
      ],
      [
-      "Sia",
+      "Siara",
       "Mostly a curse. For the rest of us."
      ]
     ],
     [
      [
-      "Sia",
+      "Siara",
       "I found a new arrow today. It sings."
      ],
      [
-      "Rai",
+      "Raina",
       "May I see it?"
      ],
      [
-      "Sia",
+      "Siara",
       "No. It is shy."
      ],
      [
-      "Rai",
+      "Raina",
       "It is not shy. It is magic. I would like to look."
      ]
     ]
@@ -16742,7 +16742,7 @@
    "talks": [
     [
      [
-      "Rai",
+      "Raina",
       "The third inscription was wrong in every translation they made."
      ],
      [
@@ -16750,7 +16750,7 @@
       "And right in yours."
      ],
      [
-      "Rai",
+      "Raina",
       "Obviously."
      ]
     ],
@@ -16760,7 +16760,7 @@
       "You are reading while we walk again."
      ],
      [
-      "Rai",
+      "Raina",
       "I am walking while I read. It is different."
      ],
      [
@@ -16776,7 +16776,7 @@
    "talks": [
     [
      [
-      "Sia",
+      "Siara",
       "You owe me a better trail than the one you left."
      ],
      [
@@ -16784,7 +16784,7 @@
       "They moved me in the night."
      ],
      [
-      "Sia",
+      "Siara",
       "I will accept that as an apology. Barely."
      ]
     ],
@@ -16794,7 +16794,7 @@
       "Your bow has a new string."
      ],
      [
-      "Sia",
+      "Siara",
       "It has a new owner. Me. Again."
      ],
      [

@@ -1145,7 +1145,7 @@
    "toast": "A new clue is recorded in your MarkBook.",
    "altFlag": "raiBluewellMet",
    "altLines": [
-    "The inscriptions are carefully cut, and you realize you have seen a few of these symbols in somebody else's notes. Rai Bluewell would recognize them in a heartbeat. Her missing research is here."
+    "The inscriptions are carefully cut, and you realize you have seen a few of these symbols in somebody else's notes. Raina Bluesea would recognize them in a heartbeat. Her missing research is here."
    ]
   },
   {
@@ -1165,7 +1165,7 @@
    "title": "The Rune Guild contract board",
    "lines": [
     "A cork board with a single pinned note and many empty pins. The note reads: Find Yu Ashmark. Leader of the guild, imprisoned by Zelt. Reward: everything we have.",
-    "Underneath, in a neat hand: Ruin survey contracts will return when the guild is whole. Rai Bluewell."
+    "Underneath, in a neat hand: Ruin survey contracts will return when the guild is whole. Raina Bluesea."
    ],
    "needFlag": "runeRaiTalk",
    "needText": "A cork board with a single pinned note. You have not yet heard why the guild needs you.",
@@ -1314,7 +1314,7 @@
    "y": 791,
    "title": "The sealed trench",
    "lines": [
-    "A trench cut deep in the Highland earth, edged with the cracked remains of an inscribed stone. The inscription is Rai's third line, the one she says the king's scholars translated wrongly.",
+    "A trench cut deep in the Highland earth, edged with the cracked remains of an inscribed stone. The inscription is Raina's third line, the one she says the king's scholars translated wrongly.",
     "Fresh boot prints crowd the lip of the trench. Whoever took the stone left in a hurry, and they dragged it."
    ],
    "needFlag": "runeGuildJoined",
@@ -1440,7 +1440,7 @@
    "y": 686,
    "title": "Confiscated equipment",
    "lines": [
-    "Racks of seized weapons and armor, each tagged with the owner's name. A cracked staff is tagged Bluewell. A bow with a scratched emblem is tagged Ambergale. A pair of silver bracers is tagged Ironpetal.",
+    "Racks of seized weapons and armor, each tagged with the owner's name. A cracked staff is tagged Bluesea. A bow with a scratched emblem is tagged Amberglow. A pair of silver bracers is tagged Irontown.",
     "A tag on the crate by the door reads Z.A.S., for the Zelt Army Stores, and a note: Study runed construction for issue to the infantry."
    ],
    "toast": "You take note of what is here.",
@@ -1454,9 +1454,9 @@
    "id": "sign_keep_research",
    "x": 108,
    "y": 676,
-   "title": "Rai's research folio",
+   "title": "Raina's research folio",
    "lines": [
-    "A locked-open desk holds a thick folio labeled Bluewell, Highland Inscriptions. Rai's neat hand fills the margins: three translations, each corrected by a second, bolder ink that gets the third line wrong.",
+    "A locked-open desk holds a thick folio labeled Bluesea, Highland Inscriptions. Raina's neat hand fills the margins: three translations, each corrected by a second, bolder ink that gets the third line wrong.",
     "You take the folio. The pages are all there, though a few have been torn out and replaced with a note: Retained for the Crown's use."
    ],
    "toast": "You take note of what is here.",
@@ -1507,7 +1507,7 @@
    "needFlag": "runeGuildBuilt",
    "needText": "The keep is not finished yet.",
    "lines": [
-    "The archive on the Rune Keep's upper floor: shelves of Rai's translations, Yu's survey maps and the recovered Highland tablets, each in its own sleeve.",
+    "The archive on the Rune Keep's upper floor: shelves of Raina's translations, Yu's survey maps and the recovered Highland tablets, each in its own sleeve.",
     "The shelf nearest the stairs is labelled: For the guild, for Mori, for whoever needs a safe place. Nothing in here is for sale."
    ],
    "toast": "You look through the archive."
@@ -1842,7 +1842,7 @@
    "needText": "A cleared patch of the meadow with stakes and string. The builders are not finished here.",
    "lines": [
     "A tall oak post, scarred by a hundred sword blades. A chalk tally runs up one side. The top line reads: Mara, 412. Below it, in a different hand: Yu, 411.",
-    "Rai's note, pinned beside it: The post is not a competitor."
+    "Raina's note, pinned beside it: The post is not a competitor."
    ],
    "toast": "You look over the guild courtyard."
   },
@@ -1854,8 +1854,8 @@
    "needFlag": "runeGuildBuilt",
    "needText": "A cleared patch of the meadow. The builders are not finished here.",
    "lines": [
-    "Notices for the whole guild: Duty rota (Sia, Mara, Rai, Yu), repairs (Benji's crew, by appointment), and in thick chalk: Evening meal in the Rune House, everyone, no exceptions.",
-    "At the bottom, someone has added: Recovery contracts are posted at the Ruin Recovery Office. Sia would like the maps back, please."
+    "Notices for the whole guild: Duty rota (Siara, Mara, Raina, Yu), repairs (Benji's crew, by appointment), and in thick chalk: Evening meal in the Rune House, everyone, no exceptions.",
+    "At the bottom, someone has added: Recovery contracts are posted at the Ruin Recovery Office. Siara would like the maps back, please."
    ],
    "toast": "You read the courtyard notices."
   },

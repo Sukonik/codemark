@@ -6284,7 +6284,7 @@
    "hint": "Three adventurers outside Mori Harbor's inn are looking for their missing guild leader.",
    "done": [
     [
-     "Mara Ironpetal",
+     "Mara Irontown",
      "Welcome to the Rune Guild! Make yourself at home. We will find Yu. I have a very good idea, and four terrible ones."
     ]
    ],
@@ -6299,17 +6299,17 @@
      "text": "Hear the three adventurers out at Mori Harbor's inn.",
      "dialog": [
       [
-       "Mara Ironpetal",
-       "Mara Ironpetal, Crimson Blade, and I am furious. Our guild leader, Yu Ashmark, is locked in a Zelt prison, and Rai wants a plan and Sia wants a map and I want to kick a door in."
+       "Mara Irontown",
+       "Mara Irontown, Crimson Blade, and I am furious. Our guild leader, Yu Ashmark, is locked in a Zelt prison, and Raina wants a plan and Siara wants a map and I want to kick a door in."
       ],
       [
-       "Mara Ironpetal",
-       "Yu believed in us before anyone else did. I am not leaving him behind! Talk to Sia and Rai. They will tell you what happened. Then come to the guild hall, on the north-east meadow. We cannot do this alone."
+       "Mara Irontown",
+       "Yu believed in us before anyone else did. I am not leaving him behind! Talk to Siara and Raina. They will tell you what happened. Then come to the guild hall, on the north-east meadow. We cannot do this alone."
       ]
      ]
     },
     {
-     "text": "Talk to Sia Ambergale, the archer, about the routes to Zelt.",
+     "text": "Talk to Siara Amberglow, the archer, about the routes to Zelt.",
      "wait": {
       "flag": "runeSia"
      },
@@ -6320,13 +6320,13 @@
      ],
      "again": [
       [
-       "Mara Ironpetal",
-       "Sia is the one with the maps. She will not say much. Listen to the silences."
+       "Mara Irontown",
+       "Siara is the one with the maps. She will not say much. Listen to the silences."
       ]
      ]
     },
     {
-     "text": "Talk to Rai Bluewell, the mage, about why Zelt wanted Yu.",
+     "text": "Talk to Raina Bluesea, the mage, about why Zelt wanted Yu.",
      "wait": {
       "flag": "runeRaiTalk"
      },
@@ -6337,8 +6337,8 @@
      ],
      "again": [
       [
-       "Mara Ironpetal",
-       "Rai will explain it better than I will. I tend to just shout the part about the prince."
+       "Mara Irontown",
+       "Raina will explain it better than I will. I tend to just shout the part about the prince."
       ]
      ]
     },
@@ -6358,24 +6358,24 @@
      ],
      "again": [
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "The guild is on the north-east meadow. Take the road north from the harbor plaza and you cannot miss us. I will be the loud one."
       ]
      ]
     },
     {
-     "text": "Speak to Mara Ironpetal at the Rune Guild and join the guild.",
+     "text": "Speak to Mara Irontown at the Rune Guild and join the guild.",
      "dialog": [
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "You came! Welcome to the Rune Guild. It is small, but it is ours, and it has a very good hearth."
       ],
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "We will find Yu. In the meantime you are one of us. Any of us can come with you if you like, and we will have jobs for you when the contract board fills."
       ],
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "Take this for the road. It is a little gold from the guild jar. We are not rich. We are loyal."
       ]
      ]
@@ -6902,10 +6902,10 @@
      "id": "runeGuildJoined"
     }
    ],
-   "hint": "Rai Bluewell wants to retrace Yu's last dig and find out why Zelt took him.",
+   "hint": "Raina Bluesea wants to retrace Yu's last dig and find out why Zelt took him.",
    "done": [
     [
-     "Rai Bluewell",
+     "Raina Bluesea",
      "The guild is whole again. Yu wrote a letter to Benji Timberwell. Go and read it. We have a lot of building to do."
     ]
    ],
@@ -6918,14 +6918,14 @@
    },
    "steps": [
     {
-     "text": "Hear Rai out at the Rune Guild hall on Mori.",
+     "text": "Hear Raina out at the Rune Guild hall on Mori.",
      "dialog": [
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Yu was arrested after the last excavation. I have been through his notes a hundred times. Something is wrong with the story the Crown tells."
       ],
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Start where he started. The dig site on the Golden Highlands. Look at the trench, the tablets and the crates. Then we will go to Zelt."
       ]
      ]
@@ -6946,7 +6946,7 @@
      ],
      "again": [
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "The dig is on the Golden Highlands, north of the Zelt road. Look at the trench, the tablets and the crates, in that order."
       ]
      ]
@@ -6967,13 +6967,13 @@
      ],
      "again": [
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "The Zelt Guild Registry is on the west side of Zelt City. Read the roll, the complaint and the warrant."
       ]
      ]
     },
     {
-     "text": "Ask Sia Ambergale what she has learned about Goldstone Keep.",
+     "text": "Ask Siara Amberglow what she has learned about Goldstone Keep.",
      "wait": {
       "flag": "runeSiaPlan"
      },
@@ -6984,8 +6984,8 @@
      ],
      "again": [
       [
-       "Rai Bluewell",
-       "Sia has been scouting the Keep. She is at the guild hall."
+       "Raina Bluesea",
+       "Siara has been scouting the Keep. She is at the guild hall."
       ]
      ]
     },
@@ -7005,7 +7005,7 @@
      ],
      "again": [
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Goldstone Keep is north-west of Zelt City, on the Goldstone Road. The stair is in the north wall of the courtyard. The captain carries the cell key."
       ]
      ]
@@ -7026,16 +7026,16 @@
      ],
      "again": [
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Bring him home. The guild hall is on the north-east meadow of Mori Island."
       ]
      ]
     },
     {
-     "text": "Tell Rai the guild is whole again.",
+     "text": "Tell Raina the guild is whole again.",
      "dialog": [
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Four of us at the hearth. I did not think I would see it. Thank you for everything."
       ],
       [
@@ -7061,7 +7061,7 @@
    "hint": "Yu wrote a letter to Benji Timberwell, Master Builder of Mori.",
    "done": [
     [
-     "Rai Bluewell",
+     "Raina Bluesea",
      "Benji is drawing the plans. When they are ready, the guild can grow."
     ]
    ],
@@ -7101,16 +7101,16 @@
      ],
      "again": [
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Benji is in the guild yard. He has the best builder's hands on Mori."
       ]
      ]
     },
     {
-     "text": "Tell Rai that Benji has the letter.",
+     "text": "Tell Raina that Benji has the letter.",
      "dialog": [
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Benji will draw the plans before the next season. Whatever the cost, Yu says the guild is worth it. We will let you know when it is time."
       ]
      ]
@@ -7190,7 +7190,7 @@
       ],
       [
        "Yu Ashmark",
-       "Come by whenever you like. The Rune House has a bed for you, and Rai has set a shelf aside for your finds. Sia will have contracts ready by the morning."
+       "Come by whenever you like. The Rune House has a bed for you, and Raina has set a shelf aside for your finds. Siara will have contracts ready by the morning."
       ]
      ]
     }
@@ -8320,10 +8320,10 @@
      "id": "moriOccupied"
     }
    ],
-   "hint": "Zelt has taken Mori. Mara Ironpetal is organizing the resistance.",
+   "hint": "Zelt has taken Mori. Mara Irontown is organizing the resistance.",
    "done": [
     [
-     "Mara Ironpetal",
+     "Mara Irontown",
      "Mori is free because of you, and the island will not forget it. The guild, the harbor and the Ledger are open to you for as long as there is a Mori."
     ]
    ],
@@ -8338,17 +8338,17 @@
      "text": "Chapter I, Mori Has Fallen: read Mara's letter and come to the resistance headquarters.",
      "dialog": [
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "Zelt came in at dawn. They have the harbor, the embassy and the whole south shore. Jin's trials are closed."
       ],
       [
-       "Mara Ironpetal",
-       "We are meeting at the Rune Keep if it stands, and the old Rune Guild Hall if it does not. Rai is already there. Find her."
+       "Mara Irontown",
+       "We are meeting at the Rune Keep if it stands, and the old Rune Guild Hall if it does not. Raina is already there. Find her."
       ]
      ]
     },
     {
-     "text": "Chapter I: find Rai Bluewell at the resistance headquarters.",
+     "text": "Chapter I: find Raina Bluesea at the resistance headquarters.",
      "wait": {
       "flag": "moriHQ"
      },
@@ -8359,8 +8359,8 @@
      ],
      "again": [
       [
-       "Mara Ironpetal",
-       "Rai has the maps. She is at the headquarters."
+       "Mara Irontown",
+       "Raina has the maps. She is at the headquarters."
       ]
      ]
     },
@@ -8376,7 +8376,7 @@
      ],
      "again": [
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Jasper Seaguard still has men. Ask him."
       ]
      ]
@@ -8399,7 +8399,7 @@
      ]
     },
     {
-     "text": "Chapter II: bring Sia Ambergale the news and the guard's maps.",
+     "text": "Chapter II: bring Siara Amberglow the news and the guard's maps.",
      "wait": {
       "flag": "moriSia"
      },
@@ -8411,7 +8411,7 @@
      "again": [
       [
        "Emi Ferncrest",
-       "Take what I told you to Sia. She will know how to use it."
+       "Take what I told you to Siara. She will know how to use it."
       ]
      ]
     },
@@ -8427,7 +8427,7 @@
      ],
      "again": [
       [
-       "Sia Ambergale",
+       "Siara Amberglow",
        "Mara has the final plan. Return to her."
       ]
      ]
@@ -8448,7 +8448,7 @@
      ],
      "again": [
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "The garrison is on the open battle ground, at the far western end of the south shore."
       ]
      ]
@@ -8469,7 +8469,7 @@
      ],
      "again": [
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "The Guardians who sided with Zelt will come out to meet you. Fight them as you would in the field. Your followers may help."
       ]
      ]
@@ -8486,7 +8486,7 @@
      ],
      "again": [
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "The commander is the last. Take him."
       ]
      ]
@@ -8495,7 +8495,7 @@
      "text": "Chapter IV, A Free Mori: the banners are down. Mara is waiting.",
      "dialog": [
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "It is over. The Ledger is open, the courtyard is open and the harbor belongs to its people again. Thank you."
       ]
      ]

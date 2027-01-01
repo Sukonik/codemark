@@ -11540,7 +11540,7 @@
     270,
     385
    ],
-   "keeper": "Mara Ironpetal",
+   "keeper": "Mara Irontown",
    "lines": [
     "The Rune Guild Hall, on Mori's north-east meadow. A small hall, a crimson roof and a four-pointed gold star over the door.",
     "A card in the window: Independent adventurers. All welcome. Yu Ashmark, guild leader, is currently away. Ask Mara."
@@ -11560,7 +11560,7 @@
     278,
     385
    ],
-   "keeper": "Rai Bluewell",
+   "keeper": "Raina Bluesea",
    "lines": [
     "The Rune Workshop, beside the guild hall. A bench of rune stones, a small forge for tempering and a row of chalk-marked tablets.",
     "Open when somebody is not asleep over a book."
@@ -11660,7 +11660,7 @@
     265,
     378
    ],
-   "keeper": "Mara Ironpetal",
+   "keeper": "Mara Irontown",
    "needFlag": "runeGuildBuilt",
    "lines": [
     "The new wing of the Rune Guild Hall, built onto the old one so the guild is twice as large. A long table, a rack of practice swords and a board of open contracts.",
@@ -11744,7 +11744,7 @@
     264,
     372
    ],
-   "keeper": "Rai Bluewell",
+   "keeper": "Raina Bluesea",
    "needFlag": "runeGuildBuilt"
   },
   {
@@ -11782,7 +11782,7 @@
     285,
     385
    ],
-   "keeper": "Mara Ironpetal",
+   "keeper": "Mara Irontown",
    "needFlag": "runeGuildBuilt"
   },
   {
@@ -16130,19 +16130,19 @@
     "reunion": {
      "mara_ironpetal": [
       [
-       "Mara Ironpetal",
+       "Mara Irontown",
        "You took your time! We were starting to think we'd have to conquer Zelt ourselves."
       ]
      ],
      "rai_bluewell": [
       [
-       "Rai Bluewell",
+       "Raina Bluesea",
        "Your notes survived. Most of them. I can explain the missing pages later."
       ]
      ],
      "sia_ambergale": [
       [
-       "Sia Ambergale",
+       "Siara Amberglow",
        "Next time you disappear, leave a better trail."
       ]
      ]
