@@ -30,6 +30,9 @@ export const KINDS = {
   tally: [32, 32, (c) => { c.strokeStyle = 'rgba(230,225,210,.75)'; c.lineWidth = 2; for (let g = 0; g < 3; g++) { for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(4 + g * 9 + i * 2, 6 + g * 8); c.lineTo(4 + g * 9 + i * 2, 13 + g * 8); c.stroke(); } c.beginPath(); c.moveTo(3 + g * 9, 12 + g * 8); c.lineTo(12 + g * 9, 7 + g * 8); c.stroke(); } }],
   desk: [48, 40, (c, o) => { shadow(c, 24, 37, 19); rect(c, '#5a4030', 3, 14, 42, 6); rect(c, '#4a3424', 5, 20, 3, 14); rect(c, '#4a3424', 40, 20, 3, 14); rect(c, '#e8dfc8', 10, 9, 12, 6); rect(c, '#2a4a8a', 28, 8, 8, 7); rect(c, '#e8c860', 38, 4, 3, 10); }],
   lectern: [28, 46, (c, o) => { shadow(c, 14, 42, 9); rect(c, '#4a3424', 11, 18, 6, 22); rect(c, '#4a3424', 6, 38, 16, 3); c.fillStyle = '#6a4a2a'; c.beginPath(); c.moveTo(3, 14); c.lineTo(25, 14); c.lineTo(22, 22); c.lineTo(6, 22); c.closePath(); c.fill(); rect(c, '#e8dfc8', 7, 9, 14, 6); rect(c, '#6a4aa8', 13, 10, 2, 4); }],
+  guard: [32, 58, (c, o) => { shadow(c, 16, 54, 9); rect(c, '#3a3a44', 11, 40, 4, 12); rect(c, '#3a3a44', 17, 40, 4, 12); rect(c, o.color, 9, 20, 14, 22); rect(c, o.trim, 9, 24, 14, 3); rect(c, o.trim, 14, 27, 4, 10); rect(c, '#e0b898', 12, 9, 8, 9); c.fillStyle = '#9a9aa8'; c.beginPath(); c.arc(16, 9, 6.5, Math.PI, 0); c.fill(); rect(c, '#9a9aa8', 9, 9, 14, 2); rect(c, o.color, 15, 1, 2, 5); rect(c, '#5a4030', 25, 6, 2, 46); c.fillStyle = '#c8ccd8'; c.beginPath(); c.moveTo(24, 6); c.lineTo(26, 0); c.lineTo(28, 6); c.closePath(); c.fill(); rect(c, '#4a4a56', 6, 22, 4, 14); }],
+  lever: [28, 40, (c, o) => { shadow(c, 14, 36, 9); rect(c, '#6a6a72', 8, 16, 12, 20); rect(c, '#54545c', 8, 16, 12, 3); rect(c, '#2e2e34', 12, 22, 4, 8); c.strokeStyle = '#8a8a94'; c.lineWidth = 3; c.beginPath(); c.moveTo(14, 20); c.lineTo(20, 5); c.stroke(); c.fillStyle = o.color; c.beginPath(); c.arc(20, 5, 3.5, 0, 7); c.fill(); }],
+  tent: [56, 52, (c, o) => { shadow(c, 28, 48, 24); c.fillStyle = o.color; c.beginPath(); c.moveTo(4, 46); c.lineTo(28, 6); c.lineTo(52, 46); c.closePath(); c.fill(); c.fillStyle = shade(o.color, .8); c.beginPath(); c.moveTo(28, 6); c.lineTo(52, 46); c.lineTo(34, 46); c.closePath(); c.fill(); rect(c, '#2a1e16', 23, 30, 10, 16); rect(c, o.trim, 26, 2, 4, 8); c.fillStyle = o.trim; c.beginPath(); c.moveTo(30, 2); c.lineTo(40, 5); c.lineTo(30, 8); c.closePath(); c.fill(); }],
   bucket: [20, 22, (c) => { rect(c, '#6a6a72', 3, 6, 14, 12); rect(c, '#54545c', 3, 6, 14, 2); rect(c, '#3a3a40', 8, 2, 4, 4); }],
   gate_lamp: [32, 60, (c) => { shadow(c, 16, 56, 8); rect(c, '#3a3a40', 14, 14, 4, 42); rect(c, '#54545c', 10, 8, 12, 8); rect(c, '#ffd060', 12, 10, 8, 5); rect(c, '#2e2e34', 8, 5, 16, 4); }],
 };
@@ -41,6 +44,10 @@ const FLOORS = {
   straw: (c, w, h, o) => { rect(c, o.color, 0, 0, w, h); c.strokeStyle = shade(o.color, .75); for (let i = 0; i < w * h / 90; i++) { const x = (i * 41) % w, y = (i * 29) % h; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 6, y + ((i % 3) - 1) * 2); c.stroke(); } },
   slate: (c, w, h, o) => { rect(c, o.color, 0, 0, w, h); c.fillStyle = shade(o.color, .8); for (let y = 0; y < h; y += 32) rect(c, shade(o.color, .8), 0, y, w, 1); for (let x = 0; x < w; x += 32) rect(c, shade(o.color, .8), x, 0, 1, h); rect(c, shade(o.color, 1.15), 2, 2, 28, 1); },
 };
+export function ensureKind(scene, kind, opts = {}) {   // a prop's texture on demand (guards and levers are drawn as signs)
+  const K = KINDS[kind]; if (!K) return null; const o = { color: opts.color || '#8a2a2a', trim: opts.trim || '#d8b858' }, key = `pp_${kind}_${o.color}_${o.trim}`;
+  return tex(scene, key, K[0], K[1], ctx => K[2](ctx, o));
+}
 export function makeDressing(scene, data, oy, cols, solid) {
   const ctl = { lights: [], flick: [] };
   for (const f of data?.floors || []) {

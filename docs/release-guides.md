@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Gates, Guards and Drawbridges (v0.47.16)
+
+v0.47.16: Gates, Guards and Drawbridges.
+
 ## The Rift Guild Guardians (v0.47.15)
 
 v0.47.15: The Rift Guild Guardians.

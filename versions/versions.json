@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.47.16",
+   "name": "Gates, Guards and Drawbridges",
+   "date": "2027-01-07",
+   "commit": "pending",
+   "summary": "Drawbridges now lift and lower with the gates, gates stay shut at night unless you pull the lever beside them, and guards and braziers stand at every gate. Markmel gets a white and purple wall with nine gates, and a wooden Frontier Palisade stands north-east of Zelt.",
+   "highlights": [
+    "Drawbridges that lift",
+    "Night closing with a lever to hold gates open",
+    "15 gate guards, levers and braziers",
+    "Markmel walls and gates",
+    "Wooden Frontier Palisade fort",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "drawbridge-up-desktop.png",
+    "drawbridge-down-desktop.png",
+    "night-shut-desktop.png",
+    "lever-night-desktop.png",
+    "markmel-gate-desktop.png",
+    "frontier-palisade-desktop.png",
+    "frontier-palisade-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.15",
    "name": "The Rift Guild Guardians",
    "date": "2027-01-06",

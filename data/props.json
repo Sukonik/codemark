@@ -2,6 +2,18 @@
  "note": "v0.47.12 (DRAFT). Set dressing: floors and props drawn by js/props.js. Each builder owns one area and replaces only its own entries.",
  "floors": [
   {
+   "area": "frontier_palisade",
+   "rect": [
+    600,
+    799,
+    610,
+    806
+   ],
+   "kind": "sand",
+   "color": "#b8a070",
+   "alpha": 0.7
+  },
+  {
    "area": "goldstone_keep",
    "rect": [
     58,
@@ -934,6 +946,164 @@
    "k": "crate",
    "x": 275,
    "y": 436
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 503,
+   "y": 822
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 482,
+   "y": 848
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 799,
+   "y": 822
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 758,
+   "y": 867
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 461,
+   "y": 686
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 390,
+   "y": 718
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 390,
+   "y": 726
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 390,
+   "y": 733
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 390,
+   "y": 755
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 390,
+   "y": 762
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 489,
+   "y": 737
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 608,
+   "y": 806
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "tent",
+   "x": 601,
+   "y": 800,
+   "color": "#b8a888",
+   "trim": "#9a2a2a"
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "tent",
+   "x": 604,
+   "y": 800,
+   "color": "#b8a888",
+   "trim": "#9a2a2a"
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "tent",
+   "x": 607,
+   "y": 800,
+   "color": "#b8a888",
+   "trim": "#9a2a2a"
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "crate",
+   "x": 609,
+   "y": 800
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "barrel",
+   "x": 610,
+   "y": 801
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "barrel",
+   "x": 609,
+   "y": 802
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "hay",
+   "x": 601,
+   "y": 804
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "hay",
+   "x": 602,
+   "y": 804
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "cart",
+   "x": 608,
+   "y": 804
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "brazier",
+   "x": 605,
+   "y": 803
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "flagpole",
+   "x": 600,
+   "y": 799,
+   "color": "#8a2a2a",
+   "trim": "#d8b858"
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "dummy",
+   "x": 610,
+   "y": 805
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "rack",
+   "x": 609,
+   "y": 805
   }
  ]
 }
