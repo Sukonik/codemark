@@ -1716,6 +1716,30 @@
    },
    "color": "#b8903a",
    "blurb": "A brass compass that always points to Melos Harbor, given as a gift. DRAFT."
+  },
+  {
+   "id": "mara_crimson_clasp",
+   "name": "Mara's Crimson Clasp",
+   "slot": "ring",
+   "tier": "epic",
+   "stat": {
+    "damage": 1,
+    "maxHp": 10
+   },
+   "color": "#c8202a",
+   "blurb": "A crimson clasp from the Crimson Blade's cloak, given as a gift. DRAFT."
+  },
+  {
+   "id": "raina_tidestone",
+   "name": "Raina's Tidestone",
+   "slot": "jewelry",
+   "tier": "epic",
+   "stat": {
+    "maxHp": 8,
+    "light": 10
+   },
+   "color": "#4a7ad8",
+   "blurb": "A small blue stone on a cord that hums near runes, given as a gift. DRAFT."
   }
  ],
  "slots": [

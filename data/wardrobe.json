@@ -1763,6 +1763,285 @@
      "trim": "#1a1a22"
     }
    }
+  },
+  {
+   "id": "mara_plate",
+   "set": "casual",
+   "name": "Mara's crimson plate",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_mara_plate",
+   "price": 0,
+   "color": "#c8202a",
+   "blurb": "Mara's crimson plate. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "mara_ironpetal",
+   "costume": {
+    "top": "corset",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "overskirt",
+    "legs": "thighhigh",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "pauldron",
+     "bracers"
+    ],
+    "col": {
+     "top": "#c8202a",
+     "skirt": "#8a1a22",
+     "legs": "#2a2a32",
+     "boots": "#3a2a2a",
+     "cloak": "#2a1a1a",
+     "sleeves": "#c8ccd8",
+     "trim": "#c8ccd8"
+    }
+   }
+  },
+  {
+   "id": "mara_festival",
+   "set": "casual",
+   "name": "Mara's festival dress",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_mara_festival",
+   "price": 0,
+   "color": "#d8a830",
+   "blurb": "Mara's festival dress. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "mara_ironpetal",
+   "costume": {
+    "top": "bodice",
+    "shoulders": "covered",
+    "sleeves": "none",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "obi",
+     "flower"
+    ],
+    "col": {
+     "top": "#c8202a",
+     "skirt": "#c8202a",
+     "legs": "#c8202a",
+     "boots": "#3a2a2a",
+     "cloak": "#2a1a1a",
+     "sleeves": "#c8202a",
+     "trim": "#e8c15a"
+    }
+   }
+  },
+  {
+   "id": "mara_sparring",
+   "set": "casual",
+   "name": "Mara's sparring gear",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_mara_sparring",
+   "price": 0,
+   "color": "#8a8a94",
+   "blurb": "Mara's sparring gear. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "mara_ironpetal",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "none",
+    "legs": "stockings",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "headband",
+     "bandages"
+    ],
+    "col": {
+     "top": "#8a8a94",
+     "skirt": "#8a8a94",
+     "legs": "#3a3a44",
+     "boots": "#3a2a2a",
+     "cloak": "#2a2a32",
+     "sleeves": "#8a8a94",
+     "trim": "#c8202a"
+    }
+   }
+  },
+  {
+   "id": "mara_road",
+   "set": "casual",
+   "name": "Mara's road leathers",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_mara_road",
+   "price": 0,
+   "color": "#6a4a2a",
+   "blurb": "Mara's road leathers. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "mara_ironpetal",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "tunic",
+    "legs": "stockings",
+    "boots": "tall",
+    "cloak": "short",
+    "extras": [
+     "bracers",
+     "pendant"
+    ],
+    "col": {
+     "top": "#6a4a2a",
+     "skirt": "#54381e",
+     "legs": "#3a2a22",
+     "boots": "#3a2a1a",
+     "cloak": "#8a1a22",
+     "sleeves": "#6a4a2a",
+     "trim": "#c8202a"
+    }
+   }
+  },
+  {
+   "id": "raina_robe",
+   "set": "casual",
+   "name": "Raina's sapphire robe",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_raina_robe",
+   "price": 0,
+   "color": "#1f2c58",
+   "blurb": "Raina's sapphire robe. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "rai_bluewell",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "circlet",
+     "gems"
+    ],
+    "col": {
+     "top": "#1f2c58",
+     "skirt": "#1f2c58",
+     "legs": "#1f2c58",
+     "boots": "#2a2a3a",
+     "cloak": "#1f2c58",
+     "sleeves": "#2f4a8a",
+     "trim": "#cfe4f4"
+    }
+   }
+  },
+  {
+   "id": "raina_scholar",
+   "set": "casual",
+   "name": "Raina's scholar's vest",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_raina_scholar",
+   "price": 0,
+   "color": "#f4f0e8",
+   "blurb": "Raina's scholar's vest. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "rai_bluewell",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "overskirt",
+    "legs": "stockings",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ribbon",
+     "pendant"
+    ],
+    "col": {
+     "top": "#f4f0e8",
+     "skirt": "#2f4a8a",
+     "legs": "#f4f0e8",
+     "boots": "#2a2a3a",
+     "cloak": "#2a2a3a",
+     "sleeves": "#f4f0e8",
+     "trim": "#1f2c58"
+    }
+   }
+  },
+  {
+   "id": "raina_seaside",
+   "set": "casual",
+   "name": "Raina's seaside dress",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_raina_seaside",
+   "price": 0,
+   "color": "#4ab8c8",
+   "blurb": "Raina's seaside dress. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "rai_bluewell",
+   "costume": {
+    "top": "bodice",
+    "shoulders": "covered",
+    "sleeves": "none",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "flower",
+     "ribbon"
+    ],
+    "col": {
+     "top": "#4ab8c8",
+     "skirt": "#7ad0d8",
+     "legs": "#7ad0d8",
+     "boots": "#c8b898",
+     "cloak": "#2a4a5a",
+     "sleeves": "#4ab8c8",
+     "trim": "#f4f0e8"
+    }
+   }
+  },
+  {
+   "id": "raina_winter",
+   "set": "casual",
+   "name": "Raina's winter cloak",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_raina_winter",
+   "price": 0,
+   "color": "#3a4a7a",
+   "blurb": "Raina's winter cloak. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "rai_bluewell",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "long",
+    "legs": "stockings",
+    "boots": "tall",
+    "cloak": "long",
+    "extras": [
+     "choker"
+    ],
+    "col": {
+     "top": "#3a4a7a",
+     "skirt": "#3a4a7a",
+     "legs": "#1f2c58",
+     "boots": "#3a2a22",
+     "cloak": "#cfe4f4",
+     "sleeves": "#3a4a7a",
+     "trim": "#f4f0e8"
+    }
+   }
   }
  ],
  "shops": {

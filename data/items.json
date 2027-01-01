@@ -5944,6 +5944,78 @@
    "icon": "gem",
    "cat": "cosmetic",
    "blurb": "Malt's black and white parlor outfit. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_mara_plate",
+   "name": "Mara's crimson plate",
+   "value": 0,
+   "color": "#c8202a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Mara's crimson plate. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_mara_festival",
+   "name": "Mara's festival dress",
+   "value": 0,
+   "color": "#d8a830",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Mara's festival dress. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_mara_sparring",
+   "name": "Mara's sparring gear",
+   "value": 0,
+   "color": "#8a8a94",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Mara's sparring gear. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_mara_road",
+   "name": "Mara's road leathers",
+   "value": 0,
+   "color": "#6a4a2a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Mara's road leathers. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_raina_robe",
+   "name": "Raina's sapphire robe",
+   "value": 0,
+   "color": "#1f2c58",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Raina's sapphire robe. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_raina_scholar",
+   "name": "Raina's scholar's vest",
+   "value": 0,
+   "color": "#f4f0e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Raina's scholar's vest. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_raina_seaside",
+   "name": "Raina's seaside dress",
+   "value": 0,
+   "color": "#4ab8c8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Raina's seaside dress. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_raina_winter",
+   "name": "Raina's winter cloak",
+   "value": 0,
+   "color": "#3a4a7a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Raina's winter cloak. Open the Wardrobe tab to wear it."
   }
  ],
  "fishing": {

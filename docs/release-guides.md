@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Mara and Raina Unbound (v0.47.13)
+
+v0.47.13: Mara and Raina Unbound.
+
 ## Goldstone Keep and the Rune Names (v0.47.12)
 
 v0.47.12: Goldstone Keep and the Rune Names.
