@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.11 Fau Walls and Gates** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.11/) · [guide](release-guides.md#fau-walls-and-gates-v04711)) 2027-01-03. v0.47.11: Fau Walls and Gates.
+
 **v0.47.10 Zelt Walls and Gates** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.10/) · [guide](release-guides.md#zelt-walls-and-gates-v04710)) 2027-01-03. v0.47.10: Zelt Walls and Gates.
 
 **v0.47.9 The Platinum Accord** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.9/) · [guide](release-guides.md#the-platinum-accord-v0479)) 2027-01-02. v0.47.9: The Platinum Accord.
@@ -1012,7 +1014,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.10) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.11) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.11** Fau Walls and Gates | 2027-01-03 | Fau walls, moat, bridges and animated gates | [Play](https://sukonik.github.io/codemark/versions/v0.47.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.11/m/) | [source](https://github.com/Sukonik/codemark/commit/a7d97c6) |
 | **v0.47.10** Zelt Walls and Gates | 2027-01-03 | Zelt walls, moat, bridges and animated gates | [Play](https://sukonik.github.io/codemark/versions/v0.47.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.10/m/) | [source](https://github.com/Sukonik/codemark/commit/3d71e77) |
 | **v0.47.9** The Platinum Accord | 2027-01-02 | The Platinum Accord: a branching chain from Jon Timber with four leads and three endings | [Play](https://sukonik.github.io/codemark/versions/v0.47.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.9/m/) | [source](https://github.com/Sukonik/codemark/commit/2ea1068) |
 | **v0.47.8** Mari and Malt Join You | 2027-01-02 | Mari and Malt as followers: perks with growth, gifts, eight private outfits | [Play](https://sukonik.github.io/codemark/versions/v0.47.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.8/m/) | [source](https://github.com/Sukonik/codemark/commit/53a2d91) |

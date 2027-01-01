@@ -35,7 +35,7 @@ for p in WJ.get("pois", []) or []:
     if isinstance(p, dict) and "x" in p and "y" in p: prot.add((p["x"], p["y"]))
 CITIES = [
  dict(id="zelt_walls", name="Zelt", ring=(443, 821, 515, 849), style="stone", color="#c9a25a", shade="#a8823e", trim="#9a2a2a", cap="#e6c878", moat=True),
- # v0.47.11 adds Fau here: dict(id="fau_walls", name="Fau", ring=(737, 821, 809, 869), style="stone", color="#aeb8c8", shade="#8a96ac", trim="#2f4f8a", cap="#d8e0ee", moat=True),
+ dict(id="fau_walls", name="Fau", ring=(737, 821, 809, 869), style="stone", color="#aeb8c8", shade="#8a96ac", trim="#2f4f8a", cap="#d8e0ee", moat=True),
 ]
 SIDES = [("north", 0, -1), ("south", 0, 1), ("west", -1, 0), ("east", 1, 0)]
 out = []

@@ -1,0 +1,127 @@
+{
+ "_note": "v0.46.29 (DRAFT). Royal progression is PREPARED here and not started: nothing below begins a coronation, the Southern Ultimatum or any sovereignty. The pathways and gates follow docs/plans/kingdom-10-markmel-crowns.md.",
+ "courtyard": [
+  404,
+  713,
+  418,
+  717
+ ],
+ "lockedRooms": {
+  "mk_royal_chambers": "royalChambersOpen",
+  "mk_treasury": "treasuryOpen",
+  "mk_war_room": "warRoomOpen"
+ },
+ "endorsements": {
+  "reno_cutman": {
+   "flag": "endorsedReno",
+   "fee": 1500,
+   "cost": 500
+  },
+  "ivan_arowknee": {
+   "flag": "endorsedIvan",
+   "fee": 1500,
+   "cost": 500
+  }
+ },
+ "defenders": {
+  "talia_coontree": {
+   "flag": "taliaLegacy",
+   "weapons": [
+    "riftward_bulwark",
+    "riftbreaker_spear"
+   ],
+   "quest": "missing_defenders"
+  }
+ },
+ "pathways": {
+  "knight": {
+   "needs": [
+    "maxKinship:queen_mari_melos"
+   ],
+   "status": "prepared"
+  },
+  "king_with_mari": {
+   "needs": [
+    "endorsedReno",
+    "endorsedIvan",
+    "romance:queen_mari_melos",
+    "goldUnionRing"
+   ],
+   "status": "prepared"
+  },
+  "king_with_malt": {
+   "needs": [
+    "romance:princess_malt_melos",
+    "reno_cutman",
+    "ivan_arowknee"
+   ],
+   "status": "prepared"
+  },
+  "emperor": {
+   "needs": [
+    "rachel_greenstone",
+    "queen_mari_melos",
+    "princess_malt_melos",
+    "fourGuardAllegiances"
+   ],
+   "status": "prepared"
+  },
+  "political_ascension": {
+   "needs": [
+    "caseLedgerDone",
+    "casePalaceDone",
+    "caseCurtainDone"
+   ],
+   "status": "prepared"
+  }
+ },
+ "court": {
+  "chancellor": "edmund_crestwell",
+  "courtMage": "lysa_moonveil",
+  "physician": "elric_salvewick",
+  "treasurer": "corliss_coinwright",
+  "historian": "odilia_quillmark",
+  "steward": "steward_percy_vane",
+  "guardCaptain": "captain_alda_stone",
+  "messenger": "dalan_wrenfield",
+  "blacksmith": "brann_hammerfield",
+  "strategist": "rachel_greenstone"
+ },
+ "householdStatuses": {
+  "_note": "Political and household classifications only (the same framework in Markmel, Fau and Zelt). Planned for the royal releases; not active yet.",
+  "mistress": {
+   "loyalty": "the player personally",
+   "privileges": [
+    "royal protection",
+    "estate ownership eligibility"
+   ],
+   "rank": 2
+  },
+  "courtesan": {
+   "loyalty": "the court and the sovereign",
+   "privileges": [
+    "palace accommodation",
+    "limited royal privileges"
+   ],
+   "rank": 1
+  },
+  "royal_advisor": {
+   "loyalty": "the government",
+   "privileges": [
+    "Council participation"
+   ]
+  },
+  "noblewoman": {
+   "loyalty": "independent",
+   "privileges": [
+    "property without royal authority"
+   ]
+  },
+  "exile": {
+   "loyalty": "independent",
+   "privileges": [
+    "relocation outside the kingdom"
+   ]
+  }
+ }
+}

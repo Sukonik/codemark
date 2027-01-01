@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Fau Walls and Gates (v0.47.11)
+
+v0.47.11: Fau Walls and Gates.
+
 ## Zelt Walls and Gates (v0.47.10)
 
 v0.47.10: Zelt Walls and Gates.
