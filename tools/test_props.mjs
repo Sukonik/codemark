@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const rd = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const PR = rd('data/props.json'), W = rd('data/world.json'), P = rd('data/platinum.json'), N = rd('data/npcs.json').npcs, F = rd('data/followers.json').followers;
 const src = fs.readFileSync(new URL('../js/props.js', import.meta.url), 'utf8');
-const kinds = [...src.matchAll(/^  (\w+): \[\d+, \d+,/gm)].map(m => m[1]); assert.ok(kinds.length >= 18, 'prop kinds drawn in code');
+const kinds = [...src.matchAll(/^  (\w+): \[\d+, \d+,/gm)].map(m => m[1]); assert.ok(kinds.length >= 24, 'prop kinds drawn in code');
 const floors = ['planks', 'carpet', 'cobble', 'sand', 'straw', 'slate'];
 const signs = new Set(P.signs.map(s => s.x + ',' + s.y)), foot = new Set(); for (const b of W.buildings) for (let y = b.y; y <= b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) foot.add(x + ',' + y);
 for (const p of PR.props) { assert.ok(kinds.includes(p.k), 'known kind ' + p.k); assert.ok(!signs.has(p.x + ',' + p.y) && !foot.has(p.x + ',' + p.y), `${p.k} ${p.x},${p.y} is clear of signs and buildings`); assert.ok(p.x >= 0 && p.y >= 0 && p.y < W.rows.length && p.x < W.rows[0].length); }

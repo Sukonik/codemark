@@ -39,7 +39,7 @@ import { guard, onNotice } from './errors.js';
 import { setupDungeons, bossArtSteps, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
 import { makeCityWalls } from './citywalls.js';
-import { makeDressing } from './props.js';
+import { makeDressing, ensureKind } from './props.js';
 const T = 32;
 const SPAWN_RANGE = 1900, DESPAWN_RANGE = 2700;   // pixels (about 59 and 84 tiles): ordinary enemies appear within the first and are removed beyond the second
 export const TALK_FIRST = 26, TALK_MET = 42;   // pixels: about 0.8 tile for strangers, 1.3 tiles once met
@@ -998,7 +998,7 @@ export class WorldScene extends Phaser.Scene {
     if (!Number.isFinite(tx + ty) || !Number.isFinite(this.lumenOrb.x + this.lumenOrb.y)) { tx = S.pos.x - 13; ty = S.pos.y - 36; this.lumenOrb.x = tx; this.lumenOrb.y = ty; }   // never let the light fall to the map corner
     if (Math.hypot(this.lumenOrb.x - tx, this.lumenOrb.y - ty) > 40) { this.lumenOrb.x = tx; this.lumenOrb.y = ty; }
     if (this.bubbles) for (const bb of this.bubbles) bb.t.setPosition(bb.n.s.x, bb.n.s.y - 58);
-    if (this.sailing || this.swimming) this.checkToll(); this.checkGate(); if (this.propsCtl) this.propsCtl.update(time); if (this.cityWalls && time > (this._cwAt || 0)) { this._cwAt = time + 120; this.cityWalls.update(G.S.pos.x, G.S.pos.y, m => toast(m, '')); }   // v0.31: the Tidegate chain stops boats too; v0.42: and swimmers
+    if (this.sailing || this.swimming) this.checkToll(); this.checkGate(); if (this.propsCtl) this.propsCtl.update(time); if (this.cityWalls && time > (this._cwAt || 0)) { this._cwAt = time + 120; this.cityWalls.update(G.S.pos.x, G.S.pos.y, m => toast(m, ''), G.isNight(), this.time.now); }   // v0.31: the Tidegate chain stops boats too; v0.42: and swimmers
     this.updateSwim(time, 0);
     if (this.sailing) { const rock = Math.sin(time / 420) * 1.5; this.boatImg.setPosition(S.pos.x, S.pos.y + 8 + rock).setDepth(S.pos.y - 1); this.player.y -= 4 - rock * 0.3; }
     const ns = G.nearestSecret(S.pos.x, S.pos.y, 170);                  // Lumen pulses purple when a secret box is close (stronger the nearer it is)
@@ -1635,7 +1635,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'psign' && t.ref.dynamic === 'kunai') { const L = G.kunaiRosterLines(); return dialog(L.map((l, i) => [i ? '' : t.ref.title, l])); }
     if (t.kind === 'psign' && t.ref.school) return this.schoolSign(t.ref);   // v0.47.1 the Golden Martial Schools
     if (t.kind === 'psign' && t.ref.tournament) return this.tournamentSign(t.ref);
-    if (t.kind === 'psign') { const sg = t.ref; if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); if (sg.night && !G.isNight()) return dialog([[sg.title, sg.dayText || 'There is nothing to see here in the daylight.']]); { const LN = [...sg.lines, ...(sg.altFlag && G.S.flags[sg.altFlag] ? sg.altLines || [] : [])]; return dialog([[sg.title, LN[0]], ['', LN.slice(1).join(' ')]], () => { if (sg.train || sg.restore) { const r = G.riftTrain(sg); toast(r.ok ? (sg.toast || 'Trained.') : r.why === 'gold' ? `That costs ${sg.fee} gold.` : 'You have done that here today. Come back tomorrow.', r.ok ? 'gold' : 'good'); refreshHud(); } if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; for (const [k, n] of Object.entries(sg.give || {})) G.give(k, n); G.logEvent(sg.give ? `Found: ${sg.title}` : `Read ${sg.title}`); G.questWaitCheck(); G.autosave(); refreshQuest(); toast(sg.toast || 'The log is saved on your device.', 'gold'); } }); } }
+    if (t.kind === 'psign') { const sg = t.ref; if (sg.hold) { const m = this.cityWalls?.hold(sg.hold, this.time.now); if (m) toast(m, 'good'); return; } if (sg.needFlag && !G.S.flags[sg.needFlag]) return dialog([[sg.title, sg.needText || 'It does nothing for you.']]); if (sg.night && !G.isNight()) return dialog([[sg.title, sg.dayText || 'There is nothing to see here in the daylight.']]); { const LN = [...sg.lines, ...(sg.altFlag && G.S.flags[sg.altFlag] ? sg.altLines || [] : [])]; return dialog([[sg.title, LN[0]], ['', LN.slice(1).join(' ')]], () => { if (sg.train || sg.restore) { const r = G.riftTrain(sg); toast(r.ok ? (sg.toast || 'Trained.') : r.why === 'gold' ? `That costs ${sg.fee} gold.` : 'You have done that here today. Come back tomorrow.', r.ok ? 'gold' : 'good'); refreshHud(); } if (sg.setFlag && !G.S.flags[sg.setFlag]) { G.S.flags[sg.setFlag] = true; for (const [k, n] of Object.entries(sg.give || {})) G.give(k, n); G.logEvent(sg.give ? `Found: ${sg.title}` : `Read ${sg.title}`); G.questWaitCheck(); G.autosave(); refreshQuest(); toast(sg.toast || 'The log is saved on your device.', 'gold'); } }); } }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
@@ -3384,7 +3384,7 @@ export class WorldScene extends Phaser.Scene {
       if (id === 'x') return; const r = G.pavilionService(p.id, id); if (!r.ok) return toast(r.msg, ''); this.cameras.main.flash(120, 200, 235, 255); dialog([[att, r.msg]], () => { if (r.bonded) toast('Your followers warm to you.', 'good'); refreshHud(); });
     });
   }
-  makeSigns() { this.signSprites = {}; this.lanterns = []; for (const sg of this.allSigns()) { const lan = sg.look === 'lantern', im = this.add.image(sg.x * T + 16, sg.y * T + 30, lan ? 'lantern_cold' : 'sign_island').setOrigin(0.5, 1).setDepth(sg.y * T + 30); this.signSprites[sg.id] = im; if (sg.away) im.setVisible(false); if (lan) { const gl = this.add.image(sg.x * T + 16, sg.y * T - 8, 'lantern_glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(sg.y * T + 31).setVisible(false); this.lanterns.push([sg, im, gl]); } } }
+  makeSigns() { this.signSprites = {}; this.lanterns = []; for (const sg of this.allSigns()) { const lan = sg.look === 'lantern', gk = sg.kind && ensureKind(this, sg.kind, sg), im = this.add.image(sg.x * T + 16, sg.y * T + 30, lan ? 'lantern_cold' : gk || 'sign_island').setOrigin(0.5, 1).setDepth(sg.y * T + 30); this.signSprites[sg.id] = im; if (sg.away) im.setVisible(false); if (lan) { const gl = this.add.image(sg.x * T + 16, sg.y * T - 8, 'lantern_glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(sg.y * T + 31).setVisible(false); this.lanterns.push([sg, im, gl]); } } }
   pushStone(st) {
     const S = G.S; if (S.flags[st.flag]) return; S.flags[st.flag] = true; this.cooldown = 600;
     this.tweens.add({ targets: st.s, x: st.s.x + 34, duration: 650, ease: 'Sine.easeInOut', onComplete: () => st.s.destroy() }); this.cameras.main.shake(300, 0.002);

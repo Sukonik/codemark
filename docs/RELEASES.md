@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.16 Gates, Guards and Drawbridges** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.16/) · [guide](release-guides.md#gates-guards-and-drawbridges-v04716)) 2027-01-07. v0.47.16: Gates, Guards and Drawbridges.
+
 **v0.47.15 The Rift Guild Guardians** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.15/) · [guide](release-guides.md#the-rift-guild-guardians-v04715)) 2027-01-06. v0.47.15: The Rift Guild Guardians.
 
 **v0.47.14 Siara and Yu Unbound** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.14/) · [guide](release-guides.md#siara-and-yu-unbound-v04714)) 2027-01-05. v0.47.14: Siara and Yu Unbound.
@@ -1022,7 +1024,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.15) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.16) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.16** Gates, Guards and Drawbridges | 2027-01-07 | Drawbridges, night closing, guards, levers, Markmel walls and the Frontier Palisade | [Play](https://sukonik.github.io/codemark/versions/v0.47.16/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.16/m/) | [source](https://github.com/Sukonik/codemark/commit/91e19aa) |
 | **v0.47.15** The Rift Guild Guardians | 2027-01-06 | Rift Guild Guardians: outfits, talents, gifts and grounds | [Play](https://sukonik.github.io/codemark/versions/v0.47.15/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.15/m/) | [source](https://github.com/Sukonik/codemark/commit/5c73df3) |
 | **v0.47.14** Siara and Yu Unbound | 2027-01-05 | Siara and Yu: outfits, latent talents, gifts | [Play](https://sukonik.github.io/codemark/versions/v0.47.14/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.14/m/) | [source](https://github.com/Sukonik/codemark/commit/ced90d8) |
 | **v0.47.13** Mara and Raina Unbound | 2027-01-05 | Mara and Raina: outfits, latent talents that awaken while traveling together, gifts | [Play](https://sukonik.github.io/codemark/versions/v0.47.13/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.13/m/) | [source](https://github.com/Sukonik/codemark/commit/98c149b) |
