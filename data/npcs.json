@@ -7163,7 +7163,130 @@
     "bread"
    ],
    "proposed": true,
-   "tags": "original fantasy RPG Gate roster character, proposed"
+   "tags": "original fantasy RPG Gate roster character, proposed",
+   "questChain": [
+    "cobra_ledger"
+   ],
+   "quest": "cobra_ledger",
+   "stages": [
+    {
+     "id": "cobra_ledger_decide",
+     "atQuest": [
+      "cobra_ledger",
+      4
+     ],
+     "unless": [
+      "cbDone"
+     ],
+     "prompt": "Pell took the stock for his sister. What do you tell Asu Vexley?",
+     "lines": [
+      [
+       "Asu Vexley",
+       "You have a face that says you know. Say it, and then I will decide whether to break a heart or a habit."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "punish",
+       "label": "Tell her everything",
+       "sub": "The guild's rule is the rule",
+       "set": [
+        "cbDone",
+        "cbPunish"
+       ],
+       "reward": 150,
+       "log": "Told Asu that Pell took the stock",
+       "lines": [
+        [
+         "Asu Vexley",
+         "A Cobra does not steal from a Cobra. Pell will work the storeroom for a season and pay back every arrow. Harshness is a kind of respect, and he will learn that."
+        ]
+       ]
+      },
+      {
+       "id": "forgive",
+       "label": "Ask her for mercy",
+       "sub": "Help his sister, forgive the boy",
+       "set": [
+        "cbDone",
+        "cbForgive"
+       ],
+       "reward": 250,
+       "log": "Asked Asu to forgive Pell",
+       "lines": [
+        [
+         "Asu Vexley",
+         "A sick child and a frightened boy. I am not a monster, only a tired woman with a sword. The oil and bedding are his. The fever is ours to pay for."
+        ]
+       ]
+      },
+      {
+       "id": "recruit",
+       "label": "Offer him a real place",
+       "sub": "Make Pell a full member with a stipend",
+       "set": [
+        "cbDone",
+        "cbRecruit"
+       ],
+       "reward": 350,
+       "log": "Suggested Asu make Pell a full Cobra",
+       "lines": [
+        [
+         "Asu Vexley",
+         "A stipend and a sword? He has never won a spar. He will fall a great deal. But he stole to feed a family and that is a kind of courage, and I can use it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cobra_ledger_offer",
+     "if": [],
+     "unless": [
+      "cbStarted"
+     ],
+     "prompt": "Asu's guild is short on supplies and she does not like it. Will you look into it?",
+     "lines": [
+      [
+       "Asu Vexley",
+       "Cobra Guild. We answer to nobody, which includes auditors. Something in this hall is walking off with our stock and I do not know who."
+      ],
+      [
+       "Asu Vexley",
+       "Vesk counts. Nix watches. Pell cleans. One of them knows more than they say. Find out which, quietly, before I do it loudly."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Look into it",
+       "sub": "Starts The Cobra's Ledger",
+       "set": [
+        "cbStarted"
+       ],
+       "startQuest": "cobra_ledger",
+       "log": "Took on The Cobra's Ledger",
+       "lines": [
+        [
+         "Asu Vexley",
+         "Good. Ask Vesk for the ledger first. He keeps it the way I keep a sword: sharp and ready."
+        ]
+       ]
+      },
+      {
+       "id": "later",
+       "label": "Not yet",
+       "sub": "They will ask again",
+       "lines": [
+        [
+         "Asu Vexley",
+         "Come back when you have the time. The stock will still be missing."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "nora_valcrest",
@@ -24505,6 +24628,46 @@
    "tags": "original fantasy RPG Kingdom 10",
    "stages": [
     {
+     "if": [
+      "rpPublish"
+     ],
+     "unless": [
+      "rpPublish_said_steward_percy_vane"
+     ],
+     "set": [
+      "rpPublish_said_steward_percy_vane"
+     ],
+     "lines": [
+      [
+       "Percy Vane",
+       "The gift ledger will carry a correction. I will sign it myself. It is time somebody did."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "ray_painted_out",
+      2
+     ],
+     "unless": [
+      "rpGifts"
+     ],
+     "set": [
+      "rpGifts"
+     ],
+     "lines": [
+      [
+       "Percy Vane",
+       "The palace paid a Zelt counting house a very large sum that winter. The entry says: for the silence of a family. It does not say whose."
+      ],
+      [
+       "Percy Vane",
+       "The counting house is the same one on the forged page Ray showed you. Someone has been tidying for fifty years."
+      ]
+     ],
+     "log": "Found a payment for a family's silence"
+    },
+    {
      "atQuest": [
       "palace_conspiracy",
       1
@@ -24593,6 +24756,80 @@
    ],
    "tags": "original fantasy RPG Kingdom 10",
    "stages": [
+    {
+     "if": [
+      "mqYard"
+     ],
+     "unless": [
+      "mqYard_said_captain_alda_stone"
+     ],
+     "set": [
+      "mqYard_said_captain_alda_stone"
+     ],
+     "lines": [
+      [
+       "Captain Alda Stone",
+       "A dry yard, a roof and a promise. You have made fifty knights very loyal to somebody who is not even a knight."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "mqWall"
+     ],
+     "unless": [
+      "mqWall_said_captain_alda_stone"
+     ],
+     "set": [
+      "mqWall_said_captain_alda_stone"
+     ],
+     "lines": [
+      [
+       "Captain Alda Stone",
+       "I heard. The yard floods another year. I will not complain in front of the recruits. I will complain to you, later, over tea."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "mqSplit"
+     ],
+     "unless": [
+      "mqSplit_said_captain_alda_stone"
+     ],
+     "set": [
+      "mqSplit_said_captain_alda_stone"
+     ],
+     "lines": [
+      [
+       "Captain Alda Stone",
+       "The recruits will get a drained yard and no roof. I will take it. The Queen listened, which is rarer than a full purse."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "mari_quiet_hour",
+      2
+     ],
+     "unless": [
+      "mqAcademy"
+     ],
+     "set": [
+      "mqAcademy"
+     ],
+     "lines": [
+      [
+       "Captain Alda Stone",
+       "The old yard floods every spring. Recruits train in two feet of water and call it character. It is not character, it is a cold."
+      ],
+      [
+       "Captain Alda Stone",
+       "Fund us fully and Markmel has fifty knights who can swim in armor. Fund us half and we will still march. I would rather be honest than dramatic."
+      ]
+     ],
+     "log": "Heard the Academy's case"
+    },
     {
      "atQuest": [
       "champions_justice",
@@ -24817,6 +25054,80 @@
    "tags": "original fantasy RPG Kingdom 10",
    "stages": [
     {
+     "if": [
+      "mqYard"
+     ],
+     "unless": [
+      "mqYard_said_rector_aldous_penn"
+     ],
+     "set": [
+      "mqYard_said_rector_aldous_penn"
+     ],
+     "lines": [
+      [
+       "Rector Aldous Penn",
+       "The yard. I will fix the wall with committee money and bad temper. I will also remember who advised this."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "mqWall"
+     ],
+     "unless": [
+      "mqWall_said_rector_aldous_penn"
+     ],
+     "set": [
+      "mqWall_said_rector_aldous_penn"
+     ],
+     "lines": [
+      [
+       "Rector Aldous Penn",
+       "The whole wall. You have a gift for hearing what a city needs. I will not forget it, and neither will forty families."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "mqSplit"
+     ],
+     "unless": [
+      "mqSplit_said_rector_aldous_penn"
+     ],
+     "set": [
+      "mqSplit_said_rector_aldous_penn"
+     ],
+     "lines": [
+      [
+       "Rector Aldous Penn",
+       "Half the wall. Well. Half is more than the Council expected, and less than the Council wanted. I will say it is adequate and not say how much I hate that word."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "mari_quiet_hour",
+      3
+     ],
+     "unless": [
+      "mqCouncil"
+     ],
+     "set": [
+      "mqCouncil"
+     ],
+     "lines": [
+      [
+       "Rector Aldous Penn",
+       "The harbor wall has three cracks I can put my hand in. One winter storm and the lower quay floods. That is forty families and the fish market."
+      ],
+      [
+       "Rector Aldous Penn",
+       "I am not against the knights. I am against a dry yard and a wet city. Tell Mari that, in whichever words she prefers."
+      ]
+     ],
+     "log": "Heard the Council's case"
+    },
+    {
      "atQuest": [
       "palace_conspiracy",
       10
@@ -24903,7 +25214,66 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10"
+   "tags": "original fantasy RPG Kingdom 10",
+   "stages": [
+    {
+     "if": [
+      "mtBoth"
+     ],
+     "unless": [
+      "mtBoth_said_tobin_oarsley"
+     ],
+     "set": [
+      "mtBoth_said_tobin_oarsley"
+     ],
+     "lines": [
+      [
+       "Tobin Oarsley",
+       "A lantern that goes out in the second act, with no reason given? The quay will know what that means. Well done."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "mtLegend"
+     ],
+     "unless": [
+      "mtLegend_said_tobin_oarsley"
+     ],
+     "set": [
+      "mtLegend_said_tobin_oarsley"
+     ],
+     "lines": [
+      [
+       "Tobin Oarsley",
+       "The old sailors will grumble. The children will cry at the lighthouse. The sea gets the blame and it has broad shoulders."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "malt_tide_play",
+      2
+     ],
+     "unless": [
+      "mtQuay"
+     ],
+     "set": [
+      "mtQuay"
+     ],
+     "lines": [
+      [
+       "Tobin Oarsley",
+       "Every child on the quay knows the Errand as the ferry the sea took. Every old sailor knows the sea did not take it. It was taken, by people with a reason to be quiet."
+      ],
+      [
+       "Tobin Oarsley",
+       "If the play says the sea did it, the old sailors will walk out. If it says more than that, somebody powerful will walk in."
+      ]
+     ],
+     "log": "Heard the quay's memory of the Errand"
+    }
+   ]
   },
   {
    "id": "nell_brinewood",
@@ -25662,6 +26032,126 @@
    "tags": "original fantasy RPG Kingdom 10",
    "stages": [
     {
+     "id": "mari_quiet_hour_decide",
+     "atQuest": [
+      "mari_quiet_hour",
+      4
+     ],
+     "unless": [
+      "mqDone"
+     ],
+     "prompt": "You have heard the Treasurer, the Academy and the Council. What do you tell Queen Mari?",
+     "lines": [
+      [
+       "Queen Mari Melos",
+       "Well? Tell me what you heard. The version you would tell a friend, not a courtier."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "split",
+       "label": "Split the purse",
+       "sub": "Half a wall and half a yard",
+       "set": [
+        "mqDone",
+        "mqSplit"
+       ],
+       "reward": 150,
+       "log": "Advised Mari to split the purse",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "Half a wall and half a yard. Everyone will be annoyed and everyone will be served. That is what a kingdom looks like from the inside."
+        ]
+       ]
+      },
+      {
+       "id": "wall",
+       "label": "Repair the harbor wall first",
+       "sub": "The city before the yard",
+       "set": [
+        "mqDone",
+        "mqWall"
+       ],
+       "reward": 250,
+       "log": "Advised Mari to repair the harbor wall",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "The wall. Yes. Families first, drill second. I will tell Alda myself, in person, before the bell rings."
+        ]
+       ]
+      },
+      {
+       "id": "yard",
+       "label": "Build the Academy yard first",
+       "sub": "Knights first, the wall next year",
+       "set": [
+        "mqDone",
+        "mqYard"
+       ],
+       "reward": 250,
+       "log": "Advised Mari to build the Academy yard",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "The yard. Brave, and I can defend it, but I will have to knock on forty doors to do so. I will start tomorrow."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mari_quiet_hour_offer",
+     "if": [
+      "mariCrownSpeech",
+      "mariEmptyFrame"
+     ],
+     "unless": [
+      "mqStarted"
+     ],
+     "prompt": "Queen Mari has a quiet hour before Crown Day and a problem she cannot settle alone. Will you help?",
+     "lines": [
+      [
+       "Queen Mari Melos",
+       "The Council wants the harbor wall repaired. The Knights' Academy wants a new training yard. There is money for one, and both sides are sure I already decided."
+      ],
+      [
+       "Queen Mari Melos",
+       "I have not. I would like someone who is not afraid of me to go and listen, then tell me what they heard."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Listen for her",
+       "sub": "Starts The Queen's Quiet Hour",
+       "set": [
+        "mqStarted"
+       ],
+       "startQuest": "mari_quiet_hour",
+       "log": "Took on The Queen's Quiet Hour",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "Thank you. Start with the numbers. Corliss Coinwright keeps them, and keeps them honest, which is a nuisance to everyone."
+        ]
+       ]
+      },
+      {
+       "id": "later",
+       "label": "Not yet",
+       "sub": "They will ask again",
+       "lines": [
+        [
+         "Queen Mari Melos",
+         "Crown Day will not wait forever, but I can."
+        ]
+       ]
+      }
+     ]
+    },
+    {
      "atQuest": [
       "palace_conspiracy",
       5
@@ -26225,7 +26715,8 @@
    ],
    "questChain": [
     "mari_crown_day",
-    "mari_empty_frame"
+    "mari_empty_frame",
+    "mari_quiet_hour"
    ],
    "quest": "mari_crown_day"
   },
@@ -26251,6 +26742,126 @@
    ],
    "tags": "original fantasy RPG Kingdom 10",
    "stages": [
+    {
+     "id": "malt_tide_play_decide",
+     "atQuest": [
+      "malt_tide_play",
+      4
+     ],
+     "unless": [
+      "mtDone"
+     ],
+     "prompt": "Three people, three endings. What do you tell Princess Malt?",
+     "lines": [
+      [
+       "Princess Malt Melos",
+       "You know the facts, the feeling and the danger. Tell me how the Gull's Errand ends on my stage."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "truth",
+       "label": "The whole truth",
+       "sub": "Name the quiet hand and risk the stage",
+       "set": [
+        "mtDone",
+        "mtTruth"
+       ],
+       "reward": 250,
+       "log": "Advised Malt to stage the whole truth",
+       "lines": [
+        [
+         "Princess Malt Melos",
+         "The truth, then. It may close after one night. One night of the truth is worth a season of comfortable lies."
+        ]
+       ]
+      },
+      {
+       "id": "legend",
+       "label": "A kind legend",
+       "sub": "The sea took it; the harbor mourns",
+       "set": [
+        "mtDone",
+        "mtLegend"
+       ],
+       "reward": 150,
+       "log": "Advised Malt to stage a gentle legend",
+       "lines": [
+        [
+         "Princess Malt Melos",
+         "A legend, a lighthouse and a lantern that is never put out. It is kinder than the truth and it will run for years. I will know what I left out."
+        ]
+       ]
+      },
+      {
+       "id": "both",
+       "label": "A play with a hidden second meaning",
+       "sub": "A legend on the surface, the truth for those who look",
+       "set": [
+        "mtDone",
+        "mtBoth"
+       ],
+       "reward": 300,
+       "log": "Advised Malt to stage a play with a hidden meaning",
+       "lines": [
+        [
+         "Princess Malt Melos",
+         "A legend on the surface and a stage direction that only sailors will understand. Clever. Dangerous in a quieter way. I like it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "malt_tide_play_offer",
+     "if": [
+      "maltLedger",
+      "maltTheatre"
+     ],
+     "unless": [
+      "mtStarted"
+     ],
+     "prompt": "Malt has the theatre's yes and a play with a tide in it. She needs help finding out how it ends. Will you help?",
+     "lines": [
+      [
+       "Princess Malt Melos",
+       "The impresario said yes and now everyone has opinions. The historian says it must be accurate. The ferryman says it must be kind. The playwright says it must be good."
+      ],
+      [
+       "Princess Malt Melos",
+       "I would like all three, and I suspect I can have two. Will you find out which two?"
+      ]
+     ],
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Help with the ending",
+       "sub": "Starts The Tide Play",
+       "set": [
+        "mtStarted"
+       ],
+       "startQuest": "malt_tide_play",
+       "log": "Took on The Tide Play",
+       "lines": [
+        [
+         "Princess Malt Melos",
+         "Start with the historian. Odilia will tell you what happened. She will not tell you what it meant."
+        ]
+       ]
+      },
+      {
+       "id": "later",
+       "label": "Not yet",
+       "sub": "They will ask again",
+       "lines": [
+        [
+         "Princess Malt Melos",
+         "The tide comes back. I will too."
+        ]
+       ]
+      }
+     ]
+    },
     {
      "atQuest": [
       "palace_conspiracy",
@@ -26324,7 +26935,8 @@
    ],
    "questChain": [
     "malt_harbor_ledger",
-    "malt_theatre_commission"
+    "malt_theatre_commission",
+    "malt_tide_play"
    ],
    "quest": "malt_harbor_ledger"
   },
@@ -27392,9 +28004,130 @@
     "crown_behind_curtain",
     "southern_fortune",
     "ray_repainted_portrait",
-    "ray_forged_page"
+    "ray_forged_page",
+    "ray_painted_out"
    ],
    "stages": [
+    {
+     "id": "ray_painted_out_decide",
+     "atQuest": [
+      "ray_painted_out",
+      4
+     ],
+     "unless": [
+      "rpDone"
+     ],
+     "prompt": "You hold a name, a payment and a memory. What will you do with them?",
+     "lines": [
+      [
+       "Ray Mercer",
+       "A cousin struck out for marrying, a family paid to be silent, and a man who remembers the snow. What do you want to do with it?"
+      ]
+     ],
+     "choices": [
+      {
+       "id": "publish",
+       "label": "Make it public",
+       "sub": "Tell the Council and let the records be corrected",
+       "set": [
+        "rpDone",
+        "rpPublish"
+       ],
+       "reward": 300,
+       "log": "Chose to publish the painted-out cousin",
+       "lines": [
+        [
+         "Ray Mercer",
+         "Then we put it in the record, in daylight, with names. The Council will not like it. The record will."
+        ]
+       ]
+      },
+      {
+       "id": "restore",
+       "label": "Quietly restore the face",
+       "sub": "Repaint the portrait and say nothing",
+       "set": [
+        "rpDone",
+        "rpRestore"
+       ],
+       "reward": 200,
+       "log": "Chose to quietly restore the cousin's portrait",
+       "lines": [
+        [
+         "Ray Mercer",
+         "A painter, a night and a fresh coat of honest paint. Nobody is embarrassed, and a cousin gets his face back. I can live with that."
+        ]
+       ]
+      },
+      {
+       "id": "bury",
+       "label": "Keep it buried",
+       "sub": "Some doors are better left shut",
+       "set": [
+        "rpDone",
+        "rpBury"
+       ],
+       "reward": 500,
+       "log": "Chose to keep the painted-out cousin buried",
+       "lines": [
+        [
+         "Ray Mercer",
+         "Your call. I will close the file and keep the page in a drawer. Do not thank me. It will not feel like mercy when you think about it later."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ray_painted_out_offer",
+     "if": [
+      "rayPortrait",
+      "rayForgedPage"
+     ],
+     "unless": [
+      "rpStarted"
+     ],
+     "prompt": "Ray has traced the painted-out face to a name. He wants your help finishing what the portrait and the forged page started.",
+     "lines": [
+      [
+       "Ray Mercer",
+       "Two small jobs, one large pattern. The portrait was painted over by someone who wanted a cousin forgotten. The Zelt page was forged by someone who wanted a debt forgotten."
+      ],
+      [
+       "Ray Mercer",
+       "Both cousins had the same surname once. I would like to know why it stopped being said."
+      ]
+     ],
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Follow it with Ray",
+       "sub": "Starts The Painted-Out Cousin",
+       "set": [
+        "rpStarted"
+       ],
+       "startQuest": "ray_painted_out",
+       "log": "Took on The Painted-Out Cousin",
+       "lines": [
+        [
+         "Ray Mercer",
+         "Good. Odilia keeps the family trees. Percy Vane keeps the palace's ledger of gifts. Edmund Crestwell keeps his mouth shut, which is its own kind of evidence."
+        ]
+       ]
+      },
+      {
+       "id": "later",
+       "label": "Not yet",
+       "sub": "They will ask again",
+       "lines": [
+        [
+         "Ray Mercer",
+         "I will keep the file open. Files are patient."
+        ]
+       ]
+      }
+     ]
+    },
     {
      "if": [
       "caseLanternDone",
@@ -28420,6 +29153,63 @@
    ],
    "stages": [
     {
+     "if": [
+      "mtBoth"
+     ],
+     "unless": [
+      "mtBoth_said_dalan_wrenfield"
+     ],
+     "set": [
+      "mtBoth_said_dalan_wrenfield"
+     ],
+     "lines": [
+      [
+       "Dalan Wrenfield",
+       "The palace will see a pretty play. The harbor will see a message. I will pretend I saw nothing, which is my best performance."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "mtTruth"
+     ],
+     "unless": [
+      "mtTruth_said_dalan_wrenfield"
+     ],
+     "set": [
+      "mtTruth_said_dalan_wrenfield"
+     ],
+     "lines": [
+      [
+       "Dalan Wrenfield",
+       "I did not tell you anything. If an order comes, I will be looking the other way. Break a leg, Your Highness."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "malt_tide_play",
+      3
+     ],
+     "unless": [
+      "mtPalace"
+     ],
+     "set": [
+      "mtPalace"
+     ],
+     "lines": [
+      [
+       "Dalan Wrenfield",
+       "A sealed order went out the morning after. Someone wanted the Errand's name off the harbor list. It was not the Queen. It was not the Council either. It was a hand I know and will not name."
+      ],
+      [
+       "Dalan Wrenfield",
+       "If the play points at it, the play will be stopped. If it does not, the play will be safe and a little dead."
+      ]
+     ],
+     "log": "Learned what the palace would forget"
+    },
+    {
      "atQuest": [
       "palace_conspiracy",
       9
@@ -28638,6 +29428,31 @@
     "Corliss Coinwright, Royal Treasurer. I count what Markmel has and what Markmel owes, and the second number is always bigger.",
     "A kingdom is a ledger with a flag on it. Nobody likes the ledger, and everybody likes the flag.",
     "If you ever find a coin in the palace that is not in my books, kindly bring it to me. It will be a very interesting day."
+   ],
+   "stages": [
+    {
+     "atQuest": [
+      "mari_quiet_hour",
+      1
+     ],
+     "unless": [
+      "mqFigures"
+     ],
+     "set": [
+      "mqFigures"
+     ],
+     "lines": [
+      [
+       "Corliss Coinwright",
+       "The purse is four thousand, honestly counted. The harbor wall repair is forty-two hundred. The yard is thirty-eight hundred. Nobody can have both and nobody wants to say that aloud."
+      ],
+      [
+       "Corliss Coinwright",
+       "Tell the Queen there is a third figure: twelve hundred for the wall's worst stretch, and the rest to the yard. Half a wall is not nothing. It is not everything either."
+      ]
+     ],
+     "log": "Got the figures from Corliss"
+    }
    ]
   },
   {
@@ -28661,7 +29476,140 @@
     "The Rift Cataclysm filled four volumes. The shelf by the door holds the volume nobody has asked for yet.",
     "History is not what the victors say. It is what the clerks kept, and I keep everything."
    ],
-   "quest": "missing_defenders"
+   "quest": "missing_defenders",
+   "stages": [
+    {
+     "if": [
+      "rpBury"
+     ],
+     "unless": [
+      "rpBury_said_odilia_quillmark"
+     ],
+     "set": [
+      "rpBury_said_odilia_quillmark"
+     ],
+     "lines": [
+      [
+       "Odilia Quillmark",
+       "The tree stays as it is. I will not correct it. I will not forget it either."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "rpRestore"
+     ],
+     "unless": [
+      "rpRestore_said_odilia_quillmark"
+     ],
+     "set": [
+      "rpRestore_said_odilia_quillmark"
+     ],
+     "lines": [
+      [
+       "Odilia Quillmark",
+       "The portrait in the Hall of Crowns has a chin from the right century again. Nobody noticed but me. That is how quiet repairs work."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "rpPublish"
+     ],
+     "unless": [
+      "rpPublish_said_odilia_quillmark"
+     ],
+     "set": [
+      "rpPublish_said_odilia_quillmark"
+     ],
+     "lines": [
+      [
+       "Odilia Quillmark",
+       "The tree will be redrawn with Lio's name restored, in fresh ink and in the open. It is the best work I have done in years."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "ray_painted_out",
+      1
+     ],
+     "unless": [
+      "rpTree"
+     ],
+     "set": [
+      "rpTree"
+     ],
+     "lines": [
+      [
+       "Odilia Quillmark",
+       "A cousin named Lio Melos, a generation back, was struck from the tree the same winter he married into a Zelt house. The tree was redrawn by a steady hand and a very old ink."
+      ],
+      [
+       "Odilia Quillmark",
+       "I do not have his face. I have his name, a date and a note in the margin: by order, not by choice."
+      ]
+     ],
+     "log": "Learned of a cousin struck from the tree"
+    },
+    {
+     "if": [
+      "mtLegend"
+     ],
+     "unless": [
+      "mtLegend_said_odilia_quillmark"
+     ],
+     "set": [
+      "mtLegend_said_odilia_quillmark"
+     ],
+     "lines": [
+      [
+       "Odilia Quillmark",
+       "A legend. I will not stop it. I will add a footnote to the record that nobody will read and somebody will find."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "mtTruth"
+     ],
+     "unless": [
+      "mtTruth_said_odilia_quillmark"
+     ],
+     "set": [
+      "mtTruth_said_odilia_quillmark"
+     ],
+     "lines": [
+      [
+       "Odilia Quillmark",
+       "She will stage it? Then I will bring the record and stand in the wings. Truth should not have to walk out alone."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "malt_tide_play",
+      1
+     ],
+     "unless": [
+      "mtFacts"
+     ],
+     "set": [
+      "mtFacts"
+     ],
+     "lines": [
+      [
+       "Odilia Quillmark",
+       "The Gull's Errand sailed with no cargo declared and one lantern lit. The log says it turned back in a squall. The log is in two handwritings."
+      ],
+      [
+       "Odilia Quillmark",
+       "The second hand is a clerk's. I cannot prove what the first hand wrote, only that someone tidied it."
+      ]
+     ],
+     "log": "Asked Odilia what can be proven"
+    }
+   ]
   },
   {
    "id": "ela_veyrune",
@@ -29036,6 +29984,65 @@
     "Edmund Crestwell, Royal Chancellor. I keep the kingdom's paper moving and its secrets in drawers.",
     "A crown is mostly paperwork with a very good hat. When the time comes, I will see that the paperwork is perfect.",
     "If you need a charter, a pardon or a polite no, come to the Council wing. I write all three in the same hand."
+   ],
+   "stages": [
+    {
+     "if": [
+      "rpBury"
+     ],
+     "unless": [
+      "rpBury_said_edmund_crestwell"
+     ],
+     "set": [
+      "rpBury_said_edmund_crestwell"
+     ],
+     "lines": [
+      [
+       "Edmund Crestwell",
+       "Thank you for not turning over the snow. I cannot say why, and I am grateful."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "rpRestore"
+     ],
+     "unless": [
+      "rpRestore_said_edmund_crestwell"
+     ],
+     "set": [
+      "rpRestore_said_edmund_crestwell"
+     ],
+     "lines": [
+      [
+       "Edmund Crestwell",
+       "Someone repaired something. I will not ask who. I will only say I am glad."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "ray_painted_out",
+      3
+     ],
+     "unless": [
+      "rpName"
+     ],
+     "set": [
+      "rpName"
+     ],
+     "lines": [
+      [
+       "Edmund Crestwell",
+       "I was a boy when that winter happened. I remember the snow and a closed door and a woman who stopped laughing. I will say no more than that, because I do not know more than that."
+      ],
+      [
+       "Edmund Crestwell",
+       "If Ray wants the rest, he will have to choose what to do with it. Some truths repair and some truths burn. I cannot tell you which this is."
+      ]
+     ],
+     "log": "Heard the Chancellor's memory of that winter"
+    }
    ]
   },
   {
@@ -32680,7 +33687,49 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild"
+   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild",
+   "stages": [
+    {
+     "if": [
+      "cbPunish"
+     ],
+     "unless": [
+      "cbPunish_said_vesk_harrowmere"
+     ],
+     "set": [
+      "cbPunish_said_vesk_harrowmere"
+     ],
+     "lines": [
+      [
+       "Vesk Harrowmere",
+       "The ledger balances again, slowly. I will keep the count strict. Some rules keep a guild honest."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "cobra_ledger",
+      1
+     ],
+     "unless": [
+      "cbLedger"
+     ],
+     "set": [
+      "cbLedger"
+     ],
+     "lines": [
+      [
+       "Vesk Harrowmere",
+       "Every item is in, every item is out, and the sums do not balance by exactly what a single person could carry on their back in a night."
+      ],
+      [
+       "Vesk Harrowmere",
+       "I did not take it. I would not. I would, however, understand someone who did if they had a very good reason."
+      ]
+     ],
+     "log": "Read the Cobra stock ledger"
+    }
+   ]
   },
   {
    "id": "lira_coilwright",
@@ -32701,7 +33750,26 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild"
+   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild",
+   "stages": [
+    {
+     "if": [
+      "cbForgive"
+     ],
+     "unless": [
+      "cbForgive_said_lira_coilwright"
+     ],
+     "set": [
+      "cbForgive_said_lira_coilwright"
+     ],
+     "lines": [
+      [
+       "Lira Coilwright",
+       "Asu went soft for a night. I will not tell her I noticed. I will tell everyone else."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "doran_fangmere",
@@ -32722,7 +33790,26 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild"
+   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild",
+   "stages": [
+    {
+     "if": [
+      "cbRecruit"
+     ],
+     "unless": [
+      "cbRecruit_said_doran_fangmere"
+     ],
+     "set": [
+      "cbRecruit_said_doran_fangmere"
+     ],
+     "lines": [
+      [
+       "Doran Fangmere",
+       "The apprentice has a blade. Good. I will teach him to stand his ground, then to take somebody else's."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "nix_adderley",
@@ -32743,7 +33830,32 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild"
+   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild",
+   "stages": [
+    {
+     "atQuest": [
+      "cobra_ledger",
+      2
+     ],
+     "unless": [
+      "cbRoad"
+     ],
+     "set": [
+      "cbRoad"
+     ],
+     "lines": [
+      [
+       "Nix Adderley",
+       "A boy with a satchel goes down the east path at dusk three nights a week. I let him pass. I did not think a Cobra would steal from a Cobra, so I did not follow."
+      ],
+      [
+       "Nix Adderley",
+       "I should have followed. Tell Asu I said so before she asks."
+      ]
+     ],
+     "log": "Learned a boy used the east path at dusk"
+    }
+   ]
   },
   {
    "id": "pell_whitescale",
@@ -32764,7 +33876,83 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild"
+   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild",
+   "stages": [
+    {
+     "if": [
+      "cbRecruit"
+     ],
+     "unless": [
+      "cbRecruit_said_pell_whitescale"
+     ],
+     "set": [
+      "cbRecruit_said_pell_whitescale"
+     ],
+     "lines": [
+      [
+       "Pell Whitescale",
+       "A full Cobra. I have a blade and a stipend and a sister who is better. I have never been so afraid of losing a spar."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "cbForgive"
+     ],
+     "unless": [
+      "cbForgive_said_pell_whitescale"
+     ],
+     "set": [
+      "cbForgive_said_pell_whitescale"
+     ],
+     "lines": [
+      [
+       "Pell Whitescale",
+       "She paid for the physician. I do not know how to thank her. I will fall properly for her all year, if that helps."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "cbPunish"
+     ],
+     "unless": [
+      "cbPunish_said_pell_whitescale"
+     ],
+     "set": [
+      "cbPunish_said_pell_whitescale"
+     ],
+     "lines": [
+      [
+       "Pell Whitescale",
+       "A season in the storeroom. It is fair. It is more than fair. Thank you for telling her in person."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "cobra_ledger",
+      3
+     ],
+     "unless": [
+      "cbPell"
+     ],
+     "set": [
+      "cbPell"
+     ],
+     "lines": [
+      [
+       "Pell Whitescale",
+       "It was me. Please do not shout. My little sister has a fever and the physician wants oil and bedding and I had no coin. I meant to pay it back from my first spar winnings, and I have not won a spar."
+      ],
+      [
+       "Pell Whitescale",
+       "I will accept any punishment. I only ask that somebody look in on her while I take it."
+      ]
+     ],
+     "log": "Heard Pell's confession"
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,72 @@
+{
+ "_note": "v0.45.7 (DRAFT). The Jade Court. Standing grows with gifts to the Chamberlain (one a day) and with deeds; titles come at set standing. Edit numbers here.",
+ "tiers": [
+  {
+   "id": "visitor",
+   "min": 0,
+   "title": "Visitor"
+  },
+  {
+   "id": "friend",
+   "min": 25,
+   "title": "Friend of the Court",
+   "gold": 300
+  },
+  {
+   "id": "guest",
+   "min": 60,
+   "title": "Guest of Honor",
+   "gold": 800
+  },
+  {
+   "id": "merchant",
+   "min": 100,
+   "title": "Honored Merchant of Jade",
+   "gold": 2000,
+   "flag": "jadeHonored"
+  }
+ ],
+ "gifts": {
+  "green_tea": 3,
+  "tea_leaves": 1,
+  "pearl": 6,
+  "honey": 2,
+  "cheese": 1
+ },
+ "bonuses": {
+  "bankOwned": 20,
+  "bankMagnate": 20,
+  "jadeEmpressTold": 15,
+  "platinumSociety": 10,
+  "k9AcrossSeaDone": 5
+ },
+ "text": {
+  "menu": "The Chamberlain's desk. What would you like?",
+  "gift": "Offer a gift",
+  "standing": "Standing at Court: {s}. Title: {t}.{next}",
+  "leave": "Not now",
+  "gave": "Lady Fen accepts the {item} with a small bow. Standing +{n}.",
+  "done": "Lady Fen has already accepted a gift from you today. The Court is patient, not insatiable.",
+  "none": "You have nothing the Court would accept. Tea, pearls, honey and cheese are welcome.",
+  "next": " Next: {t} at {m}.",
+  "top": " You have reached the highest title.",
+  "tier": "The Court now calls you {t}.",
+  "reward": "A purse of {n} gold comes with it."
+ },
+ "signs": [
+  {
+   "id": "sign_signal_archive",
+   "x": 476,
+   "y": 525,
+   "title": "The Signal Archive",
+   "setFlag": "eighthProof",
+   "needFlag": "jumpDrive",
+   "needText": "A brass cabinet of signal logs. Without a device that speaks its language, it is only brass.",
+   "lines": [
+    "Your JumpDrive hums against the cabinet and wakes. Rows of old signal logs unfold on your phone, dated and stamped in a script nobody here wrote.",
+    "The oldest entry reads: Relay eight online. Origin: not Jon. Not Alex. Source unknown, signal strong. Someone else started this, long before either of them.",
+    "A note in the margin, in Jade script: The towers answer anyone who listens. We only listened first."
+   ]
+  }
+ ]
+}
