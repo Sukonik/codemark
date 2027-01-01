@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Siara and Yu Unbound (v0.47.14)
+
+v0.47.14: Siara and Yu Unbound.
+
 ## Mara and Raina Unbound (v0.47.13)
 
 v0.47.13: Mara and Raina Unbound.

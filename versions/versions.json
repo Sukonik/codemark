@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.47.14",
+   "name": "Siara and Yu Unbound",
+   "date": "2027-01-05",
+   "commit": "pending",
+   "summary": "Siara Amberglow and Yu Ashmark complete the Rune Guild set: four private outfits each, a perk that grows with your bond, a gift at affection 60, and four latent talents that awaken only while you travel together (5, 12, 25 and 40 days).",
+   "highlights": [
+    "Siara: Quiet Step, Amber Eye, Trail Sense, Night Volley",
+    "Yu: Steady Hand, Runecraft, Silver Guard, Spellblade Unbound",
+    "Four private outfits each",
+    "Bond growth and a gift each",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "wardrobe-siara-desktop.png",
+    "wardrobe-yu-desktop.png",
+    "wardrobe-yu-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.13",
    "name": "Mara and Raina Unbound",
    "date": "2027-01-05",

@@ -14249,8 +14249,8 @@
    "everyMs": 950,
    "join": "Siara Amberglow. Ranger, archer, and the only one in the guild who reads maps right. I will come along.",
    "advice": [],
-   "buffName": "Siara's Way",
-   "buffText": "Siara hits 3 harder at range and senses springs 4 tiles further. She finds the quiet way through.",
+   "buffName": "Amber Archer",
+   "buffText": "Siara hits 3 harder at range and senses springs 4 tiles further. Her talents awaken as you travel together, and her bond makes her sharper.",
    "talk": {
     "join": [
      "Siara Amberglow. Ranger, archer, and the only one in the guild who reads maps right. I will come along.",
@@ -14292,7 +14292,64 @@
      ]
     }
    },
-   "species": "Dark Elf"
+   "species": "Dark Elf",
+   "growth": {
+    "rangedDmg": {
+     "per": 1,
+     "every": 40,
+     "max": 2
+    },
+    "springSense": {
+     "per": 1,
+     "every": 30,
+     "max": 2
+    }
+   },
+   "gift": {
+    "at": 60,
+    "gear": "siara_amber_quiver",
+    "text": "Siara unbuckles a worn amber quiver strap and hands it over. 'It has never missed a quiet shot. Try not to make it loud.'"
+   },
+   "talents": [
+    {
+     "id": "quiet_step",
+     "name": "Quiet Step",
+     "days": 5,
+     "text": "Siara moves without a sound and senses springs 2 tiles further.",
+     "perk": {
+      "springSense": 2
+     }
+    },
+    {
+     "id": "amber_eye",
+     "name": "Amber Eye",
+     "days": 12,
+     "text": "She picks the target before you see it. Ranged hits 1 harder.",
+     "perk": {
+      "rangedDmg": 1
+     }
+    },
+    {
+     "id": "trail_sense",
+     "name": "Trail Sense",
+     "days": 25,
+     "text": "The Dark Elf trail lore wakes up. Luck rises and springs show from farther away.",
+     "perk": {
+      "luckPct": 2,
+      "springSense": 2
+     }
+    },
+    {
+     "id": "night_volley",
+     "name": "Night Volley",
+     "days": 40,
+     "text": "Her best shots come in the dark. Ranged hits 2 harder and night hits 1 harder.",
+     "perk": {
+      "rangedDmg": 2,
+      "nightDmg": 1
+     }
+    }
+   ]
   },
   {
    "id": "yu_ashmark",
@@ -14310,7 +14367,7 @@
    "join": "Yu Ashmark, founder of the Rune Guild. If you are taking me with you, I will do what I do best: hit things with a sword and make everyone around me a little better at it.",
    "advice": [],
    "buffName": "Rune Enchantments",
-   "buffText": "Yu casts four timed enchantments in turn during a fight: Power Surge (more damage), Guardian Enchantment (more defense), Swiftstep (faster movement) and Arcane Blade (a sharper sword). Each only refreshes itself, so none stacks with itself.",
+   "buffText": "Yu casts four timed enchantments in turn during a fight: Power Surge, Guardian Enchantment, Swiftstep and Arcane Blade. His talents awaken as you travel together, and his bond makes him steadier.",
    "power": {
     "kind": "rune",
     "everyMs": 6500,
@@ -14395,7 +14452,64 @@
       "When the war is a story and the guild is a hall, I would like to be on that bench beside you."
      ]
     }
-   }
+   },
+   "growth": {
+    "swordDmg": {
+     "per": 1,
+     "every": 40,
+     "max": 2
+    },
+    "defense": {
+     "per": 1,
+     "every": 50,
+     "max": 1
+    }
+   },
+   "gift": {
+    "at": 60,
+    "gear": "yu_rune_pin",
+    "text": "Yu takes a small silver pin from his collar, etched with a rune you have not seen. 'Guild founder's mark. It means you vouch for us, and we vouch for you.'"
+   },
+   "talents": [
+    {
+     "id": "steady_hand",
+     "name": "Steady Hand",
+     "days": 5,
+     "text": "Yu's rune casting settles. He hits 1 harder with a sword.",
+     "perk": {
+      "swordDmg": 1
+     }
+    },
+    {
+     "id": "runecraft",
+     "name": "Runecraft",
+     "days": 12,
+     "text": "He shapes his enchantments with less effort. Defense rises by 1.",
+     "perk": {
+      "defense": 1
+     }
+    },
+    {
+     "id": "silver_guard",
+     "name": "Silver Guard",
+     "days": 25,
+     "text": "The silver runes on his armor finally answer to him. Melee hits 1 harder and luck rises.",
+     "perk": {
+      "meleeDmg": 1,
+      "luckPct": 2
+     }
+    },
+    {
+     "id": "spellblade_unbound",
+     "name": "Spellblade Unbound",
+     "days": 40,
+     "text": "Sword and spell move as one. Sword hits 2 harder and melee hits 1 harder.",
+     "perk": {
+      "swordDmg": 2,
+      "meleeDmg": 1
+     }
+    }
+   ]
   },
   {
    "id": "reno_cutman",

@@ -2042,6 +2042,284 @@
      "trim": "#f4f0e8"
     }
    }
+  },
+  {
+   "id": "siara_ranger",
+   "set": "casual",
+   "name": "Siara's amber ranger leathers",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_siara_ranger",
+   "price": 0,
+   "color": "#d8b858",
+   "blurb": "Siara's amber ranger leathers. A private wardrobe piece, free once they travel with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "sia_ambergale",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "tunic",
+    "legs": "stockings",
+    "boots": "tall",
+    "cloak": "short",
+    "extras": [
+     "bracers",
+     "quiver"
+    ],
+    "col": {
+     "top": "#1f2c4a",
+     "skirt": "#1f2c4a",
+     "legs": "#3a3a52",
+     "boots": "#3a2a1a",
+     "cloak": "#2a4a32",
+     "sleeves": "#1f2c4a",
+     "trim": "#d8b858"
+    }
+   }
+  },
+  {
+   "id": "siara_midnight",
+   "set": "casual",
+   "name": "Siara's midnight cloak",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_siara_midnight",
+   "price": 0,
+   "color": "#2a2a4a",
+   "blurb": "Siara's midnight cloak. A private wardrobe piece, free once they travel with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "sia_ambergale",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "tall",
+    "cloak": "long",
+    "extras": [
+     "circlet",
+     "pendant"
+    ],
+    "col": {
+     "top": "#2a2a4a",
+     "skirt": "#1f2c4a",
+     "legs": "#1f2c4a",
+     "boots": "#1a1a26",
+     "cloak": "#3a3a6a",
+     "sleeves": "#2a2a4a",
+     "trim": "#e6e2f2"
+    }
+   }
+  },
+  {
+   "id": "siara_gown",
+   "set": "casual",
+   "name": "Siara's amber evening gown",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_siara_gown",
+   "price": 0,
+   "color": "#d8a830",
+   "blurb": "Siara's amber evening gown. A private wardrobe piece, free once they travel with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "sia_ambergale",
+   "costume": {
+    "top": "bodice",
+    "shoulders": "covered",
+    "sleeves": "none",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "choker",
+     "gems",
+     "ribbon"
+    ],
+    "col": {
+     "top": "#d8a830",
+     "skirt": "#b88a20",
+     "legs": "#b88a20",
+     "boots": "#2a1a1a",
+     "cloak": "#2a1a1a",
+     "sleeves": "#d8a830",
+     "trim": "#f4e4a0"
+    }
+   }
+  },
+  {
+   "id": "siara_casual",
+   "set": "casual",
+   "name": "Siara's market day wear",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_siara_casual",
+   "price": 0,
+   "color": "#7a9a6a",
+   "blurb": "Siara's market day wear. A private wardrobe piece, free once they travel with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "sia_ambergale",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "overskirt",
+    "legs": "stockings",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "flower",
+     "ribbon"
+    ],
+    "col": {
+     "top": "#7a9a6a",
+     "skirt": "#5a4a3a",
+     "legs": "#e6e2f2",
+     "boots": "#5a3a22",
+     "cloak": "#2a2a32",
+     "sleeves": "#7a9a6a",
+     "trim": "#d8b858"
+    }
+   }
+  },
+  {
+   "id": "yu_formal",
+   "set": "casual",
+   "name": "Yu's guild formal coat",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_yu_formal",
+   "price": 0,
+   "color": "#1f2c58",
+   "blurb": "Yu's guild formal coat. A private wardrobe piece, free once they travel with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "yu_ashmark",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "tunic",
+    "legs": "none",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "pendant",
+     "obi"
+    ],
+    "col": {
+     "top": "#1f2c58",
+     "skirt": "#1f2030",
+     "legs": "#1f2030",
+     "boots": "#1a1418",
+     "cloak": "#2a2a3a",
+     "sleeves": "#1f2c58",
+     "trim": "#c8d4e8"
+    }
+   }
+  },
+  {
+   "id": "yu_traveler",
+   "set": "casual",
+   "name": "Yu's traveler's jacket",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_yu_traveler",
+   "price": 0,
+   "color": "#5a6a7a",
+   "blurb": "Yu's traveler's jacket. A private wardrobe piece, free once they travel with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "yu_ashmark",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "tunic",
+    "legs": "none",
+    "boots": "tall",
+    "cloak": "short",
+    "extras": [
+     "bracers"
+    ],
+    "col": {
+     "top": "#5a6a7a",
+     "skirt": "#3a3a44",
+     "legs": "#3a3a44",
+     "boots": "#3a2a1a",
+     "cloak": "#2f56a8",
+     "sleeves": "#5a6a7a",
+     "trim": "#c8d4e8"
+    }
+   }
+  },
+  {
+   "id": "yu_casual",
+   "set": "casual",
+   "name": "Yu's rest day shirt",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_yu_casual",
+   "price": 0,
+   "color": "#efe6d2",
+   "blurb": "Yu's rest day shirt. A private wardrobe piece, free once they travel with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "yu_ashmark",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "tunic",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "bandages"
+    ],
+    "col": {
+     "top": "#efe6d2",
+     "skirt": "#3a5a8a",
+     "legs": "#3a5a8a",
+     "boots": "#5a3a22",
+     "cloak": "#2a2a32",
+     "sleeves": "#efe6d2",
+     "trim": "#c8b898"
+    }
+   }
+  },
+  {
+   "id": "yu_winter",
+   "set": "casual",
+   "name": "Yu's winter coat",
+   "outfit": "custom",
+   "gender": "male",
+   "item": "wd_yu_winter",
+   "price": 0,
+   "color": "#3a4a6a",
+   "blurb": "Yu's winter coat. A private wardrobe piece, free once they travel with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "yu_ashmark",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "tunic",
+    "legs": "none",
+    "boots": "tall",
+    "cloak": "long",
+    "extras": [
+     "headband"
+    ],
+    "col": {
+     "top": "#3a4a6a",
+     "skirt": "#2a3a5a",
+     "legs": "#2a3a5a",
+     "boots": "#1a1418",
+     "cloak": "#cfd8e8",
+     "sleeves": "#3a4a6a",
+     "trim": "#c8d4e8"
+    }
+   }
   }
  ],
  "shops": {
