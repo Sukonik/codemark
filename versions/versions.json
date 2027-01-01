@@ -4,7 +4,7 @@
    "version": "v0.47.16",
    "name": "Gates, Guards and Drawbridges",
    "date": "2027-01-07",
-   "commit": "pending",
+   "commit": "91e19aa",
    "summary": "Drawbridges now lift and lower with the gates, gates stay shut at night unless you pull the lever beside them, and guards and braziers stand at every gate. Markmel gets a white and purple wall with nine gates, and a wooden Frontier Palisade stands north-east of Zelt.",
    "highlights": [
     "Drawbridges that lift",
