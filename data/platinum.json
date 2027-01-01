@@ -2746,19 +2746,6 @@
    ]
   },
   {
-   "id": "cw_guard_zelt_walls_north_0",
-   "x": 498,
-   "y": 822,
-   "title": "Gate Guard of Zelt",
-   "lines": [
-    "Welcome to Zelt. Keep your blade sheathed inside the walls and nobody will bother you.",
-    "The gate rises when you come near. After dark it stays shut, but there is a lever beside it for honest travelers."
-   ],
-   "kind": "guard",
-   "color": "#9a2a2a",
-   "trim": "#e6c878"
-  },
-  {
    "id": "cw_lever_zelt_walls_north_0",
    "x": 502,
    "y": 822,
@@ -2771,19 +2758,6 @@
    "color": "#9a2a2a",
    "trim": "#e6c878",
    "hold": "zelt_walls_north_0"
-  },
-  {
-   "id": "cw_guard_zelt_walls_south_1",
-   "x": 476,
-   "y": 848,
-   "title": "Gate Guard of Zelt",
-   "lines": [
-    "Papers? No, I am only joking. Nobody here has checked papers since the last Council meeting.",
-    "If you are looking for the market, stay on the main road and follow the banners."
-   ],
-   "kind": "guard",
-   "color": "#9a2a2a",
-   "trim": "#e6c878"
   },
   {
    "id": "cw_lever_zelt_walls_south_1",
@@ -2800,32 +2774,6 @@
    "hold": "zelt_walls_south_1"
   },
   {
-   "id": "cw_guard_zelt_walls_west_2",
-   "x": 444,
-   "y": 835,
-   "title": "Gate Guard of Zelt",
-   "lines": [
-    "Quiet day. The quietest days are the ones I worry about.",
-    "The lever by the gate holds it open for a little while at night. Please do not leave it open. My sergeant counts."
-   ],
-   "kind": "guard",
-   "color": "#9a2a2a",
-   "trim": "#e6c878"
-  },
-  {
-   "id": "cw_guard_fau_walls_north_0",
-   "x": 793,
-   "y": 822,
-   "title": "Gate Guard of Fau",
-   "lines": [
-    "Welcome to Fau. Keep your blade sheathed inside the walls and nobody will bother you.",
-    "The gate rises when you come near. After dark it stays shut, but there is a lever beside it for honest travelers."
-   ],
-   "kind": "guard",
-   "color": "#2f4f8a",
-   "trim": "#d8e0ee"
-  },
-  {
    "id": "cw_lever_fau_walls_north_0",
    "x": 798,
    "y": 822,
@@ -2838,19 +2786,6 @@
    "color": "#2f4f8a",
    "trim": "#d8e0ee",
    "hold": "fau_walls_north_0"
-  },
-  {
-   "id": "cw_guard_fau_walls_south_1",
-   "x": 751,
-   "y": 868,
-   "title": "Gate Guard of Fau",
-   "lines": [
-    "Papers? No, I am only joking. Nobody here has checked papers since the last Council meeting.",
-    "If you are looking for the market, stay on the main road and follow the banners."
-   ],
-   "kind": "guard",
-   "color": "#2f4f8a",
-   "trim": "#d8e0ee"
   },
   {
    "id": "cw_lever_fau_walls_south_1",
@@ -2867,19 +2802,6 @@
    "hold": "fau_walls_south_1"
   },
   {
-   "id": "cw_guard_fau_walls_west_2",
-   "x": 738,
-   "y": 835,
-   "title": "Gate Guard of Fau",
-   "lines": [
-    "Quiet day. The quietest days are the ones I worry about.",
-    "The lever by the gate holds it open for a little while at night. Please do not leave it open. My sergeant counts."
-   ],
-   "kind": "guard",
-   "color": "#2f4f8a",
-   "trim": "#d8e0ee"
-  },
-  {
    "id": "cw_lever_fau_walls_west_2",
    "x": 739,
    "y": 840,
@@ -2892,32 +2814,6 @@
    "color": "#2f4f8a",
    "trim": "#d8e0ee",
    "hold": "fau_walls_west_2"
-  },
-  {
-   "id": "cw_guard_fau_walls_east_3",
-   "x": 808,
-   "y": 855,
-   "title": "Gate Guard of Fau",
-   "lines": [
-    "I have stood at this gate for three winters. Let me tell you, the wall looks better in the spring.",
-    "Mind the bridge over the moat. It is wider than it looks and slipperier than it should be."
-   ],
-   "kind": "guard",
-   "color": "#2f4f8a",
-   "trim": "#d8e0ee"
-  },
-  {
-   "id": "cw_guard_markmel_walls_north_1",
-   "x": 455,
-   "y": 688,
-   "title": "Gate Guard of Markmel",
-   "lines": [
-    "Papers? No, I am only joking. Nobody here has checked papers since the last Council meeting.",
-    "If you are looking for the market, stay on the main road and follow the banners."
-   ],
-   "kind": "guard",
-   "color": "#5a2a7a",
-   "trim": "#f0ecf6"
   },
   {
    "id": "cw_lever_markmel_walls_north_1",
@@ -2934,19 +2830,6 @@
    "hold": "markmel_walls_north_1"
   },
   {
-   "id": "cw_guard_markmel_walls_west_2",
-   "x": 392,
-   "y": 705,
-   "title": "Gate Guard of Markmel",
-   "lines": [
-    "Quiet day. The quietest days are the ones I worry about.",
-    "The lever by the gate holds it open for a little while at night. Please do not leave it open. My sergeant counts."
-   ],
-   "kind": "guard",
-   "color": "#5a2a7a",
-   "trim": "#f0ecf6"
-  },
-  {
    "id": "cw_lever_markmel_walls_west_2",
    "x": 392,
    "y": 708,
@@ -2959,19 +2842,6 @@
    "color": "#5a2a7a",
    "trim": "#f0ecf6",
    "hold": "markmel_walls_west_2"
-  },
-  {
-   "id": "cw_guard_markmel_walls_west_3",
-   "x": 392,
-   "y": 712,
-   "title": "Gate Guard of Markmel",
-   "lines": [
-    "I have stood at this gate for three winters. Let me tell you, the wall looks better in the spring.",
-    "Mind the bridge over the moat. It is wider than it looks and slipperier than it should be."
-   ],
-   "kind": "guard",
-   "color": "#5a2a7a",
-   "trim": "#f0ecf6"
   },
   {
    "id": "cw_lever_markmel_walls_west_3",
@@ -2988,19 +2858,6 @@
    "hold": "markmel_walls_west_3"
   },
   {
-   "id": "cw_guard_markmel_walls_west_4",
-   "x": 390,
-   "y": 721,
-   "title": "Gate Guard of Markmel",
-   "lines": [
-    "Welcome to Markmel. Keep your blade sheathed inside the walls and nobody will bother you.",
-    "The gate rises when you come near. After dark it stays shut, but there is a lever beside it for honest travelers."
-   ],
-   "kind": "guard",
-   "color": "#5a2a7a",
-   "trim": "#f0ecf6"
-  },
-  {
    "id": "cw_lever_markmel_walls_west_4",
    "x": 390,
    "y": 725,
@@ -3013,19 +2870,6 @@
    "color": "#5a2a7a",
    "trim": "#f0ecf6",
    "hold": "markmel_walls_west_4"
-  },
-  {
-   "id": "cw_guard_markmel_walls_west_5",
-   "x": 390,
-   "y": 729,
-   "title": "Gate Guard of Markmel",
-   "lines": [
-    "Papers? No, I am only joking. Nobody here has checked papers since the last Council meeting.",
-    "If you are looking for the market, stay on the main road and follow the banners."
-   ],
-   "kind": "guard",
-   "color": "#5a2a7a",
-   "trim": "#f0ecf6"
   },
   {
    "id": "cw_lever_markmel_walls_west_5",
@@ -3056,19 +2900,6 @@
    "hold": "markmel_walls_west_6"
   },
   {
-   "id": "cw_guard_markmel_walls_west_7",
-   "x": 390,
-   "y": 759,
-   "title": "Gate Guard of Markmel",
-   "lines": [
-    "I have stood at this gate for three winters. Let me tell you, the wall looks better in the spring.",
-    "Mind the bridge over the moat. It is wider than it looks and slipperier than it should be."
-   ],
-   "kind": "guard",
-   "color": "#5a2a7a",
-   "trim": "#f0ecf6"
-  },
-  {
    "id": "cw_lever_markmel_walls_west_7",
    "x": 390,
    "y": 761,
@@ -3083,19 +2914,6 @@
    "hold": "markmel_walls_west_7"
   },
   {
-   "id": "cw_guard_markmel_walls_east_8",
-   "x": 489,
-   "y": 730,
-   "title": "Gate Guard of Markmel",
-   "lines": [
-    "Welcome to Markmel. Keep your blade sheathed inside the walls and nobody will bother you.",
-    "The gate rises when you come near. After dark it stays shut, but there is a lever beside it for honest travelers."
-   ],
-   "kind": "guard",
-   "color": "#5a2a7a",
-   "trim": "#f0ecf6"
-  },
-  {
    "id": "cw_lever_markmel_walls_east_8",
    "x": 489,
    "y": 736,
@@ -3108,19 +2926,6 @@
    "color": "#5a2a7a",
    "trim": "#f0ecf6",
    "hold": "markmel_walls_east_8"
-  },
-  {
-   "id": "cw_guard_frontier_palisade_south_0",
-   "x": 603,
-   "y": 806,
-   "title": "Palisade Sentry",
-   "lines": [
-    "Welcome to Frontier. Keep your blade sheathed inside the walls and nobody will bother you.",
-    "The gate rises when you come near. After dark it stays shut, but there is a lever beside it for honest travelers."
-   ],
-   "kind": "guard",
-   "color": "#3a2a18",
-   "trim": "#a88650"
   },
   {
    "id": "cw_lever_frontier_palisade_south_0",

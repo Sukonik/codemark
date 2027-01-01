@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Gate Guard Knights (v0.47.17)
+
+v0.47.17: Gate Guard Knights.
+
 ## Gates, Guards and Drawbridges (v0.47.16)
 
 v0.47.16: Gates, Guards and Drawbridges.

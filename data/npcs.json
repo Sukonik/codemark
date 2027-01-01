@@ -34278,6 +34278,321 @@
      "log": "Heard Pell's confession"
     }
    ]
+  },
+  {
+   "id": "cwg_zelt_walls_north_0",
+   "name": "Gate Guard of Zelt",
+   "x": 498,
+   "y": 822,
+   "cloak": "#9a2a2a",
+   "skin": "#6a4a32",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Zelt city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Zelt who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "Welcome to Zelt. Keep your blade sheathed inside the walls and nobody will bother you.",
+    "The gate rises when you come near. After dark it stays shut, but there is a lever beside it for honest travelers."
+   ]
+  },
+  {
+   "id": "cwg_zelt_walls_south_1",
+   "name": "Gate Guard of Zelt",
+   "x": 476,
+   "y": 848,
+   "cloak": "#9a2a2a",
+   "skin": "#c89468",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Zelt city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Zelt who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "Papers? No, I am only joking. Nobody here has checked papers since the last Council meeting.",
+    "If you are looking for the market, stay on the main road and follow the banners."
+   ]
+  },
+  {
+   "id": "cwg_zelt_walls_west_2",
+   "name": "Gate Guard of Zelt",
+   "x": 444,
+   "y": 835,
+   "cloak": "#9a2a2a",
+   "skin": "#e0b898",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Zelt city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Zelt who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "Quiet day. The quietest days are the ones I worry about.",
+    "The lever by the gate holds it open for a little while at night. Please do not leave it open. My sergeant counts."
+   ]
+  },
+  {
+   "id": "cwg_fau_walls_north_0",
+   "name": "Gate Guard of Fau",
+   "x": 793,
+   "y": 822,
+   "cloak": "#2f4f8a",
+   "skin": "#6a4a32",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Fau city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Fau who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "Welcome to Fau. Keep your blade sheathed inside the walls and nobody will bother you.",
+    "The gate rises when you come near. After dark it stays shut, but there is a lever beside it for honest travelers."
+   ]
+  },
+  {
+   "id": "cwg_fau_walls_south_1",
+   "name": "Gate Guard of Fau",
+   "x": 751,
+   "y": 868,
+   "cloak": "#2f4f8a",
+   "skin": "#e0b898",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Fau city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Fau who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "Papers? No, I am only joking. Nobody here has checked papers since the last Council meeting.",
+    "If you are looking for the market, stay on the main road and follow the banners."
+   ]
+  },
+  {
+   "id": "cwg_fau_walls_west_2",
+   "name": "Gate Guard of Fau",
+   "x": 738,
+   "y": 835,
+   "cloak": "#2f4f8a",
+   "skin": "#6a4a32",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Fau city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Fau who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "Quiet day. The quietest days are the ones I worry about.",
+    "The lever by the gate holds it open for a little while at night. Please do not leave it open. My sergeant counts."
+   ]
+  },
+  {
+   "id": "cwg_fau_walls_east_3",
+   "name": "Gate Guard of Fau",
+   "x": 808,
+   "y": 855,
+   "cloak": "#2f4f8a",
+   "skin": "#6a4a32",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Fau city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Fau who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "I have stood at this gate for three winters. Let me tell you, the wall looks better in the spring.",
+    "Mind the bridge over the moat. It is wider than it looks and slipperier than it should be."
+   ]
+  },
+  {
+   "id": "cwg_markmel_walls_north_1",
+   "name": "Gate Guard of Markmel",
+   "x": 455,
+   "y": 688,
+   "cloak": "#5a2a7a",
+   "skin": "#8a5a3a",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Markmel city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Markmel who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "Papers? No, I am only joking. Nobody here has checked papers since the last Council meeting.",
+    "If you are looking for the market, stay on the main road and follow the banners."
+   ]
+  },
+  {
+   "id": "cwg_markmel_walls_west_2",
+   "name": "Gate Guard of Markmel",
+   "x": 392,
+   "y": 705,
+   "cloak": "#5a2a7a",
+   "skin": "#8a5a3a",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Markmel city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Markmel who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "Quiet day. The quietest days are the ones I worry about.",
+    "The lever by the gate holds it open for a little while at night. Please do not leave it open. My sergeant counts."
+   ]
+  },
+  {
+   "id": "cwg_markmel_walls_west_3",
+   "name": "Gate Guard of Markmel",
+   "x": 392,
+   "y": 712,
+   "cloak": "#5a2a7a",
+   "skin": "#8a5a3a",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Markmel city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Markmel who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "I have stood at this gate for three winters. Let me tell you, the wall looks better in the spring.",
+    "Mind the bridge over the moat. It is wider than it looks and slipperier than it should be."
+   ]
+  },
+  {
+   "id": "cwg_markmel_walls_west_4",
+   "name": "Gate Guard of Markmel",
+   "x": 390,
+   "y": 721,
+   "cloak": "#5a2a7a",
+   "skin": "#6a4a32",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Markmel city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Markmel who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "Welcome to Markmel. Keep your blade sheathed inside the walls and nobody will bother you.",
+    "The gate rises when you come near. After dark it stays shut, but there is a lever beside it for honest travelers."
+   ]
+  },
+  {
+   "id": "cwg_markmel_walls_west_5",
+   "name": "Gate Guard of Markmel",
+   "x": 390,
+   "y": 729,
+   "cloak": "#5a2a7a",
+   "skin": "#6a4a32",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Markmel city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Markmel who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "Papers? No, I am only joking. Nobody here has checked papers since the last Council meeting.",
+    "If you are looking for the market, stay on the main road and follow the banners."
+   ]
+  },
+  {
+   "id": "cwg_markmel_walls_west_7",
+   "name": "Gate Guard of Markmel",
+   "x": 390,
+   "y": 759,
+   "cloak": "#5a2a7a",
+   "skin": "#c89468",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Markmel city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Markmel who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "I have stood at this gate for three winters. Let me tell you, the wall looks better in the spring.",
+    "Mind the bridge over the moat. It is wider than it looks and slipperier than it should be."
+   ]
+  },
+  {
+   "id": "cwg_markmel_walls_east_8",
+   "name": "Gate Guard of Markmel",
+   "x": 489,
+   "y": 730,
+   "cloak": "#5a2a7a",
+   "skin": "#e0b898",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Markmel city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Markmel who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "Welcome to Markmel. Keep your blade sheathed inside the walls and nobody will bother you.",
+    "The gate rises when you come near. After dark it stays shut, but there is a lever beside it for honest travelers."
+   ]
+  },
+  {
+   "id": "cwg_frontier_palisade_south_0",
+   "name": "Palisade Sentry",
+   "x": 603,
+   "y": 806,
+   "cloak": "#3a2a18",
+   "skin": "#c89468",
+   "role": "Heavy armored gate guard with a great polearm",
+   "where": "Frontier city wall",
+   "proposed": true,
+   "still": true,
+   "bio": "A heavy armored knight in the colors of Frontier who holds a city gate. PROPOSED generic character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors",
+   "lines": [
+    "Welcome to Frontier. Keep your blade sheathed inside the walls and nobody will bother you.",
+    "The gate rises when you come near. After dark it stays shut, but there is a lever beside it for honest travelers."
+   ]
   }
  ]
 }
