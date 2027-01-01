@@ -6088,6 +6088,114 @@
    "icon": "gem",
    "cat": "cosmetic",
    "blurb": "Yu's winter coat. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_sakura_gi",
+   "name": "Sakura's pink training gi",
+   "value": 0,
+   "color": "#f0b8c8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Sakura's pink training gi. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_sakura_kimono",
+   "name": "Sakura's festival kimono",
+   "value": 0,
+   "color": "#e0708a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Sakura's festival kimono. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_miyuki_suit",
+   "name": "Miyuki's storm ninja suit",
+   "value": 0,
+   "color": "#2a2a4a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Miyuki's storm ninja suit. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_miyuki_casual",
+   "name": "Miyuki's rooftop hoodie set",
+   "value": 0,
+   "color": "#f4d860",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Miyuki's rooftop hoodie set. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_shio_battle",
+   "name": "Shio's rose battle robes",
+   "value": 0,
+   "color": "#e06a9a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Shio's rose battle robes. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_shio_court",
+   "name": "Shio's court gown",
+   "value": 0,
+   "color": "#f0a0c0",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Shio's court gown. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_fani_plate",
+   "name": "Fani's gunner plate",
+   "value": 0,
+   "color": "#8a8a98",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Fani's gunner plate. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_fani_offduty",
+   "name": "Fani's off-duty jacket",
+   "value": 0,
+   "color": "#3a5a4a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Fani's off-duty jacket. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_dina_gear",
+   "name": "Dina's heavy fighter gear",
+   "value": 0,
+   "color": "#c86a3a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Dina's heavy fighter gear. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_dina_cozy",
+   "name": "Dina's cozy sweater",
+   "value": 0,
+   "color": "#e8d0a8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Dina's cozy sweater. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_cam_robes",
+   "name": "Cam's healer's robes",
+   "value": 0,
+   "color": "#f4f0e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Cam's healer's robes. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_cam_day",
+   "name": "Cam's day dress",
+   "value": 0,
+   "color": "#8ac8a8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Cam's day dress. Open the Wardrobe tab to wear it."
   }
  ],
  "fishing": {

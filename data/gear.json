@@ -1764,6 +1764,77 @@
    },
    "color": "#c8d4e8",
    "blurb": "A silver guild founder's pin, given as a gift. DRAFT."
+  },
+  {
+   "id": "sakura_petal_wrap",
+   "name": "Sakura's Petal Wrap",
+   "slot": "wrist",
+   "tier": "epic",
+   "stat": {
+    "damage": 1,
+    "maxHp": 6
+   },
+   "color": "#f0b8c8",
+   "blurb": "Sakura's Petal Wrap, given as a gift by a Rift Guild Guardian. DRAFT."
+  },
+  {
+   "id": "miyuki_spark_charm",
+   "name": "Miyuki's Spark Charm",
+   "slot": "jewelry",
+   "tier": "epic",
+   "stat": {
+    "maxHp": 8,
+    "speed": 4
+   },
+   "color": "#f4d860",
+   "blurb": "Miyuki's Spark Charm, given as a gift by a Rift Guild Guardian. DRAFT."
+  },
+  {
+   "id": "shio_pink_sigil",
+   "name": "Shio's Rose Sigil",
+   "slot": "ring",
+   "tier": "epic",
+   "stat": {
+    "maxHp": 10,
+    "defense": 1
+   },
+   "color": "#e06a9a",
+   "blurb": "Shio's Rose Sigil, given as a gift by a Rift Guild Guardian. DRAFT."
+  },
+  {
+   "id": "fani_brass_casing",
+   "name": "Fani's Brass Casing",
+   "slot": "neck",
+   "tier": "epic",
+   "stat": {
+    "damage": 1,
+    "maxHp": 6
+   },
+   "color": "#d8a830",
+   "blurb": "Fani's Brass Casing, given as a gift by a Rift Guild Guardian. DRAFT."
+  },
+  {
+   "id": "dina_iron_knuckle",
+   "name": "Dina's Iron Knuckle",
+   "slot": "ring",
+   "tier": "epic",
+   "stat": {
+    "damage": 1,
+    "maxHp": 8
+   },
+   "color": "#8a8a98",
+   "blurb": "Dina's Iron Knuckle, given as a gift by a Rift Guild Guardian. DRAFT."
+  },
+  {
+   "id": "cam_pike_locket",
+   "name": "Cam's Healing Locket",
+   "slot": "neck",
+   "tier": "epic",
+   "stat": {
+    "maxHp": 16
+   },
+   "color": "#c8d4e8",
+   "blurb": "Cam's Healing Locket, given as a gift by a Rift Guild Guardian. DRAFT."
   }
  ],
  "slots": [

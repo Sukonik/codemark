@@ -168,6 +168,29 @@
    "color": "#1a2450",
    "trim": "#6ab8ff",
    "z": 1
+  },
+  {
+   "area": "rift_guild",
+   "rect": [
+    237,
+    433,
+    250,
+    438
+   ],
+   "kind": "sand",
+   "color": "#d2bd8e"
+  },
+  {
+   "area": "rift_guild",
+   "rect": [
+    251,
+    433,
+    262,
+    438
+   ],
+   "kind": "cobble",
+   "color": "#a8a8b8",
+   "alpha": 0.55
   }
  ],
  "props": [
@@ -769,6 +792,148 @@
    "k": "rack",
    "x": 76,
    "y": 663
+  },
+  {
+   "area": "rift_guild",
+   "k": "dummy",
+   "x": 238,
+   "y": 434
+  },
+  {
+   "area": "rift_guild",
+   "k": "dummy",
+   "x": 238,
+   "y": 437
+  },
+  {
+   "area": "rift_guild",
+   "k": "dummy",
+   "x": 248,
+   "y": 434
+  },
+  {
+   "area": "rift_guild",
+   "k": "dummy",
+   "x": 248,
+   "y": 437
+  },
+  {
+   "area": "rift_guild",
+   "k": "dummy",
+   "x": 241,
+   "y": 436
+  },
+  {
+   "area": "rift_guild",
+   "k": "rack",
+   "x": 240,
+   "y": 433
+  },
+  {
+   "area": "rift_guild",
+   "k": "rack",
+   "x": 246,
+   "y": 433
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 238,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 244,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 250,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 256,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 262,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 269,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 274,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "brazier",
+   "x": 251,
+   "y": 433
+  },
+  {
+   "area": "rift_guild",
+   "k": "brazier",
+   "x": 263,
+   "y": 433
+  },
+  {
+   "area": "rift_guild",
+   "k": "flagpole",
+   "x": 281,
+   "y": 427,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "gate_lamp",
+   "x": 281,
+   "y": 431
+  },
+  {
+   "area": "rift_guild",
+   "k": "well",
+   "x": 264,
+   "y": 437
+  },
+  {
+   "area": "rift_guild",
+   "k": "barrel",
+   "x": 264,
+   "y": 434
+  },
+  {
+   "area": "rift_guild",
+   "k": "crate",
+   "x": 275,
+   "y": 436
   }
  ]
 }

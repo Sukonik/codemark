@@ -15200,7 +15200,64 @@
       "I carved a tiny blossom into the handle of my training staff. I will not say who it is for. It is you."
      ]
     }
-   }
+   },
+   "growth": {
+    "unarmedDmg": {
+     "per": 1,
+     "every": 35,
+     "max": 2
+    },
+    "meleeDmg": {
+     "per": 1,
+     "every": 60,
+     "max": 1
+    }
+   },
+   "gift": {
+    "at": 60,
+    "gear": "sakura_petal_wrap",
+    "text": "Sakura unwinds a pale pink hand wrap and ties it around your wrist. 'Every fighter in the guild has one. Now you do too.'"
+   },
+   "talents": [
+    {
+     "id": "rapid_combo",
+     "name": "Rapid Combination",
+     "days": 5,
+     "text": "Three quick strikes before anyone reacts. Unarmed hits 1 harder.",
+     "perk": {
+      "unarmedDmg": 1
+     }
+    },
+    {
+     "id": "evasive_step",
+     "name": "Evasive Step",
+     "days": 12,
+     "text": "She slips away from strikes. Defense rises by 1.",
+     "perk": {
+      "defense": 1
+     }
+    },
+    {
+     "id": "petal_storm",
+     "name": "Petal Storm",
+     "days": 25,
+     "text": "Her combinations bloom into a flurry. Melee hits 1 harder and unarmed 2 harder.",
+     "perk": {
+      "meleeDmg": 1,
+      "unarmedDmg": 2
+     }
+    },
+    {
+     "id": "guardian_fist",
+     "name": "Guardian Fist",
+     "days": 40,
+     "text": "A master of the guild's open hand. Unarmed hits 2 harder and luck rises.",
+     "perk": {
+      "unarmedDmg": 2,
+      "luckPct": 2
+     }
+    }
+   ]
   },
   {
    "id": "miyuki_neko",
@@ -15257,7 +15314,63 @@
    },
    "weapon": "kunai",
    "hit": 6,
-   "everyMs": 800
+   "everyMs": 800,
+   "growth": {
+    "luckPct": {
+     "per": 1,
+     "every": 25,
+     "max": 3
+    },
+    "nightDmg": {
+     "per": 1,
+     "every": 45,
+     "max": 1
+    }
+   },
+   "gift": {
+    "at": 60,
+    "gear": "miyuki_spark_charm",
+    "text": "Miyuki drops a little charm into your palm and it crackles. 'Static. It is lucky, I promise. Mostly it is just static.'"
+   },
+   "talents": [
+    {
+     "id": "static_whiskers",
+     "name": "Static Whiskers",
+     "days": 5,
+     "text": "She senses trouble by the prickle in her fur. Luck rises a little.",
+     "perk": {
+      "luckPct": 2
+     }
+    },
+    {
+     "id": "lightning_reflex",
+     "name": "Lightning Reflex",
+     "days": 12,
+     "text": "Faster than the flash. Defense rises by 1.",
+     "perk": {
+      "defense": 1
+     }
+    },
+    {
+     "id": "storm_kunai",
+     "name": "Storm Kunai",
+     "days": 25,
+     "text": "Her kunai carry a charge after dark. Night hits 2 harder.",
+     "perk": {
+      "nightDmg": 2
+     }
+    },
+    {
+     "id": "nine_lives",
+     "name": "Nine Lives",
+     "days": 40,
+     "text": "Lucky in ways that surprise even her. Luck rises and ranged hits 1 harder.",
+     "perk": {
+      "luckPct": 3,
+      "rangedDmg": 1
+     }
+    }
+   ]
   },
   {
    "id": "shio_pinku",
@@ -15314,7 +15427,64 @@
    },
    "weapon": "staff",
    "hit": 6,
-   "everyMs": 1100
+   "everyMs": 1100,
+   "growth": {
+    "rangedDmg": {
+     "per": 1,
+     "every": 40,
+     "max": 2
+    },
+    "defense": {
+     "per": 1,
+     "every": 60,
+     "max": 1
+    }
+   },
+   "gift": {
+    "at": 60,
+    "gear": "shio_pink_sigil",
+    "text": "Shio slips a small rose-pink sigil into your hand. 'A ward for the road. Prince Henri would call it sentimental. I call it protocol.'"
+   },
+   "talents": [
+    {
+     "id": "arcane_focus",
+     "name": "Arcane Focus",
+     "days": 5,
+     "text": "Her spells land cleaner. Ranged hits 1 harder.",
+     "perk": {
+      "rangedDmg": 1
+     }
+    },
+    {
+     "id": "loyal_ward",
+     "name": "Loyal Ward",
+     "days": 12,
+     "text": "A shielding spell she keeps ready. Defense rises by 1.",
+     "perk": {
+      "defense": 1
+     }
+    },
+    {
+     "id": "battle_mage",
+     "name": "Battle Mage Tempo",
+     "days": 25,
+     "text": "Spell and step in rhythm. Ranged hits 2 harder.",
+     "perk": {
+      "rangedDmg": 2
+     }
+    },
+    {
+     "id": "rose_tempest",
+     "name": "Rose Tempest",
+     "days": 40,
+     "text": "Her full power, unleashed for a friend. Ranged hits 2 harder, night 1 harder, defense 1.",
+     "perk": {
+      "rangedDmg": 2,
+      "nightDmg": 1,
+      "defense": 1
+     }
+    }
+   ]
   },
   {
    "id": "fani_juhoshu",
@@ -15371,7 +15541,63 @@
    },
    "weapon": "wand",
    "hit": 6,
-   "everyMs": 700
+   "everyMs": 700,
+   "growth": {
+    "rangedDmg": {
+     "per": 1,
+     "every": 35,
+     "max": 2
+    },
+    "luckPct": {
+     "per": 1,
+     "every": 50,
+     "max": 1
+    }
+   },
+   "gift": {
+    "at": 60,
+    "gear": "fani_brass_casing",
+    "text": "Fani hands you a polished brass casing on a chain. 'My first shot that mattered. I think for myself, but I like to share.'"
+   },
+   "talents": [
+    {
+     "id": "steady_aim",
+     "name": "Steady Aim",
+     "days": 5,
+     "text": "She breathes out and fires. Ranged hits 1 harder.",
+     "perk": {
+      "rangedDmg": 1
+     }
+    },
+    {
+     "id": "plate_discipline",
+     "name": "Plate Discipline",
+     "days": 12,
+     "text": "Armored and unhurried. Defense rises by 1.",
+     "perk": {
+      "defense": 1
+     }
+    },
+    {
+     "id": "ricochet",
+     "name": "Ricochet",
+     "days": 25,
+     "text": "A shot that finds a second target. Ranged hits 2 harder.",
+     "perk": {
+      "rangedDmg": 2
+     }
+    },
+    {
+     "id": "independent_mind",
+     "name": "Independent Mind",
+     "days": 40,
+     "text": "Nobody orders Fani around, and it shows in her luck. Luck rises and ranged hits 2 harder.",
+     "perk": {
+      "luckPct": 3,
+      "rangedDmg": 2
+     }
+    }
+   ]
   },
   {
    "id": "dina_mitsuri",
@@ -15425,7 +15651,64 @@
       "I wrote your name on the inside of my glove. If I ever hit too hard, I will look at it and slow down."
      ]
     }
-   }
+   },
+   "growth": {
+    "unarmedDmg": {
+     "per": 1,
+     "every": 30,
+     "max": 2
+    },
+    "defense": {
+     "per": 1,
+     "every": 50,
+     "max": 1
+    }
+   },
+   "gift": {
+    "at": 60,
+    "gear": "dina_iron_knuckle",
+    "text": "Dina slides a heavy iron knuckle ring onto your finger. 'Do not punch walls. I have. It does not end well.'"
+   },
+   "talents": [
+    {
+     "id": "heavy_hands",
+     "name": "Heavy Hands",
+     "days": 5,
+     "text": "Each blow lands like a falling anvil. Unarmed hits 1 harder.",
+     "perk": {
+      "unarmedDmg": 1
+     }
+    },
+    {
+     "id": "stone_stance",
+     "name": "Stone Stance",
+     "days": 12,
+     "text": "Immovable. Defense rises by 1.",
+     "perk": {
+      "defense": 1
+     }
+    },
+    {
+     "id": "earthshaker",
+     "name": "Earthshaker",
+     "days": 25,
+     "text": "A stomp you can feel three tiles away. Unarmed hits 2 harder and melee 1 harder.",
+     "perk": {
+      "unarmedDmg": 2,
+      "meleeDmg": 1
+     }
+    },
+    {
+     "id": "twin_guard",
+     "name": "Twin Guard",
+     "days": 40,
+     "text": "She and Cam fight as one. Defense rises by 2 and unarmed hits 2 harder.",
+     "perk": {
+      "defense": 2,
+      "unarmedDmg": 2
+     }
+    }
+   ]
   },
   {
    "id": "cam_pike",
@@ -15485,7 +15768,64 @@
    "heal": {
     "everyMs": 6000,
     "amount": 4
-   }
+   },
+   "growth": {
+    "defense": {
+     "per": 1,
+     "every": 45,
+     "max": 1
+    },
+    "luckPct": {
+     "per": 1,
+     "every": 40,
+     "max": 2
+    }
+   },
+   "gift": {
+    "at": 60,
+    "gear": "cam_pike_locket",
+    "text": "Cam closes your hand around a small silver locket. 'It keeps a little healing light. Dina has one too. Do not tell her I cried.'"
+   },
+   "talents": [
+    {
+     "id": "soothing_light",
+     "name": "Soothing Light",
+     "days": 5,
+     "text": "A calm that settles over the party. Luck rises a little.",
+     "perk": {
+      "luckPct": 2
+     }
+    },
+    {
+     "id": "mending_touch",
+     "name": "Mending Touch",
+     "days": 12,
+     "text": "Small wounds close quicker. Defense rises by 1.",
+     "perk": {
+      "defense": 1
+     }
+    },
+    {
+     "id": "bright_ward",
+     "name": "Bright Ward",
+     "days": 25,
+     "text": "A ward that holds for a whole fight. Defense rises by 1 and luck rises.",
+     "perk": {
+      "defense": 1,
+      "luckPct": 2
+     }
+    },
+    {
+     "id": "lifebinder",
+     "name": "Lifebinder",
+     "days": 40,
+     "text": "Her best spell, finally yours. Defense rises by 2 and night hits 1 harder.",
+     "perk": {
+      "defense": 2,
+      "nightDmg": 1
+     }
+    }
+   ]
   },
   {
    "id": "gin_silverhart",

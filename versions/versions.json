@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.47.15",
+   "name": "The Rift Guild Guardians",
+   "date": "2027-01-06",
+   "commit": "pending",
+   "summary": "The six Rift Guild Guardians get private outfits, perks that grow with your bond, a gift at affection 60 and four latent talents each that awaken only while you travel together. The Rift Guild grounds on Mori Island get a sand training ring, dummies, racks, banners and braziers.",
+   "highlights": [
+    "Six Guardians with latent talents",
+    "Twelve private outfits",
+    "Bond growth and a gift each",
+    "Rift Guild grounds dressed: training ring, banners, braziers",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "rift-ring-desktop.png",
+    "rift-plaza-desktop.png",
+    "wardrobe-sakura-desktop.png",
+    "wardrobe-miyuki-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.14",
    "name": "Siara and Yu Unbound",
    "date": "2027-01-05",
