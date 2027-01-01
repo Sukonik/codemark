@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.14 Siara and Yu Unbound** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.14/) · [guide](release-guides.md#siara-and-yu-unbound-v04714)) 2027-01-05. v0.47.14: Siara and Yu Unbound.
+
 **v0.47.13 Mara and Raina Unbound** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.13/) · [guide](release-guides.md#mara-and-raina-unbound-v04713)) 2027-01-05. v0.47.13: Mara and Raina Unbound.
 
 **v0.47.12 Goldstone Keep and the Rune Names** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.12/) · [guide](release-guides.md#goldstone-keep-and-the-rune-names-v04712)) 2027-01-04. v0.47.12: Goldstone Keep and the Rune Names.
@@ -1018,7 +1020,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.13) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.14) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.14** Siara and Yu Unbound | 2027-01-05 | Siara and Yu: outfits, latent talents, gifts | [Play](https://sukonik.github.io/codemark/versions/v0.47.14/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.14/m/) | [source](https://github.com/Sukonik/codemark/commit/ced90d8) |
 | **v0.47.13** Mara and Raina Unbound | 2027-01-05 | Mara and Raina: outfits, latent talents that awaken while traveling together, gifts | [Play](https://sukonik.github.io/codemark/versions/v0.47.13/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.13/m/) | [source](https://github.com/Sukonik/codemark/commit/98c149b) |
 | **v0.47.12** Goldstone Keep and the Rune Names | 2027-01-04 | Rune Guild renames and a Goldstone Keep art pass | [Play](https://sukonik.github.io/codemark/versions/v0.47.12/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.12/m/) | [source](https://github.com/Sukonik/codemark/commit/d57a689) |
 | **v0.47.11** Fau Walls and Gates | 2027-01-03 | Fau walls, moat, bridges and animated gates | [Play](https://sukonik.github.io/codemark/versions/v0.47.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.11/m/) | [source](https://github.com/Sukonik/codemark/commit/a7d97c6) |

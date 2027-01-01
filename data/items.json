@@ -6016,6 +6016,78 @@
    "icon": "gem",
    "cat": "cosmetic",
    "blurb": "Raina's winter cloak. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_siara_ranger",
+   "name": "Siara's amber ranger leathers",
+   "value": 0,
+   "color": "#d8b858",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Siara's amber ranger leathers. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_siara_midnight",
+   "name": "Siara's midnight cloak",
+   "value": 0,
+   "color": "#2a2a4a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Siara's midnight cloak. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_siara_gown",
+   "name": "Siara's amber evening gown",
+   "value": 0,
+   "color": "#d8a830",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Siara's amber evening gown. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_siara_casual",
+   "name": "Siara's market day wear",
+   "value": 0,
+   "color": "#7a9a6a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Siara's market day wear. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_yu_formal",
+   "name": "Yu's guild formal coat",
+   "value": 0,
+   "color": "#1f2c58",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Yu's guild formal coat. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_yu_traveler",
+   "name": "Yu's traveler's jacket",
+   "value": 0,
+   "color": "#5a6a7a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Yu's traveler's jacket. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_yu_casual",
+   "name": "Yu's rest day shirt",
+   "value": 0,
+   "color": "#efe6d2",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Yu's rest day shirt. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_yu_winter",
+   "name": "Yu's winter coat",
+   "value": 0,
+   "color": "#3a4a6a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Yu's winter coat. Open the Wardrobe tab to wear it."
   }
  ],
  "fishing": {

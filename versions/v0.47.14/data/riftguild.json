@@ -1,0 +1,319 @@
+{
+ "_note": "v0.46.23 (DRAFT). Land reserved for the Rift Guild on southern Mori Island. Nothing is built here yet: the Rift Guild Hall, the Zelt Embassy, the training grounds, the barracks, the merchant settlement, the duel courtyard and the occupation battle ground are all planned on these coordinates (x0,y0,x1,y1 tiles). The ferry, the Rune Guild meadow, the lantern trail and the watchtower are untouched. The lane gate (y 442 to 443) is two rows of water away.",
+ "id": "rift",
+ "name": "The Rift Guild",
+ "stage": 3,
+ "land": 988,
+ "areas": {
+  "east": [
+   264,
+   419,
+   291,
+   431
+  ],
+  "strip": [
+   214,
+   432,
+   291,
+   439
+  ]
+ },
+ "entryRoad": [
+  276,
+  419,
+  277,
+  431
+ ],
+ "futureRoadCorridor": [
+  275,
+  419,
+  278,
+  439
+ ],
+ "plan": {
+  "hall": [
+   280,
+   420,
+   289,
+   425
+  ],
+  "zelt_embassy": [
+   281,
+   427,
+   288,
+   431
+  ],
+  "merchant_settlement": [
+   265,
+   420,
+   273,
+   424
+  ],
+  "barracks": [
+   265,
+   426,
+   272,
+   430
+  ],
+  "duel_courtyard": [
+   280,
+   433,
+   291,
+   439
+  ],
+  "shooting_range": [
+   264,
+   433,
+   274,
+   436
+  ],
+  "martial_yard": [
+   251,
+   433,
+   262,
+   438
+  ],
+  "magic_yard": [
+   237,
+   433,
+   249,
+   438
+  ],
+  "southern_landing": [
+   264,
+   438,
+   273,
+   439
+  ],
+  "open_battle_ground": [
+   214,
+   432,
+   235,
+   439
+  ]
+ },
+ "decor": [
+  [
+   289,
+   420,
+   "ʒ"
+  ],
+  [
+   283,
+   423,
+   "ψ"
+  ],
+  [
+   283,
+   428,
+   "ψ"
+  ],
+  [
+   284,
+   431,
+   "ƒ"
+  ],
+  [
+   269,
+   430,
+   "ψ"
+  ],
+  [
+   282,
+   433,
+   "ψ"
+  ],
+  [
+   282,
+   435,
+   "ψ"
+  ],
+  [
+   289,
+   435,
+   "c"
+  ],
+  [
+   288,
+   436,
+   "ψ"
+  ],
+  [
+   274,
+   433,
+   "Z"
+  ],
+  [
+   272,
+   434,
+   "ʒ"
+  ],
+  [
+   258,
+   433,
+   "ƒ"
+  ],
+  [
+   261,
+   434,
+   "ʒ"
+  ],
+  [
+   251,
+   437,
+   "ʒ"
+  ],
+  [
+   254,
+   437,
+   "ƒ"
+  ],
+  [
+   243,
+   434,
+   "ʒ"
+  ],
+  [
+   231,
+   433,
+   "Z"
+  ],
+  [
+   227,
+   435,
+   "ʒ"
+  ],
+  [
+   225,
+   436,
+   "ƒ"
+  ],
+  [
+   218,
+   437,
+   "ƒ"
+  ],
+  [
+   225,
+   438,
+   "ƒ"
+  ],
+  [
+   226,
+   438,
+   "ƒ"
+  ],
+  [
+   235,
+   438,
+   "c"
+  ]
+ ],
+ "challenges": 6,
+ "bonusChallenge": "dina_and_cam",
+ "registrar": "jin_matchwell",
+ "occupation": {
+  "state": "implemented v0.46.33",
+  "stronghold": [
+   214,
+   432,
+   236,
+   439
+  ],
+  "hq": {
+   "keep": "rune_keep",
+   "fallback": "rune_guild_hall"
+  }
+ },
+ "keeps": [
+  "mb_pier",
+  "rune_guild",
+  "lantern trail",
+  "mori_watchtower"
+ ],
+ "built": {
+  "v0.46.31": [
+   "rift_guild_hall",
+   "zelt_embassy",
+   "rift_barracks",
+   "eastwind_shipping",
+   "coinwell_exchange",
+   "rift_registry"
+  ]
+ },
+ "people": [
+  "sakura_kikka",
+  "miyuki_neko",
+  "shio_pinku",
+  "fani_juhoshu",
+  "dina_mitsuri",
+  "cam_pike",
+  "jin_matchwell"
+ ],
+ "spots": {
+  "martial_a": [
+   252,
+   434
+  ],
+  "martial_b": [
+   257,
+   435
+  ],
+  "martial_c": [
+   253,
+   438
+  ],
+  "magic": [
+   243,
+   435
+  ],
+  "magic_b": [
+   246,
+   437
+  ],
+  "range_a": [
+   268,
+   435
+  ],
+  "range_b": [
+   271,
+   435
+  ],
+  "duel": [
+   284,
+   436
+  ],
+  "hall": [
+   283,
+   425
+  ],
+  "hall2": [
+   287,
+   425
+  ],
+  "porch": [
+   285,
+   425
+  ],
+  "market": [
+   268,
+   424
+  ],
+  "emb": [
+   283,
+   431
+  ],
+  "land": [
+   266,
+   438
+  ]
+ },
+ "membership": "none (the player can not formally join the Rift Guild)",
+ "trials": true,
+ "facilities": [
+  "sign_rift_fac_martial",
+  "sign_rift_fac_range",
+  "sign_rift_fac_magic",
+  "sign_rift_fac_rest"
+ ]
+}

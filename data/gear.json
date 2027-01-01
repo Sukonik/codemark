@@ -1740,6 +1740,30 @@
    },
    "color": "#4a7ad8",
    "blurb": "A small blue stone on a cord that hums near runes, given as a gift. DRAFT."
+  },
+  {
+   "id": "siara_amber_quiver",
+   "name": "Siara's Amber Quiver Strap",
+   "slot": "jewelry",
+   "tier": "epic",
+   "stat": {
+    "damage": 1,
+    "maxHp": 6
+   },
+   "color": "#d8b858",
+   "blurb": "A worn amber strap that has never missed a quiet shot, given as a gift. DRAFT."
+  },
+  {
+   "id": "yu_rune_pin",
+   "name": "Yu's Rune Pin",
+   "slot": "ring",
+   "tier": "epic",
+   "stat": {
+    "maxHp": 10,
+    "defense": 1
+   },
+   "color": "#c8d4e8",
+   "blurb": "A silver guild founder's pin, given as a gift. DRAFT."
   }
  ],
  "slots": [
