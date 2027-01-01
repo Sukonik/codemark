@@ -11140,6 +11140,132 @@
      ]
     }
    ]
+  },
+  {
+   "id": "platinum_accord",
+   "title": "The Platinum Accord",
+   "giver": "jon_timber",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "k10Open"
+    }
+   ],
+   "hint": "Jon Timber wants the Platinum Society to agree on what it offers the southern kingdoms. He needs a fair messenger.",
+   "done": [
+    [
+     "Jon Timber",
+     "The Accord is written, and whatever the south thinks of it, they will know it was written honestly. Thank you for carrying the questions."
+    ]
+   ],
+   "reward": {
+    "gold": 700,
+    "flags": {
+     "paDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Jon Timber's Accord.",
+     "dialog": [
+      [
+       "Jon Timber",
+       "The Platinum Accord is a piece of paper that says what Kingdom 9 offers and what it expects. Nobody has written it because everybody wants the first line."
+      ],
+      [
+       "Jon Timber",
+       "Speak to Sean about shipping, Pat about the bay, Gene about caravans. Then hear what Zelt's counting house thinks, so we are not surprised. Return with a recommendation."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Sean Carnival about shipping.",
+     "wait": {
+      "flag": "paShips"
+     },
+     "mapTargets": [
+      {
+       "npc": "sean_carnival"
+      }
+     ],
+     "again": [
+      [
+       "Jon Timber",
+       "Sean Carnival of the Carnival Grand Palace speaks for the ships."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Pat Fishman about the bay.",
+     "wait": {
+      "flag": "paBay"
+     },
+     "mapTargets": [
+      {
+       "npc": "pat_fishman"
+      }
+     ],
+     "again": [
+      [
+       "Sean Carnival",
+       "Pat Fishman at the Fishman Bay Resort speaks for the bay and its fisheries."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Gene Bowman about caravans.",
+     "wait": {
+      "flag": "paCaravans"
+     },
+     "mapTargets": [
+      {
+       "npc": "gene_bowman"
+      }
+     ],
+     "again": [
+      [
+       "Pat Fishman",
+       "Gene Bowman at the Bowman Highland Estate speaks for the caravans."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Heron Finch at Zelt's counting house.",
+     "wait": {
+      "flag": "paZelt"
+     },
+     "mapTargets": [
+      {
+       "npc": "heron_finch"
+      }
+     ],
+     "again": [
+      [
+       "Gene Bowman",
+       "Heron Finch at the Zelt Counting House will tell you what Zelt wants, and what it will pretend not to."
+      ]
+     ]
+    },
+    {
+     "text": "Take your recommendation to Jon Timber.",
+     "wait": {
+      "flag": "paDone"
+     },
+     "mapTargets": [
+      {
+       "npc": "jon_timber"
+      }
+     ],
+     "again": [
+      [
+       "Heron Finch de Zelt",
+       "Go back to Jon Timber. The Society is waiting, and impatient in a sweet-tempered way."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

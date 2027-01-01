@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Platinum Accord (v0.47.9)
+
+v0.47.9: The Platinum Accord.
+
 ## Mari and Malt Join You (v0.47.8)
 
 v0.47.8: Mari and Malt Join You.

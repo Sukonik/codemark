@@ -18582,6 +18582,131 @@
      "y": 163,
      "where": "Timberlake Grand Manor, Kingdom 9"
     }
+   ],
+   "questChain": [
+    "platinum_accord"
+   ],
+   "quest": "platinum_accord",
+   "stages": [
+    {
+     "id": "platinum_accord_decide",
+     "atQuest": [
+      "platinum_accord",
+      5
+     ],
+     "unless": [
+      "paDone"
+     ],
+     "prompt": "You have heard the ships, the bay, the caravans and Zelt. What does the Accord offer the south?",
+     "lines": [
+      [
+       "Jon Timber",
+       "Well? Ships, fish, wagons and a counting house with fine print. What do we offer the south?"
+      ]
+     ],
+     "choices": [
+      {
+       "id": "open",
+       "label": "Open harbors",
+       "sub": "A fair tariff, every flag, fast lanes",
+       "set": [
+        "paDone",
+        "paOpen"
+       ],
+       "reward": 300,
+       "log": "Recommended open harbors for the Platinum Accord",
+       "lines": [
+        [
+         "Jon Timber",
+         "Open harbors. Brave and generous. I will write it as a song first and a treaty second, and we will see which one sells."
+        ]
+       ]
+      },
+      {
+       "id": "guarded",
+       "label": "Guarded trade",
+       "sub": "Grading, tolls fixed in writing, a shared inspector",
+       "set": [
+        "paDone",
+        "paGuarded"
+       ],
+       "reward": 450,
+       "log": "Recommended guarded trade for the Platinum Accord",
+       "lines": [
+        [
+         "Jon Timber",
+         "Guarded and fair: a grading clause, fixed tolls and a shared inspector. It is the most boring thing I have ever agreed to, and the most useful."
+        ]
+       ]
+      },
+      {
+       "id": "society",
+       "label": "A Society-only route",
+       "sub": "Platinum ships and caravans first",
+       "set": [
+        "paDone",
+        "paSociety"
+       ],
+       "reward": 600,
+       "log": "Recommended a Society-only route for the Platinum Accord",
+       "lines": [
+        [
+         "Jon Timber",
+         "Society first, and the rest by invitation. It is bold and a little cold. The south will remember it. I will not pretend it is kind."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "platinum_accord_offer",
+     "if": [
+      "k10Open"
+     ],
+     "unless": [
+      "paStarted"
+     ],
+     "prompt": "Jon Timber is hosting a Platinum Society meeting about trade with Kingdom 10, and he wants someone neutral to carry the questions.",
+     "lines": [
+      [
+       "Jon Timber",
+       "Ferries run both ways now and the Society has not decided what it wants from the south. Sean wants ships, Pat wants fish sold, Gene wants caravans, and I want a song that does not start an argument."
+      ],
+      [
+       "Jon Timber",
+       "You have been to both sides. Would you carry our questions around the table, and then carry the answer south?"
+      ]
+     ],
+     "choices": [
+      {
+       "id": "yes",
+       "label": "Carry the questions",
+       "sub": "Starts The Platinum Accord",
+       "set": [
+        "paStarted"
+       ],
+       "startQuest": "platinum_accord",
+       "log": "Took on The Platinum Accord",
+       "lines": [
+        [
+         "Jon Timber",
+         "Bless you. Start with Sean Carnival. Harbors first. Everyone else follows the harbor."
+        ]
+       ]
+      },
+      {
+       "id": "later",
+       "label": "Not yet",
+       "sub": "They will ask again",
+       "lines": [
+        [
+         "Jon Timber",
+         "The meeting will keep. The fish might not."
+        ]
+       ]
+      }
+     ]
+    }
    ]
   },
   {
@@ -18627,6 +18752,65 @@
      "x": 231,
      "y": 151,
      "where": "Carnival Grand Palace, Kingdom 9"
+    }
+   ],
+   "stages": [
+    {
+     "if": [
+      "paSociety"
+     ],
+     "unless": [
+      "paSociety_said_sean_carnival"
+     ],
+     "set": [
+      "paSociety_said_sean_carnival"
+     ],
+     "lines": [
+      [
+       "Sean Carnival",
+       "The Society first. The ships are ours and the margin is ours. Whether the friendship survives is your department."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "paOpen"
+     ],
+     "unless": [
+      "paOpen_said_sean_carnival"
+     ],
+     "set": [
+      "paOpen_said_sean_carnival"
+     ],
+     "lines": [
+      [
+       "Sean Carnival",
+       "Open doors and a tariff I can live with. The ships will fill by spring."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "platinum_accord",
+      1
+     ],
+     "unless": [
+      "paShips"
+     ],
+     "set": [
+      "paShips"
+     ],
+     "lines": [
+      [
+       "Sean Carnival",
+       "Open every harbor to every flag and the southern ferries will eat our margins by spring. Close them and the south builds its own and we lose the trade altogether."
+      ],
+      [
+       "Sean Carnival",
+       "My advice is a middle door: a fair tariff, a fast lane for Society ships and no surprises in the customs shed."
+      ]
+     ],
+     "log": "Heard Sean on harbors and tariffs"
     }
    ]
   },
@@ -18674,6 +18858,48 @@
      "y": 229,
      "where": "Fishman Bay Resort, Kingdom 9"
     }
+   ],
+   "stages": [
+    {
+     "if": [
+      "paGuarded"
+     ],
+     "unless": [
+      "paGuarded_said_pat_fishman"
+     ],
+     "set": [
+      "paGuarded_said_pat_fishman"
+     ],
+     "lines": [
+      [
+       "Pat Fishman",
+       "A grading clause. Clean fish, clean price. You are my favorite messenger."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "platinum_accord",
+      2
+     ],
+     "unless": [
+      "paBay"
+     ],
+     "set": [
+      "paBay"
+     ],
+     "lines": [
+      [
+       "Pat Fishman",
+       "The bay feeds a lot of tables and the southern markets pay for more than we can catch. I would sell to them tomorrow, if somebody promised the fish would not be swapped for something older."
+      ],
+      [
+       "Pat Fishman",
+       "Write a grading clause into it. Clean fish, clean price."
+      ]
+     ],
+     "log": "Heard Pat on the bay"
+    }
    ]
   },
   {
@@ -18719,6 +18945,48 @@
      "x": 235,
      "y": 187,
      "where": "Bowman Highland Estate, Kingdom 9"
+    }
+   ],
+   "stages": [
+    {
+     "if": [
+      "paGuarded"
+     ],
+     "unless": [
+      "paGuarded_said_gene_bowman"
+     ],
+     "set": [
+      "paGuarded_said_gene_bowman"
+     ],
+     "lines": [
+      [
+       "Gene Bowman",
+       "Tolls fixed in writing. The wagons will roll with a song, and Jon will tell you which."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "platinum_accord",
+      3
+     ],
+     "unless": [
+      "paCaravans"
+     ],
+     "set": [
+      "paCaravans"
+     ],
+     "lines": [
+      [
+       "Gene Bowman",
+       "The highland roads are slow and honest. A caravan from Bowman Highland reaches Kagemori in three days and Markmel in nine if the ferry behaves."
+      ],
+      [
+       "Gene Bowman",
+       "What I want is a promise that nobody raises the toll after the wagons are already loaded."
+      ]
+     ],
+     "log": "Heard Gene on caravans"
     }
    ]
   },
@@ -27738,6 +28006,63 @@
    ],
    "tags": "original fantasy RPG Kingdom 10",
    "stages": [
+    {
+     "if": [
+      "paSociety"
+     ],
+     "unless": [
+      "paSociety_said_heron_finch"
+     ],
+     "set": [
+      "paSociety_said_heron_finch"
+     ],
+     "lines": [
+      [
+       "Heron Finch de Zelt",
+       "A Society-only route. We will build our own, and be polite about it, and remember exactly who told us no."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "paOpen"
+     ],
+     "unless": [
+      "paOpen_said_heron_finch"
+     ],
+     "set": [
+      "paOpen_said_heron_finch"
+     ],
+     "lines": [
+      [
+       "Heron Finch de Zelt",
+       "Open harbors. Zelt will send more ships than you expect, and watch them more than you like."
+      ]
+     ]
+    },
+    {
+     "atQuest": [
+      "platinum_accord",
+      4
+     ],
+     "unless": [
+      "paZelt"
+     ],
+     "set": [
+      "paZelt"
+     ],
+     "lines": [
+      [
+       "Heron Finch de Zelt",
+       "Zelt will pay for silk, timber and steady supply. We will also read every clause twice, because the last accord we signed was a lesson in fine print."
+      ],
+      [
+       "Heron Finch de Zelt",
+       "If Platinum wants gold, Platinum can have it. If Platinum wants trust, that costs more and we will see whether you are worth it."
+      ]
+     ],
+     "log": "Heard Zelt's counting house"
+    },
     {
      "atQuest": [
       "southern_fortune",
