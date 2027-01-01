@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Fau and Zelt Capitals (v0.47.5)
+
+v0.47.5: Fau and Zelt Capitals.
+
 ## Goldstone Gate and Markmel Halls (v0.47.4)
 
 v0.47.4: Goldstone Gate and Markmel Halls.

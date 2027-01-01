@@ -1323,6 +1323,60 @@
    ],
    "unique": true,
    "glow": "#b8c8f8"
+  },
+  {
+   "id": "silver_birch",
+   "name": "The Silver Birch of Fau",
+   "zone": "temperate",
+   "shape": "tall",
+   "trunk": "#d8d8e0",
+   "leaf": "#b8c4d8",
+   "leaf2": "#dce4f0",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 40,
+   "respawn": 240,
+   "chance": 0.9,
+   "drops": [
+    {
+     "item": "logs",
+     "chance": 1.0
+    },
+    {
+     "item": "plant_fiber",
+     "chance": 0.6
+    }
+   ],
+   "unique": true,
+   "glow": "#c8d4ee"
+  },
+  {
+   "id": "gilded_plum",
+   "name": "The Gilded Plum of Zelt",
+   "zone": "temperate",
+   "shape": "blossom",
+   "trunk": "#6a4a2a",
+   "leaf": "#e0a83a",
+   "leaf2": "#f2cf6a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 40,
+   "respawn": 240,
+   "chance": 0.9,
+   "drops": [
+    {
+     "item": "logs",
+     "chance": 1.0
+    },
+    {
+     "item": "plant_fiber",
+     "chance": 0.6
+    }
+   ],
+   "unique": true,
+   "glow": "#f0c040"
   }
  ],
  "items": [
