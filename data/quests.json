@@ -10425,6 +10425,273 @@
      ]
     }
    ]
+  },
+  {
+   "id": "mari_crown_day",
+   "title": "A Speech for Crown Day",
+   "giver": "queen_mari_melos",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "markmel_city"
+    }
+   ],
+   "hint": "Queen Mari Melos wants an honest reader for her Crown Day speech. She keeps the evening at the Royal Theatre.",
+   "steps": [
+    {
+     "text": "Hear Queen Mari's Crown Day speech.",
+     "dialog": [
+      [
+       "Mari Melos",
+       "Crown Day is in a week and I have written the same speech four years running. Each year I change the names and not the words."
+      ],
+      [
+       "Mari Melos",
+       "Listen to this. 'Markmel stands because ordinary people stand in it.' Too grand? Too modest? Tell me which of those two I should be afraid of."
+      ],
+      [
+       "",
+       "You give your honest opinion. She crosses out a whole page and smiles."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Mari Melos",
+     "The speech is shorter now, and nobody will know why. Thank you for being honest with me. It is rarer than you would think in a palace."
+    ]
+   ],
+   "reward": {
+    "gold": 250,
+    "give": {
+     "plank": 1
+    },
+    "flags": {
+     "mariCrownSpeech": true
+    }
+   }
+  },
+  {
+   "id": "mari_empty_frame",
+   "title": "The Empty Frame",
+   "giver": "queen_mari_melos",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "mari_crown_day"
+    }
+   ],
+   "hint": "Mari asks what should hang in the last empty frame of the Hall of Crowns.",
+   "steps": [
+    {
+     "text": "Tell Queen Mari what the last frame is for.",
+     "dialog": [
+      [
+       "Mari Melos",
+       "The Hall of Crowns has a final frame nobody will fill. The curator says it is for the next monarch. I think it is for something else."
+      ],
+      [
+       "Mari Melos",
+       "A crown is one thing a person wears. What does Markmel wear when it is at its best? Say it plainly and I will have it painted."
+      ],
+      [
+       "",
+       "You answer. Mari writes one word on a scrap of paper and pockets it."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Mari Melos",
+     "A painter will start on it after the harvest. If you come back then, you may be surprised which word I chose."
+    ]
+   ],
+   "reward": {
+    "gold": 350,
+    "flags": {
+     "mariEmptyFrame": true
+    }
+   }
+  },
+  {
+   "id": "malt_harbor_ledger",
+   "title": "The Harbor Ledger",
+   "giver": "princess_malt_melos",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "markmel_city"
+    }
+   ],
+   "hint": "Princess Malt Melos is sure a page is missing from the Melos Harbor ledger.",
+   "steps": [
+    {
+     "text": "Hear Princess Malt's worry about the harbor ledger.",
+     "dialog": [
+      [
+       "Malt Melos",
+       "Every ship that docks at Melos Harbor is in the ledger. Every ship but one. It is the entry for the Gull's Errand, and the page is cut cleanly out."
+      ],
+      [
+       "Malt Melos",
+       "I am not accusing anyone. I would simply like to be told who has a reason to want an old ferry forgotten. Ask around the quay. Ask politely."
+      ],
+      [
+       "",
+       "You promise to keep your ears open along the harbor."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Malt Melos",
+     "So it was more than a missing page. I will not say what I think until I have more than a feeling. You have been a help."
+    ]
+   ],
+   "reward": {
+    "gold": 300,
+    "flags": {
+     "maltLedger": true
+    }
+   }
+  },
+  {
+   "id": "malt_theatre_commission",
+   "title": "A Theatre Commission",
+   "giver": "princess_malt_melos",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "malt_harbor_ledger"
+    }
+   ],
+   "hint": "Malt wants a play written about the harbor, and a friend to say yes for her.",
+   "steps": [
+    {
+     "text": "Hear what play Princess Malt has in mind.",
+     "dialog": [
+      [
+       "Malt Melos",
+       "The Royal Theatre will stage anything with a king in it. I would like a play with a tide in it. Nobody will pay for that."
+      ],
+      [
+       "Malt Melos",
+       "Help me ask the impresario, and ask it like a favor, not a command. He bristles at commands. He melts at favors."
+      ],
+      [
+       "",
+       "You agree to speak for her at the theatre door."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Malt Melos",
+     "He said yes. He also said it must have a lighthouse. I did not argue, I am saving my arguments for the second act."
+    ]
+   ],
+   "reward": {
+    "gold": 350,
+    "flags": {
+     "maltTheatre": true
+    }
+   }
+  },
+  {
+   "id": "ray_repainted_portrait",
+   "title": "The Repainted Portrait",
+   "giver": "ray_mercer",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "price_of_a_crown"
+    }
+   ],
+   "hint": "Ray Mercer thinks a portrait in the Hall of Crowns in Markmel was painted over.",
+   "steps": [
+    {
+     "text": "Hear Ray Mercer on the Hall of Crowns portrait.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "The third portrait in the Hall of Crowns shows a chin from a different century. Someone painted over the original face and left the hands."
+      ],
+      [
+       "Ray Mercer",
+       "I do not want the painter. I want to know whose face was there before. The curator, Isolde Marrow, has a ledger of every frame. She does not lend it. She does talk."
+      ],
+      [
+       "",
+       "You agree to ask the curator a few gentle questions."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Ray Mercer",
+     "A cousin of the crown, painted out after a quarrel nobody wrote down. It is not a crime. It is a habit, and habits are how crimes start."
+    ]
+   ],
+   "reward": {
+    "gold": 350,
+    "flags": {
+     "rayPortrait": true
+    }
+   }
+  },
+  {
+   "id": "ray_forged_page",
+   "title": "The Forged Page",
+   "giver": "ray_mercer",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "ray_repainted_portrait"
+    }
+   ],
+   "hint": "Ray has a ledger page from Zelt that looks right and feels wrong.",
+   "steps": [
+    {
+     "text": "Hear Ray Mercer on the forged ledger page.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "A Zelt counting house page, clean and balanced. Too clean. Real ledgers have a coffee ring by the third week."
+      ],
+      [
+       "Ray Mercer",
+       "Show it to the clerks at the Gold Exchange and watch which of them looks away first. I will not ask you to accuse anybody. I will ask you to notice."
+      ],
+      [
+       "",
+       "Ray gives you the page and a look that says he has been right before."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Ray Mercer",
+     "The clerk who looked away is the one who copies for a living. That is all I needed. An arrest is somebody else's job."
+    ]
+   ],
+   "reward": {
+    "gold": 450,
+    "flags": {
+     "rayForgedPage": true
+    }
+   }
   }
  ]
 }

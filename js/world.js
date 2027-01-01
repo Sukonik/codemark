@@ -683,16 +683,24 @@ export class WorldScene extends Phaser.Scene {
   }
   // Floating numbers come from a small pool, so a long fight makes no garbage. At most 14 are alive at once.
   float(x, y, text, color = '#fff') {
-    const pool = this.floatPool || (this.floatPool = []);
-    let t = pool.find(o => !o.active);
-    if (!t) {
-      if (pool.length >= 14) return;
-      t = this.add.text(0, 0, '', { fontFamily: 'Inter, sans-serif', fontSize: '14px', fontStyle: '700', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(7000);
-      pool.push(t);
-    }
-    this.tweens.killTweensOf(t);
-    t.setActive(true).setVisible(true).setText(text).setColor(color).setPosition(x, y).setAlpha(1);
-    this.tweens.add({ targets: t, y: y - 26, alpha: 0, duration: 900, onComplete: () => t.setActive(false).setVisible(false) });
+    // v0.47.6: texts that appear together (several drops from one chop) come one after another and stack upward, never on top of each other
+    const now = this.time.now, q = this._fq; let n = 0;
+    if (q && Math.hypot(q.x - x, q.y - y) < 90 && now - q.t < 250) n = Math.min(q.n + 1, 5);
+    this._fq = { x, y, t: now, n };
+    const show = () => {
+      const pool = this.floatPool || (this.floatPool = []);
+      let t = pool.find(o => !o.active);
+      if (!t) {
+        if (pool.length >= 18) return;
+        t = this.add.text(0, 0, '', { fontFamily: 'Inter, sans-serif', fontSize: '14px', fontStyle: '700', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(7000);
+        pool.push(t);
+      }
+      this.tweens.killTweensOf(t);
+      const sy = y - n * 32;
+      t.setActive(true).setVisible(true).setText(text).setColor(color).setPosition(x, sy).setAlpha(1);
+      this.tweens.add({ targets: t, y: sy - 22, alpha: 0, duration: 1100, onComplete: () => t.setActive(false).setVisible(false) });
+    };
+    if (n) this.time.delayedCall(n * 420, show); else show();
   }
 
   makeBanner(id) {
