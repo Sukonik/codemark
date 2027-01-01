@@ -38,6 +38,7 @@ import { kiriyaTalk } from './kiriya.js';
 import { guard, onNotice } from './errors.js';
 import { setupDungeons, bossArtSteps, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
+import { makeCityWalls } from './citywalls.js';
 const T = 32;
 const SPAWN_RANGE = 1900, DESPAWN_RANGE = 2700;   // pixels (about 59 and 84 tiles): ordinary enemies appear within the first and are removed beyond the second
 export const TALK_FIRST = 26, TALK_MET = 42;   // pixels: about 0.8 tile for strangers, 1.3 tiles once met
@@ -260,7 +261,7 @@ export class WorldScene extends Phaser.Scene {
       this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
     }
     this.makeSprings(); if (this.slice()) yield;   // v0.43.1/2: after the water map exists
-    this.makeStones(); if (this.slice()) yield; this.makeSigns(); if (this.slice()) yield; this.makePavilions(); this.makeBeach(); if (this.slice()) yield; this.makeFestival();   // v0.45.4, v0.46
+    this.makeStones(); this.makeCityWalls(); if (this.slice()) yield; this.makeSigns(); if (this.slice()) yield; this.makePavilions(); this.makeBeach(); if (this.slice()) yield; this.makeFestival();   // v0.45.4, v0.46
     this.refreshCamp(); this.time.delayedCall(2600, () => this.campGiftNote());   // v0.44
     this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
     this.deepSpots = G.deepSpots().map(sp => ({ ...sp, s: this.add.image(sp.x * T + 16, sp.y * T + 20, 'glow').setBlendMode('ADD').setScale(0.9 + 0.15 * sp.tier).setTint([0x9fe8ff, 0x9fb8ff, 0xc89fff][sp.tier] || 0x9fe8ff).setDepth(5000).setVisible(false) }));   // v0.34.2
@@ -996,7 +997,7 @@ export class WorldScene extends Phaser.Scene {
     if (!Number.isFinite(tx + ty) || !Number.isFinite(this.lumenOrb.x + this.lumenOrb.y)) { tx = S.pos.x - 13; ty = S.pos.y - 36; this.lumenOrb.x = tx; this.lumenOrb.y = ty; }   // never let the light fall to the map corner
     if (Math.hypot(this.lumenOrb.x - tx, this.lumenOrb.y - ty) > 40) { this.lumenOrb.x = tx; this.lumenOrb.y = ty; }
     if (this.bubbles) for (const bb of this.bubbles) bb.t.setPosition(bb.n.s.x, bb.n.s.y - 58);
-    if (this.sailing || this.swimming) this.checkToll(); this.checkGate();   // v0.31: the Tidegate chain stops boats too; v0.42: and swimmers
+    if (this.sailing || this.swimming) this.checkToll(); this.checkGate(); if (this.cityWalls && time > (this._cwAt || 0)) { this._cwAt = time + 120; this.cityWalls.update(G.S.pos.x, G.S.pos.y, m => toast(m, '')); }   // v0.31: the Tidegate chain stops boats too; v0.42: and swimmers
     this.updateSwim(time, 0);
     if (this.sailing) { const rock = Math.sin(time / 420) * 1.5; this.boatImg.setPosition(S.pos.x, S.pos.y + 8 + rock).setDepth(S.pos.y - 1); this.player.y -= 4 - rock * 0.3; }
     const ns = G.nearestSecret(S.pos.x, S.pos.y, 170);                  // Lumen pulses purple when a secret box is close (stronger the nearer it is)
@@ -2165,7 +2166,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.routeFor && this.routeFor.key === key && Math.hypot(tx - this.routeFor.x, ty - this.routeFor.y) < 6 && this.routeFor.sail === !!this.sailing && this.routeFor.gates === this.gateSig()) return;
     this.routeFor = { key, x: tx, y: ty, sail: !!this.sailing, gates: this.gateSig() };
     const closed = (G.D.world.gates || []).filter(g => !S.flags[g.flag]), sailing = !!this.sailing, oy = this.oy;
-    const open = (x, y) => { if (x < 0 || y < -oy || x >= this.cols || y >= this.rows - oy) return false; const i = (y + oy) * this.cols + x; if (sailing ? !this.water[i] : (this.solid[i] || this.water[i])) return false; for (const g of closed) if (x >= g.rect[0] && x <= g.rect[2] && y >= g.rect[1] && y <= g.rect[3]) return false; return true; };
+    const open = (x, y) => { if (x < 0 || y < -oy || x >= this.cols || y >= this.rows - oy) return false; const i = (y + oy) * this.cols + x; if (!sailing && this.cgTiles && this.cgTiles.has(i)) return true; if (sailing ? !this.water[i] : (this.solid[i] || this.water[i])) return false; for (const g of closed) if (x >= g.rect[0] && x <= g.rect[2] && y >= g.rect[1] && y <= g.rect[3]) return false; return true; };
     const route = G.findRoute(open, { x: tx, y: ty }, t, { minY: -oy, maxY: this.rows - oy, maxX: this.cols });
     if (!route.ok && closed.some(g => Math.hypot(((g.rect[0] + g.rect[2]) / 2) - tx, ((g.rect[1] + g.rect[3]) / 2) - ty) < 120)) route.reason = 'A closed gate may block the way.';
     setCompassRoute({ key, route });
@@ -3315,6 +3316,9 @@ export class WorldScene extends Phaser.Scene {
     if (c.cabin) { const tex = c.cabin === 'stone' ? 'camp_cabin_stone' : 'camp_cabin_wood'; J.cabin = this.add.image(x - 54, y - 16, tex).setOrigin(0.5, 0.92).setDepth(y - 18); }
   }
   // v0.45.4 Kingdom 9: the Hidden Stone in the jungle (it slides aside when pushed; nothing else changes), and signs on the island
+  makeCityWalls() {   // v0.47.10 colored city walls, gates that rise and lower
+    this.cityWalls = makeCityWalls(this, G.D.citywalls, this.oy, this.cols, this.solid); this.cgTiles = this.cityWalls.tiles; this.cityWalls.settle(G.S.pos.x, G.S.pos.y);
+  }
   makeStones() {
     this.stones = [];
     for (const d of G.D.platinum?.stones || []) { if (G.S.flags[d.flag]) continue; this.solid[(d.y + this.oy) * this.cols + d.x] = 1; this.stones.push({ ...d, s: this.add.image(d.x * T + 16, d.y * T + 30, 'k9_stone').setOrigin(0.5, 1).setDepth(d.y * T + 30) }); }

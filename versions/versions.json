@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.47.10",
+   "name": "Zelt Walls and Gates",
+   "date": "2027-01-03",
+   "commit": "pending",
+   "summary": "Zelt now has a gold and crimson city wall with battlements, gate towers with pennants, a moat, wooden bridges and three gates that rise when you come near and drop when you leave. The system is data driven so any city can get a wall with one table entry.",
+   "highlights": [
+    "Zelt city wall in its own colors",
+    "Gates that rise and lower",
+    "Moat and bridges",
+    "Reusable wall builder (docs/city-walls.md)",
+    "Wooden palisade style ready for later forts",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "zelt-gate-closed-desktop.png",
+    "zelt-gate-open-desktop.png",
+    "zelt-gate-closed-phone.png",
+    "zelt-south-gate-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.9",
    "name": "The Platinum Accord",
    "date": "2027-01-02",
