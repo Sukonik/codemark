@@ -4,7 +4,7 @@
    "version": "v0.47.4",
    "name": "Goldstone Gate and Markmel Halls",
    "date": "2027-01-01",
-   "commit": "pending",
+   "commit": "1ee01d6",
    "summary": "Goldstone Keep's entrance now has a proper grey stone wall, two gate towers and a paved apron instead of a door in copper-ore boulders. Markmel gains a Royal Theatre and a Crown Market Hall, and land plot signs speak as their plot with seller and ownership.",
    "highlights": [
     "Goldstone Keep gatehouse with stone curtain wall",
