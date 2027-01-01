@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.47.8",
+   "name": "Mari and Malt Join You",
+   "date": "2027-01-02",
+   "commit": "53a2d91",
+   "summary": "Queen Mari and Princess Malt can now travel with you, after The Queen's Quiet Hour and The Tide Play. Each has eight join lines, kinship and romance talk, a perk that grows with your bond, an unlockable gift, and four private outfits in the Wardrobe.",
+   "highlights": [
+    "Mari and Malt as followers",
+    "Perks that grow with your bond",
+    "A gift at affection 60 (Signet Ring, Tide Compass)",
+    "Four private outfits each",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "wardrobe-mari-desktop.png",
+    "wardrobe-malt-desktop.png",
+    "wardrobe-malt-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.7",
    "name": "Branching Chains",
    "date": "2027-01-01",

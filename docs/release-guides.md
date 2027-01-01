@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Mari and Malt Join You (v0.47.8)
+
+v0.47.8: Mari and Malt Join You.
+
 ## Branching Chains (v0.47.7)
 
 v0.47.7: Branching Chains.

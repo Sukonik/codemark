@@ -5872,6 +5872,78 @@
    "icon": "gem",
    "cat": "quest",
    "blurb": "The first shipment from the Kingdom 8 estates: tea, preserves and honey, sealed for Goldwick. DRAFT."
+  },
+  {
+   "id": "wd_mari_gown",
+   "name": "Mari's purple gown and tiara",
+   "value": 0,
+   "color": "#5a2a7a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Mari's purple gown and tiara. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_mari_green",
+   "name": "Mari's simple green dress",
+   "value": 0,
+   "color": "#3f8a5a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Mari's simple green dress. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_mari_gym",
+   "name": "Mari's grey and violet gym wear",
+   "value": 0,
+   "color": "#8a8a94",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Mari's grey and violet gym wear. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_mari_sweater",
+   "name": "Mari's fluffy sweater and jeans",
+   "value": 0,
+   "color": "#efe6d2",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Mari's fluffy sweater and jeans. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_malt_red",
+   "name": "Malt's red dress and gold jewelry",
+   "value": 0,
+   "color": "#b8312a",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Malt's red dress and gold jewelry. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_malt_silver",
+   "name": "Malt's silver armor and short skirt",
+   "value": 0,
+   "color": "#c8ccd8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Malt's silver armor and short skirt. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_malt_gold",
+   "name": "Malt's close-fit gold armor",
+   "value": 0,
+   "color": "#d8a830",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Malt's close-fit gold armor. Open the Wardrobe tab to wear it."
+  },
+  {
+   "id": "wd_malt_parlor",
+   "name": "Malt's black and white parlor outfit",
+   "value": 0,
+   "color": "#f4f0e8",
+   "icon": "gem",
+   "cat": "cosmetic",
+   "blurb": "Malt's black and white parlor outfit. Open the Wardrobe tab to wear it."
   }
  ],
  "fishing": {

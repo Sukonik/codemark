@@ -1483,6 +1483,286 @@
    "color": "#a05a8a",
    "blurb": "A light wrap in royal plum.",
    "only": "markmel"
+  },
+  {
+   "id": "mari_gown",
+   "set": "casual",
+   "name": "Mari's purple gown and tiara",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_mari_gown",
+   "price": 0,
+   "color": "#5a2a7a",
+   "blurb": "Mari's purple gown and tiara. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "queen_mari_melos",
+   "costume": {
+    "top": "robe",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "circlet",
+     "gems",
+     "pendant"
+    ],
+    "col": {
+     "top": "#5a2a7a",
+     "skirt": "#4a2068",
+     "legs": "#4a2068",
+     "boots": "#2a1a3a",
+     "cloak": "#2a1a3a",
+     "sleeves": "#6a3a8a",
+     "trim": "#e8c15a"
+    }
+   }
+  },
+  {
+   "id": "mari_green",
+   "set": "casual",
+   "name": "Mari's simple green dress",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_mari_green",
+   "price": 0,
+   "color": "#3f8a5a",
+   "blurb": "Mari's simple green dress. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "queen_mari_melos",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ribbon"
+    ],
+    "col": {
+     "top": "#3f8a5a",
+     "skirt": "#3f8a5a",
+     "legs": "#3f8a5a",
+     "boots": "#5a3a22",
+     "cloak": "#2a4a32",
+     "sleeves": "#3f8a5a",
+     "trim": "#e8e0c8"
+    }
+   }
+  },
+  {
+   "id": "mari_gym",
+   "set": "casual",
+   "name": "Mari's grey and violet gym wear",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_mari_gym",
+   "price": 0,
+   "color": "#8a8a94",
+   "blurb": "Mari's grey and violet gym wear. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "queen_mari_melos",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "none",
+    "legs": "stockings",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "headband"
+    ],
+    "col": {
+     "top": "#8a8a94",
+     "skirt": "#8a8a94",
+     "legs": "#7a4aa8",
+     "boots": "#3a3a44",
+     "cloak": "#2a2a32",
+     "sleeves": "#8a8a94",
+     "trim": "#7a4aa8"
+    }
+   }
+  },
+  {
+   "id": "mari_sweater",
+   "set": "casual",
+   "name": "Mari's fluffy sweater and jeans",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_mari_sweater",
+   "price": 0,
+   "color": "#efe6d2",
+   "blurb": "Mari's fluffy sweater and jeans. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "queen_mari_melos",
+   "costume": {
+    "top": "tunic",
+    "shoulders": "covered",
+    "sleeves": "long",
+    "skirt": "none",
+    "legs": "stockings",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ruffles"
+    ],
+    "col": {
+     "top": "#efe6d2",
+     "skirt": "#efe6d2",
+     "legs": "#3a5a8a",
+     "boots": "#5a3a22",
+     "cloak": "#2a2a32",
+     "sleeves": "#efe6d2",
+     "trim": "#c8b898"
+    }
+   }
+  },
+  {
+   "id": "malt_red",
+   "set": "casual",
+   "name": "Malt's red dress and gold jewelry",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_malt_red",
+   "price": 0,
+   "color": "#b8312a",
+   "blurb": "Malt's red dress and gold jewelry. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "princess_malt_melos",
+   "costume": {
+    "top": "bodice",
+    "shoulders": "covered",
+    "sleeves": "none",
+    "skirt": "long",
+    "legs": "none",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "pendant",
+     "choker",
+     "armlets",
+     "gems"
+    ],
+    "col": {
+     "top": "#b8312a",
+     "skirt": "#b8312a",
+     "legs": "#b8312a",
+     "boots": "#2a1a1a",
+     "cloak": "#2a1a1a",
+     "sleeves": "#b8312a",
+     "trim": "#e8c15a"
+    }
+   }
+  },
+  {
+   "id": "malt_silver",
+   "set": "casual",
+   "name": "Malt's silver armor and short skirt",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_malt_silver",
+   "price": 0,
+   "color": "#c8ccd8",
+   "blurb": "Malt's silver armor and short skirt. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "princess_malt_melos",
+   "costume": {
+    "top": "bodice",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "mini",
+    "legs": "thighhigh",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "pauldron",
+     "bracers"
+    ],
+    "col": {
+     "top": "#c8ccd8",
+     "skirt": "#6a7a9a",
+     "legs": "#2a2a3a",
+     "boots": "#8a8a98",
+     "cloak": "#2a3a5a",
+     "sleeves": "#c8ccd8",
+     "trim": "#e8c15a"
+    }
+   }
+  },
+  {
+   "id": "malt_gold",
+   "set": "casual",
+   "name": "Malt's close-fit gold armor",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_malt_gold",
+   "price": 0,
+   "color": "#d8a830",
+   "blurb": "Malt's close-fit gold armor. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "princess_malt_melos",
+   "costume": {
+    "top": "corset",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "none",
+    "legs": "stockings",
+    "boots": "tall",
+    "cloak": "none",
+    "extras": [
+     "pauldron",
+     "bracers",
+     "gems"
+    ],
+    "col": {
+     "top": "#d8a830",
+     "skirt": "#d8a830",
+     "legs": "#b88a20",
+     "boots": "#7a5a1a",
+     "cloak": "#5a2a2a",
+     "sleeves": "#d8a830",
+     "trim": "#f4e4a0"
+    }
+   }
+  },
+  {
+   "id": "malt_parlor",
+   "set": "casual",
+   "name": "Malt's black and white parlor outfit",
+   "outfit": "custom",
+   "gender": "female",
+   "item": "wd_malt_parlor",
+   "price": 0,
+   "color": "#f4f0e8",
+   "blurb": "Malt's black and white parlor outfit. A private wardrobe piece, free once she travels with you. DRAFT.",
+   "free": true,
+   "exclusiveTo": "princess_malt_melos",
+   "costume": {
+    "top": "bodice",
+    "shoulders": "covered",
+    "sleeves": "short",
+    "skirt": "overskirt",
+    "legs": "stockings",
+    "boots": "short",
+    "cloak": "none",
+    "extras": [
+     "ribbon"
+    ],
+    "col": {
+     "top": "#f4f0e8",
+     "skirt": "#1a1a22",
+     "legs": "#f4f0e8",
+     "boots": "#1a1a22",
+     "cloak": "#1a1a22",
+     "sleeves": "#f4f0e8",
+     "trim": "#1a1a22"
+    }
+   }
   }
  ],
  "shops": {
