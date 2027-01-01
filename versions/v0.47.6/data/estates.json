@@ -1,0 +1,569 @@
+{
+ "note": "Golden Society estates (v0.37.4). Data for the estate engine. Lore and numbers are DRAFT until Nate reviews them.",
+ "ledgerDays": 14,
+ "restHeal": 1.0,
+ "banners": [
+  {
+   "id": "gold",
+   "name": "Gold and Ivory",
+   "color": "#d8b04a"
+  },
+  {
+   "id": "emerald",
+   "name": "Emerald",
+   "color": "#0f6b52"
+  },
+  {
+   "id": "rose",
+   "name": "Rose",
+   "color": "#c9577a"
+  },
+  {
+   "id": "azure",
+   "name": "Azure",
+   "color": "#3a78c8"
+  },
+  {
+   "id": "silver",
+   "name": "Silver Moon",
+   "color": "#c4ccd8"
+  },
+  {
+   "id": "plum",
+   "name": "Plum",
+   "color": "#6b3a7a"
+  }
+ ],
+ "members": {
+  "gia_rosavelle": {
+   "estate": "Rosegold Manor",
+   "kingdom": 3,
+   "gold": [
+    40,
+    65
+   ],
+   "ware": "gs_gia",
+   "price": 180,
+   "wareName": "Rosegold Charm Bracelet",
+   "text": "A Mediterranean-inspired mansion with fountains, flowering gardens, a jewelry showroom, luxury bedroom and private dressing room.",
+   "banner": "gold",
+   "look": "c_spain",
+   "country": "a white Spanish hacienda with a red tile roof and a little bell gable"
+  },
+  "bella_kingsley": {
+   "estate": "Golden Crown Palace",
+   "kingdom": 6,
+   "gold": [
+    75,
+    110
+   ],
+   "ware": "gs_bella",
+   "price": 300,
+   "wareName": "Golden Crown Music Box",
+   "text": "A grand musical estate featuring a performance hall, recording chamber, musical academy, royal bedroom and guest accommodations.",
+   "banner": "emerald",
+   "look": "c_hungary",
+   "country": "a Hungarian secession palace in cream and gold with a green glazed roof"
+  },
+  "jenna_larkwood": {
+   "estate": "Larkwood Estate",
+   "kingdom": 2,
+   "gold": [
+    25,
+    45
+   ],
+   "ware": "gs_jenna",
+   "price": 110,
+   "wareName": "Larkwood Playbill Set",
+   "text": "A comfortable woodland manor with a small theatre, library, fireplace, spacious bedroom and surrounding forest gardens.",
+   "banner": "rose",
+   "look": "c_germany",
+   "country": "a German half-timbered house under a high red roof, with flower boxes"
+  },
+  "rena_hartwell": {
+   "estate": "Hartwell Grand Inn",
+   "kingdom": 2,
+   "gold": [
+    35,
+    55
+   ],
+   "ware": "gs_rena",
+   "price": 120,
+   "wareName": "Hartwell Grand Supper Hamper",
+   "text": "An upscale inn with a restaurant, comedy theatre, private owner suite and commercially rentable guest rooms.",
+   "banner": "azure",
+   "look": "c_austria",
+   "country": "an Austrian Tyrolean inn with carved wooden balconies under a wide low roof"
+  },
+  "cora_kestrel": {
+   "estate": "Kestrel House",
+   "kingdom": 1,
+   "gold": [
+    25,
+    45
+   ],
+   "ware": "gs_cora",
+   "price": 100,
+   "wareName": "Kestrel Collector Pin",
+   "text": "A fashionable townhouse with a collectibles shop, rare-item display room, private bedroom and decorative rooftop terrace.",
+   "banner": "silver",
+   "look": "c_uk",
+   "country": "an English Tudor house with dark timber, steep gables and brick chimneys"
+  },
+  "mya_thalia_storm": {
+   "estate": "Stormhall Mansion",
+   "kingdom": 6,
+   "gold": [
+    50,
+    80
+   ],
+   "ware": "gs_mya",
+   "price": 170,
+   "wareName": "Stormhall Tour Pennant",
+   "text": "A luxurious entertainment residence featuring a dance hall, outdoor stage, rehearsal chamber, private suite and celebratory bonfires.",
+   "banner": "plum",
+   "look": "c_switzerland",
+   "country": "a Swiss alpine chalet with a very wide roof and carved balconies"
+  },
+  "vera_highgarden": {
+   "estate": "Moonflower Villa",
+   "kingdom": 2,
+   "gold": [
+    30,
+    50
+   ],
+   "ware": "gs_vera",
+   "price": 130,
+   "wareName": "Moonflower Silk Scarf",
+   "text": "An enchanted residence with a music chamber, moonlit garden, magical clothing boutique, cozy bedroom and outdoor relaxation area.",
+   "banner": "gold",
+   "look": "c_italy",
+   "country": "an Italian terracotta villa with an arched loggia and cypresses"
+  },
+  "stella_highgarden": {
+   "estate": "Starflower House",
+   "kingdom": 2,
+   "gold": [
+    20,
+    40
+   ],
+   "ware": "gs_stella",
+   "price": 90,
+   "wareName": "Starflower Hair Comb",
+   "text": "A charming luxury cottage with a beauty boutique, accessories workshop, private bedroom and flower-filled courtyard.",
+   "banner": "emerald",
+   "look": "c_netherlands",
+   "country": "a tall Dutch canal house in brick with a stepped gable"
+  },
+  "gina_castellan": {
+   "estate": "Ironheart Keep",
+   "kingdom": 4,
+   "gold": [
+    35,
+    60
+   ],
+   "ware": "gs_gina",
+   "price": 140,
+   "wareName": "Ironheart Training Wraps",
+   "text": "A fortified manor featuring a private combat arena, equipment forge, weapons showroom, sleeping quarters and defensive walls.",
+   "banner": "rose",
+   "look": "c_poland",
+   "country": "a Polish brick-gothic keep with stepped gables and a copper spire"
+  },
+  "priya_chandara": {
+   "estate": "Chandara Silk Palace",
+   "kingdom": 5,
+   "gold": [
+    50,
+    85
+   ],
+   "ware": "gs_priya",
+   "price": 240,
+   "wareName": "Chandara Silk Perfume",
+   "text": "An ornate palace with textile workshops, a perfume laboratory, botanical gardens, shaded courtyards and luxurious private chambers.",
+   "banner": "azure",
+   "look": "c_portugal",
+   "country": "a Portuguese palace covered in blue and white azulejo tiles"
+  },
+  "kira_kingswell": {
+   "estate": "Kingswell Grand Estate",
+   "kingdom": 3,
+   "gold": [
+    80,
+    120
+   ],
+   "ware": "gs_kira",
+   "price": 380,
+   "wareName": "Kingswell Couture Handbag",
+   "text": "A magnificent mansion with luxury fashion headquarters, multiple bedroom suites, private pools, gardens and an exclusive clothing showroom.",
+   "banner": "silver",
+   "look": "c_czech",
+   "country": "a pastel Czech baroque palace with a central pediment and mansard wings"
+  },
+  "klea_kingswell": {
+   "estate": "Golden Strength Manor",
+   "kingdom": 3,
+   "gold": [
+    40,
+    65
+   ],
+   "ware": "gs_klea",
+   "price": 150,
+   "wareName": "Golden Strength Tonic Set",
+   "text": "An upscale wellness estate with training facilities, exercise equipment, private baths, garden paths and spacious sleeping quarters.",
+   "banner": "plum",
+   "look": "c_greece",
+   "country": "a whitewashed Greek house with blue domes"
+  },
+  "kora_kingswell": {
+   "estate": "Emerald Sanctuary",
+   "kingdom": 3,
+   "gold": [
+    40,
+    70
+   ],
+   "ware": "gs_kora",
+   "price": 140,
+   "wareName": "Emerald Herbal Tea Tin",
+   "text": "A luxurious botanical retreat with private hot springs, herbal gardens, organic food production, an alchemy workshop and peaceful sleeping chambers.",
+   "banner": "gold",
+   "look": "c_ireland",
+   "country": "an Irish thatched farmhouse with a green door"
+  },
+  "madi_bellrose": {
+   "estate": "Bellrose Villa",
+   "kingdom": 1,
+   "gold": [
+    25,
+    50
+   ],
+   "ware": "gs_madi",
+   "price": 110,
+   "wareName": "Bellrose Rouge Compact",
+   "text": "An artistic villa featuring a music studio, cosmetics boutique, rose garden, private bedroom and intimate performance space.",
+   "banner": "emerald",
+   "look": "c_france",
+   "country": "a French shuttered chateau with a blue mansard roof and little dormers"
+  },
+  "gala_goldshield": {
+   "estate": "Sunshield Citadel",
+   "kingdom": 4,
+   "gold": [
+    45,
+    75
+   ],
+   "ware": "gs_gala",
+   "price": 220,
+   "wareName": "Sunshield Saddle Blanket",
+   "text": "A fortified luxury estate with horse stables, an equestrian arena, fine armor workshops, ornamental gardens and private royal chambers.",
+   "banner": "rose",
+   "look": "c_croatia",
+   "country": "a Dalmatian stone citadel with orange tiles and a bell tower"
+  },
+  "dara_lyravale": {
+   "estate": "Azure Rhythm Estate",
+   "kingdom": 6,
+   "gold": [
+    55,
+    85
+   ],
+   "ware": "gs_dara",
+   "price": 200,
+   "wareName": "Azure Rhythm Travel Silk",
+   "text": "A glamorous coastal residence with a musical pavilion, international fashion boutique, ocean-view bedrooms and outdoor entertainment facilities.",
+   "banner": "azure",
+   "look": "c_malta",
+   "country": "a Maltese limestone house with closed azure balconies and a flat roof"
+  },
+  "jon_timber": {
+   "estate": "Timberlake Grand Manor",
+   "kingdom": 9,
+   "gold": [
+    120,
+    180
+   ],
+   "ware": "pt_ware_jon_timber",
+   "price": 160,
+   "wareName": "Cherry Blossom Songbook",
+   "text": "A courtyard manor of red brick among cherry blossoms and camellias, with a rehearsal studio and a rabbit run.",
+   "banner": "plum",
+   "look": "c_tw_courtyard",
+   "country": "A courtyard manor of red brick among cherry blossoms and camellias, with a rehearsal studio and a rabbit run.",
+   "society": "platinum"
+  },
+  "sean_carnival": {
+   "estate": "Carnival Grand Palace",
+   "kingdom": 9,
+   "gold": [
+    200,
+    300
+   ],
+   "ware": "pt_ware_sean_carnival",
+   "price": 220,
+   "wareName": "Carnival Gold Cufflinks",
+   "text": "A palace above the harbor with a glass boardroom, a private dock and a quiet vault.",
+   "banner": "silver",
+   "look": "c_tw_modern",
+   "country": "A palace above the harbor with a glass boardroom, a private dock and a quiet vault.",
+   "society": "platinum"
+  },
+  "pat_fishman": {
+   "estate": "Fishman Bay Resort",
+   "kingdom": 9,
+   "gold": [
+    130,
+    200
+   ],
+   "ware": "pt_ware_pat_fishman",
+   "price": 140,
+   "wareName": "Bay Shell Necklace",
+   "text": "A beachfront resort with a boathouse, palm gardens and a deck that is mostly one long party.",
+   "banner": "azure",
+   "look": "c_tw_coast",
+   "country": "A beachfront resort with a boathouse, palm gardens and a deck that is mostly one long party.",
+   "society": "platinum"
+  },
+  "gene_bowman": {
+   "estate": "Bowman Highland Estate",
+   "kingdom": 9,
+   "gold": [
+    90,
+    140
+   ],
+   "ware": "pt_ware_gene_bowman",
+   "price": 120,
+   "wareName": "Highland Oolong Tin",
+   "text": "A highland estate of tea terraces, ferns and a sound workshop that hums at night.",
+   "banner": "emerald",
+   "look": "c_tw_tea",
+   "country": "A highland estate of tea terraces, ferns and a sound workshop that hums at night.",
+   "society": "platinum"
+  },
+  "nako_gold": {
+   "estate": "Goldhaven Grand Estate",
+   "kingdom": 9,
+   "gold": [
+    180,
+    260
+   ],
+   "ware": "pt_ware_nako_gold",
+   "price": 240,
+   "wareName": "Goldhaven Music Box",
+   "text": "A lakeside estate with a glass music room, a workshop of half-built gadgets and a quiet garden.",
+   "banner": "gold",
+   "look": "c_tw_modern",
+   "country": "A lakeside estate with a glass music room, a workshop of half-built gadgets and a quiet garden.",
+   "society": "platinum"
+  },
+  "hank_bushman": {
+   "estate": "Bushman Wilderness Lodge",
+   "kingdom": 9,
+   "gold": [
+    85,
+    130
+   ],
+   "ware": "pt_ware_hank_bushman",
+   "price": 130,
+   "wareName": "Lodge Lantern",
+   "text": "A woodland lodge on the western plains with a bonfire ring, a smokehouse and a very patient dog.",
+   "banner": "emerald",
+   "look": "c_tw_tea",
+   "country": "A woodland lodge on the western plains with a bonfire ring, a smokehouse and a very patient dog.",
+   "society": "platinum"
+  },
+  "harold_scoot": {
+   "estate": "Thunderwave Palace",
+   "kingdom": 9,
+   "gold": [
+    160,
+    240
+   ],
+   "ware": "pt_ware_harold_scoot",
+   "price": 180,
+   "wareName": "Thunderwave Glow Bracelet",
+   "text": "A palace on the emerald coast with a rooftop stage, laser rigs and a bass bin the size of a car.",
+   "banner": "azure",
+   "look": "c_tw_modern",
+   "country": "A palace on the emerald coast with a rooftop stage, laser rigs and a bass bin the size of a car.",
+   "society": "platinum"
+  },
+  "benji_goldman": {
+   "estate": "Goldsound Villa",
+   "kingdom": 9,
+   "gold": [
+    100,
+    160
+   ],
+   "ware": "pt_ware_benji_goldman",
+   "price": 170,
+   "wareName": "Goldsound Vinyl",
+   "text": "A moonwater villa with a sound lounge, a rooftop spa and a restaurant that never closes early.",
+   "banner": "gold",
+   "look": "c_tw_modern",
+   "country": "A moonwater villa with a sound lounge, a rooftop spa and a restaurant that never closes early.",
+   "society": "platinum"
+  },
+  "willow_moonvale": {
+   "estate": "Moonvale Sanctuary",
+   "kingdom": 9,
+   "gold": [
+    80,
+    120
+   ],
+   "ware": "pt_ware_willow_moonvale",
+   "price": 125,
+   "wareName": "Pressed-Flower Album",
+   "text": "A botanical sanctuary in the Jade Highlands with a glasshouse, a pond and a studio full of half-finished paintings.",
+   "banner": "rose",
+   "look": "c_tw_jade",
+   "country": "A botanical sanctuary in the Jade Highlands with a glasshouse, a pond and a studio full of half-finished paintings.",
+   "society": "platinum"
+  },
+  "amy_zandy": {
+   "estate": "Velvet Theatre Palace",
+   "kingdom": 9,
+   "gold": [
+    150,
+    220
+   ],
+   "ware": "pt_ware_amy_zandy",
+   "price": 190,
+   "wareName": "Velvet Theatre Mask",
+   "text": "A theatre palace of red velvet, mirrors and a costume loft that has its own weather.",
+   "banner": "plum",
+   "look": "c_tw_courtyard",
+   "country": "A theatre palace of red velvet, mirrors and a costume loft that has its own weather.",
+   "society": "platinum"
+  },
+  "dia_valentine": {
+   "estate": "Diamond Court Estate",
+   "kingdom": 9,
+   "gold": [
+    160,
+    240
+   ],
+   "ware": "pt_ware_dia_valentine",
+   "price": 260,
+   "wareName": "Diamond Court Pendant",
+   "text": "A harbor court of glass and marble with a jewelry atelier and a runway that ends at the water.",
+   "banner": "silver",
+   "look": "c_tw_modern",
+   "country": "A harbor court of glass and marble with a jewelry atelier and a runway that ends at the water.",
+   "society": "platinum"
+  },
+  "alice_lucky": {
+   "estate": "Lucky Gold Palace",
+   "kingdom": 9,
+   "gold": [
+    170,
+    250
+   ],
+   "ware": "pt_ware_alice_lucky",
+   "price": 200,
+   "wareName": "Lucky Gold Coin Charm",
+   "text": "A gold-roofed palace with a market hall, a lantern garden and a courtyard where it is always somebody's lucky day.",
+   "banner": "gold",
+   "look": "c_tw_courtyard",
+   "country": "A gold-roofed palace with a market hall, a lantern garden and a courtyard where it is always somebody's lucky day.",
+   "society": "platinum"
+  },
+  "ruby_rose": {
+   "estate": "Ruby Crown Villa",
+   "kingdom": 9,
+   "gold": [
+    120,
+    180
+   ],
+   "ware": "pt_ware_ruby_rose",
+   "price": 175,
+   "wareName": "Ruby Crown Hair Comb",
+   "text": "A crimson villa with a private club, a dressing hall and a rooftop pool.",
+   "banner": "rose",
+   "look": "c_tw_courtyard",
+   "country": "A crimson villa with a private club, a dressing hall and a rooftop pool.",
+   "society": "platinum"
+  },
+  "jade_ash": {
+   "estate": "Emerald Caribbean Palace",
+   "kingdom": 9,
+   "gold": [
+    130,
+    200
+   ],
+   "ware": "pt_ware_jade_ash",
+   "price": 150,
+   "wareName": "Emerald Coast Conch Horn",
+   "text": "A palace on the south coast with a drum circle, a beach club and a pier that glows at night.",
+   "banner": "emerald",
+   "look": "c_tw_coast",
+   "country": "A palace on the south coast with a drum circle, a beach club and a pier that glows at night.",
+   "society": "platinum"
+  },
+  "ashley_luna": {
+   "estate": "Moonlight Caribbean Estate",
+   "kingdom": 9,
+   "gold": [
+    110,
+    175
+   ],
+   "ware": "pt_ware_ashley_luna",
+   "price": 165,
+   "wareName": "Moonlight Pearl Anklet",
+   "text": "A moonlit estate on the south coast with a night garden, a quiet studio and a rooftop for stargazing.",
+   "banner": "silver",
+   "look": "c_tw_coast",
+   "country": "A moonlit estate on the south coast with a night garden, a quiet studio and a rooftop for stargazing.",
+   "society": "platinum"
+  },
+  "shani_lee": {
+   "estate": "Golden Orchid Palace",
+   "kingdom": 9,
+   "gold": [
+    150,
+    225
+   ],
+   "ware": "pt_ware_shani_lee",
+   "price": 185,
+   "wareName": "Golden Orchid Brooch",
+   "text": "A golden palace on the orchid coast with a night market, a rehearsal hall and gardens of orchids.",
+   "banner": "plum",
+   "look": "c_tw_courtyard",
+   "country": "A golden palace on the orchid coast with a night market, a rehearsal hall and gardens of orchids.",
+   "society": "platinum"
+  }
+ },
+ "inherit": [
+  {
+   "plot": "inh_kingsreach",
+   "name": "Gablehouse on Guildrow",
+   "deed": "deedInherit1",
+   "place": "kingsreach",
+   "relative": "uncle",
+   "look": "c_belgium"
+  },
+  {
+   "plot": "inh_voltgard",
+   "name": "Arcade Court",
+   "deed": "deedInherit2",
+   "place": "voltgard",
+   "relative": "grandmother",
+   "look": "c_cyprus"
+  },
+  {
+   "plot": "inh_yuhold",
+   "name": "Stonetower House",
+   "deed": "deedInherit3",
+   "place": "yuhold",
+   "relative": "grandfather",
+   "look": "c_albania"
+  },
+  {
+   "plot": "inh_tirtana",
+   "name": "Bellgate Townhouse",
+   "deed": "deedInherit4",
+   "place": "tirtana",
+   "relative": "aunt",
+   "look": "c_montenegro"
+  }
+ ]
+}

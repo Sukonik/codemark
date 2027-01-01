@@ -15221,6 +15221,73 @@
     "setting": "Kingdom 10",
     "proposed": true
    }
+  ],
+  "Kingdom 4 (proposed)": [
+   {
+    "name": "Vesk Harrowmere",
+    "where": "Yuhold, the Cobra Guild Hall",
+    "who": "The Cobra Guild quartermaster.",
+    "unique": "Proposed for the Cobra Guild roster (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Cobra Guild"
+    },
+    "setting": "Kingdom 4",
+    "proposed": true
+   },
+   {
+    "name": "Lira Coilwright",
+    "where": "Yuhold, the Cobra Guild Hall",
+    "who": "Cobra Guild sparring partner.",
+    "unique": "Proposed for the Cobra Guild roster (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Cobra Guild"
+    },
+    "setting": "Kingdom 4",
+    "proposed": true
+   },
+   {
+    "name": "Doran Fangmere",
+    "where": "Yuhold, the Cobra Guild Hall",
+    "who": "Cobra Guild sparring partner.",
+    "unique": "Proposed for the Cobra Guild roster (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Cobra Guild"
+    },
+    "setting": "Kingdom 4",
+    "proposed": true
+   },
+   {
+    "name": "Nix Adderley",
+    "where": "Yuhold, the Cobra Guild Hall",
+    "who": "Cobra Guild scout.",
+    "unique": "Proposed for the Cobra Guild roster (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Cobra Guild"
+    },
+    "setting": "Kingdom 4",
+    "proposed": true
+   },
+   {
+    "name": "Pell Whitescale",
+    "where": "Yuhold, the Cobra Guild Hall",
+    "who": "Cobra Guild apprentice.",
+    "unique": "Proposed for the Cobra Guild roster (DRAFT until Nate reviews).",
+    "design": {
+     "appearance": "See sprite recipe.",
+     "signature": "Their own manner",
+     "hook": "The Cobra Guild"
+    },
+    "setting": "Kingdom 4",
+    "proposed": true
+   }
   ]
  },
  "combat_guilds": [

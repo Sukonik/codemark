@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.6 Royal Errands and the Cobra Roster** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.6/) · [guide](release-guides.md#royal-errands-and-the-cobra-roster-v0476)) 2027-01-01. v0.47.6: Royal Errands and the Cobra Roster.
+
 **v0.47.5 Fau and Zelt Capitals** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.5/) · [guide](release-guides.md#fau-and-zelt-capitals-v0475)) 2027-01-01. v0.47.5: Fau and Zelt Capitals.
 
 **v0.47.4 Goldstone Gate and Markmel Halls** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.4/) · [guide](release-guides.md#goldstone-gate-and-markmel-halls-v0474)) 2027-01-01. v0.47.4: Goldstone Gate and Markmel Halls.
@@ -1002,7 +1004,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.6** Royal Errands and the Cobra Roster | 2027-01-01 | Royal Errands and the Cobra Roster: no layered drop text, Knights' Academy, Cobra roster, Ray routine, six side quests | [Play](https://sukonik.github.io/codemark/versions/v0.47.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.6/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.47.5** Fau and Zelt Capitals | 2027-01-01 | Fau and Zelt Capitals: ten landmark halls, boulevards, unique trees, Mari and Malt routines | [Play](https://sukonik.github.io/codemark/versions/v0.47.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.5/m/) | [source](https://github.com/Sukonik/codemark/commit/9b276c5) |
 | **v0.47.4** Goldstone Gate and Markmel Halls | 2027-01-01 | Goldstone Gate and Markmel Halls: keep gatehouse and stone wall, Royal Theatre and Crown Market Hall, plot signs speak as their plot | [Play](https://sukonik.github.io/codemark/versions/v0.47.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.4/m/) | [source](https://github.com/Sukonik/codemark/commit/1ee01d6) |
 | **v0.47.3.1** Goblin Art Fix | 2027-01-01 | Goblin Art Fix: goblins and other recipe-less people get their own small picture on arrival | [Play](https://sukonik.github.io/codemark/versions/v0.47.3.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.3.1/m/) | [source](https://github.com/Sukonik/codemark/commit/9575d51) |

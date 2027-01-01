@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Royal Errands and the Cobra Roster (v0.47.6)
+
+v0.47.6: Royal Errands and the Cobra Roster.
+
 ## Fau and Zelt Capitals (v0.47.5)
 
 v0.47.5: Fau and Zelt Capitals.

@@ -26222,7 +26222,12 @@
      "y": 705,
      "where": "The Royal Gardens"
     }
-   ]
+   ],
+   "questChain": [
+    "mari_crown_day",
+    "mari_empty_frame"
+   ],
+   "quest": "mari_crown_day"
   },
   {
    "id": "princess_malt_melos",
@@ -26316,7 +26321,12 @@
      "y": 740,
      "where": "The public gardens"
     }
-   ]
+   ],
+   "questChain": [
+    "malt_harbor_ledger",
+    "malt_theatre_commission"
+   ],
+   "quest": "malt_harbor_ledger"
   },
   {
    "id": "reno_cutman",
@@ -27380,7 +27390,9 @@
     "golden_ledger",
     "palace_conspiracy",
     "crown_behind_curtain",
-    "southern_fortune"
+    "southern_fortune",
+    "ray_repainted_portrait",
+    "ray_forged_page"
    ],
    "stages": [
     {
@@ -27589,7 +27601,30 @@
     "x": 412,
     "y": 720,
     "where": "Markmel City, Markmel Kingdom"
-   }
+   },
+   "sched": [
+    {
+     "from": 8,
+     "to": 12,
+     "x": 260,
+     "y": 341,
+     "where": "Kairo Harbor"
+    },
+    {
+     "from": 12,
+     "to": 19,
+     "x": 261,
+     "y": 332,
+     "where": "The Sleeping Turtle Inn, Kairo"
+    },
+    {
+     "from": 19,
+     "to": 8,
+     "x": 260,
+     "y": 341,
+     "where": "Kairo Harbor"
+    }
+   ]
   },
   {
    "id": "pri_goldleaf",
@@ -32625,6 +32660,111 @@
      ]
     }
    ]
+  },
+  {
+   "id": "vesk_harrowmere",
+   "name": "Vesk Harrowmere",
+   "x": 163,
+   "y": 531,
+   "cloak": "#2a6a4a",
+   "skin": "#c89468",
+   "role": "The Cobra Guild quartermaster",
+   "where": "Yuhold, the Cobra Guild Hall",
+   "lines": [
+    "Vesk Harrowmere, quartermaster. Everything in this hall has a number and every number has a name. Do not lose the name.",
+    "Asu says we answer to nobody. I answer to the stock ledger, which is worse."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "The Cobra Guild quartermaster of the Cobra Guild, Asu Vexley's hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild"
+  },
+  {
+   "id": "lira_coilwright",
+   "name": "Lira Coilwright",
+   "x": 180,
+   "y": 526,
+   "cloak": "#2a6a4a",
+   "skin": "#e0b898",
+   "role": "Cobra Guild sparring partner",
+   "where": "Yuhold, the Cobra Guild Hall",
+   "lines": [
+    "Lira Coilwright. I spar with Asu every dawn, which means I lose every dawn. I have started to enjoy it.",
+    "She hits first. Learn to be somewhere else."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cobra Guild sparring partner of the Cobra Guild, Asu Vexley's hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild"
+  },
+  {
+   "id": "doran_fangmere",
+   "name": "Doran Fangmere",
+   "x": 181,
+   "y": 529,
+   "cloak": "#2a6a4a",
+   "skin": "#d8a878",
+   "role": "Cobra Guild sparring partner",
+   "where": "Yuhold, the Cobra Guild Hall",
+   "lines": [
+    "Doran Fangmere. Heavy sword, slow and certain. Asu calls it stubborn. I call it a plan.",
+    "If you want to learn the Cobra way: stand your ground, then take somebody else's."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cobra Guild sparring partner of the Cobra Guild, Asu Vexley's hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild"
+  },
+  {
+   "id": "nix_adderley",
+   "name": "Nix Adderley",
+   "x": 176,
+   "y": 519,
+   "cloak": "#2a4a3a",
+   "skin": "#e0b898",
+   "role": "Cobra Guild scout",
+   "where": "Yuhold, the Cobra Guild Hall",
+   "lines": [
+    "Nix Adderley, scout. I watch the road so the rest of them can sleep.",
+    "Yuhold has two gates and eleven ways around them. Ask me about the other nine."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cobra Guild scout of the Cobra Guild, Asu Vexley's hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild"
+  },
+  {
+   "id": "pell_whitescale",
+   "name": "Pell Whitescale",
+   "x": 170,
+   "y": 531,
+   "cloak": "#3a6a4a",
+   "skin": "#e0b898",
+   "role": "Cobra Guild apprentice",
+   "where": "Yuhold, the Cobra Guild Hall",
+   "lines": [
+    "Pell Whitescale, apprentice. Nineteen, and the only one here who has never won a spar. I am hoping that counts as a hobby.",
+    "Asu says I am learning to fall properly. It is the most useful thing she teaches."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Cobra Guild apprentice of the Cobra Guild, Asu Vexley's hall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 10 Yuhold Cobra Guild"
   }
  ]
 }

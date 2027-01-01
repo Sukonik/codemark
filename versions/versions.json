@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.47.6",
+   "name": "Royal Errands and the Cobra Roster",
+   "date": "2027-01-01",
+   "commit": "pending",
+   "summary": "Drop text like +1 Logs and +1 Broadleaf now appears one after another and stacks, never layered. Markmel gets the Royal Knights' Academy, Yuhold's Cobra Guild gains five members around Asu, Ray Mercer has a daily routine at Kairo, and Mari, Malt and Ray each offer two short side quests.",
+   "highlights": [
+    "Floating drop text sequenced and stacked",
+    "Royal Knights' Academy in Markmel",
+    "Five Cobra Guild members in Yuhold",
+    "Ray Mercer daily routine",
+    "Six short side quests for Mari, Malt and Ray",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "cobra-desktop.png",
+    "academy-desktop.png",
+    "cobra-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.5",
    "name": "Fau and Zelt Capitals",
    "date": "2027-01-01",
