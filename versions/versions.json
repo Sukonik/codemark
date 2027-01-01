@@ -4,7 +4,7 @@
    "version": "v0.47.10",
    "name": "Zelt Walls and Gates",
    "date": "2027-01-03",
-   "commit": "pending",
+   "commit": "3d71e77",
    "summary": "Zelt now has a gold and crimson city wall with battlements, gate towers with pennants, a moat, wooden bridges and three gates that rise when you come near and drop when you leave. The system is data driven so any city can get a wall with one table entry.",
    "highlights": [
     "Zelt city wall in its own colors",
