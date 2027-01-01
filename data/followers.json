@@ -14019,8 +14019,8 @@
    "everyMs": 850,
    "join": "Mara Irontown, the Crimson Blade! Yu believed in us before anyone else did, and I am not leaving him behind. Can I come with you?",
    "advice": [],
-   "buffName": "Mara's Way",
-   "buffText": "Mara hits 2 harder in melee and takes 1 less damage. She charges first and talks afterwards.",
+   "buffName": "Crimson Blade",
+   "buffText": "Mara charges first and talks afterwards: she hits 2 harder in melee and takes 1 less damage. Her talents awaken as you travel together, and her bond makes her stronger.",
    "talk": {
     "join": [
      "Mara Irontown, the Crimson Blade! Yu believed in us before anyone else did, and I am not leaving him behind. Can I come with you?",
@@ -14061,7 +14061,63 @@
       "The red ribbon is on my sword now. For luck. Mostly for you."
      ]
     }
-   }
+   },
+   "growth": {
+    "meleeDmg": {
+     "per": 1,
+     "every": 40,
+     "max": 2
+    },
+    "defense": {
+     "per": 1,
+     "every": 50,
+     "max": 1
+    }
+   },
+   "gift": {
+    "at": 60,
+    "gear": "mara_crimson_clasp",
+    "text": "Mara unpins a crimson clasp from her cloak and presses it into your hand. 'Keep it. If anyone asks, I won it from a prince.'"
+   },
+   "talents": [
+    {
+     "id": "crimson_charge",
+     "name": "Crimson Charge",
+     "days": 5,
+     "text": "Mara opens every fight with a charge and hits 1 harder in melee.",
+     "perk": {
+      "meleeDmg": 1
+     }
+    },
+    {
+     "id": "iron_temper",
+     "name": "Iron Temper",
+     "days": 12,
+     "text": "She learned to stand still. Mara takes 1 less damage.",
+     "perk": {
+      "defense": 1
+     }
+    },
+    {
+     "id": "blade_dancer",
+     "name": "Blade Dancer",
+     "days": 25,
+     "text": "Yu's old drills finally click. Mara hits 2 harder with a sword.",
+     "perk": {
+      "swordDmg": 2
+     }
+    },
+    {
+     "id": "crimson_vow",
+     "name": "Crimson Vow",
+     "days": 40,
+     "text": "She fights for the guild and for you. Melee hits 2 harder and luck rises a little.",
+     "perk": {
+      "meleeDmg": 2,
+      "luckPct": 2
+     }
+    }
+   ]
   },
   {
    "id": "rai_bluewell",
@@ -14077,8 +14133,8 @@
    "everyMs": 1100,
    "join": "Raina Bluesea, Sapphire Mage. There is still so much we have not discovered together. We have to bring Yu home. May I come with you?",
    "advice": [],
-   "buffName": "Raina's Way",
-   "buffText": "Raina brings a little luck and hits 1 harder after dark. She reads every rune before she trusts it.",
+   "buffName": "Sapphire Mind",
+   "buffText": "Raina reads every rune before she trusts it: a little luck, and she hits 1 harder after dark. Her talents awaken as you travel together, and her bond makes her stronger.",
    "talk": {
     "join": [
      "Raina Bluesea, Sapphire Mage. There is still so much we have not discovered together. We have to bring Yu home. May I come with you?",
@@ -14119,7 +14175,65 @@
       "The sapphire charm glows a little at night. I like to think it is thinking of you."
      ]
     }
-   }
+   },
+   "growth": {
+    "luckPct": {
+     "per": 1,
+     "every": 25,
+     "max": 3
+    },
+    "nightDmg": {
+     "per": 1,
+     "every": 45,
+     "max": 1
+    }
+   },
+   "gift": {
+    "at": 60,
+    "gear": "raina_tidestone",
+    "text": "Raina hands you a small blue stone on a cord. 'It hums when runes are near. I have another. Do not tell Mara it is sentimental.'"
+   },
+   "talents": [
+    {
+     "id": "rune_reader",
+     "name": "Rune Reader",
+     "days": 5,
+     "text": "Raina reads the room before she casts. Luck rises a little.",
+     "perk": {
+      "luckPct": 2
+     }
+    },
+    {
+     "id": "sapphire_focus",
+     "name": "Sapphire Focus",
+     "days": 12,
+     "text": "Her spells burn cleaner after dark. Hits 1 harder at night.",
+     "perk": {
+      "nightDmg": 1
+     }
+    },
+    {
+     "id": "tidecaller",
+     "name": "Tidecaller",
+     "days": 25,
+     "text": "The Bluesea name means something on water. She senses springs further away and your sails fill faster.",
+     "perk": {
+      "springSense": 3,
+      "sailPct": 5
+     }
+    },
+    {
+     "id": "deep_sapphire",
+     "name": "Deep Sapphire",
+     "days": 40,
+     "text": "Her runes hold. Luck, night power and a little defense all rise.",
+     "perk": {
+      "luckPct": 2,
+      "nightDmg": 2,
+      "defense": 1
+     }
+    }
+   ]
   },
   {
    "id": "sia_ambergale",

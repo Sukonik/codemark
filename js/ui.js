@@ -358,7 +358,8 @@ export function wireMusicPad() {
   for (const b of document.querySelectorAll('.mp-btn,.mp-art,.mp-info')) b.addEventListener('pointerdown', e => e.stopPropagation());
   G.on(t => { if (t === 'music' || t === 'inv' || t === 'load' || t === 'addon-settings') refreshMusicPad(); });
 G.on(t => { if ((t === 'addon-settings' || t === 'load') && AU.loaded() && !G.audiusOn()) audiusStop(); });
-G.on((t, i) => { if (t === 'gift' && i?.text) toast(i.text, 'gold big'); });   // v0.47.8 a follower's gift   // turning the AddOn off (or loading another save) stops the stream and gives the soundtrack back
+G.on((t, i) => { if (t === 'gift' && i?.text) toast(i.text, 'gold big'); });
+G.on((t, i) => { if (t === 'talent' && i) toast(`${i.name} awakens a talent: ${i.talent}. ${i.text}`, 'gold big'); });   // v0.47.13   // v0.47.8 a follower's gift   // turning the AddOn off (or loading another save) stops the stream and gives the soundtrack back
   refreshMusicPad();
 }
 export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day ${G.S.time.day}</span>${G.clock()}`; }
@@ -940,6 +941,7 @@ function renderFollowers() {
       const hint = !kind ? kw : kind === 'kinship' ? rw : '';
       if (hint) h += `<p class="note">${esc(hint)}</p>`;
     }
+    if (def.talents?.length) h += `<div class="fquest"><b>Latent talents</b><ul class="list">${G.talentStatus(def.id).map(t => `<li class="row"><span class="grow"><b>${esc(t.name)}</b><small>${t.unlocked ? esc(t.text) : `Awakens after ${t.days} days together (${Math.min(t.have, t.days)} so far)`}</small></span><span class="num">${t.unlocked ? 'Awake' : 'Latent'}</span></li>`).join('')}</ul></div>`;   // v0.47.13
     if (kind === 'romance') {
       h += `<p class="note"><b>${esc(def.buffName)}:</b> ${esc(def.buffText)}</p>`;
       if (def.perkText) h += `<p class="note"><b>Perk while with you:</b> ${esc(def.perkText)}</p>`;   // v0.41
