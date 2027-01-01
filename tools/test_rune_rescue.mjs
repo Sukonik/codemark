@@ -12,7 +12,7 @@ const SOLID = new Set(['~', 'H', 'Q', 'T', 'R', 'J', 'V', 'A', 'Y', 'G', 'K', 'b
 const dun = W.dungeons.find(d => d.id === 'goldstone_keep'); assert.ok(dun && G.dungeonDef('goldstone_keep'), 'Goldstone Keep is a dungeon with a boss');
 // ---- the surface compound: reachable from the Zelt road to the stair arch, walls closed, gate open
 const [ax, ay] = dun.entrance; assert.equal(tile(ax, ay), 'H'); assert.ok(walk(ax, ay + 1), 'open ground in front of the stair'); for (let x = 450; x <= 455; x++) { assert.ok(walk(x, 812) && walk(x, 813), 'gate gap at ' + x); }
-for (const [x, y] of [[440, 786], [440, 813], [432, 800], [471, 800]]) assert.equal(tile(x, y), 'Q', 'wall at ' + x + ',' + y);
+for (const [x, y] of [[440, 786], [440, 813], [432, 800], [471, 800]]) assert.equal(tile(x, y), 'H', 'stone wall at ' + x + ',' + y);   // v0.47.4: the keep's wall is grey stone now, no longer copper-ore boulders
 const seen = new Set(['453,826']), st = [[453, 826]]; while (st.length) { const [x, y] = st.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, b = y + dy, k = a + ',' + b; if (!seen.has(k) && walk(a, b) && a >= 425 && a <= 480 && b >= 780 && b <= 832) { seen.add(k); st.push([a, b]); } } }
 assert.ok(seen.has(ax + ',' + (ay + 1)), 'the stair arch can be walked to from the Zelt road'); for (const id of ['gk_guardhouse', 'gk_stores', 'gk_barracks']) { const b = W.buildings.find(x => x.id === id); assert.ok(b && seen.has(b.door.join(',')), id + ' is reachable inside the walls'); }
 const yard = W.places.find(p => p.id === 'goldstone_keep_yard'); assert.ok(yard.wild && W.places.indexOf(yard) < 30 && W.spawns.some(s => s.enemy === 'goldstone_sentry'), 'the sentries guard the courtyard');

@@ -2734,6 +2734,16 @@
     "Five schools and an arena, south of Zelt City. Gold and crimson banners line the road.",
     "Every school keeps its own way. Every school will tell you the others are wrong, politely."
    ]
+  },
+  {
+   "id": "sign_goldstone_gate",
+   "x": 450,
+   "y": 789,
+   "title": "Goldstone Keep",
+   "lines": [
+    "Goldstone Keep, where Zelt holds prisoners of the crown. The wall is grey stone; the copper boulders that used to line it have been carted off to the forges.",
+    "By order of the Captain of the Keep: no entry without the warden's leave. Visitors with business may knock. Nobody answers."
+   ]
   }
  ],
  "stones": [
