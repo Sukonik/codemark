@@ -203,6 +203,18 @@
    "kind": "cobble",
    "color": "#a8a8b8",
    "alpha": 0.55
+  },
+  {
+   "area": "rune_guild",
+   "rect": [
+    262,
+    386,
+    272,
+    390
+   ],
+   "kind": "sand",
+   "color": "#cdb98a",
+   "alpha": 0.8
   }
  ],
  "props": [
@@ -1104,6 +1116,72 @@
    "k": "rack",
    "x": 609,
    "y": 805
+  },
+  {
+   "area": "rune_guild",
+   "k": "dummy",
+   "x": 267,
+   "y": 387
+  },
+  {
+   "area": "rune_guild",
+   "k": "dummy",
+   "x": 269,
+   "y": 387
+  },
+  {
+   "area": "rune_guild",
+   "k": "dummy",
+   "x": 271,
+   "y": 387
+  },
+  {
+   "area": "rune_guild",
+   "k": "rack",
+   "x": 266,
+   "y": 386
+  },
+  {
+   "area": "rune_guild",
+   "k": "rack",
+   "x": 270,
+   "y": 386
+  },
+  {
+   "area": "rune_guild",
+   "k": "banner",
+   "x": 275,
+   "y": 379,
+   "color": "#5a2a7a",
+   "trim": "#c8d4e8"
+  },
+  {
+   "area": "rune_guild",
+   "k": "banner",
+   "x": 279,
+   "y": 379,
+   "color": "#5a2a7a",
+   "trim": "#c8d4e8"
+  },
+  {
+   "area": "rune_guild",
+   "k": "brazier",
+   "x": 265,
+   "y": 385
+  },
+  {
+   "area": "rune_guild",
+   "k": "flagpole",
+   "x": 274,
+   "y": 385,
+   "color": "#5a2a7a",
+   "trim": "#c8d4e8"
+  },
+  {
+   "area": "rune_guild",
+   "k": "crate",
+   "x": 282,
+   "y": 385
   }
  ]
 }

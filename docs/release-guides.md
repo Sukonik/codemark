@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## The Founders Charter (v0.47.18)
+
+v0.47.18: The Founders Charter.
+
 ## Gate Guard Knights (v0.47.17)
 
 v0.47.17: Gate Guard Knights.

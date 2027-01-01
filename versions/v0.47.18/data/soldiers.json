@@ -1,0 +1,17 @@
+{
+ "_note": "v0.47.17 (DRAFT). Templates for soldiers. The gate guards are the first; future knights, captains, archers and kingdom soldiers add a template here and a builder picks from it. Each template fixes the look (heavy armor in the kingdom colors, helm, a tall polearm spear) and lists what may vary per soldier: body, hair, face, skin, gender. Rules the tests keep: men never have a soft face; women never have a broad body or a buzz cut.",
+ "templates": {
+  "gate_guard": {
+   "role": "Heavy armored gate guard with a great polearm",
+   "outfit": "armor", "prop": "spear", "headwear": "helm", "pose": "watchful", "flow": "cape", "expression": "calm", "asymmetry": "cross-body strap",
+   "hook": "heavy plate in the kingdom colors, helm, tall polearm spear, cape",
+   "gender": ["male", "female", "male"],
+   "bodies": {"male": ["broad", "tall", "broad", "stocky"], "female": ["tall", "athletic", "tall"]},
+   "hair": {"male": ["buzz", "short", "none"], "female": ["ponytail", "short", "braid"]},
+   "faces": {"male": ["mature", "angular"], "female": ["soft", "angular", "mature"]},
+   "skins": ["#e0b898", "#c89468", "#8a5a3a", "#6a4a32"],
+   "likes": ["bread"],
+   "tags": "original fantasy RPG gate guard, heavy plate armor, helm, tall polearm spear, kingdom colors"
+  }
+ }
+}

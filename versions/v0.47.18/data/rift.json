@@ -1,0 +1,736 @@
+{
+ "_note": "v0.46.32 (DRAFT). The six Rift Trials, real time and one on one. Followers can not interfere. A loss costs nothing; a win unlocks recruitment; all six open the facilities; the seventh pits Dina and Cam against you together.",
+ "since": "v0.46.32",
+ "gold": {
+  "first": 300,
+  "again": 80
+ },
+ "trials": {
+  "sakura_kikka": {
+   "npc": "sakura_kikka",
+   "name": "Sakura Kikka",
+   "style": "Rapid combinations and evasive movement",
+   "warn": "She strings three quick dashes together and slips away from strikes. Hit her between combinations.",
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     56
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "sakura_kikka",
+    "riftId": "sakura_kikka",
+    "name": "Sakura Kikka",
+    "art": "sakura_kikka",
+    "hp": 420,
+    "damage": 5,
+    "speed": 104,
+    "xp": 520,
+    "hitMs": 760,
+    "duel": {
+     "waveEvery": 99999999,
+     "waveRange": 0,
+     "waveDmg": 1,
+     "dashEvery": 2300,
+     "dashRange": 280,
+     "dashWindup": 240,
+     "dashMult": 3.6,
+     "dashDmg": 5,
+     "guardMs": 1200,
+     "openMs": 1500,
+     "comboN": 3,
+     "evadeEvery": 4200,
+     "evadeMs": 650,
+     "evadeMult": 0.15
+    }
+   },
+   "intro": [
+    "Sakura Kikka: Jin has written it in the ledger, so it is official. One against one. No followers. No tricks.",
+    "Sakura Kikka: I will not hold back, and I will talk the whole time. Both are compliments."
+   ],
+   "winFirst": [
+    "Sakura Kikka: Ha! That last blow! I felt my own feet leave the ground. That was a perfect finish.",
+    "Sakura Kikka: Jin, write it down. Write it large. And then ask the one who beat me to join us, because I would love to see what comes next."
+   ],
+   "win": [
+    "Sakura Kikka: Again? Good. I was just getting warm.",
+    "Sakura Kikka: That was cleaner than the first time. My ego is bruised and my admiration is rising."
+   ],
+   "loss": [
+    "Sakura Kikka: Not yet! Three combos and an evasion, remember? Come back when your feet remember it too.",
+    "Sakura Kikka: The ledger will wait. I will not. Try again whenever you like."
+   ],
+   "flee": "Sakura lowers her fists. The trial is called off."
+  },
+  "miyuki_neko": {
+   "npc": "miyuki_neko",
+   "name": "Miyuki Neko",
+   "style": "Lightning, stun and theft",
+   "warn": "Her lightning bolts stun you for a moment. Keep your distance from the ring.",
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     56
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "miyuki_neko",
+    "riftId": "miyuki_neko",
+    "name": "Miyuki Neko",
+    "art": "miyuki_neko",
+    "hp": 400,
+    "damage": 4,
+    "speed": 98,
+    "xp": 500,
+    "hitMs": 900,
+    "duel": {
+     "waveEvery": 1700,
+     "waveRange": 340,
+     "waveDmg": 5,
+     "dashEvery": 5400,
+     "dashRange": 230,
+     "dashWindup": 300,
+     "dashMult": 4,
+     "dashDmg": 6,
+     "guardMs": 1200,
+     "openMs": 1700,
+     "waveStun": 800,
+     "waveColor": 16770138,
+     "keepAway": 90,
+     "shockEvery": 6600,
+     "shockRadius": 95,
+     "shockDmg": 7,
+     "shockWindup": 700
+    }
+   },
+   "intro": [
+    "Miyuki Neko: Jin has your name in the ledger. I do not like being written down. I like to be quick, so try to keep up.",
+    "Miyuki Neko: If I take anything from you, I will give it back. After the fight. Maybe."
+   ],
+   "winFirst": [
+    "Miyuki Neko: Hm. You are faster than you look. I did not enjoy that. I enjoyed it a little.",
+    "Miyuki Neko: Take this fight to the ledger. And, um, take me as well, if you like. My pockets are lighter than my mood."
+   ],
+   "win": [
+    "Miyuki Neko: Beaten again. I am starting to find it endearing.",
+    "Miyuki Neko: Do not get used to it. I might get serious one day."
+   ],
+   "loss": [
+    "Miyuki Neko: Zap. Did that sting? It will for a little while. Try again when you can feel your fingers.",
+    "Miyuki Neko: You should have stepped out of the lightning ring. That is the only advice I give for free."
+   ],
+   "flee": "Miyuki shrugs and the sparks fade. The trial is called off."
+  },
+  "shio_pinku": {
+   "npc": "shio_pinku",
+   "name": "Shio Pinku",
+   "style": "Powerful battle magic: charged attacks and barriers",
+   "warn": "She charges a bright circle where you stand, and a barrier makes her nearly immune for a moment. Move, and strike when the barrier fades.",
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     56
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "shio_pinku",
+    "riftId": "shio_pinku",
+    "name": "Shio Pinku",
+    "art": "shio_pinku",
+    "hp": 380,
+    "damage": 4,
+    "speed": 70,
+    "xp": 520,
+    "hitMs": 1000,
+    "duel": {
+     "waveEvery": 2700,
+     "waveRange": 360,
+     "waveDmg": 6,
+     "dashEvery": 99999999,
+     "dashRange": 0,
+     "dashWindup": 500,
+     "dashMult": 3,
+     "dashDmg": 1,
+     "guardMs": 1200,
+     "openMs": 1500,
+     "keepAway": 150,
+     "chargeEvery": 4200,
+     "chargeRadius": 95,
+     "chargeMs": 950,
+     "chargeDmg": 13,
+     "barrierEvery": 9500,
+     "barrierMs": 2600,
+     "barrierMult": 0.2,
+     "waveColor": 16743115
+    }
+   },
+   "intro": [
+    "Shio Pinku: Oh. I am to fight you. Jin says it is official. I do not wish to hurt you, but I will not lose on purpose.",
+    "Shio Pinku: Please step out of the circle when it glows. I do not like surprising people."
+   ],
+   "winFirst": [
+    "Shio Pinku: You broke through my barrier. I did not think that was possible. I am sorry. And, um, I am impressed.",
+    "Shio Pinku: Please record it, Jin. And if the winner would like a mage, I would like to see what the road is like, beyond the prince's walls."
+   ],
+   "win": [
+    "Shio Pinku: You were quicker this time. I feel proud of both of us.",
+    "Shio Pinku: I am practicing a barrier that lasts eight breaths. You were very patient while I was still on six."
+   ],
+   "loss": [
+    "Shio Pinku: I am sorry! Please do not be hurt. Next time, step out of the circle when it glows.",
+    "Shio Pinku: My barrier held, and your blade bounced. Please try when the barrier fades."
+   ],
+   "flee": "Shio bows. The trial is called off."
+  },
+  "fani_juhoshu": {
+   "npc": "fani_juhoshu",
+   "name": "Fani Juhoshu",
+   "style": "Rapid gunfire and ranged repositioning",
+   "warn": "She backs away and fires quickly. A glowing line marks her focused shot: step off it.",
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     56
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "fani_juhoshu",
+    "riftId": "fani_juhoshu",
+    "name": "Fani Juhoshu",
+    "art": "fani_juhoshu",
+    "hp": 400,
+    "damage": 4,
+    "speed": 84,
+    "xp": 540,
+    "hitMs": 900,
+    "duel": {
+     "waveEvery": 3300,
+     "waveRange": 380,
+     "waveDmg": 7,
+     "dashEvery": 99999999,
+     "dashRange": 0,
+     "dashWindup": 500,
+     "dashMult": 3,
+     "dashDmg": 1,
+     "guardMs": 1200,
+     "openMs": 1500,
+     "keepAway": 170,
+     "arrowEvery": 800,
+     "arrowMin": 3,
+     "arrowMax": 5,
+     "arrowRange": 390,
+     "arrowColor": 16764992,
+     "waveColor": 16756800,
+     "solarEvery": 5400,
+     "solarRange": 390,
+     "solarDmg": 11
+    }
+   },
+   "intro": [
+    "Fani Juhoshu: Zelt pays me to protect this island. If you can beat me, I might reconsider my employer.",
+    "Fani Juhoshu: Rapid fire, a focused shot every few breaths and I will always back away. Keep moving and catch me against a post."
+   ],
+   "winFirst": [
+    "Fani Juhoshu: Hm. Cornered, and by someone with a plan. That is a first.",
+    "Fani Juhoshu: Write it in the ledger, Jin. And someone tell Selma Coinwell I may be getting a better offer."
+   ],
+   "win": [
+    "Fani Juhoshu: Again, and again I miss. You are starting to cost me my pride.",
+    "Fani Juhoshu: Good fight. I will take my fee after, if there is a fee."
+   ],
+   "loss": [
+    "Fani Juhoshu: Contract completed. The shot was clean, your guard was not. Come back when you are ready.",
+    "Fani Juhoshu: You ran straight at me. I will give you a hint: do not do that."
+   ],
+   "flee": "Fani holsters her weapon. The trial is called off."
+  },
+  "dina_mitsuri": {
+   "npc": "dina_mitsuri",
+   "name": "Dina Mitsuri",
+   "style": "Heavy unarmed combat: 22 to 44 damage per heavy hit, with knockback",
+   "warn": "Her Heavy Punch deals 22 to 44 damage and knocks you back. A ring warns you first. Step out, then strike.",
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     56
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "dina_mitsuri",
+    "riftId": "dina_mitsuri",
+    "name": "Dina Mitsuri",
+    "art": "dina_mitsuri",
+    "hp": 640,
+    "damage": 6,
+    "speed": 54,
+    "xp": 700,
+    "hitMs": 1700,
+    "duel": {
+     "waveEvery": 99999999,
+     "waveRange": 0,
+     "waveDmg": 1,
+     "dashEvery": 99999999,
+     "dashRange": 0,
+     "dashWindup": 500,
+     "dashMult": 3,
+     "dashDmg": 1,
+     "guardMs": 1200,
+     "openMs": 1500,
+     "heavyEvery": 3900,
+     "heavyRange": 105,
+     "heavyMin": 22,
+     "heavyMax": 44,
+     "heavyRadius": 88,
+     "heavyWindup": 800,
+     "heavyKnock": 110,
+     "shockEvery": 8200,
+     "shockRadius": 115,
+     "shockDmg": 12,
+     "shockWindup": 850
+    }
+   },
+   "intro": [
+    "Dina Mitsuri: Um. I have to fight you. Jin wrote it down. I will try very hard to hit softly. I will probably fail.",
+    "Dina Mitsuri: Please watch for the glowing ring. That is the heavy one. Please do not stand in it. I mean that kindly."
+   ],
+   "winFirst": [
+    "Dina Mitsuri: Oh. I lost. I am sorry. I mean, thank you. I mean, I am glad. I think I am glad.",
+    "Dina Mitsuri: Please tell Cam I am okay. She worries. And if you ever need someone to carry something heavy, I would be very happy to."
+   ],
+   "win": [
+    "Dina Mitsuri: Oh, I lost again. Cam says that is a good sign. I will believe her.",
+    "Dina Mitsuri: Thank you for being patient with me."
+   ],
+   "loss": [
+    "Dina Mitsuri: I am so sorry. I told you to step out of the ring. Are you all right? Cam is right over there.",
+    "Dina Mitsuri: Please try again. I will try to hit softer. I will not manage it, but I will try."
+   ],
+   "flee": "Dina steps back. The trial is called off."
+  },
+  "cam_pike": {
+   "npc": "cam_pike",
+   "name": "Cam Pike",
+   "style": "Healing and defensive buffs: +4 HP regeneration per tick, +6 defense",
+   "warn": "She mends herself constantly and gains +6 defense during her blessing. Hit her when it fades. She is easy alone.",
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     56
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "cam_pike",
+    "riftId": "cam_pike",
+    "name": "Cam Pike",
+    "art": "cam_pike",
+    "hp": 280,
+    "damage": 4,
+    "speed": 60,
+    "xp": 450,
+    "hitMs": 1100,
+    "duel": {
+     "waveEvery": 2500,
+     "waveRange": 300,
+     "waveDmg": 4,
+     "dashEvery": 99999999,
+     "dashRange": 0,
+     "dashWindup": 500,
+     "dashMult": 3,
+     "dashDmg": 1,
+     "guardMs": 1200,
+     "openMs": 1500,
+     "regenPerSec": 4,
+     "buffEvery": 6200,
+     "buffMs": 2600,
+     "buffDef": 6,
+     "pulseEvery": 7200,
+     "pulseAmount": 18,
+     "waveColor": 9437088,
+     "keepAway": 100
+    }
+   },
+   "intro": [
+    "Cam Pike: Oh, hello. Jin says we must. I am not much of a fighter, but I am a very good healer, so this might take a while.",
+    "Cam Pike: I recover four health every moment, and my blessing makes me tougher for a few breaths. Strike when the blessing fades."
+   ],
+   "winFirst": [
+    "Cam Pike: Oh my. I believe I lost. I am very happy for you. Please do sit down while I heal that scrape.",
+    "Cam Pike: Jin, please record it. And, um, if you have room, I would like to see what is beyond the island."
+   ],
+   "win": [
+    "Cam Pike: You beat me again. I do not mind, I promise. It is nice to be beaten by someone gentle.",
+    "Cam Pike: Please keep Dina company if you see her. She is very proud of you."
+   ],
+   "loss": [
+    "Cam Pike: Oh dear. The blessing held. Come again when it fades, and I will be ready with a cookie.",
+    "Cam Pike: You can try as often as you like. I promise to heal you afterward, whichever of us wins."
+   ],
+   "flee": "Cam smiles and lowers her wand. The trial is called off."
+  },
+  "duo_dina": {
+   "npc": "dina_mitsuri",
+   "name": "Dina and Cam",
+   "style": "Optional seventh trial: both at once",
+   "warn": "Cam adds +6 defense and +4 HP a second to Dina while she stands. Defeat Cam first, or break through them both. Dina's Heavy Punch still hits for 22 to 44.",
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     56
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "dina_duo",
+    "riftId": "duo_dina",
+    "name": "Dina and Cam",
+    "art": "dina_mitsuri",
+    "hp": 700,
+    "damage": 6,
+    "speed": 56,
+    "xp": 900,
+    "hitMs": 1600,
+    "duel": {
+     "waveEvery": 99999999,
+     "waveRange": 0,
+     "waveDmg": 1,
+     "dashEvery": 99999999,
+     "dashRange": 0,
+     "dashWindup": 500,
+     "dashMult": 3,
+     "dashDmg": 1,
+     "guardMs": 1200,
+     "openMs": 1500,
+     "heavyEvery": 3600,
+     "heavyRange": 105,
+     "heavyMin": 22,
+     "heavyMax": 44,
+     "heavyRadius": 90,
+     "heavyWindup": 780,
+     "heavyKnock": 115,
+     "shockEvery": 7600,
+     "shockRadius": 120,
+     "shockDmg": 14,
+     "shockWindup": 800,
+     "partner": "cam_duo",
+     "supportDef": 6,
+     "supportRegen": 4
+    },
+    "riftDuo": true,
+    "hidden": true,
+    "partner": "duo_cam"
+   },
+   "intro": [
+    "Dina Mitsuri: Um. Cam wanted to fight together. She says we are better as a pair. I think she is right.",
+    "Cam Pike: I will keep her steady. Please be gentle with her. She will not be gentle with you."
+   ],
+   "winFirst": [
+    "Cam Pike: Oh. We lost. Dina, we lost! I think that is a wonderful thing.",
+    "Dina Mitsuri: Together, and we still lost. I am happy. Jin, please record it. And please, both of us, would like to see you again."
+   ],
+   "win": [
+    "Dina Mitsuri: We lost again, and I do not mind.",
+    "Cam Pike: Come back whenever you like. We will bring tea."
+   ],
+   "loss": [
+    "Dina Mitsuri: We won, together. I am sorry. I am not sorry. Is that allowed?",
+    "Cam Pike: Please do try again. We will be gentler, I promise. We will not be gentler, but I promise."
+   ],
+   "flee": "Dina and Cam step back. The trial is called off.",
+   "hidden": true,
+   "partner": "duo_cam"
+  },
+  "duo_cam": {
+   "npc": "cam_pike",
+   "name": "Cam Pike",
+   "style": "Optional seventh trial: both at once",
+   "warn": "",
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     56
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "cam_duo",
+    "riftId": "duo_cam",
+    "name": "Cam Pike",
+    "art": "cam_pike",
+    "hp": 260,
+    "damage": 4,
+    "speed": 62,
+    "xp": 350,
+    "hitMs": 1100,
+    "duel": {
+     "waveEvery": 2400,
+     "waveRange": 300,
+     "waveDmg": 4,
+     "dashEvery": 99999999,
+     "dashRange": 0,
+     "dashWindup": 500,
+     "dashMult": 3,
+     "dashDmg": 1,
+     "guardMs": 1200,
+     "openMs": 1500,
+     "regenPerSec": 4,
+     "buffEvery": 5800,
+     "buffMs": 2600,
+     "buffDef": 6,
+     "pulseEvery": 6400,
+     "pulseAmount": 20,
+     "waveColor": 9437088,
+     "keepAway": 120
+    },
+    "riftDuo": true,
+    "hidden": true
+   },
+   "intro": [],
+   "winFirst": [],
+   "win": [],
+   "loss": [],
+   "flee": "",
+   "hidden": true
+  }
+ },
+ "jin": {
+  "first": [
+   "Jin Matchwell, Keeper of the Rift Trials. Welcome to the courtyard. I record every fair fight in this ledger, and I record every unfair one in a slightly different color.",
+   "The six Guardians of the Rift will each meet you one against one. You may not bring followers. You may retry as often as you like. A win is written down for good."
+  ],
+  "some": [
+   "Back again. The ledger remembers every page of you. Choose your next Guardian when you are ready.",
+   "Remember: one against one, no followers, and nobody here wants you hurt. Several would be a little disappointed if you were."
+  ],
+  "allSix": [
+   "All six Guardians, written in my ledger, in ink. I have not had the pleasure in a very long time.",
+   "That opens the guild's facilities to you: the martial yard, the range, the magic courtyard and a rest room in the hall. It does not make you a member. The guild does not take members. It never has."
+  ],
+  "rules": [
+   "The rules: one against one. No followers, no tricks. If you fall, you wake in the courtyard, unharmed, and may register again at once. If you win, your name is written next to theirs.",
+   "Step into the courtyard when you are ready. I will stand at the edge. If either of you yields, I call it."
+  ],
+  "pickAsk": "Which trial will you register?",
+  "later": "Of course. The ledger keeps. So do I.",
+  "ledgerIntro": "The Rift Trial Ledger, in my hand:",
+  "busy": "Not with trouble so close. Clear the courtyard of anything hostile first.",
+  "facilities": [
+   "The ledger is full. Six Guardians, six wins. The guild's facilities are open to you from today: the martial yard, the shooting range, the magic courtyard and the rest room in the hall.",
+   "You are not a member. You will never be a member. But the doors are open, and I shall note that in the ledger, in the good ink."
+  ]
+ },
+ "mori": {
+  "_note": "v0.46.33 (DRAFT). Zelt occupies Mori for every player. Recruited Guardians never turn on you; the others hold the stronghold.",
+  "proclaim": [
+   [
+    "Gareth Goldshore",
+    "People of Mori. By order of Prince Henri Mercant de Zelt, and for the safety of the island, the Crown of Zelt now holds the harbor, the south shore and the embassy grounds."
+   ],
+   [
+    "Gareth Goldshore",
+    "Daily life continues. The harbor is open to peaceful trade. Gatherings are not. The Rift Trials are suspended until further notice."
+   ],
+   [
+    "Gareth Goldshore",
+    "Anyone who obstructs the garrison will be treated as an enemy of the Crown. Anyone who assists it will be remembered kindly. Thank you for your cooperation."
+   ]
+  ],
+  "jinClosed": [
+   "The Representative has closed the Ledger by order of the garrison. I am forbidden to register a trial. I will not forget the keys, though, and I will not hand them over.",
+   "When the shore is free, come back. I will open the book in front of everyone."
+  ],
+  "battle": {
+   "sakura_kikka": {
+    "intro": [
+     "Sakura Kikka: So it is you. I was told to hold this ground, and I always do what I am told. Do not take it personally. I will not.",
+     "Sakura Kikka: Same moves as the courtyard. Different stakes. Do your worst."
+    ],
+    "down": [
+     "Sakura Kikka: Ha. Down, in a real fight. That is a lesson I will keep.",
+     "Sakura Kikka: I stand down. The ledger will understand. I think I always knew whose side I wanted."
+    ],
+    "loss": [
+     "Sakura Kikka: Not this time. Get up. The garrison is behind me and they are not gentle."
+    ]
+   },
+   "miyuki_neko": {
+    "intro": [
+     "Miyuki Neko: Hold still. I would hate to have to stun you in front of the soldiers. Actually, I would not.",
+     "Miyuki Neko: They pay well. You pay in promises. I am going to enjoy this."
+    ],
+    "down": [
+     "Miyuki Neko: Hm. The lightning missed, for once. I am going to sit down. Do not look at me like that."
+    ],
+    "loss": [
+     "Miyuki Neko: Zap. Try again when the sparks fade."
+    ]
+   },
+   "shio_pinku": {
+    "intro": [
+     "Shio Pinku: I am sorry. I serve Prince Henri. I will not stand aside, even for you.",
+     "Shio Pinku: Please do not make me cast the big one."
+    ],
+    "down": [
+     "Shio Pinku: My barrier broke. I am so sorry. And, um, I am so relieved."
+    ],
+    "loss": [
+     "Shio Pinku: I am sorry! Please get up. I can heal you, after, if you let me."
+    ]
+   },
+   "fani_juhoshu": {
+    "intro": [
+     "Fani Juhoshu: The contract is a contract. Zelt paid for this shore, and I deliver. Nothing personal.",
+     "Fani Juhoshu: Keep moving and keep your head down."
+    ],
+    "down": [
+     "Fani Juhoshu: Out of ammunition and out of employers. That is a good day for a free woman."
+    ],
+    "loss": [
+     "Fani Juhoshu: Clean shot. Come back with a better plan."
+    ]
+   },
+   "dina_mitsuri": {
+    "intro": [
+     "Dina Mitsuri: Um. Please do not make me do this. I do not want to. But they said I must.",
+     "Dina Mitsuri: Please step out of the ring when it glows. Please."
+    ],
+    "down": [
+     "Dina Mitsuri: Oh. I lost. I am so sorry. Please, I do not want to hurt anyone any more."
+    ],
+    "loss": [
+     "Dina Mitsuri: I am so sorry! Are you all right? Please try again, and please step out of the ring."
+    ],
+    "divided": [
+     "Dina Mitsuri: Cam is with you, is she? I thought she would be. I am not angry. I am just a little bit lost."
+    ]
+   },
+   "cam_pike": {
+    "intro": [
+     "Cam Pike: I heal the soldiers, I heal the islanders and now I stand in the way. Please be gentle. I will not be.",
+     "Cam Pike: Dina, are you ready? Right. Here we go."
+    ],
+    "down": [
+     "Cam Pike: I am done. Please sit. Let me heal that cut. I should have said yes the first time."
+    ],
+    "loss": [
+     "Cam Pike: Oh dear. Let me heal you, and then we can try again."
+    ],
+    "divided": [
+     "Cam Pike: Dina is with you, is she? I am happy for her. I am a little jealous. Let us finish this."
+    ]
+   },
+   "duo_dina": {
+    "intro": [
+     "Dina Mitsuri: Cam and I are standing here together. We were told to. I am sorry in advance.",
+     "Cam Pike: I will keep her steady. You keep your head."
+    ],
+    "down": [
+     "Cam Pike: We are down, and I am glad. Dina, please sit. It is over.",
+     "Dina Mitsuri: Thank you. I did not want to hurt anyone. I think I always wanted to be on your side."
+    ],
+    "loss": [
+     "Dina Mitsuri: We won this time, and I feel terrible. Please try again."
+    ]
+   }
+  },
+  "commander": {
+   "name": "Commander Teodor Brightmark",
+   "npc": "teodor_brightmark",
+   "flee": "The commander lowers his sword. The battle is paused.",
+   "def": {
+    "jon": true,
+    "paper": true,
+    "human": true,
+    "size": [
+     44,
+     62
+    ],
+    "mechanic": "duel",
+    "meleeMult": 1.0,
+    "id": "zelt_commander",
+    "riftId": "commander",
+    "name": "Commander Teodor Brightmark",
+    "art": "teodor_brightmark",
+    "hp": 780,
+    "damage": 6,
+    "speed": 64,
+    "xp": 1500,
+    "hitMs": 1200,
+    "duel": {
+     "waveEvery": 2600,
+     "waveRange": 340,
+     "waveDmg": 8,
+     "waveColor": 16764992,
+     "dashEvery": 4200,
+     "dashRange": 240,
+     "dashWindup": 420,
+     "dashMult": 3.4,
+     "dashDmg": 9,
+     "comboN": 2,
+     "guardMs": 1500,
+     "openMs": 2100,
+     "heavyEvery": 5400,
+     "heavyRange": 100,
+     "heavyMin": 14,
+     "heavyMax": 26,
+     "heavyRadius": 86,
+     "heavyWindup": 760,
+     "heavyKnock": 90,
+     "shockEvery": 7200,
+     "shockRadius": 110,
+     "shockDmg": 12,
+     "shockWindup": 800
+    }
+   },
+   "intro": [
+    "Commander Teodor Brightmark: You have cleared my garrison and my Guardians. I will not pretend that does not matter.",
+    "Commander Teodor Brightmark: But the Prince gave me a shore to hold, and I will hold it with this blade. Come, then.",
+    "Teodor draws a heavy sword. He dashes in pairs, hurls golden bolts and slams the ground with a ring of warning. Strike after his dashes."
+   ],
+   "down": [
+    "Commander Teodor Brightmark: The Prince will hear that Mori held. I will tell him myself.",
+    "Commander Teodor Brightmark: Pull the banners down. My soldiers will leave on the evening tide. I will take them. No more blood, I give you my word."
+   ],
+   "loss": [
+    "Commander Teodor Brightmark: Not today. Rest. The shore will still be here."
+   ]
+  },
+  "liberated": [
+   [
+    "Mara Irontown",
+    "The banners are down. The ships are leaving on the tide. Mori is ours again, and the island will remember who did it."
+   ],
+   [
+    "Mara Irontown",
+    "Jin has already unlocked the Ledger. And I hear some of the Guardians are willing to talk, now that nobody is giving them orders."
+   ]
+  ],
+  "tiers": {
+   "ally": "All six Guardians stand with you: only Zelt's soldiers remain.",
+   "limited": "Four or five Guardians stand with you: a little hostile Rift support.",
+   "significant": "Two or three Guardians stand with you: significant hostile Rift support.",
+   "full": "Zero or one Guardian stands with you: the full strength of the occupation."
+  }
+ }
+}

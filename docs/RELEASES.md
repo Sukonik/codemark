@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.18 The Founders Charter** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.18/) · [guide](release-guides.md#the-founders-charter-v04718)) 2027-01-09. v0.47.18: The Founders Charter.
+
 **v0.47.17 Gate Guard Knights** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.17/) · [guide](release-guides.md#gate-guard-knights-v04717)) 2027-01-08. v0.47.17: Gate Guard Knights.
 
 **v0.47.16 Gates, Guards and Drawbridges** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.16/) · [guide](release-guides.md#gates-guards-and-drawbridges-v04716)) 2027-01-07. v0.47.16: Gates, Guards and Drawbridges.
@@ -1026,7 +1028,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.17) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.18) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.18** The Founders Charter | 2027-01-09 | The Founders Charter quest and Rune Guild grounds | [Play](https://sukonik.github.io/codemark/versions/v0.47.18/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.18/m/) | [source](https://github.com/Sukonik/codemark/commit/a89a569) |
 | **v0.47.17** Gate Guard Knights | 2027-01-08 | Gate guards as heavy armored NPC knights, with a reusable soldier template | [Play](https://sukonik.github.io/codemark/versions/v0.47.17/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.17/m/) | [source](https://github.com/Sukonik/codemark/commit/c32e0b4) |
 | **v0.47.16** Gates, Guards and Drawbridges | 2027-01-07 | Drawbridges, night closing, guards, levers, Markmel walls and the Frontier Palisade | [Play](https://sukonik.github.io/codemark/versions/v0.47.16/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.16/m/) | [source](https://github.com/Sukonik/codemark/commit/91e19aa) |
 | **v0.47.15** The Rift Guild Guardians | 2027-01-06 | Rift Guild Guardians: outfits, talents, gifts and grounds | [Play](https://sukonik.github.io/codemark/versions/v0.47.15/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.15/m/) | [source](https://github.com/Sukonik/codemark/commit/5c73df3) |
