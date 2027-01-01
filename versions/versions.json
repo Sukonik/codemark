@@ -4,7 +4,7 @@
    "version": "v0.47.11",
    "name": "Fau Walls and Gates",
    "date": "2027-01-03",
-   "commit": "pending",
+   "commit": "a7d97c6",
    "summary": "Fau now has a silver and blue city wall on the same system as Zelt: battlements, gate towers with blue pennants, a moat, wooden bridges and four gates (north, west, east and a harbor gate) that rise when you come near and drop when you leave. The harbor front stays open for ships.",
    "highlights": [
     "Fau city wall in silver and blue",
