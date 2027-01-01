@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Zelt Walls and Gates (v0.47.10)
+
+v0.47.10: Zelt Walls and Gates.
+
 ## The Platinum Accord (v0.47.9)
 
 v0.47.9: The Platinum Accord.
