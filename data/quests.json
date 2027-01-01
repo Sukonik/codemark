@@ -11266,6 +11266,115 @@
      ]
     }
    ]
+  },
+  {
+   "id": "rune_founders_charter",
+   "title": "The Founders' Charter",
+   "giver": "yu_ashmark",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "yuFreed"
+    }
+   ],
+   "hint": "Yu Ashmark wants to write the Rune Guild's charter and needs an honest opinion on what the guild should be known for.",
+   "done": [
+    [
+     "Yu Ashmark",
+     "The charter is signed and the guild has a shape. Thank you for listening to all of us and not picking the loudest."
+    ]
+   ],
+   "reward": {
+    "gold": 600,
+    "flags": {
+     "rcDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Yu's problem.",
+     "dialog": [
+      [
+       "Yu Ashmark",
+       "Every guild writes down what it is on the first day and lives with it for twenty years. I do not want to get this wrong."
+      ],
+      [
+       "Yu Ashmark",
+       "Ask Benji what the building can hold. Ask Raina what the archive needs. Ask Mara what the yard is for. Then tell me what you think."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Benji Timberwell what the building can hold.",
+     "wait": {
+      "flag": "rcBuilding"
+     },
+     "mapTargets": [
+      {
+       "npc": "benji_timberwell"
+      }
+     ],
+     "again": [
+      [
+       "Yu Ashmark",
+       "Benji Timberwell, the master builder, knows what the hall can carry."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Raina Bluesea what the archive needs.",
+     "wait": {
+      "flag": "rcArchive"
+     },
+     "mapTargets": [
+      {
+       "npc": "rai_bluewell"
+      }
+     ],
+     "again": [
+      [
+       "Benji Timberwell",
+       "Raina Bluesea keeps the guild's runes and notes."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Mara Irontown what the yard is for.",
+     "wait": {
+      "flag": "rcYard"
+     },
+     "mapTargets": [
+      {
+       "npc": "mara_ironpetal"
+      }
+     ],
+     "again": [
+      [
+       "Raina Bluesea",
+       "Mara Irontown will have an opinion about the yard. She will share it at some volume."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Yu what the Rune Guild should be known for.",
+     "wait": {
+      "flag": "rcDone"
+     },
+     "mapTargets": [
+      {
+       "npc": "yu_ashmark"
+      }
+     ],
+     "again": [
+      [
+       "Mara Irontown",
+       "Go tell Yu. Loudly, if you like."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,5 @@
+# V8.2 handoff
+
+V8.1 is a separate 54-design procedural papercraft starter. V6 and V8 stay intact; V7 reserved for Cole. See references.json for data locations and the pinned pre-V8.1 commit.
+
+Use catalog.json IDs without renumbering. Add explicit V6 preset_name / V8 origin-category-variant crosswalk when matching a real source identity. Current source field is a broad design-reference family, not a per-file conversion. Expand the five families in batches toward 428+ original entries; distinguish unique silhouettes, faction recolors and animation sheets. Tiny Swords archive: 410 PNG + 18 Aseprite, reference only; no raw or modified third-party art redistributed. Existing shapes are original SVGs. Keep game data, saves and collisions independent. Validate SVG/PNG transparency, 512/1024 exports, motion continuity, tile seams, actual Phaser scale, mobile rendering and visual acceptance before integrating any game assets. Terrain samples are not yet certified seamless. No external library dependency.

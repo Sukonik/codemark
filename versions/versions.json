@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.47.18",
+   "name": "The Founders Charter",
+   "date": "2027-01-09",
+   "commit": "pending",
+   "summary": "Yu Ashmark asks you to help write the Rune Guild's charter. Hear Benji, Raina and Mara, then advise a Scholars' Hall, a Warriors' Yard or a Rangers' Lodge. Each ending pays differently and changes what the founders say. The Rune Guild grounds on Mori Island are dressed with a yard, banners, braziers and a flag.",
+   "highlights": [
+    "A branching charter quest from Yu",
+    "Three endings with consequences",
+    "Rune Guild grounds dressed",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "yu-charter-offer-desktop.png",
+    "rune-guild-yard-desktop.png",
+    "yu-charter-offer-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.17",
    "name": "Gate Guard Knights",
    "date": "2027-01-08",

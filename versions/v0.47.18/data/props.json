@@ -1,0 +1,1187 @@
+{
+ "note": "v0.47.12 (DRAFT). Set dressing: floors and props drawn by js/props.js. Each builder owns one area and replaces only its own entries.",
+ "floors": [
+  {
+   "area": "frontier_palisade",
+   "rect": [
+    600,
+    799,
+    610,
+    806
+   ],
+   "kind": "sand",
+   "color": "#b8a070",
+   "alpha": 0.7
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    58,
+    652,
+    80,
+    663
+   ],
+   "kind": "sand",
+   "color": "#c8b078"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    58,
+    670,
+    61,
+    673
+   ],
+   "kind": "straw",
+   "color": "#b89a50"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    58,
+    674,
+    86,
+    677
+   ],
+   "kind": "slate",
+   "color": "#56565e"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    58,
+    684,
+    71,
+    691
+   ],
+   "kind": "cobble",
+   "color": "#8a8272"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    64,
+    670,
+    67,
+    673
+   ],
+   "kind": "straw",
+   "color": "#b89a50"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    70,
+    670,
+    73,
+    673
+   ],
+   "kind": "straw",
+   "color": "#b89a50"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    84,
+    682,
+    95,
+    691
+   ],
+   "kind": "planks",
+   "color": "#6a4a2a"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    90,
+    674,
+    100,
+    681
+   ],
+   "kind": "slate",
+   "color": "#40404a"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    95,
+    658,
+    99,
+    665
+   ],
+   "kind": "straw",
+   "color": "#a88a46"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    102,
+    658,
+    112,
+    665
+   ],
+   "kind": "planks",
+   "color": "#5a3a22"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    104,
+    672,
+    112,
+    681
+   ],
+   "kind": "carpet",
+   "color": "#26366a",
+   "trim": "#6ab8ff"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    444,
+    793,
+    459,
+    804
+   ],
+   "kind": "cobble",
+   "color": "#a8a090"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    444,
+    806,
+    451,
+    810
+   ],
+   "kind": "sand",
+   "color": "#cdb98a"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    455,
+    806,
+    466,
+    810
+   ],
+   "kind": "sand",
+   "color": "#cdb98a"
+  },
+  {
+   "area": "goldstone_keep",
+   "rect": [
+    107,
+    677,
+    109,
+    679
+   ],
+   "kind": "carpet",
+   "color": "#1a2450",
+   "trim": "#6ab8ff",
+   "z": 1
+  },
+  {
+   "area": "rift_guild",
+   "rect": [
+    237,
+    433,
+    250,
+    438
+   ],
+   "kind": "sand",
+   "color": "#d2bd8e"
+  },
+  {
+   "area": "rift_guild",
+   "rect": [
+    251,
+    433,
+    262,
+    438
+   ],
+   "kind": "cobble",
+   "color": "#a8a8b8",
+   "alpha": 0.55
+  },
+  {
+   "area": "rune_guild",
+   "rect": [
+    262,
+    386,
+    272,
+    390
+   ],
+   "kind": "sand",
+   "color": "#cdb98a",
+   "alpha": 0.8
+  }
+ ],
+ "props": [
+  {
+   "area": "goldstone_keep",
+   "k": "flagpole",
+   "x": 449,
+   "y": 811,
+   "color": "#c9a25a",
+   "trim": "#9a2a2a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "gate_lamp",
+   "x": 449,
+   "y": 812
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "flagpole",
+   "x": 456,
+   "y": 811,
+   "color": "#c9a25a",
+   "trim": "#9a2a2a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "gate_lamp",
+   "x": 456,
+   "y": 812
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "brazier",
+   "x": 451,
+   "y": 789
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "brazier",
+   "x": 455,
+   "y": 789
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "banner",
+   "x": 439,
+   "y": 788,
+   "color": "#9a2a2a",
+   "trim": "#c9a25a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "banner",
+   "x": 446,
+   "y": 788,
+   "color": "#9a2a2a",
+   "trim": "#c9a25a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "banner",
+   "x": 458,
+   "y": 788,
+   "color": "#9a2a2a",
+   "trim": "#c9a25a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "banner",
+   "x": 465,
+   "y": 788,
+   "color": "#9a2a2a",
+   "trim": "#c9a25a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "well",
+   "x": 448,
+   "y": 799
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "statue",
+   "x": 450,
+   "y": 795
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "statue",
+   "x": 456,
+   "y": 795
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "cart",
+   "x": 444,
+   "y": 802
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "crate",
+   "x": 443,
+   "y": 796
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "crate",
+   "x": 443,
+   "y": 797
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "barrel",
+   "x": 436,
+   "y": 797
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "barrel",
+   "x": 443,
+   "y": 803
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "dummy",
+   "x": 446,
+   "y": 808
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "dummy",
+   "x": 448,
+   "y": 808
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "dummy",
+   "x": 458,
+   "y": 808
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "dummy",
+   "x": 461,
+   "y": 808
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "rack",
+   "x": 444,
+   "y": 807
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "rack",
+   "x": 463,
+   "y": 807
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "banner",
+   "x": 61,
+   "y": 684,
+   "color": "#9a2a2a",
+   "trim": "#c9a25a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "banner",
+   "x": 66,
+   "y": 684,
+   "color": "#9a2a2a",
+   "trim": "#c9a25a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "rack",
+   "x": 69,
+   "y": 684
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "table",
+   "x": 61,
+   "y": 689,
+   "color": "#8a2a2a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "crate",
+   "x": 70,
+   "y": 690
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "barrel",
+   "x": 69,
+   "y": 690
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "rack",
+   "x": 85,
+   "y": 682
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "rack",
+   "x": 87,
+   "y": 682
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "rack",
+   "x": 89,
+   "y": 682
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "rack",
+   "x": 91,
+   "y": 682
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "rack",
+   "x": 93,
+   "y": 682
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "crate",
+   "x": 94,
+   "y": 685,
+   "color": "#c8a838"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "crate",
+   "x": 95,
+   "y": 686,
+   "color": "#c8a838"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "crate",
+   "x": 94,
+   "y": 689,
+   "color": "#c8a838"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "barrel",
+   "x": 85,
+   "y": 690
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "barrel",
+   "x": 86,
+   "y": 690
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "chains",
+   "x": 60,
+   "y": 674
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "chains",
+   "x": 68,
+   "y": 674
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "chains",
+   "x": 75,
+   "y": 674
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "chains",
+   "x": 83,
+   "y": 674
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "tally",
+   "x": 63,
+   "y": 674
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "tally",
+   "x": 71,
+   "y": 674
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "tally",
+   "x": 79,
+   "y": 674
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "bucket",
+   "x": 81,
+   "y": 677
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "cot",
+   "x": 59,
+   "y": 672,
+   "color": "#6a5a48"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "bucket",
+   "x": 61,
+   "y": 673
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "chains",
+   "x": 60,
+   "y": 670
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "cot",
+   "x": 65,
+   "y": 672,
+   "color": "#6a5a48"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "bucket",
+   "x": 67,
+   "y": 673
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "chains",
+   "x": 66,
+   "y": 670
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "cot",
+   "x": 71,
+   "y": 672,
+   "color": "#6a5a48"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "bucket",
+   "x": 73,
+   "y": 673
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "chains",
+   "x": 72,
+   "y": 670
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "table",
+   "x": 93,
+   "y": 678,
+   "color": "#8a2a2a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "table",
+   "x": 97,
+   "y": 679
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "brazier",
+   "x": 91,
+   "y": 680
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "brazier",
+   "x": 99,
+   "y": 680
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "chains",
+   "x": 92,
+   "y": 674
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "chains",
+   "x": 98,
+   "y": 674
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "tally",
+   "x": 96,
+   "y": 674
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "bucket",
+   "x": 94,
+   "y": 680
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "rune_circle",
+   "x": 108,
+   "y": 678,
+   "color": "#6ab8ff"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "shelf",
+   "x": 105,
+   "y": 672
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "shelf",
+   "x": 107,
+   "y": 672
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "shelf",
+   "x": 109,
+   "y": 672
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "shelf",
+   "x": 111,
+   "y": 672
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "lectern",
+   "x": 106,
+   "y": 680
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "desk",
+   "x": 111,
+   "y": 679
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "brazier",
+   "x": 104,
+   "y": 676
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "shelf",
+   "x": 103,
+   "y": 658
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "shelf",
+   "x": 105,
+   "y": 658
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "shelf",
+   "x": 107,
+   "y": 658
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "shelf",
+   "x": 109,
+   "y": 658
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "shelf",
+   "x": 111,
+   "y": 658
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "desk",
+   "x": 108,
+   "y": 663
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "lectern",
+   "x": 110,
+   "y": 662
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "crate",
+   "x": 103,
+   "y": 664,
+   "color": "#8a6a32"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "cot",
+   "x": 96,
+   "y": 660,
+   "color": "#5a6a8a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "desk",
+   "x": 98,
+   "y": 660
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "tally",
+   "x": 97,
+   "y": 658
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "chains",
+   "x": 96,
+   "y": 658
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "bucket",
+   "x": 98,
+   "y": 664
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "banner",
+   "x": 62,
+   "y": 652,
+   "color": "#9a2a2a",
+   "trim": "#c9a25a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "banner",
+   "x": 66,
+   "y": 652,
+   "color": "#9a2a2a",
+   "trim": "#c9a25a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "banner",
+   "x": 74,
+   "y": 652,
+   "color": "#9a2a2a",
+   "trim": "#c9a25a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "banner",
+   "x": 78,
+   "y": 652,
+   "color": "#9a2a2a",
+   "trim": "#c9a25a"
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "statue",
+   "x": 59,
+   "y": 653
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "statue",
+   "x": 79,
+   "y": 662
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "rack",
+   "x": 61,
+   "y": 663
+  },
+  {
+   "area": "goldstone_keep",
+   "k": "rack",
+   "x": 76,
+   "y": 663
+  },
+  {
+   "area": "rift_guild",
+   "k": "dummy",
+   "x": 238,
+   "y": 434
+  },
+  {
+   "area": "rift_guild",
+   "k": "dummy",
+   "x": 238,
+   "y": 437
+  },
+  {
+   "area": "rift_guild",
+   "k": "dummy",
+   "x": 248,
+   "y": 434
+  },
+  {
+   "area": "rift_guild",
+   "k": "dummy",
+   "x": 248,
+   "y": 437
+  },
+  {
+   "area": "rift_guild",
+   "k": "dummy",
+   "x": 241,
+   "y": 436
+  },
+  {
+   "area": "rift_guild",
+   "k": "rack",
+   "x": 240,
+   "y": 433
+  },
+  {
+   "area": "rift_guild",
+   "k": "rack",
+   "x": 246,
+   "y": 433
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 238,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 244,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 250,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 256,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 262,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 269,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "banner",
+   "x": 274,
+   "y": 432,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "brazier",
+   "x": 251,
+   "y": 433
+  },
+  {
+   "area": "rift_guild",
+   "k": "brazier",
+   "x": 263,
+   "y": 433
+  },
+  {
+   "area": "rift_guild",
+   "k": "flagpole",
+   "x": 281,
+   "y": 427,
+   "color": "#2f56a8",
+   "trim": "#e06a9a"
+  },
+  {
+   "area": "rift_guild",
+   "k": "gate_lamp",
+   "x": 281,
+   "y": 431
+  },
+  {
+   "area": "rift_guild",
+   "k": "well",
+   "x": 264,
+   "y": 437
+  },
+  {
+   "area": "rift_guild",
+   "k": "barrel",
+   "x": 264,
+   "y": 434
+  },
+  {
+   "area": "rift_guild",
+   "k": "crate",
+   "x": 275,
+   "y": 436
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 503,
+   "y": 822
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 482,
+   "y": 848
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 799,
+   "y": 822
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 758,
+   "y": 867
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 461,
+   "y": 686
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 390,
+   "y": 718
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 390,
+   "y": 726
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 390,
+   "y": 733
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 390,
+   "y": 755
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 390,
+   "y": 762
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 489,
+   "y": 737
+  },
+  {
+   "area": "gate_dressing",
+   "k": "brazier",
+   "x": 608,
+   "y": 806
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "tent",
+   "x": 601,
+   "y": 800,
+   "color": "#b8a888",
+   "trim": "#9a2a2a"
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "tent",
+   "x": 604,
+   "y": 800,
+   "color": "#b8a888",
+   "trim": "#9a2a2a"
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "tent",
+   "x": 607,
+   "y": 800,
+   "color": "#b8a888",
+   "trim": "#9a2a2a"
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "crate",
+   "x": 609,
+   "y": 800
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "barrel",
+   "x": 610,
+   "y": 801
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "barrel",
+   "x": 609,
+   "y": 802
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "hay",
+   "x": 601,
+   "y": 804
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "hay",
+   "x": 602,
+   "y": 804
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "cart",
+   "x": 608,
+   "y": 804
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "brazier",
+   "x": 605,
+   "y": 803
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "flagpole",
+   "x": 600,
+   "y": 799,
+   "color": "#8a2a2a",
+   "trim": "#d8b858"
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "dummy",
+   "x": 610,
+   "y": 805
+  },
+  {
+   "area": "frontier_palisade",
+   "k": "rack",
+   "x": 609,
+   "y": 805
+  },
+  {
+   "area": "rune_guild",
+   "k": "dummy",
+   "x": 267,
+   "y": 387
+  },
+  {
+   "area": "rune_guild",
+   "k": "dummy",
+   "x": 269,
+   "y": 387
+  },
+  {
+   "area": "rune_guild",
+   "k": "dummy",
+   "x": 271,
+   "y": 387
+  },
+  {
+   "area": "rune_guild",
+   "k": "rack",
+   "x": 266,
+   "y": 386
+  },
+  {
+   "area": "rune_guild",
+   "k": "rack",
+   "x": 270,
+   "y": 386
+  },
+  {
+   "area": "rune_guild",
+   "k": "banner",
+   "x": 275,
+   "y": 379,
+   "color": "#5a2a7a",
+   "trim": "#c8d4e8"
+  },
+  {
+   "area": "rune_guild",
+   "k": "banner",
+   "x": 279,
+   "y": 379,
+   "color": "#5a2a7a",
+   "trim": "#c8d4e8"
+  },
+  {
+   "area": "rune_guild",
+   "k": "brazier",
+   "x": 265,
+   "y": 385
+  },
+  {
+   "area": "rune_guild",
+   "k": "flagpole",
+   "x": 274,
+   "y": 385,
+   "color": "#5a2a7a",
+   "trim": "#c8d4e8"
+  },
+  {
+   "area": "rune_guild",
+   "k": "crate",
+   "x": 282,
+   "y": 385
+  }
+ ]
+}
