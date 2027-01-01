@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Goldstone Gate and Markmel Halls (v0.47.4)
+
+v0.47.4: Goldstone Gate and Markmel Halls.
+
 ## Goblin Art Fix (v0.47.3.1)
 
 v0.47.3.1: Goblin Art Fix.

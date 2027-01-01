@@ -65,7 +65,7 @@ for (x, y) in people:
             xx, yy = x + dx, y + dy
             if 0 <= yy < H and 0 <= xx < Wd and rows[yy][xx] in HARD and (xx, yy) not in pset: rows[yy][xx] = "."; cleared += 1
 # ---- Markmel: promenade, landmark halls, special trees, lots of shrubs
-def free(x, y, w, h, margin=1):
+def free(x, y, w, h, margin=0):
     for yy in range(y - margin, y + h + margin):
         for xx in range(x - margin, x + w + margin):
             if not (0 <= yy < H and 0 <= xx < Wd): return False
@@ -73,7 +73,7 @@ def free(x, y, w, h, margin=1):
     return True
 def place(bid, nm, w, h, look, roof, keeper, lines, anchors):
     ax, ay = anchors[0]
-    cand = sorted(((x, y) for y in range(699, 760) for x in range(382, 478)), key=lambda p: (p[0] - ax) ** 2 + (p[1] - ay) ** 2)
+    cand = sorted(((x, y) for y in range(699, 749) for x in range(384, 472)), key=lambda p: (p[0] - ax) ** 2 + (p[1] - ay) ** 2)
     for x, y in cand:
         if not free(x, y, w, h): continue
         for yy in range(y - 1, y + h + 1):

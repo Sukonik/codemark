@@ -1640,7 +1640,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'lamppost') return this.touchLamp(t.ref);
     if (t.kind === 'base') return this.scoutBase(t.ref.base);
     if (t.kind === 'note') { const r = G.readNote(t.ref.id); if (!r) return; const L = r.note.lines; dialog([[r.note.title + ` (${r.count} of ${r.total})`, L[0]], ['', L.slice(1).join(' ')]]); if (r.reward) { toast(`Logbook finished! ${r.reward}`, 'gold big'); refreshHud(); } return; }
-    if (t.kind === 'sign') { const L = G.plotSign(t.ref); return dialog([['Signpost', L[0]], ['', L.slice(1).join(' ')]]); }
+    if (t.kind === 'sign') { const L = G.plotSign(t.ref), own = !!G.S.land.plots[t.ref.id]; return dialog([[t.ref.name, (L[0].split(' \u00b7 ')[1] || '') + (own ? ' (yours)' : ` (for sale, seller ${t.ref.seller})`)], ['', L.slice(1).join(' ')]]); }   // v0.47.4: the sign speaks as its plot, not as a nameless Signpost
     if (t.kind === 'oasis') { if (G.reachDrink()) { toast(G.S.inv.waterskin > 0 ? 'You fill your waterskin from the oasis.' : 'You drink your fill. A Waterskin would let you carry more.', 'good'); refreshHud(); } else toast('You are already full of water.'); return; }
     if (t.kind === 'water') return this.fish();
     if (t.kind === 'diveIn' || t.kind === 'surface') {

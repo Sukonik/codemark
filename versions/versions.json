@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.47.4",
+   "name": "Goldstone Gate and Markmel Halls",
+   "date": "2027-01-01",
+   "commit": "1ee01d6",
+   "summary": "Goldstone Keep's entrance now has a proper grey stone wall, two gate towers and a paved apron instead of a door in copper-ore boulders. Markmel gains a Royal Theatre and a Crown Market Hall, and land plot signs speak as their plot with seller and ownership.",
+   "highlights": [
+    "Goldstone Keep gatehouse with stone curtain wall",
+    "Royal Theatre and Crown Market Hall in Markmel",
+    "Plot signs name their plot and seller",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "goldstone-gate-desktop.png",
+    "goldstone-gate-phone.png",
+    "markmel-theatre-desktop.png"
+   ]
+  },
+  {
    "version": "v0.47.3.1",
    "name": "Goblin Art Fix",
    "date": "2027-01-01",
