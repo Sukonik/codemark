@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.47.9",
+   "name": "The Platinum Accord",
+   "date": "2027-01-02",
+   "commit": "pending",
+   "summary": "Jon Timber asks you to carry the Platinum Society's questions about trade with Kingdom 10. Hear Sean, Pat, Gene and Zelt's counting house, then recommend open harbors, guarded trade or a Society-only route. Each ending pays differently and changes what people say afterwards.",
+   "highlights": [
+    "Jon Timber's Platinum Accord chain",
+    "Four leads across Kingdom 9 and Zelt",
+    "Three endings with different gold and consequences",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "jon-offer-desktop.png",
+    "jon-offer-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.8",
    "name": "Mari and Malt Join You",
    "date": "2027-01-02",
