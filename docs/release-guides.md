@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Branching Chains (v0.47.7)
+
+v0.47.7: Branching Chains.
+
 ## Royal Errands and the Cobra Roster (v0.47.6)
 
 v0.47.6: Royal Errands and the Cobra Roster.

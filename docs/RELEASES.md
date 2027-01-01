@@ -255,6 +255,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.47.7 Branching Chains** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.7/) · [guide](release-guides.md#branching-chains-v0477)) 2027-01-01. v0.47.7: Branching Chains.
+
 **v0.47.6 Royal Errands and the Cobra Roster** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.6/) · [guide](release-guides.md#royal-errands-and-the-cobra-roster-v0476)) 2027-01-01. v0.47.6: Royal Errands and the Cobra Roster.
 
 **v0.47.5 Fau and Zelt Capitals** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.47.5/) · [guide](release-guides.md#fau-and-zelt-capitals-v0475)) 2027-01-01. v0.47.5: Fau and Zelt Capitals.
@@ -1004,7 +1006,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.47.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.47.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.47.7** Branching Chains | 2027-01-01 | Branching Chains: four quests with three endings each for Mari, Malt, Ray and the Cobra Guild | [Play](https://sukonik.github.io/codemark/versions/v0.47.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.7/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.47.6** Royal Errands and the Cobra Roster | 2027-01-01 | Royal Errands and the Cobra Roster: no layered drop text, Knights' Academy, Cobra roster, Ray routine, six side quests | [Play](https://sukonik.github.io/codemark/versions/v0.47.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.6/m/) | [source](https://github.com/Sukonik/codemark/commit/e1d6eb5) |
 | **v0.47.5** Fau and Zelt Capitals | 2027-01-01 | Fau and Zelt Capitals: ten landmark halls, boulevards, unique trees, Mari and Malt routines | [Play](https://sukonik.github.io/codemark/versions/v0.47.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.5/m/) | [source](https://github.com/Sukonik/codemark/commit/9b276c5) |
 | **v0.47.4** Goldstone Gate and Markmel Halls | 2027-01-01 | Goldstone Gate and Markmel Halls: keep gatehouse and stone wall, Royal Theatre and Crown Market Hall, plot signs speak as their plot | [Play](https://sukonik.github.io/codemark/versions/v0.47.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.47.4/m/) | [source](https://github.com/Sukonik/codemark/commit/1ee01d6) |

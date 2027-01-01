@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.47.7",
+   "name": "Branching Chains",
+   "date": "2027-01-01",
+   "commit": "pending",
+   "summary": "Four longer quests with real choices and three endings each: Mari's The Queen's Quiet Hour, Malt's The Tide Play, Ray's The Painted-Out Cousin, and Asu Vexley's The Cobra's Ledger. Each has three leads, a decision that changes gold and consequences, and after-lines from the people affected.",
+   "highlights": [
+    "Mari: The Queen's Quiet Hour",
+    "Malt: The Tide Play",
+    "Ray: The Painted-Out Cousin",
+    "Asu and the Cobra Guild: The Cobra's Ledger",
+    "Twelve endings in all, each with consequences",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "asu-offer-desktop.png",
+    "asu-offer-phone.png"
+   ]
+  },
+  {
    "version": "v0.47.6",
    "name": "Royal Errands and the Cobra Roster",
    "date": "2027-01-01",

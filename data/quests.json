@@ -10692,6 +10692,454 @@
      "rayForgedPage": true
     }
    }
+  },
+  {
+   "id": "mari_quiet_hour",
+   "title": "The Queen's Quiet Hour",
+   "giver": "queen_mari_melos",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "mariCrownSpeech"
+    },
+    {
+     "type": "flag",
+     "id": "mariEmptyFrame"
+    }
+   ],
+   "hint": "Mari Melos needs a fair pair of ears before Crown Day. The Council and the Knights' Academy both want the same money.",
+   "done": [
+    [
+     "Queen Mari Melos",
+     "Crown Day will be easier for having listened first. Thank you for giving me the unflattering version."
+    ]
+   ],
+   "reward": {
+    "gold": 500,
+    "flags": {
+     "mqDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Queen Mari's problem.",
+     "dialog": [
+      [
+       "Queen Mari Melos",
+       "Two requests, one purse. I will not pick the louder one. I want to pick the right one, and that takes somebody who listens better than I do when I am tired."
+      ],
+      [
+       "Queen Mari Melos",
+       "Ask the Treasurer for the figures, then hear the Academy out, then the Council. Come back when you are done and tell me the truth, even if it is unflattering."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Corliss Coinwright for the figures.",
+     "wait": {
+      "flag": "mqFigures"
+     },
+     "mapTargets": [
+      {
+       "npc": "corliss_coinwright"
+      }
+     ],
+     "again": [
+      [
+       "Corliss Coinwright",
+       "The Treasurer keeps the figures. Ask her."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Captain Alda Stone on what the Academy needs.",
+     "wait": {
+      "flag": "mqAcademy"
+     },
+     "mapTargets": [
+      {
+       "npc": "captain_alda_stone"
+      }
+     ],
+     "again": [
+      [
+       "Corliss Coinwright",
+       "Captain Alda Stone at the Champions' Hall speaks for the Academy. She does not exaggerate, which is why people worry."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Rector Aldous Penn on the harbor wall.",
+     "wait": {
+      "flag": "mqCouncil"
+     },
+     "mapTargets": [
+      {
+       "npc": "rector_aldous_penn"
+      }
+     ],
+     "again": [
+      [
+       "Captain Alda Stone",
+       "Rector Penn at the Council House has the other side. Be kind to him. He has been right about walls before."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Queen Mari what you heard.",
+     "wait": {
+      "flag": "mqDone"
+     },
+     "mapTargets": [
+      {
+       "npc": "queen_mari_melos"
+      }
+     ],
+     "again": [
+      [
+       "Rector Aldous Penn",
+       "Go back to the Queen. She is waiting."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "malt_tide_play",
+   "title": "The Tide Play",
+   "giver": "princess_malt_melos",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "maltLedger"
+    },
+    {
+     "type": "flag",
+     "id": "maltTheatre"
+    }
+   ],
+   "hint": "Malt Melos has her harbor play approved and three people who disagree about how it should end.",
+   "done": [
+    [
+     "Princess Malt Melos",
+     "The curtain rises in a week. Thank you for helping me find the ending I could stand behind."
+    ]
+   ],
+   "reward": {
+    "gold": 500,
+    "flags": {
+     "mtDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Princess Malt's play problem.",
+     "dialog": [
+      [
+       "Princess Malt Melos",
+       "The play is about the Gull's Errand and the night it did not arrive. I need the facts from Odilia Quillmark, the feeling from Tobin Oarsley, and the nerve from whoever will lend me some."
+      ],
+      [
+       "Princess Malt Melos",
+       "Ask Odilia what she can prove. Ask Tobin what the quay remembers. Then ask Dalan Wrenfield what the palace would rather the harbor forgot. He hears everything and repeats half."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Odilia Quillmark what can be proven.",
+     "wait": {
+      "flag": "mtFacts"
+     },
+     "mapTargets": [
+      {
+       "npc": "odilia_quillmark"
+      }
+     ],
+     "again": [
+      [
+       "Princess Malt Melos",
+       "Odilia Quillmark, the Royal Historian, will know what the records actually say."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Tobin Oarsley what the quay remembers.",
+     "wait": {
+      "flag": "mtQuay"
+     },
+     "mapTargets": [
+      {
+       "npc": "tobin_oarsley"
+      }
+     ],
+     "again": [
+      [
+       "Odilia Quillmark",
+       "Tobin Oarsley at the Southern Ferry House remembers what the records leave out."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Dalan Wrenfield what the palace would rather forget.",
+     "wait": {
+      "flag": "mtPalace"
+     },
+     "mapTargets": [
+      {
+       "npc": "dalan_wrenfield"
+      }
+     ],
+     "again": [
+      [
+       "Tobin Oarsley",
+       "Dalan Wrenfield, the royal messenger, stands at the palace gate. He hears what the records do not."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Princess Malt how the play should end.",
+     "wait": {
+      "flag": "mtDone"
+     },
+     "mapTargets": [
+      {
+       "npc": "princess_malt_melos"
+      }
+     ],
+     "again": [
+      [
+       "Dalan Wrenfield",
+       "Go back to Malt. She is waiting, and she is not patient about endings."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ray_painted_out",
+   "title": "The Painted-Out Cousin",
+   "giver": "ray_mercer",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "rayPortrait"
+    },
+    {
+     "type": "flag",
+     "id": "rayForgedPage"
+    }
+   ],
+   "hint": "Ray Mercer has a name, a face nobody painted and three people who each know a third of the story.",
+   "done": [
+    [
+     "Ray Mercer",
+     "A good case is one you can finish. A great one is one you can live with. I am not sure which this was. Thank you for helping me find out."
+    ]
+   ],
+   "reward": {
+    "gold": 600,
+    "flags": {
+     "rpDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Ray's pattern.",
+     "dialog": [
+      [
+       "Ray Mercer",
+       "A cousin of the crown painted out, a Zelt debt written off. Same surname at the start, none after. Somebody did not want the name to survive a generation."
+      ],
+      [
+       "Ray Mercer",
+       "Odilia has the family trees, Percy has the gift ledger, and the Chancellor knows what nobody will say aloud. Bring me what they tell you, in that order."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Odilia Quillmark about the family tree.",
+     "wait": {
+      "flag": "rpTree"
+     },
+     "mapTargets": [
+      {
+       "npc": "odilia_quillmark"
+      }
+     ],
+     "again": [
+      [
+       "Ray Mercer",
+       "Odilia Quillmark in Markmel keeps the family trees."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Percy Vane about the palace's gift ledger.",
+     "wait": {
+      "flag": "rpGifts"
+     },
+     "mapTargets": [
+      {
+       "npc": "steward_percy_vane"
+      }
+     ],
+     "again": [
+      [
+       "Odilia Quillmark",
+       "Steward Percy Vane keeps every gift the palace has given or received."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Chancellor Edmund Crestwell about the name.",
+     "wait": {
+      "flag": "rpName"
+     },
+     "mapTargets": [
+      {
+       "npc": "edmund_crestwell"
+      }
+     ],
+     "again": [
+      [
+       "Percy Vane",
+       "Chancellor Edmund Crestwell will know why a name was dropped. Whether he says is another matter."
+      ]
+     ]
+    },
+    {
+     "text": "Take what you have to Ray Mercer and decide.",
+     "wait": {
+      "flag": "rpDone"
+     },
+     "mapTargets": [
+      {
+       "npc": "ray_mercer"
+      }
+     ],
+     "again": [
+      [
+       "Edmund Crestwell",
+       "Go to Ray. He will not make this choice for you."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cobra_ledger",
+   "title": "The Cobra's Ledger",
+   "giver": "asu_vexley",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "yuhold"
+    }
+   ],
+   "hint": "Asu Vexley's Cobra Guild is missing stock and someone in the hall knows where it went.",
+   "done": [
+    [
+     "Asu Vexley",
+     "The hall is quieter with the stock back and the truth out. Thank you for being the one who asked."
+    ]
+   ],
+   "reward": {
+    "gold": 500,
+    "flags": {
+     "cbDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Asu Vexley's problem.",
+     "dialog": [
+      [
+       "Asu Vexley",
+       "Forty arrows, six bedrolls and a crate of good oil gone in a month. The hall is small. Somebody here has a reason."
+      ],
+      [
+       "Asu Vexley",
+       "Ask Vesk for the ledger, Nix what the road saw, and Pell what he did not see. Then tell me, and I will decide what a Cobra does about it."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Vesk Harrowmere for the stock ledger.",
+     "wait": {
+      "flag": "cbLedger"
+     },
+     "mapTargets": [
+      {
+       "npc": "vesk_harrowmere"
+      }
+     ],
+     "again": [
+      [
+       "Asu Vexley",
+       "Vesk Harrowmere, the quartermaster, keeps the ledger."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Nix Adderley what the road saw.",
+     "wait": {
+      "flag": "cbRoad"
+     },
+     "mapTargets": [
+      {
+       "npc": "nix_adderley"
+      }
+     ],
+     "again": [
+      [
+       "Vesk Harrowmere",
+       "Nix Adderley, the scout, watches the road and would have seen any cart."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Pell Whitescale what he did not see.",
+     "wait": {
+      "flag": "cbPell"
+     },
+     "mapTargets": [
+      {
+       "npc": "pell_whitescale"
+      }
+     ],
+     "again": [
+      [
+       "Nix Adderley",
+       "Pell Whitescale, the apprentice, sweeps the storeroom. He sees more than he says."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Asu what you found.",
+     "wait": {
+      "flag": "cbDone"
+     },
+     "mapTargets": [
+      {
+       "npc": "asu_vexley"
+      }
+     ],
+     "again": [
+      [
+       "Pell Whitescale",
+       "Please tell her. Tell her quickly. I would rather hear it than wait for it."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }
